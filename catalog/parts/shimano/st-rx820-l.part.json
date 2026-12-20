@@ -1,0 +1,42 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/shimano/st-rx820-l",
+    "name": "GRX ST-RX820-L Dual Control Lever (2x)",
+    "brand": "Shimano",
+    "sku": "ST-RX820-L",
+    "type": "shift_brake_lever",
+    "tags": [
+      "gravel",
+      "2x12",
+      "mechanical",
+      "hydraulic"
+    ],
+    "specs": "Left lever, 2-speed front mechanical shift, hydraulic disc brake (Shimano mineral oil), anti-slip brake lever coating, flared drop-bar ergonomics",
+    "weightGrams": 283,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "brake_actuation",
+        "spec": "hydraulic_mineral_shimano"
+      },
+      {
+        "role": "shift_actuation",
+        "position": "front",
+        "spec": "shimano_road_12_mech"
+      },
+      {
+        "role": "control_clamp",
+        "spec": "23.8"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "notes": "Claimed average weight from Shimano product specification sheet.",
+    "asOf": "2026-12-20",
+    "sourceUrl": "https://productinfo.shimano.com/en/product/ST-RX820-L",
+    "model": "GRX ST-RX820-L"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/shimano/cs-hg710-12-11-36t",
+    "name": "Shimano CS-HG710-12 Cassette (11-36T)",
+    "brand": "Shimano",
+    "sku": "CS-HG710-12",
+    "type": "cassette",
+    "tags": [
+      "road",
+      "gravel",
+      "12-speed"
+    ],
+    "specs": "12-speed, 11-36T (11-12-13-14-15-17-19-21-24-28-32-36), steel cogs, compatible with Shimano 11-speed road HG-11 and 12-speed road HG spline L2 freehub bodies",
+    "weightGrams": 391,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "freehub",
+        "spec": "HG-11"
+      },
+      {
+        "role": "chain_profile",
+        "spec": "shimano_hg_plus_12"
+      },
+      {
+        "role": "freehub",
+        "spec": "HG-L2"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "notes": "Fits both 11-speed road HG-11 and 12-speed road HG spline L2 freehub bodies; not compatible with 8/9/10-speed MTB HG bodies.",
+    "asOf": "2026-12-20",
+    "sourceUrl": "https://productinfo.shimano.com/en/product/CS-HG710-12",
+    "model": "CS-HG710-12",
+    "cassette": {
+      "speeds": 12,
+      "minTeeth": 11,
+      "maxTeeth": 36,
+      "cogs": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        17,
+        19,
+        21,
+        24,
+        28,
+        32,
+        36
+      ]
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/shimano/fd-rx820",
+    "name": "GRX FD-RX820 Front Derailleur",
+    "brand": "Shimano",
+    "sku": "FD-RX820",
+    "type": "front_derailleur",
+    "tags": [
+      "gravel",
+      "2x12",
+      "mechanical"
+    ],
+    "specs": "2x12 mechanical front derailleur, braze-on mount, down-swing, 47mm chainline (+2.5mm gravel), 17T capacity, 46-48T top chainring, toggle link with integrated cable tensioner",
+    "weightGrams": 96,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "shift_actuation",
+        "position": "front",
+        "spec": "shimano_road_12_mech"
+      },
+      {
+        "role": "chain_profile",
+        "spec": "shimano_hg_plus_12"
+      },
+      {
+        "role": "front_derailleur_mount",
+        "spec": "braze_on"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "notes": "Braze-on mount; requires clamp adapter on frames without a braze-on tab. Claimed average weight from Shimano specification table.",
+    "asOf": "2026-12-20",
+    "sourceUrl": "https://productinfo.shimano.com/en/product/FD-RX820",
+    "model": "GRX FD-RX820",
+    "frontDerailleur": {
+      "speeds": 12,
+      "maxChainringTeeth": 48,
+      "minTopChainringTeeth": 46,
+      "maxCapacityTeeth": 17,
+      "chainlineMm": 47
+    }
+  }
+}
