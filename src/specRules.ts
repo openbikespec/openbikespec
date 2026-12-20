@@ -7,7 +7,10 @@ import {
   MOUNT_KINDS,
   MOUNT_LOCATIONS,
   PART_TYPES,
+  getInterfaceRoleDefinition,
+  isAllowedInterfacePosition,
   isCanonicalInterfaceSpec,
+  isKnownInterfaceParam,
 } from './vocab.js';
 
 export { BAR_STYLES, INTERFACE_ROLES, MOUNT_KINDS, MOUNT_LOCATIONS, PART_TYPES } from './vocab.js';
@@ -152,8 +155,6 @@ function checkOutlierBound(
   }
 }
 
-const CANONICAL_SPINDLE_WIDTHS = new Set(['road', 'road_wide', 'mtb', 'mtb_wide']);
-
 function checkInterfaces(
   interfaces: unknown,
   basePath: string,
@@ -162,12 +163,32 @@ function checkInterfaces(
   if (!Array.isArray(interfaces)) {
     return;
   }
+  const seen = new Set<string>();
   interfaces.forEach((entry, index) => {
     if (!isRecord(entry)) {
       return;
     }
     const role = entry.role;
     const spec = entry.spec;
+    const position = entry.position;
+
+    if (typeof role === 'string' && typeof spec === 'string') {
+      const posKey = typeof position === 'string' ? position : '';
+      const dedupeKey = `${role}::${posKey}::${spec}`;
+      if (seen.has(dedupeKey)) {
+        warnings.push({
+          layer: 2,
+          path: `${basePath}/${index}`,
+          message: `Duplicate interface entry (${role}${posKey ? `, ${posKey}` : ''}, "${spec}").`,
+          code: 'DUPLICATE_INTERFACE',
+        });
+      } else {
+        seen.add(dedupeKey);
+      }
+    }
+
+    const roleDef = typeof role === 'string' ? getInterfaceRoleDefinition(role) : undefined;
+
     if (typeof role === 'string' && role.length > 0 && !INTERFACE_ROLES.has(role)) {
       warnings.push({
         layer: 2,
@@ -203,18 +224,54 @@ function checkInterfaces(
     }
 
     if (
-      role === 'crank_spindle' &&
-      isRecord(entry.params) &&
-      entry.params.spindleWidth !== undefined
+      roleDef &&
+      typeof role === 'string' &&
+      typeof position === 'string' &&
+      !isAllowedInterfacePosition(role, position)
     ) {
-      const spindleWidth = entry.params.spindleWidth;
-      if (typeof spindleWidth !== 'string' || !CANONICAL_SPINDLE_WIDTHS.has(spindleWidth)) {
-        warnings.push({
-          layer: 2,
-          path: `${basePath}/${index}/params/spindleWidth`,
-          message: `Non-canonical spindleWidth "${String(spindleWidth)}" for crank_spindle (expected road, road_wide, mtb, or mtb_wide).`,
-          code: 'NON_CANONICAL_INTERFACE_PARAM',
-        });
+      const allowedText = roleDef.positions?.length
+        ? `expected ${roleDef.positions.join(', ')}`
+        : 'role does not accept position';
+      warnings.push({
+        layer: 2,
+        path: `${basePath}/${index}/position`,
+        message: `Invalid position "${position}" for interface role "${role}" (${allowedText}).`,
+        code: 'INVALID_INTERFACE_POSITION',
+      });
+    }
+
+    if (roleDef && typeof role === 'string' && isRecord(entry.params)) {
+      for (const [paramKey, paramValue] of Object.entries(entry.params)) {
+        if (!isKnownInterfaceParam(role, paramKey)) {
+          warnings.push({
+            layer: 2,
+            path: `${basePath}/${index}/params/${paramKey}`,
+            message: `Unrecognized param "${paramKey}" for interface role "${role}".`,
+            code: 'UNKNOWN_INTERFACE_PARAM',
+          });
+          continue;
+        }
+        const expectedType = roleDef.paramTypes?.[paramKey];
+        if (!expectedType) {
+          continue;
+        }
+        if (Array.isArray(expectedType)) {
+          if (typeof paramValue !== 'string' || !expectedType.includes(paramValue)) {
+            warnings.push({
+              layer: 2,
+              path: `${basePath}/${index}/params/${paramKey}`,
+              message: `Non-canonical ${paramKey} "${String(paramValue)}" for ${role} (expected ${expectedType.join(', ')}).`,
+              code: 'NON_CANONICAL_INTERFACE_PARAM',
+            });
+          }
+        } else if (typeof paramValue !== expectedType) {
+          warnings.push({
+            layer: 2,
+            path: `${basePath}/${index}/params/${paramKey}`,
+            message: `Invalid type for ${role}.params.${paramKey} (expected ${expectedType}, got ${typeof paramValue}).`,
+            code: 'NON_CANONICAL_INTERFACE_PARAM',
+          });
+        }
       }
     }
   });
@@ -253,6 +310,26 @@ function checkClearances(
         path: `${basePath}/${index}`,
         message: `withFendersMm (${withFenders}) must be <= maxTireWidthMm (${maxWidth}).`,
         code: 'INVALID_FENDER_CLEARANCE',
+      });
+    }
+    const withFd = clearance.withFrontDerailleurMm;
+    if (withFd !== undefined && clearance.position === 'front') {
+      errors.push({
+        layer: 2,
+        path: `${basePath}/${index}/withFrontDerailleurMm`,
+        message: 'withFrontDerailleurMm is valid on rear clearances only.',
+        code: 'INVALID_FD_CLEARANCE',
+      });
+    } else if (
+      typeof maxWidth === 'number' &&
+      typeof withFd === 'number' &&
+      withFd > maxWidth
+    ) {
+      errors.push({
+        layer: 2,
+        path: `${basePath}/${index}`,
+        message: `withFrontDerailleurMm (${withFd}) must be <= maxTireWidthMm (${maxWidth}).`,
+        code: 'INVALID_FD_CLEARANCE',
       });
     }
   });
@@ -576,6 +653,27 @@ function validateFrameEntity(
   }
 
   checkClearances(frame.clearances, `${basePath}/clearances`, errors);
+  if (isRecord(frame.drivetrain) && frame.drivetrain.frontDerailleurCompatible === false) {
+    if (frame.drivetrain.maxChainring2xTeeth !== undefined) {
+      errors.push({
+        layer: 2,
+        path: `${basePath}/drivetrain/maxChainring2xTeeth`,
+        message: 'maxChainring2xTeeth cannot be set when frontDerailleurCompatible is false.',
+        code: 'INVALID_FRAME_DRIVETRAIN',
+      });
+    }
+    if (
+      Array.isArray(frame.interfaces) &&
+      frame.interfaces.some((entry) => isRecord(entry) && entry.role === 'front_derailleur_mount')
+    ) {
+      errors.push({
+        layer: 2,
+        path: `${basePath}/interfaces`,
+        message: 'front_derailleur_mount cannot be set when frontDerailleurCompatible is false.',
+        code: 'INVALID_FRAME_DRIVETRAIN',
+      });
+    }
+  }
   checkMounts(frame.mounts, `${basePath}/mounts`, warnings);
   checkInterfaces(frame.interfaces, `${basePath}/interfaces`, warnings);
   checkFrameForkProperties(frame, basePath, warnings);

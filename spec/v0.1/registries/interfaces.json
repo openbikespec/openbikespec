@@ -15,6 +15,13 @@
         "maxTireWidthMm",
         "maxTirePressureBar"
       ],
+      "paramTypes": {
+        "internalWidthMm": "number",
+        "hookless": "boolean",
+        "minTireWidthMm": "number",
+        "maxTireWidthMm": "number",
+        "maxTirePressureBar": "number"
+      },
       "standards": [
         { "name": "ISO 5775-1 / ISO 5775-2 (ETRTO)", "url": "https://www.etrto.org/" }
       ]
@@ -83,7 +90,9 @@
         "PF30-68",
         "PF30-73",
         "BB30-68",
-        "BB30-73"
+        "BB30-73",
+        "BBright-79",
+        "T47A-79"
       ],
       "exampleSpecs": [
         "BSA-68",
@@ -95,9 +104,14 @@
         "PF30-68"
       ],
       "optionalParams": ["shellWidthMm", "shellIdMm"],
+      "paramTypes": {
+        "shellWidthMm": "number",
+        "shellIdMm": "number"
+      },
       "standards": [
         { "name": "ISO 6696 (BSA shell threads)" },
-        { "name": "T47 (M47x1)" }
+        { "name": "T47 (M47x1)" },
+        { "name": "Cervélo BBright (PF46-79) / T47A (M47x1 asymmetric 79mm)" }
       ]
     },
     {
@@ -107,6 +121,9 @@
       "canonicalSpecs": ["HTII-24", "DUB-28.99", "30mm", "JIS-square"],
       "exampleSpecs": ["HTII-24", "DUB-28.99", "30mm", "JIS-square"],
       "optionalParams": ["spindleWidth"],
+      "paramTypes": {
+        "spindleWidth": ["road", "road_wide", "mtb", "mtb_wide"]
+      },
       "standards": [
         { "name": "Shimano Hollowtech II" },
         { "name": "SRAM DUB" }
@@ -129,6 +146,9 @@
       ],
       "exampleSpecs": ["12x100", "12x142", "15x110", "12x148", "QR-100", "QR-135"],
       "optionalParams": ["threadPitchMm"],
+      "paramTypes": {
+        "threadPitchMm": "number"
+      },
       "standards": [
         { "name": "Shimano E-Thru" },
         { "name": "Syntace X-12" },
@@ -144,6 +164,10 @@
       "canonicalSpecs": ["flat_mount", "post_mount", "IS"],
       "exampleSpecs": ["flat_mount", "post_mount", "IS"],
       "optionalParams": ["nativeRotorMm", "maxRotorMm"],
+      "paramTypes": {
+        "nativeRotorMm": "number",
+        "maxRotorMm": "number"
+      },
       "standards": [
         { "name": "Shimano Flat Mount" },
         { "name": "Post Mount (74mm)" },
@@ -153,10 +177,14 @@
     {
       "role": "rotor_mount",
       "matingPair": "Hub <-> Disc brake rotor",
+      "positions": ["front", "rear"],
       "description": "Disc brake rotor attachment interface.",
       "canonicalSpecs": ["centerlock", "6-bolt"],
       "exampleSpecs": ["centerlock", "6-bolt"],
       "optionalParams": ["lockringType"],
+      "paramTypes": {
+        "lockringType": "string"
+      },
       "standards": [
         { "name": "Shimano Center Lock" },
         { "name": "6-bolt (44mm BCD)" }
@@ -192,7 +220,13 @@
       "description": "Nominal seatpost diameter in millimeters.",
       "canonicalSpecs": ["27.2", "30.9", "31.6"],
       "exampleSpecs": ["27.2", "30.9", "31.6"],
-      "optionalParams": ["diameterMm", "maxInsertionMm", "dropperRouting"],
+      "optionalParams": ["diameterMm", "minInsertionMm", "maxInsertionMm", "dropperRouting"],
+      "paramTypes": {
+        "diameterMm": "number",
+        "minInsertionMm": "number",
+        "maxInsertionMm": "number",
+        "dropperRouting": ["internal", "external", "wireless"]
+      },
       "standards": [
         { "name": "Nominal seatpost OD / seat tube ID convention" }
       ]
@@ -204,6 +238,10 @@
       "canonicalSpecs": ["25.4", "26.0", "31.8", "35.0"],
       "exampleSpecs": ["31.8", "35.0", "25.4"],
       "optionalParams": ["clampWidthMm", "maxClampWidthMm"],
+      "paramTypes": {
+        "clampWidthMm": "number",
+        "maxClampWidthMm": "number"
+      },
       "standards": [
         { "name": "Nominal handlebar clamp OD convention (ISO 4210-5)" }
       ]
@@ -215,6 +253,12 @@
       "specPattern": "^\\d{3}(\\.\\d)?x\\d{2}(\\.\\d)?(-trunnion)?$",
       "exampleSpecs": ["210x50", "210x55", "230x60", "185x55-trunnion", "190x45"],
       "optionalParams": ["eyeToEyeMm", "strokeMm", "upperHardwareMm", "lowerHardwareMm"],
+      "paramTypes": {
+        "eyeToEyeMm": "number",
+        "strokeMm": "number",
+        "upperHardwareMm": "string",
+        "lowerHardwareMm": "string"
+      },
       "standards": [
         { "name": "Metric rear shock eye-to-eye x stroke sizing" }
       ]
@@ -222,6 +266,7 @@
     {
       "role": "spoke_holes",
       "matingPair": "Rim drilling <-> Hub flange drilling",
+      "positions": ["front", "rear"],
       "description": "Spoke hole count for matching rims and hubs.",
       "canonicalSpecs": ["20", "24", "28", "32", "36"],
       "exampleSpecs": ["28", "32", "36"],
@@ -232,6 +277,7 @@
     {
       "role": "brake_actuation",
       "matingPair": "Brake lever <-> Brake caliper",
+      "positions": ["front", "rear"],
       "description": "Brake actuation fluid or cable-pull standard shared by mating brake levers and calipers.",
       "canonicalSpecs": [
         "hydraulic_mineral_shimano",
@@ -256,10 +302,12 @@
     {
       "role": "shift_actuation",
       "matingPair": "Shifter <-> Rear derailleur",
+      "positions": ["front", "rear"],
       "description": "Shifter-to-derailleur mechanical cable pull ratio or wireless protocol standard.",
       "canonicalSpecs": [
         "shimano_mtb_12_mech",
         "shimano_road_12_mech",
+        "shimano_di2_12",
         "sram_t_type_mech",
         "sram_axs",
         "microshift_advent_x"
@@ -267,12 +315,14 @@
       "exampleSpecs": [
         "shimano_mtb_12_mech",
         "shimano_road_12_mech",
+        "shimano_di2_12",
         "sram_t_type_mech",
         "sram_axs",
         "microshift_advent_x"
       ],
       "standards": [
         { "name": "Shimano 12-speed MTB / Road-GRX mechanical actuation" },
+        { "name": "Shimano 12-speed wireless/EW-SD300 Di2 (105 R7170, Ultegra R8170, Dura-Ace R9270, GRX RX825)" },
         { "name": "SRAM T-Type mechanical / AXS wireless protocol" },
         { "name": "microSHIFT ADVENT X 10-speed actuation" }
       ]

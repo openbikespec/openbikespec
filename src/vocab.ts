@@ -11,7 +11,7 @@ import type {
 } from './types.js';
 
 export const BAR_STYLE_REGISTRY: BarStyleRegistry = barStylesJson;
-export const INTERFACE_REGISTRY: InterfaceRegistry = interfacesJson;
+export const INTERFACE_REGISTRY: InterfaceRegistry = interfacesJson as unknown as InterfaceRegistry;
 export const MOUNT_REGISTRY: MountRegistry = mountsJson;
 export const PART_TYPE_REGISTRY: PartTypeRegistry = partTypesJson;
 
@@ -21,6 +21,8 @@ const interfaceRolesByKey = new Map<string, InterfaceRoleDefinition>(
 
 const canonicalSpecsByRole = new Map<string, ReadonlySet<string>>();
 const specPatternByRole = new Map<string, RegExp>();
+const allowedPositionsByRole = new Map<string, ReadonlySet<string>>();
+const optionalParamsByRole = new Map<string, ReadonlySet<string>>();
 
 for (const entry of INTERFACE_REGISTRY.roles) {
   if (entry.canonicalSpecs && entry.canonicalSpecs.length > 0) {
@@ -28,6 +30,12 @@ for (const entry of INTERFACE_REGISTRY.roles) {
   }
   if (entry.specPattern) {
     specPatternByRole.set(entry.role, new RegExp(entry.specPattern));
+  }
+  if (entry.positions && entry.positions.length > 0) {
+    allowedPositionsByRole.set(entry.role, new Set(entry.positions));
+  }
+  if (entry.optionalParams && entry.optionalParams.length > 0) {
+    optionalParamsByRole.set(entry.role, new Set(entry.optionalParams));
   }
 }
 
@@ -39,6 +47,22 @@ export const PART_TYPES: ReadonlySet<string> = new Set(PART_TYPE_REGISTRY.types)
 
 export function getInterfaceRoleDefinition(role: string): InterfaceRoleDefinition | undefined {
   return interfaceRolesByKey.get(role);
+}
+
+export function isAllowedInterfacePosition(role: string, position: string): boolean {
+  if (!interfaceRolesByKey.has(role)) {
+    return true;
+  }
+  const allowed = allowedPositionsByRole.get(role);
+  return allowed ? allowed.has(position) : false;
+}
+
+export function isKnownInterfaceParam(role: string, paramKey: string): boolean {
+  if (!interfaceRolesByKey.has(role)) {
+    return true;
+  }
+  const allowed = optionalParamsByRole.get(role);
+  return allowed ? allowed.has(paramKey) : false;
 }
 
 /**

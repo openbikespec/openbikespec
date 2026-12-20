@@ -38,6 +38,13 @@ export interface Clearance {
   position: 'front' | 'rear';
   maxTireWidthMm: number;
   withFendersMm?: number;
+  withFrontDerailleurMm?: number;
+}
+
+export interface FrameDrivetrainLimits {
+  frontDerailleurCompatible?: boolean;
+  maxChainring1xTeeth?: number;
+  maxChainring2xTeeth?: number;
 }
 
 export type DropperRouting = 'internal' | 'external' | 'wireless';
@@ -288,6 +295,7 @@ export interface Frame {
   /** @experimental Experimental in openbikespec/v0.1. Optional 2D visual shape profile in BB-origin mm. */
   profile?: FrameProfile;
   clearances?: Clearance[];
+  drivetrain?: FrameDrivetrainLimits;
   mounts?: Mount[];
   interfaces?: Interface[];
   provenance?: Provenance;
@@ -419,6 +427,7 @@ export interface InterfaceRoleDefinition {
   specPattern?: string;
   exampleSpecs: string[];
   optionalParams?: string[];
+  paramTypes?: Record<string, 'number' | 'string' | 'boolean' | readonly string[]>;
   standards: StandardReference[];
 }
 

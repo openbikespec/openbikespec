@@ -2,6 +2,8 @@
   "bad-country-code.part.json": "PATTERN",
   "bad-date.frame.json": "PATTERN",
   "bad-derailleur-capacity.part.json": "INVALID_DERAILLEUR_DIMENSIONS",
+  "bad-fd-clearance.frame.json": "INVALID_FD_CLEARANCE",
+  "bad-frame-drivetrain.frame.json": "INVALID_FRAME_DRIVETRAIN",
   "bad-profile-stations.frame.json": "INVALID_PROFILE_STATIONS",
   "duplicate-bundle-part.bundle.json": "DUPLICATE_BUNDLE_PART_ID",
   "empty-bundle-items.bundle.json": "MINITEMS",

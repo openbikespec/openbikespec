@@ -1,0 +1,11 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "frame",
+  "frame": {
+    "name": "Invalid Frame Drivetrain Limits",
+    "drivetrain": {
+      "frontDerailleurCompatible": false,
+      "maxChainring2xTeeth": 48
+    }
+  }
+}

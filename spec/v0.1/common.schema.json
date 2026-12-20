@@ -95,7 +95,17 @@
         "bsdMm": { "type": "integer", "exclusiveMinimum": 0 },
         "position": { "type": "string", "enum": ["front", "rear"] },
         "maxTireWidthMm": { "type": "number", "exclusiveMinimum": 0 },
-        "withFendersMm": { "type": "number", "exclusiveMinimum": 0 }
+        "withFendersMm": { "type": "number", "exclusiveMinimum": 0 },
+        "withFrontDerailleurMm": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "FrameDrivetrainLimits": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "frontDerailleurCompatible": { "type": "boolean" },
+        "maxChainring1xTeeth": { "type": "integer", "minimum": 1 },
+        "maxChainring2xTeeth": { "type": "integer", "minimum": 1 }
       }
     },
     "Fork": {
@@ -522,6 +532,7 @@
           "type": "array",
           "items": { "$ref": "#/$defs/Clearance" }
         },
+        "drivetrain": { "$ref": "#/$defs/FrameDrivetrainLimits" },
         "mounts": {
           "type": "array",
           "items": { "$ref": "#/$defs/Mount" }

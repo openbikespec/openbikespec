@@ -1044,4 +1044,99 @@ describe('OpenBikeSpec registries, validator, and catalog hygiene', () => {
     expect(badTireBsd.valid).toBe(false);
     expect(badTireBsd.errors.map((e) => e.code)).toContain('INVALID_TIRE_BSD');
   });
+
+  it('validates withFrontDerailleurMm, Frame.drivetrain, strict interface metadata, and new tokens', () => {
+    expect(isCanonicalInterfaceSpec('bottom_bracket', 'BBright-79')).toBe(true);
+    expect(isCanonicalInterfaceSpec('bottom_bracket', 'T47A-79')).toBe(true);
+    expect(isCanonicalInterfaceSpec('shift_actuation', 'shimano_di2_12')).toBe(true);
+
+    const frontFdClearance = validateDocument({
+      specVersion: SPEC_VERSION,
+      kind: 'part',
+      part: {
+        name: 'Front Fork With Bad FD Clearance',
+        type: 'fork',
+        clearances: [
+          { bsdMm: 622, position: 'front', maxTireWidthMm: 50, withFrontDerailleurMm: 45 },
+        ],
+      },
+    });
+    expect(frontFdClearance.valid).toBe(false);
+    expect(frontFdClearance.errors.map((e) => e.code)).toContain('INVALID_FD_CLEARANCE');
+
+    const rearFdClearanceTooWide = validateDocument({
+      specVersion: SPEC_VERSION,
+      kind: 'frame',
+      frame: {
+        name: 'Frame With Bad FD Clearance',
+        clearances: [
+          { bsdMm: 622, position: 'rear', maxTireWidthMm: 45, withFrontDerailleurMm: 48 },
+        ],
+      },
+    });
+    expect(rearFdClearanceTooWide.valid).toBe(false);
+    expect(rearFdClearanceTooWide.errors.map((e) => e.code)).toContain('INVALID_FD_CLEARANCE');
+
+    const validFdClearance = validateDocument({
+      specVersion: SPEC_VERSION,
+      kind: 'frame',
+      frame: {
+        name: 'Frame With Valid FD Clearance',
+        clearances: [
+          { bsdMm: 622, position: 'rear', maxTireWidthMm: 50, withFrontDerailleurMm: 45 },
+        ],
+        drivetrain: {
+          frontDerailleurCompatible: true,
+          maxChainring1xTeeth: 46,
+          maxChainring2xTeeth: 52,
+        },
+      },
+    });
+    expect(validFdClearance.valid).toBe(true);
+    expect(validFdClearance.warnings).toEqual([]);
+
+    const conflictDrivetrainMount = validateDocument({
+      specVersion: SPEC_VERSION,
+      kind: 'frame',
+      frame: {
+        name: '1x Frame With FD Mount',
+        drivetrain: { frontDerailleurCompatible: false, maxChainring1xTeeth: 36 },
+        interfaces: [{ role: 'front_derailleur_mount', spec: 'braze_on' }],
+      },
+    });
+    expect(conflictDrivetrainMount.valid).toBe(false);
+    expect(conflictDrivetrainMount.errors.map((e) => e.code)).toContain('INVALID_FRAME_DRIVETRAIN');
+
+    const conflictDrivetrain2x = validateDocument({
+      specVersion: SPEC_VERSION,
+      kind: 'frame',
+      frame: {
+        name: '1x Frame With 2x Limit',
+        drivetrain: { frontDerailleurCompatible: false, maxChainring2xTeeth: 48 },
+      },
+    });
+    expect(conflictDrivetrain2x.valid).toBe(false);
+    expect(conflictDrivetrain2x.errors.map((e) => e.code)).toContain('INVALID_FRAME_DRIVETRAIN');
+
+    const strictInterfaceWarnings = validateDocument({
+      specVersion: SPEC_VERSION,
+      kind: 'part',
+      part: {
+        name: 'Part With Strict Interface Issues',
+        type: 'wheelset',
+        interfaces: [
+          { role: 'wheel_bsd', position: 'upper', spec: '622', params: { hookless: 'yes', bogusParam: 1 } },
+          { role: 'wheel_bsd', position: 'front', spec: '622' },
+          { role: 'wheel_bsd', position: 'front', spec: '622' },
+          { role: 'freehub', position: 'rear', spec: 'XDR' },
+        ],
+      },
+    });
+    expect(strictInterfaceWarnings.valid).toBe(true);
+    const codes = strictInterfaceWarnings.warnings.map((w) => w.code);
+    expect(codes).toContain('INVALID_INTERFACE_POSITION');
+    expect(codes).toContain('NON_CANONICAL_INTERFACE_PARAM');
+    expect(codes).toContain('UNKNOWN_INTERFACE_PARAM');
+    expect(codes).toContain('DUPLICATE_INTERFACE');
+  });
 });
