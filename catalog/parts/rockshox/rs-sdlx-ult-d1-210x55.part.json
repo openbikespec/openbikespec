@@ -1,0 +1,38 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/rockshox/rs-sdlx-ult-d1-210x55",
+    "name": "RockShox Super Deluxe Ultimate RC2T (210x55mm)",
+    "type": "rear_shock",
+    "tags": [
+      "mtb",
+      "suspension",
+      "air-shock",
+      "trail",
+      "all-mountain"
+    ],
+    "brand": "RockShox",
+    "model": "Super Deluxe Ultimate RC2T",
+    "sku": "RS-SDLX-ULT-D1",
+    "specs": "210mm eye-to-eye x 55mm stroke, standard eyelets, RC2T damper (HSC, LSC, 2-pos Open/Firm), LinearXL air spring",
+    "weightGrams": 530,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "rear_shock",
+        "spec": "210x55",
+        "params": {
+          "eyeToEyeMm": 210,
+          "strokeMm": 55
+        }
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.sram.com/en/rockshox/models/rs-sdlx-ult-d1",
+    "asOf": "2026-12-20",
+    "notes": "Claimed weight for 210x55mm with no mounting hardware installed."
+  }
+}

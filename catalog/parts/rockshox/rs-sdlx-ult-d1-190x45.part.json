@@ -1,0 +1,36 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/rockshox/rs-sdlx-ult-d1-190x45",
+    "name": "RockShox Super Deluxe Ultimate RC2T (190x45mm)",
+    "type": "rear_shock",
+    "tags": [
+      "mtb",
+      "suspension",
+      "air-shock",
+      "trail"
+    ],
+    "brand": "RockShox",
+    "model": "Super Deluxe Ultimate RC2T",
+    "sku": "RS-SDLX-ULT-D1",
+    "specs": "190mm eye-to-eye x 45mm stroke, standard eyelets, RC2T damper (HSC, LSC, 2-pos Open/Firm), LinearXL air spring",
+    "weightGrams": null,
+    "interfaces": [
+      {
+        "role": "rear_shock",
+        "spec": "190x45",
+        "params": {
+          "eyeToEyeMm": 190,
+          "strokeMm": 45
+        }
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.sram.com/en/rockshox/models/rs-sdlx-ult-d1",
+    "asOf": "2026-12-20",
+    "notes": "Weight omitted because SRAM publishes claimed weight for the 210x55mm configuration only."
+  }
+}

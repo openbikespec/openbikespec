@@ -1,0 +1,36 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/fox/float-factory-190x45",
+    "name": "FOX FLOAT Factory Rear Shock (190x45mm)",
+    "type": "rear_shock",
+    "tags": [
+      "mtb",
+      "suspension",
+      "air-shock",
+      "trail"
+    ],
+    "brand": "FOX",
+    "model": "FLOAT Factory",
+    "specs": "190mm eye-to-eye x 45mm stroke, standard eyelets, 2-position Open/Firm adjuster, EVOL LV air spring, Kashima Coat",
+    "weightGrams": 310,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "rear_shock",
+        "spec": "190x45",
+        "params": {
+          "eyeToEyeMm": 190,
+          "strokeMm": 45
+        }
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://ridefox.com/products/fox-float-factory-mtb-air-shock-for-trail-bikes",
+    "asOf": "2026-12-20",
+    "notes": "Claimed weight for 190x45mm with Igus bushings installed, no mounting hardware."
+  }
+}

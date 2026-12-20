@@ -1,0 +1,36 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/fox/float-x-factory-210x50",
+    "name": "FOX FLOAT X Factory Rear Shock (210x50mm)",
+    "type": "rear_shock",
+    "tags": [
+      "mtb",
+      "suspension",
+      "air-shock",
+      "trail",
+      "all-mountain"
+    ],
+    "brand": "FOX",
+    "model": "FLOAT X Factory",
+    "specs": "210mm eye-to-eye x 50mm stroke, standard eyelets, 2-position Open/Firm lever, 11-click LSC, 16-click LSR, EVOL LV air sleeve, Kashima Coat",
+    "weightGrams": null,
+    "interfaces": [
+      {
+        "role": "rear_shock",
+        "spec": "210x50",
+        "params": {
+          "eyeToEyeMm": 210,
+          "strokeMm": 50
+        }
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.ridefox.com/products/fox-float-x-factory-mtb-air-shock",
+    "asOf": "2026-12-20",
+    "notes": "Weight omitted because FOX publishes a generic Starting Weight (459g) without tying it to 210x50mm."
+  }
+}
