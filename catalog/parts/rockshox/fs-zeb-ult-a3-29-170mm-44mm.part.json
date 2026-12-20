@@ -1,0 +1,69 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/rockshox/fs-zeb-ult-a3-29-170mm-44mm",
+    "name": "RockShox ZEB Ultimate 29\" (170mm, 44mm Offset)",
+    "type": "fork",
+    "tags": [
+      "mtb",
+      "suspension",
+      "enduro",
+      "29er"
+    ],
+    "brand": "RockShox",
+    "sku": "FS-ZEB-ULT-A3",
+    "specs": "29 in, 170mm travel, 586mm A-C, 44mm offset, 38mm aluminum stanchions, Charger 3.1 RC2 w/ ButterCups, DebonAir+ w/ ButterCups, 1.5 in tapered steerer, 15x110mm Boost, post mount (200-220mm)",
+    "weightGrams": null,
+    "fork": {
+      "offsetMm": 44,
+      "axleToCrownMm": 586,
+      "travelMm": 170
+    },
+    "clearances": [
+      {
+        "bsdMm": 622,
+        "position": "front",
+        "maxTireWidthMm": 81
+      }
+    ],
+    "mounts": [
+      {
+        "location": "fork_crown",
+        "kind": "fender",
+        "note": "Bolt-on short fender compatible"
+      }
+    ],
+    "interfaces": [
+      {
+        "role": "axle",
+        "position": "front",
+        "spec": "15x110"
+      },
+      {
+        "role": "steerer",
+        "spec": "28.6_threadless"
+      },
+      {
+        "role": "crown_race",
+        "spec": "40"
+      },
+      {
+        "role": "brake_mount",
+        "position": "front",
+        "spec": "post_mount",
+        "params": {
+          "nativeRotorMm": 200,
+          "maxRotorMm": 220
+        }
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.sram.com/en/rockshox/models/fs-zeb-ult-a3",
+    "asOf": "2026-12-20",
+    "notes": "Axle-to-crown (586 mm) and max tire width (81 mm) from SRAM Front Suspension Specifications PDF. Weight set to null because SRAM publishes claimed weight (2341 g) only for the 190mm travel variant.",
+    "model": "ZEB Ultimate"
+  }
+}

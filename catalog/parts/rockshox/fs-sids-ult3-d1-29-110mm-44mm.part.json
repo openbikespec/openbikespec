@@ -1,0 +1,70 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/rockshox/fs-sids-ult3-d1-29-110mm-44mm",
+    "name": "RockShox SID SL Ultimate 3P 29\" (110mm, 44mm Offset)",
+    "type": "fork",
+    "tags": [
+      "mtb",
+      "suspension",
+      "xc",
+      "29er"
+    ],
+    "brand": "RockShox",
+    "sku": "FS-SIDS-ULT3-D1",
+    "specs": "29 in, 110mm travel, 521mm A-C, 44mm offset, 32mm straight-wall aluminum stanchions, Charger Race Day 2 3P damper, DebonAir spring, 1.5 in tapered steerer, 15x110mm Boost, post mount (160-200mm)",
+    "weightGrams": 1352,
+    "weightSource": "claimed",
+    "fork": {
+      "offsetMm": 44,
+      "axleToCrownMm": 521,
+      "travelMm": 110
+    },
+    "clearances": [
+      {
+        "bsdMm": 622,
+        "position": "front",
+        "maxTireWidthMm": 60
+      }
+    ],
+    "mounts": [
+      {
+        "location": "fork_crown",
+        "kind": "fender",
+        "note": "Bolt-on short fender compatible"
+      }
+    ],
+    "interfaces": [
+      {
+        "role": "axle",
+        "position": "front",
+        "spec": "15x110"
+      },
+      {
+        "role": "steerer",
+        "spec": "28.6_threadless"
+      },
+      {
+        "role": "crown_race",
+        "spec": "40"
+      },
+      {
+        "role": "brake_mount",
+        "position": "front",
+        "spec": "post_mount",
+        "params": {
+          "nativeRotorMm": 160,
+          "maxRotorMm": 200
+        }
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.sram.com/en/rockshox/models/fs-sids-ult3-d1",
+    "asOf": "2026-12-20",
+    "notes": "Claimed weight for 110mm travel crown-adjust configuration with Maxle Stealth. Axle-to-crown (521 mm) and max tire width (60 mm) from SRAM Front Suspension Specifications PDF.",
+    "model": "SID SL Ultimate 3P"
+  }
+}

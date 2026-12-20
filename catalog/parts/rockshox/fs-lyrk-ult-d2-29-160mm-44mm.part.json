@@ -1,0 +1,70 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/rockshox/fs-lyrk-ult-d2-29-160mm-44mm",
+    "name": "RockShox Lyrik Ultimate 29\" (160mm, 44mm Offset)",
+    "type": "fork",
+    "tags": [
+      "mtb",
+      "suspension",
+      "enduro",
+      "29er"
+    ],
+    "brand": "RockShox",
+    "sku": "FS-LYRK-ULT-D2",
+    "specs": "29 in, 160mm travel, 571mm A-C, 44mm offset, 35mm tapered-wall aluminum stanchions, Charger 3.1 RC2 w/ ButterCups, DebonAir+ w/ ButterCups, 1.5 in tapered steerer, 15x110mm Boost, post mount (180-220mm)",
+    "weightGrams": 2028,
+    "weightSource": "claimed",
+    "fork": {
+      "offsetMm": 44,
+      "axleToCrownMm": 571,
+      "travelMm": 160
+    },
+    "clearances": [
+      {
+        "bsdMm": 622,
+        "position": "front",
+        "maxTireWidthMm": 81
+      }
+    ],
+    "mounts": [
+      {
+        "location": "fork_crown",
+        "kind": "fender",
+        "note": "Bolt-on short fender compatible"
+      }
+    ],
+    "interfaces": [
+      {
+        "role": "axle",
+        "position": "front",
+        "spec": "15x110"
+      },
+      {
+        "role": "steerer",
+        "spec": "28.6_threadless"
+      },
+      {
+        "role": "crown_race",
+        "spec": "40"
+      },
+      {
+        "role": "brake_mount",
+        "position": "front",
+        "spec": "post_mount",
+        "params": {
+          "nativeRotorMm": 180,
+          "maxRotorMm": 220
+        }
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.sram.com/en/rockshox/models/fs-lyrk-ult-d2",
+    "asOf": "2026-12-20",
+    "notes": "Claimed weight based on 29 in, 160mm travel, 1.5 in tapered steerer, Maxle Stealth, and ButterCups. Axle-to-crown (571 mm) and max tire width (81 mm) from SRAM Front Suspension Specifications PDF.",
+    "model": "Lyrik Ultimate"
+  }
+}
