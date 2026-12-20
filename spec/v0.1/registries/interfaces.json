@@ -199,6 +199,27 @@
       "standards": [
         { "name": "Nominal handlebar clamp OD convention (ISO 4210-5)" }
       ]
+    },
+    {
+      "role": "rear_shock",
+      "matingPair": "Full-suspension frame linkage <-> Rear shock",
+      "description": "Metric rear shock eye-to-eye by stroke length in millimeters, with optional -trunnion suffix for trunnion upper mounts.",
+      "specPattern": "^\\d{3}(\\.\\d)?x\\d{2}(\\.\\d)?(-trunnion)?$",
+      "exampleSpecs": ["210x50", "210x55", "230x60", "185x55-trunnion", "190x45"],
+      "optionalParams": ["eyeToEyeMm", "strokeMm", "upperHardwareMm", "lowerHardwareMm"],
+      "standards": [
+        { "name": "Metric rear shock eye-to-eye x stroke sizing" }
+      ]
+    },
+    {
+      "role": "spoke_holes",
+      "matingPair": "Rim drilling <-> Hub flange drilling",
+      "description": "Spoke hole count for matching rims and hubs.",
+      "canonicalSpecs": ["20", "24", "28", "32", "36"],
+      "exampleSpecs": ["28", "32", "36"],
+      "standards": [
+        { "name": "Standard rim and hub spoke hole count convention" }
+      ]
     }
   ]
 }

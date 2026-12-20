@@ -2,6 +2,7 @@
   "specVersion": "openbikespec/v0.1",
   "types": [
     "fork",
+    "rear_shock",
     "headset",
     "stem",
     "handlebar",

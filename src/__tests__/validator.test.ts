@@ -62,6 +62,13 @@ describe('OpenBikeSpec registries, validator, and catalog hygiene', () => {
     expect(INTERFACE_ROLES.has('handlebar_clamp')).toBe(true);
     expect(isCanonicalInterfaceSpec('handlebar_clamp', '35.0')).toBe(true);
     expect(isCanonicalInterfaceSpec('handlebar_clamp', '35mm')).toBe(false);
+    expect(INTERFACE_ROLES.has('rear_shock')).toBe(true);
+    expect(isCanonicalInterfaceSpec('rear_shock', '210x50')).toBe(true);
+    expect(isCanonicalInterfaceSpec('rear_shock', '185x55-trunnion')).toBe(true);
+    expect(isCanonicalInterfaceSpec('rear_shock', '210x50mm')).toBe(false);
+    expect(INTERFACE_ROLES.has('spoke_holes')).toBe(true);
+    expect(isCanonicalInterfaceSpec('spoke_holes', '32')).toBe(true);
+    expect(isCanonicalInterfaceSpec('spoke_holes', '32h')).toBe(false);
 
     expect(MOUNT_LOCATIONS.has('down_tube')).toBe(true);
     expect(MOUNT_LOCATIONS.has('down_tube_underside')).toBe(true);
@@ -69,6 +76,7 @@ describe('OpenBikeSpec registries, validator, and catalog hygiene', () => {
     expect(MOUNT_KINDS.has('dynamo_routing')).toBe(false);
     expect(PART_TYPES.has('shift_brake_lever')).toBe(true);
     expect(PART_TYPES.has('fork')).toBe(true);
+    expect(PART_TYPES.has('rear_shock')).toBe(true);
     expect(PART_TYPES.has('brake')).toBe(true);
     expect(PART_TYPES.has('dropper_lever')).toBe(true);
     expect(PART_TYPES.has('grip')).toBe(true);
