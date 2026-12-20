@@ -1,13 +1,16 @@
+import barStylesJson from '../spec/v0.1/registries/bar-styles.json' with { type: 'json' };
 import interfacesJson from '../spec/v0.1/registries/interfaces.json' with { type: 'json' };
 import mountsJson from '../spec/v0.1/registries/mounts.json' with { type: 'json' };
 import partTypesJson from '../spec/v0.1/registries/part-types.json' with { type: 'json' };
 import type {
+  BarStyleRegistry,
   InterfaceRegistry,
   InterfaceRoleDefinition,
   MountRegistry,
   PartTypeRegistry,
 } from './types.js';
 
+export const BAR_STYLE_REGISTRY: BarStyleRegistry = barStylesJson;
 export const INTERFACE_REGISTRY: InterfaceRegistry = interfacesJson;
 export const MOUNT_REGISTRY: MountRegistry = mountsJson;
 export const PART_TYPE_REGISTRY: PartTypeRegistry = partTypesJson;
@@ -28,6 +31,7 @@ for (const entry of INTERFACE_REGISTRY.roles) {
   }
 }
 
+export const BAR_STYLES: ReadonlySet<string> = new Set(BAR_STYLE_REGISTRY.styles);
 export const INTERFACE_ROLES: ReadonlySet<string> = new Set(interfaceRolesByKey.keys());
 export const MOUNT_LOCATIONS: ReadonlySet<string> = new Set(MOUNT_REGISTRY.locations);
 export const MOUNT_KINDS: ReadonlySet<string> = new Set(MOUNT_REGISTRY.kinds);

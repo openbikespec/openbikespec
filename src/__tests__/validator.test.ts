@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterEach, describe, expect, it } from 'vitest';
 import {
+  BAR_STYLES,
   INTERFACE_REGISTRY,
   INTERFACE_ROLES,
   MOUNT_KINDS,
@@ -69,6 +70,23 @@ describe('OpenBikeSpec registries, validator, and catalog hygiene', () => {
     expect(INTERFACE_ROLES.has('spoke_holes')).toBe(true);
     expect(isCanonicalInterfaceSpec('spoke_holes', '32')).toBe(true);
     expect(isCanonicalInterfaceSpec('spoke_holes', '32h')).toBe(false);
+    expect(isCanonicalInterfaceSpec('derailleur_hanger', 'UDH')).toBe(true);
+    expect(isCanonicalInterfaceSpec('derailleur_hanger', 'standard')).toBe(true);
+    expect(INTERFACE_ROLES.has('brake_actuation')).toBe(true);
+    expect(isCanonicalInterfaceSpec('brake_actuation', 'hydraulic_mineral_shimano')).toBe(true);
+    expect(isCanonicalInterfaceSpec('brake_actuation', 'hydraulic_mineral_shimano_lv')).toBe(true);
+    expect(isCanonicalInterfaceSpec('brake_actuation', 'hydraulic_dot')).toBe(true);
+    expect(INTERFACE_ROLES.has('shift_actuation')).toBe(true);
+    expect(isCanonicalInterfaceSpec('shift_actuation', 'shimano_mtb_12_mech')).toBe(true);
+    expect(isCanonicalInterfaceSpec('shift_actuation', 'sram_t_type_mech')).toBe(true);
+    expect(INTERFACE_ROLES.has('chain_profile')).toBe(true);
+    expect(isCanonicalInterfaceSpec('chain_profile', 'sram_t_type_12')).toBe(true);
+    expect(isCanonicalInterfaceSpec('chain_profile', 'shimano_hg_plus_12')).toBe(true);
+
+    expect(BAR_STYLES.has('flat-bar')).toBe(true);
+    expect(BAR_STYLES.has('drop-bar')).toBe(true);
+    expect(BAR_STYLES.has('alt-bar')).toBe(true);
+    expect(BAR_STYLES.has('flat')).toBe(false);
 
     expect(MOUNT_LOCATIONS.has('down_tube')).toBe(true);
     expect(MOUNT_LOCATIONS.has('down_tube_underside')).toBe(true);
@@ -268,6 +286,7 @@ describe('OpenBikeSpec registries, validator, and catalog hygiene', () => {
     expect(res.errors.some((e) => e.path === '/part/weightGram')).toBe(true);
     expect(codes).toContain('CATALOG_MISSING_BRAND');
     expect(codes).toContain('CATALOG_MISSING_PART_TYPE');
+    expect(codes).toContain('CATALOG_MISSING_PART_MODEL');
     expect(codes).toContain('CATALOG_PART_QUANTITY_FORBIDDEN');
     expect(codes).toContain('CATALOG_MISSING_SOURCE_URL');
     expect(codes).toContain('CATALOG_MISSING_AS_OF');
@@ -443,6 +462,7 @@ describe('OpenBikeSpec registries, validator, and catalog hygiene', () => {
           id: 'openbikespec.org/part/test/stem-80',
           name: 'Test Stem 80',
           brand: 'Test',
+          model: 'Test Stem',
           type: 'stem',
           sourceUrl: 'https://example.com/stem',
           asOf: '2026-12-19',
@@ -513,6 +533,7 @@ describe('OpenBikeSpec registries, validator, and catalog hygiene', () => {
           id: 'openbikespec.org/part/test/fork-40',
           name: 'Test Fork 40',
           brand: 'Test',
+          model: 'Test Fork',
           type: 'fork',
           fork: { offsetMm: 50, axleToCrownMm: 400 },
           interfaces: [{ role: 'crown_race', spec: '40' }],
@@ -563,6 +584,7 @@ describe('OpenBikeSpec registries, validator, and catalog hygiene', () => {
           id: 'openbikespec.org/part/test/warn-brake',
           name: 'Warn Brake',
           brand: 'Test',
+          model: 'Warn Brake',
           type: 'brake_caliper',
           interfaces: [{ role: 'brake_mount', spec: 'flat-mount' }],
           sourceUrl: 'https://example.com/brake',
@@ -578,5 +600,256 @@ describe('OpenBikeSpec registries, validator, and catalog hygiene', () => {
         .flatMap((f) => f.warnings)
         .map((w) => w.code),
     ).toContain('NON_CANONICAL_INTERFACE_SPEC');
+  });
+
+  it('validates barStyle registry warnings, structured part dimensions, and stockShockId', () => {
+    const badFrameBarStyle = validateDocument({
+      specVersion: SPEC_VERSION,
+      kind: 'frame',
+      frame: { name: 'Legacy Bar Style', barStyle: 'flat' },
+    });
+    expect(badFrameBarStyle.valid).toBe(true);
+    expect(badFrameBarStyle.warnings.map((w) => w.code)).toContain('UNKNOWN_BAR_STYLE');
+
+    const badBuildBarStyle = validateDocument({
+      specVersion: SPEC_VERSION,
+      kind: 'build',
+      build: {
+        name: 'Build Bar Style',
+        shockId: 'openbikespec.org/part/rockshox/rs-sdlx-ult-b2-210x50',
+        setup: { cockpit: { barStyle: 'flat' } },
+      },
+    });
+    expect(badBuildBarStyle.valid).toBe(true);
+    expect(badBuildBarStyle.warnings.map((w) => w.code)).toContain('UNKNOWN_BAR_STYLE');
+
+    const dimMismatch = validateDocument({
+      specVersion: SPEC_VERSION,
+      kind: 'part',
+      part: {
+        name: 'Mismatched Dim Part',
+        type: 'stem',
+        handlebar: { barStyle: 'flat', widthMm: 780, minTrimWidthMm: 800 },
+        tire: { bsdMm: 584, widthMm: 61 },
+        interfaces: [{ role: 'wheel_bsd', spec: '622' }],
+      },
+    });
+    expect(dimMismatch.valid).toBe(false);
+    expect(dimMismatch.warnings.map((w) => w.code)).toContain('PART_DIMENSION_TYPE_MISMATCH');
+    expect(dimMismatch.warnings.map((w) => w.code)).toContain('UNKNOWN_BAR_STYLE');
+    expect(dimMismatch.errors.map((e) => e.code)).toContain('INVALID_HANDLEBAR_WIDTH');
+    expect(dimMismatch.errors.map((e) => e.code)).toContain('INVALID_TIRE_BSD');
+
+    const badCassette = validateDocument({
+      specVersion: SPEC_VERSION,
+      kind: 'part',
+      part: {
+        name: 'Bad Cassette',
+        type: 'cassette',
+        cassette: { speeds: 12, minTeeth: 51, maxTeeth: 10, cogs: [10, 12, 12] },
+      },
+    });
+    expect(badCassette.valid).toBe(false);
+    expect(badCassette.errors.filter((e) => e.code === 'INVALID_CASSETTE_RANGE').length).toBeGreaterThanOrEqual(3);
+
+    const badSeatpost = validateDocument({
+      specVersion: SPEC_VERSION,
+      kind: 'part',
+      part: {
+        name: 'Bad Dropper',
+        type: 'seatpost',
+        seatpost: { travelMm: 150, minTravelMm: 175, lengthMm: 400, minInsertionMm: 300, fullInsertionMm: 250 },
+      },
+    });
+    expect(badSeatpost.valid).toBe(false);
+    expect(badSeatpost.errors.filter((e) => e.code === 'INVALID_SEATPOST_DIMENSIONS').length).toBeGreaterThanOrEqual(2);
+
+    const validStructuredPart = validateDocument({
+      specVersion: SPEC_VERSION,
+      kind: 'part',
+      part: {
+        name: 'Valid Structured Crankset',
+        type: 'crankset',
+        crankset: { armLengthMm: 170, chainrings: [32], chainlineMm: 52, qFactorMm: 172 },
+      },
+    });
+    expect(validStructuredPart.valid).toBe(true);
+    expect(validStructuredPart.warnings).toEqual([]);
+
+    const ambiguousWheelset = validateCatalogRecord(
+      {
+        specVersion: SPEC_VERSION,
+        kind: 'part',
+        part: {
+          id: 'openbikespec.org/part/test/multi-fh',
+          name: 'Multi Freehub Wheelset',
+          brand: 'Test',
+          model: 'Multi',
+          type: 'wheelset',
+          interfaces: [
+            { role: 'freehub', spec: 'XD' },
+            { role: 'freehub', spec: 'HG' },
+          ],
+          sourceUrl: 'https://example.com/wheelset',
+          asOf: '2026-12-19',
+        },
+      },
+      'part',
+    );
+    expect(ambiguousWheelset.valid).toBe(false);
+    expect(ambiguousWheelset.errors.map((e) => e.code)).toContain('CATALOG_AMBIGUOUS_PART_INTERFACE');
+
+    const multiShellBb = validateCatalogRecord(
+      {
+        specVersion: SPEC_VERSION,
+        kind: 'part',
+        part: {
+          id: 'openbikespec.org/part/test/bsa-bb',
+          name: 'BSA BB',
+          brand: 'Test',
+          model: 'BSA',
+          type: 'bottom_bracket',
+          interfaces: [
+            { role: 'bottom_bracket', spec: 'BSA-68' },
+            { role: 'bottom_bracket', spec: 'BSA-73' },
+          ],
+          sourceUrl: 'https://example.com/bb',
+          asOf: '2026-12-19',
+        },
+      },
+      'part',
+    );
+    expect(multiShellBb.valid).toBe(true);
+
+    const invalidShockId = validateCatalogRecord(
+      {
+        specVersion: SPEC_VERSION,
+        kind: 'frame',
+        frame: {
+          id: 'openbikespec.org/frame/test/full/gen1/m',
+          name: 'Full Sus (M)',
+          brand: 'Test',
+          model: 'Full',
+          revision: 'gen1',
+          sizeLabel: 'M',
+          stockShockId: 'not-a-catalog-id',
+          sourceUrl: 'https://example.com/full',
+          asOf: '2026-12-19',
+        },
+      },
+      'frame',
+    );
+    expect(invalidShockId.valid).toBe(false);
+    expect(invalidShockId.errors.map((e) => e.code)).toContain('CATALOG_INVALID_STOCK_SHOCK_ID');
+
+    const shockRoot = makeTempDir();
+    const sFrameDir = path.join(shockRoot, 'catalog', 'frames', 'test', 'full', 'gen1');
+    const sPartDir = path.join(shockRoot, 'catalog', 'parts', 'test');
+    fs.mkdirSync(sFrameDir, { recursive: true });
+    fs.mkdirSync(sPartDir, { recursive: true });
+
+    fs.writeFileSync(
+      path.join(sPartDir, 'shock-230.part.json'),
+      JSON.stringify({
+        specVersion: SPEC_VERSION,
+        kind: 'part',
+        part: {
+          id: 'openbikespec.org/part/test/shock-230',
+          name: 'Shock 230x60',
+          brand: 'Test',
+          model: 'Shock',
+          type: 'rear_shock',
+          interfaces: [{ role: 'rear_shock', spec: '230x60' }],
+          sourceUrl: 'https://example.com/shock',
+          asOf: '2026-12-19',
+        },
+      }),
+    );
+    fs.writeFileSync(
+      path.join(sPartDir, 'stem-50.part.json'),
+      JSON.stringify({
+        specVersion: SPEC_VERSION,
+        kind: 'part',
+        part: {
+          id: 'openbikespec.org/part/test/stem-50',
+          name: 'Stem 50',
+          brand: 'Test',
+          model: 'Stem',
+          type: 'stem',
+          sourceUrl: 'https://example.com/stem',
+          asOf: '2026-12-19',
+        },
+      }),
+    );
+
+    // Missing shock ref
+    fs.writeFileSync(
+      path.join(sFrameDir, 'm.frame.json'),
+      JSON.stringify({
+        specVersion: SPEC_VERSION,
+        kind: 'frame',
+        frame: {
+          id: 'openbikespec.org/frame/test/full/gen1/m',
+          name: 'Full (M)',
+          brand: 'Test',
+          model: 'Full',
+          revision: 'gen1',
+          sizeLabel: 'M',
+          stockShockId: 'openbikespec.org/part/test/missing-shock',
+          sourceUrl: 'https://example.com/full',
+          asOf: '2026-12-19',
+        },
+      }),
+    );
+    expect(
+      validateCatalog(shockRoot).fileResults.flatMap((f) => f.errors).map((e) => e.code),
+    ).toContain('CATALOG_UNKNOWN_STOCK_SHOCK_REF');
+
+    // Wrong type ref
+    fs.writeFileSync(
+      path.join(sFrameDir, 'm.frame.json'),
+      JSON.stringify({
+        specVersion: SPEC_VERSION,
+        kind: 'frame',
+        frame: {
+          id: 'openbikespec.org/frame/test/full/gen1/m',
+          name: 'Full (M)',
+          brand: 'Test',
+          model: 'Full',
+          revision: 'gen1',
+          sizeLabel: 'M',
+          stockShockId: 'openbikespec.org/part/test/stem-50',
+          sourceUrl: 'https://example.com/full',
+          asOf: '2026-12-19',
+        },
+      }),
+    );
+    expect(
+      validateCatalog(shockRoot).fileResults.flatMap((f) => f.errors).map((e) => e.code),
+    ).toContain('CATALOG_STOCK_SHOCK_NOT_A_SHOCK');
+
+    // Mismatched interface ref
+    fs.writeFileSync(
+      path.join(sFrameDir, 'm.frame.json'),
+      JSON.stringify({
+        specVersion: SPEC_VERSION,
+        kind: 'frame',
+        frame: {
+          id: 'openbikespec.org/frame/test/full/gen1/m',
+          name: 'Full (M)',
+          brand: 'Test',
+          model: 'Full',
+          revision: 'gen1',
+          sizeLabel: 'M',
+          stockShockId: 'openbikespec.org/part/test/shock-230',
+          interfaces: [{ role: 'rear_shock', spec: '210x50' }],
+          sourceUrl: 'https://example.com/full',
+          asOf: '2026-12-19',
+        },
+      }),
+    );
+    expect(
+      validateCatalog(shockRoot).fileResults.flatMap((f) => f.errors).map((e) => e.code),
+    ).toContain('CATALOG_STOCK_SHOCK_INTERFACE_MISMATCH');
   });
 });

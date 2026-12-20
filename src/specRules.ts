@@ -2,6 +2,7 @@ import { isValidCatalogId, mintFrameId } from './id.js';
 import { isValidIsoCountryCode } from './isoCountries.js';
 import type { CatalogKind, SpecKind } from './types.js';
 import {
+  BAR_STYLES,
   INTERFACE_ROLES,
   MOUNT_KINDS,
   MOUNT_LOCATIONS,
@@ -9,7 +10,7 @@ import {
   isCanonicalInterfaceSpec,
 } from './vocab.js';
 
-export { INTERFACE_ROLES, MOUNT_KINDS, MOUNT_LOCATIONS, PART_TYPES } from './vocab.js';
+export { BAR_STYLES, INTERFACE_ROLES, MOUNT_KINDS, MOUNT_LOCATIONS, PART_TYPES } from './vocab.js';
 
 export interface ValidationIssue {
   layer: 1 | 2;
@@ -111,6 +112,21 @@ function checkRange(
       path,
       message: `Range min (${min}) must be <= max (${max}).`,
       code: 'INVALID_NUMBER_RANGE',
+    });
+  }
+}
+
+function checkBarStyle(
+  value: unknown,
+  path: string,
+  warnings: ValidationIssue[],
+): void {
+  if (typeof value === 'string' && value.length > 0 && !BAR_STYLES.has(value)) {
+    warnings.push({
+      layer: 2,
+      path,
+      message: `Unrecognized barStyle "${value}".`,
+      code: 'UNKNOWN_BAR_STYLE',
     });
   }
 }
@@ -419,6 +435,7 @@ function validateFrameEntity(
   checkAsOf(frame, basePath, errors);
   checkProvenance(frame.provenance, `${basePath}/provenance`, errors);
   checkRange(frame.riderHeightMm, `${basePath}/riderHeightMm`, errors);
+  checkBarStyle(frame.barStyle, `${basePath}/barStyle`, warnings);
 
   if (
     frame.weightSource !== undefined &&
@@ -569,6 +586,173 @@ function validatePartEntity(
       code: 'NON_FORK_PART_GEOMETRY',
     });
   }
+  for (const dimKey of [
+    'stem',
+    'handlebar',
+    'tire',
+    'crankset',
+    'cassette',
+    'seatpost',
+    'rotor',
+  ] as const) {
+    if (
+      part[dimKey] !== undefined &&
+      typeof part.type === 'string' &&
+      part.type.length > 0 &&
+      part.type !== dimKey
+    ) {
+      warnings.push({
+        layer: 2,
+        path: `${basePath}/${dimKey}`,
+        message: `Part type "${part.type}" should only include "${dimKey}" dimensions on type "${dimKey}".`,
+        code: 'PART_DIMENSION_TYPE_MISMATCH',
+      });
+    }
+  }
+  if (isRecord(part.handlebar)) {
+    const hb = part.handlebar;
+    checkBarStyle(hb.barStyle, `${basePath}/handlebar/barStyle`, warnings);
+    if (
+      typeof hb.minTrimWidthMm === 'number' &&
+      typeof hb.widthMm === 'number' &&
+      hb.minTrimWidthMm > hb.widthMm
+    ) {
+      errors.push({
+        layer: 2,
+        path: `${basePath}/handlebar/minTrimWidthMm`,
+        message: `minTrimWidthMm (${hb.minTrimWidthMm}) must be <= widthMm (${hb.widthMm}).`,
+        code: 'INVALID_HANDLEBAR_WIDTH',
+      });
+    }
+  }
+  if (isRecord(part.tire) && typeof part.tire.bsdMm === 'number' && Array.isArray(part.interfaces)) {
+    const bsdEntries = part.interfaces.filter(
+      (entry): entry is Record<string, unknown> => isRecord(entry) && entry.role === 'wheel_bsd',
+    );
+    if (
+      bsdEntries.length > 0 &&
+      !bsdEntries.some((entry) => entry.spec === String(part.tire && (part.tire as Record<string, unknown>).bsdMm))
+    ) {
+      errors.push({
+        layer: 2,
+        path: `${basePath}/tire/bsdMm`,
+        message: `tire.bsdMm (${part.tire.bsdMm}) must match a wheel_bsd interface spec on the same part.`,
+        code: 'INVALID_TIRE_BSD',
+      });
+    }
+  }
+  if (isRecord(part.cassette)) {
+    const cas = part.cassette;
+    const casPath = `${basePath}/cassette`;
+    if (
+      typeof cas.minTeeth === 'number' &&
+      typeof cas.maxTeeth === 'number' &&
+      cas.minTeeth > cas.maxTeeth
+    ) {
+      errors.push({
+        layer: 2,
+        path: casPath,
+        message: `cassette.minTeeth (${cas.minTeeth}) must be <= cassette.maxTeeth (${cas.maxTeeth}).`,
+        code: 'INVALID_CASSETTE_RANGE',
+      });
+    }
+    if (Array.isArray(cas.cogs) && cas.cogs.length > 0) {
+      let strictlyIncreasing = true;
+      for (let i = 1; i < cas.cogs.length; i += 1) {
+        if (typeof cas.cogs[i] === 'number' && typeof cas.cogs[i - 1] === 'number') {
+          if (cas.cogs[i] <= cas.cogs[i - 1]) {
+            strictlyIncreasing = false;
+            break;
+          }
+        }
+      }
+      if (!strictlyIncreasing) {
+        errors.push({
+          layer: 2,
+          path: `${casPath}/cogs`,
+          message: 'cassette.cogs must be strictly increasing.',
+          code: 'INVALID_CASSETTE_RANGE',
+        });
+      }
+      if (typeof cas.speeds === 'number' && cas.cogs.length !== cas.speeds) {
+        errors.push({
+          layer: 2,
+          path: `${casPath}/cogs`,
+          message: `cassette.cogs length (${cas.cogs.length}) must equal cassette.speeds (${cas.speeds}).`,
+          code: 'INVALID_CASSETTE_RANGE',
+        });
+      }
+      if (typeof cas.minTeeth === 'number' && cas.cogs[0] !== cas.minTeeth) {
+        errors.push({
+          layer: 2,
+          path: `${casPath}/cogs`,
+          message: `cassette.cogs[0] (${String(cas.cogs[0])}) must equal cassette.minTeeth (${cas.minTeeth}).`,
+          code: 'INVALID_CASSETTE_RANGE',
+        });
+      }
+      const lastCog = cas.cogs[cas.cogs.length - 1];
+      if (typeof cas.maxTeeth === 'number' && lastCog !== cas.maxTeeth) {
+        errors.push({
+          layer: 2,
+          path: `${casPath}/cogs`,
+          message: `cassette.cogs[last] (${String(lastCog)}) must equal cassette.maxTeeth (${cas.maxTeeth}).`,
+          code: 'INVALID_CASSETTE_RANGE',
+        });
+      }
+    }
+  }
+  if (isRecord(part.seatpost)) {
+    const sp = part.seatpost;
+    const spPath = `${basePath}/seatpost`;
+    if (
+      typeof sp.minTravelMm === 'number' &&
+      typeof sp.travelMm === 'number' &&
+      sp.minTravelMm > sp.travelMm
+    ) {
+      errors.push({
+        layer: 2,
+        path: spPath,
+        message: `seatpost.minTravelMm (${sp.minTravelMm}) must be <= seatpost.travelMm (${sp.travelMm}).`,
+        code: 'INVALID_SEATPOST_DIMENSIONS',
+      });
+    }
+    if (
+      typeof sp.minInsertionMm === 'number' &&
+      typeof sp.fullInsertionMm === 'number' &&
+      sp.minInsertionMm > sp.fullInsertionMm
+    ) {
+      errors.push({
+        layer: 2,
+        path: spPath,
+        message: `seatpost.minInsertionMm (${sp.minInsertionMm}) must be <= seatpost.fullInsertionMm (${sp.fullInsertionMm}).`,
+        code: 'INVALID_SEATPOST_DIMENSIONS',
+      });
+    }
+    if (
+      typeof sp.fullInsertionMm === 'number' &&
+      typeof sp.lengthMm === 'number' &&
+      sp.fullInsertionMm > sp.lengthMm
+    ) {
+      errors.push({
+        layer: 2,
+        path: spPath,
+        message: `seatpost.fullInsertionMm (${sp.fullInsertionMm}) must be <= seatpost.lengthMm (${sp.lengthMm}).`,
+        code: 'INVALID_SEATPOST_DIMENSIONS',
+      });
+    }
+    if (
+      typeof sp.minInsertionMm === 'number' &&
+      typeof sp.lengthMm === 'number' &&
+      sp.minInsertionMm > sp.lengthMm
+    ) {
+      errors.push({
+        layer: 2,
+        path: spPath,
+        message: `seatpost.minInsertionMm (${sp.minInsertionMm}) must be <= seatpost.lengthMm (${sp.lengthMm}).`,
+        code: 'INVALID_SEATPOST_DIMENSIONS',
+      });
+    }
+  }
   checkForkWarnings(part.fork, `${basePath}/fork`, warnings);
   checkClearances(part.clearances, `${basePath}/clearances`, errors);
   checkMounts(part.mounts, `${basePath}/mounts`, warnings);
@@ -611,6 +795,9 @@ function validateBuildEntity(
 
   if (isRecord(build.setup)) {
     checkForkWarnings(build.setup.fork, `${basePath}/setup/fork`, warnings);
+    if (isRecord(build.setup.cockpit)) {
+      checkBarStyle(build.setup.cockpit.barStyle, `${basePath}/setup/cockpit/barStyle`, warnings);
+    }
     if (isRecord(build.setup.drivetrain)) {
       const dt = build.setup.drivetrain;
       const dtPath = `${basePath}/setup/drivetrain`;
@@ -757,6 +944,44 @@ export function validateCatalogHygiene(
         code: 'CATALOG_MISSING_PART_TYPE',
       });
     }
+    if (typeof entity.model !== 'string' || entity.model.trim().length === 0) {
+      errors.push({
+        layer: 2,
+        path: '/part/model',
+        message: 'Catalog part records must include a non-empty model.',
+        code: 'CATALOG_MISSING_PART_MODEL',
+      });
+    }
+    if (Array.isArray(entity.interfaces)) {
+      const exclusiveRoles = new Set(['freehub', 'spoke_holes', 'rotor_mount']);
+      const specsByRolePos = new Map<string, Set<string>>();
+      entity.interfaces.forEach((iface) => {
+        if (!isRecord(iface) || typeof iface.role !== 'string' || typeof iface.spec !== 'string') {
+          return;
+        }
+        if (!exclusiveRoles.has(iface.role)) {
+          return;
+        }
+        const pos = typeof iface.position === 'string' ? iface.position : '';
+        const key = pos ? `${iface.role}::${pos}` : iface.role;
+        let specs = specsByRolePos.get(key);
+        if (!specs) {
+          specs = new Set<string>();
+          specsByRolePos.set(key, specs);
+        }
+        specs.add(iface.spec);
+      });
+      for (const [key, specs] of specsByRolePos.entries()) {
+        if (specs.size > 1) {
+          errors.push({
+            layer: 2,
+            path: '/part/interfaces',
+            message: `Catalog part declares multiple "${key}" specs (${Array.from(specs).join(', ')}). Split purchase-time options into fit-distinct .part.json records grouped by Part.model.`,
+            code: 'CATALOG_AMBIGUOUS_PART_INTERFACE',
+          });
+        }
+      }
+    }
     if (entity.quantity !== undefined) {
       errors.push({
         layer: 2,
@@ -799,6 +1024,17 @@ export function validateCatalogHygiene(
         path: '/frame/stockForkId',
         message: `Catalog frame stockForkId must match the ASCII openbikespec.org/part/... template. Got "${String(entity.stockForkId ?? '')}".`,
         code: 'CATALOG_INVALID_STOCK_FORK_ID',
+      });
+    }
+    if (
+      entity.stockShockId !== undefined &&
+      (typeof entity.stockShockId !== 'string' || !isValidCatalogId(entity.stockShockId, 'part'))
+    ) {
+      errors.push({
+        layer: 2,
+        path: '/frame/stockShockId',
+        message: `Catalog frame stockShockId must match the ASCII openbikespec.org/part/... template. Got "${String(entity.stockShockId ?? '')}".`,
+        code: 'CATALOG_INVALID_STOCK_SHOCK_ID',
       });
     }
     if (

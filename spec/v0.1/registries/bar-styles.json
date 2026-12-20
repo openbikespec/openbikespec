@@ -1,0 +1,8 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "styles": [
+    "flat-bar",
+    "drop-bar",
+    "alt-bar"
+  ]
+}

@@ -40,11 +40,67 @@ export interface Clearance {
   withFendersMm?: number;
 }
 
+export type DropperRouting = 'internal' | 'external' | 'wireless';
+
 export interface Fork {
   offsetMm?: number;
   axleToCrownMm?: number;
   travelMm?: number;
   sagPercent?: number;
+}
+
+export interface StemDimensions {
+  lengthMm?: number;
+  angleDeg?: number;
+  stackHeightMm?: number;
+}
+
+export interface HandlebarDimensions {
+  barStyle?: string;
+  widthMm?: number;
+  minTrimWidthMm?: number;
+  riseMm?: number;
+  backsweepDeg?: number;
+  upsweepDeg?: number;
+  reachMm?: number;
+  dropMm?: number;
+  flareDeg?: number;
+}
+
+export interface TireDimensions {
+  bsdMm?: number;
+  widthMm?: number;
+  tubelessReady?: boolean;
+}
+
+export interface CranksetDimensions {
+  armLengthMm?: number;
+  chainrings?: number[];
+  chainlineMm?: number;
+  qFactorMm?: number;
+}
+
+export interface CassetteDimensions {
+  speeds?: number;
+  minTeeth?: number;
+  maxTeeth?: number;
+  cogs?: number[];
+}
+
+export interface SeatpostDimensions {
+  travelMm?: number;
+  minTravelMm?: number;
+  lengthMm?: number;
+  minInsertionMm?: number;
+  fullInsertionMm?: number;
+  stackHeightMm?: number;
+  setbackMm?: number;
+  dropperRouting?: DropperRouting;
+}
+
+export interface RotorDimensions {
+  diameterMm?: number;
+  thicknessMm?: number;
 }
 
 export interface WheelTire {
@@ -194,6 +250,7 @@ export interface Frame {
   weightGrams?: number | null;
   weightSource?: WeightSource;
   stockForkId?: string;
+  stockShockId?: string;
   maxSystemWeightKg?: number;
   riderHeightMm?: NumberRange;
   geometry?: FrameGeometry;
@@ -225,6 +282,13 @@ export interface Part {
   weightGrams?: number | null;
   weightSource?: WeightSource;
   fork?: Fork;
+  stem?: StemDimensions;
+  handlebar?: HandlebarDimensions;
+  tire?: TireDimensions;
+  crankset?: CranksetDimensions;
+  cassette?: CassetteDimensions;
+  seatpost?: SeatpostDimensions;
+  rotor?: RotorDimensions;
   clearances?: Clearance[];
   mounts?: Mount[];
   interfaces?: Interface[];
@@ -261,6 +325,7 @@ export interface Build {
   id?: string;
   frameId?: string;
   forkId?: string;
+  shockId?: string;
   name: string;
   setup?: BuildSetup;
   feel?: SubjectiveFeel;
@@ -336,6 +401,11 @@ export interface MountRegistry {
 export interface PartTypeRegistry {
   specVersion: string;
   types: string[];
+}
+
+export interface BarStyleRegistry {
+  specVersion: string;
+  styles: string[];
 }
 
 export interface CatalogIndex {

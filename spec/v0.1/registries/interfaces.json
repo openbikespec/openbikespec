@@ -171,11 +171,12 @@
     {
       "role": "derailleur_hanger",
       "matingPair": "Frame rear dropout <-> Rear derailleur",
-      "description": "Rear derailleur hanger interface standard.",
-      "canonicalSpecs": ["UDH"],
-      "exampleSpecs": ["UDH"],
+      "description": "Rear derailleur hanger interface standard. Use UDH for SRAM Universal Derailleur Hanger dropouts and Full Mount derailleurs; use standard for conventional M10x1 hanger-mounted derailleurs and non-UDH dropouts (UDH frames support both UDH and standard).",
+      "canonicalSpecs": ["UDH", "standard"],
+      "exampleSpecs": ["UDH", "standard"],
       "standards": [
-        { "name": "SRAM UDH", "url": "https://www.universalderailleurhanger.com/" }
+        { "name": "SRAM UDH", "url": "https://www.universalderailleurhanger.com/" },
+        { "name": "Conventional M10x1 derailleur hanger mount" }
       ]
     },
     {
@@ -184,7 +185,7 @@
       "description": "Nominal seatpost diameter in millimeters.",
       "canonicalSpecs": ["27.2", "30.9", "31.6"],
       "exampleSpecs": ["27.2", "30.9", "31.6"],
-      "optionalParams": ["diameterMm"],
+      "optionalParams": ["diameterMm", "maxInsertionMm", "dropperRouting"],
       "standards": [
         { "name": "Nominal seatpost OD / seat tube ID convention" }
       ]
@@ -195,7 +196,7 @@
       "description": "Nominal handlebar stem-clamp outer diameter in millimeters.",
       "canonicalSpecs": ["25.4", "26.0", "31.8", "35.0"],
       "exampleSpecs": ["31.8", "35.0", "25.4"],
-      "optionalParams": ["clampWidthMm"],
+      "optionalParams": ["clampWidthMm", "maxClampWidthMm"],
       "standards": [
         { "name": "Nominal handlebar clamp OD convention (ISO 4210-5)" }
       ]
@@ -219,6 +220,78 @@
       "exampleSpecs": ["28", "32", "36"],
       "standards": [
         { "name": "Standard rim and hub spoke hole count convention" }
+      ]
+    },
+    {
+      "role": "brake_actuation",
+      "matingPair": "Brake lever <-> Brake caliper",
+      "description": "Brake actuation fluid or cable-pull standard shared by mating brake levers and calipers.",
+      "canonicalSpecs": [
+        "hydraulic_mineral_shimano",
+        "hydraulic_mineral_shimano_lv",
+        "hydraulic_mineral_sram",
+        "hydraulic_dot",
+        "cable_short_pull",
+        "cable_long_pull"
+      ],
+      "exampleSpecs": [
+        "hydraulic_mineral_shimano",
+        "hydraulic_mineral_shimano_lv",
+        "hydraulic_mineral_sram",
+        "hydraulic_dot"
+      ],
+      "standards": [
+        { "name": "Shimano Hydraulic Mineral Oil / Low-Viscosity Mineral Oil" },
+        { "name": "SRAM Maxima Mineral Oil / DOT 5.1" },
+        { "name": "Short-pull / Long-pull mechanical brake cable actuation" }
+      ]
+    },
+    {
+      "role": "shift_actuation",
+      "matingPair": "Shifter <-> Rear derailleur",
+      "description": "Shifter-to-derailleur mechanical cable pull ratio or wireless protocol standard.",
+      "canonicalSpecs": [
+        "shimano_mtb_12_mech",
+        "shimano_road_12_mech",
+        "sram_t_type_mech",
+        "sram_axs",
+        "microshift_advent_x"
+      ],
+      "exampleSpecs": [
+        "shimano_mtb_12_mech",
+        "shimano_road_12_mech",
+        "sram_t_type_mech",
+        "sram_axs",
+        "microshift_advent_x"
+      ],
+      "standards": [
+        { "name": "Shimano 12-speed MTB / Road-GRX mechanical actuation" },
+        { "name": "SRAM T-Type mechanical / AXS wireless protocol" },
+        { "name": "microSHIFT ADVENT X 10-speed actuation" }
+      ]
+    },
+    {
+      "role": "chain_profile",
+      "matingPair": "Chain <-> Cassette / Chainring / Rear derailleur",
+      "description": "Chain width, roller geometry, and tooth profile standard across drivetrain wear parts.",
+      "canonicalSpecs": [
+        "shimano_hg_plus_12",
+        "sram_eagle_12",
+        "sram_t_type_12",
+        "sram_flattop_road_12",
+        "standard_10"
+      ],
+      "exampleSpecs": [
+        "shimano_hg_plus_12",
+        "sram_eagle_12",
+        "sram_t_type_12",
+        "sram_flattop_road_12",
+        "standard_10"
+      ],
+      "standards": [
+        { "name": "Shimano 12-speed Hyperglide+" },
+        { "name": "SRAM Eagle 12-speed / Eagle Transmission T-Type / Road Flattop" },
+        { "name": "ISO 9633 10-speed bicycle chain" }
       ]
     }
   ]

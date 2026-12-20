@@ -414,6 +414,51 @@ export function validateCatalog(rootDir: string): CatalogValidationResult {
     }
   }
 
+  for (const entry of records.frame) {
+    const stockShockId = entry.doc.frame.stockShockId;
+    if (typeof stockShockId !== 'string') {
+      continue;
+    }
+    const shockErrors: ValidationIssue[] = [];
+    const shockPart = partsById.get(stockShockId);
+    if (!shockPart) {
+      shockErrors.push({
+        layer: 2,
+        path: '/frame/stockShockId',
+        message: `Frame references unknown stockShockId "${stockShockId}".`,
+        code: 'CATALOG_UNKNOWN_STOCK_SHOCK_REF',
+      });
+    } else if (shockPart.type !== 'rear_shock') {
+      shockErrors.push({
+        layer: 2,
+        path: '/frame/stockShockId',
+        message: `Frame stockShockId "${stockShockId}" must reference a part with type "rear_shock".`,
+        code: 'CATALOG_STOCK_SHOCK_NOT_A_SHOCK',
+      });
+    } else {
+      const shockIfaces = Array.isArray(shockPart.interfaces)
+        ? (shockPart.interfaces as Parameters<typeof matchInterfaces>[0])
+        : undefined;
+      const compat = matchInterfaces(shockIfaces, entry.doc.frame.interfaces);
+      if (compat.status === 'mismatch') {
+        const detail = compat.mismatched.map((m) => m.key).join(', ');
+        shockErrors.push({
+          layer: 2,
+          path: '/frame/stockShockId',
+          message: `Frame interfaces conflict with stockShockId "${stockShockId}" (${detail}).`,
+          code: 'CATALOG_STOCK_SHOCK_INTERFACE_MISMATCH',
+        });
+      }
+    }
+    if (shockErrors.length > 0) {
+      failures += 1;
+      const resultEntry = fileResults.find((r) => r.rel === entry.rel);
+      if (resultEntry) {
+        resultEntry.errors.push(...shockErrors);
+      }
+    }
+  }
+
   return {
     valid: failures === 0,
     failures,

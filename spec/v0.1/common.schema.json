@@ -109,6 +109,92 @@
         "sagPercent": { "type": "number", "minimum": 0, "maximum": 100 }
       }
     },
+    "StemDimensions": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "lengthMm": { "type": "number", "exclusiveMinimum": 0 },
+        "angleDeg": { "type": "number", "minimum": -90, "maximum": 90 },
+        "stackHeightMm": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "HandlebarDimensions": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "barStyle": { "type": "string", "minLength": 1 },
+        "widthMm": { "type": "number", "exclusiveMinimum": 0 },
+        "minTrimWidthMm": { "type": "number", "exclusiveMinimum": 0 },
+        "riseMm": { "type": "number" },
+        "backsweepDeg": { "type": "number", "minimum": 0, "maximum": 90 },
+        "upsweepDeg": { "type": "number", "minimum": 0, "maximum": 90 },
+        "reachMm": { "type": "number", "minimum": 0 },
+        "dropMm": { "type": "number", "minimum": 0 },
+        "flareDeg": { "type": "number", "minimum": 0, "maximum": 90 }
+      }
+    },
+    "TireDimensions": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "bsdMm": { "type": "integer", "exclusiveMinimum": 0 },
+        "widthMm": { "type": "number", "exclusiveMinimum": 0 },
+        "tubelessReady": { "type": "boolean" }
+      }
+    },
+    "CranksetDimensions": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "armLengthMm": { "type": "number", "exclusiveMinimum": 0 },
+        "chainrings": {
+          "type": "array",
+          "items": { "type": "integer", "minimum": 1 },
+          "minItems": 1
+        },
+        "chainlineMm": { "type": "number", "exclusiveMinimum": 0 },
+        "qFactorMm": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "CassetteDimensions": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "speeds": { "type": "integer", "minimum": 1 },
+        "minTeeth": { "type": "integer", "minimum": 1 },
+        "maxTeeth": { "type": "integer", "minimum": 1 },
+        "cogs": {
+          "type": "array",
+          "items": { "type": "integer", "minimum": 1 },
+          "minItems": 1
+        }
+      }
+    },
+    "SeatpostDimensions": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "travelMm": { "type": "number", "minimum": 0 },
+        "minTravelMm": { "type": "number", "minimum": 0 },
+        "lengthMm": { "type": "number", "exclusiveMinimum": 0 },
+        "minInsertionMm": { "type": "number", "exclusiveMinimum": 0 },
+        "fullInsertionMm": { "type": "number", "exclusiveMinimum": 0 },
+        "stackHeightMm": { "type": "number", "exclusiveMinimum": 0 },
+        "setbackMm": { "type": "number" },
+        "dropperRouting": {
+          "type": "string",
+          "enum": ["internal", "external", "wireless"]
+        }
+      }
+    },
+    "RotorDimensions": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "diameterMm": { "type": "number", "exclusiveMinimum": 0 },
+        "thicknessMm": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
     "WheelTire": {
       "type": "object",
       "additionalProperties": true,
@@ -384,6 +470,11 @@
           "minLength": 1,
           "description": "Optional Part ID of the OEM stock fork supplied when sold as a frameset."
         },
+        "stockShockId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Optional Part ID of the OEM stock rear shock supplied when sold as a frameset."
+        },
         "maxSystemWeightKg": { "type": "number", "exclusiveMinimum": 0 },
         "riderHeightMm": { "$ref": "#/$defs/NumberRange" },
         "geometry": { "$ref": "#/$defs/FrameGeometry" },
@@ -427,6 +518,13 @@
         "weightGrams": { "type": ["number", "null"], "minimum": 0 },
         "weightSource": { "type": "string", "enum": ["claimed", "measured"] },
         "fork": { "$ref": "#/$defs/Fork" },
+        "stem": { "$ref": "#/$defs/StemDimensions" },
+        "handlebar": { "$ref": "#/$defs/HandlebarDimensions" },
+        "tire": { "$ref": "#/$defs/TireDimensions" },
+        "crankset": { "$ref": "#/$defs/CranksetDimensions" },
+        "cassette": { "$ref": "#/$defs/CassetteDimensions" },
+        "seatpost": { "$ref": "#/$defs/SeatpostDimensions" },
+        "rotor": { "$ref": "#/$defs/RotorDimensions" },
         "clearances": {
           "type": "array",
           "items": { "$ref": "#/$defs/Clearance" }
@@ -491,6 +589,11 @@
           "type": "string",
           "minLength": 1,
           "description": "Optional Part ID of the fork installed on this build, superseding Frame.stockForkId."
+        },
+        "shockId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Optional Part ID of the rear shock installed on this build, superseding Frame.stockShockId."
         },
         "name": { "type": "string", "minLength": 1 },
         "setup": { "$ref": "#/$defs/BuildSetup" },
