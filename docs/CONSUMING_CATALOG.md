@@ -50,6 +50,16 @@ Report unweighed counts when any expanded `Part` has `weightGrams: null`. Do not
 
 Use [interfaces.json](../spec/v0.1/registries/interfaces.json) to display standard names and links.
 
+## CLI Compatibility Check
+
+Run the deterministic Layer 3 checker from the CLI:
+
+```sh
+openbikespec compat --frame <id|file> [--index <file>] [--json] <part|bundle...>
+```
+
+`openbikespec compat` expands bundle IDs, resolves `Frame.stockForkId` and `Frame.stockShockId` from the catalog index, validates standalone JSON files, and exits with code `1` on `mismatch`.
+
 ## Offline-First Consumption
 
 Consumers can bundle a snapshot of `dist/catalog-v0.1.json` and optionally overlay a newer remote index checked via `contentHash` and `indexVersion`. Fall back to the local snapshot when fetch fails or fails schema validation.

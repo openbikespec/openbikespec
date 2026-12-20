@@ -7,6 +7,7 @@ import {
   validateFixtures,
   writeCatalogIndex,
 } from '../node/catalog.js';
+import { runCompatCheck } from '../node/compatCli.js';
 import { validateDocument } from '../validator.js';
 
 function parseArgs(argv: readonly string[]): {
@@ -149,6 +150,58 @@ function cmdBuildIndex(rootDir: string): void {
   );
 }
 
+function cmdCompat(
+  rootDir: string,
+  itemRefs: readonly string[],
+  flags: Record<string, string | boolean>,
+): void {
+  const report = runCompatCheck({
+    rootDir,
+    indexPath: stringFlag(flags, 'index'),
+    frameRef: stringFlag(flags, 'frame'),
+    itemRefs,
+  });
+
+  if (flags.json) {
+    console.log(JSON.stringify(report, null, 2));
+  } else {
+    for (const item of report.validationWarnings) {
+      console.warn(
+        `  [L${item.warning.layer} warn] ${item.source} ${item.warning.path} [${item.warning.code}]: ${item.warning.message}`,
+      );
+    }
+    if (report.frameId) {
+      console.log(`Frame: ${report.frameId}`);
+      console.log(
+        `Stock suspension: fork=${report.stockForkId ?? 'none'}, shock=${report.stockShockId ?? 'none'}`,
+      );
+    }
+    console.log(
+      `Status: ${report.result.status} (checked: ${report.result.checkedParts}, unknown: ${report.result.unknownParts})`,
+    );
+    if (report.result.mismatches.length > 0) {
+      console.log('Mismatches:');
+      for (const mismatch of report.result.mismatches) {
+        const peer = mismatch.peerPartName ? ` <-> ${mismatch.peerPartName}` : '';
+        console.log(
+          `  - ${mismatch.partName}${peer} [${mismatch.comparison.key}]: ${mismatch.comparison.reason ?? 'Incompatible'}`,
+        );
+      }
+    }
+    if (report.result.warnings.length > 0) {
+      console.log('Warnings:');
+      for (const warning of report.result.warnings) {
+        const peer = warning.peerPartName ? ` <-> ${warning.peerPartName}` : '';
+        console.log(`  - ${warning.partName}${peer} [${warning.code}]: ${warning.message}`);
+      }
+    }
+  }
+
+  if (report.result.status === 'mismatch') {
+    process.exit(1);
+  }
+}
+
 function printHelp(): void {
   console.log(
     [
@@ -157,6 +210,7 @@ function printHelp(): void {
       'Commands:',
       '  openbikespec validate <file...>                  Validate OpenBikeSpec JSON files',
       '  openbikespec validate --catalog [--root <dir>]   Validate fixtures and catalog repo',
+      '  openbikespec compat [--frame <id|file>] [--index <file>] [--root <dir>] [--json] <part|bundle...>',
       '  openbikespec format-check [--root <dir>]         Check canonical JSON formatting in catalog/',
       '  openbikespec build-index [--root <dir>]          Compile and verify dist/catalog-v0.1.json',
     ].join('\n'),
@@ -181,6 +235,8 @@ function main(): void {
     } else {
       throw new Error('Usage: openbikespec validate <file...> OR openbikespec validate --catalog');
     }
+  } else if (command === 'compat') {
+    cmdCompat(rootDir, rest, flags);
   } else if (command === 'format-check') {
     cmdFormatCheck(rootDir);
   } else if (command === 'build-index') {
