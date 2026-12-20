@@ -612,7 +612,7 @@ function validatePartEntity(
     { key: 'cassette', allowedTypes: ['cassette'] },
     { key: 'seatpost', allowedTypes: ['seatpost'] },
     { key: 'rotor', allowedTypes: ['rotor'] },
-    { key: 'brake', allowedTypes: ['brake', 'brake_caliper'] },
+    { key: 'brake', allowedTypes: ['brake', 'brake_caliper', 'shift_brake_lever'] },
     { key: 'rearDerailleur', allowedTypes: ['rear_derailleur'] },
     { key: 'frontDerailleur', allowedTypes: ['front_derailleur'] },
   ];

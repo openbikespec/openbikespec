@@ -915,7 +915,7 @@ function checkBrakeRotorThickness(
   }
   if (
     typeof recommendedRotorThicknessMm === 'number' &&
-    Math.abs(thicknessMm - recommendedRotorThicknessMm) >= 0.15
+    Math.round(Math.abs(thicknessMm - recommendedRotorThicknessMm) * 1000) >= 150
   ) {
     warnings.push({
       partName: brake.name,
@@ -1297,8 +1297,14 @@ export function evaluateBundleCompatibility(
       }
 
       const isBrakeRotorPair =
-        ((partA.type === 'brake' || partA.type === 'brake_caliper') && partB.type === 'rotor') ||
-        ((partB.type === 'brake' || partB.type === 'brake_caliper') && partA.type === 'rotor');
+        ((partA.type === 'brake' ||
+          partA.type === 'brake_caliper' ||
+          partA.type === 'shift_brake_lever') &&
+          partB.type === 'rotor') ||
+        ((partB.type === 'brake' ||
+          partB.type === 'brake_caliper' ||
+          partB.type === 'shift_brake_lever') &&
+          partA.type === 'rotor');
       if (isBrakeRotorPair) {
         const brake = partA.type === 'rotor' ? partB : partA;
         const rotor = partA.type === 'rotor' ? partA : partB;

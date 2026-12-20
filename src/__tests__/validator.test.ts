@@ -978,5 +978,17 @@ describe('OpenBikeSpec registries, validator, and catalog hygiene', () => {
     );
     expect(dualFreehubCassette.valid).toBe(true);
     expect(dualFreehubCassette.errors).toEqual([]);
+
+    const hrdShiftBrakeLever = validateDocument({
+      specVersion: SPEC_VERSION,
+      kind: 'part',
+      part: {
+        name: 'HRD Shift-Brake Lever Kit',
+        type: 'shift_brake_lever',
+        brake: { pistons: 2, recommendedRotorThicknessMm: 1.85 },
+      },
+    });
+    expect(hrdShiftBrakeLever.valid).toBe(true);
+    expect(hrdShiftBrakeLever.warnings).toEqual([]);
   });
 });

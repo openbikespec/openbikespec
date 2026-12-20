@@ -834,4 +834,81 @@ describe('interface matching and bundle compatibility', () => {
     expect(roadCrankOnMtbFrame.status).toBe('mismatch');
     expect(roadCrankOnMtbFrame.mismatches[0].comparison.key).toBe('crank_spindle::shell_width');
   });
+
+  it('checks rotor thickness on shift_brake_lever HRD kits and respects shifter positions', () => {
+    const hrdWarning = evaluateBundleCompatibility(
+      [
+        {
+          name: 'SRAM Force AXS HRD Kit',
+          type: 'shift_brake_lever',
+          brake: { pistons: 2, recommendedRotorThicknessMm: 1.85 },
+        },
+        {
+          name: '2.0mm Rotor',
+          type: 'rotor',
+          rotor: { diameterMm: 180, thicknessMm: 2 },
+        },
+      ],
+      undefined,
+    );
+    expect(hrdWarning.status).toBe('compatible');
+    expect(hrdWarning.warnings.map((w) => w.code)).toEqual(['ROTOR_THICKNESS_RECOMMENDATION']);
+
+    const leverOnly = evaluateBundleCompatibility(
+      [
+        {
+          name: 'Shimano GRX Lever Only',
+          type: 'shift_brake_lever',
+        },
+        {
+          name: '2.0mm Rotor',
+          type: 'rotor',
+          rotor: { diameterMm: 180, thicknessMm: 2 },
+        },
+      ],
+      undefined,
+    );
+    expect(leverOnly.status).toBe('unknown');
+    expect(leverOnly.warnings).toEqual([]);
+
+    const frontVsRearMech = evaluateBundleCompatibility(
+      [
+        {
+          name: 'Left Mechanical Shifter',
+          type: 'shift_brake_lever',
+          interfaces: [{ role: 'shift_actuation', position: 'front', spec: 'shimano_road_12_mech' }],
+        },
+        {
+          name: 'Rear Mechanical Derailleur',
+          type: 'rear_derailleur',
+          interfaces: [{ role: 'shift_actuation', position: 'rear', spec: 'shimano_road_12_mech' }],
+        },
+      ],
+      undefined,
+    );
+    expect(frontVsRearMech.status).toBe('unknown');
+
+    const wirelessMatchesFrontAndRear = evaluateBundleCompatibility(
+      [
+        {
+          name: 'Wireless AXS Controller',
+          type: 'shift_brake_lever',
+          interfaces: [{ role: 'shift_actuation', spec: 'sram_axs' }],
+        },
+        {
+          name: 'Front AXS Derailleur',
+          type: 'front_derailleur',
+          interfaces: [{ role: 'shift_actuation', position: 'front', spec: 'sram_axs' }],
+        },
+        {
+          name: 'Rear AXS Derailleur',
+          type: 'rear_derailleur',
+          interfaces: [{ role: 'shift_actuation', position: 'rear', spec: 'sram_axs' }],
+        },
+      ],
+      undefined,
+    );
+    expect(wirelessMatchesFrontAndRear.status).toBe('compatible');
+    expect(wirelessMatchesFrontAndRear.mismatches).toEqual([]);
+  });
 });
