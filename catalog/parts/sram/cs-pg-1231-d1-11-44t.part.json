@@ -1,0 +1,54 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/sram/cs-pg-1231-d1-11-44t",
+    "name": "Apex XPLR PG-1231 Cassette (11-44T)",
+    "type": "cassette",
+    "tags": [
+      "gravel",
+      "12-speed"
+    ],
+    "brand": "SRAM",
+    "model": "XPLR PG-1231",
+    "sku": "CS-PG-1231-D1",
+    "specs": "12-speed, 11-44T (11-12-13-15-17-19-21-24-28-32-38-44T), 400% range, HG-11 road splined freehub body, Road Flattop chain compatible",
+    "weightGrams": 425,
+    "weightSource": "claimed",
+    "cassette": {
+      "speeds": 12,
+      "minTeeth": 11,
+      "maxTeeth": 44,
+      "cogs": [
+        11,
+        12,
+        13,
+        15,
+        17,
+        19,
+        21,
+        24,
+        28,
+        32,
+        38,
+        44
+      ]
+    },
+    "interfaces": [
+      {
+        "role": "freehub",
+        "spec": "HG-11"
+      },
+      {
+        "role": "chain_profile",
+        "spec": "sram_flattop_road"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.sram.com/en/sram/models/cs-pg-1231-d1",
+    "asOf": "2026-12-20",
+    "notes": "Claimed weight per sram.com. Fits 11-speed road HG-11 freehub bodies (not XDR)."
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/sram/rd-apx-1e-d1",
+    "name": "Apex XPLR AXS Rear Derailleur",
+    "type": "rear_derailleur",
+    "tags": [
+      "gravel",
+      "1x12",
+      "wireless",
+      "axs"
+    ],
+    "brand": "SRAM",
+    "model": "Apex XPLR AXS RD",
+    "sku": "RD-APX-1E-D1",
+    "specs": "1x12 wireless AXS rear derailleur, standard hanger mount, spring clutch, aluminum cage, compatible with 10-36T, 10-44T, and 11-44T XPLR cassettes",
+    "weightGrams": 323,
+    "weightSource": "claimed",
+    "rearDerailleur": {
+      "speeds": 12,
+      "maxCogTeeth": 44,
+      "minLowCogTeeth": 36,
+      "minCogTeeth": 10
+    },
+    "interfaces": [
+      {
+        "role": "derailleur_hanger",
+        "spec": "standard"
+      },
+      {
+        "role": "shift_actuation",
+        "spec": "sram_axs"
+      },
+      {
+        "role": "chain_profile",
+        "spec": "sram_flattop_road"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.sram.com/en/sram/models/rd-apx-1e-d1",
+    "asOf": "2026-12-20",
+    "notes": "Claimed weight without battery per sram.com."
+  }
+}

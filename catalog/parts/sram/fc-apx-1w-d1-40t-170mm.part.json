@@ -1,0 +1,50 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/sram/fc-apx-1w-d1-40t-170mm",
+    "name": "Apex 1 Wide Crankset (40T, 170mm)",
+    "type": "crankset",
+    "tags": [
+      "gravel",
+      "1x12",
+      "dub-wide"
+    ],
+    "brand": "SRAM",
+    "model": "Apex 1 Wide",
+    "sku": "FC-APX-1W-D1",
+    "specs": "1x12, 40T direct-mount X-SYNC chainring, 170mm aluminum crank arms, 47.5mm chainline, 150mm Q-factor, DUB Road Wide spindle",
+    "weightGrams": null,
+    "crankset": {
+      "armLengthMm": 170,
+      "chainrings": [
+        40
+      ],
+      "chainlineMm": 47.5,
+      "qFactorMm": 150
+    },
+    "interfaces": [
+      {
+        "role": "crank_spindle",
+        "spec": "DUB-28.99",
+        "params": {
+          "spindleWidth": "road_wide"
+        }
+      },
+      {
+        "role": "chain_profile",
+        "spec": "sram_flattop_road"
+      },
+      {
+        "role": "chain_profile",
+        "spec": "sram_eagle_12"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.sram.com/en/sram/models/fc-apx-1w-d1",
+    "asOf": "2026-12-20",
+    "notes": "Weight omitted because unpublished on sram.com. Q-factor (150mm) from SRAM Road Frame Fit Specifications. X-SYNC 1x ring supports both Road Flattop and 12-speed Eagle chains for mullet builds."
+  }
+}

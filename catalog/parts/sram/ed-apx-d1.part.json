@@ -1,0 +1,50 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/sram/ed-apx-d1",
+    "name": "Apex AXS HRD Shift-Brake System (single side)",
+    "type": "shift_brake_lever",
+    "tags": [
+      "road",
+      "gravel",
+      "wireless",
+      "axs",
+      "hydraulic"
+    ],
+    "brand": "SRAM",
+    "model": "Apex AXS HRD",
+    "sku": "ED-APX-D1",
+    "specs": "Wireless AXS shift lever with aluminum brake blade and 2-piston hydraulic flat-mount disc caliper (one side), DOT 5.1 fluid, steel-backed organic pads",
+    "weightGrams": null,
+    "brake": {
+      "pistons": 2,
+      "minRotorThicknessMm": 1.55,
+      "recommendedRotorThicknessMm": 1.85
+    },
+    "interfaces": [
+      {
+        "role": "brake_mount",
+        "spec": "flat_mount"
+      },
+      {
+        "role": "brake_actuation",
+        "spec": "hydraulic_dot"
+      },
+      {
+        "role": "shift_actuation",
+        "spec": "sram_axs"
+      },
+      {
+        "role": "control_clamp",
+        "spec": "23.8"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.sram.com/en/sram/models/ed-apx-d1",
+    "asOf": "2026-12-20",
+    "notes": "One side unit; pair requires quantity 2 on a bundle or build line item. Weight omitted because unpublished on sram.com."
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "bundle",
+  "bundle": {
+    "id": "openbikespec.org/bundle/sram/apex-xplr-axs-1x12-11-44t",
+    "name": "Apex XPLR AXS 1x12 Groupset (40T, 11-44T)",
+    "brand": "SRAM",
+    "tags": [
+      "groupset",
+      "gravel",
+      "1x12",
+      "wireless",
+      "axs"
+    ],
+    "description": "Wireless 1x12 gravel groupset with 40T 170mm DUB Wide crankset, standard-hanger XPLR AXS rear derailleur, 11-44T HG-11 cassette, and flat-mount hydraulic disc brakes.",
+    "items": [
+      {
+        "partId": "openbikespec.org/part/sram/ed-apx-d1",
+        "quantity": 2
+      },
+      {
+        "partId": "openbikespec.org/part/sram/rd-apx-1e-d1",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/sram/fc-apx-1w-d1-40t-170mm",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/sram/cs-pg-1231-d1-11-44t",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/sram/cn-apx-d1",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/sram/bb-dub-bsa-a1",
+        "quantity": 1,
+        "optional": true,
+        "note": "Select bottom bracket to match frame shell."
+      }
+    ],
+    "asOf": "2026-12-20",
+    "sourceUrl": "https://www.sram.com/en/sram/models/rd-apx-1e-d1"
+  }
+}
