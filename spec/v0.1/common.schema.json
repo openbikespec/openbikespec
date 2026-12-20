@@ -417,6 +417,7 @@
         "type": { "type": "string" },
         "tags": { "$ref": "#/$defs/Tags" },
         "brand": { "type": "string" },
+        "model": { "type": "string" },
         "sku": { "type": "string" },
         "modelYear": { "type": "integer", "minimum": 1800 },
         "revision": { "type": "string" },

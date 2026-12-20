@@ -6,6 +6,7 @@
     "name": "Example Hawk30 Carbon Wheelset",
     "type": "wheelset",
     "brand": "Example Wheels",
+    "model": "Hawk30",
     "modelYear": 2026,
     "specs": "29er, 30mm internal width, XD, 28h",
     "weightGrams": 1394,

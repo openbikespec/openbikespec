@@ -21,7 +21,7 @@
 * **`generatedAt`:** Maximum entity `asOf` date across all included records (`YYYY-MM-DD`).
 * **`contentHash`:** SHA-256 digest of compact JSON over `{ frames, parts, bundles }` with all object keys recursively sorted in ASCII order (`canonicalJsonStringify`).
 * **`frames`:** Full single-size bare `OpenBikeSpecFrameDoc` records sorted deterministically by ID. Resolve `frame.stockForkId` in the `parts` map to inspect OEM stock fork specs. Apps can group frames by `(brand, model, revision/modelYear)` without losing per-size clearances, weights, or SKUs.
-* **`parts`:** Full `OpenBikeSpecPartDoc` records sorted deterministically by ID.
+* **`parts`:** Full `OpenBikeSpecPartDoc` records sorted deterministically by ID. Apps can group part variants by `(brand, model)` when `model` is set.
 * **`bundles`:** Full `OpenBikeSpecBundleDoc` records sorted deterministically by ID.
 
 ## Expanding Bundles

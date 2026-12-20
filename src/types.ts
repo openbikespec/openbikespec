@@ -215,6 +215,7 @@ export interface Part {
   type?: string;
   tags?: string[];
   brand?: string;
+  model?: string;
   sku?: string;
   modelYear?: number;
   revision?: string;

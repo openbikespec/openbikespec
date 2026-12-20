@@ -303,6 +303,7 @@ describe('OpenBikeSpec registries, validator, and catalog hygiene', () => {
           id: 'openbikespec.org/part/test/ext-part',
           name: 'Ext Part',
           brand: 'Test',
+          model: 'Loam Stem',
           type: 'stem',
           sourceUrl: 'https://example.com/stem',
           asOf: '2026-12-19',
