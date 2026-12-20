@@ -1,0 +1,31 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/maxxis/rekon-29x2-60-dual-exo-tr",
+    "name": "Maxxis Rekon 29x2.60\" (Dual, EXO, TR)",
+    "type": "tire",
+    "tags": [
+      "mtb",
+      "29er",
+      "tubeless"
+    ],
+    "brand": "Maxxis",
+    "sku": "TB96962100",
+    "specs": "29x2.60 in (ETRTO 66-622), Dual Compound, 60 TPI, EXO sidewall protection, Tubeless Ready, foldable bead, 40 psi max, black",
+    "weightGrams": 941,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "wheel_bsd",
+        "spec": "622"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.maxxis.com/us/tire/rekon/",
+    "asOf": "2026-12-19",
+    "notes": "Standard black Dual Compound EXO/TR 29x2.60 variant (TB96962100)."
+  }
+}

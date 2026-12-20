@@ -1,0 +1,26 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/sram/sl-90-a1",
+    "name": "Eagle 90 Transmission Trigger Shifter",
+    "type": "shifter",
+    "tags": [
+      "mtb",
+      "1x12",
+      "mechanical",
+      "t-type"
+    ],
+    "brand": "SRAM",
+    "sku": "SL-90-A1",
+    "specs": "12-speed mechanical trigger shifter, T-Type actuation, bar clamp included, MatchMaker X compatible, 2200mm cable",
+    "weightGrams": 135,
+    "weightSource": "claimed",
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.sram.com/en/sram/models/sl-90-a1",
+    "asOf": "2026-12-19",
+    "notes": "Claimed weight is SRAM engineering estimate with cable."
+  }
+}

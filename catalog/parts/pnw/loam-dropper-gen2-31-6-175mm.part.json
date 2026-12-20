@@ -1,0 +1,32 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/pnw/loam-dropper-gen2-31-6-175mm",
+    "name": "PNW Loam Dropper Post Gen 2 (31.6mm, 175mm)",
+    "type": "seatpost",
+    "tags": [
+      "mtb",
+      "dropper"
+    ],
+    "brand": "PNW Components",
+    "specs": "31.6mm diameter, 175mm travel (tool-less 25mm adjust down to 150mm in 5mm steps), internal routing, 485mm total length, 120mm min / 279mm full insertion, 206mm stack",
+    "weightGrams": 544,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "seatpost",
+        "spec": "31.6",
+        "params": {
+          "diameterMm": 31.6
+        }
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.pnwcomponents.com/products/loam-dropper-post",
+    "asOf": "2026-12-19",
+    "notes": "Spec'd on Esker Hayduke LVS Ti sizes MD, LG, and XL (adjustable 175mm to 150mm). Variant SKU omitted."
+  }
+}

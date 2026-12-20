@@ -1,0 +1,56 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/esker/house-wheelset-29-boost",
+    "name": "Esker Cycles House Wheelset 29\" (Boost, 6-Bolt)",
+    "type": "wheelset",
+    "tags": [
+      "mtb",
+      "alloy",
+      "29er",
+      "boost"
+    ],
+    "brand": "Esker",
+    "specs": "29 in, 6061 alloy rim, 30mm internal width, 15x110mm front / 12x148mm rear Boost, 6-bolt disc, 27 POE",
+    "weightGrams": null,
+    "interfaces": [
+      {
+        "role": "wheel_bsd",
+        "position": "front",
+        "spec": "622",
+        "params": {
+          "internalWidthMm": 30
+        }
+      },
+      {
+        "role": "wheel_bsd",
+        "position": "rear",
+        "spec": "622",
+        "params": {
+          "internalWidthMm": 30
+        }
+      },
+      {
+        "role": "axle",
+        "position": "front",
+        "spec": "15x110"
+      },
+      {
+        "role": "axle",
+        "position": "rear",
+        "spec": "12x148"
+      },
+      {
+        "role": "rotor_mount",
+        "spec": "6-bolt"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://eskercycles.com/2026-hayduke-lvs-ti-frame/",
+    "asOf": "2026-12-19",
+    "notes": "Specs from Esker Hayduke LVS Ti build options. No standalone wheelset page, weight, spoke count, or freehub breakdown published by Esker."
+  }
+}

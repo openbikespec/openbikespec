@@ -1,0 +1,74 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/enve/mountain-fork-boost",
+    "name": "ENVE Mountain Fork (Boost 15x110)",
+    "type": "fork",
+    "tags": [
+      "mtb",
+      "carbon",
+      "rigid",
+      "29er"
+    ],
+    "brand": "ENVE",
+    "sku": "200-2002-101",
+    "specs": "One-piece carbon, 490/492mm A-C, 44/52mm flip-chip offset, 1-1/8 to 1-1/2 in tapered steerer (300mm), 15x110mm Boost, post mount (180mm max rotor)",
+    "weightGrams": 676,
+    "weightSource": "claimed",
+    "fork": {
+      "offsetMm": 44,
+      "axleToCrownMm": 490,
+      "travelMm": 0
+    },
+    "clearances": [
+      {
+        "bsdMm": 622,
+        "position": "front",
+        "maxTireWidthMm": 76.2,
+        "withFendersMm": 76.2
+      }
+    ],
+    "mounts": [
+      {
+        "location": "fork_blade",
+        "kind": "boss",
+        "note": "Fork arm accessory mounts with placeholder bolts"
+      },
+      {
+        "location": "fork_crown",
+        "kind": "fender",
+        "note": "Integrated removable carbon fender included"
+      }
+    ],
+    "interfaces": [
+      {
+        "role": "axle",
+        "position": "front",
+        "spec": "15x110"
+      },
+      {
+        "role": "steerer",
+        "spec": "28.6_threadless"
+      },
+      {
+        "role": "crown_race",
+        "spec": "40"
+      },
+      {
+        "role": "brake_mount",
+        "position": "front",
+        "spec": "post_mount",
+        "params": {
+          "maxRotorMm": 180
+        }
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://enve.com/products/mountain-fork",
+    "asOf": "2026-12-19",
+    "notes": "Claimed weight 676 g with hose clasps (719 g with integrated removable carbon fender). Reversible dropout flip-chip sets 44mm offset / 490mm A-C (recorded) or 52mm offset / 492mm A-C. Designed for 100-140mm travel frames (120mm corrected)."
+  }
+}

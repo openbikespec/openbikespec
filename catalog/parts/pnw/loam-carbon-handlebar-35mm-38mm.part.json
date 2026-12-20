@@ -1,0 +1,33 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/pnw/loam-carbon-handlebar-35mm-38mm",
+    "name": "PNW Loam Carbon Handlebar (35mm, 38mm Rise)",
+    "type": "handlebar",
+    "tags": [
+      "mtb",
+      "carbon",
+      "flat-bar"
+    ],
+    "brand": "PNW Components",
+    "specs": "Pre-preg UD carbon (CBD layup), 800mm width (740mm min trim), 35.0mm clamp (70mm max clamp width), 38mm rise, 10 deg backsweep, 5 deg upsweep",
+    "weightGrams": 233,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "handlebar_clamp",
+        "spec": "35.0",
+        "params": {
+          "clampWidthMm": 70
+        }
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.pnwcomponents.com/products/the-loam-carbon-handlebar",
+    "asOf": "2026-12-19",
+    "notes": "Claimed weight for 38mm rise. EFBE MTB Gravity Category 5 rated; 286 lb rider weight limit. Variant SKU omitted."
+  }
+}

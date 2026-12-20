@@ -1,0 +1,36 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/pnw/loam-stem-35mm-50mm",
+    "name": "PNW Loam Stem (35mm Clamp, 50mm)",
+    "type": "stem",
+    "tags": [
+      "mtb",
+      "alloy"
+    ],
+    "brand": "PNW Components",
+    "specs": "CNC 6061 alloy, 50mm length, 35.0mm bar clamp, 1-1/8 in threadless steerer, 0 deg rise, 38mm stack height, 58mm faceplate width",
+    "weightGrams": 154,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "steerer",
+        "spec": "28.6_threadless"
+      },
+      {
+        "role": "handlebar_clamp",
+        "spec": "35.0",
+        "params": {
+          "clampWidthMm": 58
+        }
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.pnwcomponents.com/products/the-loam-stem",
+    "asOf": "2026-12-19",
+    "notes": "Variant SKU omitted because page JSON-LD lists only the 31.8x32mm default SKU. EFBE MTB Gravity Category 5 rated."
+  }
+}

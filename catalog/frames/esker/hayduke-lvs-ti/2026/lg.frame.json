@@ -1,0 +1,145 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "frame",
+  "frame": {
+    "id": "openbikespec.org/frame/esker/hayduke-lvs-ti/2026/lg",
+    "name": "Esker Hayduke LVS Ti (S3/LG)",
+    "brand": "Esker",
+    "model": "Hayduke LVS Ti",
+    "modelYear": 2026,
+    "sizeLabel": "LG",
+    "discipline": "bikepacking",
+    "material": "titanium",
+    "tags": [
+      "hardtail",
+      "longtail",
+      "cargo",
+      "bikepacking",
+      "titanium",
+      "29er"
+    ],
+    "barStyle": "flat",
+    "weightGrams": null,
+    "riderHeightMm": {
+      "min": 1753,
+      "max": 1854
+    },
+    "geometry": {
+      "stackMm": 630,
+      "reachMm": 470,
+      "headTubeAngleDeg": 67.5,
+      "seatTubeAngleDeg": 74,
+      "bbDropMm": 65,
+      "chainstayLengthMm": 600,
+      "chainstayRangeMm": {
+        "min": 600,
+        "max": 614
+      },
+      "headTubeLengthMm": 120,
+      "seatTubeLengthCtMm": 485,
+      "effectiveTopTubeMm": 649,
+      "wheelbaseMm": 1344,
+      "fork": {
+        "offsetMm": 44,
+        "axleToCrownMm": 495,
+        "travelMm": 120,
+        "sagPercent": 30
+      }
+    },
+    "clearances": [
+      {
+        "bsdMm": 622,
+        "position": "rear",
+        "maxTireWidthMm": 76.2
+      }
+    ],
+    "mounts": [
+      {
+        "location": "down_tube",
+        "kind": "boss",
+        "note": "Inside front triangle bottle and 3-pack mounts"
+      },
+      {
+        "location": "down_tube_underside",
+        "kind": "boss",
+        "note": "Under down tube bottle and 3-pack mounts"
+      },
+      {
+        "location": "seat_tube",
+        "kind": "boss",
+        "note": "Hitching Post seat tube bottle boss and gear strap mount"
+      },
+      {
+        "location": "top_tube",
+        "kind": "boss",
+        "note": "Top tube accessory bolts"
+      },
+      {
+        "location": "seatstay",
+        "kind": "rack",
+        "note": "Mid-mount seatstay rack mounts and M6 direct-fit Molle Rackwald mounts"
+      },
+      {
+        "location": "rear_dropout",
+        "kind": "rack",
+        "note": "M5-tapped Portage dropout rack mount bolts"
+      }
+    ],
+    "interfaces": [
+      {
+        "role": "axle",
+        "position": "rear",
+        "spec": "12x148",
+        "params": {
+          "threadPitchMm": 1
+        }
+      },
+      {
+        "role": "bottom_bracket",
+        "spec": "BSA-73"
+      },
+      {
+        "role": "headset",
+        "position": "upper",
+        "spec": "ZS44/28.6"
+      },
+      {
+        "role": "headset",
+        "position": "lower",
+        "spec": "EC44/40"
+      },
+      {
+        "role": "headset",
+        "position": "lower",
+        "spec": "EC44/30"
+      },
+      {
+        "role": "seatpost",
+        "spec": "31.6",
+        "params": {
+          "diameterMm": 31.6,
+          "maxInsertionMm": 385,
+          "dropperRouting": "internal"
+        }
+      },
+      {
+        "role": "brake_mount",
+        "position": "rear",
+        "spec": "post_mount",
+        "params": {
+          "nativeRotorMm": 180
+        }
+      },
+      {
+        "role": "derailleur_hanger",
+        "spec": "UDH"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://eskercycles.com/2026-hayduke-lvs-ti-frame/",
+    "asOf": "2026-12-19",
+    "notes": "Seamless double-butted cold-shaped 3/2.5 Ti. 44mm ID / 50mm OD head tube (13mm lower stack). Adjustable UDH Portage dropouts (600-614mm chainstay; 180mm M12x1.0 rear axle; SRAM Transmission uses the 2 longest FAN positions). Max chainring 34T round / 32T oval (52/55mm chainline). 34.9mm seatpost clamp. Designed around 29x2.6 in; clears up to 29x3.0 in (76.2 mm). 30 total attachment points."
+  }
+}

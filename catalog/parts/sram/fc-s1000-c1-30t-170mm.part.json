@@ -1,0 +1,30 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/sram/fc-s1000-c1-30t-170mm",
+    "name": "S1000 Eagle Crankset (30T, 170mm)",
+    "type": "crankset",
+    "tags": [
+      "mtb",
+      "1x12",
+      "t-type"
+    ],
+    "brand": "SRAM",
+    "sku": "FC-S1000-C1",
+    "specs": "1x12 Eagle / T-Type, 30T 8-bolt direct-mount chainring (3mm offset), 170mm crank arms, 55mm chainline, 174mm Q-factor, DUB MTB Wide spindle",
+    "weightGrams": null,
+    "interfaces": [
+      {
+        "role": "crank_spindle",
+        "spec": "DUB-28.99"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.sram.com/en/sram/models/fc-s1000-c1",
+    "asOf": "2026-12-19",
+    "notes": "OE-only crankset. Q-factor (174 mm) and DUB MTB Wide compatibility from SRAM Eagle Transmission Frame Fit Specifications PDF. Weight omitted because not published by SRAM."
+  }
+}

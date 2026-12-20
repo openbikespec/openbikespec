@@ -1,0 +1,32 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "bundle",
+  "bundle": {
+    "id": "openbikespec.org/bundle/microshift/advent-x-1x10-11-48t",
+    "name": "ADVENT X 1x10 Shifting Group (11-48T)",
+    "brand": "microSHIFT",
+    "tags": [
+      "groupset",
+      "mtb",
+      "1x10",
+      "mechanical"
+    ],
+    "description": "Mechanical 1x10 microSHIFT ADVENT X rear shifting group with 11-48T HG cassette, clutched medium-cage rear derailleur, and Trail Trigger Pro shifter.",
+    "items": [
+      {
+        "partId": "openbikespec.org/part/microshift/sl-m9605-r",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/microshift/rd-m6205am",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/microshift/cs-g104-11-48t",
+        "quantity": 1
+      }
+    ],
+    "sourceUrl": "https://www.microshift.com/models/rd-m6205am/",
+    "asOf": "2026-12-19"
+  }
+}

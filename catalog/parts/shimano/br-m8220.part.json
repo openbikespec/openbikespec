@@ -1,0 +1,32 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/shimano/br-m8220",
+    "name": "Deore XT BR-M8220 4-Piston Brake Caliper",
+    "type": "brake_caliper",
+    "tags": [
+      "mtb",
+      "hydraulic",
+      "4-piston",
+      "mineral-oil"
+    ],
+    "brand": "Shimano",
+    "sku": "BR-M8220",
+    "specs": "4-piston hydraulic disc brake caliper, post mount, Shimano low-viscosity mineral oil, banjo hose joint (SM-BH90-SBM), 160-220mm rotor compatible",
+    "weightGrams": 148,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "brake_mount",
+        "spec": "post_mount"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://productinfo.shimano.com/en/product/BR-M8220",
+    "asOf": "2026-12-19",
+    "notes": "Single caliper (front/rear); pair requires quantity 2. Claimed average weight 148 g caliper only (complete kit 310 g front / 330 g rear)."
+  }
+}

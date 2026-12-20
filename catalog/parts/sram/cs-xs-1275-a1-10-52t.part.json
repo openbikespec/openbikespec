@@ -1,0 +1,31 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/sram/cs-xs-1275-a1-10-52t",
+    "name": "XS-1275 Eagle Transmission Cassette (10-52T)",
+    "type": "cassette",
+    "tags": [
+      "mtb",
+      "1x12",
+      "t-type"
+    ],
+    "brand": "SRAM",
+    "sku": "CS-XS-1275-A1",
+    "specs": "12-speed, 10-52T (10-12-14-16-18-21-24-28-32-38-44-52), full X-SYNC T-Type, 55mm chainline, XD driver",
+    "weightGrams": 445,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "freehub",
+        "spec": "XD"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.sram.com/en/sram/models/cs-xs-1275-a1",
+    "asOf": "2026-12-19",
+    "notes": "Claimed weight is SRAM engineering estimate. Paired with Eagle 90 Transmission groupset (GS-90-A1)."
+  }
+}

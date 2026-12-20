@@ -1,0 +1,25 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/microshift/sl-m9605-r",
+    "name": "ADVENT X SL-M9605-R Trail Trigger Pro Shifter",
+    "type": "shifter",
+    "tags": [
+      "mtb",
+      "1x10",
+      "mechanical"
+    ],
+    "brand": "microSHIFT",
+    "sku": "SL-M9605-R",
+    "specs": "10-speed right-hand trigger shifter, internal cartridge bearings, silicone thumb pad, aluminum bar clamp",
+    "weightGrams": 120,
+    "weightSource": "claimed",
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.microshift.com/models/sl-m9605-r/",
+    "asOf": "2026-12-19",
+    "notes": "Compatible with microSHIFT ADVENT X and Sword rear derailleurs only."
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/pnw/loam-lever-gen2",
+    "name": "PNW Loam Dropper Lever Gen 2",
+    "type": "dropper_lever",
+    "tags": [
+      "mtb",
+      "dropper"
+    ],
+    "brand": "PNW Components",
+    "specs": "CNC billet aluminum, sealed cartridge bearing, silicone thumb pad, bidirectional cable routing, 22.2mm clamp / SRAM MMX / Shimano I-SPEC II / I-SPEC EV mount options",
+    "weightGrams": 36,
+    "weightSource": "claimed",
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.pnwcomponents.com/products/loam-lever-dropper-remote-gen-2",
+    "asOf": "2026-12-19",
+    "notes": "Claimed weight 36 g without clamp or mount adapter. Variant SKU omitted."
+  }
+}

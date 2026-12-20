@@ -1,0 +1,25 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/microshift/rd-m6205am",
+    "name": "ADVENT X RD-M6205AM Rear Derailleur",
+    "type": "rear_derailleur",
+    "tags": [
+      "mtb",
+      "1x10",
+      "mechanical"
+    ],
+    "brand": "microSHIFT",
+    "sku": "RD-M6205AM",
+    "specs": "10-speed mechanical rear derailleur, medium aluminum cage, ratchet-and-pawl switchable clutch, 46-48T max cog, 41T capacity",
+    "weightGrams": 313,
+    "weightSource": "claimed",
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.microshift.com/models/rd-m6205am/",
+    "asOf": "2026-12-19",
+    "notes": "Compatible with microSHIFT ADVENT X and Sword shifters only."
+  }
+}

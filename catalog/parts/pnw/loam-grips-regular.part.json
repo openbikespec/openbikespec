@@ -1,0 +1,23 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/pnw/loam-grips-regular",
+    "name": "PNW Loam Grips (Regular 30mm, Pair)",
+    "type": "grip",
+    "tags": [
+      "mtb",
+      "lock-on"
+    ],
+    "brand": "PNW Components",
+    "specs": "25A durometer rubber, 30mm average diameter, 133.5mm length, single lock-on clamp, closed end, sold as pair",
+    "weightGrams": 90,
+    "weightSource": "claimed",
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.pnwcomponents.com/products/loam-grips",
+    "asOf": "2026-12-19",
+    "notes": "Claimed weight is 90 g per pair for Regular (OG 30mm) size."
+  }
+}

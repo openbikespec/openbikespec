@@ -1,0 +1,25 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/sram/cn-ttyp-gx-a1",
+    "name": "GX Eagle Transmission Flattop Chain",
+    "type": "chain",
+    "tags": [
+      "mtb",
+      "1x12",
+      "t-type"
+    ],
+    "brand": "SRAM",
+    "sku": "CN-TTYP-GX-A1",
+    "specs": "12-speed T-Type Flattop chain, 126 links, solid pin, PowerLock 12s T-Type connector",
+    "weightGrams": 285,
+    "weightSource": "claimed",
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.sram.com/en/sram/models/cn-ttyp-gx-a1",
+    "asOf": "2026-12-19",
+    "notes": "Claimed weight for 126 links with PowerLock. Paired with Eagle 90 Transmission groupset (GS-90-A1)."
+  }
+}

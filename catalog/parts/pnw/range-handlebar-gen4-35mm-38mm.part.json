@@ -1,0 +1,33 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/pnw/range-handlebar-gen4-35mm-38mm",
+    "name": "PNW Range Handlebar Gen 4 (35mm, 38mm Rise)",
+    "type": "handlebar",
+    "tags": [
+      "mtb",
+      "alloy",
+      "flat-bar"
+    ],
+    "brand": "PNW Components",
+    "specs": "2014 aluminum alloy, 800mm width, 35.0mm clamp (70mm clamp zone), 38mm rise, 10 deg backsweep, 5 deg upsweep",
+    "weightGrams": 318,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "handlebar_clamp",
+        "spec": "35.0",
+        "params": {
+          "clampWidthMm": 70
+        }
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.pnwcomponents.com/products/range-handlebar-gen-4",
+    "asOf": "2026-12-19",
+    "notes": "Claimed weight for 35mm clamp x 38mm rise configuration. Variant SKU omitted."
+  }
+}

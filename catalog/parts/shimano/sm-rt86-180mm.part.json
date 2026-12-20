@@ -1,0 +1,30 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/shimano/sm-rt86-180mm",
+    "name": "Shimano SM-RT86 180mm Ice-Tech Rotor (6-Bolt)",
+    "type": "rotor",
+    "tags": [
+      "mtb",
+      "disc-brake"
+    ],
+    "brand": "Shimano",
+    "sku": "SM-RT86",
+    "specs": "180mm Ice Technologies 3-layer stainless/aluminum/stainless rotor, 1.75mm thickness, 6-bolt mount, narrow pad shape (resin or metal)",
+    "weightGrams": 154,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "rotor_mount",
+        "spec": "6-bolt"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://productinfo.shimano.com/en/product/SM-RT86",
+    "asOf": "2026-12-19",
+    "notes": "Claimed average weight for 180mm rotor from Shimano product specification sheet."
+  }
+}

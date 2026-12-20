@@ -1,0 +1,29 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/sram/rt-cln-a2-180mm-centerlock",
+    "name": "SRAM CenterLine 180mm Rotor (Center Lock)",
+    "type": "rotor",
+    "tags": [
+      "mtb",
+      "disc-brake"
+    ],
+    "brand": "SRAM",
+    "sku": "RT-CLN-A2",
+    "specs": "180mm disc brake rotor, 1.85mm nominal thickness, Center Lock mount, rounded edges",
+    "weightGrams": null,
+    "interfaces": [
+      {
+        "role": "rotor_mount",
+        "spec": "centerlock"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.sram.com/en/sram/models/rt-cln-a2",
+    "asOf": "2026-12-19",
+    "notes": "Weight omitted because not published by SRAM. Matches Center Lock wheelsets such as Berd HAWK30."
+  }
+}

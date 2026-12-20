@@ -1,0 +1,31 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/sram/db-db8-a1",
+    "name": "SRAM DB8 Hydraulic Disc Brake (single wheel)",
+    "type": "brake",
+    "tags": [
+      "mtb",
+      "hydraulic",
+      "4-piston",
+      "mineral-oil"
+    ],
+    "brand": "SRAM",
+    "sku": "DB-DB8-A1",
+    "specs": "4-piston hydraulic disc brake (lever, hose, and post-mount caliper for one wheel), SRAM mineral oil, steel-backed organic pads, tooled reach adjust",
+    "weightGrams": null,
+    "interfaces": [
+      {
+        "role": "brake_mount",
+        "spec": "post_mount"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.sram.com/en/sram/models/db-db8-a1",
+    "asOf": "2026-12-19",
+    "notes": "Single-wheel brake unit; front and rear pair requires quantity 2 on a bundle or build line item. Weight omitted because not published by SRAM."
+  }
+}

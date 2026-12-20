@@ -1,0 +1,30 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/microshift/cs-g104-11-48t",
+    "name": "ADVENT X CS-G104 Cassette (11-48T)",
+    "type": "cassette",
+    "tags": [
+      "mtb",
+      "1x10"
+    ],
+    "brand": "microSHIFT",
+    "sku": "CS-G104 11-48",
+    "specs": "10-speed, 11-48T (11-13-15-18-21-24-28-34-40-48), alloy spider with 40T/48T aluminum cogs and steel lower cogs, HG freehub",
+    "weightGrams": 424,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "freehub",
+        "spec": "HG"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.microshift.com/models/cs-g104-11-48t/",
+    "asOf": "2026-12-19",
+    "notes": "G-Series alloy-spider variant of ADVENT X 11-48T cassette."
+  }
+}

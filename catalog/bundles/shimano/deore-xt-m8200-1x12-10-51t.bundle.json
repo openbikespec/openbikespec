@@ -1,0 +1,40 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "bundle",
+  "bundle": {
+    "id": "openbikespec.org/bundle/shimano/deore-xt-m8200-1x12-10-51t",
+    "name": "Deore XT M8200 1x12 Drivetrain (10-51T)",
+    "brand": "Shimano",
+    "tags": [
+      "groupset",
+      "mtb",
+      "1x12",
+      "mechanical"
+    ],
+    "description": "Mechanical 1x12 Shimano Deore XT M8200 drivetrain with 30T 170mm crankset, SLX 10-51T Micro Spline cassette, and CN-M8100 chain.",
+    "items": [
+      {
+        "partId": "openbikespec.org/part/shimano/sl-m8200-r",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/shimano/rd-m8200-sgs",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/shimano/fc-m8200-30t-170mm",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/shimano/cs-m7100-12-10-51t",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/shimano/cn-m8100",
+        "quantity": 1
+      }
+    ],
+    "sourceUrl": "https://productinfo.shimano.com/en/product/RD-M8200-SGS",
+    "asOf": "2026-12-19"
+  }
+}
