@@ -1,0 +1,41 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/continental/grand-prix-5000-s-tr-700x32c",
+    "name": "Continental Grand Prix 5000 S TR 700x32c",
+    "type": "tire",
+    "tags": [
+      "road",
+      "all-road",
+      "700c",
+      "tubeless",
+      "hookless-compatible"
+    ],
+    "brand": "Continental",
+    "sku": "0101869",
+    "specs": "700x32c (ETRTO 32-622), BlackChili compound, Vectran Breaker, Tubeless Ready, hookless compatible up to 5.0 bar (73 psi), foldable bead, black",
+    "weightGrams": 325,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "wheel_bsd",
+        "spec": "622"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.continental-tires.com/products/b2c/bicycle/tires/grand-prix-5000-s-tr/",
+    "asOf": "2026-12-20",
+    "notes": "Black sidewall variant (0101869). Hookless rim pressure limit 5.0 bar (73 psi).",
+    "model": "Grand Prix 5000 S TR",
+    "tire": {
+      "bsdMm": 622,
+      "widthMm": 32,
+      "tubelessReady": true,
+      "hooklessCompatible": true,
+      "maxHooklessPressureBar": 5
+    }
+  }
+}

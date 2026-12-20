@@ -1,0 +1,43 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/maxxis/minion-dhf-29x2-50-wt-3c-maxxterra-exo-tr",
+    "name": "Maxxis Minion DHF 29x2.50\" WT (3C MaxxTerra, EXO, TR)",
+    "type": "tire",
+    "tags": [
+      "mtb",
+      "trail",
+      "enduro",
+      "29er",
+      "tubeless"
+    ],
+    "brand": "Maxxis",
+    "sku": "TB96800300",
+    "specs": "29x2.50 in WT (ETRTO 63-622), 3C MaxxTerra compound, 60 TPI, EXO sidewall protection, Wide Trail (optimized for 30-35mm inner rim width), Tubeless Ready, foldable bead, 50 psi max, black",
+    "weightGrams": 1099,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "wheel_bsd",
+        "spec": "622"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.maxxis.com/us/tire/minion-dhf/",
+    "asOf": "2026-12-20",
+    "notes": "Standard black 3C MaxxTerra EXO/TR 29x2.50 WT variant (TB96800300).",
+    "model": "Minion DHF",
+    "tire": {
+      "bsdMm": 622,
+      "widthMm": 63,
+      "tubelessReady": true,
+      "recommendedRimWidthMm": {
+        "min": 30,
+        "max": 35
+      }
+    }
+  }
+}

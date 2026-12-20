@@ -1,0 +1,42 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/maxxis/dissector-29x2-40-wt-3c-maxxterra-exo-tr",
+    "name": "Maxxis Dissector 29x2.40\" WT (3C MaxxTerra, EXO, TR)",
+    "type": "tire",
+    "tags": [
+      "mtb",
+      "trail",
+      "29er",
+      "tubeless"
+    ],
+    "brand": "Maxxis",
+    "sku": "TB00241200",
+    "specs": "29x2.40 in WT (ETRTO 61-622), 3C MaxxTerra compound, 60 TPI, EXO sidewall protection, Wide Trail (optimized for 30-35mm inner rim width), Tubeless Ready, foldable bead, 50 psi max, black",
+    "weightGrams": 956,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "wheel_bsd",
+        "spec": "622"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.maxxis.com/us/tire/dissector/",
+    "asOf": "2026-12-20",
+    "notes": "Standard black 3C MaxxTerra EXO/TR 29x2.40 WT variant (TB00241200).",
+    "model": "Dissector",
+    "tire": {
+      "bsdMm": 622,
+      "widthMm": 61,
+      "tubelessReady": true,
+      "recommendedRimWidthMm": {
+        "min": 30,
+        "max": 35
+      }
+    }
+  }
+}

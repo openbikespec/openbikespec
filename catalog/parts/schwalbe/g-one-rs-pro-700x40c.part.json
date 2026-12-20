@@ -1,0 +1,37 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/schwalbe/g-one-rs-pro-700x40c",
+    "name": "Schwalbe G-One RS Pro 700x40c",
+    "type": "tire",
+    "tags": [
+      "gravel",
+      "700c",
+      "tubeless"
+    ],
+    "brand": "Schwalbe",
+    "sku": "11654583",
+    "specs": "700x40c (ETRTO 40-622), ADDIX Race compound, Race Pro (Super Race) carcass, V-Guard puncture protection, Tubeless Ready (TLR), folding bead, black",
+    "weightGrams": 475,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "wheel_bsd",
+        "spec": "622"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.schwalbetires.com/G-One-RS-PRO-11654583",
+    "asOf": "2026-12-20",
+    "notes": "Black sidewall variant (11654583).",
+    "model": "G-One RS Pro",
+    "tire": {
+      "bsdMm": 622,
+      "widthMm": 40,
+      "tubelessReady": true
+    }
+  }
+}

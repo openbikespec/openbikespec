@@ -1,0 +1,37 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/panaracer/gravelking-sk-tlr-700x40c",
+    "name": "Panaracer GravelKing SK TLR 700x40c",
+    "type": "tire",
+    "tags": [
+      "gravel",
+      "700c",
+      "tubeless"
+    ],
+    "brand": "Panaracer",
+    "sku": "RF740-GKSK-B2",
+    "specs": "700x40c (ETRTO 40-622), ZSG Gravel compound, TuffTex casing, BeadLock, Tubeless Ready, foldable bead, black",
+    "weightGrams": 480,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "wheel_bsd",
+        "spec": "622"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://panaracer.com/en/products/gravel/gravelking-sk/",
+    "asOf": "2026-12-20",
+    "notes": "Standard TLR black sidewall variant (RF740-GKSK-B2).",
+    "model": "GravelKing SK",
+    "tire": {
+      "bsdMm": 622,
+      "widthMm": 40,
+      "tubelessReady": true
+    }
+  }
+}
