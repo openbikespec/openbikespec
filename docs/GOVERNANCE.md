@@ -31,3 +31,10 @@
 * **Typo or transcription fix:** Edit the existing file in place when correcting an error against the original `sourceUrl`. Update `asOf` to the verification date.
 * **New geometry revision:** Create a new file with a new `revision` (or `modelYear`) and `id`, and set `supersedes` to the previous `id`.
 * **Deprecated hardware:** Retain released records for build-sheet history. Mark replacements via `supersedes` on the newer record.
+
+## Publishing Releases
+
+* **Hosted site and index:** Every push to `main` runs `.github/workflows/pages.yml`. That workflow deploys schemas, registries, and `catalog-v0.1.json` to `https://openbikespec.org/`.
+* **Package version bump:** Update `"version"` in `package.json` and merge the commit to `main` before creating a release.
+* **GitHub Release tag:** Create a GitHub Release with tag `v<version>` matching `package.json` (for example, `v0.1.1`).
+* **Automated npm publish:** Publishing the GitHub Release runs `.github/workflows/publish.yml`. The workflow checks the tag, runs `npm run check`, and publishes to npm with provenance via Trusted Publishing.
