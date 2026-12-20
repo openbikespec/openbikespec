@@ -4,6 +4,21 @@
   "type": "module",
   "description": "OpenBikeSpec v0.1 JSON schemas, registries, TypeScript validator, and CLI.",
   "license": "MIT",
+  "homepage": "https://github.com/openbikespec/openbikespec#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/openbikespec/openbikespec.git"
+  },
+  "bugs": {
+    "url": "https://github.com/openbikespec/openbikespec/issues"
+  },
+  "keywords": [
+    "openbikespec",
+    "bicycle",
+    "bike-geometry",
+    "json-schema",
+    "cycling"
+  ],
   "engines": {
     "node": ">=20.10.0"
   },
@@ -40,6 +55,7 @@
     "validate": "tsx src/cli/openbikespec.ts validate --catalog",
     "format-check": "tsx src/cli/openbikespec.ts format-check",
     "build-index": "tsx src/cli/openbikespec.ts build-index",
-    "check": "npm run typecheck && npm run test && npm run validate && npm run format-check && npm run build-index && npm run build"
+    "check": "npm run typecheck && npm run test && npm run validate && npm run format-check && npm run build-index && npm run build",
+    "prepublishOnly": "npm run check"
   }
 }
