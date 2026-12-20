@@ -11,7 +11,7 @@
 * **Require real records:** Add a new canonical `Interface.role`, `Mount`, or `Part.type` only alongside verified catalog records that use it.
 * **Model real mating joints:** Each `Interface.role` must define one concrete two-part mechanical joint with canonical `spec` tokens.
 * **Defer speculative roles:** Do not add placeholder roles until concrete mating hardware enters the `Catalog`.
-* **Future ecosystem model:** Drivetrain compatibility (speed count, chain standard, max cog, pull ratio) belongs in a future system-level construct, not forced into two-part `Interface` rows.
+* **Pairwise drivetrain and brake joints:** `interfaces.json` registers `brake_actuation`, `shift_actuation`, and `chain_profile` for pairwise compatibility checks. Multi-variable capacity math (derailleur wrap capacity and chainring bounds) remains a future system-level construct.
 * **Keep descriptive metadata open:** Do not police `discipline`, `material`, or `tags` in Layer 2.
 
 ## Experimental Sections

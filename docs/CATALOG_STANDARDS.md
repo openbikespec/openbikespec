@@ -19,7 +19,7 @@ These rules govern every record under `catalog/`. `npm run validate` and `npm ru
 `npm run validate` rejects a `Catalog` file when any check fails:
 
 * **No unknown properties:** `validateCatalogRecord` derives a strict schema from `spec/v0.1/*.schema.json` and rejects any key outside `extensions`.
-* **Required curation fields:** Provide `brand` and `type` on catalog parts. Provide `brand`, `model`, and `sizeLabel` on catalog frames.
+* **Required curation fields:** Provide `brand`, `model`, and `type` on catalog parts. Provide `brand`, `model`, and `sizeLabel` on catalog frames.
 * **Single metadata home:** Place `sourceUrl` (`https://`) and `asOf` (`YYYY-MM-DD`) on the entity object only, not the root document.
 * **No `quantity` on parts:** Omit `quantity` on catalog `.part.json` records; put counts on `BundleItem.quantity`.
 * **Path matches ID:** File path must match `expectedCatalogRelPath(id, kind)`.
@@ -27,6 +27,8 @@ These rules govern every record under `catalog/`. `npm run validate` and `npm ru
 * **Zero warnings:** `openbikespec validate --catalog` fails on any Layer 2 warning in `catalog/` files or valid fixtures.
 * **Valid bundle references:** Every `partId` inside `bundle.items` must match an existing `Part` ID in `catalog/parts/`.
 * **Valid stock fork references:** `Frame.stockForkId`, when set, must match an existing `Part` ID with `type: "fork"`. Shared metrics in `Frame.geometry.fork` (`offsetMm`, `axleToCrownMm`, `travelMm`) must equal `Part.fork`. Frame interfaces must not conflict with stock fork interfaces.
+* **Valid stock shock references:** `Frame.stockShockId`, when set, must match an existing `Part` ID with `type: "rear_shock"`. Frame interfaces must not conflict with stock shock interfaces.
+* **Fit-distinct part variants:** Split purchase-time exclusive options (`freehub`, `spoke_holes`, `rotor_mount`) into separate `.part.json` records grouped by `Part.model`. Keep physically multi-compatible single hardware (such as `BSA-68`/`BSA-73` bottom brackets or `UDH`/`standard` frames) on one record.
 
 ## Formatting
 
