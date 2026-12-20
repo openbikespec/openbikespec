@@ -1,0 +1,54 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/sram/cs-xg-1371-e1-10-46t",
+    "name": "Force XPLR XG-1371 Cassette (10-46T, 13-Speed)",
+    "brand": "SRAM",
+    "sku": "CS-XG-1371-E1",
+    "type": "cassette",
+    "tags": [
+      "gravel",
+      "1x13"
+    ],
+    "specs": "13-speed, 10-46T (10-11-12-13-15-17-19-21-24-28-32-38-46), 460% range, XDR driver body, compatible with SRAM Road Flattop chains",
+    "weightGrams": null,
+    "interfaces": [
+      {
+        "role": "freehub",
+        "spec": "XDR"
+      },
+      {
+        "role": "chain_profile",
+        "spec": "sram_flattop_road"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "notes": "13-speed XPLR cassette uses standard XDR driver body and Road Flattop chain. Weight omitted because standalone weight is not confirmed on sram.com.",
+    "asOf": "2026-12-20",
+    "sourceUrl": "https://www.sram.com/en/sram/models/cs-xg-1371-e1",
+    "model": "XG-1371 Force XPLR",
+    "cassette": {
+      "speeds": 13,
+      "minTeeth": 10,
+      "maxTeeth": 46,
+      "cogs": [
+        10,
+        11,
+        12,
+        13,
+        15,
+        17,
+        19,
+        21,
+        24,
+        28,
+        32,
+        38,
+        46
+      ]
+    }
+  }
+}

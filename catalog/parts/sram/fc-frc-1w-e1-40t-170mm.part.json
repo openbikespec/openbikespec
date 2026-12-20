@@ -1,0 +1,47 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/sram/fc-frc-1w-e1-40t-170mm",
+    "name": "Force XPLR 1x Crankset (40T, 170mm)",
+    "brand": "SRAM",
+    "sku": "FC-FRC-1W-E1",
+    "type": "crankset",
+    "tags": [
+      "gravel",
+      "1x13",
+      "1x12",
+      "carbon"
+    ],
+    "specs": "1x12 / 1x13 XPLR, carbon 170mm crank arms, 40T direct-mount X-SYNC chainring, 47.5mm chainline, 150mm Q-factor, DUB Road Wide spindle",
+    "weightGrams": null,
+    "interfaces": [
+      {
+        "role": "crank_spindle",
+        "spec": "DUB-28.99",
+        "params": {
+          "spindleWidth": "road_wide"
+        }
+      },
+      {
+        "role": "chain_profile",
+        "spec": "sram_flattop_road"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "notes": "DUB Road Wide spindle (47.5mm chainline, 150mm Q-factor). Weight omitted because exact 40T 170mm weight is not confirmed on sram.com.",
+    "asOf": "2026-12-20",
+    "sourceUrl": "https://www.sram.com/en/sram/models/fc-frc-1w-e1",
+    "model": "Force XPLR 1x",
+    "crankset": {
+      "armLengthMm": 170,
+      "chainrings": [
+        40
+      ],
+      "chainlineMm": 47.5,
+      "qFactorMm": 150
+    }
+  }
+}

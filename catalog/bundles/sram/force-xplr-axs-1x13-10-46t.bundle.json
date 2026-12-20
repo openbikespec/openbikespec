@@ -1,0 +1,49 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "bundle",
+  "bundle": {
+    "id": "openbikespec.org/bundle/sram/force-xplr-axs-1x13-10-46t",
+    "name": "Force XPLR AXS 1x13 Groupset (10-46T)",
+    "brand": "SRAM",
+    "tags": [
+      "groupset",
+      "gravel",
+      "1x13",
+      "wireless",
+      "axs",
+      "udh"
+    ],
+    "description": "Wireless 1x13 SRAM Force XPLR AXS gravel groupset with 40T 170mm DUB Wide carbon crankset, 10-46T XDR cassette, UDH Full Mount rear derailleur, and flat-mount DOT 5.1 brakes.",
+    "items": [
+      {
+        "partId": "openbikespec.org/part/sram/rd-frc-1e-e1",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/sram/cs-xg-1371-e1-10-46t",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/sram/fc-frc-1w-e1-40t-170mm",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/sram/ed-frc-e1",
+        "quantity": 2,
+        "note": "Front and rear shift-brake units."
+      },
+      {
+        "partId": "openbikespec.org/part/sram/cn-frc-e1",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/sram/bb-dub-bsa-a1",
+        "quantity": 1,
+        "optional": true,
+        "note": "Select DUB bottom bracket to match frame shell."
+      }
+    ],
+    "asOf": "2026-12-20",
+    "sourceUrl": "https://www.sram.com/en/sram/models/rd-frc-1e-e1"
+  }
+}

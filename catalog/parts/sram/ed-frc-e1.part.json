@@ -1,0 +1,50 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/sram/ed-frc-e1",
+    "name": "Force AXS HRD Shift-Brake System (single side)",
+    "brand": "SRAM",
+    "sku": "ED-FRC-E1",
+    "type": "shift_brake_lever",
+    "tags": [
+      "road",
+      "gravel",
+      "wireless",
+      "axs",
+      "hydraulic",
+      "carbon"
+    ],
+    "specs": "Wireless AXS shift lever with carbon brake blade and hydraulic flat-mount disc caliper (one side), DOT 5.1 fluid, Bleeding Edge port",
+    "weightGrams": null,
+    "interfaces": [
+      {
+        "role": "brake_mount",
+        "spec": "flat_mount"
+      },
+      {
+        "role": "brake_actuation",
+        "spec": "hydraulic_dot"
+      },
+      {
+        "role": "shift_actuation",
+        "spec": "sram_axs"
+      },
+      {
+        "role": "control_clamp",
+        "spec": "23.8"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "notes": "One side unit; pair requires quantity 2 on a bundle or build line item. Weight omitted because SRAM publishes system pair weight only.",
+    "asOf": "2026-12-20",
+    "sourceUrl": "https://www.sram.com/en/sram/models/ed-frc-e1",
+    "model": "Force AXS HRD",
+    "brake": {
+      "pistons": 2,
+      "recommendedRotorThicknessMm": 1.85
+    }
+  }
+}

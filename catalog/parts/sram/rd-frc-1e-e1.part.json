@@ -1,0 +1,47 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/sram/rd-frc-1e-e1",
+    "name": "Force XPLR AXS Rear Derailleur (13-Speed)",
+    "brand": "SRAM",
+    "sku": "RD-FRC-1E-E1",
+    "type": "rear_derailleur",
+    "tags": [
+      "gravel",
+      "1x13",
+      "wireless",
+      "axs",
+      "udh"
+    ],
+    "specs": "13-speed wireless AXS 1x gravel rear derailleur, Full Mount hangerless UDH interface, 46T max cog (10-46T XPLR 13-speed cassettes), straight parallelogram, spring clutch",
+    "weightGrams": 308,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "derailleur_hanger",
+        "spec": "UDH"
+      },
+      {
+        "role": "shift_actuation",
+        "spec": "sram_axs"
+      },
+      {
+        "role": "chain_profile",
+        "spec": "sram_flattop_road"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "notes": "13-speed XPLR Full Mount derailleur requires a UDH frame and 13-speed XPLR 10-46T cassette; incompatible with 12-speed XPLR cassettes despite sharing Road Flattop chains and AXS protocol.",
+    "asOf": "2026-12-20",
+    "sourceUrl": "https://www.sram.com/en/sram/models/rd-frc-1e-e1",
+    "model": "Force XPLR AXS RD",
+    "rearDerailleur": {
+      "speeds": 13,
+      "maxCogTeeth": 46,
+      "minCogTeeth": 10
+    }
+  }
+}
