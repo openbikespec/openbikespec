@@ -1,0 +1,45 @@
+{
+  "name": "openbikespec",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "OpenBikeSpec v0.1 JSON schemas, registries, TypeScript validator, and CLI.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.10.0"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "import": "./dist/src/index.js"
+    },
+    "./spec/*": "./spec/*"
+  },
+  "bin": {
+    "openbikespec": "./dist/src/cli/openbikespec.js"
+  },
+  "files": [
+    "dist/src",
+    "dist/spec",
+    "spec",
+    "README.md",
+    "LICENSE"
+  ],
+  "dependencies": {
+    "ajv": "^8.17.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "validate": "tsx src/cli/openbikespec.ts validate --catalog",
+    "format-check": "tsx src/cli/openbikespec.ts format-check",
+    "build-index": "tsx src/cli/openbikespec.ts build-index",
+    "check": "npm run typecheck && npm run test && npm run validate && npm run format-check && npm run build-index && npm run build"
+  }
+}
