@@ -4,7 +4,7 @@
   "type": "module",
   "description": "OpenBikeSpec v0.1 JSON schemas, registries, TypeScript validator, and CLI.",
   "license": "MIT",
-  "homepage": "https://github.com/openbikespec/openbikespec#readme",
+  "homepage": "https://openbikespec.org",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/openbikespec/openbikespec.git"
