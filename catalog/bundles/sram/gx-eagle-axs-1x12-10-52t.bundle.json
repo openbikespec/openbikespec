@@ -1,0 +1,47 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "bundle",
+  "bundle": {
+    "id": "openbikespec.org/bundle/sram/gx-eagle-axs-1x12-10-52t",
+    "name": "GX Eagle AXS 1x12 Drivetrain (10-52T)",
+    "brand": "SRAM",
+    "tags": [
+      "groupset",
+      "mtb",
+      "1x12",
+      "wireless",
+      "axs"
+    ],
+    "description": "Wireless 1x12 SRAM GX Eagle AXS drivetrain with 32T 170mm DUB crankset, 10-52T XG-1275 XD cassette, and GX Eagle chain.",
+    "items": [
+      {
+        "partId": "openbikespec.org/part/sram/ec-gx-axs-a1",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/sram/rd-gx-1e-a1",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/sram/fc-gx-1-c1-32t-170mm",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/sram/cs-xg-1275-c1-10-52t",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/sram/cn-eagl-gx-a1",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/sram/bb-dub-bsa-a1",
+        "quantity": 1,
+        "optional": true,
+        "note": "Select DUB bottom bracket matching frame shell."
+      }
+    ],
+    "sourceUrl": "https://www.sram.com/en/sram/models/rd-gx-1e-a1",
+    "asOf": "2026-12-19"
+  }
+}

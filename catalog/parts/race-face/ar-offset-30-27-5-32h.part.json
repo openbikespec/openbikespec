@@ -1,0 +1,39 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/race-face/ar-offset-30-27-5-32h",
+    "name": "Race Face AR Offset 30 Rim (27.5\", 32H)",
+    "type": "rim",
+    "tags": [
+      "mtb",
+      "alloy",
+      "27.5",
+      "tubeless"
+    ],
+    "brand": "Race Face",
+    "sku": "ORM19AROS3027.532H",
+    "specs": "27.5 in (ETRTO 584x30c), 6061 aluminum, 30mm internal / 33.7mm external width, 20mm height, 4.5mm spoke offset, 562mm ERD, 32 holes, tubeless ready",
+    "weightGrams": 514,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "wheel_bsd",
+        "spec": "584",
+        "params": {
+          "internalWidthMm": 30
+        }
+      },
+      {
+        "role": "spoke_holes",
+        "spec": "32"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.raceface.com/products/ar-offset-rim",
+    "asOf": "2026-12-19",
+    "notes": "Claimed weight (+/-5%) and ERD (562 mm) from official Race Face Rim Dimensions Sheet PDF."
+  }
+}

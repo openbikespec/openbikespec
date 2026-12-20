@@ -1,0 +1,29 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/sram/cs-xg-1275-c1-10-52t",
+    "name": "GX Eagle XG-1275 Cassette (10-52T)",
+    "type": "cassette",
+    "tags": [
+      "mtb",
+      "1x12"
+    ],
+    "brand": "SRAM",
+    "sku": "CS-XG-1275-C1",
+    "specs": "12-speed, 10-52T (10-12-14-16-18-21-24-28-32-36-42-52), FULL PIN Eagle technology, XD driver",
+    "weightGrams": null,
+    "interfaces": [
+      {
+        "role": "freehub",
+        "spec": "XD"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.sram.com/en/sram/models/cs-xg-1275-c1",
+    "asOf": "2026-12-19",
+    "notes": "Weight omitted because not published by SRAM."
+  }
+}

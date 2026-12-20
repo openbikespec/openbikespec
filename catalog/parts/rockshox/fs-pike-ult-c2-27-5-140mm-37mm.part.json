@@ -1,0 +1,68 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/rockshox/fs-pike-ult-c2-27-5-140mm-37mm",
+    "name": "RockShox Pike Ultimate 27.5\" (140mm, 37mm Offset)",
+    "type": "fork",
+    "tags": [
+      "mtb",
+      "suspension",
+      "trail",
+      "27.5"
+    ],
+    "brand": "RockShox",
+    "sku": "FS-PIKE-ULT-C2",
+    "specs": "27.5 in, 140mm travel, 532mm A-C, 37mm offset, 35mm tapered-wall aluminum stanchions, Charger 3.1 RC2 w/ ButterCups, DebonAir+ w/ ButterCups, 1.5 in tapered steerer, 15x110mm Boost, post mount (180-220mm)",
+    "weightGrams": null,
+    "fork": {
+      "offsetMm": 37,
+      "axleToCrownMm": 532,
+      "travelMm": 140
+    },
+    "clearances": [
+      {
+        "bsdMm": 584,
+        "position": "front",
+        "maxTireWidthMm": 81
+      }
+    ],
+    "mounts": [
+      {
+        "location": "fork_crown",
+        "kind": "fender",
+        "note": "Bolt-on short fender compatible"
+      }
+    ],
+    "interfaces": [
+      {
+        "role": "axle",
+        "position": "front",
+        "spec": "15x110"
+      },
+      {
+        "role": "steerer",
+        "spec": "28.6_threadless"
+      },
+      {
+        "role": "crown_race",
+        "spec": "40"
+      },
+      {
+        "role": "brake_mount",
+        "position": "front",
+        "spec": "post_mount",
+        "params": {
+          "nativeRotorMm": 180,
+          "maxRotorMm": 220
+        }
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.sram.com/en/rockshox/models/fs-pike-ult-c2",
+    "asOf": "2026-12-19",
+    "notes": "Axle-to-crown (532 mm) and max tire width (81 mm, 732 mm max diameter) from SRAM 2027 Front Suspension Specifications PDF. Weight set to null because SRAM publishes claimed weight (1887 g) only for the 29 in 44mm offset variant."
+  }
+}

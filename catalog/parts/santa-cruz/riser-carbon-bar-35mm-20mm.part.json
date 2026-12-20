@@ -1,0 +1,31 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/santa-cruz/riser-carbon-bar-35mm-20mm",
+    "name": "Santa Cruz Riser Carbon Bar (35mm, 20mm Rise, 800mm)",
+    "type": "handlebar",
+    "tags": [
+      "mtb",
+      "carbon",
+      "flat-bar"
+    ],
+    "brand": "Santa Cruz",
+    "sku": "09-22625",
+    "specs": "Carbon fiber, 800mm width, 35.0mm clamp, 20mm rise, 8.5 deg backsweep",
+    "weightGrams": 216,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "handlebar_clamp",
+        "spec": "35.0"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.santacruzbicycles.com/products/santa-cruz-riser-carbon-bars",
+    "asOf": "2026-12-19",
+    "notes": "Recommended clamp torque 6 Nm."
+  }
+}

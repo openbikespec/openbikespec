@@ -1,0 +1,37 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/burgtec/enduro-mk3-stem-35mm-42-5mm",
+    "name": "Burgtec Enduro MK3 Stem (35mm Clamp, 42.5mm)",
+    "type": "stem",
+    "tags": [
+      "mtb",
+      "alloy"
+    ],
+    "brand": "Burgtec",
+    "sku": "3431",
+    "specs": "Forged and CNC AL6061-T6 aluminum, 42.5mm reach, 35.0mm bar clamp, 1-1/8 in threadless steerer, 0 deg rise, 41mm stack height, 52mm faceplate width",
+    "weightGrams": 152,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "steerer",
+        "spec": "28.6_threadless"
+      },
+      {
+        "role": "handlebar_clamp",
+        "spec": "35.0",
+        "params": {
+          "clampWidthMm": 52
+        }
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://burgtec.co.uk/shop/enduro-mk3-stem/",
+    "asOf": "2026-12-19",
+    "notes": "SKU 3431 is Burgtec Black 35mm clamp x 42.5mm reach. Stack height and faceplate width from official Burgtec Key-Dimensions drawing."
+  }
+}

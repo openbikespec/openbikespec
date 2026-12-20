@@ -1,0 +1,29 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/sram/fc-gx-1-c1-32t-170mm",
+    "name": "GX Eagle DUB Crankset (32T, 170mm)",
+    "type": "crankset",
+    "tags": [
+      "mtb",
+      "1x12"
+    ],
+    "brand": "SRAM",
+    "sku": "FC-GX-1-C1",
+    "specs": "1x12 Eagle crankset, 32T 3-bolt direct-mount X-SYNC 2 aluminum chainring (3mm Boost offset, 52mm chainline), 170mm crank arms, DUB spindle",
+    "weightGrams": null,
+    "interfaces": [
+      {
+        "role": "crank_spindle",
+        "spec": "DUB-28.99"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.sram.com/en/sram/models/fc-gx-1-c1",
+    "asOf": "2026-12-19",
+    "notes": "Weight omitted because not published by SRAM."
+  }
+}

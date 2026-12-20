@@ -1,0 +1,117 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "frame",
+  "frame": {
+    "id": "openbikespec.org/frame/santa-cruz/5010-cc/v4/m-low",
+    "name": "Santa Cruz 5010 CC v4 (M, Low)",
+    "brand": "Santa Cruz",
+    "model": "5010 CC",
+    "revision": "v4",
+    "modelYear": 2021,
+    "sizeLabel": "M",
+    "discipline": "trail",
+    "material": "carbon",
+    "tags": [
+      "full-suspension",
+      "trail",
+      "vpp",
+      "carbon",
+      "27.5",
+      "flip-chip"
+    ],
+    "barStyle": "flat",
+    "weightGrams": null,
+    "clearances": [
+      {
+        "bsdMm": 584,
+        "position": "rear",
+        "maxTireWidthMm": 66
+      }
+    ],
+    "mounts": [
+      {
+        "location": "down_tube",
+        "kind": "boss",
+        "bolts": 2,
+        "count": 1,
+        "note": "Single main-triangle water bottle mount (M5x16)"
+      }
+    ],
+    "interfaces": [
+      {
+        "role": "axle",
+        "position": "rear",
+        "spec": "12x148"
+      },
+      {
+        "role": "bottom_bracket",
+        "spec": "BSA-73"
+      },
+      {
+        "role": "headset",
+        "position": "upper",
+        "spec": "IS41/28.6"
+      },
+      {
+        "role": "headset",
+        "position": "lower",
+        "spec": "IS52/40"
+      },
+      {
+        "role": "seatpost",
+        "spec": "31.6",
+        "params": {
+          "diameterMm": 31.6
+        }
+      },
+      {
+        "role": "brake_mount",
+        "position": "rear",
+        "spec": "post_mount",
+        "params": {
+          "maxRotorMm": 203
+        }
+      },
+      {
+        "role": "derailleur_hanger",
+        "spec": "UDH"
+      },
+      {
+        "role": "rear_shock",
+        "spec": "210x50",
+        "params": {
+          "eyeToEyeMm": 210,
+          "strokeMm": 50,
+          "upperHardwareMm": "25x8",
+          "lowerHardwareMm": "30x8"
+        }
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.santacruzbicycles.com/pages/product-support/5010-4",
+    "asOf": "2026-12-19",
+    "notes": "5010 v4 (2020-2022) VPP full-suspension carbon frame, 130mm rear travel, compatible with 140-150mm forks. 36.4mm seatpost clamp, 100mm minimum seatpost insertion. 173.7x12mm Boost rear thru-axle, ISCG05 tabs, 1x drivetrain only. Max rear tire clearance 2.6 in (66 mm). Shock mounting hardware 25x8mm front / 30x8mm rear through lower-link flip chip.",
+    "geometry": {
+      "stackMm": 606,
+      "reachMm": 447,
+      "headTubeAngleDeg": 65.4,
+      "seatTubeAngleDeg": 77,
+      "bbDropMm": 20,
+      "bbHeightMm": 334,
+      "chainstayLengthMm": 427,
+      "frontCenterMm": 764,
+      "headTubeLengthMm": 135,
+      "seatTubeLengthCtMm": 405,
+      "effectiveTopTubeMm": 587,
+      "wheelbaseMm": 1191,
+      "standoverMm": 700,
+      "rearTravelMm": 130,
+      "settingLabel": "Low",
+      "fork": {
+        "travelMm": 140
+      }
+    }
+  }
+}

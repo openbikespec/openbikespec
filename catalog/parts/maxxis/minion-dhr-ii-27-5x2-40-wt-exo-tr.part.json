@@ -1,0 +1,32 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/maxxis/minion-dhr-ii-27-5x2-40-wt-exo-tr",
+    "name": "Maxxis Minion DHR II 27.5x2.40\" WT (MaxxTerra, EXO, TR)",
+    "type": "tire",
+    "tags": [
+      "mtb",
+      "trail",
+      "27.5",
+      "tubeless"
+    ],
+    "brand": "Maxxis",
+    "sku": "TB00680200",
+    "specs": "27.5x2.40 in Wide Trail (ETRTO 61-584), MaxxTerra compound, 60 TPI, EXO sidewall protection, Tubeless Ready, foldable bead, 50 psi max",
+    "weightGrams": 991,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "wheel_bsd",
+        "spec": "584"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.maxxis.com/us/tire/minion-dhr-ii/",
+    "asOf": "2026-12-19",
+    "notes": "Wide Trail (WT) casing optimized for 30-35mm inner width rims."
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/wtb/silverado-265-medium-cromoly",
+    "name": "WTB Silverado 265 Saddle (Medium, Cromoly)",
+    "type": "saddle",
+    "tags": [
+      "mtb",
+      "trail"
+    ],
+    "brand": "WTB",
+    "sku": "W065-0683",
+    "specs": "142mm width (Medium) x 265mm length, Cromoly rails, Flex-Tuned shell, microfiber cover, DNAx padding",
+    "weightGrams": 300,
+    "weightSource": "claimed",
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.wtb.com/products/silverado",
+    "asOf": "2026-12-19",
+    "notes": "Updated 265mm length Medium (101-130mm sit-bone range) Cromoly variant."
+  }
+}

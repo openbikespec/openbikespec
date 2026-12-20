@@ -1,0 +1,25 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/sram/ec-gx-axs-a1",
+    "name": "GX Eagle AXS Controller",
+    "type": "shifter",
+    "tags": [
+      "mtb",
+      "1x12",
+      "wireless",
+      "axs"
+    ],
+    "brand": "SRAM",
+    "sku": "EC-GX-AXS-A1",
+    "specs": "Right-hand wireless AXS shift controller, CR2032 battery, MatchMaker X or discrete bar clamp",
+    "weightGrams": null,
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.sram.com/en/service/models/ec-gx-axs-a1",
+    "asOf": "2026-12-19",
+    "notes": "Weight omitted because not published on SRAM service page."
+  }
+}

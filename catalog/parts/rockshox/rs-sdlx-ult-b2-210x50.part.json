@@ -1,0 +1,36 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/rockshox/rs-sdlx-ult-b2-210x50",
+    "name": "RockShox Super Deluxe Ultimate RCT (210x50mm)",
+    "type": "rear_shock",
+    "tags": [
+      "mtb",
+      "suspension",
+      "air-shock",
+      "trail"
+    ],
+    "brand": "RockShox",
+    "sku": "RS-SDLX-ULT-B2",
+    "specs": "210mm eye-to-eye x 50mm stroke, standard eyelets, RCT damper, DebonAir spring",
+    "weightGrams": 453,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "rear_shock",
+        "spec": "210x50",
+        "params": {
+          "eyeToEyeMm": 210,
+          "strokeMm": 50
+        }
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.sram.com/en/service/models/rs-sdlx-ult-b2",
+    "asOf": "2026-12-19",
+    "notes": "Claimed weight for 210x50mm, 2 tokens, MM tune, standard/standard eyelets."
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/rockshox/sp-rvb-s-c1-31-6-150mm",
+    "name": "RockShox Reverb Stealth (31.6mm, 150mm)",
+    "type": "seatpost",
+    "tags": [
+      "mtb",
+      "dropper",
+      "hydraulic"
+    ],
+    "brand": "RockShox",
+    "sku": "SP-RVB-S-C1",
+    "specs": "31.6mm diameter, 150mm travel, internal hydraulic routing, 414mm total length, 80mm min insertion (plus 52mm/92mm barb clearance)",
+    "weightGrams": null,
+    "interfaces": [
+      {
+        "role": "seatpost",
+        "spec": "31.6",
+        "params": {
+          "diameterMm": 31.6
+        }
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.sram.com/en/service/models/sp-rvb-s-c1",
+    "asOf": "2026-12-19",
+    "notes": "Dimensions from Reverb Stealth C1 Seatpost Specifications PDF (GEN.0000000006075 Rev A). Weight omitted because not published by SRAM/RockShox."
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/sram/rd-gx-1e-a1",
+    "name": "GX Eagle AXS Rear Derailleur",
+    "type": "rear_derailleur",
+    "tags": [
+      "mtb",
+      "1x12",
+      "wireless",
+      "axs"
+    ],
+    "brand": "SRAM",
+    "sku": "RD-GX-1E-A1",
+    "specs": "12-speed wireless AXS 1x rear derailleur, 52T max cog (10-50T and 10-52T Eagle cassettes), steel cage, standard derailleur hanger mount",
+    "weightGrams": null,
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.sram.com/en/sram/models/rd-gx-1e-a1",
+    "asOf": "2026-12-19",
+    "notes": "Mounts via standard derailleur hanger (compatible with UDH and conventional M10x1 hangers). Weight omitted because not published by SRAM."
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/shimano/br-m8120",
+    "name": "Deore XT BR-M8120 4-Piston Brake Caliper",
+    "type": "brake_caliper",
+    "tags": [
+      "mtb",
+      "hydraulic",
+      "4-piston",
+      "mineral-oil"
+    ],
+    "brand": "Shimano",
+    "sku": "BR-M8120",
+    "specs": "4-piston ceramic hydraulic disc brake caliper, post mount, Shimano mineral oil, banjo hose joint (SM-BH90-SBM), 140-220mm rotor compatible",
+    "weightGrams": 141,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "brake_mount",
+        "spec": "post_mount"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://productinfo.shimano.com/en/product/BR-M8120",
+    "asOf": "2026-12-19",
+    "notes": "Single caliper (front/rear); pair requires quantity 2. Claimed average weight 141 g caliper only (front 800mm kit 289 g)."
+  }
+}
