@@ -1,0 +1,40 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/shimano/bb-mt801",
+    "name": "Shimano BB-MT801 Bottom Bracket (BSA 68/73mm)",
+    "type": "bottom_bracket",
+    "tags": [
+      "mtb",
+      "bsa",
+      "hollowtech-ii"
+    ],
+    "brand": "Shimano",
+    "model": "BB-MT801",
+    "sku": "BB-MT801",
+    "specs": "Hollowtech II threaded bottom bracket, BSA 68/73mm shell, 24mm spindle, anodized aluminum cups and spacer",
+    "weightGrams": 84,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "bottom_bracket",
+        "spec": "BSA-68"
+      },
+      {
+        "role": "bottom_bracket",
+        "spec": "BSA-73"
+      },
+      {
+        "role": "crank_spindle",
+        "spec": "HTII-24"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://productinfo.shimano.com/en/product/BB-MT801",
+    "asOf": "2026-12-19",
+    "notes": "Claimed average weight from Shimano product specification sheet."
+  }
+}

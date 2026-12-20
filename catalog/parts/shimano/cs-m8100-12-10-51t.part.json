@@ -1,0 +1,31 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/shimano/cs-m8100-12-10-51t",
+    "name": "Deore XT CS-M8100-12 Cassette (10-51T)",
+    "type": "cassette",
+    "tags": [
+      "mtb",
+      "1x12"
+    ],
+    "brand": "Shimano",
+    "model": "Deore XT CS-M8100-12",
+    "sku": "CS-M8100-12",
+    "specs": "12-speed, 10-51T (10-12-14-16-18-21-24-28-33-39-45-51), Hyperglide+, 10 steel + 2 aluminum cogs, Micro Spline",
+    "weightGrams": 470,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "freehub",
+        "spec": "Micro Spline"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://productinfo.shimano.com/en/product/CS-M8100-12",
+    "asOf": "2026-12-19",
+    "notes": "Claimed average weight for 10-51T configuration from Shimano product specification sheet."
+  }
+}

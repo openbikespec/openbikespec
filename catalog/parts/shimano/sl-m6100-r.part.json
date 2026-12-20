@@ -1,0 +1,25 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/shimano/sl-m6100-r",
+    "name": "Deore SL-M6100-R 12-Speed Shifter",
+    "type": "shifter",
+    "tags": [
+      "mtb",
+      "1x12",
+      "mechanical"
+    ],
+    "brand": "Shimano",
+    "model": "Deore SL-M6100-R",
+    "sku": "SL-M6100-R",
+    "specs": "12-speed mechanical right-hand Rapidfire Plus shifter, clamp band mount, 2-Way Release, Optislick cable",
+    "weightGrams": null,
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://productinfo.shimano.com/en/product/SL-M6100-R",
+    "asOf": "2026-12-19",
+    "notes": "Weight omitted because not published on Shimano product specification sheet."
+  }
+}

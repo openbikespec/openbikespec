@@ -1,0 +1,26 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/shimano/sl-m7100-r",
+    "name": "SLX SL-M7100-R 12-Speed Shifter",
+    "type": "shifter",
+    "tags": [
+      "mtb",
+      "1x12",
+      "mechanical"
+    ],
+    "brand": "Shimano",
+    "model": "SLX SL-M7100-R",
+    "sku": "SL-M7100-R",
+    "specs": "12-speed mechanical right-hand Rapidfire Plus shifter, clamp band mount, 2-Way Release, Optislick cable",
+    "weightGrams": 117,
+    "weightSource": "claimed",
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://productinfo.shimano.com/en/product/SL-M7100-R",
+    "asOf": "2026-12-19",
+    "notes": "Claimed average weight per piece from Shimano product specification sheet."
+  }
+}

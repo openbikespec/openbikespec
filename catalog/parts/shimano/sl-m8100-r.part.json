@@ -1,0 +1,26 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/shimano/sl-m8100-r",
+    "name": "Deore XT SL-M8100-R 12-Speed Shifter",
+    "type": "shifter",
+    "tags": [
+      "mtb",
+      "1x12",
+      "mechanical"
+    ],
+    "brand": "Shimano",
+    "model": "Deore XT SL-M8100-R",
+    "sku": "SL-M8100-R",
+    "specs": "12-speed mechanical right-hand Rapidfire Plus shifter, clamp band mount, Multi/Instant/2-Way Release, Optislick cable",
+    "weightGrams": 117,
+    "weightSource": "claimed",
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://productinfo.shimano.com/en/product/SL-M8100-R",
+    "asOf": "2026-12-19",
+    "notes": "Claimed average weight per piece with rubber grooved grip on main lever from Shimano product specification sheet."
+  }
+}

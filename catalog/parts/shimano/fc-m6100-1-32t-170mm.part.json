@@ -1,0 +1,30 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/shimano/fc-m6100-1-32t-170mm",
+    "name": "Deore FC-M6100-1 Crankset (32T, 170mm)",
+    "type": "crankset",
+    "tags": [
+      "mtb",
+      "1x12"
+    ],
+    "brand": "Shimano",
+    "model": "Deore FC-M6100-1",
+    "sku": "FC-M6100-1",
+    "specs": "1x12 2-piece crankset (24mm Hollowtech II BB compatible), 32T direct-mount chainring, 170mm crank arms, 52mm chainline, 172mm Q-factor, 142/148mm O.L.D.",
+    "weightGrams": null,
+    "interfaces": [
+      {
+        "role": "crank_spindle",
+        "spec": "HTII-24"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://productinfo.shimano.com/en/product/FC-M6100-1",
+    "asOf": "2026-12-19",
+    "notes": "Weight omitted because not published on Shimano product specification sheet. Recommended BB: BB-MT501."
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "bundle",
+  "bundle": {
+    "id": "openbikespec.org/bundle/shimano/slx-m7100-1x12-10-51t",
+    "name": "SLX M7100 1x12 Drivetrain (10-51T)",
+    "brand": "Shimano",
+    "tags": [
+      "groupset",
+      "mtb",
+      "1x12",
+      "mechanical"
+    ],
+    "description": "Mechanical 1x12 Shimano SLX M7100 drivetrain with 32T 170mm crankset, 10-51T Micro Spline cassette, and CN-M7100 chain.",
+    "items": [
+      {
+        "partId": "openbikespec.org/part/shimano/sl-m7100-r",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/shimano/rd-m7100-sgs",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/shimano/fc-m7100-1-32t-170mm",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/shimano/cs-m7100-12-10-51t",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/shimano/cn-m7100",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/shimano/bb-mt801",
+        "quantity": 1,
+        "optional": true,
+        "note": "Select bottom bracket matching frame shell."
+      }
+    ],
+    "sourceUrl": "https://productinfo.shimano.com/en/product/RD-M7100-SGS",
+    "asOf": "2026-12-19"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/shimano/sm-rt86-160mm",
+    "name": "Shimano SM-RT86 160mm Ice-Tech Rotor (6-Bolt)",
+    "type": "rotor",
+    "tags": [
+      "mtb",
+      "disc-brake"
+    ],
+    "brand": "Shimano",
+    "model": "SM-RT86",
+    "sku": "SM-RT86",
+    "specs": "160mm Ice Technologies 3-layer stainless/aluminum/stainless rotor, 1.75mm thickness, 6-bolt mount, narrow pad shape (resin or metal)",
+    "weightGrams": 135,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "rotor_mount",
+        "spec": "6-bolt"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://productinfo.shimano.com/en/product/SM-RT86",
+    "asOf": "2026-12-19",
+    "notes": "Claimed average weight for 160mm rotor from Shimano product specification sheet."
+  }
+}

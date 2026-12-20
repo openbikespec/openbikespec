@@ -1,0 +1,31 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/shimano/rt-cl800-180mm",
+    "name": "Shimano RT-CL800 180mm Ice-Tech Freeza Rotor (Center Lock)",
+    "type": "rotor",
+    "tags": [
+      "mtb",
+      "disc-brake"
+    ],
+    "brand": "Shimano",
+    "model": "RT-CL800",
+    "sku": "RT-CL800",
+    "specs": "180mm Ice Technologies Freeza 3-layer stainless/aluminum/stainless rotor, 1.75mm thickness, Center Lock mount, narrow pad shape (resin or metal)",
+    "weightGrams": 139,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "rotor_mount",
+        "spec": "centerlock"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://productinfo.shimano.com/en/product/RT-CL800",
+    "asOf": "2026-12-19",
+    "notes": "Claimed average weight for 180mm rotor without lockring from Shimano product specification sheet."
+  }
+}

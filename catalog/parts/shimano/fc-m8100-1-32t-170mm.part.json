@@ -1,0 +1,31 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/shimano/fc-m8100-1-32t-170mm",
+    "name": "Deore XT FC-M8100-1 Crankset (32T, 170mm)",
+    "type": "crankset",
+    "tags": [
+      "mtb",
+      "1x12"
+    ],
+    "brand": "Shimano",
+    "model": "Deore XT FC-M8100-1",
+    "sku": "FC-M8100-1",
+    "specs": "1x12 Hollowtech II crankset, 32T direct-mount chainring, 170mm crank arms, 52mm chainline, 172mm Q-factor, 142/148mm O.L.D.",
+    "weightGrams": 624,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "crank_spindle",
+        "spec": "HTII-24"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://productinfo.shimano.com/en/product/FC-M8100-1",
+    "asOf": "2026-12-19",
+    "notes": "Claimed average weight for 170mm arms with 32T chainring, without bottom bracket. Recommended BB: BB-MT801."
+  }
+}
