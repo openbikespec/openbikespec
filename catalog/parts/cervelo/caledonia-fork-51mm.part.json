@@ -1,0 +1,72 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/cervelo/caledonia-fork-51mm",
+    "name": "Cervélo Caledonia Fork (51mm Offset)",
+    "type": "fork",
+    "tags": [
+      "road",
+      "endurance",
+      "carbon",
+      "rigid",
+      "oem-stock-fork"
+    ],
+    "brand": "Cervélo",
+    "model": "Caledonia Fork",
+    "specs": "All-carbon tapered rigid road fork, 385mm axle-to-crown, 51mm offset, 1-1/8 to 1-1/2 in tapered steerer, 12x100mm thru-axle (M12x1.5), flat mount disc (140/160mm)",
+    "weightGrams": null,
+    "fork": {
+      "offsetMm": 51,
+      "axleToCrownMm": 385,
+      "travelMm": 0
+    },
+    "clearances": [
+      {
+        "bsdMm": 622,
+        "position": "front",
+        "maxTireWidthMm": 36
+      }
+    ],
+    "mounts": [
+      {
+        "location": "fork_blade",
+        "kind": "fender",
+        "note": "Hidden removable fender mounts"
+      }
+    ],
+    "interfaces": [
+      {
+        "role": "axle",
+        "position": "front",
+        "spec": "12x100",
+        "params": {
+          "threadPitchMm": 1.5
+        }
+      },
+      {
+        "role": "steerer",
+        "spec": "28.6_threadless"
+      },
+      {
+        "role": "crown_race",
+        "spec": "40"
+      },
+      {
+        "role": "brake_mount",
+        "position": "front",
+        "spec": "flat_mount",
+        "params": {
+          "nativeRotorMm": 140,
+          "maxRotorMm": 160
+        }
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.cervelo.com/en-US/bikes/caledonia",
+    "asOf": "2026-12-20",
+    "notes": "Stock carbon rigid fork for Cervélo Caledonia sizes 54 and 56."
+  }
+}

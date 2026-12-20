@@ -1,0 +1,39 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/sram/bb-dub-t47-a1-t47a-79",
+    "name": "SRAM DUB T47 Bottom Bracket (T47A 79mm Asymmetric)",
+    "type": "bottom_bracket",
+    "tags": [
+      "road",
+      "gravel",
+      "threaded",
+      "t47a"
+    ],
+    "brand": "SRAM",
+    "model": "DUB T47",
+    "sku": "BB-DUB-T47-A1",
+    "specs": "T47A asymmetric threaded shell (M47x1), DUB 28.99mm spindle, aluminum cups, sealed steel cartridge bearings",
+    "weightGrams": null,
+    "interfaces": [
+      {
+        "role": "bottom_bracket",
+        "spec": "T47A-79"
+      },
+      {
+        "role": "crank_spindle",
+        "spec": "DUB-28.99",
+        "params": {
+          "spindleWidth": "road"
+        }
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.sram.com/en/sram/models/bb-dub-t47-a1",
+    "asOf": "2026-12-20",
+    "notes": "Weight omitted because not published by SRAM for the T47A variant. Compatible with Road and Road Wide DUB cranksets via SRAM spacer configurations."
+  }
+}

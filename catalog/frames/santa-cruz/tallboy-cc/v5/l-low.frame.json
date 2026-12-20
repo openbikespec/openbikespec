@@ -1,0 +1,132 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "frame",
+  "frame": {
+    "id": "openbikespec.org/frame/santa-cruz/tallboy-cc/v5/l-low",
+    "name": "Santa Cruz Tallboy CC v5 (L, Low)",
+    "brand": "Santa Cruz",
+    "model": "Tallboy CC",
+    "revision": "v5",
+    "sizeLabel": "L",
+    "discipline": "trail",
+    "material": "carbon",
+    "tags": [
+      "full-suspension",
+      "trail",
+      "vpp",
+      "carbon",
+      "29er",
+      "flip-chip",
+      "udh"
+    ],
+    "barStyle": "flat-bar",
+    "weightGrams": null,
+    "stockShockId": "openbikespec.org/part/fox/float-factory-190x45",
+    "riderHeightMm": {
+      "min": 1750,
+      "max": 1850
+    },
+    "geometry": {
+      "stackMm": 630,
+      "reachMm": 473,
+      "headTubeAngleDeg": 65.5,
+      "seatTubeAngleDeg": 76.6,
+      "bbDropMm": 41,
+      "bbHeightMm": 332,
+      "chainstayLengthMm": 438,
+      "frontCenterMm": 790,
+      "headTubeLengthMm": 125,
+      "seatTubeLengthCtMm": 430,
+      "effectiveTopTubeMm": 623,
+      "wheelbaseMm": 1227,
+      "standoverMm": 695,
+      "rearTravelMm": 120,
+      "settingLabel": "Low",
+      "fork": {
+        "travelMm": 130,
+        "offsetMm": 44
+      }
+    },
+    "clearances": [
+      {
+        "bsdMm": 622,
+        "position": "rear",
+        "maxTireWidthMm": 63.5
+      }
+    ],
+    "drivetrain": {
+      "frontDerailleurCompatible": false,
+      "maxChainring1xTeeth": 36
+    },
+    "mounts": [
+      {
+        "location": "down_tube",
+        "kind": "boss",
+        "bolts": 2,
+        "count": 1
+      }
+    ],
+    "interfaces": [
+      {
+        "role": "axle",
+        "position": "rear",
+        "spec": "12x148"
+      },
+      {
+        "role": "bottom_bracket",
+        "spec": "BSA-73"
+      },
+      {
+        "role": "headset",
+        "position": "upper",
+        "spec": "IS41/28.6"
+      },
+      {
+        "role": "headset",
+        "position": "lower",
+        "spec": "IS52/40"
+      },
+      {
+        "role": "seatpost",
+        "spec": "31.6",
+        "params": {
+          "diameterMm": 31.6,
+          "minInsertionMm": 100
+        }
+      },
+      {
+        "role": "brake_mount",
+        "position": "rear",
+        "spec": "post_mount",
+        "params": {
+          "nativeRotorMm": 180,
+          "maxRotorMm": 220
+        }
+      },
+      {
+        "role": "derailleur_hanger",
+        "spec": "UDH"
+      },
+      {
+        "role": "derailleur_hanger",
+        "spec": "standard"
+      },
+      {
+        "role": "rear_shock",
+        "spec": "190x45",
+        "params": {
+          "eyeToEyeMm": 190,
+          "strokeMm": 45,
+          "upperHardwareMm": "30x8",
+          "lowerHardwareMm": "30x8"
+        }
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.santacruzbicycles.com/pages/product-support/tallboy-5",
+    "asOf": "2026-12-20",
+    "notes": "Tallboy v5 lower-link VPP 29er carbon frame, 120mm rear travel, optimized for 130mm 44mm-offset fork. Max rear tire clearance 29x2.5 in (63.5mm). 36.4mm seat clamp, Glovebox down-tube storage, no ISCG-05 tabs. Shock mounting hardware 30x8mm front and rear; incompatible with coil or large-can air shocks."
+  }
+}

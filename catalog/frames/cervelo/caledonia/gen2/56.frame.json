@@ -1,0 +1,128 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "frame",
+  "frame": {
+    "id": "openbikespec.org/frame/cervelo/caledonia/gen2/56",
+    "name": "Cervélo Caledonia (56)",
+    "brand": "Cervélo",
+    "model": "Caledonia",
+    "revision": "gen2",
+    "sizeLabel": "56",
+    "discipline": "road",
+    "material": "carbon",
+    "tags": [
+      "road",
+      "endurance",
+      "carbon",
+      "t47a",
+      "700c"
+    ],
+    "barStyle": "drop-bar",
+    "weightGrams": null,
+    "stockForkId": "openbikespec.org/part/cervelo/caledonia-fork-51mm",
+    "geometry": {
+      "stackMm": 580,
+      "reachMm": 387,
+      "headTubeAngleDeg": 72,
+      "seatTubeAngleDeg": 73,
+      "bbDropMm": 74,
+      "chainstayLengthMm": 415,
+      "frontCenterMm": 610,
+      "headTubeLengthMm": 162,
+      "seatTubeLengthCtMm": 554,
+      "effectiveTopTubeMm": 565,
+      "wheelbaseMm": 1013,
+      "standoverMm": 798,
+      "fork": {
+        "offsetMm": 51,
+        "axleToCrownMm": 385,
+        "travelMm": 0
+      }
+    },
+    "clearances": [
+      {
+        "bsdMm": 622,
+        "position": "rear",
+        "maxTireWidthMm": 36
+      }
+    ],
+    "mounts": [
+      {
+        "location": "top_tube",
+        "kind": "boss",
+        "bolts": 2,
+        "count": 1
+      },
+      {
+        "location": "down_tube",
+        "kind": "boss",
+        "bolts": 2,
+        "count": 1
+      },
+      {
+        "location": "seat_tube",
+        "kind": "boss",
+        "bolts": 2,
+        "count": 1
+      },
+      {
+        "location": "rear_dropout",
+        "kind": "fender"
+      }
+    ],
+    "interfaces": [
+      {
+        "role": "axle",
+        "position": "rear",
+        "spec": "12x142",
+        "params": {
+          "threadPitchMm": 1.75
+        }
+      },
+      {
+        "role": "bottom_bracket",
+        "spec": "T47A-79"
+      },
+      {
+        "role": "headset",
+        "position": "upper",
+        "spec": "IS41/28.6"
+      },
+      {
+        "role": "headset",
+        "position": "lower",
+        "spec": "IS52/40"
+      },
+      {
+        "role": "seatpost",
+        "spec": "27.2",
+        "params": {
+          "diameterMm": 27.2
+        }
+      },
+      {
+        "role": "brake_mount",
+        "position": "rear",
+        "spec": "flat_mount",
+        "params": {
+          "nativeRotorMm": 140,
+          "maxRotorMm": 160
+        }
+      },
+      {
+        "role": "derailleur_hanger",
+        "spec": "standard"
+      },
+      {
+        "role": "front_derailleur_mount",
+        "spec": "braze_on"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.cervelo.com/en-US/bikes/caledonia",
+    "asOf": "2026-12-20",
+    "notes": "Caledonia (non-5) endurance road frame with T47A 79mm asymmetric threaded bottom bracket, DRH-WMN112 standard hanger, and replaceable FDM-0E0 braze-on FD mount. Max tire clearance 36mm measured with 4mm clearance. Hidden removable fender mounts."
+  }
+}
