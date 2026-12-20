@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  evaluateBuildCompatibility,
   evaluateBundleCompatibility,
   matchInterfaces,
   resolveBikeInterfaces,
@@ -267,5 +268,326 @@ describe('interface matching and bundle compatibility', () => {
     );
     expect(groupsetResult.status).toBe('compatible');
     expect(groupsetResult.checkedParts).toBe(3);
+  });
+
+  it('catches non-UDH derailleur_hanger mismatches and accepts standard hangers on UDH frames', () => {
+    const nonUdhFrame = [{ role: 'derailleur_hanger', spec: 'standard' }];
+    const udhFrame = [
+      { role: 'derailleur_hanger', spec: 'UDH' },
+      { role: 'derailleur_hanger', spec: 'standard' },
+    ];
+    const tTypeRd = [{ role: 'derailleur_hanger', spec: 'UDH' }];
+    const standardRd = [{ role: 'derailleur_hanger', spec: 'standard' }];
+
+    expect(matchInterfaces(tTypeRd, nonUdhFrame).status).toBe('mismatch');
+    expect(matchInterfaces(tTypeRd, udhFrame).status).toBe('compatible');
+    expect(matchInterfaces(standardRd, nonUdhFrame).status).toBe('compatible');
+    expect(matchInterfaces(standardRd, udhFrame).status).toBe('compatible');
+  });
+
+  it('enforces part-to-part brake_actuation, shift_actuation, and chain_profile mating rules', () => {
+    const mismatchedBrakes = evaluateBuildCompatibility(
+      [
+        {
+          name: 'BL-M8100',
+          type: 'brake_lever',
+          interfaces: [{ role: 'brake_actuation', spec: 'hydraulic_mineral_shimano' }],
+        },
+        {
+          name: 'BR-M8220',
+          type: 'brake_caliper',
+          interfaces: [{ role: 'brake_actuation', spec: 'hydraulic_mineral_shimano_lv' }],
+        },
+      ],
+      frameInterfaces,
+    );
+    expect(mismatchedBrakes.status).toBe('mismatch');
+    expect(mismatchedBrakes.mismatches[0].peerPartName).toBe('BR-M8220');
+
+    const dotVsMineral = evaluateBuildCompatibility(
+      [
+        {
+          name: 'Rival AXS Lever',
+          type: 'shift_brake_lever',
+          interfaces: [{ role: 'brake_actuation', spec: 'hydraulic_dot' }],
+        },
+        {
+          name: 'DB8 Brake',
+          type: 'brake',
+          interfaces: [{ role: 'brake_actuation', spec: 'hydraulic_mineral_sram' }],
+        },
+      ],
+      frameInterfaces,
+    );
+    expect(dotVsMineral.status).toBe('mismatch');
+
+    const mismatchedShift = evaluateBuildCompatibility(
+      [
+        {
+          name: 'SL-M8100-R',
+          type: 'shifter',
+          interfaces: [{ role: 'shift_actuation', spec: 'shimano_mtb_12_mech' }],
+        },
+        {
+          name: 'RD-RX822-GS',
+          type: 'rear_derailleur',
+          interfaces: [{ role: 'shift_actuation', spec: 'shimano_road_12_mech' }],
+        },
+      ],
+      frameInterfaces,
+    );
+    expect(mismatchedShift.status).toBe('mismatch');
+
+    const axsMullet = evaluateBuildCompatibility(
+      [
+        {
+          name: 'Rival AXS Lever',
+          type: 'shift_brake_lever',
+          interfaces: [{ role: 'shift_actuation', spec: 'sram_axs' }],
+        },
+        {
+          name: 'GX Eagle AXS RD',
+          type: 'rear_derailleur',
+          interfaces: [{ role: 'shift_actuation', spec: 'sram_axs' }],
+        },
+      ],
+      frameInterfaces,
+    );
+    expect(axsMullet.status).toBe('compatible');
+    expect(axsMullet.checkedParts).toBe(2);
+
+    const tTypeChainVsEagleCassette = evaluateBuildCompatibility(
+      [
+        {
+          name: 'GX T-Type Chain',
+          type: 'chain',
+          interfaces: [{ role: 'chain_profile', spec: 'sram_t_type_12' }],
+        },
+        {
+          name: 'XG-1275 Eagle Cassette',
+          type: 'cassette',
+          interfaces: [{ role: 'chain_profile', spec: 'sram_eagle_12' }],
+        },
+      ],
+      frameInterfaces,
+    );
+    expect(tTypeChainVsEagleCassette.status).toBe('mismatch');
+
+    const flattopVsHgPlus = evaluateBuildCompatibility(
+      [
+        {
+          name: 'Rival Flattop Chain',
+          type: 'chain',
+          interfaces: [{ role: 'chain_profile', spec: 'sram_flattop_road_12' }],
+        },
+        {
+          name: 'XT Cassette',
+          type: 'cassette',
+          interfaces: [{ role: 'chain_profile', spec: 'shimano_hg_plus_12' }],
+        },
+      ],
+      frameInterfaces,
+    );
+    expect(flattopVsHgPlus.status).toBe('mismatch');
+
+    // Mullet front/rear tires must not falsely mismatch each other on wheel_bsd.
+    const mulletTires = evaluateBuildCompatibility(
+      [
+        {
+          name: 'Front 29er Tire',
+          type: 'tire',
+          tire: { bsdMm: 622, widthMm: 60 },
+          interfaces: [{ role: 'wheel_bsd', position: 'front', spec: '622' }],
+        },
+        {
+          name: 'Rear 27.5 Tire',
+          type: 'tire',
+          tire: { bsdMm: 584, widthMm: 61 },
+          interfaces: [{ role: 'wheel_bsd', position: 'rear', spec: '584' }],
+        },
+      ],
+      {
+        frame: { clearances: [{ bsdMm: 584, position: 'rear', maxTireWidthMm: 66 }] },
+        stockFork: { clearances: [{ bsdMm: 622, position: 'front', maxTireWidthMm: 66 }] },
+      },
+    );
+    expect(mulletTires.status).toBe('compatible');
+    expect(mulletTires.mismatches).toEqual([]);
+  });
+
+  it('checks Interface.params bounds for handlebar_clamp and axle thread pitch', () => {
+    const narrowBar = [{ role: 'handlebar_clamp', spec: '35.0', params: { maxClampWidthMm: 55 } }];
+    const wideBar = [{ role: 'handlebar_clamp', spec: '35.0', params: { maxClampWidthMm: 70 } }];
+    const stem = [{ role: 'handlebar_clamp', spec: '35.0', params: { clampWidthMm: 58 } }];
+
+    expect(matchInterfaces(stem, wideBar).status).toBe('compatible');
+    const clampMismatch = matchInterfaces(stem, narrowBar);
+    expect(clampMismatch.status).toBe('mismatch');
+    expect(clampMismatch.mismatched[0].reason).toContain('exceeds');
+
+    const frameAxle = [
+      { role: 'axle', position: 'rear' as const, spec: '12x148', params: { threadPitchMm: 1 } },
+    ];
+    const hubNoPitch = [{ role: 'axle', position: 'rear' as const, spec: '12x148' }];
+    const wrongPitch = [
+      { role: 'axle', position: 'rear' as const, spec: '12x148', params: { threadPitchMm: 1.5 } },
+    ];
+    expect(matchInterfaces(hubNoPitch, frameAxle).status).toBe('compatible');
+    expect(matchInterfaces(wrongPitch, frameAxle).status).toBe('mismatch');
+  });
+
+  it('checks rotor diameter limits, tire clearances, and seatpost insertion and routing', () => {
+    const rotorTooBig = evaluateBuildCompatibility(
+      [
+        {
+          name: '180mm Rotor',
+          type: 'rotor',
+          rotor: { diameterMm: 180 },
+          interfaces: [{ role: 'rotor_mount', spec: 'centerlock' }],
+        },
+      ],
+      {
+        frame: {
+          interfaces: [
+            { role: 'brake_mount', position: 'rear', spec: 'flat_mount', params: { nativeRotorMm: 140, maxRotorMm: 160 } },
+          ],
+        },
+        stockFork: {
+          interfaces: [
+            { role: 'brake_mount', position: 'front', spec: 'flat_mount', params: { nativeRotorMm: 140, maxRotorMm: 160 } },
+          ],
+        },
+      },
+    );
+    expect(rotorTooBig.status).toBe('mismatch');
+    expect(rotorTooBig.mismatches[0].comparison.key).toBe('brake_mount::rotor_limit');
+
+    const rotorTooSmall = evaluateBuildCompatibility(
+      [
+        {
+          name: '160mm Rotor',
+          type: 'rotor',
+          rotor: { diameterMm: 160 },
+          interfaces: [{ role: 'rotor_mount', spec: 'centerlock' }],
+        },
+      ],
+      {
+        frame: {
+          interfaces: [
+            { role: 'brake_mount', position: 'rear', spec: 'post_mount', params: { nativeRotorMm: 180 } },
+          ],
+        },
+      },
+    );
+    expect(rotorTooSmall.status).toBe('mismatch');
+
+    const rotorFrontOnlyOk = evaluateBuildCompatibility(
+      [
+        {
+          name: '180mm Rotor',
+          type: 'rotor',
+          rotor: { diameterMm: 180 },
+          interfaces: [{ role: 'rotor_mount', spec: '6-bolt' }],
+        },
+      ],
+      {
+        frame: {
+          interfaces: [
+            { role: 'brake_mount', position: 'rear', spec: 'flat_mount', params: { nativeRotorMm: 140, maxRotorMm: 160 } },
+          ],
+        },
+        stockFork: {
+          interfaces: [
+            { role: 'brake_mount', position: 'front', spec: 'post_mount', params: { nativeRotorMm: 180, maxRotorMm: 200 } },
+          ],
+        },
+      },
+    );
+    expect(rotorFrontOnlyOk.status).toBe('compatible');
+    expect(rotorFrontOnlyOk.warnings.map((w) => w.code)).toEqual(['ROTOR_POSITION_LIMIT']);
+
+    const tireTooWide = evaluateBuildCompatibility(
+      [
+        {
+          name: 'Rekon 29x2.6',
+          type: 'tire',
+          tire: { bsdMm: 622, widthMm: 66 },
+          interfaces: [{ role: 'wheel_bsd', spec: '622' }],
+        },
+      ],
+      {
+        frame: { clearances: [{ bsdMm: 622, position: 'rear', maxTireWidthMm: 42 }] },
+      },
+    );
+    expect(tireTooWide.status).toBe('mismatch');
+    expect(tireTooWide.mismatches[0].comparison.key).toBe('tire_clearance');
+
+    const dropperTarget = {
+      frame: {
+        interfaces: [
+          {
+            role: 'seatpost',
+            spec: '31.6',
+            params: { diameterMm: 31.6, maxInsertionMm: 260, dropperRouting: 'internal' },
+          },
+        ],
+      },
+    };
+
+    const slamWarning = evaluateBuildCompatibility(
+      [
+        {
+          name: 'Loam Dropper 175',
+          type: 'seatpost',
+          seatpost: { minInsertionMm: 120, fullInsertionMm: 279, dropperRouting: 'internal' },
+          interfaces: [{ role: 'seatpost', spec: '31.6' }],
+        },
+      ],
+      dropperTarget,
+    );
+    expect(slamWarning.status).toBe('compatible');
+    expect(slamWarning.warnings.map((w) => w.code)).toEqual(['SEATPOST_FULL_INSERTION']);
+
+    const minInsertMismatch = evaluateBuildCompatibility(
+      [
+        {
+          name: 'Too Deep Dropper',
+          type: 'seatpost',
+          seatpost: { minInsertionMm: 280, fullInsertionMm: 320, dropperRouting: 'internal' },
+          interfaces: [{ role: 'seatpost', spec: '31.6' }],
+        },
+      ],
+      dropperTarget,
+    );
+    expect(minInsertMismatch.status).toBe('mismatch');
+    expect(minInsertMismatch.mismatches.some((m) => m.comparison.key === 'seatpost::insertion')).toBe(true);
+
+    const routingMismatch = evaluateBuildCompatibility(
+      [
+        {
+          name: 'External Dropper',
+          type: 'seatpost',
+          seatpost: { dropperRouting: 'external' },
+          interfaces: [{ role: 'seatpost', spec: '31.6' }],
+        },
+      ],
+      dropperTarget,
+    );
+    expect(routingMismatch.status).toBe('mismatch');
+    expect(routingMismatch.mismatches.some((m) => m.comparison.key === 'seatpost::routing')).toBe(true);
+
+    const wirelessDropper = evaluateBuildCompatibility(
+      [
+        {
+          name: 'Wireless Dropper',
+          type: 'seatpost',
+          seatpost: { dropperRouting: 'wireless' },
+          interfaces: [{ role: 'seatpost', spec: '31.6' }],
+        },
+      ],
+      dropperTarget,
+    );
+    expect(wirelessDropper.status).toBe('compatible');
+    expect(wirelessDropper.warnings).toEqual([]);
   });
 });

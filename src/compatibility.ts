@@ -1,4 +1,10 @@
-import type { Interface } from './types.js';
+import type {
+  Clearance,
+  Interface,
+  RotorDimensions,
+  SeatpostDimensions,
+  TireDimensions,
+} from './types.js';
 
 export type InterfaceMatchStatus = 'compatible' | 'mismatch' | 'unknown';
 export type BundleCompatibilityStatus =
@@ -14,6 +20,7 @@ export interface InterfaceRoleComparison {
   specsA: string[];
   specsB: string[];
   status: 'compatible' | 'mismatch';
+  reason?: string;
 }
 
 export interface InterfaceMatchResult {
@@ -35,33 +42,176 @@ function groupByRole(interfaces: readonly Interface[]): Map<string, Interface[]>
   return map;
 }
 
+function filterEntriesForComparison(
+  entries: readonly Interface[],
+  position: string | undefined,
+  sharedSpecs: ReadonlySet<string>,
+): Interface[] {
+  return entries.filter((entry) => {
+    if (!sharedSpecs.has(entry.spec)) {
+      return false;
+    }
+    if (position === undefined) {
+      return true;
+    }
+    return entry.position === undefined || entry.position === position;
+  });
+}
+
+function checkMatchedParams(
+  role: string,
+  entriesA: readonly Interface[],
+  entriesB: readonly Interface[],
+): string | undefined {
+  if (role === 'handlebar_clamp') {
+    let sawPair = false;
+    let anyFits = false;
+    let lastReason: string | undefined;
+
+    for (const a of entriesA) {
+      for (const b of entriesB) {
+        const aClamp = a.params?.clampWidthMm;
+        const bMax = b.params?.maxClampWidthMm;
+        if (typeof aClamp === 'number' && typeof bMax === 'number') {
+          sawPair = true;
+          if (aClamp <= bMax) {
+            anyFits = true;
+          } else {
+            lastReason = `Stem clamp width (${aClamp}mm) exceeds handlebar max clamp width (${bMax}mm).`;
+          }
+        }
+        const bClamp = b.params?.clampWidthMm;
+        const aMax = a.params?.maxClampWidthMm;
+        if (typeof bClamp === 'number' && typeof aMax === 'number') {
+          sawPair = true;
+          if (bClamp <= aMax) {
+            anyFits = true;
+          } else {
+            lastReason = `Stem clamp width (${bClamp}mm) exceeds handlebar max clamp width (${aMax}mm).`;
+          }
+        }
+      }
+    }
+    if (sawPair && !anyFits) {
+      return lastReason;
+    }
+  } else if (role === 'seatpost') {
+    let sawInsertionPair = false;
+    let anyInsertionFits = false;
+    let lastInsertionReason: string | undefined;
+    let sawRoutingPair = false;
+    let anyRoutingFits = false;
+    let lastRoutingReason: string | undefined;
+
+    for (const a of entriesA) {
+      for (const b of entriesB) {
+        const aMin = a.params?.minInsertionMm;
+        const bMax = b.params?.maxInsertionMm;
+        if (typeof aMin === 'number' && typeof bMax === 'number') {
+          sawInsertionPair = true;
+          if (aMin <= bMax) {
+            anyInsertionFits = true;
+          } else {
+            lastInsertionReason = `Seatpost min insertion (${aMin}mm) exceeds frame max insertion (${bMax}mm).`;
+          }
+        }
+        const bMin = b.params?.minInsertionMm;
+        const aMax = a.params?.maxInsertionMm;
+        if (typeof bMin === 'number' && typeof aMax === 'number') {
+          sawInsertionPair = true;
+          if (bMin <= aMax) {
+            anyInsertionFits = true;
+          } else {
+            lastInsertionReason = `Seatpost min insertion (${bMin}mm) exceeds frame max insertion (${aMax}mm).`;
+          }
+        }
+
+        const rA = a.params?.dropperRouting;
+        const rB = b.params?.dropperRouting;
+        if (typeof rA === 'string' && typeof rB === 'string') {
+          sawRoutingPair = true;
+          if (rA === 'wireless' || rB === 'wireless' || rA === rB) {
+            anyRoutingFits = true;
+          } else {
+            lastRoutingReason = `Dropper routing "${rA}" conflicts with "${rB}".`;
+          }
+        }
+      }
+    }
+
+    if (sawInsertionPair && !anyInsertionFits) {
+      return lastInsertionReason;
+    }
+    if (sawRoutingPair && !anyRoutingFits) {
+      return lastRoutingReason;
+    }
+  } else if (role === 'axle') {
+    let sawPitchPair = false;
+    let anyPitchFits = false;
+    let lastPitchReason: string | undefined;
+
+    for (const a of entriesA) {
+      for (const b of entriesB) {
+        const pA = a.params?.threadPitchMm;
+        const pB = b.params?.threadPitchMm;
+        if (typeof pA === 'number' && typeof pB === 'number') {
+          sawPitchPair = true;
+          if (pA === pB) {
+            anyPitchFits = true;
+          } else {
+            lastPitchReason = `Axle thread pitch (${pA}mm) does not match (${pB}mm).`;
+          }
+        }
+      }
+    }
+
+    if (sawPitchPair && !anyPitchFits) {
+      return lastPitchReason;
+    }
+  }
+
+  return undefined;
+}
+
 function compareSpecSets(
   role: string,
   position: string | undefined,
   specsA: Set<string>,
   specsB: Set<string>,
+  entriesA: readonly Interface[],
+  entriesB: readonly Interface[],
   matched: InterfaceRoleComparison[],
   mismatched: InterfaceRoleComparison[],
 ): void {
   if (specsA.size === 0 || specsB.size === 0) {
     return;
   }
-  let hasOverlap = false;
+  const sharedSpecs = new Set<string>();
   for (const spec of specsA) {
     if (specsB.has(spec)) {
-      hasOverlap = true;
-      break;
+      sharedSpecs.add(spec);
     }
   }
+
+  const hasOverlap = sharedSpecs.size > 0;
+  let paramReason: string | undefined;
+  if (hasOverlap) {
+    const matchedA = filterEntriesForComparison(entriesA, position, sharedSpecs);
+    const matchedB = filterEntriesForComparison(entriesB, position, sharedSpecs);
+    paramReason = checkMatchedParams(role, matchedA, matchedB);
+  }
+
+  const compatible = hasOverlap && !paramReason;
   const record: InterfaceRoleComparison = {
     key: position ? `${role}::${position}` : role,
     role,
     ...(position ? { position } : {}),
     specsA: Array.from(specsA),
     specsB: Array.from(specsB),
-    status: hasOverlap ? 'compatible' : 'mismatch',
+    status: compatible ? 'compatible' : 'mismatch',
+    ...(paramReason ? { reason: paramReason } : {}),
   };
-  if (hasOverlap) {
+  if (compatible) {
     matched.push(record);
   } else {
     mismatched.push(record);
@@ -129,6 +279,7 @@ function extractShisCrownRaces(entries: readonly Interface[]): Interface[] {
  * position overlaps and mismatches only when none overlap.
  * When one side declares `crown_race` and the other declares lower `headset` SHIS codes,
  * accepted crown-race diameters are derived from the SHIS suffix.
+ * Overlapping `handlebar_clamp`, `seatpost`, and `axle` pairs also enforce compatible `params`.
  */
 export function matchInterfaces(
   interfacesA: readonly Interface[] | undefined,
@@ -164,7 +315,16 @@ export function matchInterfaces(
     const partB = partitionByPosition(entriesB);
 
     if (partA.byPosition.size === 0 && partB.byPosition.size === 0) {
-      compareSpecSets(role, undefined, partA.unpositioned, partB.unpositioned, matched, mismatched);
+      compareSpecSets(
+        role,
+        undefined,
+        partA.unpositioned,
+        partB.unpositioned,
+        entriesA,
+        entriesB,
+        matched,
+        mismatched,
+      );
       continue;
     }
 
@@ -178,7 +338,7 @@ export function matchInterfaces(
     for (const pos of sharedPositions) {
       const specsA = unionSets(partA.byPosition.get(pos), partA.unpositioned);
       const specsB = unionSets(partB.byPosition.get(pos), partB.unpositioned);
-      compareSpecSets(role, pos, specsA, specsB, matched, mismatched);
+      compareSpecSets(role, pos, specsA, specsB, entriesA, entriesB, matched, mismatched);
     }
 
     const bHasUnmatchedPos = Array.from(partB.byPosition.keys()).some(
@@ -189,9 +349,27 @@ export function matchInterfaces(
     );
 
     if (partA.unpositioned.size > 0 && (sharedPositions.length === 0 || bHasUnmatchedPos)) {
-      compareSpecSets(role, undefined, partA.unpositioned, partB.allSpecs, matched, mismatched);
+      compareSpecSets(
+        role,
+        undefined,
+        partA.unpositioned,
+        partB.allSpecs,
+        entriesA,
+        entriesB,
+        matched,
+        mismatched,
+      );
     } else if (partB.unpositioned.size > 0 && (sharedPositions.length === 0 || aHasUnmatchedPos)) {
-      compareSpecSets(role, undefined, partA.allSpecs, partB.unpositioned, matched, mismatched);
+      compareSpecSets(
+        role,
+        undefined,
+        partA.allSpecs,
+        partB.unpositioned,
+        entriesA,
+        entriesB,
+        matched,
+        mismatched,
+      );
     }
   }
 
@@ -220,39 +398,320 @@ export function resolveBikeInterfaces(
 }
 
 export interface BikeCompatibilityTarget {
-  frame?: { interfaces?: readonly Interface[] };
-  stockFork?: { interfaces?: readonly Interface[] };
+  frame?: {
+    interfaces?: readonly Interface[];
+    clearances?: readonly Clearance[];
+  };
+  stockFork?: {
+    interfaces?: readonly Interface[];
+    clearances?: readonly Clearance[];
+  };
+  stockShock?: {
+    interfaces?: readonly Interface[];
+  };
+}
+
+export interface CompatibilityPart {
+  name: string;
+  type?: string;
+  interfaces?: readonly Interface[];
+  clearances?: readonly Clearance[];
+  seatpost?: SeatpostDimensions;
+  rotor?: RotorDimensions;
+  tire?: TireDimensions;
+}
+
+export interface CompatibilityWarning {
+  partName: string;
+  code: 'ROTOR_POSITION_LIMIT' | 'SEATPOST_FULL_INSERTION';
+  message: string;
 }
 
 export interface BundleCompatibilityResult {
   status: BundleCompatibilityStatus;
   checkedParts: number;
   unknownParts: number;
-  mismatches: Array<{ partName: string; comparison: InterfaceRoleComparison }>;
+  mismatches: Array<{
+    partName: string;
+    peerPartName?: string;
+    comparison: InterfaceRoleComparison;
+  }>;
+  warnings: CompatibilityWarning[];
+}
+
+const PART_TO_PART_MATING_RULES: ReadonlyArray<{
+  role: string;
+  groupA: ReadonlySet<string>;
+  groupB: ReadonlySet<string>;
+}> = [
+  { role: 'handlebar_clamp', groupA: new Set(['stem']), groupB: new Set(['handlebar']) },
+  { role: 'crank_spindle', groupA: new Set(['bottom_bracket']), groupB: new Set(['crankset']) },
+  { role: 'freehub', groupA: new Set(['wheelset', 'hub']), groupB: new Set(['cassette']) },
+  { role: 'rotor_mount', groupA: new Set(['wheelset', 'hub']), groupB: new Set(['rotor']) },
+  { role: 'spoke_holes', groupA: new Set(['rim']), groupB: new Set(['hub']) },
+  { role: 'wheel_bsd', groupA: new Set(['wheelset', 'rim']), groupB: new Set(['tire']) },
+  {
+    role: 'brake_actuation',
+    groupA: new Set(['brake_lever', 'shift_brake_lever']),
+    groupB: new Set(['brake_caliper', 'brake']),
+  },
+  {
+    role: 'shift_actuation',
+    groupA: new Set(['shifter', 'shift_brake_lever']),
+    groupB: new Set(['rear_derailleur']),
+  },
+  {
+    role: 'chain_profile',
+    groupA: new Set(['chain']),
+    groupB: new Set(['cassette', 'crankset', 'rear_derailleur']),
+  },
+  {
+    role: 'chain_profile',
+    groupA: new Set(['cassette']),
+    groupB: new Set(['crankset', 'rear_derailleur']),
+  },
+  {
+    role: 'chain_profile',
+    groupA: new Set(['crankset']),
+    groupB: new Set(['rear_derailleur']),
+  },
+];
+
+function checkRotorLimit(
+  part: CompatibilityPart,
+  targetInterfaces: readonly Interface[] | undefined,
+  mismatches: BundleCompatibilityResult['mismatches'],
+  warnings: CompatibilityWarning[],
+): boolean {
+  const diameterMm = part.rotor?.diameterMm;
+  if (part.type !== 'rotor' || typeof diameterMm !== 'number' || !targetInterfaces) {
+    return false;
+  }
+
+  const rotorPositions = new Set<string>();
+  for (const iface of part.interfaces ?? []) {
+    if (iface.role === 'rotor_mount' && iface.position) {
+      rotorPositions.add(iface.position);
+    }
+  }
+
+  const candidateMounts = targetInterfaces.filter((iface) => {
+    if (iface.role !== 'brake_mount') {
+      return false;
+    }
+    const hasBound =
+      typeof iface.params?.nativeRotorMm === 'number' ||
+      typeof iface.params?.maxRotorMm === 'number';
+    if (!hasBound) {
+      return false;
+    }
+    if (rotorPositions.size === 0 || !iface.position) {
+      return true;
+    }
+    return rotorPositions.has(iface.position);
+  });
+
+  if (candidateMounts.length === 0) {
+    return false;
+  }
+
+  const accepting: Interface[] = [];
+  const rejecting: Array<{ mount: Interface; reason: string }> = [];
+
+  for (const mount of candidateMounts) {
+    const nativeMm = mount.params?.nativeRotorMm;
+    const maxMm = mount.params?.maxRotorMm;
+    const label = mount.position ?? 'unspecified';
+    if (typeof maxMm === 'number' && diameterMm > maxMm) {
+      rejecting.push({ mount, reason: `${label} max ${maxMm}mm` });
+    } else if (typeof nativeMm === 'number' && diameterMm < nativeMm) {
+      rejecting.push({ mount, reason: `${label} native ${nativeMm}mm` });
+    } else {
+      accepting.push(mount);
+    }
+  }
+
+  if (rejecting.length === 0) {
+    return true;
+  }
+
+  const limits = rejecting.map((r) => r.reason);
+  if (accepting.length === 0) {
+    mismatches.push({
+      partName: part.name,
+      comparison: {
+        key: 'brake_mount::rotor_limit',
+        role: 'brake_mount',
+        specsA: [`${diameterMm}mm`],
+        specsB: limits,
+        status: 'mismatch',
+        reason: `Rotor diameter (${diameterMm}mm) is outside brake mount limits (${limits.join(', ')}).`,
+      },
+    });
+  } else {
+    warnings.push({
+      partName: part.name,
+      code: 'ROTOR_POSITION_LIMIT',
+      message: `Rotor diameter (${diameterMm}mm) is incompatible with ${limits.join(', ')}.`,
+    });
+  }
+
+  return true;
+}
+
+function checkTireClearance(
+  part: CompatibilityPart,
+  activeClearances: readonly Clearance[],
+  mismatches: BundleCompatibilityResult['mismatches'],
+): boolean {
+  if (part.type !== 'tire' || !part.tire) {
+    return false;
+  }
+  const { bsdMm, widthMm } = part.tire;
+  if (typeof bsdMm !== 'number' || typeof widthMm !== 'number') {
+    return false;
+  }
+
+  const tirePositions = new Set<string>();
+  for (const iface of part.interfaces ?? []) {
+    if (iface.role === 'wheel_bsd' && iface.position) {
+      tirePositions.add(iface.position);
+    }
+  }
+
+  const matchingClearances = activeClearances.filter((c) => {
+    if (c.bsdMm !== bsdMm) {
+      return false;
+    }
+    if (tirePositions.size === 0) {
+      return true;
+    }
+    return tirePositions.has(c.position);
+  });
+
+  if (matchingClearances.length === 0) {
+    return false;
+  }
+
+  const fitsAny = matchingClearances.some((c) => widthMm <= c.maxTireWidthMm);
+  if (!fitsAny) {
+    const limits = matchingClearances.map((c) => `${c.position} max ${c.maxTireWidthMm}mm`);
+    mismatches.push({
+      partName: part.name,
+      comparison: {
+        key: 'tire_clearance',
+        role: 'tire_clearance',
+        specsA: [`${widthMm}mm`],
+        specsB: limits,
+        status: 'mismatch',
+        reason: `Tire width (${widthMm}mm) exceeds clearance (${limits.join(', ')}).`,
+      },
+    });
+  }
+
+  return true;
+}
+
+function checkSeatpostDimensions(
+  part: CompatibilityPart,
+  frameInterfaces: readonly Interface[] | undefined,
+  mismatches: BundleCompatibilityResult['mismatches'],
+  warnings: CompatibilityWarning[],
+): boolean {
+  if (part.type !== 'seatpost' || !part.seatpost || !frameInterfaces) {
+    return false;
+  }
+  const frameSeatposts = frameInterfaces.filter((iface) => iface.role === 'seatpost');
+  if (frameSeatposts.length === 0) {
+    return false;
+  }
+
+  let checked = false;
+  const { dropperRouting, minInsertionMm, fullInsertionMm } = part.seatpost;
+
+  const frameRoutings = frameSeatposts
+    .map((iface) => iface.params?.dropperRouting)
+    .filter((value): value is string => typeof value === 'string');
+  if (
+    frameRoutings.length > 0 &&
+    (dropperRouting === 'internal' || dropperRouting === 'external')
+  ) {
+    checked = true;
+    if (!frameRoutings.includes(dropperRouting)) {
+      mismatches.push({
+        partName: part.name,
+        comparison: {
+          key: 'seatpost::routing',
+          role: 'seatpost',
+          specsA: [dropperRouting],
+          specsB: frameRoutings,
+          status: 'mismatch',
+          reason: `Dropper routing "${dropperRouting}" is incompatible with frame routing (${frameRoutings.join(', ')}).`,
+        },
+      });
+    }
+  }
+
+  const frameMaxInsertions = frameSeatposts
+    .map((iface) => iface.params?.maxInsertionMm)
+    .filter((value): value is number => typeof value === 'number');
+  if (frameMaxInsertions.length > 0) {
+    const maxInsertionMm = Math.max(...frameMaxInsertions);
+    if (typeof minInsertionMm === 'number') {
+      checked = true;
+      if (minInsertionMm > maxInsertionMm) {
+        mismatches.push({
+          partName: part.name,
+          comparison: {
+            key: 'seatpost::insertion',
+            role: 'seatpost',
+            specsA: [`${minInsertionMm}mm`],
+            specsB: [`max ${maxInsertionMm}mm`],
+            status: 'mismatch',
+            reason: `Seatpost min insertion (${minInsertionMm}mm) exceeds frame max insertion (${maxInsertionMm}mm).`,
+          },
+        });
+      }
+    }
+    if (typeof fullInsertionMm === 'number') {
+      checked = true;
+      if (fullInsertionMm > maxInsertionMm) {
+        warnings.push({
+          partName: part.name,
+          code: 'SEATPOST_FULL_INSERTION',
+          message: `Seatpost full insertion (${fullInsertionMm}mm) exceeds frame max insertion (${maxInsertionMm}mm); post cannot slam completely.`,
+        });
+      }
+    }
+  }
+
+  return checked;
 }
 
 /**
- * Evaluates a list of resolved bundle parts against either a flat interface array or a
- * { frame, stockFork } target. When given a BikeCompatibilityTarget, any part with type "fork"
- * is checked against frame.interfaces alone, and its interfaces supersede stockFork when
- * evaluating all other parts in the same bundle.
- * Returns 'compatible' only when every part has at least one verified match and zero mismatches;
- * returns 'no_known_conflicts' when some parts match and others have no overlapping interfaces.
+ * Evaluates a list of resolved parts against either a flat interface array or a
+ * { frame, stockFork, stockShock } target. When given a BikeCompatibilityTarget, any part
+ * with type "fork" is checked against frame.interfaces alone and supersedes stockFork when
+ * evaluating all other parts. Explicit part-to-part mating rules check drivetrain, brake
+ * actuation, cockpit, and wheel pairings without false mullet or front/rear cross-matches.
+ * Cross-role checks validate rotor diameters, tire clearances, and seatpost insertion/routing.
  */
 export function evaluateBundleCompatibility(
-  bundleParts: ReadonlyArray<{ name: string; type?: string; interfaces?: readonly Interface[] }>,
+  bundleParts: readonly CompatibilityPart[],
   target: readonly Interface[] | BikeCompatibilityTarget | undefined,
 ): BundleCompatibilityResult {
   const mismatches: BundleCompatibilityResult['mismatches'] = [];
-  let checkedParts = 0;
-  let unknownParts = 0;
+  const warnings: CompatibilityWarning[] = [];
+  const checkedFlags = bundleParts.map(() => false);
 
   const bikeTarget =
     target !== undefined && !Array.isArray(target) ? (target as BikeCompatibilityTarget) : null;
-  const frameInterfaces = bikeTarget ? bikeTarget.frame?.interfaces : (target as readonly Interface[] | undefined);
+  const frameInterfaces = bikeTarget
+    ? bikeTarget.frame?.interfaces
+    : (target as readonly Interface[] | undefined);
+  const bundleForks = bikeTarget ? bundleParts.filter((part) => part.type === 'fork') : [];
   const nonForkTarget = bikeTarget
     ? (() => {
-        const bundleForks = bundleParts.filter((part) => part.type === 'fork');
         const activeForkInterfaces =
           bundleForks.length > 0
             ? bundleForks.flatMap((fork) => fork.interfaces ?? [])
@@ -260,19 +719,80 @@ export function evaluateBundleCompatibility(
         return resolveBikeInterfaces(bikeTarget.frame, { interfaces: activeForkInterfaces });
       })()
     : (target as readonly Interface[] | undefined);
+  const activeClearances: Clearance[] = bikeTarget
+    ? [
+        ...(bikeTarget.frame?.clearances ?? []),
+        ...(bundleForks.length > 0
+          ? bundleForks.flatMap((fork) => fork.clearances ?? [])
+          : (bikeTarget.stockFork?.clearances ?? [])),
+      ]
+    : [];
 
-  for (const part of bundleParts) {
+  for (let i = 0; i < bundleParts.length; i += 1) {
+    const part = bundleParts[i];
     const partTarget = bikeTarget && part.type === 'fork' ? frameInterfaces : nonForkTarget;
     const res = matchInterfaces(part.interfaces, partTarget);
-    if (res.status === 'unknown') {
-      unknownParts += 1;
-      continue;
+    if (res.status !== 'unknown') {
+      checkedFlags[i] = true;
+      for (const mismatch of res.mismatched) {
+        mismatches.push({ partName: part.name, comparison: mismatch });
+      }
     }
-    checkedParts += 1;
-    for (const mismatch of res.mismatched) {
-      mismatches.push({ partName: part.name, comparison: mismatch });
+
+    if (checkRotorLimit(part, nonForkTarget, mismatches, warnings)) {
+      checkedFlags[i] = true;
+    }
+    if (bikeTarget && checkTireClearance(part, activeClearances, mismatches)) {
+      checkedFlags[i] = true;
+    }
+    if (checkSeatpostDimensions(part, frameInterfaces, mismatches, warnings)) {
+      checkedFlags[i] = true;
     }
   }
+
+  for (let i = 0; i < bundleParts.length; i += 1) {
+    const partA = bundleParts[i];
+    if (!partA.type || !partA.interfaces || partA.interfaces.length === 0) {
+      continue;
+    }
+    for (let j = i + 1; j < bundleParts.length; j += 1) {
+      const partB = bundleParts[j];
+      if (!partB.type || !partB.interfaces || partB.interfaces.length === 0) {
+        continue;
+      }
+
+      const relevantRoles = new Set<string>();
+      for (const rule of PART_TO_PART_MATING_RULES) {
+        const forward = rule.groupA.has(partA.type) && rule.groupB.has(partB.type);
+        const reverse = rule.groupB.has(partA.type) && rule.groupA.has(partB.type);
+        if (forward || reverse) {
+          relevantRoles.add(rule.role);
+        }
+      }
+      if (relevantRoles.size === 0) {
+        continue;
+      }
+
+      const filteredA = partA.interfaces.filter((iface) => relevantRoles.has(iface.role));
+      const filteredB = partB.interfaces.filter((iface) => relevantRoles.has(iface.role));
+      const res = matchInterfaces(filteredA, filteredB);
+      if (res.status === 'unknown') {
+        continue;
+      }
+      checkedFlags[i] = true;
+      checkedFlags[j] = true;
+      for (const mismatch of res.mismatched) {
+        mismatches.push({
+          partName: partA.name,
+          peerPartName: partB.name,
+          comparison: mismatch,
+        });
+      }
+    }
+  }
+
+  const checkedParts = checkedFlags.filter(Boolean).length;
+  const unknownParts = checkedFlags.length - checkedParts;
 
   const status: BundleCompatibilityStatus =
     mismatches.length > 0
@@ -283,5 +803,15 @@ export function evaluateBundleCompatibility(
           ? 'compatible'
           : 'no_known_conflicts';
 
-  return { status, checkedParts, unknownParts, mismatches };
+  return { status, checkedParts, unknownParts, mismatches, warnings };
+}
+
+/**
+ * Alias for build-level compatibility evaluation over resolved parts and a target bike.
+ */
+export function evaluateBuildCompatibility(
+  buildParts: readonly CompatibilityPart[],
+  target: readonly Interface[] | BikeCompatibilityTarget | undefined,
+): BundleCompatibilityResult {
+  return evaluateBundleCompatibility(buildParts, target);
 }
