@@ -191,7 +191,8 @@ export interface Frame {
   material?: string;
   tags?: string[];
   barStyle?: string;
-  weightGrams?: number;
+  weightGrams?: number | null;
+  weightSource?: WeightSource;
   stockForkId?: string;
   maxSystemWeightKg?: number;
   riderHeightMm?: NumberRange;

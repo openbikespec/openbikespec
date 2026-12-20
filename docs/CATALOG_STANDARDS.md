@@ -72,6 +72,7 @@ Extract factual bicycle hardware specs from the provided official manufacturer p
 Follow these rules:
 - Use only the provided official manufacturer source; never invent values or use aggregators (99spokes.com, bikeinsights.com, geometrygeeks.bike, bicyclebluebook.com).
 - Omit marketing prose, prices, and catalog `part.quantity`. Leave unpublished weights as `null` (omit `weightSource`) and unverified origins as `[]`.
+- Omit `sku` unless the official source confirms the exact SKU for that specific size or variant (never copy default-variant e-commerce JSON-LD SKUs).
 - Apply every rule in `docs/CATALOG_STANDARDS.md` (IDs, paths, bare frame vs. fork part, entity-only `sourceUrl`/`asOf`, formatting).
 - Follow measurement definitions in `docs/OPENBIKESPEC.md` (Frame Geometry Measurement Glossary), including `seatTubeLengthCtMm` vs. `seatTubeLengthCcMm` and omitting unpublished `standoverMm` or `bbHeightMm`.
 - Use canonical tokens from `spec/v0.1/registries/interfaces.json`, `mounts.json`, and `part-types.json`.

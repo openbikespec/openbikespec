@@ -188,6 +188,17 @@
       "standards": [
         { "name": "Nominal seatpost OD / seat tube ID convention" }
       ]
+    },
+    {
+      "role": "handlebar_clamp",
+      "matingPair": "Stem faceplate <-> Handlebar clamp area",
+      "description": "Nominal handlebar stem-clamp outer diameter in millimeters.",
+      "canonicalSpecs": ["25.4", "26.0", "31.8", "35.0"],
+      "exampleSpecs": ["31.8", "35.0", "25.4"],
+      "optionalParams": ["clampWidthMm"],
+      "standards": [
+        { "name": "Nominal handlebar clamp OD convention (ISO 4210-5)" }
+      ]
     }
   ]
 }

@@ -21,7 +21,7 @@
 * **Fork hardware on `Part`:** `Part` supports optional `fork`, `clearances`, and `mounts` for physical fork specifications and clearance-limiting parts.
 * **Descriptive labels:** Use optional `tags` (`string[]`) on `Frame`, `Part`, and `Bundle` records. `Frame.discipline` and `Frame.material` remain open descriptive strings.
 * **Part numbers:** `Frame` and `Part` support optional `sku` for a manufacturer part number (MPN) or vendor SKU.
-* **Field presence and null:** Omit unknown optional fields. Only explicitly nullable schema fields (such as `Part.weightGrams`) accept `null`. Omit `weightSource` when `weightGrams` is `null` or omitted. Treat `0` as explicitly zero.
+* **Field presence and null:** Omit unknown optional fields. Only explicitly nullable schema fields (such as `Frame.weightGrams` and `Part.weightGrams`) accept `null`. Omit `weightSource` when `weightGrams` is `null` or omitted. Treat `0` as explicitly zero.
 * **Coordinate system:** Place the Bottom Bracket at `(0, 0)` with `+X` forward and `+Y` upward. Positive `bbDropMm` sits below the axle line.
 * **Bare single-size `Frame` scope:** A `Frame` record describes the bare frame only. Model one concrete frame size and one optional flip-chip `settingLabel` per `Frame`. Reference an OEM stock fork with optional `Frame.stockForkId`. Store the geometry chart reference fork in `Frame.geometry.fork`.
 * **Fork override precedence:** On a `Build`, `Build.forkId` or a `type: "fork"` entry in `Build.parts` supersedes `Frame.stockForkId`. When `Build.setup.fork` is present, `Build.setup.fork` supersedes numeric fork geometry on `Frame.geometry.fork` or the referenced fork `Part`.

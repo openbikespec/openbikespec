@@ -377,7 +377,8 @@
         "material": { "type": "string" },
         "tags": { "$ref": "#/$defs/Tags" },
         "barStyle": { "type": "string" },
-        "weightGrams": { "type": "number", "minimum": 0 },
+        "weightGrams": { "type": ["number", "null"], "minimum": 0 },
+        "weightSource": { "type": "string", "enum": ["claimed", "measured"] },
         "stockForkId": {
           "type": "string",
           "minLength": 1,

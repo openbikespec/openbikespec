@@ -59,6 +59,9 @@ describe('OpenBikeSpec registries, validator, and catalog hygiene', () => {
     expect(isCanonicalInterfaceSpec('crown_race', '30')).toBe(true);
     expect(isCanonicalInterfaceSpec('crown_race', '40')).toBe(true);
     expect(isCanonicalInterfaceSpec('crown_race', '35')).toBe(false);
+    expect(INTERFACE_ROLES.has('handlebar_clamp')).toBe(true);
+    expect(isCanonicalInterfaceSpec('handlebar_clamp', '35.0')).toBe(true);
+    expect(isCanonicalInterfaceSpec('handlebar_clamp', '35mm')).toBe(false);
 
     expect(MOUNT_LOCATIONS.has('down_tube')).toBe(true);
     expect(MOUNT_LOCATIONS.has('down_tube_underside')).toBe(true);
@@ -66,6 +69,9 @@ describe('OpenBikeSpec registries, validator, and catalog hygiene', () => {
     expect(MOUNT_KINDS.has('dynamo_routing')).toBe(false);
     expect(PART_TYPES.has('shift_brake_lever')).toBe(true);
     expect(PART_TYPES.has('fork')).toBe(true);
+    expect(PART_TYPES.has('brake')).toBe(true);
+    expect(PART_TYPES.has('dropper_lever')).toBe(true);
+    expect(PART_TYPES.has('grip')).toBe(true);
     expect(PART_TYPES.has('frame')).toBe(false);
   });
 
@@ -176,6 +182,59 @@ describe('OpenBikeSpec registries, validator, and catalog hygiene', () => {
     });
     expect(outlierSeatTube.valid).toBe(true);
     expect(outlierSeatTube.warnings.filter((w) => w.code === 'OUTLIER_GEOMETRY')).toHaveLength(2);
+
+    const frameNullWeight = validateDocument({
+      specVersion: SPEC_VERSION,
+      kind: 'frame',
+      frame: {
+        name: 'Null Weight Frame',
+        weightGrams: null,
+      },
+    });
+    expect(frameNullWeight.valid).toBe(true);
+    expect(frameNullWeight.errors).toEqual([]);
+    expect(frameNullWeight.warnings).toEqual([]);
+
+    const frameClaimedWeight = validateDocument({
+      specVersion: SPEC_VERSION,
+      kind: 'frame',
+      frame: {
+        name: 'Claimed Weight Frame',
+        weightGrams: 2569,
+        weightSource: 'claimed',
+      },
+    });
+    expect(frameClaimedWeight.valid).toBe(true);
+    expect(frameClaimedWeight.errors).toEqual([]);
+    expect(frameClaimedWeight.warnings).toEqual([]);
+
+    const frameWeightSourceWithoutWeight = validateDocument({
+      specVersion: SPEC_VERSION,
+      kind: 'frame',
+      frame: {
+        name: 'Weight Source Without Weight Frame',
+        weightGrams: null,
+        weightSource: 'claimed',
+      },
+    });
+    expect(frameWeightSourceWithoutWeight.valid).toBe(false);
+    expect(frameWeightSourceWithoutWeight.errors.map((e) => e.code)).toContain(
+      'WEIGHT_SOURCE_WITHOUT_WEIGHT',
+    );
+
+    const longtailFrame = validateDocument({
+      specVersion: SPEC_VERSION,
+      kind: 'frame',
+      frame: {
+        name: 'Longtail Cargo Frame',
+        geometry: {
+          chainstayLengthMm: 614,
+          wheelbaseMm: 1600,
+        },
+      },
+    });
+    expect(longtailFrame.valid).toBe(true);
+    expect(longtailFrame.warnings.filter((w) => w.code === 'OUTLIER_GEOMETRY')).toEqual([]);
   });
 
   it('enforces schema-derived strictness, required curation fields, and wheelbase bounds', () => {

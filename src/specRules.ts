@@ -420,6 +420,18 @@ function validateFrameEntity(
   checkProvenance(frame.provenance, `${basePath}/provenance`, errors);
   checkRange(frame.riderHeightMm, `${basePath}/riderHeightMm`, errors);
 
+  if (
+    frame.weightSource !== undefined &&
+    typeof frame.weightGrams !== 'number'
+  ) {
+    errors.push({
+      layer: 2,
+      path: `${basePath}/weightSource`,
+      message: 'weightSource must be omitted when weightGrams is null or omitted.',
+      code: 'WEIGHT_SOURCE_WITHOUT_WEIGHT',
+    });
+  }
+
   if (isRecord(frame.geometry)) {
     const geo = frame.geometry;
     const geoPath = `${basePath}/geometry`;
@@ -440,12 +452,12 @@ function validateFrameEntity(
     checkOutlierBound(
       geo.chainstayLengthMm,
       350,
-      600,
+      900,
       `${geoPath}/chainstayLengthMm`,
       'Chainstay length',
       warnings,
     );
-    checkOutlierBound(geo.wheelbaseMm, 900, 1400, `${geoPath}/wheelbaseMm`, 'Wheelbase', warnings);
+    checkOutlierBound(geo.wheelbaseMm, 900, 2200, `${geoPath}/wheelbaseMm`, 'Wheelbase', warnings);
     checkOutlierBound(geo.standoverMm, 550, 1000, `${geoPath}/standoverMm`, 'Standover', warnings);
     checkOutlierBound(
       geo.headTubeLengthMm,

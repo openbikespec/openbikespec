@@ -8,6 +8,7 @@
   "invalid-calendar-date.frame.json": "INVALID_CALENDAR_DATE",
   "negative-weight.part.json": "MINIMUM",
   "uk-country-code.part.json": "INVALID_COUNTRY_CODE",
+  "weight-source-without-weight.frame.json": "WEIGHT_SOURCE_WITHOUT_WEIGHT",
   "weight-source-without-weight.part.json": "WEIGHT_SOURCE_WITHOUT_WEIGHT",
   "wrong-version.build.json": "CONST"
 }

@@ -15,6 +15,7 @@
     "tags": ["gravel", "bikepacking"],
     "barStyle": "drop-bar",
     "weightGrams": 2150,
+    "weightSource": "claimed",
     "stockForkId": "example.com/part/example-cycles/outpost-gravel-fork",
     "maxSystemWeightKg": 135,
     "riderHeightMm": { "min": 1750, "max": 1850 },
