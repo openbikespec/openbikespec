@@ -1,0 +1,28 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/shimano/pd-m520",
+    "name": "Shimano PD-M520 SPD Pedals",
+    "type": "pedal",
+    "tags": [
+      "mtb",
+      "gravel",
+      "clipless",
+      "spd"
+    ],
+    "brand": "Shimano",
+    "model": "PD-M520",
+    "sku": "PD-M520",
+    "specs": "Dual-sided SPD clipless pedals, aluminum body, chromoly sealed cartridge axle, 17.0mm stack height, 55mm pedal center, SM-SH51 cleats included",
+    "weightGrams": 373,
+    "weightSource": "claimed",
+    "interfaces": [],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://productinfo.shimano.com/en/product/PD-M520",
+    "asOf": "2026-12-20",
+    "notes": "Claimed pair weight from Shimano product specification table."
+  }
+}

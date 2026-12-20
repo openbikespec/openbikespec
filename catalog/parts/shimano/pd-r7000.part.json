@@ -1,0 +1,27 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/shimano/pd-r7000",
+    "name": "105 PD-R7000 SPD-SL Pedals",
+    "type": "pedal",
+    "tags": [
+      "road",
+      "clipless",
+      "spd-sl"
+    ],
+    "brand": "Shimano",
+    "model": "105 PD-R7000",
+    "sku": "PD-R7000",
+    "specs": "Single-sided SPD-SL clipless road pedals, carbon composite body with stainless steel plate, chromoly sealed cartridge axle, 16.6mm stack height, 53mm pedal center, 31 deg cornering clearance, SM-SH11 cleats included",
+    "weightGrams": 265,
+    "weightSource": "claimed",
+    "interfaces": [],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://productinfo.shimano.com/en/product/PD-R7000",
+    "asOf": "2026-12-20",
+    "notes": "Claimed pair weight from Shimano product specification table."
+  }
+}

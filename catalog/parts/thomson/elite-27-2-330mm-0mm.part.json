@@ -1,0 +1,42 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/thomson/elite-27-2-330mm-0mm",
+    "name": "Thomson Elite Seatpost (27.2mm, 330mm, 0mm Setback)",
+    "type": "seatpost",
+    "tags": [
+      "road",
+      "gravel",
+      "mtb",
+      "alloy"
+    ],
+    "brand": "Thomson",
+    "model": "Elite Seatpost",
+    "sku": "SP-E101",
+    "specs": "27.2mm diameter, 330mm length, 0mm inline setback, CNC-machined 7000-series aluminum",
+    "weightGrams": 228,
+    "weightSource": "claimed",
+    "seatpost": {
+      "lengthMm": 330,
+      "setbackMm": 0
+    },
+    "interfaces": [
+      {
+        "role": "seatpost",
+        "spec": "27.2",
+        "params": {
+          "diameterMm": 27.2
+        }
+      }
+    ],
+    "provenance": {
+      "originCountries": [
+        "US"
+      ]
+    },
+    "sourceUrl": "https://bikethomson.com/product/elite-seatpost/",
+    "asOf": "2026-12-20",
+    "notes": "Minimum insertion omitted because manufacturer specifies passing the etched line and top-tube junction rather than a single millimeter figure."
+  }
+}

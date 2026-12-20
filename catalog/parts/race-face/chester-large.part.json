@@ -1,0 +1,25 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/race-face/chester-large",
+    "name": "Race Face Chester Pedal (Large)",
+    "type": "pedal",
+    "tags": [
+      "mtb",
+      "flat"
+    ],
+    "brand": "Race Face",
+    "model": "Chester Pedal",
+    "specs": "Flat composite pedals, 115x110mm Large concave nylon body, 16mm thickness, 11 pins per side, 9/16 in chromoly steel spindle, sealed cartridge bearing and DU bushing",
+    "weightGrams": 355,
+    "weightSource": "claimed",
+    "interfaces": [],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.raceface.com/products/chester-pedal",
+    "asOf": "2026-12-20",
+    "notes": "Claimed pair weight for MY24 redesign Large platform. Variant SKU omitted (varies by color)."
+  }
+}
