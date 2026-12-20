@@ -1,0 +1,41 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/shimano/st-r7170-l",
+    "name": "105 Di2 ST-R7170-L Dual Control Lever",
+    "type": "shift_brake_lever",
+    "tags": [
+      "road",
+      "2x12",
+      "wireless",
+      "di2",
+      "hydraulic"
+    ],
+    "brand": "Shimano",
+    "model": "105 Di2 ST-R7170-L",
+    "sku": "ST-R7170-L",
+    "specs": "Left lever, wireless 12-speed Di2 shift (2x CR1632, 1x EW-SD300 port), hydraulic disc brake, 23.8-24.2mm clamp",
+    "weightGrams": null,
+    "interfaces": [
+      {
+        "role": "brake_actuation",
+        "spec": "hydraulic_mineral_shimano"
+      },
+      {
+        "role": "shift_actuation",
+        "spec": "shimano_di2_12"
+      },
+      {
+        "role": "control_clamp",
+        "spec": "23.8"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://productinfo.shimano.com/en/product/ST-R7170-L",
+    "asOf": "2026-12-20",
+    "notes": "Weight omitted because Shimano publishes pair weight only (423g pair). Programmable wireless Di2 lever omits shift_actuation position."
+  }
+}

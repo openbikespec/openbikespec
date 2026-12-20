@@ -1,0 +1,66 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/dt-swiss/er-1600-spline-30-700c-centerlock-hg-11",
+    "name": "DT Swiss ER 1600 SPLINE 30 700c Wheelset (Center Lock, HG-11)",
+    "type": "wheelset",
+    "tags": [
+      "road",
+      "endurance",
+      "alloy",
+      "700c",
+      "tubeless"
+    ],
+    "brand": "DT Swiss",
+    "model": "ER 1600 SPLINE 30",
+    "specs": "700c alloy hooked (crotchet TC) endurance road wheelset, 22mm internal width, 26mm outer width, 30mm rim depth, 350 Ratchet 36 SL hub, 12x100mm front / 12x142mm rear, Center Lock, HG-11 freehub, ASTM 2",
+    "weightGrams": 1831,
+    "weightSource": "claimed",
+    "maxSystemWeightKg": 130,
+    "interfaces": [
+      {
+        "role": "wheel_bsd",
+        "position": "front",
+        "spec": "622",
+        "params": {
+          "internalWidthMm": 22,
+          "hookless": false
+        }
+      },
+      {
+        "role": "wheel_bsd",
+        "position": "rear",
+        "spec": "622",
+        "params": {
+          "internalWidthMm": 22,
+          "hookless": false
+        }
+      },
+      {
+        "role": "axle",
+        "position": "front",
+        "spec": "12x100"
+      },
+      {
+        "role": "axle",
+        "position": "rear",
+        "spec": "12x142"
+      },
+      {
+        "role": "rotor_mount",
+        "spec": "centerlock"
+      },
+      {
+        "role": "freehub",
+        "spec": "HG-11"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.dtswiss.com/en/wheels/wheels-road/endurance/er-1600-spline",
+    "asOf": "2026-12-20",
+    "notes": "Claimed weight sum: 873g front + 958g rear."
+  }
+}

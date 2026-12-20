@@ -1,0 +1,41 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/shimano/st-rx825-l",
+    "name": "GRX Di2 ST-RX825-L Dual Control Lever",
+    "type": "shift_brake_lever",
+    "tags": [
+      "gravel",
+      "2x12",
+      "wireless",
+      "di2",
+      "hydraulic"
+    ],
+    "brand": "Shimano",
+    "model": "GRX Di2 ST-RX825-L",
+    "sku": "ST-RX825-L",
+    "specs": "Left lever, wireless 12-speed Di2 shift (2x CR1632, EW-SD300 + satellite port), Servo Wave hydraulic disc brake, 23.8-24.2mm clamp",
+    "weightGrams": null,
+    "interfaces": [
+      {
+        "role": "brake_actuation",
+        "spec": "hydraulic_mineral_shimano"
+      },
+      {
+        "role": "shift_actuation",
+        "spec": "shimano_di2_12"
+      },
+      {
+        "role": "control_clamp",
+        "spec": "23.8"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://productinfo.shimano.com/en/product/ST-RX825-L",
+    "asOf": "2026-12-20",
+    "notes": "Weight omitted because Shimano publishes pair weight only (415g pair). Programmable wireless Di2 lever omits shift_actuation position."
+  }
+}

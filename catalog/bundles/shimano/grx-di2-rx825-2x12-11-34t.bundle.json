@@ -1,0 +1,64 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "bundle",
+  "bundle": {
+    "id": "openbikespec.org/bundle/shimano/grx-di2-rx825-2x12-11-34t",
+    "name": "GRX Di2 RX825 2x12 Groupset (48-31T, 11-34T)",
+    "brand": "Shimano",
+    "tags": [
+      "groupset",
+      "gravel",
+      "2x12",
+      "wireless",
+      "di2"
+    ],
+    "description": "Semi-wireless Di2 2x12 gravel groupset with 48-31T 170mm crankset, braze-on front derailleur, 11-34T HG-11/HG-L2 cassette, and flat-mount hydraulic disc brakes.",
+    "items": [
+      {
+        "partId": "openbikespec.org/part/shimano/st-rx825-l",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/shimano/st-rx825-r",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/shimano/br-rx820-f",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/shimano/br-rx820-r",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/shimano/fd-rx825",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/shimano/rd-rx825",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/shimano/fc-rx820-2-48-31t-170mm",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/shimano/cs-r7101-12-11-34t",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/shimano/cn-m8100",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/shimano/sm-bbr60-bsa",
+        "quantity": 1,
+        "optional": true,
+        "note": "Select bottom bracket to match frame shell."
+      }
+    ],
+    "notes": "Requires BT-DN300 battery, EW-SD300 wires, and EW-EC300 charging cable. Uses 11-34T for exact 40T wrap capacity; RD-RX825 also supports 11-36T via Di2 electronic small-small lockout.",
+    "asOf": "2026-12-20",
+    "sourceUrl": "https://productinfo.shimano.com/en/product/RD-RX825"
+  }
+}

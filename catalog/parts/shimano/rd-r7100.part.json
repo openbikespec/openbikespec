@@ -1,0 +1,48 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/shimano/rd-r7100",
+    "name": "105 RD-R7100 Rear Derailleur",
+    "type": "rear_derailleur",
+    "tags": [
+      "road",
+      "2x12",
+      "mechanical"
+    ],
+    "brand": "Shimano",
+    "model": "105 RD-R7100",
+    "sku": "RD-R7100",
+    "specs": "12-speed mechanical Shadow RD, standard hanger mount, 11-34T to 11-36T cassette range, 41T total capacity",
+    "weightGrams": 249,
+    "weightSource": "claimed",
+    "rearDerailleur": {
+      "speeds": 12,
+      "maxCogTeeth": 36,
+      "minLowCogTeeth": 34,
+      "minCogTeeth": 11,
+      "totalCapacityTeeth": 41
+    },
+    "interfaces": [
+      {
+        "role": "derailleur_hanger",
+        "spec": "standard"
+      },
+      {
+        "role": "shift_actuation",
+        "position": "rear",
+        "spec": "shimano_road_12_mech"
+      },
+      {
+        "role": "chain_profile",
+        "spec": "shimano_hg_plus_12"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://productinfo.shimano.com/en/product/RD-R7100",
+    "asOf": "2026-12-20",
+    "notes": "Claimed average weight from Shimano product specification table."
+  }
+}

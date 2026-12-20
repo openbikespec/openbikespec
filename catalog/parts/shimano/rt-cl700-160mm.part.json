@@ -1,0 +1,36 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/shimano/rt-cl700-160mm",
+    "name": "Shimano RT-CL700 160mm Ice-Tech Rotor (Center Lock)",
+    "type": "rotor",
+    "tags": [
+      "road",
+      "gravel",
+      "disc-brake"
+    ],
+    "brand": "Shimano",
+    "model": "RT-CL700",
+    "sku": "RT-CL700",
+    "specs": "160mm Ice Technologies 3-layer stainless/aluminum/stainless rotor, 1.75mm thickness, Center Lock mount, resin or metal pads",
+    "weightGrams": 127,
+    "weightSource": "claimed",
+    "rotor": {
+      "diameterMm": 160,
+      "thicknessMm": 1.75
+    },
+    "interfaces": [
+      {
+        "role": "rotor_mount",
+        "spec": "centerlock"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://productinfo.shimano.com/en/product/RT-CL700",
+    "asOf": "2026-12-20",
+    "notes": "Claimed average weight for 160mm rotor without lockring from Shimano product specification table."
+  }
+}

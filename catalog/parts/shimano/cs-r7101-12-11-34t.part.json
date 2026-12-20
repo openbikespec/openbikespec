@@ -1,0 +1,58 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/shimano/cs-r7101-12-11-34t",
+    "name": "105 CS-R7101-12 Cassette (11-34T)",
+    "type": "cassette",
+    "tags": [
+      "road",
+      "12-speed"
+    ],
+    "brand": "Shimano",
+    "model": "105 CS-R7101-12",
+    "sku": "CS-R7101-12",
+    "specs": "12-speed, 11-34T (11-12-13-14-15-17-19-21-24-27-30-34T), HG spline L2 and road HG 11-speed freehub compatible",
+    "weightGrams": 361,
+    "weightSource": "claimed",
+    "cassette": {
+      "speeds": 12,
+      "minTeeth": 11,
+      "maxTeeth": 34,
+      "cogs": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        17,
+        19,
+        21,
+        24,
+        27,
+        30,
+        34
+      ]
+    },
+    "interfaces": [
+      {
+        "role": "freehub",
+        "spec": "HG-11"
+      },
+      {
+        "role": "freehub",
+        "spec": "HG-L2"
+      },
+      {
+        "role": "chain_profile",
+        "spec": "shimano_hg_plus_12"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://productinfo.shimano.com/en/product/CS-R7101-12",
+    "asOf": "2026-12-20",
+    "notes": "Claimed average weight from Shimano product specification table. Fits both HG-L2 (12-speed road) and HG-11 (11-speed road) freehub bodies."
+  }
+}

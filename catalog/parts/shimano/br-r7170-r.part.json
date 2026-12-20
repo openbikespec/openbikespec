@@ -1,0 +1,41 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/shimano/br-r7170-r",
+    "name": "105 BR-R7170 Rear Brake Caliper",
+    "type": "brake_caliper",
+    "tags": [
+      "road",
+      "hydraulic",
+      "flat-mount"
+    ],
+    "brand": "Shimano",
+    "model": "105 BR-R7170",
+    "sku": "BR-R7170",
+    "specs": "Rear 2-piston hydraulic disc brake caliper, flat mount, resin pads, mineral oil",
+    "weightGrams": 123,
+    "weightSource": "claimed",
+    "brake": {
+      "pistons": 2,
+      "recommendedRotorThicknessMm": 1.8
+    },
+    "interfaces": [
+      {
+        "role": "brake_mount",
+        "position": "rear",
+        "spec": "flat_mount"
+      },
+      {
+        "role": "brake_actuation",
+        "spec": "hydraulic_mineral_shimano"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://productinfo.shimano.com/en/product/BR-R7170",
+    "asOf": "2026-12-20",
+    "notes": "Claimed single-caliper average weight from Shimano product specification table."
+  }
+}

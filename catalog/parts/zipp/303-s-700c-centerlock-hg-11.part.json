@@ -1,0 +1,73 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/zipp/303-s-700c-centerlock-hg-11",
+    "name": "Zipp 303 S 700c Wheelset (Center Lock, HG-11)",
+    "type": "wheelset",
+    "tags": [
+      "road",
+      "gravel",
+      "carbon",
+      "700c",
+      "hookless",
+      "tubeless"
+    ],
+    "brand": "Zipp",
+    "model": "303 S",
+    "sku": "WH-303-STLD-A1",
+    "specs": "700c carbon hookless (TSS) road wheelset, 23mm internal width, 28mm max outside width, 45mm rim depth, 76D/176D hubs, 12x100mm front / 12x142mm rear, Center Lock, HG-11 driver, max 73 psi (5.0 bar), approved 28-50mm tubeless tires only",
+    "weightGrams": null,
+    "maxSystemWeightKg": 114,
+    "interfaces": [
+      {
+        "role": "wheel_bsd",
+        "position": "front",
+        "spec": "622",
+        "params": {
+          "internalWidthMm": 23,
+          "hookless": true,
+          "minTireWidthMm": 28,
+          "maxTireWidthMm": 50,
+          "maxTirePressureBar": 5
+        }
+      },
+      {
+        "role": "wheel_bsd",
+        "position": "rear",
+        "spec": "622",
+        "params": {
+          "internalWidthMm": 23,
+          "hookless": true,
+          "minTireWidthMm": 28,
+          "maxTireWidthMm": 50,
+          "maxTirePressureBar": 5
+        }
+      },
+      {
+        "role": "axle",
+        "position": "front",
+        "spec": "12x100"
+      },
+      {
+        "role": "axle",
+        "position": "rear",
+        "spec": "12x142"
+      },
+      {
+        "role": "rotor_mount",
+        "spec": "centerlock"
+      },
+      {
+        "role": "freehub",
+        "spec": "HG-11"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.sram.com/en/zipp/models/wh-303-stld-a1",
+    "asOf": "2026-12-20",
+    "notes": "Weight omitted because Zipp publishes claimed weight (1530g) for the lightest XDR configuration only. Max system weight 250 lbs (114kg)."
+  }
+}

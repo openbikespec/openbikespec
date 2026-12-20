@@ -1,0 +1,48 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/shimano/fd-r7150",
+    "name": "105 Di2 FD-R7150 Front Derailleur",
+    "type": "front_derailleur",
+    "tags": [
+      "road",
+      "2x12",
+      "wireless",
+      "di2"
+    ],
+    "brand": "Shimano",
+    "model": "105 Di2 FD-R7150",
+    "sku": "FD-R7150",
+    "specs": "2x12 Di2 front derailleur (1x EW-SD300 port), braze-on mount, 44.5mm chainline, 16T capacity, 50-52T top chainring, 61-66 deg chainstay angle",
+    "weightGrams": 142,
+    "weightSource": "claimed",
+    "frontDerailleur": {
+      "speeds": 12,
+      "maxChainringTeeth": 52,
+      "minTopChainringTeeth": 50,
+      "maxCapacityTeeth": 16,
+      "chainlineMm": 44.5
+    },
+    "interfaces": [
+      {
+        "role": "front_derailleur_mount",
+        "spec": "braze_on"
+      },
+      {
+        "role": "shift_actuation",
+        "spec": "shimano_di2_12"
+      },
+      {
+        "role": "chain_profile",
+        "spec": "shimano_hg_plus_12"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://productinfo.shimano.com/en/product/FD-R7150",
+    "asOf": "2026-12-20",
+    "notes": "Claimed average weight from Shimano product specification table. Requires BT-DN300 battery and EW-SD300 wire."
+  }
+}

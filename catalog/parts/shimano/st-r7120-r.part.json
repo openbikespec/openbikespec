@@ -1,0 +1,41 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/shimano/st-r7120-r",
+    "name": "105 ST-R7120-R Dual Control Lever",
+    "type": "shift_brake_lever",
+    "tags": [
+      "road",
+      "2x12",
+      "mechanical",
+      "hydraulic"
+    ],
+    "brand": "Shimano",
+    "model": "105 ST-R7120-R",
+    "sku": "ST-R7120-R",
+    "specs": "Right lever, 12-speed mechanical rear shift, hydraulic disc brake, 23.8-24.2mm clamp",
+    "weightGrams": null,
+    "interfaces": [
+      {
+        "role": "brake_actuation",
+        "spec": "hydraulic_mineral_shimano"
+      },
+      {
+        "role": "shift_actuation",
+        "position": "rear",
+        "spec": "shimano_road_12_mech"
+      },
+      {
+        "role": "control_clamp",
+        "spec": "23.8"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://productinfo.shimano.com/en/product/ST-R7120-R",
+    "asOf": "2026-12-20",
+    "notes": "Weight omitted because Shimano publishes pair weight only (612g pair)."
+  }
+}

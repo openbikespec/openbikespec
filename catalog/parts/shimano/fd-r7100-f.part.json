@@ -1,0 +1,48 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/shimano/fd-r7100-f",
+    "name": "105 FD-R7100-F Front Derailleur",
+    "type": "front_derailleur",
+    "tags": [
+      "road",
+      "2x12",
+      "mechanical"
+    ],
+    "brand": "Shimano",
+    "model": "105 FD-R7100",
+    "sku": "FD-R7100-F",
+    "specs": "2x12 mechanical front derailleur, braze-on mount, 44.5mm chainline, 16T capacity, 50-52T top chainring, 61-66 deg chainstay angle",
+    "weightGrams": 96,
+    "weightSource": "claimed",
+    "frontDerailleur": {
+      "speeds": 12,
+      "maxChainringTeeth": 52,
+      "minTopChainringTeeth": 50,
+      "maxCapacityTeeth": 16,
+      "chainlineMm": 44.5
+    },
+    "interfaces": [
+      {
+        "role": "front_derailleur_mount",
+        "spec": "braze_on"
+      },
+      {
+        "role": "shift_actuation",
+        "position": "front",
+        "spec": "shimano_road_12_mech"
+      },
+      {
+        "role": "chain_profile",
+        "spec": "shimano_hg_plus_12"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://productinfo.shimano.com/en/product/FD-R7100-F",
+    "asOf": "2026-12-20",
+    "notes": "Claimed average weight from Shimano product specification table."
+  }
+}

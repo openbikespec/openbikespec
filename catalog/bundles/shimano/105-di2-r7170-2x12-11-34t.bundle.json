@@ -1,0 +1,64 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "bundle",
+  "bundle": {
+    "id": "openbikespec.org/bundle/shimano/105-di2-r7170-2x12-11-34t",
+    "name": "105 Di2 R7170 2x12 Groupset (50-34T, 11-34T)",
+    "brand": "Shimano",
+    "tags": [
+      "groupset",
+      "road",
+      "2x12",
+      "wireless",
+      "di2"
+    ],
+    "description": "Semi-wireless Di2 2x12 road groupset with 50-34T 170mm crankset, braze-on front derailleur, 11-34T HG-11/HG-L2 cassette, and flat-mount hydraulic disc brakes.",
+    "items": [
+      {
+        "partId": "openbikespec.org/part/shimano/st-r7170-l",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/shimano/st-r7170-r",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/shimano/br-r7170-f",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/shimano/br-r7170-r",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/shimano/fd-r7150",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/shimano/rd-r7150",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/shimano/fc-r7100-50-34t-170mm",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/shimano/cs-r7101-12-11-34t",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/shimano/cn-m7100",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/shimano/sm-bbr60-bsa",
+        "quantity": 1,
+        "optional": true,
+        "note": "Select bottom bracket to match frame shell."
+      }
+    ],
+    "notes": "Requires BT-DN300 battery, EW-SD300 wires, and EW-EC300 charging cable.",
+    "asOf": "2026-12-20",
+    "sourceUrl": "https://productinfo.shimano.com/en/product/RD-R7150"
+  }
+}

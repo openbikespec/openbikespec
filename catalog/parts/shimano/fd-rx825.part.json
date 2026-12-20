@@ -1,0 +1,48 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/shimano/fd-rx825",
+    "name": "GRX Di2 FD-RX825 Front Derailleur",
+    "type": "front_derailleur",
+    "tags": [
+      "gravel",
+      "2x12",
+      "wireless",
+      "di2"
+    ],
+    "brand": "Shimano",
+    "model": "GRX Di2 FD-RX825",
+    "sku": "FD-RX825",
+    "specs": "2x12 Di2 front derailleur (1x EW-SD300 port), braze-on mount, 47mm chainline (+2.5mm gravel), 17T capacity, 46-48T top chainring",
+    "weightGrams": 142,
+    "weightSource": "claimed",
+    "frontDerailleur": {
+      "speeds": 12,
+      "maxChainringTeeth": 48,
+      "minTopChainringTeeth": 46,
+      "maxCapacityTeeth": 17,
+      "chainlineMm": 47
+    },
+    "interfaces": [
+      {
+        "role": "front_derailleur_mount",
+        "spec": "braze_on"
+      },
+      {
+        "role": "shift_actuation",
+        "spec": "shimano_di2_12"
+      },
+      {
+        "role": "chain_profile",
+        "spec": "shimano_hg_plus_12"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://productinfo.shimano.com/en/product/FD-RX825",
+    "asOf": "2026-12-20",
+    "notes": "Claimed average weight from Shimano product specification table. Requires BT-DN300 battery and EW-SD300 wire."
+  }
+}
