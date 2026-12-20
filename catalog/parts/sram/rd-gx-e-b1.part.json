@@ -1,0 +1,47 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/sram/rd-gx-e-b1",
+    "name": "GX Eagle Transmission Rear Derailleur",
+    "type": "rear_derailleur",
+    "tags": [
+      "mtb",
+      "1x12",
+      "wireless",
+      "axs",
+      "t-type"
+    ],
+    "brand": "SRAM",
+    "sku": "RD-GX-E-B1",
+    "specs": "12-speed wireless AXS T-Type 1x rear derailleur, Full Mount hangerless UDH interface, 52T max cog (10-52T T-Type cassettes), steel inner cage, replaceable skid plates",
+    "weightGrams": 470,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "derailleur_hanger",
+        "spec": "UDH"
+      },
+      {
+        "role": "shift_actuation",
+        "spec": "sram_axs"
+      },
+      {
+        "role": "chain_profile",
+        "spec": "sram_t_type_12"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.sram.com/en/sram/models/rd-gx-e-b1",
+    "asOf": "2026-12-20",
+    "notes": "Claimed weight is without AXS battery. Requires UDH frame for Full Mount attachment.",
+    "model": "GX Eagle Transmission RD",
+    "rearDerailleur": {
+      "speeds": 12,
+      "maxCogTeeth": 52,
+      "minCogTeeth": 10
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/sram/bb-dub-pf-a1-pf92",
+    "name": "SRAM DUB PressFit Bottom Bracket (PF41-92 / BB92)",
+    "type": "bottom_bracket",
+    "tags": [
+      "mtb",
+      "press-fit"
+    ],
+    "brand": "SRAM",
+    "sku": "BB-DUB-PF-A1",
+    "specs": "PF41-92 (BB92, 41mm ID x 92mm shell, also fits 89.5mm with spacer), DUB 28.99mm spindle, sealed cartridge bearings",
+    "weightGrams": 72,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "bottom_bracket",
+        "spec": "PF41-92"
+      },
+      {
+        "role": "crank_spindle",
+        "spec": "DUB-28.99",
+        "params": {
+          "spindleWidth": "mtb"
+        }
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.sram.com/en/sram/models/bb-dub-pf-a1",
+    "asOf": "2026-12-20",
+    "notes": "Claimed weight based on BB92 configuration.",
+    "model": "DUB PressFit"
+  }
+}

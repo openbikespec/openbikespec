@@ -1,0 +1,34 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/sram/rt-cln-a2-200mm-centerlock",
+    "name": "SRAM CenterLine 200mm Rotor (Center Lock)",
+    "type": "rotor",
+    "tags": [
+      "mtb",
+      "disc-brake"
+    ],
+    "brand": "SRAM",
+    "sku": "RT-CLN-A2",
+    "specs": "200mm one-piece stainless steel disc brake rotor, 1.85mm nominal thickness, Center Lock mount, rounded edges",
+    "weightGrams": null,
+    "interfaces": [
+      {
+        "role": "rotor_mount",
+        "spec": "centerlock"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.sram.com/en/sram/models/rt-cln-a2",
+    "asOf": "2026-12-20",
+    "notes": "Weight omitted because not published by SRAM. Nominal 1.85mm thickness (1.55mm min wear) per SRAM disc brake documentation.",
+    "model": "CenterLine",
+    "rotor": {
+      "diameterMm": 200,
+      "thicknessMm": 1.85
+    }
+  }
+}

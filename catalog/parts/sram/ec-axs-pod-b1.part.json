@@ -1,0 +1,35 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/sram/ec-axs-pod-b1",
+    "name": "SRAM AXS Pod Controller",
+    "type": "shifter",
+    "tags": [
+      "mtb",
+      "wireless",
+      "axs"
+    ],
+    "brand": "SRAM",
+    "sku": "EC-AXS-POD-B1",
+    "specs": "Wireless AXS two-button electronic controller, flippable left or right orientation, discrete clamp or MMX mount, CR2032 battery",
+    "weightGrams": null,
+    "interfaces": [
+      {
+        "role": "shift_actuation",
+        "spec": "sram_axs"
+      },
+      {
+        "role": "control_clamp",
+        "spec": "22.2"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.sram.com/en/sram/models/ec-axs-pod-b1",
+    "asOf": "2026-12-20",
+    "notes": "Weight set to null because SRAM publishes 50 g claimed weight based on AXS Pod Ultimate configuration.",
+    "model": "AXS Pod Controller"
+  }
+}

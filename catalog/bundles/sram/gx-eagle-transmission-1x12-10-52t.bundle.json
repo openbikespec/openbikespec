@@ -1,0 +1,48 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "bundle",
+  "bundle": {
+    "id": "openbikespec.org/bundle/sram/gx-eagle-transmission-1x12-10-52t",
+    "name": "GX Eagle Transmission 1x12 AXS Drivetrain (10-52T)",
+    "brand": "SRAM",
+    "tags": [
+      "groupset",
+      "mtb",
+      "1x12",
+      "wireless",
+      "axs",
+      "t-type"
+    ],
+    "description": "Wireless 1x12 SRAM GX Eagle Transmission AXS drivetrain with 32T 170mm DUB Wide crankset, 10-52T XS-1275 XD cassette, and UDH Full Mount rear derailleur.",
+    "items": [
+      {
+        "partId": "openbikespec.org/part/sram/ec-axs-pod-b1",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/sram/rd-gx-e-b1",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/sram/fc-gx-d1-32t-170mm",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/sram/cs-xs-1275-a1-10-52t",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/sram/cn-ttyp-gx-a1",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/sram/bb-dub-bsa-a1",
+        "quantity": 1,
+        "optional": true,
+        "note": "Select DUB bottom bracket matching frame shell."
+      }
+    ],
+    "sourceUrl": "https://www.sram.com/en/sram/models/gs-gx-e-d1",
+    "asOf": "2026-12-20"
+  }
+}

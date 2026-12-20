@@ -1,0 +1,48 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/sram/db-mvn-slv-a1",
+    "name": "SRAM Maven Silver Hydraulic Disc Brake (single wheel)",
+    "type": "brake",
+    "tags": [
+      "mtb",
+      "enduro",
+      "hydraulic",
+      "4-piston",
+      "mineral-oil"
+    ],
+    "brand": "SRAM",
+    "sku": "DB-MVN-SLV-A1",
+    "specs": "4-piston (18mm and 19.5mm) hydraulic disc brake (Stealth lever, hose, and post-mount caliper for one wheel), Maxima Mineral Brake Oil, tool-free reach and contact point adjust, bearing lever pivot",
+    "weightGrams": 371,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "brake_mount",
+        "spec": "post_mount"
+      },
+      {
+        "role": "brake_actuation",
+        "spec": "hydraulic_mineral_sram"
+      },
+      {
+        "role": "control_clamp",
+        "spec": "22.2"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.sram.com/en/sram/models/db-mvn-slv-a1",
+    "asOf": "2026-12-20",
+    "notes": "Single-wheel brake unit; pair requires quantity 2. Claimed weight is for rear Stealth-a-majig 1800mm hose with pads (no clamp, mounting hardware, or rotor).",
+    "model": "Maven Silver",
+    "brake": {
+      "pistons": 4,
+      "minRotorThicknessMm": 1.85,
+      "maxRotorThicknessMm": 2,
+      "recommendedRotorThicknessMm": 2
+    }
+  }
+}
