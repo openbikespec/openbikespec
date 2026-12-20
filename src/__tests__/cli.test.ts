@@ -61,10 +61,10 @@ describe('compat CLI helper', () => {
   it('expands catalog bundle IDs and auto-resolves frame stockForkId', () => {
     const report = runCompatCheck({
       rootDir: repoRoot,
-      frameRef: 'openbikespec.org/frame/surly/midnight-special/gen1/54',
+      frameRef: 'openbikespec.org/frame/santa-cruz/stigmata-cc/v4/m',
       itemRefs: ['openbikespec.org/bundle/shimano/grx-rx820-2x12-11-36t'],
     });
-    expect(report.stockForkId).toBe('openbikespec.org/part/surly/midnight-special-fork-50mm');
+    expect(report.stockForkId).toBe('openbikespec.org/part/santa-cruz/stigmata-4-fork');
     expect(report.result.status).toBe('compatible');
     expect(report.result.mismatches).toEqual([]);
     expect(report.result.warnings).toEqual([]);

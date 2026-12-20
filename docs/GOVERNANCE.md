@@ -24,9 +24,12 @@
 
 Delete entries once resolved; `git log` holds history. Do not log Application Layer non-goals from [OPENBIKESPEC.md](OPENBIKESPEC.md).
 
-* **UDH gravel frame coverage:** `catalog/frames/` has no `UDH` `12x142` `flat_mount` gravel frame yet to validate full-frame 13-speed XPLR AXS builds (`rd-frc-1e-e1`).
-* **Queued gravel evidence:** Shimano GRX Di2 and 105 Di2 (wireless Di2 actuation and battery routing) and SRAM Apex XPLR or Eagle mullet builds.
-* **Frame mounts and hookless backfill:** Existing frames omit `front_derailleur_mount`, and older MTB rims and tires omit `hookless` or `hooklessCompatible` where published.
+* **Fox MTB fork CAD PDFs:** `tech.ridefox.com` serves Fox 34 SL, 36, and 38 axle-to-crown and tire clearance drawings inside a client-rendered app. Verify those PDF specs before adding Fox 34 SL, 36, and 38 records.
+* **Legacy MTB wheel hookless status:** Industry Nine 1/1 Enduro S and Race Face AR Offset 30 omit official hookless classification on primary pages. Keep `hookless` unset until primary confirmation exists.
+* **Di2 electronic gear-position lockout:** Shimano `RD-RX825` publishes `40T` total capacity while officially pairing with `48-31T` and `11-36T` (`42T` mechanical wrap) via electronic small-small gear lockout.
+* **Integrated crown-race taper angle:** Santa Cruz Stigmata 4 fork uses a 36 deg integrated race, while Cane Creek 40 omits angle data. Wait for a second confirmed fork family and headset data before adding an angle parameter.
+* **T47A sub-widths:** Wheels Manufacturing BB-T47A-24MM supports 77 mm, 77.5 mm, and 79 mm shells. Add `T47A-77` and `T47A-77.5` after verified Felt or Factor frames enter the `Catalog`.
+* **Seatpost clamp diameter:** Santa Cruz Stigmata 4 (31.8 mm) and Tallboy v5 (36.4 mm) publish seat-clamp diameters. Defer a clamp role until seatpost clamp parts enter the `Catalog`.
 
 ## Experimental Sections
 

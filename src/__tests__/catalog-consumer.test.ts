@@ -47,12 +47,15 @@ function getPart(id: string): Part {
   return part;
 }
 
-function getBundleParts(id: string): Part[] {
+function getBundleParts(id: string, opts?: { includeOptional?: boolean }): Part[] {
   const bundle = bundlesById.get(id);
   if (!bundle) {
     throw new Error(`Missing catalog bundle: ${id}`);
   }
-  return bundle.items.map((item) => getPart(item.partId));
+  const includeOptional = opts?.includeOptional ?? true;
+  return bundle.items
+    .filter((item) => includeOptional || !item.optional)
+    .map((item) => getPart(item.partId));
 }
 
 function roleSet(part: Part): Set<string> {
@@ -144,36 +147,142 @@ describe('catalog consumer robustness', () => {
     expect(trailBuild.status).toBe('compatible');
     expect(trailBuild.mismatches).toEqual([]);
 
+    const stigmataM = getFrame('openbikespec.org/frame/santa-cruz/stigmata-cc/v4/m');
+    const stigmataStockFork = stigmataM.stockForkId
+      ? getPart(stigmataM.stockForkId)
+      : undefined;
     const grx2xBuild = evaluateBuildCompatibility(
       [
         ...getBundleParts('openbikespec.org/bundle/shimano/grx-rx820-2x12-11-36t'),
+        getPart('openbikespec.org/part/cane-creek/40-is41-is52-40'),
+        getPart('openbikespec.org/part/zipp/sp-sc-b2-27-2-350mm-0mm'),
         getPart('openbikespec.org/part/dt-swiss/gr-1600-spline-25-700c-centerlock-hg-11'),
         getPart('openbikespec.org/part/shimano/rt-cl800-160mm'),
         getPart('openbikespec.org/part/panaracer/gravelking-sk-tlr-700x40c'),
         getPart('openbikespec.org/part/zipp/service-course-stem-31-8mm-100mm'),
         getPart('openbikespec.org/part/salsa/cowchipper-31-8mm-440mm'),
       ],
-      { frame: midnightSpecial, stockFork: midnightStockFork },
+      { frame: stigmataM, stockFork: stigmataStockFork },
     );
     expect(grx2xBuild.mismatches).toEqual([]);
     expect(grx2xBuild.warnings).toEqual([]);
     expect(grx2xBuild.unknownParts).toBe(0);
     expect(grx2xBuild.status).toBe('compatible');
 
-    const forceXplrGroup = evaluateBundleCompatibility(
+    const forceXplrBuild = evaluateBuildCompatibility(
       [
         ...getBundleParts('openbikespec.org/bundle/sram/force-xplr-axs-1x13-10-46t'),
+        getPart('openbikespec.org/part/cane-creek/40-is41-is52-40'),
+        getPart('openbikespec.org/part/zipp/sp-sc-b2-27-2-350mm-0mm'),
         getPart('openbikespec.org/part/zipp/303-xplr-s-700c-centerlock-xdr'),
         getPart('openbikespec.org/part/sram/rt-cln-a2-160mm-centerlock'),
         getPart('openbikespec.org/part/schwalbe/g-one-rs-pro-700x40c'),
         getPart('openbikespec.org/part/zipp/service-course-stem-31-8mm-100mm'),
         getPart('openbikespec.org/part/zipp/service-course-70-xplr-31-8mm-420mm'),
       ],
-      undefined,
+      { frame: stigmataM, stockFork: stigmataStockFork },
     );
-    expect(forceXplrGroup.status).toBe('compatible');
-    expect(forceXplrGroup.mismatches).toEqual([]);
-    expect(forceXplrGroup.unknownParts).toBe(0);
+    expect(forceXplrBuild.mismatches).toEqual([]);
+    expect(forceXplrBuild.warnings).toEqual([]);
+    expect(forceXplrBuild.unknownParts).toBe(0);
+    expect(forceXplrBuild.status).toBe('compatible');
+
+    const stigmataFoxDi2Build = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/fox/32-tc-factory-700c-40mm-45mm'),
+        ...getBundleParts('openbikespec.org/bundle/shimano/grx-di2-rx825-2x12-11-34t'),
+        getPart('openbikespec.org/part/cane-creek/40-is41-is52-40'),
+        getPart('openbikespec.org/part/zipp/sp-sc-b2-27-2-350mm-0mm'),
+        getPart('openbikespec.org/part/dt-swiss/gr-1600-spline-25-700c-centerlock-hg-11'),
+        getPart('openbikespec.org/part/shimano/rt-cl800-160mm'),
+        getPart('openbikespec.org/part/panaracer/gravelking-sk-tlr-700x40c'),
+      ],
+      { frame: stigmataM, stockFork: stigmataStockFork },
+    );
+    expect(stigmataFoxDi2Build.mismatches).toEqual([]);
+    expect(stigmataFoxDi2Build.warnings).toEqual([]);
+    expect(stigmataFoxDi2Build.unknownParts).toBe(0);
+    expect(stigmataFoxDi2Build.status).toBe('compatible');
+
+    const aspero54Fwd = getFrame('openbikespec.org/frame/cervelo/aspero/mk1/54-fwd');
+    const asperoStockFork = aspero54Fwd.stockForkId
+      ? getPart(aspero54Fwd.stockForkId)
+      : undefined;
+    const asperoApexBuild = evaluateBuildCompatibility(
+      [
+        ...getBundleParts('openbikespec.org/bundle/sram/apex-xplr-axs-1x12-11-44t', {
+          includeOptional: false,
+        }),
+        getPart('openbikespec.org/part/sram/bb-dub-pf30-a1-bbright'),
+        getPart('openbikespec.org/part/cane-creek/40-is41-is52-40'),
+        getPart('openbikespec.org/part/thomson/elite-27-2-330mm-0mm'),
+        getPart('openbikespec.org/part/dt-swiss/gr-1600-spline-25-700c-centerlock-hg-11'),
+        getPart('openbikespec.org/part/sram/rt-cln-a2-160mm-centerlock'),
+        getPart('openbikespec.org/part/continental/terra-speed-protection-700x40c'),
+      ],
+      { frame: aspero54Fwd, stockFork: asperoStockFork },
+    );
+    expect(asperoApexBuild.mismatches).toEqual([]);
+    expect(asperoApexBuild.warnings).toEqual([]);
+    expect(asperoApexBuild.unknownParts).toBe(0);
+    expect(asperoApexBuild.status).toBe('compatible');
+
+    const tallboyMLow = getFrame('openbikespec.org/frame/santa-cruz/tallboy-cc/v5/m-low');
+    const tallboyStockShock = tallboyMLow.stockShockId
+      ? getPart(tallboyMLow.stockShockId)
+      : undefined;
+    const tallboyBuild = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/rockshox/fs-pike-ult-c2-29-140mm-44mm'),
+        ...getBundleParts('openbikespec.org/bundle/sram/gx-eagle-transmission-1x12-10-52t'),
+        getPart('openbikespec.org/part/cane-creek/40-is41-is52-40'),
+        getPart('openbikespec.org/part/berd/hawk30-talon-29-boost-xd'),
+        getPart('openbikespec.org/part/maxxis/rekon-29x2-60-dual-exo-tr'),
+      ],
+      { frame: tallboyMLow, stockShock: tallboyStockShock },
+    );
+    expect(tallboyBuild.mismatches).toEqual([]);
+    expect(tallboyBuild.unknownParts).toBe(0);
+    expect(tallboyBuild.status).toBe('compatible');
+
+    const caledonia54 = getFrame('openbikespec.org/frame/cervelo/caledonia/gen2/54');
+    const caledoniaStockFork = caledonia54.stockForkId
+      ? getPart(caledonia54.stockForkId)
+      : undefined;
+    const caledoniaDi2Build = evaluateBuildCompatibility(
+      [
+        ...getBundleParts('openbikespec.org/bundle/shimano/105-di2-r7170-2x12-11-34t', {
+          includeOptional: false,
+        }),
+        getPart('openbikespec.org/part/wheels-manufacturing/bb-t47a-24mm'),
+        getPart('openbikespec.org/part/cane-creek/40-is41-is52-40'),
+        getPart('openbikespec.org/part/zipp/sp-sc-b2-27-2-350mm-0mm'),
+        getPart('openbikespec.org/part/zipp/303-s-700c-centerlock-hg-11'),
+        getPart('openbikespec.org/part/continental/grand-prix-5000-s-tr-700x28c'),
+        getPart('openbikespec.org/part/shimano/rt-cl700-160mm'),
+      ],
+      { frame: caledonia54, stockFork: caledoniaStockFork },
+    );
+    expect(caledoniaDi2Build.mismatches).toEqual([]);
+    expect(caledoniaDi2Build.warnings).toEqual([]);
+    expect(caledoniaDi2Build.unknownParts).toBe(0);
+    expect(caledoniaDi2Build.status).toBe('compatible');
+
+    const axsMulletBuild = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/sram/ed-apx-d1'),
+        getPart('openbikespec.org/part/sram/rd-gx-1e-a1'),
+        getPart('openbikespec.org/part/sram/cs-xg-1275-c1-10-52t'),
+        getPart('openbikespec.org/part/sram/cn-eagl-gx-a1'),
+        getPart('openbikespec.org/part/sram/fc-apx-1w-d1-40t-170mm'),
+        getPart('openbikespec.org/part/sram/bb-dub-bsa-a1'),
+        getPart('openbikespec.org/part/dt-swiss/gr-1600-spline-25-700c-centerlock-xdr'),
+      ],
+      { frame: stigmataM, stockFork: stigmataStockFork },
+    );
+    expect(axsMulletBuild.status).toBe('compatible');
+    expect(axsMulletBuild.mismatches).toEqual([]);
+    expect(axsMulletBuild.warnings.map((w) => w.code)).toEqual(['FREEHUB_SPACER_REQUIRED']);
   });
 
   it('catches real-world catalog mismatches', () => {
@@ -305,6 +414,136 @@ describe('catalog consumer robustness', () => {
     expect(
       roadWheelOnBoostFrame.mismatches.some((m) => m.comparison.key === 'axle::rear'),
     ).toBe(true);
+
+    const brazeOnFdOnClampFrame = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/shimano/fd-rx820')],
+      { frame: midnightSpecial, stockFork: midnightStockFork },
+    );
+    expect(brazeOnFdOnClampFrame.status).toBe('mismatch');
+    expect(
+      brazeOnFdOnClampFrame.mismatches.some((m) => m.comparison.role === 'front_derailleur_mount'),
+    ).toBe(true);
+
+    const aspero54Rwd = getFrame('openbikespec.org/frame/cervelo/aspero/mk1/54-rwd');
+    const asperoRwdFork = aspero54Rwd.stockForkId ? getPart(aspero54Rwd.stockForkId) : undefined;
+    const force13sOnAspero = evaluateBuildCompatibility(
+      getBundleParts('openbikespec.org/bundle/sram/force-xplr-axs-1x13-10-46t', {
+        includeOptional: false,
+      }),
+      { frame: aspero54Rwd, stockFork: asperoRwdFork },
+    );
+    expect(force13sOnAspero.status).toBe('mismatch');
+    expect(
+      force13sOnAspero.mismatches.some((m) => m.comparison.role === 'derailleur_hanger'),
+    ).toBe(true);
+
+    const bsaBbOnAspero = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/sram/bb-dub-bsa-a1')],
+      { frame: aspero54Rwd, stockFork: asperoRwdFork },
+    );
+    expect(bsaBbOnAspero.status).toBe('mismatch');
+    expect(bsaBbOnAspero.mismatches.some((m) => m.comparison.role === 'bottom_bracket')).toBe(true);
+
+    const caledonia54 = getFrame('openbikespec.org/frame/cervelo/caledonia/gen2/54');
+    const mtbCrankOnT47a = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/sram/fc-gx-1-c1-32t-170mm')],
+      { frame: caledonia54 },
+    );
+    expect(mtbCrankOnT47a.status).toBe('mismatch');
+    expect(
+      mtbCrankOnT47a.mismatches.some((m) => m.comparison.key === 'crank_spindle::shell_width'),
+    ).toBe(true);
+
+    const di2LeverWithMechRd = evaluateBundleCompatibility(
+      [
+        getPart('openbikespec.org/part/shimano/st-r7170-r'),
+        getPart('openbikespec.org/part/shimano/rd-r7100'),
+      ],
+      undefined,
+    );
+    expect(di2LeverWithMechRd.status).toBe('mismatch');
+    expect(
+      di2LeverWithMechRd.mismatches.some((m) => m.comparison.role === 'shift_actuation'),
+    ).toBe(true);
+
+    const roadFdWithGrxCrank = evaluateBundleCompatibility(
+      [
+        getPart('openbikespec.org/part/shimano/fd-r7150'),
+        getPart('openbikespec.org/part/shimano/fc-rx820-2-48-31t-170mm'),
+      ],
+      undefined,
+    );
+    expect(roadFdWithGrxCrank.status).toBe('mismatch');
+    expect(
+      roadFdWithGrxCrank.mismatches.some((m) => m.comparison.key === 'front_derailleur::capacity'),
+    ).toBe(true);
+    expect(roadFdWithGrxCrank.warnings.map((w) => w.code)).toContain('FRONT_DERAILLEUR_CHAINLINE');
+
+    const stigmataM = getFrame('openbikespec.org/frame/santa-cruz/stigmata-cc/v4/m');
+    const stigmataStockFork = stigmataM.stockForkId ? getPart(stigmataM.stockForkId) : undefined;
+    const zs44HeadsetOnIsFrame = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/cane-creek/40-zs44-ec44-40')],
+      { frame: stigmataM },
+    );
+    expect(zs44HeadsetOnIsFrame.status).toBe('mismatch');
+    expect(zs44HeadsetOnIsFrame.mismatches.some((m) => m.comparison.role === 'headset')).toBe(true);
+
+    const rear48Tire: CompatibilityPart = {
+      name: 'Synthetic 700x48 Rear Gravel Tire',
+      type: 'tire',
+      tire: { bsdMm: 622, widthMm: 48 },
+      interfaces: [{ role: 'wheel_bsd', position: 'rear', spec: '622' }],
+    };
+    const stigmata1x48 = evaluateBuildCompatibility([rear48Tire], {
+      frame: stigmataM,
+      stockFork: stigmataStockFork,
+    });
+    expect(stigmata1x48.status).toBe('compatible');
+    expect(stigmata1x48.mismatches).toEqual([]);
+
+    const stigmata2x48 = evaluateBuildCompatibility(
+      [rear48Tire, getPart('openbikespec.org/part/shimano/fd-rx820')],
+      { frame: stigmataM, stockFork: stigmataStockFork },
+    );
+    expect(stigmata2x48.status).toBe('mismatch');
+    expect(
+      stigmata2x48.mismatches.some((m) => m.comparison.key === 'tire_clearance::front_derailleur'),
+    ).toBe(true);
+
+    const tallboyMLow = getFrame('openbikespec.org/frame/santa-cruz/tallboy-cc/v5/m-low');
+    const dropper309On316Frame = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/pnw/loam-dropper-gen2-30-9-150mm')],
+      { frame: tallboyMLow },
+    );
+    expect(dropper309On316Frame.status).toBe('mismatch');
+    expect(dropper309On316Frame.mismatches.some((m) => m.comparison.role === 'seatpost')).toBe(true);
+
+    const fdOnTallboy = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/shimano/fd-rx820')],
+      { frame: tallboyMLow },
+    );
+    expect(fdOnTallboy.status).toBe('mismatch');
+    expect(
+      fdOnTallboy.mismatches.some((m) => m.comparison.key === 'drivetrain::front_derailleur'),
+    ).toBe(true);
+
+    const crank40OnTallboy = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/sram/fc-apx-1w-d1-40t-170mm')],
+      { frame: tallboyMLow },
+    );
+    expect(crank40OnTallboy.status).toBe('mismatch');
+    expect(
+      crank40OnTallboy.mismatches.some(
+        (m) => m.comparison.key === 'drivetrain::frame_chainring_clearance',
+      ),
+    ).toBe(true);
+
+    const crank32OnTallboy = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/sram/fc-gx-1-c1-32t-170mm')],
+      { frame: tallboyMLow },
+    );
+    expect(crank32OnTallboy.status).toBe('compatible');
+    expect(crank32OnTallboy.mismatches).toEqual([]);
   });
 
   it('enforces all resolved MTB and gravel spec gaps against real catalog records', () => {
