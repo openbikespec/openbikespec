@@ -26,7 +26,7 @@
       "originCountries": []
     },
     "sourceUrl": "https://www.maxxis.com/us/tire/minion-dhr-ii/",
-    "asOf": "2026-12-19",
+    "asOf": "2026-12-20",
     "notes": "Wide Trail (WT) casing optimized for 30-35mm inner width rims.",
     "model": "Minion DHR II",
     "tire": {
@@ -36,7 +36,8 @@
       "recommendedRimWidthMm": {
         "min": 30,
         "max": 35
-      }
+      },
+      "hooklessCompatible": true
     }
   }
 }

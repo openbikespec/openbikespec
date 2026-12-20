@@ -31,7 +31,8 @@
     "tire": {
       "bsdMm": 622,
       "widthMm": 40,
-      "tubelessReady": true
+      "tubelessReady": true,
+      "hooklessCompatible": true
     }
   }
 }

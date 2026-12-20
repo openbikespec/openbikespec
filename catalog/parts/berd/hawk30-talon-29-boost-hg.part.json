@@ -15,13 +15,18 @@
     "specs": "29 in, We Are One carbon rim (30mm internal / 37.5mm external / 18mm depth), 28h Berd PolyLight polymer spokes, Berd Talon hubs (54T ratchet), 15x110mm / 12x148mm Boost, Center Lock, 127 kg max system weight, HG freehub",
     "weightGrams": 1444,
     "weightSource": "claimed",
+    "maxSystemWeightKg": 127,
     "interfaces": [
       {
         "role": "wheel_bsd",
         "position": "front",
         "spec": "622",
         "params": {
-          "internalWidthMm": 30
+          "internalWidthMm": 30,
+          "hookless": true,
+          "minTireWidthMm": 53,
+          "maxTireWidthMm": 69,
+          "maxTirePressureBar": 3.1
         }
       },
       {
@@ -29,7 +34,11 @@
         "position": "rear",
         "spec": "622",
         "params": {
-          "internalWidthMm": 30
+          "internalWidthMm": 30,
+          "hookless": true,
+          "minTireWidthMm": 53,
+          "maxTireWidthMm": 69,
+          "maxTirePressureBar": 3.1
         }
       },
       {
@@ -59,7 +68,7 @@
       "originNote": "We Are One Composites carbon rims made in Kamloops, BC, Canada; Berd PolyLight spokes made and wheels hand laced in Hopkins, MN, USA."
     },
     "sourceUrl": "https://berdspokes.com/products/berd-hawk30-carbon-wheels",
-    "asOf": "2026-12-19",
+    "asOf": "2026-12-20",
     "notes": "Claimed weight 1444 g (662 g front, 782 g rear) without rim tape and valves. HG freehub body variant.",
     "model": "HAWK30"
   }
