@@ -1,11 +1,18 @@
 name: Publish
 
 on:
-  release:
-    types: [published]
+  push:
+    branches: [main]
+    paths:
+      - package.json
+  workflow_dispatch:
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
 
 permissions:
-  contents: read
+  contents: write
   id-token: write
 
 jobs:
@@ -17,12 +24,39 @@ jobs:
         with:
           node-version: 24
           cache: npm
-      - name: Verify release tag matches package.json version
+      - name: Check release status
+        id: check
         run: |
-          PKG_VERSION="v$(node -p "require('./package.json').version")"
-          if [ "${GITHUB_REF_NAME}" != "${PKG_VERSION}" ]; then
-            echo "Release tag ${GITHUB_REF_NAME} does not match package.json (${PKG_VERSION})" >&2
-            exit 1
+          PKG_NAME="$(node -p "require('./package.json').name")"
+          VERSION="$(node -p "require('./package.json').version")"
+          TAG="v${VERSION}"
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+
+          if npm view "${PKG_NAME}@${VERSION}" version >/dev/null 2>&1; then
+            echo "npm_published=true" >> "$GITHUB_OUTPUT"
+            echo "npm already has ${PKG_NAME}@${VERSION}; skipping npm publish."
+          else
+            echo "npm_published=false" >> "$GITHUB_OUTPUT"
           fi
-      - run: npm ci
-      - run: npm publish
+
+          if [ -n "$(git ls-remote --tags origin "refs/tags/${TAG}")" ]; then
+            echo "tag_exists=true" >> "$GITHUB_OUTPUT"
+            echo "Git tag ${TAG} already exists; skipping GitHub Release."
+          else
+            echo "tag_exists=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Install dependencies and publish to npm
+        if: steps.check.outputs.npm_published == 'false'
+        run: |
+          npm ci
+          npm publish
+      - name: Create GitHub Release
+        if: steps.check.outputs.tag_exists == 'false'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "${{ steps.check.outputs.tag }}" \
+            --target "${GITHUB_SHA}" \
+            --title "${{ steps.check.outputs.tag }}" \
+            --generate-notes

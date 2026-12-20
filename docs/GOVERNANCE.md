@@ -35,6 +35,6 @@
 ## Publishing Releases
 
 * **Hosted site and index:** Every push to `main` runs `.github/workflows/pages.yml`. That workflow deploys schemas, registries, and `catalog-v0.1.json` to `https://openbikespec.org/`.
-* **Package version bump:** Update `"version"` in `package.json` and merge the commit to `main` before creating a release.
-* **GitHub Release tag:** Create a GitHub Release with tag `v<version>` matching `package.json` (for example, `v0.1.1`).
-* **Automated npm publish:** Publishing the GitHub Release runs `.github/workflows/publish.yml`. The workflow checks the tag, runs `npm run check`, and publishes to npm with provenance via Trusted Publishing.
+* **Package version bump:** Update `"version"` in `package.json` (and `package-lock.json`) and push the commit to `main`.
+* **Automated release workflow:** Pushing a `package.json` change to `main` runs `.github/workflows/publish.yml`. For any unpublished version, the workflow runs `npm run check`, publishes to npm via Trusted Publishing, and creates GitHub Release `v<version>`.
+* **Manual fallback:** Run `.github/workflows/publish.yml` via `workflow_dispatch` to retry a failed release.
