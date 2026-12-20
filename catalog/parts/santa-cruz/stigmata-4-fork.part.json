@@ -1,0 +1,70 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/santa-cruz/stigmata-4-fork",
+    "name": "Santa Cruz Stigmata 4 Fork (45mm Offset)",
+    "type": "fork",
+    "tags": [
+      "gravel",
+      "carbon",
+      "rigid",
+      "oem-stock-fork"
+    ],
+    "brand": "Santa Cruz",
+    "model": "Stigmata 4 Fork",
+    "sku": "24-27754-852",
+    "specs": "Carbon rigid fork, 430mm axle-to-crown (suspension-corrected for 40mm gravel fork), 45mm offset, 1-1/8 to 1-1/2 in tapered steerer, 12x100mm thru-axle, flat mount disc (160/180mm)",
+    "weightGrams": null,
+    "fork": {
+      "offsetMm": 45,
+      "axleToCrownMm": 430,
+      "travelMm": 0
+    },
+    "clearances": [
+      {
+        "bsdMm": 622,
+        "position": "front",
+        "maxTireWidthMm": 50,
+        "withFendersMm": 45
+      }
+    ],
+    "mounts": [
+      {
+        "location": "fork_blade",
+        "kind": "fender",
+        "note": "Low-profile fender mounts"
+      }
+    ],
+    "interfaces": [
+      {
+        "role": "axle",
+        "position": "front",
+        "spec": "12x100"
+      },
+      {
+        "role": "steerer",
+        "spec": "28.6_threadless"
+      },
+      {
+        "role": "crown_race",
+        "spec": "40"
+      },
+      {
+        "role": "brake_mount",
+        "position": "front",
+        "spec": "flat_mount",
+        "params": {
+          "nativeRotorMm": 160,
+          "maxRotorMm": 180
+        }
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.santacruzbicycles.com/pages/product-support/stigmata-4",
+    "asOf": "2026-12-20",
+    "notes": "Stock carbon rigid fork for Santa Cruz Stigmata 4. Uses integrated 1.5 in crown race (36 deg taper angle) and Burgtec 125x12mm thru-axle. Weight omitted because unpublished on official support page."
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "frame",
+  "frame": {
+    "id": "openbikespec.org/frame/santa-cruz/stigmata-cc/v4/s",
+    "name": "Santa Cruz Stigmata CC v4 (S)",
+    "brand": "Santa Cruz",
+    "model": "Stigmata CC",
+    "revision": "v4",
+    "sizeLabel": "S",
+    "discipline": "gravel",
+    "material": "carbon",
+    "tags": [
+      "gravel",
+      "carbon",
+      "udh",
+      "700c"
+    ],
+    "barStyle": "drop-bar",
+    "weightGrams": null,
+    "stockForkId": "openbikespec.org/part/santa-cruz/stigmata-4-fork",
+    "riderHeightMm": {
+      "min": 1600,
+      "max": 1670
+    },
+    "geometry": {
+      "stackMm": 564,
+      "reachMm": 390,
+      "headTubeAngleDeg": 69.5,
+      "seatTubeAngleDeg": 74,
+      "bbDropMm": 78,
+      "bbHeightMm": 278,
+      "chainstayLengthMm": 423,
+      "frontCenterMm": 625,
+      "headTubeLengthMm": 105,
+      "seatTubeLengthCtMm": 455,
+      "effectiveTopTubeMm": 552,
+      "wheelbaseMm": 1043,
+      "standoverMm": 728,
+      "fork": {
+        "offsetMm": 45,
+        "axleToCrownMm": 430,
+        "travelMm": 0
+      }
+    },
+    "clearances": [
+      {
+        "bsdMm": 622,
+        "position": "rear",
+        "maxTireWidthMm": 50,
+        "withFendersMm": 45,
+        "withFrontDerailleurMm": 45
+      }
+    ],
+    "drivetrain": {
+      "frontDerailleurCompatible": true
+    },
+    "mounts": [
+      {
+        "location": "down_tube",
+        "kind": "boss",
+        "bolts": 2,
+        "count": 1
+      },
+      {
+        "location": "seat_tube",
+        "kind": "boss",
+        "bolts": 2,
+        "count": 1
+      },
+      {
+        "location": "down_tube_underside",
+        "kind": "boss",
+        "bolts": 2,
+        "count": 1
+      },
+      {
+        "location": "rear_dropout",
+        "kind": "fender"
+      }
+    ],
+    "interfaces": [
+      {
+        "role": "axle",
+        "position": "rear",
+        "spec": "12x142"
+      },
+      {
+        "role": "bottom_bracket",
+        "spec": "BSA-68"
+      },
+      {
+        "role": "headset",
+        "position": "upper",
+        "spec": "IS41/28.6"
+      },
+      {
+        "role": "headset",
+        "position": "lower",
+        "spec": "IS52/40"
+      },
+      {
+        "role": "seatpost",
+        "spec": "27.2",
+        "params": {
+          "diameterMm": 27.2,
+          "dropperRouting": "internal"
+        }
+      },
+      {
+        "role": "brake_mount",
+        "position": "rear",
+        "spec": "flat_mount",
+        "params": {
+          "nativeRotorMm": 160,
+          "maxRotorMm": 180
+        }
+      },
+      {
+        "role": "derailleur_hanger",
+        "spec": "UDH"
+      },
+      {
+        "role": "derailleur_hanger",
+        "spec": "standard"
+      },
+      {
+        "role": "front_derailleur_mount",
+        "spec": "braze_on"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.santacruzbicycles.com/pages/product-support/stigmata-4",
+    "asOf": "2026-12-20",
+    "notes": "Stigmata 4 carbon CC gravel frameset, suspension-corrected for 40mm travel gravel fork. Braze-on front derailleur mount via included clamp-on adapter. 31.8mm seat clamp, Glovebox down-tube storage. Rear center published as 423mm."
+  }
+}

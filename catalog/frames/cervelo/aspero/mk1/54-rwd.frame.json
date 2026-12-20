@@ -1,0 +1,133 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "frame",
+  "frame": {
+    "id": "openbikespec.org/frame/cervelo/aspero/mk1/54-rwd",
+    "name": "Cervélo Áspero MK1 (54, TrailMixer RWD)",
+    "brand": "Cervélo",
+    "model": "Áspero",
+    "revision": "mk1",
+    "modelYear": 2020,
+    "sizeLabel": "54",
+    "discipline": "gravel",
+    "material": "carbon",
+    "tags": [
+      "gravel",
+      "carbon",
+      "bbright",
+      "700c",
+      "650b"
+    ],
+    "barStyle": "drop-bar",
+    "weightGrams": null,
+    "stockForkId": "openbikespec.org/part/cervelo/aspero-mk1-fork-46mm",
+    "geometry": {
+      "stackMm": 555,
+      "reachMm": 388,
+      "headTubeAngleDeg": 72,
+      "seatTubeAngleDeg": 73.5,
+      "bbDropMm": 76,
+      "chainstayLengthMm": 420,
+      "frontCenterMm": 597,
+      "headTubeLengthMm": 133,
+      "seatTubeLengthCtMm": 485,
+      "effectiveTopTubeMm": 553,
+      "standoverMm": 733,
+      "settingLabel": "RWD",
+      "fork": {
+        "offsetMm": 46,
+        "axleToCrownMm": 385,
+        "travelMm": 0
+      }
+    },
+    "clearances": [
+      {
+        "bsdMm": 622,
+        "position": "rear",
+        "maxTireWidthMm": 42
+      },
+      {
+        "bsdMm": 584,
+        "position": "rear",
+        "maxTireWidthMm": 49
+      }
+    ],
+    "mounts": [
+      {
+        "location": "top_tube",
+        "kind": "boss",
+        "bolts": 2,
+        "count": 1
+      },
+      {
+        "location": "down_tube",
+        "kind": "boss",
+        "bolts": 2,
+        "count": 1
+      },
+      {
+        "location": "seat_tube",
+        "kind": "boss",
+        "bolts": 2,
+        "count": 1
+      },
+      {
+        "location": "down_tube_underside",
+        "kind": "boss",
+        "bolts": 2,
+        "count": 1
+      }
+    ],
+    "interfaces": [
+      {
+        "role": "axle",
+        "position": "rear",
+        "spec": "12x142"
+      },
+      {
+        "role": "bottom_bracket",
+        "spec": "BBright-79"
+      },
+      {
+        "role": "headset",
+        "position": "upper",
+        "spec": "IS41/28.6"
+      },
+      {
+        "role": "headset",
+        "position": "lower",
+        "spec": "IS52/40"
+      },
+      {
+        "role": "seatpost",
+        "spec": "27.2",
+        "params": {
+          "diameterMm": 27.2
+        }
+      },
+      {
+        "role": "brake_mount",
+        "position": "rear",
+        "spec": "flat_mount",
+        "params": {
+          "nativeRotorMm": 140,
+          "maxRotorMm": 160
+        }
+      },
+      {
+        "role": "derailleur_hanger",
+        "spec": "standard"
+      },
+      {
+        "role": "front_derailleur_mount",
+        "spec": "braze_on"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.cervelo.com/en-US/support/bike-archive",
+    "asOf": "2026-12-20",
+    "notes": "2020-2023 Áspero MK1 (archived). BBRight 79mm asymmetric PF46 shell, DRH-WMN112 standard hanger, removable braze-on FD mount. Wheelbase omitted because live cervelo.com lists MK2 (425mm CS) wheelbase only. Size 54 STA recorded as geometric 73.5 deg matching 553mm ETT (live table rounds to 74 deg)."
+  }
+}

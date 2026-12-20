@@ -1,0 +1,39 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/sram/bb-dub-pf30-a1-bbright",
+    "name": "SRAM DUB PressFit30 Bottom Bracket (BBright 79-A)",
+    "type": "bottom_bracket",
+    "tags": [
+      "road",
+      "gravel",
+      "press-fit",
+      "bbright"
+    ],
+    "brand": "SRAM",
+    "model": "DUB PressFit30 (BBright)",
+    "sku": "BB-DUB-PF30-A1",
+    "specs": "BBright (PF30 79-A, 79mm asymmetric width, 46mm ID), DUB 28.99mm spindle, press-fit aluminum cups, sealed steel bearings, Gutter Seal",
+    "weightGrams": null,
+    "interfaces": [
+      {
+        "role": "bottom_bracket",
+        "spec": "BBright-79"
+      },
+      {
+        "role": "crank_spindle",
+        "spec": "DUB-28.99",
+        "params": {
+          "spindleWidth": "road"
+        }
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.sram.com/en/sram/models/bb-dub-pf30-a1",
+    "asOf": "2026-12-20",
+    "notes": "Weight omitted because unpublished on sram.com. Separate spacer kits cover Road (MPN 00.6418.028.000: 0mm NDS / 3.0mm DS) and Road-Wide (MPN 00.6418.018.003: 2.5mm NDS / 5.5mm DS)."
+  }
+}
