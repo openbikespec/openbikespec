@@ -1,0 +1,35 @@
+# AI Agent Working Rules
+
+## Documentation Style (80% ASD-STE100)
+
+Apply these rules to `AGENTS.md` and all files in `docs/` (excluding historical review reports such as `docs/RED_TEAM_REVIEW.md`). `README.md` and `CONTRIBUTING.md` stay human-friendly prose.
+
+* **Keep sentences short:** Limit rules to 20 words and descriptions to 25 words. Put one idea in each sentence.
+* **Use active voice:** Name the actor directly. Use imperatives for instructions.
+* **Use one word for one meaning:**
+  * `Frame` for frame geometry, clearances, mounts, `Standards`, and frame `Provenance`.
+  * `Part` for an individual component record in a `.part.json` file.
+  * `Bundle` for a preset that references individual `Part` IDs in a `.bundle.json` file.
+  * `Build` for one build configuration that references a `Frame`.
+  * `Catalog` for the curated records under `catalog/` and the compiled index.
+  * `Provenance` or `originCountries` for country of manufacture.
+  * `Standards` for mechanical fit interfaces (axles, BB, `SHIS` headset, seatpost, brake mount, `UDH`).
+* **Cut filler words:** Remove `simply`, `cleanly`, `essentially`, `just`, and `easily`. Replace `should` and `might` with `must`, `must not`, or `can`.
+* **Limit noun clusters:** Keep noun clusters to three words or fewer. Use prepositions for longer modifiers.
+* **Name antecedents clearly:** Repeat the noun instead of writing ambiguous `it`, `this`, or `which`.
+* **Preserve domain terms:** Keep exact names such as `ETRTO`, `SHIS`, `ISO 3166-1 alpha-2`, `CC0-1.0`, `OpenBikeSpec`, `TypeScript`, and `Ajv`.
+
+## Data Sourcing and Ethics
+
+* **Use primary sources:** Collect data from official manufacturer pages or specification PDFs.
+* **Block aggregators:** Do not scrape third-party aggregator sites such as `99spokes.com`, `bikeinsights.com`, or `geometrygeeks.bike`.
+* **Store facts only:** Record numerical specs, `Standards`, and neutral notes. Do not copy marketing text or product photos.
+* **Respect access controls:** Do not bypass HTTP 403 blocks, bot checks, or CAPTCHAs.
+* **Record unknowns honestly:** Set `weightGrams` to `null` and omit `weightSource` when an official source omits weight. Set `originCountries` to `[]` when origin is unverified.
+
+## Schema Sync and Verification
+
+* **Keep layers aligned:** Update `spec/v0.1/*.schema.json`, `spec/v0.1/registries/*.json`, `src/vocab.ts`, `src/specRules.ts`, and `spec/v0.1/examples/` together for every schema change.
+* **Keep core runtime-agnostic:** Files in `src/` outside `src/node/` and `src/cli/` must not import `node:*` modules. Strict-CSP environments require Ajv standalone compilation.
+* **Use canonical units:** Store `mm`, `deg`, `grams`, `ETRTO` bead seat diameter, `SHIS`, and `ISO 3166-1 alpha-2`.
+* **Verify every change:** Run `npm run check` and `node dist/src/cli/openbikespec.js validate --catalog` before finishing edits.

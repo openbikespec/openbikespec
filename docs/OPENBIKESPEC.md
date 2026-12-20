@@ -1,0 +1,137 @@
+# OpenBikeSpec (`openbikespec/v0.1`)
+
+`OpenBikeSpec` defines a portable JSON wire format for `Frame`, `Part`, `Bundle`, and experimental `Build` documents. Version `0.1` is pre-1.0 and can evolve based on real catalog data and red-team feedback.
+
+## Normative Rules
+
+* **Encoding:** Serialize every `OpenBikeSpec` document as UTF-8 JSON.
+* **Version tag:** Set `specVersion` to `"openbikespec/v0.1"` on every root document.
+* **Document kind:** Set `kind` to `"frame"`, `"part"`, `"bundle"`, or `"build"`.
+* **File extensions:** Name standalone files `.frame.json`, `.part.json`, `.bundle.json`, or `.build.json`.
+* **Canonical units:** Store lengths in `mm`, angles in `deg`, mass in `grams`, and dates as `YYYY-MM-DD`.
+* **No prices in spec:** `OpenBikeSpec` models physical hardware only. Store regional prices inside `extensions.<appName>`.
+* **Line-item quantities:** Store `quantity` on `BundleItem` or embedded `Build.parts` line items. Catalog `.part.json` records describe one physical unit and omit `quantity`.
+* **Single metadata home:** Place `sourceUrl` and `asOf` on the entity (`frame`, `part`, `bundle`, or `build`), not on the root envelope.
+* **Wheel diameter:** Express wheel sizes as integer `ETRTO` bead seat diameters (`bsdMm`).
+* **Headset codes:** Express headset interfaces with `position: "upper"` or `"lower"` and one `SHIS` code per entry (for example, `ZS44/28.6` and `EC44/40`).
+* **Country codes:** Express `Provenance` in `originCountries` using assigned uppercase `ISO 3166-1 alpha-2` codes (use `GB`, not `UK`).
+* **Provenance scope:** Record country of manufacture or assembly in `originCountries`, not brand headquarters. Composite parts can list multiple codes and explain attribution in `originNote`.
+* **Minimal required fields:** Root schemas require `specVersion`, `kind`, and entity `name`. `Bundle` records also require `id` and a non-empty `items` array. Core primitives (`Mount`, `Interface`, `Clearance`, `Fork`, `WheelTire`, `BundleItem`) require their core fields.
+* **Part identity:** Use optional `type` for one flat physical hardware noun (for example, `fork`, `rear_derailleur`, `wheelset`, or `tire`). `frame` is a document kind, not a `Part.type`. Consumer apps map `type` to UI groups.
+* **Fork hardware on `Part`:** `Part` supports optional `fork`, `clearances`, and `mounts` for physical fork specifications and clearance-limiting parts.
+* **Descriptive labels:** Use optional `tags` (`string[]`) on `Frame`, `Part`, and `Bundle` records. `Frame.discipline` and `Frame.material` remain open descriptive strings.
+* **Part numbers:** `Frame` and `Part` support optional `sku` for a manufacturer part number (MPN) or vendor SKU.
+* **Field presence and null:** Omit unknown optional fields. Only explicitly nullable schema fields (such as `Part.weightGrams`) accept `null`. Omit `weightSource` when `weightGrams` is `null` or omitted. Treat `0` as explicitly zero.
+* **Coordinate system:** Place the Bottom Bracket at `(0, 0)` with `+X` forward and `+Y` upward. Positive `bbDropMm` sits below the axle line.
+* **Bare single-size `Frame` scope:** A `Frame` record describes the bare frame only. Model one concrete frame size and one optional flip-chip `settingLabel` per `Frame`. Reference an OEM stock fork with optional `Frame.stockForkId`. Store the geometry chart reference fork in `Frame.geometry.fork`.
+* **Fork override precedence:** On a `Build`, `Build.forkId` or a `type: "fork"` entry in `Build.parts` supersedes `Frame.stockForkId`. When `Build.setup.fork` is present, `Build.setup.fork` supersedes numeric fork geometry on `Frame.geometry.fork` or the referenced fork `Part`.
+* **Published vs. derived values:** Store manufacturer-published numbers in `Frame.geometry`. Consumers compute dynamic metrics such as `trail`, sagged angles, and cockpit coordinates.
+* **Interface positions:** Constrain `Interface.position` to `"front"`, `"rear"`, `"upper"`, `"lower"`, `"left"`, or `"right"`.
+* **Interface matching (informative):** `src/compatibility.ts` matches by `role` using exact canonical token intersection. Explicit positions compare only against the same position (plus unpositioned entries). An unpositioned entry matches when any position on the other side overlaps and mismatches only when none overlap. Multi-value entries match when any token overlaps. When one side declares `crown_race` and the other declares lower `headset` `SHIS` codes, matching derives accepted crown-race diameters from the `SHIS` suffix.
+* **Standard links:** Canonical roles link to standards in [interfaces.json](../spec/v0.1/registries/interfaces.json). Use optional `Interface.standardUrl` (`http://` or `https://`) only for bespoke or unregistered specs.
+* **Forward compatibility:** Wire-format readers must ignore unknown JSON properties and preserve `extensions` untouched.
+
+## Identifiers, Versioning, and Snapshots
+
+* **Opaque UTF-8 wire IDs:** Consumers treat `id` as an opaque non-empty UTF-8 string matched by exact equality.
+* **Identifier ownership:** Publishers mint domain-scoped paths only under domains or repositories they control. The public catalog uses `openbikespec.org/{frame,part,bundle}/...`. Local or unowned records use `urn:uuid:<uuid>`.
+* **Snapshot immutability:** Treat each released `Frame` or `Part` as an immutable snapshot. Use `revision` (or `modelYear`) for releases, `supersedes` for lineage, and `asOf` (`YYYY-MM-DD`) for verification dates.
+
+### ASCII Catalog Slug Helper
+
+The official `openbikespec.org/` catalog requires ASCII-only `[a-z0-9-]` segments to avoid cross-OS Unicode filename normalization conflicts (`NFC` vs `NFD`). Implement the helper in [src/id.ts](../src/id.ts) against [slug-vectors.json](../spec/v0.1/conformance/slug-vectors.json):
+
+1. Apply Unicode `NFKD` decomposition and remove combining diacritical marks (`U+0300` to `U+036F`).
+2. Trim whitespace and convert ASCII letters to lowercase.
+3. Replace each run outside `[a-z0-9]` with one hyphen (`-`), then trim leading and trailing hyphens.
+4. Reject empty results (for example, unromanized non-Latin names); use romanized spellings for catalog records.
+
+Templates for `openbikespec.org/` catalog IDs (derived file paths must match):
+
+* `Part`: `openbikespec.org/part/<brand>/<sku-or-name>[-<variants>]` -> `catalog/parts/<brand>/<slug>.part.json`
+* `Bundle`: `openbikespec.org/bundle/<brand>/<name>[-<variants>]` -> `catalog/bundles/<brand>/<slug>.bundle.json`
+* `Frame`: `openbikespec.org/frame/<brand>/<model>/<rev-or-year>/<size>[-<setting>]` -> `catalog/frames/<brand>/<model>/<rev-or-year>/<size>[-<setting>].frame.json` (`revision` takes precedence over `modelYear` when both are present)
+
+## Bundles and Presets
+
+* **Individual components first:** Store each physical component as one `.part.json` record.
+* **Reference by ID:** Define groupsets and multi-part sets as `.bundle.json` documents that list `partId` references in `bundle.items`.
+* **No duplicate references:** Each `partId` must appear at most once in a single `bundle.items` array. Use `quantity` on `BundleItem` for multiples.
+* **Optional bundle items:** Set `optional: true` on frame-dependent parts such as bottom brackets or rotors.
+
+## Five Parameterized Primitives
+
+| Primitive | Shape | Purpose |
+| --- | --- | --- |
+| `Mount` | `{ location, kind, bolts?, count?, maxLoadKg?, note? }` | Bottles, cargo bosses, racks, fenders |
+| `Interface` | `{ role, position?, spec, params?, standardUrl?, note? }` | Mechanical `Standards` on any `Frame` or `Part` |
+| `Clearance` | `{ bsdMm, position, maxTireWidthMm, withFendersMm? }` | Tire clearance by `ETRTO` wheel size |
+| `Fork` | `{ offsetMm?, axleToCrownMm?, travelMm?, sagPercent? }` | Reference chart fork on `Frame.geometry.fork`, physical fork on `Part.fork`, or override on `Build.setup.fork` |
+| `WheelTire` | `{ bsdMm, tireWidthMm }` | Front and rear wheel-tire pairs (supports mullets) |
+
+## Frame Geometry Measurement Glossary
+
+All `FrameGeometry` values use the BB-origin coordinate system (`+X` forward, `+Y` upward) and the reference fork condition in `Frame.geometry.fork`:
+
+| Field | Measurement Definition |
+| --- | --- |
+| `stackMm` | Vertical distance from BB center to top-center of head tube |
+| `reachMm` | Horizontal distance from BB center to top-center of head tube |
+| `headTubeAngleDeg` | Angle of steering axis above horizontal (degrees) |
+| `seatTubeAngleDeg` | Effective seat-tube angle from BB center to horizontal top-tube intersection (degrees) |
+| `seatTubeAngleActualDeg` | Physical angle of the seat tube above horizontal (degrees) |
+| `bbDropMm` | Vertical distance from hub axle line down to BB center (positive below axles) |
+| `bbHeightMm` | Manufacturer-published vertical height from ground to BB center; omit if unpublished (record reference tire in `notes` when stated) |
+| `chainstayLengthMm` | Distance from BB center to rear axle center along the chainstay line |
+| `chainstayRangeMm` | Minimum and maximum adjustable `chainstayLengthMm` range |
+| `frontCenterMm` | Distance from BB center to front axle center |
+| `headTubeLengthMm` | Head tube face-to-face length along the steering axis |
+| `seatTubeLengthCtMm` | Seat tube length from BB center to top of seat tube (center-to-top) |
+| `seatTubeLengthCcMm` | Seat tube length from BB center to top-tube centerline intersection (center-to-center) |
+| `effectiveTopTubeMm` | Horizontal distance from top-center of head tube to seat-tube centerline |
+| `wheelbaseMm` | Horizontal distance from front axle center to rear axle center |
+| `standoverMm` | Manufacturer-published vertical height from ground to top tube midpoint; omit if unpublished (record reference tire in `notes` when stated) |
+| `rearTravelMm` | Manufacturer-published vertical rear wheel travel (0 or omitted for hardtails/rigid) |
+| `fork` | Reference fork metrics (`offsetMm`, `axleToCrownMm`, `travelMm`, `sagPercent`) used to publish the geometry chart |
+
+## Machine-Readable Registries
+
+Strings in `Interface.role`, `Mount`, and `Part.type` remain open in Layer 1 so future hardware needs no schema bump. The registries under `spec/v0.1/registries/` serve as the single source of truth for Layer 2 warnings and standard references:
+
+* **[interfaces.json](../spec/v0.1/registries/interfaces.json):** Standards-backed `Interface.role` definitions with `canonicalSpecs`, `specPattern` (for `headset` SHIS codes), and verified standard references.
+* **[mounts.json](../spec/v0.1/registries/mounts.json):** Physical `Mount.location` values (including `down_tube` and `down_tube_underside`) and `Mount.kind` values.
+* **[part-types.json](../spec/v0.1/registries/part-types.json):** Flat `Part.type` nouns.
+
+`Frame.discipline`, `Frame.material`, and `tags` are unpoliced descriptive fields and produce zero Layer 2 warnings.
+
+## Application Extensions
+
+* **Opaque namespace:** App-specific metadata (such as prices, inventory status, UI colors, or internal IDs) belongs inside `extensions.<appName>`.
+* **No spec validation inside `extensions`:** Spec validators never inspect keys inside `extensions`.
+
+## Experimental Sections
+
+* **`Build` document:** `kind: "build"` (including `setup` and `feel`) is experimental in `openbikespec/v0.1`.
+* **`Frame.profile`:** `Frame.profile` is experimental in `openbikespec/v0.1` and can change before `v0.2`. Store manufacturer chart values in `Frame.geometry`.
+* **Tube normal direction:** A tube chord unit tangent `u` defines a right-hand unit normal `n = (-u.y, u.x)` for `bendMm`.
+* **Station ordering:** Every `TubeProfile.stations` array must list strictly increasing `t` values in `[0, 1]`.
+
+## Validation Architecture
+
+`OpenBikeSpec` separates portable format validation into two layers, plus strict curation checks for the official `Catalog` repository:
+
+| Check | Scope | Enforced By | Effect |
+| --- | --- | --- | --- |
+| **Layer 1** | All documents in any language | JSON Schema Draft 2020-12 (`spec/v0.1/*.schema.json`) | Hard error for structure, types, URL schemes, `Interface.position`, and bounds |
+| **Layer 2 (errors)** | All documents | `src/specRules.ts` (`runLayer2Validation`) | Hard error for calendar dates, `ISO 3166-1 alpha-2` codes, `weightSource` without weight, ranges, `seatTubeLengthCcMm <= seatTubeLengthCtMm`, `withFendersMm <= maxTireWidthMm`, profile stations, unique bundle `partId`, and `build.frameId === frame.id` |
+| **Layer 2 (warnings)** | All documents | `src/specRules.ts` + `spec/v0.1/registries/*.json` | Non-blocking warning for geometry/profile outliers, fork-owned properties on `Frame` (`FRAME_FORK_PROPERTY`), `Part.fork` on non-fork parts (`NON_FORK_PART_GEOMETRY`), unregistered `Interface.role`/`Mount`/`Part.type`, and non-canonical `Interface.spec` tokens |
+| **Catalog Hygiene** | Official `catalog/` records only | `validateCatalogRecord` + `src/node/catalog.ts` | Hard error for any Layer 2 warning, invalid `openbikespec.org/` ID, path/ID mismatch, `Frame` ID mismatch (`CATALOG_FRAME_ID_MISMATCH`), unknown keys outside `extensions` (derived from JSON Schema), missing required curation fields, `part.quantity`, non-HTTPS `sourceUrl`, missing `asOf`, duplicate IDs, broken `bundle.items[].partId` refs, or invalid/mismatched `frame.stockForkId` refs |
+
+## Schemas, Conformance, and Fixtures
+
+* [Common definitions](../spec/v0.1/common.schema.json)
+* [Frame schema](../spec/v0.1/frame.schema.json), [Part schema](../spec/v0.1/part.schema.json), [Bundle schema](../spec/v0.1/bundle.schema.json), [Build schema](../spec/v0.1/build.schema.json)
+* [Catalog index schema](../spec/v0.1/catalog-index.schema.json)
+* [Slug conformance vectors](../spec/v0.1/conformance/slug-vectors.json)
+* Valid fixtures: `spec/v0.1/examples/valid/`
+* Invalid fixtures and expected error codes: `spec/v0.1/examples/invalid/` (`expected.json`)

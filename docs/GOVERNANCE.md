@@ -1,0 +1,33 @@
+# Governance and Versioning
+
+## Release Status and Versioning
+
+* **Pre-1.0 status:** `openbikespec/v0.1` is an evolving pre-1.0 specification. Breaking changes remain possible before `v1.0` and will be documented in commit history.
+* **Schema version tag:** All schemas under `spec/v0.1/` share `"openbikespec/v0.1"`.
+* **Conformance gate:** Every schema change must pass all valid fixtures with zero warnings and reject every invalid fixture with its expected code in `spec/v0.1/examples/invalid/expected.json`.
+
+## Evidence-Driven Registry Policy
+
+* **Require real records:** Add a new canonical `Interface.role`, `Mount`, or `Part.type` only alongside verified catalog records that use it.
+* **Model real mating joints:** Each `Interface.role` must define one concrete two-part mechanical joint with canonical `spec` tokens.
+* **Defer speculative roles:** Do not add placeholder roles until concrete mating hardware enters the `Catalog`.
+* **Future ecosystem model:** Drivetrain compatibility (speed count, chain standard, max cog, pull ratio) belongs in a future system-level construct, not forced into two-part `Interface` rows.
+* **Keep descriptive metadata open:** Do not police `discipline`, `material`, or `tags` in Layer 2.
+
+## Experimental Sections
+
+* **`Build` and `Frame.profile`:** Both remain experimental in `openbikespec/v0.1`. Store manufacturer chart values in `Frame.geometry`.
+* **Opaque `extensions`:** Spec validators never inspect keys inside `extensions`.
+
+## Dual Licensing
+
+`OpenBikeSpec` separates software/spec artifacts from factual data:
+
+* **`MIT` ([LICENSE](../LICENSE)):** Applies to `spec/`, `docs/`, `src/`, and compiled package artifacts.
+* **`CC0-1.0` ([catalog/LICENSE](../catalog/LICENSE)):** Applies to all records under `catalog/` using the verbatim CC0 1.0 Universal legal code.
+
+## Catalog Corrections and Updates
+
+* **Typo or transcription fix:** Edit the existing file in place when correcting an error against the original `sourceUrl`. Update `asOf` to the verification date.
+* **New geometry revision:** Create a new file with a new `revision` (or `modelYear`) and `id`, and set `supersedes` to the previous `id`.
+* **Deprecated hardware:** Retain released records for build-sheet history. Mark replacements via `supersedes` on the newer record.
