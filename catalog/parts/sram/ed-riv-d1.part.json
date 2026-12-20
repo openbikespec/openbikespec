@@ -13,6 +13,14 @@
       {
         "role": "brake_mount",
         "spec": "flat_mount"
+      },
+      {
+        "role": "brake_actuation",
+        "spec": "hydraulic_dot"
+      },
+      {
+        "role": "shift_actuation",
+        "spec": "sram_axs"
       }
     ],
     "provenance": {
@@ -20,6 +28,7 @@
     },
     "notes": "One side unit; pair requires quantity 2 on a bundle or build line item. Weight omitted because not published on fetched SRAM page.",
     "asOf": "2026-12-19",
-    "sourceUrl": "https://www.sram.com/en/sram/models/ed-riv-d1"
+    "sourceUrl": "https://www.sram.com/en/sram/models/ed-riv-d1",
+    "model": "Rival eTap AXS HRD"
   }
 }

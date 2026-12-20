@@ -15,6 +15,13 @@
     },
     "notes": "Claimed average weight for 114 links from Shimano product specification sheet.",
     "asOf": "2026-12-19",
-    "sourceUrl": "https://productinfo.shimano.com/en/product/CN-M8100"
+    "sourceUrl": "https://productinfo.shimano.com/en/product/CN-M8100",
+    "model": "Deore XT CN-M8100",
+    "interfaces": [
+      {
+        "role": "chain_profile",
+        "spec": "shimano_hg_plus_12"
+      }
+    ]
   }
 }

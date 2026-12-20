@@ -24,6 +24,11 @@
     },
     "sourceUrl": "https://www.sram.com/en/sram/models/rt-cln-a2",
     "asOf": "2026-12-19",
-    "notes": "Weight omitted because not published by SRAM. Matches Center Lock wheelsets such as Berd HAWK30."
+    "notes": "Weight omitted because not published by SRAM. Matches Center Lock wheelsets such as Berd HAWK30.",
+    "model": "CenterLine",
+    "rotor": {
+      "diameterMm": 180,
+      "thicknessMm": 1.85
+    }
   }
 }

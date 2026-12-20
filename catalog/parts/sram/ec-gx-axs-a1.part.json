@@ -20,6 +20,13 @@
     },
     "sourceUrl": "https://www.sram.com/en/service/models/ec-gx-axs-a1",
     "asOf": "2026-12-19",
-    "notes": "Weight omitted because not published on SRAM service page."
+    "notes": "Weight omitted because not published on SRAM service page.",
+    "model": "GX Eagle AXS Controller",
+    "interfaces": [
+      {
+        "role": "shift_actuation",
+        "spec": "sram_axs"
+      }
+    ]
   }
 }

@@ -18,6 +18,10 @@
       {
         "role": "crank_spindle",
         "spec": "HTII-24"
+      },
+      {
+        "role": "chain_profile",
+        "spec": "shimano_hg_plus_12"
       }
     ],
     "provenance": {
@@ -25,6 +29,14 @@
     },
     "sourceUrl": "https://productinfo.shimano.com/en/product/FC-M6100-1",
     "asOf": "2026-12-19",
-    "notes": "Weight omitted because not published on Shimano product specification sheet. Recommended BB: BB-MT501."
+    "notes": "Weight omitted because not published on Shimano product specification sheet. Recommended BB: BB-MT501.",
+    "crankset": {
+      "armLengthMm": 170,
+      "chainrings": [
+        30
+      ],
+      "chainlineMm": 52,
+      "qFactorMm": 172
+    }
   }
 }

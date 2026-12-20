@@ -17,6 +17,10 @@
       {
         "role": "crank_spindle",
         "spec": "DUB-28.99"
+      },
+      {
+        "role": "chain_profile",
+        "spec": "sram_eagle_12"
       }
     ],
     "provenance": {
@@ -24,6 +28,14 @@
     },
     "sourceUrl": "https://www.sram.com/en/sram/models/fc-gx-1-c1",
     "asOf": "2026-12-19",
-    "notes": "Weight omitted because not published by SRAM."
+    "notes": "Weight omitted because not published by SRAM.",
+    "model": "GX Eagle DUB",
+    "crankset": {
+      "armLengthMm": 170,
+      "chainrings": [
+        32
+      ],
+      "chainlineMm": 52
+    }
   }
 }

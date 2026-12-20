@@ -15,6 +15,10 @@
         "role": "brake_mount",
         "position": "rear",
         "spec": "flat_mount"
+      },
+      {
+        "role": "brake_actuation",
+        "spec": "hydraulic_mineral_shimano"
       }
     ],
     "provenance": {
@@ -22,6 +26,7 @@
     },
     "notes": "Claimed average weight from Shimano product specification sheet.",
     "asOf": "2026-12-19",
-    "sourceUrl": "https://productinfo.shimano.com/en/product/BR-RX820-R"
+    "sourceUrl": "https://productinfo.shimano.com/en/product/BR-RX820-R",
+    "model": "GRX BR-RX820"
   }
 }

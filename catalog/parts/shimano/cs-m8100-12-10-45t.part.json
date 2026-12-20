@@ -15,6 +15,10 @@
       {
         "role": "freehub",
         "spec": "Micro Spline"
+      },
+      {
+        "role": "chain_profile",
+        "spec": "shimano_hg_plus_12"
       }
     ],
     "provenance": {
@@ -22,6 +26,11 @@
     },
     "notes": "Claimed average weight from Shimano product specification sheet.",
     "asOf": "2026-12-19",
-    "sourceUrl": "https://productinfo.shimano.com/en/product/CS-M8100-12"
+    "sourceUrl": "https://productinfo.shimano.com/en/product/CS-M8100-12",
+    "cassette": {
+      "speeds": 12,
+      "minTeeth": 10,
+      "maxTeeth": 45
+    }
   }
 }

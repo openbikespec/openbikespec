@@ -20,6 +20,14 @@
       {
         "role": "derailleur_hanger",
         "spec": "UDH"
+      },
+      {
+        "role": "shift_actuation",
+        "spec": "sram_t_type_mech"
+      },
+      {
+        "role": "chain_profile",
+        "spec": "sram_t_type_12"
       }
     ],
     "provenance": {
@@ -27,6 +35,7 @@
     },
     "sourceUrl": "https://www.sram.com/en/sram/models/rd-90-a1",
     "asOf": "2026-12-19",
-    "notes": "Claimed weight is SRAM engineering estimate. Requires a UDH-compatible frame (Full Mount hangerless interface) and T-Type cassette/chain."
+    "notes": "Claimed weight is SRAM engineering estimate. Requires a UDH-compatible frame (Full Mount hangerless interface) and T-Type cassette/chain.",
+    "model": "Eagle 90 Transmission RD"
   }
 }

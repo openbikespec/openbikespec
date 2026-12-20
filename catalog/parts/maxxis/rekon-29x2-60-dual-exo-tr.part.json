@@ -26,6 +26,12 @@
     },
     "sourceUrl": "https://www.maxxis.com/us/tire/rekon/",
     "asOf": "2026-12-19",
-    "notes": "Standard black Dual Compound EXO/TR 29x2.60 variant (TB96962100)."
+    "notes": "Standard black Dual Compound EXO/TR 29x2.60 variant (TB96962100).",
+    "model": "Rekon",
+    "tire": {
+      "bsdMm": 622,
+      "widthMm": 66,
+      "tubelessReady": true
+    }
   }
 }

@@ -20,6 +20,20 @@
     },
     "sourceUrl": "https://productinfo.shimano.com/en/product/RD-M6100-SGS",
     "asOf": "2026-12-19",
-    "notes": "Weight omitted because not published on Shimano product specification sheet."
+    "notes": "Weight omitted because not published on Shimano product specification sheet.",
+    "interfaces": [
+      {
+        "role": "derailleur_hanger",
+        "spec": "standard"
+      },
+      {
+        "role": "shift_actuation",
+        "spec": "shimano_mtb_12_mech"
+      },
+      {
+        "role": "chain_profile",
+        "spec": "shimano_hg_plus_12"
+      }
+    ]
   }
 }

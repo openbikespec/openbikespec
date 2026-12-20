@@ -1,0 +1,61 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/industry-nine/1-1-enduro-s-29-boost-6-bolt-micro-spline",
+    "name": "Industry Nine 1/1 Enduro S 29\" Wheelset (Boost, 6-Bolt, Micro Spline)",
+    "type": "wheelset",
+    "tags": [
+      "mtb",
+      "alloy",
+      "29er",
+      "boost"
+    ],
+    "brand": "Industry Nine",
+    "specs": "29 in, alloy rim, 30.5mm internal width, Industry Nine 1/1 hubs (90 POE), 15x110mm front / 12x148mm rear Boost, 6-bolt disc, Micro Spline freehub",
+    "weightGrams": null,
+    "interfaces": [
+      {
+        "role": "wheel_bsd",
+        "position": "front",
+        "spec": "622",
+        "params": {
+          "internalWidthMm": 30.5
+        }
+      },
+      {
+        "role": "wheel_bsd",
+        "position": "rear",
+        "spec": "622",
+        "params": {
+          "internalWidthMm": 30.5
+        }
+      },
+      {
+        "role": "axle",
+        "position": "front",
+        "spec": "15x110"
+      },
+      {
+        "role": "axle",
+        "position": "rear",
+        "spec": "12x148"
+      },
+      {
+        "role": "rotor_mount",
+        "spec": "6-bolt"
+      },
+      {
+        "role": "freehub",
+        "spec": "Micro Spline"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://eskercycles.com/2026-hayduke-lvs-ti-frame/",
+    "asOf": "2026-12-19",
+    "notes": "Discontinued on industrynine.com; rim width, 6-bolt, and 90 POE specs sourced from Esker build options, with 1/1 hub Micro Spline freehub body verified on industrynine.com/products/industry-nine-1-1. Weight omitted without an active official wheelset spec page.",
+    "model": "1/1 Enduro S"
+  }
+}

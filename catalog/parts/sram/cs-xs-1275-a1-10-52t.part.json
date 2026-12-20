@@ -19,6 +19,10 @@
       {
         "role": "freehub",
         "spec": "XD"
+      },
+      {
+        "role": "chain_profile",
+        "spec": "sram_t_type_12"
       }
     ],
     "provenance": {
@@ -26,6 +30,26 @@
     },
     "sourceUrl": "https://www.sram.com/en/sram/models/cs-xs-1275-a1",
     "asOf": "2026-12-19",
-    "notes": "Claimed weight is SRAM engineering estimate. Paired with Eagle 90 Transmission groupset (GS-90-A1)."
+    "notes": "Claimed weight is SRAM engineering estimate. Paired with Eagle 90 Transmission groupset (GS-90-A1).",
+    "model": "XS-1275 Eagle Transmission",
+    "cassette": {
+      "speeds": 12,
+      "minTeeth": 10,
+      "maxTeeth": 52,
+      "cogs": [
+        10,
+        12,
+        14,
+        16,
+        18,
+        21,
+        24,
+        28,
+        32,
+        38,
+        44,
+        52
+      ]
+    }
   }
 }

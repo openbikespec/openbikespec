@@ -13,6 +13,10 @@
       {
         "role": "crank_spindle",
         "spec": "DUB-28.99"
+      },
+      {
+        "role": "chain_profile",
+        "spec": "sram_flattop_road_12"
       }
     ],
     "provenance": {
@@ -20,6 +24,13 @@
     },
     "notes": "Weight omitted because not published on fetched SRAM product page.",
     "asOf": "2026-12-19",
-    "sourceUrl": "https://www.sram.com/en/sram/models/fc-riv-1w-d1"
+    "sourceUrl": "https://www.sram.com/en/sram/models/fc-riv-1w-d1",
+    "model": "Rival 1 Wide",
+    "crankset": {
+      "armLengthMm": 170,
+      "chainrings": [
+        40
+      ]
+    }
   }
 }

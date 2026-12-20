@@ -20,6 +20,12 @@
     },
     "sourceUrl": "https://productinfo.shimano.com/en/product/CN-M6100",
     "asOf": "2026-12-19",
-    "notes": "Claimed average weight for 114 links from Shimano product specification sheet."
+    "notes": "Claimed average weight for 114 links from Shimano product specification sheet.",
+    "interfaces": [
+      {
+        "role": "chain_profile",
+        "spec": "shimano_hg_plus_12"
+      }
+    ]
   }
 }

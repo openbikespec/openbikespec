@@ -19,7 +19,7 @@
         "role": "handlebar_clamp",
         "spec": "35.0",
         "params": {
-          "clampWidthMm": 70
+          "maxClampWidthMm": 70
         }
       }
     ],
@@ -28,6 +28,15 @@
     },
     "sourceUrl": "https://www.pnwcomponents.com/products/the-loam-carbon-handlebar",
     "asOf": "2026-12-19",
-    "notes": "Claimed weight for 38mm rise. EFBE MTB Gravity Category 5 rated; 286 lb rider weight limit. Variant SKU omitted."
+    "notes": "Claimed weight for 38mm rise. EFBE MTB Gravity Category 5 rated; 286 lb rider weight limit. Variant SKU omitted.",
+    "model": "Loam Carbon Handlebar",
+    "handlebar": {
+      "barStyle": "flat-bar",
+      "widthMm": 800,
+      "minTrimWidthMm": 740,
+      "riseMm": 38,
+      "backsweepDeg": 10,
+      "upsweepDeg": 5
+    }
   }
 }

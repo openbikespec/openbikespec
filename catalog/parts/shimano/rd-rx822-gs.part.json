@@ -15,6 +15,21 @@
     },
     "notes": "Claimed average weight from Shimano product specification sheet.",
     "asOf": "2026-12-19",
-    "sourceUrl": "https://productinfo.shimano.com/en/product/RD-RX822-GS"
+    "sourceUrl": "https://productinfo.shimano.com/en/product/RD-RX822-GS",
+    "model": "GRX RD-RX822-GS",
+    "interfaces": [
+      {
+        "role": "derailleur_hanger",
+        "spec": "standard"
+      },
+      {
+        "role": "shift_actuation",
+        "spec": "shimano_road_12_mech"
+      },
+      {
+        "role": "chain_profile",
+        "spec": "shimano_hg_plus_12"
+      }
+    ]
   }
 }

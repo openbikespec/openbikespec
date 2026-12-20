@@ -26,6 +26,13 @@
     },
     "sourceUrl": "https://www.santacruzbicycles.com/products/santa-cruz-riser-carbon-bars",
     "asOf": "2026-12-19",
-    "notes": "Recommended clamp torque 6 Nm."
+    "notes": "Recommended clamp torque 6 Nm.",
+    "model": "Riser Carbon Bar",
+    "handlebar": {
+      "barStyle": "flat-bar",
+      "widthMm": 800,
+      "riseMm": 20,
+      "backsweepDeg": 8.5
+    }
   }
 }

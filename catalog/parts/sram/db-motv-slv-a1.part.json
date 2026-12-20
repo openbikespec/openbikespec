@@ -20,6 +20,10 @@
       {
         "role": "brake_mount",
         "spec": "post_mount"
+      },
+      {
+        "role": "brake_actuation",
+        "spec": "hydraulic_mineral_sram"
       }
     ],
     "provenance": {
@@ -27,6 +31,7 @@
     },
     "sourceUrl": "https://www.sram.com/en/sram/models/db-motv-slv-a1",
     "asOf": "2026-12-19",
-    "notes": "Single-wheel brake unit; pair requires quantity 2. Claimed weight is for rear Stealth-a-majig 1800mm hose with pads (no clamp, mounting hardware, or rotor)."
+    "notes": "Single-wheel brake unit; pair requires quantity 2. Claimed weight is for rear Stealth-a-majig 1800mm hose with pads (no clamp, mounting hardware, or rotor).",
+    "model": "Motive Silver"
   }
 }

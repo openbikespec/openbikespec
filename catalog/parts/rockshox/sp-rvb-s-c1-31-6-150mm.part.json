@@ -28,6 +28,13 @@
     },
     "sourceUrl": "https://www.sram.com/en/service/models/sp-rvb-s-c1",
     "asOf": "2026-12-19",
-    "notes": "Dimensions from Reverb Stealth C1 Seatpost Specifications PDF (GEN.0000000006075 Rev A). Weight omitted because not published by SRAM/RockShox."
+    "notes": "Dimensions from Reverb Stealth C1 Seatpost Specifications PDF (GEN.0000000006075 Rev A). Weight omitted because not published by SRAM/RockShox.",
+    "model": "Reverb Stealth",
+    "seatpost": {
+      "travelMm": 150,
+      "lengthMm": 414,
+      "minInsertionMm": 80,
+      "dropperRouting": "internal"
+    }
   }
 }

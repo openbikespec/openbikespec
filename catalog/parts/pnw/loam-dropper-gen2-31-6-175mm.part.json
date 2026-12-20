@@ -27,6 +27,16 @@
     },
     "sourceUrl": "https://www.pnwcomponents.com/products/loam-dropper-post",
     "asOf": "2026-12-19",
-    "notes": "Spec'd on Esker Hayduke LVS Ti sizes MD, LG, and XL (adjustable 175mm to 150mm). Variant SKU omitted."
+    "notes": "Spec'd on Esker Hayduke LVS Ti sizes MD, LG, and XL (adjustable 175mm to 150mm). Variant SKU omitted.",
+    "model": "Loam Dropper Post Gen 2",
+    "seatpost": {
+      "travelMm": 175,
+      "minTravelMm": 150,
+      "lengthMm": 485,
+      "minInsertionMm": 120,
+      "fullInsertionMm": 279,
+      "stackHeightMm": 206,
+      "dropperRouting": "internal"
+    }
   }
 }

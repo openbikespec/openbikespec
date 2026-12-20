@@ -21,6 +21,12 @@
     },
     "sourceUrl": "https://productinfo.shimano.com/en/product/SL-M7100-R",
     "asOf": "2026-12-19",
-    "notes": "Claimed average weight per piece from Shimano product specification sheet."
+    "notes": "Claimed average weight per piece from Shimano product specification sheet.",
+    "interfaces": [
+      {
+        "role": "shift_actuation",
+        "spec": "shimano_mtb_12_mech"
+      }
+    ]
   }
 }

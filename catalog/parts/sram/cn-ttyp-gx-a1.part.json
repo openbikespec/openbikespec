@@ -20,6 +20,13 @@
     },
     "sourceUrl": "https://www.sram.com/en/sram/models/cn-ttyp-gx-a1",
     "asOf": "2026-12-19",
-    "notes": "Claimed weight for 126 links with PowerLock. Paired with Eagle 90 Transmission groupset (GS-90-A1)."
+    "notes": "Claimed weight for 126 links with PowerLock. Paired with Eagle 90 Transmission groupset (GS-90-A1).",
+    "model": "GX Eagle Transmission Flattop Chain",
+    "interfaces": [
+      {
+        "role": "chain_profile",
+        "spec": "sram_t_type_12"
+      }
+    ]
   }
 }

@@ -18,6 +18,14 @@
       {
         "role": "crank_spindle",
         "spec": "DUB-28.99"
+      },
+      {
+        "role": "chain_profile",
+        "spec": "sram_eagle_12"
+      },
+      {
+        "role": "chain_profile",
+        "spec": "sram_t_type_12"
       }
     ],
     "provenance": {
@@ -25,6 +33,15 @@
     },
     "sourceUrl": "https://www.sram.com/en/sram/models/fc-s1000-c1",
     "asOf": "2026-12-19",
-    "notes": "OE-only crankset. Q-factor (174 mm) and DUB MTB Wide compatibility from SRAM Eagle Transmission Frame Fit Specifications PDF. Weight omitted because not published by SRAM."
+    "notes": "OE-only crankset. Q-factor (174 mm) and DUB MTB Wide compatibility from SRAM Eagle Transmission Frame Fit Specifications PDF. Weight omitted because not published by SRAM.",
+    "model": "S1000 Eagle",
+    "crankset": {
+      "armLengthMm": 170,
+      "chainrings": [
+        30
+      ],
+      "chainlineMm": 55,
+      "qFactorMm": 174
+    }
   }
 }

@@ -17,6 +17,10 @@
       {
         "role": "freehub",
         "spec": "XD"
+      },
+      {
+        "role": "chain_profile",
+        "spec": "sram_eagle_12"
       }
     ],
     "provenance": {
@@ -24,6 +28,26 @@
     },
     "sourceUrl": "https://www.sram.com/en/sram/models/cs-xg-1275-c1",
     "asOf": "2026-12-19",
-    "notes": "Weight omitted because not published by SRAM."
+    "notes": "Weight omitted because not published by SRAM.",
+    "model": "GX Eagle XG-1275",
+    "cassette": {
+      "speeds": 12,
+      "minTeeth": 10,
+      "maxTeeth": 52,
+      "cogs": [
+        10,
+        12,
+        14,
+        16,
+        18,
+        21,
+        24,
+        28,
+        32,
+        36,
+        42,
+        52
+      ]
+    }
   }
 }

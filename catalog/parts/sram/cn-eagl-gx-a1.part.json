@@ -19,6 +19,13 @@
     },
     "sourceUrl": "https://www.sram.com/en/sram/models/cn-eagl-gx-a1",
     "asOf": "2026-12-19",
-    "notes": "Claimed weight based on 114 links per SRAM specification."
+    "notes": "Claimed weight based on 114 links per SRAM specification.",
+    "model": "GX Eagle Chain",
+    "interfaces": [
+      {
+        "role": "chain_profile",
+        "spec": "sram_eagle_12"
+      }
+    ]
   }
 }

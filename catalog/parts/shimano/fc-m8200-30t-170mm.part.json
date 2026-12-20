@@ -18,6 +18,10 @@
       {
         "role": "crank_spindle",
         "spec": "HTII-24"
+      },
+      {
+        "role": "chain_profile",
+        "spec": "shimano_hg_plus_12"
       }
     ],
     "provenance": {
@@ -25,6 +29,15 @@
     },
     "sourceUrl": "https://productinfo.shimano.com/en/product/FC-M8200",
     "asOf": "2026-12-19",
-    "notes": "Claimed average weight for 170mm arms with 30T chainring, without bottom bracket."
+    "notes": "Claimed average weight for 170mm arms with 30T chainring, without bottom bracket.",
+    "model": "Deore XT FC-M8200",
+    "crankset": {
+      "armLengthMm": 170,
+      "chainrings": [
+        30
+      ],
+      "chainlineMm": 55,
+      "qFactorMm": 176
+    }
   }
 }

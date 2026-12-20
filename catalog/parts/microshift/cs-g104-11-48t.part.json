@@ -18,6 +18,10 @@
       {
         "role": "freehub",
         "spec": "HG"
+      },
+      {
+        "role": "chain_profile",
+        "spec": "standard_10"
       }
     ],
     "provenance": {
@@ -25,6 +29,24 @@
     },
     "sourceUrl": "https://www.microshift.com/models/cs-g104-11-48t/",
     "asOf": "2026-12-19",
-    "notes": "G-Series alloy-spider variant of ADVENT X 11-48T cassette."
+    "notes": "G-Series alloy-spider variant of ADVENT X 11-48T cassette.",
+    "model": "ADVENT X CS-G104",
+    "cassette": {
+      "speeds": 10,
+      "minTeeth": 11,
+      "maxTeeth": 48,
+      "cogs": [
+        11,
+        13,
+        15,
+        18,
+        21,
+        24,
+        28,
+        34,
+        40,
+        48
+      ]
+    }
   }
 }

@@ -19,7 +19,7 @@
         "role": "handlebar_clamp",
         "spec": "35.0",
         "params": {
-          "clampWidthMm": 70
+          "maxClampWidthMm": 70
         }
       }
     ],
@@ -28,6 +28,14 @@
     },
     "sourceUrl": "https://www.pnwcomponents.com/products/range-handlebar-gen-4",
     "asOf": "2026-12-19",
-    "notes": "Claimed weight for 35mm clamp x 38mm rise configuration. Variant SKU omitted."
+    "notes": "Claimed weight for 35mm clamp x 38mm rise configuration. Variant SKU omitted.",
+    "model": "Range Handlebar Gen 4",
+    "handlebar": {
+      "barStyle": "flat-bar",
+      "widthMm": 800,
+      "riseMm": 38,
+      "backsweepDeg": 10,
+      "upsweepDeg": 5
+    }
   }
 }

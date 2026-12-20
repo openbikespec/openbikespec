@@ -32,6 +32,12 @@
     },
     "sourceUrl": "https://burgtec.co.uk/shop/enduro-mk3-stem/",
     "asOf": "2026-12-19",
-    "notes": "SKU 3431 is Burgtec Black 35mm clamp x 42.5mm reach. Stack height and faceplate width from official Burgtec Key-Dimensions drawing."
+    "notes": "SKU 3431 is Burgtec Black 35mm clamp x 42.5mm reach. Stack height and faceplate width from official Burgtec Key-Dimensions drawing.",
+    "model": "Enduro MK3 Stem",
+    "stem": {
+      "lengthMm": 42.5,
+      "angleDeg": 0,
+      "stackHeightMm": 41
+    }
   }
 }

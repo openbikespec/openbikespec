@@ -15,6 +15,21 @@
     },
     "notes": "Claimed weight without battery per SRAM specification.",
     "asOf": "2026-12-19",
-    "sourceUrl": "https://www.sram.com/en/sram/models/rd-riv1-e-d1"
+    "sourceUrl": "https://www.sram.com/en/sram/models/rd-riv1-e-d1",
+    "model": "Rival XPLR eTap AXS RD",
+    "interfaces": [
+      {
+        "role": "derailleur_hanger",
+        "spec": "standard"
+      },
+      {
+        "role": "shift_actuation",
+        "spec": "sram_axs"
+      },
+      {
+        "role": "chain_profile",
+        "spec": "sram_flattop_road_12"
+      }
+    ]
   }
 }

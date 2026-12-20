@@ -26,6 +26,10 @@
     },
     "sourceUrl": "https://productinfo.shimano.com/en/product/SM-RT86",
     "asOf": "2026-12-19",
-    "notes": "Claimed average weight for 180mm rotor from Shimano product specification sheet."
+    "notes": "Claimed average weight for 180mm rotor from Shimano product specification sheet.",
+    "rotor": {
+      "diameterMm": 180,
+      "thicknessMm": 1.75
+    }
   }
 }

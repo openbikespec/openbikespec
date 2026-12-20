@@ -25,6 +25,7 @@
     },
     "notes": "Claimed average weight from Shimano product specification sheet.",
     "asOf": "2026-12-19",
-    "sourceUrl": "https://productinfo.shimano.com/en/product/SM-BBR60"
+    "sourceUrl": "https://productinfo.shimano.com/en/product/SM-BBR60",
+    "model": "SM-BBR60"
   }
 }

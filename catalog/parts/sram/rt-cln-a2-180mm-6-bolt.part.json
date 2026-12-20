@@ -24,6 +24,11 @@
     },
     "sourceUrl": "https://www.sram.com/en/sram/models/rt-cln-a2",
     "asOf": "2026-12-19",
-    "notes": "Weight omitted because not published by SRAM. Nominal 1.85mm thickness (1.55mm min wear) per SRAM disc brake documentation."
+    "notes": "Weight omitted because not published by SRAM. Nominal 1.85mm thickness (1.55mm min wear) per SRAM disc brake documentation.",
+    "model": "CenterLine",
+    "rotor": {
+      "diameterMm": 180,
+      "thicknessMm": 1.85
+    }
   }
 }

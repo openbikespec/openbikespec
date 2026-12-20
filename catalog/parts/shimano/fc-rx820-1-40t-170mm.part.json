@@ -14,6 +14,10 @@
       {
         "role": "crank_spindle",
         "spec": "HTII-24"
+      },
+      {
+        "role": "chain_profile",
+        "spec": "shimano_hg_plus_12"
       }
     ],
     "provenance": {
@@ -21,6 +25,14 @@
     },
     "notes": "Claimed weight for 40T variant from Shimano specifications (range 644-646g across arm lengths).",
     "asOf": "2026-12-19",
-    "sourceUrl": "https://productinfo.shimano.com/en/product/FC-RX820-1"
+    "sourceUrl": "https://productinfo.shimano.com/en/product/FC-RX820-1",
+    "model": "GRX FC-RX820-1",
+    "crankset": {
+      "armLengthMm": 170,
+      "chainrings": [
+        40
+      ],
+      "chainlineMm": 49.7
+    }
   }
 }

@@ -63,6 +63,7 @@
     },
     "sourceUrl": "https://www.sram.com/en/rockshox/models/fs-pike-ult-c2",
     "asOf": "2026-12-19",
-    "notes": "Axle-to-crown (532 mm) and max tire width (81 mm, 732 mm max diameter) from SRAM 2027 Front Suspension Specifications PDF. Weight set to null because SRAM publishes claimed weight (1887 g) only for the 29 in 44mm offset variant."
+    "notes": "Axle-to-crown (532 mm) and max tire width (81 mm, 732 mm max diameter) from SRAM 2027 Front Suspension Specifications PDF. Weight set to null because SRAM publishes claimed weight (1887 g) only for the 29 in 44mm offset variant.",
+    "model": "Pike Ultimate"
   }
 }

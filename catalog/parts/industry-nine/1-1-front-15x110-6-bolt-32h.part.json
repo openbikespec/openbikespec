@@ -2,8 +2,8 @@
   "specVersion": "openbikespec/v0.1",
   "kind": "part",
   "part": {
-    "id": "openbikespec.org/part/industry-nine/1-1-front-15x110-6-bolt",
-    "name": "Industry Nine 1/1 Front Hub (15x110 Boost, 6-Bolt)",
+    "id": "openbikespec.org/part/industry-nine/1-1-front-15x110-6-bolt-32h",
+    "name": "Industry Nine 1/1 Front Hub (15x110 Boost, 6-Bolt, 32H)",
     "type": "hub",
     "tags": [
       "mtb",
@@ -11,7 +11,7 @@
       "j-bend"
     ],
     "brand": "Industry Nine",
-    "specs": "15x110mm Boost front mountain hub, 6-bolt disc, J-bend flange, 28H or 32H, 58mm NDS / 46mm DS flange diameter",
+    "specs": "15x110mm Boost front mountain hub, 6-bolt disc, J-bend flange, 32H, 58mm NDS / 46mm DS flange diameter",
     "weightGrams": null,
     "interfaces": [
       {
@@ -22,10 +22,6 @@
       {
         "role": "rotor_mount",
         "spec": "6-bolt"
-      },
-      {
-        "role": "spoke_holes",
-        "spec": "28"
       },
       {
         "role": "spoke_holes",
@@ -40,6 +36,7 @@
     },
     "sourceUrl": "https://industrynine.com/products/industry-nine-1-1",
     "asOf": "2026-12-19",
-    "notes": "Weight omitted because not published by Industry Nine."
+    "notes": "Weight omitted because not published by Industry Nine.",
+    "model": "1/1 Front Hub"
   }
 }

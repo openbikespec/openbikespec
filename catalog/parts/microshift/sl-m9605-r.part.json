@@ -20,6 +20,13 @@
     },
     "sourceUrl": "https://www.microshift.com/models/sl-m9605-r/",
     "asOf": "2026-12-19",
-    "notes": "Compatible with microSHIFT ADVENT X and Sword rear derailleurs only."
+    "notes": "Compatible with microSHIFT ADVENT X and Sword rear derailleurs only.",
+    "model": "ADVENT X SL-M9605-R",
+    "interfaces": [
+      {
+        "role": "shift_actuation",
+        "spec": "microshift_advent_x"
+      }
+    ]
   }
 }

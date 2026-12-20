@@ -14,6 +14,10 @@
       {
         "role": "freehub",
         "spec": "XDR"
+      },
+      {
+        "role": "chain_profile",
+        "spec": "sram_flattop_road_12"
       }
     ],
     "provenance": {
@@ -21,6 +25,12 @@
     },
     "notes": "Claimed weight per SRAM specification.",
     "asOf": "2026-12-19",
-    "sourceUrl": "https://www.sram.com/en/sram/models/cs-xg-1251-d1"
+    "sourceUrl": "https://www.sram.com/en/sram/models/cs-xg-1251-d1",
+    "model": "XPLR XG-1251",
+    "cassette": {
+      "speeds": 12,
+      "minTeeth": 10,
+      "maxTeeth": 44
+    }
   }
 }

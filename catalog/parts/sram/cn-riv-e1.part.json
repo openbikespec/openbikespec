@@ -14,6 +14,13 @@
     },
     "notes": "E1 Flattop chain compatible with 12-speed AXS road/gravel. Weight omitted because not published on fetched SRAM page.",
     "asOf": "2026-12-19",
-    "sourceUrl": "https://www.sram.com/en/sram/models/cn-riv-e1"
+    "sourceUrl": "https://www.sram.com/en/sram/models/cn-riv-e1",
+    "model": "Rival Flattop Chain",
+    "interfaces": [
+      {
+        "role": "chain_profile",
+        "spec": "sram_flattop_road_12"
+      }
+    ]
   }
 }

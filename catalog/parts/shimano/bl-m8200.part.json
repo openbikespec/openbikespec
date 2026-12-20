@@ -20,6 +20,13 @@
     },
     "sourceUrl": "https://productinfo.shimano.com/en/product/BL-M8200",
     "asOf": "2026-12-19",
-    "notes": "Single-side lever; pair requires quantity 2. Claimed average weight from Shimano product specification sheet."
+    "notes": "Single-side lever; pair requires quantity 2. Claimed average weight from Shimano product specification sheet.",
+    "model": "Deore XT BL-M8200",
+    "interfaces": [
+      {
+        "role": "brake_actuation",
+        "spec": "hydraulic_mineral_shimano_lv"
+      }
+    ]
   }
 }

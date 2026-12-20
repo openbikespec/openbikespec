@@ -15,6 +15,13 @@
     },
     "notes": "Claimed average weight from Shimano product specification sheet.",
     "asOf": "2026-12-19",
-    "sourceUrl": "https://productinfo.shimano.com/en/product/BL-RX820-L"
+    "sourceUrl": "https://productinfo.shimano.com/en/product/BL-RX820-L",
+    "model": "GRX BL-RX820-L",
+    "interfaces": [
+      {
+        "role": "brake_actuation",
+        "spec": "hydraulic_mineral_shimano"
+      }
+    ]
   }
 }

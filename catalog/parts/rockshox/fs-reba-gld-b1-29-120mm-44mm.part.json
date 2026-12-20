@@ -62,6 +62,7 @@
     },
     "sourceUrl": "https://www.sram.com/en/rockshox/models/fs-reba-gld-b1",
     "asOf": "2026-12-19",
-    "notes": "Axle-to-crown (534 mm) and max tire width (81 mm, 758 mm max diameter) from SRAM 2027 Front Suspension Specifications PDF. Weight omitted because not published by SRAM/RockShox."
+    "notes": "Axle-to-crown (534 mm) and max tire width (81 mm, 758 mm max diameter) from SRAM 2027 Front Suspension Specifications PDF. Weight omitted because not published by SRAM/RockShox.",
+    "model": "Reba Gold"
   }
 }

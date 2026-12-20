@@ -15,6 +15,17 @@
     },
     "notes": "Claimed average weight from Shimano product specification sheet.",
     "asOf": "2026-12-19",
-    "sourceUrl": "https://productinfo.shimano.com/en/product/ST-RX820-R"
+    "sourceUrl": "https://productinfo.shimano.com/en/product/ST-RX820-R",
+    "model": "GRX ST-RX820-R",
+    "interfaces": [
+      {
+        "role": "brake_actuation",
+        "spec": "hydraulic_mineral_shimano"
+      },
+      {
+        "role": "shift_actuation",
+        "spec": "shimano_road_12_mech"
+      }
+    ]
   }
 }

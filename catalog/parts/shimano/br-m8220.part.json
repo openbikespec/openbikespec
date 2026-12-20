@@ -20,6 +20,10 @@
       {
         "role": "brake_mount",
         "spec": "post_mount"
+      },
+      {
+        "role": "brake_actuation",
+        "spec": "hydraulic_mineral_shimano_lv"
       }
     ],
     "provenance": {
@@ -27,6 +31,7 @@
     },
     "sourceUrl": "https://productinfo.shimano.com/en/product/BR-M8220",
     "asOf": "2026-12-19",
-    "notes": "Single caliper (front/rear); pair requires quantity 2. Claimed average weight 148 g caliper only (complete kit 310 g front / 330 g rear)."
+    "notes": "Single caliper (front/rear); pair requires quantity 2. Claimed average weight 148 g caliper only (complete kit 310 g front / 330 g rear).",
+    "model": "Deore XT BR-M8220"
   }
 }

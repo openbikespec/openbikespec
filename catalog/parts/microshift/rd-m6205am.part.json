@@ -20,6 +20,21 @@
     },
     "sourceUrl": "https://www.microshift.com/models/rd-m6205am/",
     "asOf": "2026-12-19",
-    "notes": "Compatible with microSHIFT ADVENT X and Sword shifters only."
+    "notes": "Compatible with microSHIFT ADVENT X and Sword shifters only.",
+    "model": "ADVENT X RD-M6205AM",
+    "interfaces": [
+      {
+        "role": "derailleur_hanger",
+        "spec": "standard"
+      },
+      {
+        "role": "shift_actuation",
+        "spec": "microshift_advent_x"
+      },
+      {
+        "role": "chain_profile",
+        "spec": "standard_10"
+      }
+    ]
   }
 }

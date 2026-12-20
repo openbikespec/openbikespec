@@ -20,6 +20,21 @@
     },
     "sourceUrl": "https://productinfo.shimano.com/en/product/RD-M8200-SGS",
     "asOf": "2026-12-19",
-    "notes": "Claimed average weight from Shimano product specification sheet."
+    "notes": "Claimed average weight from Shimano product specification sheet.",
+    "model": "Deore XT RD-M8200-SGS",
+    "interfaces": [
+      {
+        "role": "derailleur_hanger",
+        "spec": "standard"
+      },
+      {
+        "role": "shift_actuation",
+        "spec": "shimano_mtb_12_mech"
+      },
+      {
+        "role": "chain_profile",
+        "spec": "shimano_hg_plus_12"
+      }
+    ]
   }
 }

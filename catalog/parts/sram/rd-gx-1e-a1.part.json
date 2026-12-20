@@ -20,6 +20,21 @@
     },
     "sourceUrl": "https://www.sram.com/en/sram/models/rd-gx-1e-a1",
     "asOf": "2026-12-19",
-    "notes": "Mounts via standard derailleur hanger (compatible with UDH and conventional M10x1 hangers). Weight omitted because not published by SRAM."
+    "notes": "Mounts via standard derailleur hanger (compatible with UDH and conventional M10x1 hangers). Weight omitted because not published by SRAM.",
+    "model": "GX Eagle AXS RD",
+    "interfaces": [
+      {
+        "role": "derailleur_hanger",
+        "spec": "standard"
+      },
+      {
+        "role": "shift_actuation",
+        "spec": "sram_axs"
+      },
+      {
+        "role": "chain_profile",
+        "spec": "sram_eagle_12"
+      }
+    ]
   }
 }
