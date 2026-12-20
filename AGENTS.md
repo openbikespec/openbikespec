@@ -34,3 +34,14 @@ Apply these rules to `AGENTS.md` and all files in `docs/` (excluding historical 
 * **Keep core runtime-agnostic:** Files in `src/` outside `src/node/` and `src/cli/` must not import `node:*` modules. Strict-CSP environments require Ajv standalone compilation.
 * **Use canonical units:** Store `mm`, `deg`, `grams`, `ETRTO` bead seat diameter, `SHIS`, and `ISO 3166-1 alpha-2`.
 * **Verify every change:** Run `npm run check` and `node dist/src/cli/openbikespec.js validate --catalog` before finishing edits.
+
+## First-Principles Schema Gate
+
+Apply these gates to every proposed Layer 1 schema or `interfaces.json` change:
+
+* **Require multi-brand physics:** Model physical invariants that span brands. Do not model single-brand firmware quirks or 3D frame envelopes.
+* **Require published facts:** Add a field only when manufacturers publish that exact value on official specification sheets.
+* **Require live mating pairs:** Do not add a compatibility role or parameter until verified `Catalog` records exist on both sides.
+* **Keep interfaces positive:** Reserve `Interface` entries for real two-part mating joints. Do not add negative sentinel tokens such as `"none"`.
+* **Log single-instance gaps:** Record unconfirmed gaps under Active Catalog Evidence in `docs/GOVERNANCE.md` until a second independent hardware family confirms the pattern.
+* **Run clean-context red-team:** Spawn a fresh read-only subagent to test each proposed schema change against these gates before proposing a schema plan.
