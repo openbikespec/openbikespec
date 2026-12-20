@@ -852,4 +852,131 @@ describe('OpenBikeSpec registries, validator, and catalog hygiene', () => {
       validateCatalog(shockRoot).fileResults.flatMap((f) => f.errors).map((e) => e.code),
     ).toContain('CATALOG_STOCK_SHOCK_INTERFACE_MISMATCH');
   });
+
+  it('validates brake, derailleur, tire rim-width bounds, new roles, and cassette multi-freehubs', () => {
+    expect(INTERFACE_ROLES.has('control_clamp')).toBe(true);
+    expect(isCanonicalInterfaceSpec('control_clamp', '22.2')).toBe(true);
+    expect(isCanonicalInterfaceSpec('control_clamp', '23.8')).toBe(true);
+    expect(isCanonicalInterfaceSpec('control_clamp', '31.8')).toBe(false);
+    expect(INTERFACE_ROLES.has('front_derailleur_mount')).toBe(true);
+    expect(isCanonicalInterfaceSpec('front_derailleur_mount', 'braze_on')).toBe(true);
+    expect(isCanonicalInterfaceSpec('front_derailleur_mount', 'clamp_34.9')).toBe(true);
+    expect(isCanonicalInterfaceSpec('freehub', 'HG-L2')).toBe(true);
+    expect(isCanonicalInterfaceSpec('chain_profile', 'sram_flattop_road')).toBe(true);
+    expect(isCanonicalInterfaceSpec('chain_profile', 'sram_flattop_road_12')).toBe(false);
+
+    const badSpindleParam = validateDocument({
+      specVersion: SPEC_VERSION,
+      kind: 'part',
+      part: {
+        name: 'Bad Spindle Param Crank',
+        type: 'crankset',
+        interfaces: [
+          { role: 'crank_spindle', spec: 'DUB-28.99', params: { spindleWidth: 'road-wide' } },
+        ],
+      },
+    });
+    expect(badSpindleParam.valid).toBe(true);
+    expect(badSpindleParam.warnings.map((w) => w.code)).toContain('NON_CANONICAL_INTERFACE_PARAM');
+
+    const badSpindleCatalog = validateCatalogRecord(
+      {
+        specVersion: SPEC_VERSION,
+        kind: 'part',
+        part: {
+          id: 'openbikespec.org/part/test/bad-spindle',
+          name: 'Bad Spindle Crank',
+          brand: 'Test',
+          model: 'Bad Spindle',
+          type: 'crankset',
+          interfaces: [
+            { role: 'crank_spindle', spec: 'DUB-28.99', params: { spindleWidth: 'road-wide' } },
+          ],
+          sourceUrl: 'https://example.com/crank',
+          asOf: '2026-12-20',
+        },
+      },
+      'part',
+    );
+    expect(badSpindleCatalog.valid).toBe(true);
+    expect(badSpindleCatalog.warnings.map((w) => w.code)).toContain('NON_CANONICAL_INTERFACE_PARAM');
+
+    const goodSpindleParam = validateDocument({
+      specVersion: SPEC_VERSION,
+      kind: 'part',
+      part: {
+        name: 'Good Spindle Param Crank',
+        type: 'crankset',
+        interfaces: [
+          { role: 'crank_spindle', spec: 'DUB-28.99', params: { spindleWidth: 'road_wide' } },
+        ],
+      },
+    });
+    expect(goodSpindleParam.valid).toBe(true);
+    expect(goodSpindleParam.warnings).toEqual([]);
+
+    const badBrake = validateDocument({
+      specVersion: SPEC_VERSION,
+      kind: 'part',
+      part: {
+        name: 'Bad Brake',
+        type: 'brake',
+        brake: { pistons: 4, minRotorThicknessMm: 2.2, maxRotorThicknessMm: 1.8 },
+      },
+    });
+    expect(badBrake.valid).toBe(false);
+    expect(badBrake.errors.map((e) => e.code)).toContain('INVALID_BRAKE_DIMENSIONS');
+
+    const badDerailleurs = validateDocument({
+      specVersion: SPEC_VERSION,
+      kind: 'part',
+      part: {
+        name: 'Bad Front Derailleur',
+        type: 'front_derailleur',
+        frontDerailleur: { speeds: 12, minTopChainringTeeth: 50, maxChainringTeeth: 46 },
+        rearDerailleur: { speeds: 12, maxCogTeeth: 36, minLowCogTeeth: 40 },
+        brake: { pistons: 2 },
+      },
+    });
+    expect(badDerailleurs.valid).toBe(false);
+    expect(badDerailleurs.errors.map((e) => e.code)).toContain('INVALID_DERAILLEUR_DIMENSIONS');
+    expect(
+      badDerailleurs.warnings.filter((w) => w.code === 'PART_DIMENSION_TYPE_MISMATCH'),
+    ).toHaveLength(2);
+
+    const badTireRange = validateDocument({
+      specVersion: SPEC_VERSION,
+      kind: 'part',
+      part: {
+        name: 'Bad Rim Width Tire',
+        type: 'tire',
+        tire: { bsdMm: 622, widthMm: 63, recommendedRimWidthMm: { min: 35, max: 30 } },
+      },
+    });
+    expect(badTireRange.valid).toBe(false);
+    expect(badTireRange.errors.map((e) => e.code)).toContain('INVALID_NUMBER_RANGE');
+
+    const dualFreehubCassette = validateCatalogRecord(
+      {
+        specVersion: SPEC_VERSION,
+        kind: 'part',
+        part: {
+          id: 'openbikespec.org/part/test/dual-hg-cassette',
+          name: 'Dual HG Cassette',
+          brand: 'Test',
+          model: 'Dual HG',
+          type: 'cassette',
+          interfaces: [
+            { role: 'freehub', spec: 'HG-11' },
+            { role: 'freehub', spec: 'HG-L2' },
+          ],
+          sourceUrl: 'https://example.com/cassette',
+          asOf: '2026-12-20',
+        },
+      },
+      'part',
+    );
+    expect(dualFreehubCassette.valid).toBe(true);
+    expect(dualFreehubCassette.errors).toEqual([]);
+  });
 });

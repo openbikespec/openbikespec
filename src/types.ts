@@ -41,6 +41,7 @@ export interface Clearance {
 }
 
 export type DropperRouting = 'internal' | 'external' | 'wireless';
+export type WidthMeasuredAt = 'hoods' | 'drops' | 'ends';
 
 export interface Fork {
   offsetMm?: number;
@@ -52,12 +53,14 @@ export interface Fork {
 export interface StemDimensions {
   lengthMm?: number;
   angleDeg?: number;
+  reversible?: boolean;
   stackHeightMm?: number;
 }
 
 export interface HandlebarDimensions {
   barStyle?: string;
   widthMm?: number;
+  widthMeasuredAt?: WidthMeasuredAt;
   minTrimWidthMm?: number;
   riseMm?: number;
   backsweepDeg?: number;
@@ -65,12 +68,17 @@ export interface HandlebarDimensions {
   reachMm?: number;
   dropMm?: number;
   flareDeg?: number;
+  outsweepDeg?: number;
+  dropAngleDeg?: number;
 }
 
 export interface TireDimensions {
   bsdMm?: number;
   widthMm?: number;
   tubelessReady?: boolean;
+  hooklessCompatible?: boolean;
+  maxHooklessPressureBar?: number;
+  recommendedRimWidthMm?: NumberRange;
 }
 
 export interface CranksetDimensions {
@@ -101,6 +109,29 @@ export interface SeatpostDimensions {
 export interface RotorDimensions {
   diameterMm?: number;
   thicknessMm?: number;
+}
+
+export interface BrakeDimensions {
+  pistons?: number;
+  minRotorThicknessMm?: number;
+  maxRotorThicknessMm?: number;
+  recommendedRotorThicknessMm?: number;
+}
+
+export interface RearDerailleurDimensions {
+  speeds?: number;
+  maxCogTeeth?: number;
+  minLowCogTeeth?: number;
+  minCogTeeth?: number;
+  totalCapacityTeeth?: number;
+}
+
+export interface FrontDerailleurDimensions {
+  speeds?: number;
+  maxChainringTeeth?: number;
+  minTopChainringTeeth?: number;
+  maxCapacityTeeth?: number;
+  chainlineMm?: number;
 }
 
 export interface WheelTire {
@@ -281,6 +312,7 @@ export interface Part {
   quantity?: number;
   weightGrams?: number | null;
   weightSource?: WeightSource;
+  maxSystemWeightKg?: number;
   fork?: Fork;
   stem?: StemDimensions;
   handlebar?: HandlebarDimensions;
@@ -289,6 +321,9 @@ export interface Part {
   cassette?: CassetteDimensions;
   seatpost?: SeatpostDimensions;
   rotor?: RotorDimensions;
+  brake?: BrakeDimensions;
+  rearDerailleur?: RearDerailleurDimensions;
+  frontDerailleur?: FrontDerailleurDimensions;
   clearances?: Clearance[];
   mounts?: Mount[];
   interfaces?: Interface[];

@@ -1,0 +1,13 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "name": "Bad Derailleur Capacity",
+    "type": "rear_derailleur",
+    "rearDerailleur": {
+      "speeds": 12,
+      "minCogTeeth": 52,
+      "maxCogTeeth": 10
+    }
+  }
+}

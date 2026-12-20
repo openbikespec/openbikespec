@@ -115,6 +115,7 @@
       "properties": {
         "lengthMm": { "type": "number", "exclusiveMinimum": 0 },
         "angleDeg": { "type": "number", "minimum": -90, "maximum": 90 },
+        "reversible": { "type": "boolean" },
         "stackHeightMm": { "type": "number", "exclusiveMinimum": 0 }
       }
     },
@@ -124,13 +125,16 @@
       "properties": {
         "barStyle": { "type": "string", "minLength": 1 },
         "widthMm": { "type": "number", "exclusiveMinimum": 0 },
+        "widthMeasuredAt": { "type": "string", "enum": ["hoods", "drops", "ends"] },
         "minTrimWidthMm": { "type": "number", "exclusiveMinimum": 0 },
         "riseMm": { "type": "number" },
         "backsweepDeg": { "type": "number", "minimum": 0, "maximum": 90 },
         "upsweepDeg": { "type": "number", "minimum": 0, "maximum": 90 },
         "reachMm": { "type": "number", "minimum": 0 },
         "dropMm": { "type": "number", "minimum": 0 },
-        "flareDeg": { "type": "number", "minimum": 0, "maximum": 90 }
+        "flareDeg": { "type": "number", "minimum": 0, "maximum": 90 },
+        "outsweepDeg": { "type": "number", "minimum": 0, "maximum": 90 },
+        "dropAngleDeg": { "type": "number", "minimum": 0, "maximum": 90 }
       }
     },
     "TireDimensions": {
@@ -139,7 +143,10 @@
       "properties": {
         "bsdMm": { "type": "integer", "exclusiveMinimum": 0 },
         "widthMm": { "type": "number", "exclusiveMinimum": 0 },
-        "tubelessReady": { "type": "boolean" }
+        "tubelessReady": { "type": "boolean" },
+        "hooklessCompatible": { "type": "boolean" },
+        "maxHooklessPressureBar": { "type": "number", "exclusiveMinimum": 0 },
+        "recommendedRimWidthMm": { "$ref": "#/$defs/NumberRange" }
       }
     },
     "CranksetDimensions": {
@@ -193,6 +200,38 @@
       "properties": {
         "diameterMm": { "type": "number", "exclusiveMinimum": 0 },
         "thicknessMm": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "BrakeDimensions": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "pistons": { "type": "integer", "minimum": 1 },
+        "minRotorThicknessMm": { "type": "number", "exclusiveMinimum": 0 },
+        "maxRotorThicknessMm": { "type": "number", "exclusiveMinimum": 0 },
+        "recommendedRotorThicknessMm": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "RearDerailleurDimensions": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "speeds": { "type": "integer", "minimum": 1 },
+        "maxCogTeeth": { "type": "integer", "minimum": 1 },
+        "minLowCogTeeth": { "type": "integer", "minimum": 1 },
+        "minCogTeeth": { "type": "integer", "minimum": 1 },
+        "totalCapacityTeeth": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "FrontDerailleurDimensions": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "speeds": { "type": "integer", "minimum": 1 },
+        "maxChainringTeeth": { "type": "integer", "minimum": 1 },
+        "minTopChainringTeeth": { "type": "integer", "minimum": 1 },
+        "maxCapacityTeeth": { "type": "integer", "minimum": 1 },
+        "chainlineMm": { "type": "number", "exclusiveMinimum": 0 }
       }
     },
     "WheelTire": {
@@ -517,6 +556,7 @@
         "quantity": { "type": "integer", "minimum": 1 },
         "weightGrams": { "type": ["number", "null"], "minimum": 0 },
         "weightSource": { "type": "string", "enum": ["claimed", "measured"] },
+        "maxSystemWeightKg": { "type": "number", "exclusiveMinimum": 0 },
         "fork": { "$ref": "#/$defs/Fork" },
         "stem": { "$ref": "#/$defs/StemDimensions" },
         "handlebar": { "$ref": "#/$defs/HandlebarDimensions" },
@@ -525,6 +565,9 @@
         "cassette": { "$ref": "#/$defs/CassetteDimensions" },
         "seatpost": { "$ref": "#/$defs/SeatpostDimensions" },
         "rotor": { "$ref": "#/$defs/RotorDimensions" },
+        "brake": { "$ref": "#/$defs/BrakeDimensions" },
+        "rearDerailleur": { "$ref": "#/$defs/RearDerailleurDimensions" },
+        "frontDerailleur": { "$ref": "#/$defs/FrontDerailleurDimensions" },
         "clearances": {
           "type": "array",
           "items": { "$ref": "#/$defs/Clearance" }

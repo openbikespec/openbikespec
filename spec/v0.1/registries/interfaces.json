@@ -8,7 +8,13 @@
       "description": "Integer ETRTO bead seat diameter in millimeters.",
       "canonicalSpecs": ["622", "584", "559", "507", "406"],
       "exampleSpecs": ["622", "584", "559", "406"],
-      "optionalParams": ["internalWidthMm", "hookless"],
+      "optionalParams": [
+        "internalWidthMm",
+        "hookless",
+        "minTireWidthMm",
+        "maxTireWidthMm",
+        "maxTirePressureBar"
+      ],
       "standards": [
         { "name": "ISO 5775-1 / ISO 5775-2 (ETRTO)", "url": "https://www.etrto.org/" }
       ]
@@ -97,9 +103,10 @@
     {
       "role": "crank_spindle",
       "matingPair": "Bottom bracket <-> Crankset",
-      "description": "Crank spindle diameter and retention interface standard.",
+      "description": "Crank spindle diameter and retention interface standard. Use params.spindleWidth (road, road_wide, mtb, mtb_wide) when shell-width scoping applies.",
       "canonicalSpecs": ["HTII-24", "DUB-28.99", "30mm", "JIS-square"],
       "exampleSpecs": ["HTII-24", "DUB-28.99", "30mm", "JIS-square"],
+      "optionalParams": ["spindleWidth"],
       "standards": [
         { "name": "Shimano Hollowtech II" },
         { "name": "SRAM DUB" }
@@ -159,8 +166,8 @@
       "role": "freehub",
       "matingPair": "Rear hub <-> Cassette",
       "description": "Rear hub driver spline interface matching cassette lockring or threaded engagement.",
-      "canonicalSpecs": ["HG", "HG-11", "Micro Spline", "XD", "XDR", "N3W"],
-      "exampleSpecs": ["HG", "Micro Spline", "XD", "XDR", "N3W"],
+      "canonicalSpecs": ["HG", "HG-11", "HG-L2", "Micro Spline", "XD", "XDR", "N3W"],
+      "exampleSpecs": ["HG", "HG-11", "HG-L2", "Micro Spline", "XD", "XDR", "N3W"],
       "standards": [
         { "name": "Shimano HG / Micro Spline" },
         { "name": "SRAM XD / XDR" },
@@ -273,25 +280,53 @@
     {
       "role": "chain_profile",
       "matingPair": "Chain <-> Cassette / Chainring / Rear derailleur",
-      "description": "Chain width, roller geometry, and tooth profile standard across drivetrain wear parts.",
+      "description": "Chain width, roller geometry, and tooth profile standard across drivetrain wear parts. sram_flattop_road covers both 12-speed Road and 13-speed XPLR Road Flattop chains.",
       "canonicalSpecs": [
         "shimano_hg_plus_12",
         "sram_eagle_12",
         "sram_t_type_12",
-        "sram_flattop_road_12",
+        "sram_flattop_road",
         "standard_10"
       ],
       "exampleSpecs": [
         "shimano_hg_plus_12",
         "sram_eagle_12",
         "sram_t_type_12",
-        "sram_flattop_road_12",
+        "sram_flattop_road",
         "standard_10"
       ],
       "standards": [
         { "name": "Shimano 12-speed Hyperglide+" },
-        { "name": "SRAM Eagle 12-speed / Eagle Transmission T-Type / Road Flattop" },
+        { "name": "SRAM Eagle 12-speed / Eagle Transmission T-Type / Road Flattop (12/13-speed)" },
         { "name": "ISO 9633 10-speed bicycle chain" }
+      ]
+    },
+    {
+      "role": "control_clamp",
+      "matingPair": "Handlebar control zone <-> Shifter / Brake lever / Dropper lever",
+      "description": "Nominal handlebar grip or drop-tube outer diameter where controls clamp in millimeters.",
+      "canonicalSpecs": ["22.2", "23.8"],
+      "exampleSpecs": ["22.2", "23.8"],
+      "standards": [
+        { "name": "ISO 4210-5 flat-bar (22.2mm) and drop-bar (23.8mm) control clamp OD" }
+      ]
+    },
+    {
+      "role": "front_derailleur_mount",
+      "matingPair": "Frame seat tube <-> Front derailleur",
+      "description": "Front derailleur mounting interface standard on the seat tube.",
+      "canonicalSpecs": [
+        "braze_on",
+        "clamp_28.6",
+        "clamp_31.8",
+        "clamp_34.9",
+        "direct_mount_high",
+        "direct_mount_low",
+        "e_type"
+      ],
+      "exampleSpecs": ["braze_on", "clamp_31.8", "clamp_34.9"],
+      "standards": [
+        { "name": "Shimano / SRAM Braze-On, Band Clamp, and Direct Mount front derailleur standards" }
       ]
     }
   ]

@@ -149,6 +149,8 @@ function checkOutlierBound(
   }
 }
 
+const CANONICAL_SPINDLE_WIDTHS = new Set(['road', 'road_wide', 'mtb', 'mtb_wide']);
+
 function checkInterfaces(
   interfaces: unknown,
   basePath: string,
@@ -181,6 +183,22 @@ function checkInterfaces(
         message: `Non-canonical spec "${spec}" for interface role "${role}".`,
         code: 'NON_CANONICAL_INTERFACE_SPEC',
       });
+    }
+
+    if (
+      role === 'crank_spindle' &&
+      isRecord(entry.params) &&
+      entry.params.spindleWidth !== undefined
+    ) {
+      const spindleWidth = entry.params.spindleWidth;
+      if (typeof spindleWidth !== 'string' || !CANONICAL_SPINDLE_WIDTHS.has(spindleWidth)) {
+        warnings.push({
+          layer: 2,
+          path: `${basePath}/${index}/params/spindleWidth`,
+          message: `Non-canonical spindleWidth "${String(spindleWidth)}" for crank_spindle (expected road, road_wide, mtb, or mtb_wide).`,
+          code: 'NON_CANONICAL_INTERFACE_PARAM',
+        });
+      }
     }
   });
 }
@@ -586,25 +604,29 @@ function validatePartEntity(
       code: 'NON_FORK_PART_GEOMETRY',
     });
   }
-  for (const dimKey of [
-    'stem',
-    'handlebar',
-    'tire',
-    'crankset',
-    'cassette',
-    'seatpost',
-    'rotor',
-  ] as const) {
+  const dimTypeMap: ReadonlyArray<{ key: string; allowedTypes: readonly string[] }> = [
+    { key: 'stem', allowedTypes: ['stem'] },
+    { key: 'handlebar', allowedTypes: ['handlebar'] },
+    { key: 'tire', allowedTypes: ['tire'] },
+    { key: 'crankset', allowedTypes: ['crankset'] },
+    { key: 'cassette', allowedTypes: ['cassette'] },
+    { key: 'seatpost', allowedTypes: ['seatpost'] },
+    { key: 'rotor', allowedTypes: ['rotor'] },
+    { key: 'brake', allowedTypes: ['brake', 'brake_caliper'] },
+    { key: 'rearDerailleur', allowedTypes: ['rear_derailleur'] },
+    { key: 'frontDerailleur', allowedTypes: ['front_derailleur'] },
+  ];
+  for (const { key, allowedTypes } of dimTypeMap) {
     if (
-      part[dimKey] !== undefined &&
+      part[key] !== undefined &&
       typeof part.type === 'string' &&
       part.type.length > 0 &&
-      part.type !== dimKey
+      !allowedTypes.includes(part.type)
     ) {
       warnings.push({
         layer: 2,
-        path: `${basePath}/${dimKey}`,
-        message: `Part type "${part.type}" should only include "${dimKey}" dimensions on type "${dimKey}".`,
+        path: `${basePath}/${key}`,
+        message: `Part type "${part.type}" should only include "${key}" dimensions on type ${allowedTypes.map((t) => `"${t}"`).join(' or ')}.`,
         code: 'PART_DIMENSION_TYPE_MISMATCH',
       });
     }
@@ -625,19 +647,79 @@ function validatePartEntity(
       });
     }
   }
-  if (isRecord(part.tire) && typeof part.tire.bsdMm === 'number' && Array.isArray(part.interfaces)) {
-    const bsdEntries = part.interfaces.filter(
-      (entry): entry is Record<string, unknown> => isRecord(entry) && entry.role === 'wheel_bsd',
-    );
+  if (isRecord(part.tire)) {
+    checkRange(part.tire.recommendedRimWidthMm, `${basePath}/tire/recommendedRimWidthMm`, errors);
+    if (typeof part.tire.bsdMm === 'number' && Array.isArray(part.interfaces)) {
+      const bsdEntries = part.interfaces.filter(
+        (entry): entry is Record<string, unknown> => isRecord(entry) && entry.role === 'wheel_bsd',
+      );
+      if (
+        bsdEntries.length > 0 &&
+        !bsdEntries.some((entry) => entry.spec === String(part.tire && (part.tire as Record<string, unknown>).bsdMm))
+      ) {
+        errors.push({
+          layer: 2,
+          path: `${basePath}/tire/bsdMm`,
+          message: `tire.bsdMm (${part.tire.bsdMm}) must match a wheel_bsd interface spec on the same part.`,
+          code: 'INVALID_TIRE_BSD',
+        });
+      }
+    }
+  }
+  if (isRecord(part.brake)) {
+    const { minRotorThicknessMm, maxRotorThicknessMm } = part.brake;
     if (
-      bsdEntries.length > 0 &&
-      !bsdEntries.some((entry) => entry.spec === String(part.tire && (part.tire as Record<string, unknown>).bsdMm))
+      typeof minRotorThicknessMm === 'number' &&
+      typeof maxRotorThicknessMm === 'number' &&
+      minRotorThicknessMm > maxRotorThicknessMm
     ) {
       errors.push({
         layer: 2,
-        path: `${basePath}/tire/bsdMm`,
-        message: `tire.bsdMm (${part.tire.bsdMm}) must match a wheel_bsd interface spec on the same part.`,
-        code: 'INVALID_TIRE_BSD',
+        path: `${basePath}/brake`,
+        message: `brake.minRotorThicknessMm (${minRotorThicknessMm}) must be <= brake.maxRotorThicknessMm (${maxRotorThicknessMm}).`,
+        code: 'INVALID_BRAKE_DIMENSIONS',
+      });
+    }
+  }
+  if (isRecord(part.rearDerailleur)) {
+    const { minCogTeeth, minLowCogTeeth, maxCogTeeth } = part.rearDerailleur;
+    if (
+      typeof minCogTeeth === 'number' &&
+      typeof maxCogTeeth === 'number' &&
+      minCogTeeth > maxCogTeeth
+    ) {
+      errors.push({
+        layer: 2,
+        path: `${basePath}/rearDerailleur`,
+        message: `rearDerailleur.minCogTeeth (${minCogTeeth}) must be <= rearDerailleur.maxCogTeeth (${maxCogTeeth}).`,
+        code: 'INVALID_DERAILLEUR_DIMENSIONS',
+      });
+    }
+    if (
+      typeof minLowCogTeeth === 'number' &&
+      typeof maxCogTeeth === 'number' &&
+      minLowCogTeeth > maxCogTeeth
+    ) {
+      errors.push({
+        layer: 2,
+        path: `${basePath}/rearDerailleur`,
+        message: `rearDerailleur.minLowCogTeeth (${minLowCogTeeth}) must be <= rearDerailleur.maxCogTeeth (${maxCogTeeth}).`,
+        code: 'INVALID_DERAILLEUR_DIMENSIONS',
+      });
+    }
+  }
+  if (isRecord(part.frontDerailleur)) {
+    const { minTopChainringTeeth, maxChainringTeeth } = part.frontDerailleur;
+    if (
+      typeof minTopChainringTeeth === 'number' &&
+      typeof maxChainringTeeth === 'number' &&
+      minTopChainringTeeth > maxChainringTeeth
+    ) {
+      errors.push({
+        layer: 2,
+        path: `${basePath}/frontDerailleur`,
+        message: `frontDerailleur.minTopChainringTeeth (${minTopChainringTeeth}) must be <= frontDerailleur.maxChainringTeeth (${maxChainringTeeth}).`,
+        code: 'INVALID_DERAILLEUR_DIMENSIONS',
       });
     }
   }
@@ -953,7 +1035,10 @@ export function validateCatalogHygiene(
       });
     }
     if (Array.isArray(entity.interfaces)) {
-      const exclusiveRoles = new Set(['freehub', 'spoke_holes', 'rotor_mount']);
+      const exclusiveRoles =
+        entity.type === 'cassette'
+          ? new Set(['spoke_holes', 'rotor_mount'])
+          : new Set(['freehub', 'spoke_holes', 'rotor_mount']);
       const specsByRolePos = new Map<string, Set<string>>();
       entity.interfaces.forEach((iface) => {
         if (!isRecord(iface) || typeof iface.role !== 'string' || typeof iface.spec !== 'string') {
