@@ -1049,4 +1049,144 @@ describe('interface matching and bundle compatibility', () => {
     );
     expect(stemWithFork.warnings).toEqual([]);
   });
+
+  it('enforces withFrontDerailleurMm, Frame.drivetrain limits, and BBright-79 / T47A-79 shells', () => {
+    const gravelFrame = {
+      interfaces: [
+        { role: 'bottom_bracket', spec: 'BSA-68' },
+        { role: 'front_derailleur_mount', spec: 'braze_on' },
+      ],
+      clearances: [
+        { bsdMm: 622, position: 'rear' as const, maxTireWidthMm: 50, withFrontDerailleurMm: 45 },
+      ],
+      drivetrain: {
+        frontDerailleurCompatible: true,
+        maxChainring1xTeeth: 46,
+        maxChainring2xTeeth: 52,
+      },
+    };
+    const gravelFork = {
+      interfaces: [{ role: 'steerer', spec: '28.6_threadless' }],
+      clearances: [{ bsdMm: 622, position: 'front' as const, maxTireWidthMm: 50 }],
+    };
+    const tire48 = {
+      name: '700x48 Tire',
+      type: 'tire',
+      tire: { bsdMm: 622, widthMm: 48 },
+      interfaces: [{ role: 'wheel_bsd', spec: '622' }],
+    };
+    const tire48Rear = {
+      name: '700x48 Rear Tire',
+      type: 'tire',
+      tire: { bsdMm: 622, widthMm: 48 },
+      interfaces: [{ role: 'wheel_bsd', position: 'rear' as const, spec: '622' }],
+    };
+    const fd = {
+      name: 'GRX FD',
+      type: 'front_derailleur',
+      interfaces: [{ role: 'front_derailleur_mount', spec: 'braze_on' }],
+    };
+
+    const oneX48 = evaluateBuildCompatibility([tire48], { frame: gravelFrame, stockFork: gravelFork });
+    expect(oneX48.status).toBe('compatible');
+    expect(oneX48.mismatches).toEqual([]);
+    expect(oneX48.warnings).toEqual([]);
+
+    const twoX48Unpositioned = evaluateBuildCompatibility([tire48, fd], {
+      frame: gravelFrame,
+      stockFork: gravelFork,
+    });
+    expect(twoX48Unpositioned.status).toBe('compatible');
+    expect(twoX48Unpositioned.warnings.map((w) => w.code)).toEqual(['TIRE_POSITION_CLEARANCE']);
+    expect(twoX48Unpositioned.warnings[0].message).toContain('front derailleur');
+
+    const twoX48Rear = evaluateBuildCompatibility([tire48Rear, fd], {
+      frame: gravelFrame,
+      stockFork: gravelFork,
+    });
+    expect(twoX48Rear.status).toBe('mismatch');
+    expect(twoX48Rear.mismatches.map((m) => m.comparison.key)).toEqual([
+      'tire_clearance::front_derailleur',
+    ]);
+
+    const mtb1xFrame = {
+      interfaces: [{ role: 'bottom_bracket', spec: 'BSA-73' }],
+      drivetrain: {
+        frontDerailleurCompatible: false,
+        maxChainring1xTeeth: 36,
+      },
+    };
+    const crank34 = {
+      name: '34T Crank',
+      type: 'crankset',
+      crankset: { chainrings: [34] },
+      interfaces: [{ role: 'crank_spindle', spec: 'DUB-28.99', params: { spindleWidth: 'mtb' } }],
+    };
+    const crank38 = {
+      name: '38T Crank',
+      type: 'crankset',
+      crankset: { chainrings: [38] },
+      interfaces: [{ role: 'crank_spindle', spec: 'DUB-28.99', params: { spindleWidth: 'mtb' } }],
+    };
+    const crank2x = {
+      name: '48-31T Crank',
+      type: 'crankset',
+      crankset: { chainrings: [48, 31] },
+      interfaces: [{ role: 'crank_spindle', spec: 'DUB-28.99', params: { spindleWidth: 'mtb' } }],
+    };
+    expect(evaluateBuildCompatibility([crank34], { frame: mtb1xFrame }).status).toBe('compatible');
+    expect(
+      evaluateBuildCompatibility([crank38], { frame: mtb1xFrame }).mismatches.map(
+        (m) => m.comparison.key,
+      ),
+    ).toEqual(['drivetrain::frame_chainring_clearance']);
+    expect(
+      evaluateBuildCompatibility([crank2x], { frame: mtb1xFrame }).mismatches.map(
+        (m) => m.comparison.key,
+      ),
+    ).toEqual(['drivetrain::front_derailleur']);
+    expect(
+      evaluateBuildCompatibility([fd], { frame: mtb1xFrame }).mismatches.map(
+        (m) => m.comparison.key,
+      ),
+    ).toEqual(['drivetrain::front_derailleur']);
+
+    const crank2xTooBig = {
+      name: '53-39T Crank',
+      type: 'crankset',
+      crankset: { chainrings: [53, 39] },
+      interfaces: [{ role: 'crank_spindle', spec: 'DUB-28.99', params: { spindleWidth: 'road' } }],
+    };
+    expect(
+      evaluateBuildCompatibility([crank2xTooBig], { frame: gravelFrame }).mismatches.map(
+        (m) => m.comparison.key,
+      ),
+    ).toEqual(['drivetrain::frame_chainring_clearance']);
+
+    const roadCrank = {
+      name: 'Road DUB Crank',
+      type: 'crankset',
+      interfaces: [{ role: 'crank_spindle', spec: 'DUB-28.99', params: { spindleWidth: 'road' } }],
+    };
+    const roadWideCrank = {
+      name: 'Road Wide DUB Crank',
+      type: 'crankset',
+      interfaces: [
+        { role: 'crank_spindle', spec: 'DUB-28.99', params: { spindleWidth: 'road_wide' } },
+      ],
+    };
+    const mtbCrank = {
+      name: 'MTB DUB Crank',
+      type: 'crankset',
+      interfaces: [{ role: 'crank_spindle', spec: 'DUB-28.99', params: { spindleWidth: 'mtb' } }],
+    };
+    for (const shell of ['BBright-79', 'T47A-79']) {
+      const target = { frame: { interfaces: [{ role: 'bottom_bracket', spec: shell }] } };
+      expect(evaluateBuildCompatibility([roadCrank], target).status).toBe('compatible');
+      expect(evaluateBuildCompatibility([roadWideCrank], target).status).toBe('compatible');
+      expect(
+        evaluateBuildCompatibility([mtbCrank], target).mismatches.map((m) => m.comparison.key),
+      ).toEqual(['crank_spindle::shell_width']);
+    }
+  });
 });

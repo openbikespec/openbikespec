@@ -3,6 +3,7 @@ import type {
   CassetteDimensions,
   Clearance,
   CranksetDimensions,
+  FrameDrivetrainLimits,
   FrontDerailleurDimensions,
   Interface,
   RearDerailleurDimensions,
@@ -445,6 +446,7 @@ export interface BikeCompatibilityTarget {
   frame?: {
     interfaces?: readonly Interface[];
     clearances?: readonly Clearance[];
+    drivetrain?: FrameDrivetrainLimits;
   };
   stockFork?: {
     interfaces?: readonly Interface[];
@@ -546,11 +548,19 @@ const ROAD_68_SHELLS = new Set([
   'T47-68',
   'T47-85.5',
   'T47-86.5',
+  'T47A-79',
   'PF41-86.5',
   'PF30-68',
   'BB30-68',
+  'BBright-79',
 ]);
-const ROAD_ONLY_INTERNAL_SHELLS = new Set(['PF41-86.5', 'T47-85.5', 'T47-86.5']);
+const ROAD_ONLY_INTERNAL_SHELLS = new Set([
+  'PF41-86.5',
+  'T47-85.5',
+  'T47-86.5',
+  'T47A-79',
+  'BBright-79',
+]);
 
 function checkCranksetShellWidth(
   part: CompatibilityPart,
@@ -695,9 +705,92 @@ const FORK_OWNED_FRONT_ROLES: ReadonlySet<string> = new Set([
   'wheel_bsd',
 ]);
 
+function checkFrameDrivetrain(
+  part: CompatibilityPart,
+  drivetrain: FrameDrivetrainLimits | undefined,
+  mismatches: BundleCompatibilityResult['mismatches'],
+): boolean {
+  if (!drivetrain) {
+    return false;
+  }
+  if (part.type === 'front_derailleur') {
+    if (drivetrain.frontDerailleurCompatible === false) {
+      mismatches.push({
+        partName: part.name,
+        comparison: {
+          key: 'drivetrain::front_derailleur',
+          role: 'drivetrain',
+          specsA: ['front_derailleur'],
+          specsB: ['1x_only'],
+          status: 'mismatch',
+          reason: 'Frame does not support a front derailleur (1x only).',
+        },
+      });
+      return true;
+    }
+    return false;
+  }
+  if (part.type !== 'crankset') {
+    return false;
+  }
+  const chainrings = part.crankset?.chainrings;
+  if (!chainrings || chainrings.length === 0) {
+    return false;
+  }
+  let checked = false;
+  if (chainrings.length >= 2 && drivetrain.frontDerailleurCompatible === false) {
+    checked = true;
+    mismatches.push({
+      partName: part.name,
+      comparison: {
+        key: 'drivetrain::front_derailleur',
+        role: 'drivetrain',
+        specsA: [`${chainrings.join('-')}T`],
+        specsB: ['1x_only'],
+        status: 'mismatch',
+        reason: 'Multi-ring crankset is incompatible with 1x-only frame.',
+      },
+    });
+  } else if (chainrings.length === 1 && typeof drivetrain.maxChainring1xTeeth === 'number') {
+    checked = true;
+    const ring = chainrings[0];
+    if (ring > drivetrain.maxChainring1xTeeth) {
+      mismatches.push({
+        partName: part.name,
+        comparison: {
+          key: 'drivetrain::frame_chainring_clearance',
+          role: 'drivetrain',
+          specsA: [`${ring}T`],
+          specsB: [`max 1x ${drivetrain.maxChainring1xTeeth}T`],
+          status: 'mismatch',
+          reason: `1x chainring (${ring}T) exceeds frame max 1x chainring (${drivetrain.maxChainring1xTeeth}T).`,
+        },
+      });
+    }
+  } else if (chainrings.length >= 2 && typeof drivetrain.maxChainring2xTeeth === 'number') {
+    checked = true;
+    const maxRing = Math.max(...chainrings);
+    if (maxRing > drivetrain.maxChainring2xTeeth) {
+      mismatches.push({
+        partName: part.name,
+        comparison: {
+          key: 'drivetrain::frame_chainring_clearance',
+          role: 'drivetrain',
+          specsA: [`${maxRing}T`],
+          specsB: [`max 2x ${drivetrain.maxChainring2xTeeth}T`],
+          status: 'mismatch',
+          reason: `Large chainring (${maxRing}T) exceeds frame max 2x chainring (${drivetrain.maxChainring2xTeeth}T).`,
+        },
+      });
+    }
+  }
+  return checked;
+}
+
 function checkWheelEnvelope(
   part: CompatibilityPart,
   activeClearances: readonly Clearance[],
+  hasFrontDerailleur: boolean,
   mismatches: BundleCompatibilityResult['mismatches'],
   warnings: CompatibilityWarning[],
 ): boolean {
@@ -756,7 +849,7 @@ function checkWheelEnvelope(
 
     const outcomes: Array<{
       position: 'front' | 'rear';
-      status: 'pass' | 'width_mismatch' | 'bsd_mismatch' | 'undeclared_smaller';
+      status: 'pass' | 'width_mismatch' | 'fd_width_mismatch' | 'bsd_mismatch' | 'undeclared_smaller';
       posClearances: Clearance[];
       maxBsd: number;
       maxWidthMm?: number;
@@ -770,13 +863,28 @@ function checkWheelEnvelope(
       const exact = posClearances.filter((c) => c.bsdMm === entry.bsdMm);
       if (exact.length > 0) {
         if (typeof tireWidthMm === 'number') {
-          const maxWidthMm = Math.max(...exact.map((c) => c.maxTireWidthMm));
+          const maxRawWidthMm = Math.max(...exact.map((c) => c.maxTireWidthMm));
+          const maxEffectiveWidthMm = Math.max(
+            ...exact.map((c) =>
+              pos === 'rear' &&
+              hasFrontDerailleur &&
+              typeof c.withFrontDerailleurMm === 'number'
+                ? c.withFrontDerailleurMm
+                : c.maxTireWidthMm,
+            ),
+          );
+          const fdLimited = maxEffectiveWidthMm < maxRawWidthMm && tireWidthMm <= maxRawWidthMm;
           outcomes.push({
             position: pos,
-            status: tireWidthMm <= maxWidthMm ? 'pass' : 'width_mismatch',
+            status:
+              tireWidthMm <= maxEffectiveWidthMm
+                ? 'pass'
+                : fdLimited
+                  ? 'fd_width_mismatch'
+                  : 'width_mismatch',
             posClearances,
             maxBsd,
-            maxWidthMm,
+            maxWidthMm: maxEffectiveWidthMm,
             declaredBsds,
           });
         } else {
@@ -822,17 +930,24 @@ function checkWheelEnvelope(
             reason: `Wheel size (${entry.bsdMm}mm BSD) exceeds ${outcome.position} clearance (${outcome.maxBsd}mm BSD max).`,
           },
         });
-      } else if (outcome.status === 'width_mismatch') {
+      } else if (outcome.status === 'width_mismatch' || outcome.status === 'fd_width_mismatch') {
+        const isFd = outcome.status === 'fd_width_mismatch';
         mismatches.push({
           partName: part.name,
           comparison: {
-            key: 'tire_clearance',
+            key: isFd ? 'tire_clearance::front_derailleur' : 'tire_clearance',
             role: 'tire_clearance',
             position: outcome.position,
             specsA: [`${tireWidthMm}mm`],
-            specsB: [`${outcome.position} max ${outcome.maxWidthMm}mm`],
+            specsB: [
+              isFd
+                ? `${outcome.position} max ${outcome.maxWidthMm}mm with front derailleur`
+                : `${outcome.position} max ${outcome.maxWidthMm}mm`,
+            ],
             status: 'mismatch',
-            reason: `Tire width (${tireWidthMm}mm) exceeds clearance (${outcome.position} max ${outcome.maxWidthMm}mm).`,
+            reason: isFd
+              ? `Tire width (${tireWidthMm}mm) exceeds ${outcome.position} clearance with front derailleur (${outcome.maxWidthMm}mm max).`
+              : `Tire width (${tireWidthMm}mm) exceeds clearance (${outcome.position} max ${outcome.maxWidthMm}mm).`,
           },
         });
       } else if (outcome.status === 'undeclared_smaller') {
@@ -846,7 +961,11 @@ function checkWheelEnvelope(
     }
 
     const bsdRejected = outcomes.filter((o) => o.status === 'bsd_mismatch');
-    const widthRejected = outcomes.filter((o) => o.status === 'width_mismatch');
+    const widthRejected = outcomes.filter(
+      (o) => o.status === 'width_mismatch' || o.status === 'fd_width_mismatch',
+    );
+    const fdOnlyRejected =
+      widthRejected.length > 0 && widthRejected.every((o) => o.status === 'fd_width_mismatch');
     const passed = outcomes.filter((o) => o.status === 'pass');
     const smaller = outcomes.filter((o) => o.status === 'undeclared_smaller');
 
@@ -865,23 +984,33 @@ function checkWheelEnvelope(
       });
     } else if (bsdRejected.length + widthRejected.length === outcomes.length && widthRejected.length > 0) {
       const limits = [
-        ...widthRejected.map((o) => `${o.position} max ${o.maxWidthMm}mm`),
+        ...widthRejected.map((o) =>
+          o.status === 'fd_width_mismatch'
+            ? `${o.position} max ${o.maxWidthMm}mm with front derailleur`
+            : `${o.position} max ${o.maxWidthMm}mm`,
+        ),
         ...bsdRejected.map((o) => `${o.position} max ${o.maxBsd}mm BSD`),
       ];
       mismatches.push({
         partName: part.name,
         comparison: {
-          key: 'tire_clearance',
+          key: fdOnlyRejected ? 'tire_clearance::front_derailleur' : 'tire_clearance',
           role: 'tire_clearance',
           specsA: [`${tireWidthMm}mm`],
           specsB: limits,
           status: 'mismatch',
-          reason: `Tire width (${tireWidthMm}mm) exceeds clearance (${limits.join(', ')}).`,
+          reason: fdOnlyRejected
+            ? `Tire width (${tireWidthMm}mm) exceeds clearance with front derailleur (${limits.join(', ')}).`
+            : `Tire width (${tireWidthMm}mm) exceeds clearance (${limits.join(', ')}).`,
         },
       });
     } else if (passed.length > 0 && (widthRejected.length > 0 || bsdRejected.length > 0)) {
       const limits = [
-        ...widthRejected.map((o) => `${o.position} max ${o.maxWidthMm}mm`),
+        ...widthRejected.map((o) =>
+          o.status === 'fd_width_mismatch'
+            ? `${o.position} max ${o.maxWidthMm}mm with front derailleur`
+            : `${o.position} max ${o.maxWidthMm}mm`,
+        ),
         ...bsdRejected.map((o) => `${o.position} max ${o.maxBsd}mm BSD`),
       ];
       warnings.push({
@@ -1427,6 +1556,9 @@ export function evaluateBundleCompatibility(
       ]
     : [];
 
+  const hasFrontDerailleur = bundleParts.some((part) => part.type === 'front_derailleur');
+  const frameDrivetrain = bikeTarget?.frame?.drivetrain;
+
   for (let i = 0; i < bundleParts.length; i += 1) {
     const part = bundleParts[i];
     const partTarget = bikeTarget && part.type === 'fork' ? frameInterfaces : nonForkTarget;
@@ -1441,7 +1573,10 @@ export function evaluateBundleCompatibility(
     if (checkRotorLimit(part, nonForkTarget, mismatches, warnings)) {
       checkedFlags[i] = true;
     }
-    if (bikeTarget && checkWheelEnvelope(part, activeClearances, mismatches, warnings)) {
+    if (
+      bikeTarget &&
+      checkWheelEnvelope(part, activeClearances, hasFrontDerailleur, mismatches, warnings)
+    ) {
       checkedFlags[i] = true;
     }
     if (bikeTarget?.frame && !hasActiveFork) {
@@ -1451,6 +1586,9 @@ export function evaluateBundleCompatibility(
       checkedFlags[i] = true;
     }
     if (checkCranksetShellWidth(part, frameInterfaces, mismatches)) {
+      checkedFlags[i] = true;
+    }
+    if (checkFrameDrivetrain(part, frameDrivetrain, mismatches)) {
       checkedFlags[i] = true;
     }
   }
