@@ -18,7 +18,7 @@
       "titanium",
       "29er"
     ],
-    "barStyle": "flat",
+    "barStyle": "flat-bar",
     "weightGrams": null,
     "riderHeightMm": {
       "min": 1829,
@@ -133,6 +133,10 @@
       {
         "role": "derailleur_hanger",
         "spec": "UDH"
+      },
+      {
+        "role": "derailleur_hanger",
+        "spec": "standard"
       }
     ],
     "provenance": {

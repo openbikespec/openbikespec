@@ -115,6 +115,10 @@
           "nativeRotorMm": 140,
           "maxRotorMm": 160
         }
+      },
+      {
+        "role": "derailleur_hanger",
+        "spec": "standard"
       }
     ],
     "provenance": {
@@ -122,6 +126,7 @@
     },
     "notes": "4130 Chromoly frame; stock fork referenced via stockForkId. 44mm head tube accepts EC44/30 (straight) or EC44/40 (tapered) lower cup. Max 650b tire width converted from 2.35 in (59.7 mm). Stainless Teal frameset SKU FM2630.",
     "sourceUrl": "https://surlybikes.com/products/midnight-special-frameset-stainless-teal",
-    "asOf": "2026-12-19"
+    "asOf": "2026-12-19",
+    "barStyle": "drop-bar"
   }
 }

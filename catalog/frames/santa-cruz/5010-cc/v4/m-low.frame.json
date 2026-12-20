@@ -19,7 +19,7 @@
       "27.5",
       "flip-chip"
     ],
-    "barStyle": "flat",
+    "barStyle": "flat-bar",
     "weightGrams": null,
     "clearances": [
       {
@@ -77,6 +77,10 @@
         "spec": "UDH"
       },
       {
+        "role": "derailleur_hanger",
+        "spec": "standard"
+      },
+      {
         "role": "rear_shock",
         "spec": "210x50",
         "params": {
@@ -112,6 +116,7 @@
       "fork": {
         "travelMm": 140
       }
-    }
+    },
+    "stockShockId": "openbikespec.org/part/rockshox/rs-sdlx-ult-b2-210x50"
   }
 }
