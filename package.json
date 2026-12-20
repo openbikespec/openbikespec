@@ -1,6 +1,6 @@
 {
   "name": "openbikespec",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "type": "module",
   "description": "OpenBikeSpec v0.1 JSON schemas, registries, TypeScript validator, and CLI.",
   "license": "MIT",

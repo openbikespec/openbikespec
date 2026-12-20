@@ -4,6 +4,18 @@ All notable changes to the `openbikespec` package are documented in this file.
 
 This package follows Semantic Versioning while pre-1.0. The JSON wire format `specVersion` remains `"openbikespec/v0.1"`.
 
+## [0.3.0] - 2026-12-20
+
+### Added
+
+* **FD rear clearance and frame drivetrain limits:** `Clearance.withFrontDerailleurMm` and `Frame.drivetrain` (`frontDerailleurCompatible`, `maxChainring1xTeeth`, `maxChainring2xTeeth`) let Layer 2 and Layer 3 catch 2x tire rub, 1x-only FD conflicts, and oversized chainrings without relying on notes.
+* **New registry tokens:** Added `BBright-79`, `T47A-79` (with road/road_wide shell-width sets), and `shimano_di2_12`.
+* **Strict Layer 2 interface checks:** Enforces `positions`, `optionalParams`, `paramTypes`, and uniqueness directly from `interfaces.json` (`INVALID_INTERFACE_POSITION`, `UNKNOWN_INTERFACE_PARAM`, `NON_CANONICAL_INTERFACE_PARAM`, `DUPLICATE_INTERFACE`).
+* **Deterministic catalog gates:** `validate --catalog` now requires core mating interface roles per `Part.type`, internal bundle compatibility, valid `supersedes` targets, and cross-model `(brand, sku)` uniqueness while leaving unpublished secondary dimensions non-blocking.
+* **`openbikespec audit` CLI:** Zero-regex diagnostic report covering missing secondary dimensions, field coverage, sibling-family drift, geometry trig sanity, and zero-interface parts.
+* **First-Principles Schema Gate & `catalog-import` skill:** Codifies multi-brand anti-overfitting gates in `AGENTS.md` and a clean-context 2-pass adversarial reviewer workflow in `.agents/skills/catalog-import/SKILL.md`.
+* **Catalog expansion (23 frames, 206 parts, 16 bundles):** Added Santa Cruz Stigmata CC v4 and Tallboy CC v5, 2020 Cervélo Áspero MK1 and Caledonia gen2, Cane Creek 40 headsets, seatposts, pedals, FOX 32 TC and FOX/RockShox rear shocks, Shimano 105 R7100/Di2 and GRX Di2 RX825, road wheelsets, SRAM Apex XPLR AXS, and hookless/FD-mount backfills.
+
 ## [0.2.0] - 2026-12-20
 
 ### Breaking (Pre-1.0)
