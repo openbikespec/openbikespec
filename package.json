@@ -1,6 +1,6 @@
 {
   "name": "openbikespec",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "type": "module",
   "description": "OpenBikeSpec v0.1 JSON schemas, registries, TypeScript validator, and CLI.",
   "license": "MIT",
@@ -37,6 +37,7 @@
     "dist/spec",
     "spec",
     "README.md",
+    "CHANGELOG.md",
     "LICENSE"
   ],
   "dependencies": {
