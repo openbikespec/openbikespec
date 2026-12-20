@@ -62,6 +62,7 @@ The registry in [interfaces.json](../spec/v0.1/registries/interfaces.json) defin
 * **Split headset cups:** Record upper and lower headset specs separately with `position: "upper"` and `position: "lower"`.
 * **Encode steerer attachment:** Use `28.6_threadless` or `22.2_quill` instead of bare fractional sizes.
 * **List all compatible shells:** Emit one `Interface` entry per compatible shell (for example, both `BSA-68` and `BSA-73` on a wide-shell bottom bracket).
+* **Position mechanical shifters:** Set `position` to `"front"` on mechanical front derailleurs and left shifters, and `"rear"` on mechanical rear derailleurs and right shifters. Omit `position` on programmable wireless controllers such as AXS.
 * **Bespoke specs:** Use optional `standardUrl` (`https://`) only for unregistered manufacturer standards.
 
 ## Catalog Curation Scope

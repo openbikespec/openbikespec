@@ -26,6 +26,7 @@ Delete entries once resolved; `git log` holds history. Do not log Application La
 
 * **UDH gravel frame coverage:** `catalog/frames/` has no `UDH` `12x142` `flat_mount` gravel frame yet to validate full-frame 13-speed XPLR AXS builds (`rd-frc-1e-e1`).
 * **Queued gravel evidence:** Shimano GRX Di2 and 105 Di2 (wireless Di2 actuation and battery routing) and SRAM Apex XPLR or Eagle mullet builds.
+* **Frame mounts and hookless backfill:** Existing frames omit `front_derailleur_mount`, and older MTB rims and tires omit `hookless` or `hooklessCompatible` where published.
 
 ## Experimental Sections
 

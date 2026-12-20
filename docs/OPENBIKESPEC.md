@@ -24,10 +24,10 @@ Layer 3 is not an exhaustive oracle of aftermarket adapters or mechanic bodges. 
 | Area | Examples | Owner |
 | --- | --- | --- |
 | **Commerce metadata** | Prices, availability, and retailer metadata | Consumer app (`extensions.<appName>`) |
-| **Derived calculations** | Derived geometry math and gearing math | Consumer app |
-| **Aftermarket adapters** | Conversion adapters and mechanic bodges | Consumer app |
+| **Derived calculations** | Derived geometry math, gearing math, and tire pressure targets | Consumer app |
+| **Aftermarket adapters** | Conversion adapters, mechanic bodges, and brand tire allowlists | Consumer app |
 | **Cosmetic variants** | Colors, finishes, decals, and paintways | Consumer app (`extensions.<appName>`) |
-| **Service documentation** | Service manuals, torque specs, and wear limits | Consumer app |
+| **Service documentation** | Service manuals, torque specs, wear limits, rider-only weight limits, and ASTM/EFBE ratings | Consumer app |
 
 #### Deferred Candidates (Future Layers 1–3)
 
