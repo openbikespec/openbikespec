@@ -15,6 +15,51 @@ import {
 
 export { BAR_STYLES, INTERFACE_ROLES, MOUNT_KINDS, MOUNT_LOCATIONS, PART_TYPES } from './vocab.js';
 
+export const REQUIRED_PART_INTERFACE_ROLES: Readonly<Record<string, readonly string[]>> = {
+  bottom_bracket: ['bottom_bracket', 'crank_spindle'],
+  brake: ['brake_actuation', 'brake_mount', 'control_clamp'],
+  brake_caliper: ['brake_actuation', 'brake_mount'],
+  brake_lever: ['brake_actuation', 'control_clamp'],
+  cassette: ['freehub', 'chain_profile'],
+  chain: ['chain_profile'],
+  crankset: ['crank_spindle', 'chain_profile'],
+  dropper_lever: ['control_clamp'],
+  fork: ['axle', 'brake_mount', 'crown_race', 'steerer'],
+  front_derailleur: ['front_derailleur_mount', 'shift_actuation', 'chain_profile'],
+  handlebar: ['handlebar_clamp', 'control_clamp'],
+  headset: ['headset'],
+  hub: ['axle', 'rotor_mount', 'spoke_holes'],
+  rear_derailleur: ['derailleur_hanger', 'shift_actuation', 'chain_profile'],
+  rear_shock: ['rear_shock'],
+  rim: ['spoke_holes', 'wheel_bsd'],
+  rotor: ['rotor_mount'],
+  seatpost: ['seatpost'],
+  shift_brake_lever: ['brake_actuation', 'shift_actuation', 'control_clamp'],
+  shifter: ['shift_actuation', 'control_clamp'],
+  stem: ['handlebar_clamp', 'steerer'],
+  tire: ['wheel_bsd'],
+  wheelset: ['axle', 'rotor_mount', 'wheel_bsd'],
+};
+
+export const SECONDARY_PART_DIMENSIONS: Readonly<Record<string, readonly string[]>> = {
+  brake: ['brake.pistons'],
+  brake_caliper: ['brake.pistons'],
+  cassette: ['cassette.speeds', 'cassette.minTeeth', 'cassette.maxTeeth'],
+  crankset: ['crankset.armLengthMm', 'crankset.chainrings', 'crankset.chainlineMm'],
+  fork: ['fork.offsetMm', 'fork.axleToCrownMm', 'fork.travelMm', 'clearances'],
+  front_derailleur: [
+    'frontDerailleur.speeds',
+    'frontDerailleur.maxChainringTeeth',
+    'frontDerailleur.maxCapacityTeeth',
+  ],
+  handlebar: ['handlebar.barStyle', 'handlebar.widthMm'],
+  rear_derailleur: ['rearDerailleur.speeds', 'rearDerailleur.maxCogTeeth'],
+  rotor: ['rotor.diameterMm'],
+  seatpost: ['seatpost'],
+  stem: ['stem.lengthMm'],
+  tire: ['tire.bsdMm', 'tire.widthMm'],
+};
+
 export interface ValidationIssue {
   layer: 1 | 2;
   path: string;

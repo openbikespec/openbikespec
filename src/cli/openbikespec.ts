@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import fs from 'node:fs';
 import path from 'node:path';
+import { runCatalogAudit } from '../node/audit.js';
 import {
   checkCatalogFormatting,
   validateCatalog,
@@ -202,6 +203,60 @@ function cmdCompat(
   }
 }
 
+function cmdAudit(
+  rootDir: string,
+  fileRefs: readonly string[],
+  flags: Record<string, string | boolean>,
+): void {
+  const report = runCatalogAudit({
+    rootDir,
+    fileRefs: flags.catalog ? undefined : fileRefs,
+  });
+
+  if (flags.json) {
+    console.log(JSON.stringify(report, null, 2));
+    return;
+  }
+
+  const scopeNote =
+    report.summary.scopedFiles !== null ? ` (scoped to ${report.summary.scopedFiles} file(s))` : '';
+  console.log(
+    `Catalog audit: ${report.summary.frames} frames, ${report.summary.parts} parts, ${report.summary.bundles} bundles${scopeNote}`,
+  );
+  console.log(
+    `Coverage: frameWeight=${report.coverage.frameWeightGrams.percent}% (${report.coverage.frameWeightGrams.filled}/${report.coverage.frameWeightGrams.total}), frameOrigin=${report.coverage.frameOriginCountries.percent}%, frameDrivetrain=${report.coverage.frameDrivetrain.percent}%, partWeight=${report.coverage.partWeightGrams.percent}%, partOrigin=${report.coverage.partOriginCountries.percent}%, rimWheelHookless=${report.coverage.rimWheelHookless.percent}%, tireHookless=${report.coverage.tireHooklessCompatible.percent}%`,
+  );
+  if (report.missingSecondaryDimensions.length > 0) {
+    console.log(`Missing secondary dimensions (${report.missingSecondaryDimensions.length}):`);
+    for (const item of report.missingSecondaryDimensions) {
+      console.log(`  - ${item.rel} (${item.partType}): ${item.missingFields.join(', ')}`);
+    }
+  }
+  if (report.siblingDrift.length > 0) {
+    console.log(`Sibling drift (${report.siblingDrift.length}):`);
+    for (const item of report.siblingDrift) {
+      const dist = Object.entries(item.values)
+        .map(([val, owners]) => `${val} (${owners.length})`)
+        .join(' vs ');
+      console.log(`  - [${item.kind}] ${item.groupKey} ${item.field}: ${dist}`);
+    }
+  }
+  if (report.geometrySanity.length > 0) {
+    console.log(`Geometry sanity flags (${report.geometrySanity.length}):`);
+    for (const item of report.geometrySanity) {
+      console.log(
+        `  - ${item.rel}: wheelbase=${item.wheelbaseMm}mm, expected=${item.expectedWheelbaseMm}mm (delta=${item.deltaMm}mm)`,
+      );
+    }
+  }
+  if (report.unknownCompatibilityParts.length > 0) {
+    console.log(`Unknown compatibility parts (${report.unknownCompatibilityParts.length}):`);
+    for (const item of report.unknownCompatibilityParts) {
+      console.log(`  - ${item.rel} (${item.partType}): ${item.reason}`);
+    }
+  }
+}
+
 function printHelp(): void {
   console.log(
     [
@@ -210,6 +265,7 @@ function printHelp(): void {
       'Commands:',
       '  openbikespec validate <file...>                  Validate OpenBikeSpec JSON files',
       '  openbikespec validate --catalog [--root <dir>]   Validate fixtures and catalog repo',
+      '  openbikespec audit [--catalog | <file...>] [--root <dir>] [--json]  Audit coverage, drift, and geometry sanity',
       '  openbikespec compat [--frame <id|file>] [--index <file>] [--root <dir>] [--json] <part|bundle...>',
       '  openbikespec format-check [--root <dir>]         Check canonical JSON formatting in catalog/',
       '  openbikespec build-index [--root <dir>]          Compile and verify dist/catalog-v0.1.json',
@@ -235,6 +291,8 @@ function main(): void {
     } else {
       throw new Error('Usage: openbikespec validate <file...> OR openbikespec validate --catalog');
     }
+  } else if (command === 'audit') {
+    cmdAudit(rootDir, rest, flags);
   } else if (command === 'compat') {
     cmdCompat(rootDir, rest, flags);
   } else if (command === 'format-check') {

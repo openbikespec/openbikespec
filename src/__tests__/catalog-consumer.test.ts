@@ -8,6 +8,7 @@ import {
   type CompatibilityPart,
 } from '../compatibility.js';
 import { buildCatalogIndex } from '../node/catalog.js';
+import { REQUIRED_PART_INTERFACE_ROLES } from '../specRules.js';
 import type { Frame, Part } from '../types.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -59,85 +60,26 @@ function roleSet(part: Part): Set<string> {
 }
 
 describe('catalog consumer robustness', () => {
-  it('populates required structured fields and interface roles for each part type', () => {
-    const requiredRoles: Record<string, readonly string[]> = {
-      bottom_bracket: ['bottom_bracket', 'crank_spindle'],
-      brake: ['brake_actuation', 'brake_mount', 'control_clamp'],
-      brake_caliper: ['brake_actuation', 'brake_mount'],
-      brake_lever: ['brake_actuation', 'control_clamp'],
-      cassette: ['freehub', 'chain_profile'],
-      chain: ['chain_profile'],
-      crankset: ['crank_spindle', 'chain_profile'],
-      dropper_lever: ['control_clamp'],
-      fork: ['axle', 'brake_mount', 'crown_race', 'steerer'],
-      front_derailleur: ['front_derailleur_mount', 'shift_actuation', 'chain_profile'],
-      handlebar: ['handlebar_clamp', 'control_clamp'],
-      hub: ['axle', 'rotor_mount', 'spoke_holes'],
-      rear_derailleur: ['derailleur_hanger', 'shift_actuation', 'chain_profile'],
-      rear_shock: ['rear_shock'],
-      rim: ['spoke_holes', 'wheel_bsd'],
-      rotor: ['rotor_mount'],
-      seatpost: ['seatpost'],
-      shift_brake_lever: ['brake_actuation', 'shift_actuation', 'control_clamp'],
-      shifter: ['shift_actuation', 'control_clamp'],
-      stem: ['handlebar_clamp', 'steerer'],
-      tire: ['wheel_bsd'],
-      wheelset: ['axle', 'rotor_mount', 'wheel_bsd'],
-    };
-
+  it('populates required interface roles for each part type', () => {
     for (const part of partsById.values()) {
       const partType = part.type;
       if (!partType) {
         continue;
       }
       const roles = roleSet(part);
-      const expected = requiredRoles[partType];
+      const expected = REQUIRED_PART_INTERFACE_ROLES[partType];
       if (expected) {
         for (const role of expected) {
           expect(roles.has(role), `${part.id} (${partType}) missing role "${role}"`).toBe(true);
         }
       }
-
-      if (partType === 'brake' || partType === 'brake_caliper') {
-        expect(part.brake?.pistons, `${part.id} missing brake.pistons`).toBeTypeOf('number');
-      } else if (partType === 'cassette') {
-        expect(part.cassette?.speeds, `${part.id} missing cassette.speeds`).toBeTypeOf('number');
-        expect(part.cassette?.minTeeth, `${part.id} missing cassette.minTeeth`).toBeTypeOf('number');
-        expect(part.cassette?.maxTeeth, `${part.id} missing cassette.maxTeeth`).toBeTypeOf('number');
-      } else if (partType === 'crankset') {
-        expect(part.crankset?.armLengthMm, `${part.id} missing crankset.armLengthMm`).toBeTypeOf('number');
-        expect(part.crankset?.chainrings?.length, `${part.id} missing crankset.chainrings`).toBeGreaterThan(0);
-      } else if (partType === 'fork') {
-        expect(part.fork?.offsetMm, `${part.id} missing fork.offsetMm`).toBeTypeOf('number');
-        expect(part.fork?.axleToCrownMm, `${part.id} missing fork.axleToCrownMm`).toBeTypeOf('number');
-        expect(part.fork?.travelMm, `${part.id} missing fork.travelMm`).toBeTypeOf('number');
-        expect(part.clearances?.length, `${part.id} missing fork.clearances`).toBeGreaterThan(0);
-      } else if (partType === 'front_derailleur') {
-        expect(part.frontDerailleur?.speeds, `${part.id} missing frontDerailleur.speeds`).toBeTypeOf('number');
-        expect(part.frontDerailleur?.maxChainringTeeth, `${part.id} missing frontDerailleur.maxChainringTeeth`).toBeTypeOf('number');
-        expect(part.frontDerailleur?.maxCapacityTeeth, `${part.id} missing frontDerailleur.maxCapacityTeeth`).toBeTypeOf('number');
-      } else if (partType === 'handlebar') {
-        expect(part.handlebar?.barStyle, `${part.id} missing handlebar.barStyle`).toBeTypeOf('string');
-        expect(part.handlebar?.widthMm, `${part.id} missing handlebar.widthMm`).toBeTypeOf('number');
-      } else if (partType === 'hub') {
+      if (partType === 'hub') {
         const isRearHub = (part.interfaces ?? []).some(
           (iface) => iface.role === 'axle' && iface.position === 'rear',
         );
         if (isRearHub) {
           expect(roles.has('freehub'), `${part.id} (rear hub) missing role "freehub"`).toBe(true);
         }
-      } else if (partType === 'rear_derailleur') {
-        expect(part.rearDerailleur?.speeds, `${part.id} missing rearDerailleur.speeds`).toBeTypeOf('number');
-        expect(part.rearDerailleur?.maxCogTeeth, `${part.id} missing rearDerailleur.maxCogTeeth`).toBeTypeOf('number');
-      } else if (partType === 'rotor') {
-        expect(part.rotor?.diameterMm, `${part.id} missing rotor.diameterMm`).toBeTypeOf('number');
-      } else if (partType === 'seatpost') {
-        expect(part.seatpost, `${part.id} missing seatpost dimensions`).toBeDefined();
-      } else if (partType === 'stem') {
-        expect(part.stem?.lengthMm, `${part.id} missing stem.lengthMm`).toBeTypeOf('number');
-      } else if (partType === 'tire') {
-        expect(part.tire?.bsdMm, `${part.id} missing tire.bsdMm`).toBeTypeOf('number');
-        expect(part.tire?.widthMm, `${part.id} missing tire.widthMm`).toBeTypeOf('number');
       }
     }
   });

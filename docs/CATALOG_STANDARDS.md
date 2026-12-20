@@ -25,7 +25,10 @@ These rules govern every record under `catalog/`. `npm run validate` and `npm ru
 * **Path matches ID:** File path must match `expectedCatalogRelPath(id, kind)`.
 * **Frame ID matches helper:** `Frame.id` must equal `mintFrameId(frame)` (`CATALOG_FRAME_ID_MISMATCH`).
 * **Zero warnings:** `openbikespec validate --catalog` fails on any Layer 2 warning in `catalog/` files or valid fixtures.
-* **Valid bundle references:** Every `partId` inside `bundle.items` must match an existing `Part` ID in `catalog/parts/`.
+* **Valid bundle references:** Every `partId` inside `bundle.items` must match an existing `Part` ID in `catalog/parts/`. Bundles must pass internal compatibility with zero mismatches and zero unknown parts (`CATALOG_BUNDLE_INCOMPATIBLE`).
+* **Required interface roles:** Every catalog `Part` must declare the core mating interface roles for its `type` (`CATALOG_MISSING_REQUIRED_INTERFACE`). Secondary numeric dimensions are tracked by `openbikespec audit`.
+* **Valid `supersedes` references:** When set, `supersedes` must reference an existing same-kind catalog ID (`CATALOG_UNKNOWN_SUPERSEDES_REF`) and must not reference itself (`CATALOG_SELF_SUPERSEDES`).
+* **Cross-model SKU uniqueness:** Reject duplicate `(brand, sku)` across distinct `Part.model` records (`CATALOG_DUPLICATE_SKU`). Fit-distinct variants sharing one `Part.model` can share a manufacturer series code.
 * **Valid stock fork references:** `Frame.stockForkId`, when set, must match an existing `Part` ID with `type: "fork"`. Shared metrics in `Frame.geometry.fork` (`offsetMm`, `axleToCrownMm`, `travelMm`) must equal `Part.fork`. Frame interfaces must not conflict with stock fork interfaces.
 * **Valid stock shock references:** `Frame.stockShockId`, when set, must match an existing `Part` ID with `type: "rear_shock"`. Frame interfaces must not conflict with stock shock interfaces.
 * **Fit-distinct part variants:** Split purchase-time exclusive options (`freehub` on hubs and wheelsets, `spoke_holes`, `rotor_mount`) into separate `.part.json` records grouped by `Part.model`. Keep physically multi-compatible single hardware (such as `BSA-68`/`BSA-73` bottom brackets, `HG-11`/`HG-L2` cassettes, or `UDH`/`standard` frames) on one record.
@@ -80,8 +83,9 @@ The registry in [interfaces.json](../spec/v0.1/registries/interfaces.json) defin
 
 ## Spec Robustness Feedback Loop
 
+* **Run deterministic catalog audit:** Run `npm run audit` (`openbikespec audit --catalog`) to inspect missing secondary dimensions, field coverage, sibling-family drift, geometry trig anomalies, and zero-interface parts.
 * **Run catalog-backed consumer tests:** Extend `src/__tests__/catalog-consumer.test.ts` with real valid and invalid builds for each new family.
-* **Audit prose leakage:** Inspect `specs` and `notes` on every new record. Flag any mechanical fit rule, compatibility constraint, or common picker filter without a structured field.
+* **Review prose leakage with clean context:** Follow `.agents/skills/catalog-import/SKILL.md` to spawn a clean-context reviewer subagent that inspects `notes` and `specs` for unmodeled fit rules and tests candidate changes against the First-Principles Schema Gate in `AGENTS.md`.
 * **Track active evidence:** Encode engine blind spots in `src/__tests__/catalog-consumer.test.ts` and list open catalog or spec gaps under Active Catalog Evidence in [GOVERNANCE.md](GOVERNANCE.md). Delete entries once resolved; keep data commits separate from schema changes.
 
 ## LLM Extraction Prompt

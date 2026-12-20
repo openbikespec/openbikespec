@@ -1,9 +1,9 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { matchInterfaces } from '../compatibility.js';
+import { evaluateBundleCompatibility, matchInterfaces, type CompatibilityPart } from '../compatibility.js';
 import { expectedCatalogRelPath } from '../id.js';
-import { type ValidationIssue } from '../specRules.js';
+import { REQUIRED_PART_INTERFACE_ROLES, type ValidationIssue } from '../specRules.js';
 import {
   SPEC_VERSION,
   type CatalogIndex,
@@ -234,6 +234,8 @@ export function validateCatalog(rootDir: string): CatalogValidationResult {
   };
   const allIds = new Map<string, string>();
   const partsById = new Map<string, Record<string, unknown>>();
+  const frameIds = new Set<string>();
+  const partSkuModels = new Map<string, { model: string; modelNorm: string; rel: string; id: string }[]>();
   const fileResults: CatalogFileResult[] = [];
   let failures = 0;
 
@@ -306,6 +308,8 @@ export function validateCatalog(rootDir: string): CatalogValidationResult {
             allIds.set(entityId, rel);
             if (group.kind === 'part' && isRecord(entity)) {
               partsById.set(entityId, entity);
+            } else if (group.kind === 'frame') {
+              frameIds.add(entityId);
             }
           }
         }
@@ -315,7 +319,46 @@ export function validateCatalog(rootDir: string): CatalogValidationResult {
         if (group.kind === 'frame') {
           records.frame.push({ filePath, rel, doc: doc as unknown as OpenBikeSpecFrameDoc });
         } else if (group.kind === 'part') {
-          records.part.push({ filePath, rel, doc: doc as unknown as OpenBikeSpecPartDoc });
+          const entity = doc.part as Record<string, unknown>;
+          const partType = typeof entity.type === 'string' ? entity.type : '';
+          const requiredRoles = REQUIRED_PART_INTERFACE_ROLES[partType];
+          if (requiredRoles) {
+            const roles = new Set(
+              Array.isArray(entity.interfaces)
+                ? entity.interfaces
+                    .filter((i): i is Record<string, unknown> => isRecord(i) && typeof i.role === 'string')
+                    .map((i) => String(i.role))
+                : [],
+            );
+            for (const role of requiredRoles) {
+              if (!roles.has(role)) {
+                errors.push({
+                  layer: 2,
+                  path: '/part/interfaces',
+                  message: `Catalog part of type "${partType}" must declare required interface role "${role}".`,
+                  code: 'CATALOG_MISSING_REQUIRED_INTERFACE',
+                });
+              }
+            }
+            if (
+              partType === 'hub' &&
+              Array.isArray(entity.interfaces) &&
+              entity.interfaces.some(
+                (i) => isRecord(i) && i.role === 'axle' && i.position === 'rear',
+              ) &&
+              !roles.has('freehub')
+            ) {
+              errors.push({
+                layer: 2,
+                path: '/part/interfaces',
+                message: 'Catalog rear hub must declare required interface role "freehub".',
+                code: 'CATALOG_MISSING_REQUIRED_INTERFACE',
+              });
+            }
+          }
+          if (errors.length === 0) {
+            records.part.push({ filePath, rel, doc: doc as unknown as OpenBikeSpecPartDoc });
+          }
         } else {
           records.bundle.push({ filePath, rel, doc: doc as unknown as OpenBikeSpecBundleDoc });
         }
@@ -349,6 +392,117 @@ export function validateCatalog(rootDir: string): CatalogValidationResult {
       const resultEntry = fileResults.find((r) => r.rel === entry.rel);
       if (resultEntry) {
         resultEntry.errors.push(...missingErrors);
+      }
+    } else {
+      const resolvedParts = items
+        .map((item) => partsById.get(item.partId))
+        .filter((part): part is Record<string, unknown> => part !== undefined) as unknown as CompatibilityPart[];
+      const compat = evaluateBundleCompatibility(resolvedParts, undefined);
+      if (compat.mismatches.length > 0 || compat.unknownParts > 0) {
+        failures += 1;
+        const resultEntry = fileResults.find((r) => r.rel === entry.rel);
+        if (resultEntry) {
+          const details: string[] = [];
+          if (compat.mismatches.length > 0) {
+            details.push(
+              `mismatches: ${compat.mismatches.map((m) => `${m.partName} [${m.comparison.key}]`).join(', ')}`,
+            );
+          }
+          if (compat.unknownParts > 0) {
+            details.push(`unknownParts: ${compat.unknownParts}`);
+          }
+          resultEntry.errors.push({
+            layer: 2,
+            path: '/bundle/items',
+            message: `Bundle must be internally compatible with zero unknown parts (${details.join('; ')}).`,
+            code: 'CATALOG_BUNDLE_INCOMPATIBLE',
+          });
+        }
+      }
+    }
+  }
+
+  for (const entry of records.part) {
+    const part = entry.doc.part;
+    if (
+      typeof part.brand === 'string' &&
+      typeof part.sku === 'string' &&
+      part.brand.trim().length > 0 &&
+      part.sku.trim().length > 0
+    ) {
+      const skuKey = `${part.brand.trim().toLowerCase()}::${part.sku.trim().toLowerCase()}`;
+      const model = typeof part.model === 'string' ? part.model : '';
+      const modelNorm = model.trim().toLowerCase();
+      const existing = partSkuModels.get(skuKey) ?? [];
+      const conflict = existing.find((item) => item.modelNorm !== modelNorm);
+      if (conflict) {
+        failures += 1;
+        const resultEntry = fileResults.find((r) => r.rel === entry.rel);
+        if (resultEntry) {
+          resultEntry.errors.push({
+            layer: 2,
+            path: '/part/sku',
+            message: `Duplicate (${part.brand}, ${part.sku}) across distinct models "${model}" and "${conflict.model}" (also in ${conflict.rel}).`,
+            code: 'CATALOG_DUPLICATE_SKU',
+          });
+        }
+      }
+      existing.push({ model, modelNorm, rel: entry.rel, id: part.id ?? '' });
+      partSkuModels.set(skuKey, existing);
+    }
+
+    if (typeof part.supersedes === 'string' && part.supersedes.length > 0) {
+      const supersedeErrors: ValidationIssue[] = [];
+      if (part.supersedes === part.id) {
+        supersedeErrors.push({
+          layer: 2,
+          path: '/part/supersedes',
+          message: `Part "${part.id}" cannot supersede itself.`,
+          code: 'CATALOG_SELF_SUPERSEDES',
+        });
+      } else if (!partsById.has(part.supersedes)) {
+        supersedeErrors.push({
+          layer: 2,
+          path: '/part/supersedes',
+          message: `Part supersedes unknown part ID "${part.supersedes}".`,
+          code: 'CATALOG_UNKNOWN_SUPERSEDES_REF',
+        });
+      }
+      if (supersedeErrors.length > 0) {
+        failures += 1;
+        const resultEntry = fileResults.find((r) => r.rel === entry.rel);
+        if (resultEntry) {
+          resultEntry.errors.push(...supersedeErrors);
+        }
+      }
+    }
+  }
+
+  for (const entry of records.frame) {
+    const frame = entry.doc.frame;
+    if (typeof frame.supersedes === 'string' && frame.supersedes.length > 0) {
+      const supersedeErrors: ValidationIssue[] = [];
+      if (frame.supersedes === frame.id) {
+        supersedeErrors.push({
+          layer: 2,
+          path: '/frame/supersedes',
+          message: `Frame "${frame.id}" cannot supersede itself.`,
+          code: 'CATALOG_SELF_SUPERSEDES',
+        });
+      } else if (!frameIds.has(frame.supersedes)) {
+        supersedeErrors.push({
+          layer: 2,
+          path: '/frame/supersedes',
+          message: `Frame supersedes unknown frame ID "${frame.supersedes}".`,
+          code: 'CATALOG_UNKNOWN_SUPERSEDES_REF',
+        });
+      }
+      if (supersedeErrors.length > 0) {
+        failures += 1;
+        const resultEntry = fileResults.find((r) => r.rel === entry.rel);
+        if (resultEntry) {
+          resultEntry.errors.push(...supersedeErrors);
+        }
       }
     }
   }
