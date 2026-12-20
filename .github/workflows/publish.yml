@@ -56,7 +56,35 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release create "${{ steps.check.outputs.tag }}" \
-            --target "${GITHUB_SHA}" \
-            --title "${{ steps.check.outputs.tag }}" \
-            --generate-notes
+          NOTES_FILE="$(mktemp)"
+          node -e '
+            const fs = require("node:fs");
+            const version = process.argv[1];
+            if (!fs.existsSync("CHANGELOG.md")) process.exit(0);
+            const lines = fs.readFileSync("CHANGELOG.md", "utf8").split(/\r?\n/);
+            const heading = `## [${version}]`;
+            const start = lines.findIndex((line) => line === heading || line.startsWith(`${heading} `));
+            if (start === -1) process.exit(0);
+            let end = lines.length;
+            for (let i = start + 1; i < lines.length; i += 1) {
+              if (lines[i].startsWith("## [")) {
+                end = i;
+                break;
+              }
+            }
+            const body = lines.slice(start + 1, end).join("\n").trim();
+            if (body) fs.writeFileSync(process.argv[2], `${body}\n`);
+          ' "${{ steps.check.outputs.version }}" "${NOTES_FILE}"
+
+          if [ -s "${NOTES_FILE}" ]; then
+            gh release create "${{ steps.check.outputs.tag }}" \
+              --target "${GITHUB_SHA}" \
+              --title "${{ steps.check.outputs.tag }}" \
+              --notes-file "${NOTES_FILE}"
+          else
+            gh release create "${{ steps.check.outputs.tag }}" \
+              --target "${GITHUB_SHA}" \
+              --title "${{ steps.check.outputs.tag }}" \
+              --generate-notes
+          fi
+          rm -f "${NOTES_FILE}"

@@ -49,6 +49,6 @@ Delete entries once resolved; `git log` holds history. Do not log Application La
 ## Publishing Releases
 
 * **Hosted site and index:** Every push to `main` runs `.github/workflows/pages.yml`. That workflow deploys schemas, registries, and `catalog-v0.1.json` to `https://openbikespec.org/`.
-* **Package version bump:** Update `"version"` in `package.json` (and `package-lock.json`) and push the commit to `main`.
-* **Automated release workflow:** Pushing a `package.json` change to `main` runs `.github/workflows/publish.yml`. For any unpublished version, the workflow runs `npm run check`, publishes to npm via Trusted Publishing, and creates GitHub Release `v<version>`.
+* **Package version bump:** Update `CHANGELOG.md`, `"version"` in `package.json` (and `package-lock.json`), and push the commit to `main`.
+* **Automated release workflow:** Pushing a `package.json` change to `main` runs `.github/workflows/publish.yml`. For any unpublished version, the workflow runs `npm run check`, publishes to npm via Trusted Publishing, and creates GitHub Release `v<version>` with notes extracted from `CHANGELOG.md` (falling back to `--generate-notes`).
 * **Manual fallback:** Run `.github/workflows/publish.yml` via `workflow_dispatch` to retry a failed release.
