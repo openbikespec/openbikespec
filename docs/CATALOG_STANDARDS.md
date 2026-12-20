@@ -28,7 +28,7 @@ These rules govern every record under `catalog/`. `npm run validate` and `npm ru
 * **Valid bundle references:** Every `partId` inside `bundle.items` must match an existing `Part` ID in `catalog/parts/`.
 * **Valid stock fork references:** `Frame.stockForkId`, when set, must match an existing `Part` ID with `type: "fork"`. Shared metrics in `Frame.geometry.fork` (`offsetMm`, `axleToCrownMm`, `travelMm`) must equal `Part.fork`. Frame interfaces must not conflict with stock fork interfaces.
 * **Valid stock shock references:** `Frame.stockShockId`, when set, must match an existing `Part` ID with `type: "rear_shock"`. Frame interfaces must not conflict with stock shock interfaces.
-* **Fit-distinct part variants:** Split purchase-time exclusive options (`freehub`, `spoke_holes`, `rotor_mount`) into separate `.part.json` records grouped by `Part.model`. Keep physically multi-compatible single hardware (such as `BSA-68`/`BSA-73` bottom brackets or `UDH`/`standard` frames) on one record.
+* **Fit-distinct part variants:** Split purchase-time exclusive options (`freehub` on hubs and wheelsets, `spoke_holes`, `rotor_mount`) into separate `.part.json` records grouped by `Part.model`. Keep physically multi-compatible single hardware (such as `BSA-68`/`BSA-73` bottom brackets, `HG-11`/`HG-L2` cassettes, or `UDH`/`standard` frames) on one record.
 
 ## Formatting
 
@@ -63,6 +63,25 @@ The registry in [interfaces.json](../spec/v0.1/registries/interfaces.json) defin
 * **Encode steerer attachment:** Use `28.6_threadless` or `22.2_quill` instead of bare fractional sizes.
 * **List all compatible shells:** Emit one `Interface` entry per compatible shell (for example, both `BSA-68` and `BSA-73` on a wide-shell bottom bracket).
 * **Bespoke specs:** Use optional `standardUrl` (`https://`) only for unregistered manufacturer standards.
+
+## Catalog Curation Scope
+
+* **Avoid combinatorial explosion:** Add canonical reference variants first so `dist/catalog-v0.1.json` stays lean.
+* **Pick reference variants:** Use `170mm` crank arms, `180mm` and `200mm`/`203mm` MTB rotors, and `160mm` road and gravel rotors. Use primary fork offsets (`44mm` for 29", `37mm` for 27.5"). Add one flagship compound and one or two benchmark widths per tire model. Add extra sizes, chainrings, offsets, or casings on demand.
+* **Prefer structured primary sources:** Extract full lineups from official manufacturer PDFs and tables instead of fetching many SKU pages. Use sources such as SRAM Front Suspension Specifications PDFs and `productinfo.shimano.com` tables. Respect rate limits and site access controls.
+* **Batch by hardware family:** Land one component family per semantic commit. Core families include:
+  * Shimano MTB 12-speed
+  * Shimano Gravel and Road (GRX 2x and Di2, 105, Ultegra)
+  * SRAM MTB and Gravel (Eagle 70/90, GX/X0 Transmission, Apex/Rival/Force XPLR 12/13-speed, brakes, rotors)
+  * MTB and gravel suspension (RockShox, Fox)
+  * Gravel wheels and flared drop bars
+  * Benchmark MTB, gravel, and road tires
+
+## Spec Robustness Feedback Loop
+
+* **Run catalog-backed consumer tests:** Extend `src/__tests__/catalog-consumer.test.ts` with real valid and invalid builds for each new family.
+* **Audit prose leakage:** Inspect `specs` and `notes` on every new record. Flag any mechanical fit rule, compatibility constraint, or common picker filter without a structured field.
+* **Track active evidence:** Encode engine blind spots in `src/__tests__/catalog-consumer.test.ts` and list open catalog or spec gaps under Active Catalog Evidence in [GOVERNANCE.md](GOVERNANCE.md). Delete entries once resolved; keep data commits separate from schema changes.
 
 ## LLM Extraction Prompt
 

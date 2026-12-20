@@ -11,8 +11,21 @@
 * **Require real records:** Add a new canonical `Interface.role`, `Mount`, or `Part.type` only alongside verified catalog records that use it.
 * **Model real mating joints:** Each `Interface.role` must define one concrete two-part mechanical joint with canonical `spec` tokens.
 * **Defer speculative roles:** Do not add placeholder roles until concrete mating hardware enters the `Catalog`.
-* **Pairwise drivetrain and brake joints:** `interfaces.json` registers `brake_actuation`, `shift_actuation`, and `chain_profile` for pairwise compatibility checks. Multi-variable capacity math (derailleur wrap capacity and chainring bounds) remains a future system-level construct.
+* **Pairwise drivetrain and brake joints:** `interfaces.json` registers `brake_actuation`, `shift_actuation`, `chain_profile`, `control_clamp`, and `front_derailleur_mount` for pairwise compatibility checks. Structured checks cover derailleur speeds, cog capacity, rotor thickness, rim-tire limits, and bottom bracket shell widths.
 * **Keep descriptive metadata open:** Do not police `discipline`, `material`, or `tags` in Layer 2.
+
+## Layer 3 Reference Engine Policy
+
+* **Facts before inference:** Add structured facts to the schema before encoding heuristics in `src/compatibility.ts`.
+* **Warnings over errors for tolerances:** Emit `warning` when a spacer, adjustment, or mechanic judgment can make hardware work. Reserve `mismatch` for mechanical or safety impossibility.
+* **Declarative OEM spacer rules only:** Model standard OEM spacer stacks (such as `XDR` -> `XD` and `HG-11` -> `HG`) in a small table. Leave aftermarket conversion adapters to consumer apps.
+
+## Active Catalog Evidence
+
+Delete entries once resolved; `git log` holds history. Do not log Application Layer non-goals from [OPENBIKESPEC.md](OPENBIKESPEC.md).
+
+* **UDH gravel frame coverage:** `catalog/frames/` has no `UDH` `12x142` `flat_mount` gravel frame yet to validate full-frame 13-speed XPLR AXS builds (`rd-frc-1e-e1`).
+* **Queued gravel evidence:** Shimano GRX Di2 and 105 Di2 (wireless Di2 actuation and battery routing) and SRAM Apex XPLR or Eagle mullet builds.
 
 ## Experimental Sections
 

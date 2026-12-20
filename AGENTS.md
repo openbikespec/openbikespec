@@ -26,6 +26,7 @@ Apply these rules to `AGENTS.md` and all files in `docs/` (excluding historical 
 * **Store facts only:** Record numerical specs, `Standards`, and neutral notes. Do not copy marketing text or product photos.
 * **Respect access controls:** Do not bypass HTTP 403 blocks, bot checks, or CAPTCHAs.
 * **Record unknowns honestly:** Set `weightGrams` to `null` and omit `weightSource` when an official source omits weight. Set `originCountries` to `[]` when origin is unverified.
+* **Follow curation scope and feedback loop:** Add canonical reference variants first, audit prose leakage, and log active gaps in `docs/GOVERNANCE.md` or `src/__tests__/catalog-consumer.test.ts` per `docs/CATALOG_STANDARDS.md`.
 
 ## Schema Sync and Verification
 

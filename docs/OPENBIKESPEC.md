@@ -2,6 +2,45 @@
 
 `OpenBikeSpec` defines a portable JSON wire format for `Frame`, `Part`, `Bundle`, and experimental `Build` documents. Version `0.1` is pre-1.0 and can evolve based on real catalog data and red-team feedback.
 
+## Architecture and Consumer Contract
+
+`OpenBikeSpec` separates portable hardware facts, validation, compatibility inference, and consumer apps into a 3+1 architecture:
+
+| Layer | Role | Status | Owner / Enforcer |
+| --- | --- | --- | --- |
+| **Layer 1** | Wire format, types, bounds, and URL schemes | Normative | JSON Schema Draft 2020-12 (`spec/v0.1/*.schema.json`) |
+| **Layer 2** | Single-document semantics and canonical registries | Normative errors / Advisory warnings | `src/specRules.ts` + `spec/v0.1/registries/*.json` |
+| **Layer 3** | Conservative cross-part compatibility baseline | Informative | `src/compatibility.ts` |
+| **Application Layer** | App logic, UI, and private metadata (`extensions.<appName>`) | Out of Spec | Consumer apps |
+
+**Catalog Hygiene** sits beside Layers 1 and 2 as the strict zero-warning publication gate for `catalog/`.
+
+Layer 3 is not an exhaustive oracle of aftermarket adapters or mechanic bodges. Layer 3 reports `mismatch` only for indisputable mechanical or safety incompatibilities. Layer 3 reports `warning` for spacer stacks, manufacturer recommendations, and mechanic-judgment tolerances. Raw facts stay exposed so consumers can apply stricter or looser policies.
+
+### Scope Boundaries
+
+#### Application Layer (Permanently Consumer-Owned)
+
+| Area | Examples | Owner |
+| --- | --- | --- |
+| **Commerce metadata** | Prices, availability, and retailer metadata | Consumer app (`extensions.<appName>`) |
+| **Derived calculations** | Derived geometry math and gearing math | Consumer app |
+| **Aftermarket adapters** | Conversion adapters and mechanic bodges | Consumer app |
+| **Cosmetic variants** | Colors, finishes, decals, and paintways | Consumer app (`extensions.<appName>`) |
+| **Service documentation** | Service manuals, torque specs, and wear limits | Consumer app |
+
+#### Deferred Candidates (Future Layers 1–3)
+
+Add deferred candidates only with verified catalog evidence via [GOVERNANCE.md](GOVERNANCE.md):
+
+| Area | Examples | Target Layer |
+| --- | --- | --- |
+| **Direct-mount cockpit clamps** | `I-Spec EV`, `MMX`, and integrated bar-stems | Layers 1–3 |
+| **Electronic ecosystems** | Di2 wiring, e-bike wiring, and power systems | Layers 1–3 |
+| **Wheelbuilding geometry** | `ERD`, hub flange offsets, and spoke lengths | Layers 1–2 |
+| **Frame chainring clearance** | Max 1x and 2x chainring teeth by chainline | Layers 1–3 |
+| **Suspension kinematics** | Kinematics curves and shock tune codes | Layers 1–2 |
+
 ## Normative Rules
 
 * **Encoding:** Serialize every `OpenBikeSpec` document as UTF-8 JSON.
@@ -18,7 +57,7 @@
 * **Provenance scope:** Record country of manufacture or assembly in `originCountries`, not brand headquarters. Composite parts can list multiple codes and explain attribution in `originNote`.
 * **Minimal required fields:** Root schemas require `specVersion`, `kind`, and entity `name`. `Bundle` records also require `id` and a non-empty `items` array. Core primitives (`Mount`, `Interface`, `Clearance`, `Fork`, `WheelTire`, `BundleItem`) require their core fields.
 * **Part identity:** Use optional `type` for one flat physical hardware noun (for example, `fork`, `rear_derailleur`, `wheelset`, or `tire`). `frame` is a document kind, not a `Part.type`. Consumer apps map `type` to UI groups.
-* **Part hardware on `Part`:** `Part` supports optional `fork`, `stem`, `handlebar`, `tire`, `crankset`, `cassette`, `seatpost`, `rotor`, `clearances`, and `mounts`.
+* **Part hardware on `Part`:** `Part` supports optional `maxSystemWeightKg`, `fork`, `stem`, `handlebar`, `tire`, `crankset`, `cassette`, `seatpost`, `rotor`, `brake`, `rearDerailleur`, `frontDerailleur`, `clearances`, and `mounts`.
 * **Descriptive labels:** Use optional `tags` (`string[]`) on `Frame`, `Part`, and `Bundle` records. `Frame.discipline` and `Frame.material` remain open descriptive strings. Use canonical `barStyle` tokens from [bar-styles.json](../spec/v0.1/registries/bar-styles.json).
 * **Part numbers:** `Frame` and `Part` support optional `sku` for a manufacturer part number (MPN) or vendor SKU.
 * **Part model grouping:** `Part` supports optional `model` so apps can group hardware variants by `(brand, model)`.
@@ -28,7 +67,7 @@
 * **Override precedence:** On a `Build`, `Build.forkId` or a `type: "fork"` entry in `Build.parts` supersedes `Frame.stockForkId`. `Build.shockId` supersedes `Frame.stockShockId`. When `Build.setup.fork` is present, `Build.setup.fork` supersedes numeric fork geometry on `Frame.geometry.fork` or the referenced fork `Part`.
 * **Published vs. derived values:** Store manufacturer-published numbers in `Frame.geometry`. Consumers compute dynamic metrics such as `trail`, sagged angles, and cockpit coordinates.
 * **Interface positions:** Constrain `Interface.position` to `"front"`, `"rear"`, `"upper"`, `"lower"`, `"left"`, or `"right"`.
-* **Interface matching (informative):** `src/compatibility.ts` matches by `role` using exact canonical token intersection. Explicit positions compare only against the same position (plus unpositioned entries). An unpositioned entry matches when any position on the other side overlaps and mismatches only when none overlap. Matching also checks compatible `params` for `handlebar_clamp`, `seatpost`, and `axle`. When one side declares `crown_race` and the other declares lower `headset` `SHIS` codes, matching derives accepted crown-race diameters from the `SHIS` suffix.
+* **Interface matching (informative):** `src/compatibility.ts` matches by `role` using exact canonical token intersection. Explicit positions compare only against the same position (plus unpositioned entries). An unpositioned entry matches when any position on the other side overlaps and mismatches only when none overlap. Matching also checks compatible `params` for `handlebar_clamp`, `seatpost`, `axle`, `crank_spindle`, and `wheel_bsd`. Compatibility checks also validate rotor thickness, derailleur speeds and capacity, front derailleur pairing, `control_clamp`, and OEM freehub spacer warnings (`XDR`-to-`XD`, `HG-11`-to-`HG`). When one side declares `crown_race` and the other declares lower `headset` `SHIS` codes, matching derives accepted crown-race diameters from the `SHIS` suffix.
 * **Standard links:** Canonical roles link to standards in [interfaces.json](../spec/v0.1/registries/interfaces.json). Use optional `Interface.standardUrl` (`http://` or `https://`) only for bespoke or unregistered specs.
 * **Forward compatibility:** Wire-format readers must ignore unknown JSON properties and preserve `extensions` untouched.
 
@@ -125,8 +164,9 @@ Strings in `Interface.role`, `Mount`, and `Part.type` remain open in Layer 1 so 
 | Check | Scope | Enforced By | Effect |
 | --- | --- | --- | --- |
 | **Layer 1** | All documents in any language | JSON Schema Draft 2020-12 (`spec/v0.1/*.schema.json`) | Hard error for structure, types, URL schemes, `Interface.position`, and bounds |
-| **Layer 2 (errors)** | All documents | `src/specRules.ts` (`runLayer2Validation`) | Hard error for calendar dates, `ISO 3166-1 alpha-2` codes, `weightSource` without weight, ranges, `seatTubeLengthCcMm <= seatTubeLengthCtMm`, `withFendersMm <= maxTireWidthMm`, `Part` dimension consistency (`INVALID_HANDLEBAR_WIDTH`, `INVALID_TIRE_BSD`, `INVALID_CASSETTE_RANGE`, `INVALID_SEATPOST_DIMENSIONS`), profile stations, unique bundle `partId`, and `build.frameId === frame.id` |
-| **Layer 2 (warnings)** | All documents | `src/specRules.ts` + `spec/v0.1/registries/*.json` | Non-blocking warning for geometry/profile outliers, fork-owned properties on `Frame` (`FRAME_FORK_PROPERTY`), `Part.fork` on non-fork parts (`NON_FORK_PART_GEOMETRY`), non-fork dimension mismatch (`PART_DIMENSION_TYPE_MISMATCH`), unregistered `barStyle` (`UNKNOWN_BAR_STYLE`), unregistered `Interface.role`/`Mount`/`Part.type`, and non-canonical `Interface.spec` tokens |
+| **Layer 2 (errors)** | All documents | `src/specRules.ts` (`runLayer2Validation`) | Hard error for calendar dates, `ISO 3166-1 alpha-2` codes, `weightSource` without weight, ranges, `seatTubeLengthCcMm <= seatTubeLengthCtMm`, `withFendersMm <= maxTireWidthMm`, `Part` dimension consistency (`INVALID_HANDLEBAR_WIDTH`, `INVALID_TIRE_BSD`, `INVALID_CASSETTE_RANGE`, `INVALID_SEATPOST_DIMENSIONS`, `INVALID_BRAKE_DIMENSIONS`, `INVALID_DERAILLEUR_DIMENSIONS`), profile stations, unique bundle `partId`, and `build.frameId === frame.id` |
+| **Layer 2 (warnings)** | All documents | `src/specRules.ts` + `spec/v0.1/registries/*.json` | Non-blocking warning for geometry/profile outliers, fork-owned properties on `Frame` (`FRAME_FORK_PROPERTY`), `Part.fork` on non-fork parts (`NON_FORK_PART_GEOMETRY`), non-fork dimension mismatch (`PART_DIMENSION_TYPE_MISMATCH`), unregistered `barStyle` (`UNKNOWN_BAR_STYLE`), unregistered `Interface.role`/`Mount`/`Part.type`, non-canonical `Interface.spec` tokens, and non-canonical `crank_spindle.params.spindleWidth` (`NON_CANONICAL_INTERFACE_PARAM`) |
+| **Layer 3 (Informative)** | Multi-part builds and bundles | `src/compatibility.ts` | Conservative baseline verdict (`compatible`, `no_known_conflicts`, `mismatch`, `unknown`) plus non-fatal tolerance `warnings` |
 | **Catalog Hygiene** | Official `catalog/` records only | `validateCatalogRecord` + `src/node/catalog.ts` | Hard error for any Layer 2 warning, invalid `openbikespec.org/` ID, path/ID mismatch, `Frame` ID mismatch (`CATALOG_FRAME_ID_MISMATCH`), unknown keys outside `extensions` (derived from JSON Schema), missing required curation fields (including `Part.model`), ambiguous multi-option `freehub`/`spoke_holes`/`rotor_mount` (`CATALOG_AMBIGUOUS_PART_INTERFACE`), `part.quantity`, non-HTTPS `sourceUrl`, missing `asOf`, duplicate IDs, broken `bundle.items[].partId` refs, or invalid/mismatched `frame.stockForkId` and `frame.stockShockId` refs |
 
 ## Schemas, Conformance, and Fixtures
