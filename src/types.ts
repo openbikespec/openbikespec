@@ -1,0 +1,348 @@
+export const SPEC_VERSION = 'openbikespec/v0.1' as const;
+
+export type SpecKind = 'frame' | 'part' | 'bundle' | 'build';
+export type CatalogKind = 'frame' | 'part' | 'bundle';
+export type WeightSource = 'claimed' | 'measured';
+export type InterfacePosition = 'front' | 'rear' | 'upper' | 'lower' | 'left' | 'right';
+
+export interface NumberRange {
+  min?: number;
+  max?: number;
+}
+
+export interface Provenance {
+  originCountries?: string[];
+  originNote?: string;
+}
+
+export interface Mount {
+  location: string;
+  kind: string;
+  bolts?: number;
+  count?: number;
+  maxLoadKg?: number;
+  note?: string;
+}
+
+export interface Interface {
+  role: string;
+  position?: InterfacePosition;
+  spec: string;
+  params?: Record<string, number | string | boolean>;
+  standardUrl?: string;
+  note?: string;
+}
+
+export interface Clearance {
+  bsdMm: number;
+  position: 'front' | 'rear';
+  maxTireWidthMm: number;
+  withFendersMm?: number;
+}
+
+export interface Fork {
+  offsetMm?: number;
+  axleToCrownMm?: number;
+  travelMm?: number;
+  sagPercent?: number;
+}
+
+export interface WheelTire {
+  bsdMm: number;
+  tireWidthMm: number;
+}
+
+export type FrameProfileSource = 'preset' | 'photo_derived' | 'cad' | 'measured';
+export type ProfilePoint2D = [number, number];
+export type TubeStation = [number, number] | [number, number, number];
+
+export interface TubeProfile {
+  depthMm?: number | [number, number];
+  stations?: TubeStation[];
+  startOnSeatTube?: number;
+  endOnSeatTube?: number;
+  endOffsetFromHtTopMm?: number;
+  endOffsetFromHtBottomMm?: number;
+}
+
+export interface ContourBody {
+  outer: ProfilePoint2D[];
+  holes?: ProfilePoint2D[][];
+}
+
+export interface ShockProfile {
+  mountA: ProfilePoint2D;
+  mountB: ProfilePoint2D;
+  bodyDepthMm?: number;
+}
+
+export interface FrameProfileTubes {
+  headTube?: TubeProfile;
+  topTube?: TubeProfile;
+  downTube?: TubeProfile;
+  seatTube?: TubeProfile;
+  chainstay?: TubeProfile;
+  seatstay?: TubeProfile;
+  fork?: TubeProfile;
+}
+
+export interface FrameProfileContours {
+  frontTriangle?: ContourBody;
+  rearTriangle?: ContourBody;
+  fork?: ContourBody;
+  shock?: ShockProfile;
+}
+
+/** @experimental Experimental in openbikespec/v0.1. Optional 2D visual shape profile in BB-origin mm. */
+export interface FrameProfile {
+  experimental?: boolean;
+  source?: FrameProfileSource;
+  note?: string;
+  tubes?: FrameProfileTubes;
+  contours?: FrameProfileContours;
+}
+
+export interface FrameGeometry {
+  stackMm?: number;
+  reachMm?: number;
+  headTubeAngleDeg?: number;
+  seatTubeAngleDeg?: number;
+  seatTubeAngleActualDeg?: number;
+  bbDropMm?: number;
+  bbHeightMm?: number;
+  chainstayLengthMm?: number;
+  chainstayRangeMm?: NumberRange;
+  frontCenterMm?: number;
+  headTubeLengthMm?: number;
+  seatTubeLengthCtMm?: number;
+  seatTubeLengthCcMm?: number;
+  effectiveTopTubeMm?: number;
+  wheelbaseMm?: number;
+  standoverMm?: number;
+  rearTravelMm?: number;
+  fork?: Fork;
+  settingLabel?: string;
+}
+
+export interface CockpitSetup {
+  barStyle?: string;
+  stemLengthMm?: number;
+  stemAngleDeg?: number;
+  spacersHeightMm?: number;
+  barWidthMm?: number;
+  barReachMm?: number;
+  barDropMm?: number;
+  barFlareDeg?: number;
+  hoodReachOffsetMm?: number;
+  barRiseMm?: number;
+  barBacksweepDeg?: number;
+  barUpsweepDeg?: number;
+}
+
+export interface SeatingSetup {
+  saddleHeightMm?: number;
+  saddleSetbackOffsetMm?: number;
+  dropperTravelMm?: number;
+}
+
+export interface DrivetrainSetup {
+  type?: string;
+  chainrings?: number[];
+  cassetteMinTeeth?: number;
+  cassetteMaxTeeth?: number;
+  lowestRatio?: number;
+  highestRatio?: number;
+  gearRangePercent?: number;
+}
+
+export interface BuildSetup {
+  wheels?: {
+    front?: WheelTire;
+    rear?: WheelTire;
+  };
+  cockpit?: CockpitSetup;
+  seating?: SeatingSetup;
+  crankLengthMm?: number;
+  fork?: Fork;
+  rearSagPercent?: number;
+  drivetrain?: DrivetrainSetup;
+}
+
+export interface SubjectiveFeel {
+  notes?: string;
+  tags?: string[];
+  reachFeel?: number;
+  heightFeel?: number;
+  handlingFeel?: number;
+  comfortRating?: number;
+}
+
+export interface Frame {
+  id?: string;
+  name: string;
+  brand?: string;
+  model?: string;
+  sku?: string;
+  modelYear?: number;
+  revision?: string;
+  supersedes?: string;
+  sizeLabel?: string;
+  discipline?: string;
+  material?: string;
+  tags?: string[];
+  barStyle?: string;
+  weightGrams?: number;
+  stockForkId?: string;
+  maxSystemWeightKg?: number;
+  riderHeightMm?: NumberRange;
+  geometry?: FrameGeometry;
+  /** @experimental Experimental in openbikespec/v0.1. Optional 2D visual shape profile in BB-origin mm. */
+  profile?: FrameProfile;
+  clearances?: Clearance[];
+  mounts?: Mount[];
+  interfaces?: Interface[];
+  provenance?: Provenance;
+  sourceUrl?: string;
+  asOf?: string;
+  notes?: string;
+  extensions?: Record<string, unknown>;
+}
+
+export interface Part {
+  id?: string;
+  name: string;
+  type?: string;
+  tags?: string[];
+  brand?: string;
+  sku?: string;
+  modelYear?: number;
+  revision?: string;
+  supersedes?: string;
+  specs?: string;
+  quantity?: number;
+  weightGrams?: number | null;
+  weightSource?: WeightSource;
+  fork?: Fork;
+  clearances?: Clearance[];
+  mounts?: Mount[];
+  interfaces?: Interface[];
+  provenance?: Provenance;
+  sourceUrl?: string;
+  asOf?: string;
+  notes?: string;
+  extensions?: Record<string, unknown>;
+}
+
+export interface BundleItem {
+  partId: string;
+  quantity?: number;
+  optional?: boolean;
+  note?: string;
+}
+
+export interface Bundle {
+  id: string;
+  name: string;
+  brand?: string;
+  tags?: string[];
+  modelYear?: number;
+  description?: string;
+  items: BundleItem[];
+  sourceUrl?: string;
+  asOf?: string;
+  notes?: string;
+  extensions?: Record<string, unknown>;
+}
+
+/** @experimental Experimental in openbikespec/v0.1. Build configuration referencing a Frame. */
+export interface Build {
+  id?: string;
+  frameId?: string;
+  forkId?: string;
+  name: string;
+  setup?: BuildSetup;
+  feel?: SubjectiveFeel;
+  parts?: Part[];
+  asOf?: string;
+  notes?: string;
+  extensions?: Record<string, unknown>;
+}
+
+export interface OpenBikeSpecFrameDoc {
+  specVersion: typeof SPEC_VERSION;
+  kind: 'frame';
+  frame: Frame;
+  extensions?: Record<string, unknown>;
+}
+
+export interface OpenBikeSpecPartDoc {
+  specVersion: typeof SPEC_VERSION;
+  kind: 'part';
+  part: Part;
+  extensions?: Record<string, unknown>;
+}
+
+export interface OpenBikeSpecBundleDoc {
+  specVersion: typeof SPEC_VERSION;
+  kind: 'bundle';
+  bundle: Bundle;
+  extensions?: Record<string, unknown>;
+}
+
+export interface OpenBikeSpecBuildDoc {
+  specVersion: typeof SPEC_VERSION;
+  kind: 'build';
+  build: Build;
+  frame?: Frame;
+  extensions?: Record<string, unknown>;
+}
+
+export type OpenBikeSpecDocument =
+  | OpenBikeSpecFrameDoc
+  | OpenBikeSpecPartDoc
+  | OpenBikeSpecBundleDoc
+  | OpenBikeSpecBuildDoc;
+
+export interface StandardReference {
+  name: string;
+  url?: string;
+}
+
+export interface InterfaceRoleDefinition {
+  role: string;
+  matingPair: string;
+  positions?: string[];
+  description: string;
+  canonicalSpecs?: string[];
+  specPattern?: string;
+  exampleSpecs: string[];
+  optionalParams?: string[];
+  standards: StandardReference[];
+}
+
+export interface InterfaceRegistry {
+  specVersion: string;
+  roles: InterfaceRoleDefinition[];
+}
+
+export interface MountRegistry {
+  specVersion: string;
+  locations: string[];
+  kinds: string[];
+}
+
+export interface PartTypeRegistry {
+  specVersion: string;
+  types: string[];
+}
+
+export interface CatalogIndex {
+  specVersion: typeof SPEC_VERSION;
+  indexVersion: 1;
+  source: string;
+  generatedAt: string;
+  contentHash: string;
+  frames: OpenBikeSpecFrameDoc[];
+  parts: OpenBikeSpecPartDoc[];
+  bundles: OpenBikeSpecBundleDoc[];
+}

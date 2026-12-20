@@ -1,0 +1,832 @@
+import { isValidCatalogId, mintFrameId } from './id.js';
+import { isValidIsoCountryCode } from './isoCountries.js';
+import type { CatalogKind, SpecKind } from './types.js';
+import {
+  INTERFACE_ROLES,
+  MOUNT_KINDS,
+  MOUNT_LOCATIONS,
+  PART_TYPES,
+  isCanonicalInterfaceSpec,
+} from './vocab.js';
+
+export { INTERFACE_ROLES, MOUNT_KINDS, MOUNT_LOCATIONS, PART_TYPES } from './vocab.js';
+
+export interface ValidationIssue {
+  layer: 1 | 2;
+  path: string;
+  message: string;
+  code: string;
+}
+
+export interface ValidationResult {
+  valid: boolean;
+  kind: SpecKind | null;
+  errors: ValidationIssue[];
+  warnings: ValidationIssue[];
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+export function isValidIsoDate(value: string): boolean {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+  if (!match) {
+    return false;
+  }
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  if (month < 1 || month > 12 || day < 1 || day > 31) {
+    return false;
+  }
+  const utc = new Date(Date.UTC(year, month - 1, day));
+  return (
+    utc.getUTCFullYear() === year &&
+    utc.getUTCMonth() === month - 1 &&
+    utc.getUTCDate() === day
+  );
+}
+
+function isValidHttpsUrl(value: unknown): value is string {
+  if (typeof value !== 'string' || !value.trim()) {
+    return false;
+  }
+  try {
+    const parsed = new URL(value);
+    return parsed.protocol === 'https:';
+  } catch {
+    return false;
+  }
+}
+
+function checkAsOf(
+  obj: Record<string, unknown>,
+  basePath: string,
+  errors: ValidationIssue[],
+): void {
+  const asOf = obj.asOf;
+  if (typeof asOf === 'string' && !isValidIsoDate(asOf)) {
+    errors.push({
+      layer: 2,
+      path: `${basePath}/asOf`,
+      message: `Invalid calendar date "${asOf}".`,
+      code: 'INVALID_CALENDAR_DATE',
+    });
+  }
+}
+
+function checkProvenance(
+  provenance: unknown,
+  basePath: string,
+  errors: ValidationIssue[],
+): void {
+  if (!isRecord(provenance) || !Array.isArray(provenance.originCountries)) {
+    return;
+  }
+  provenance.originCountries.forEach((code, index) => {
+    if (typeof code === 'string' && !isValidIsoCountryCode(code)) {
+      errors.push({
+        layer: 2,
+        path: `${basePath}/originCountries/${index}`,
+        message: `Invalid ISO 3166-1 alpha-2 country code "${code}".`,
+        code: 'INVALID_COUNTRY_CODE',
+      });
+    }
+  });
+}
+
+function checkRange(
+  range: unknown,
+  path: string,
+  errors: ValidationIssue[],
+): void {
+  if (!isRecord(range)) {
+    return;
+  }
+  const { min, max } = range;
+  if (typeof min === 'number' && typeof max === 'number' && min > max) {
+    errors.push({
+      layer: 2,
+      path,
+      message: `Range min (${min}) must be <= max (${max}).`,
+      code: 'INVALID_NUMBER_RANGE',
+    });
+  }
+}
+
+function checkOutlierBound(
+  value: unknown,
+  min: number,
+  max: number,
+  path: string,
+  label: string,
+  warnings: ValidationIssue[],
+): void {
+  if (typeof value === 'number' && (value < min || value > max)) {
+    warnings.push({
+      layer: 2,
+      path,
+      message: `${label} (${value}) is outside typical range [${min}, ${max}].`,
+      code: 'OUTLIER_GEOMETRY',
+    });
+  }
+}
+
+function checkInterfaces(
+  interfaces: unknown,
+  basePath: string,
+  warnings: ValidationIssue[],
+): void {
+  if (!Array.isArray(interfaces)) {
+    return;
+  }
+  interfaces.forEach((entry, index) => {
+    if (!isRecord(entry)) {
+      return;
+    }
+    const role = entry.role;
+    const spec = entry.spec;
+    if (typeof role === 'string' && role.length > 0 && !INTERFACE_ROLES.has(role)) {
+      warnings.push({
+        layer: 2,
+        path: `${basePath}/${index}/role`,
+        message: `Unrecognized interface role "${role}".`,
+        code: 'UNKNOWN_INTERFACE_ROLE',
+      });
+    } else if (
+      typeof role === 'string' &&
+      typeof spec === 'string' &&
+      !isCanonicalInterfaceSpec(role, spec)
+    ) {
+      warnings.push({
+        layer: 2,
+        path: `${basePath}/${index}/spec`,
+        message: `Non-canonical spec "${spec}" for interface role "${role}".`,
+        code: 'NON_CANONICAL_INTERFACE_SPEC',
+      });
+    }
+  });
+}
+
+function checkClearances(
+  clearances: unknown,
+  basePath: string,
+  errors: ValidationIssue[],
+): void {
+  if (!Array.isArray(clearances)) {
+    return;
+  }
+  clearances.forEach((clearance, index) => {
+    if (!isRecord(clearance)) {
+      return;
+    }
+    const maxWidth = clearance.maxTireWidthMm;
+    const withFenders = clearance.withFendersMm;
+    if (
+      typeof maxWidth === 'number' &&
+      typeof withFenders === 'number' &&
+      withFenders > maxWidth
+    ) {
+      errors.push({
+        layer: 2,
+        path: `${basePath}/${index}`,
+        message: `withFendersMm (${withFenders}) must be <= maxTireWidthMm (${maxWidth}).`,
+        code: 'INVALID_FENDER_CLEARANCE',
+      });
+    }
+  });
+}
+
+function checkMounts(
+  mounts: unknown,
+  basePath: string,
+  warnings: ValidationIssue[],
+): void {
+  if (!Array.isArray(mounts)) {
+    return;
+  }
+  mounts.forEach((mount, index) => {
+    if (!isRecord(mount)) {
+      return;
+    }
+    if (
+      typeof mount.location === 'string' &&
+      mount.location.length > 0 &&
+      !MOUNT_LOCATIONS.has(mount.location)
+    ) {
+      warnings.push({
+        layer: 2,
+        path: `${basePath}/${index}/location`,
+        message: `Unrecognized mount location "${mount.location}".`,
+        code: 'UNKNOWN_MOUNT_LOCATION',
+      });
+    }
+    if (
+      typeof mount.kind === 'string' &&
+      mount.kind.length > 0 &&
+      !MOUNT_KINDS.has(mount.kind)
+    ) {
+      warnings.push({
+        layer: 2,
+        path: `${basePath}/${index}/kind`,
+        message: `Unrecognized mount kind "${mount.kind}".`,
+        code: 'UNKNOWN_MOUNT_KIND',
+      });
+    }
+  });
+}
+
+function checkFrameForkProperties(
+  frame: Record<string, unknown>,
+  basePath: string,
+  warnings: ValidationIssue[],
+): void {
+  if (Array.isArray(frame.clearances)) {
+    frame.clearances.forEach((clearance, index) => {
+      if (isRecord(clearance) && clearance.position === 'front') {
+        warnings.push({
+          layer: 2,
+          path: `${basePath}/clearances/${index}`,
+          message: 'Front tire clearance belongs on a fork Part record referenced via stockForkId.',
+          code: 'FRAME_FORK_PROPERTY',
+        });
+      }
+    });
+  }
+
+  if (Array.isArray(frame.mounts)) {
+    frame.mounts.forEach((mount, index) => {
+      if (
+        isRecord(mount) &&
+        (mount.location === 'fork_blade' || mount.location === 'fork_crown')
+      ) {
+        warnings.push({
+          layer: 2,
+          path: `${basePath}/mounts/${index}`,
+          message: `Mount location "${mount.location}" belongs on a fork Part record referenced via stockForkId.`,
+          code: 'FRAME_FORK_PROPERTY',
+        });
+      }
+    });
+  }
+
+  if (Array.isArray(frame.interfaces)) {
+    frame.interfaces.forEach((entry, index) => {
+      if (!isRecord(entry)) {
+        return;
+      }
+      const role = entry.role;
+      const position = entry.position;
+      if (role === 'steerer') {
+        warnings.push({
+          layer: 2,
+          path: `${basePath}/interfaces/${index}`,
+          message: 'Interface role "steerer" belongs on a fork Part record referenced via stockForkId.',
+          code: 'FRAME_FORK_PROPERTY',
+        });
+      } else if ((role === 'axle' || role === 'brake_mount') && position === 'front') {
+        warnings.push({
+          layer: 2,
+          path: `${basePath}/interfaces/${index}`,
+          message: `Front "${role}" interface belongs on a fork Part record referenced via stockForkId.`,
+          code: 'FRAME_FORK_PROPERTY',
+        });
+      }
+    });
+  }
+}
+
+function checkForkWarnings(
+  fork: unknown,
+  basePath: string,
+  warnings: ValidationIssue[],
+): void {
+  if (!isRecord(fork)) {
+    return;
+  }
+  checkOutlierBound(fork.offsetMm, 20, 80, `${basePath}/offsetMm`, 'Fork offset', warnings);
+  checkOutlierBound(
+    fork.axleToCrownMm,
+    300,
+    650,
+    `${basePath}/axleToCrownMm`,
+    'Fork axle-to-crown',
+    warnings,
+  );
+}
+
+const PROFILE_TUBE_KEYS = [
+  'headTube',
+  'topTube',
+  'downTube',
+  'seatTube',
+  'chainstay',
+  'seatstay',
+  'fork',
+] as const;
+
+function checkProfileDepthOutlier(
+  depth: unknown,
+  path: string,
+  label: string,
+  warnings: ValidationIssue[],
+): void {
+  if (typeof depth === 'number' && (depth < 6 || depth > 160)) {
+    warnings.push({
+      layer: 2,
+      path,
+      message: `${label} (${depth} mm) is outside typical range [6, 160].`,
+      code: 'OUTLIER_PROFILE',
+    });
+  }
+}
+
+function validateFrameProfile(
+  profile: Record<string, unknown>,
+  basePath: string,
+  errors: ValidationIssue[],
+  warnings: ValidationIssue[],
+): void {
+  if (isRecord(profile.tubes)) {
+    for (const key of PROFILE_TUBE_KEYS) {
+      const tube = profile.tubes[key];
+      if (!isRecord(tube)) {
+        continue;
+      }
+      const tubePath = `${basePath}/tubes/${key}`;
+      if (typeof tube.depthMm === 'number') {
+        checkProfileDepthOutlier(tube.depthMm, `${tubePath}/depthMm`, `${key} depth`, warnings);
+      } else if (Array.isArray(tube.depthMm)) {
+        tube.depthMm.forEach((d, idx) => {
+          checkProfileDepthOutlier(d, `${tubePath}/depthMm/${idx}`, `${key} depth`, warnings);
+        });
+      }
+
+      if (Array.isArray(tube.stations)) {
+        let prevT = -Infinity;
+        let ordered = true;
+        tube.stations.forEach((station, idx) => {
+          if (!Array.isArray(station)) {
+            return;
+          }
+          const t = station[0];
+          const d = station[1];
+          if (typeof t === 'number') {
+            if (t <= prevT) {
+              ordered = false;
+            }
+            prevT = t;
+          }
+          checkProfileDepthOutlier(
+            d,
+            `${tubePath}/stations/${idx}/1`,
+            `${key} station depth`,
+            warnings,
+          );
+        });
+        if (!ordered) {
+          errors.push({
+            layer: 2,
+            path: `${tubePath}/stations`,
+            message: `${key} stations must have strictly increasing t values.`,
+            code: 'INVALID_PROFILE_STATIONS',
+          });
+        }
+      }
+    }
+  }
+
+  if (isRecord(profile.contours) && isRecord(profile.contours.shock)) {
+    const bodyDepthMm = profile.contours.shock.bodyDepthMm;
+    if (typeof bodyDepthMm === 'number' && (bodyDepthMm < 10 || bodyDepthMm > 120)) {
+      warnings.push({
+        layer: 2,
+        path: `${basePath}/contours/shock/bodyDepthMm`,
+        message: `Shock body depth (${bodyDepthMm} mm) is outside typical range [10, 120].`,
+        code: 'OUTLIER_PROFILE',
+      });
+    }
+  }
+}
+
+function validateFrameEntity(
+  frame: Record<string, unknown>,
+  basePath: string,
+  errors: ValidationIssue[],
+  warnings: ValidationIssue[],
+): void {
+  checkAsOf(frame, basePath, errors);
+  checkProvenance(frame.provenance, `${basePath}/provenance`, errors);
+  checkRange(frame.riderHeightMm, `${basePath}/riderHeightMm`, errors);
+
+  if (isRecord(frame.geometry)) {
+    const geo = frame.geometry;
+    const geoPath = `${basePath}/geometry`;
+    checkRange(geo.chainstayRangeMm, `${geoPath}/chainstayRangeMm`, errors);
+    checkOutlierBound(geo.headTubeAngleDeg, 60, 78, `${geoPath}/headTubeAngleDeg`, 'Head tube angle', warnings);
+    checkOutlierBound(geo.seatTubeAngleDeg, 65, 82, `${geoPath}/seatTubeAngleDeg`, 'Seat tube angle', warnings);
+    checkOutlierBound(
+      geo.seatTubeAngleActualDeg,
+      65,
+      82,
+      `${geoPath}/seatTubeAngleActualDeg`,
+      'Actual seat tube angle',
+      warnings,
+    );
+    checkOutlierBound(geo.stackMm, 350, 800, `${geoPath}/stackMm`, 'Stack', warnings);
+    checkOutlierBound(geo.reachMm, 250, 600, `${geoPath}/reachMm`, 'Reach', warnings);
+    checkOutlierBound(geo.bbDropMm, -60, 120, `${geoPath}/bbDropMm`, 'BB drop', warnings);
+    checkOutlierBound(
+      geo.chainstayLengthMm,
+      350,
+      600,
+      `${geoPath}/chainstayLengthMm`,
+      'Chainstay length',
+      warnings,
+    );
+    checkOutlierBound(geo.wheelbaseMm, 900, 1400, `${geoPath}/wheelbaseMm`, 'Wheelbase', warnings);
+    checkOutlierBound(geo.standoverMm, 550, 1000, `${geoPath}/standoverMm`, 'Standover', warnings);
+    checkOutlierBound(
+      geo.headTubeLengthMm,
+      70,
+      300,
+      `${geoPath}/headTubeLengthMm`,
+      'Head tube length',
+      warnings,
+    );
+    checkOutlierBound(
+      geo.seatTubeLengthCtMm,
+      300,
+      750,
+      `${geoPath}/seatTubeLengthCtMm`,
+      'Seat tube length (c-t)',
+      warnings,
+    );
+    checkOutlierBound(
+      geo.seatTubeLengthCcMm,
+      300,
+      750,
+      `${geoPath}/seatTubeLengthCcMm`,
+      'Seat tube length (c-c)',
+      warnings,
+    );
+    if (
+      typeof geo.seatTubeLengthCcMm === 'number' &&
+      typeof geo.seatTubeLengthCtMm === 'number' &&
+      geo.seatTubeLengthCcMm > geo.seatTubeLengthCtMm
+    ) {
+      errors.push({
+        layer: 2,
+        path: `${geoPath}/seatTubeLengthCcMm`,
+        message: `seatTubeLengthCcMm (${geo.seatTubeLengthCcMm}) must be <= seatTubeLengthCtMm (${geo.seatTubeLengthCtMm}).`,
+        code: 'INVALID_SEAT_TUBE_LENGTH',
+      });
+    }
+    checkOutlierBound(
+      geo.effectiveTopTubeMm,
+      450,
+      720,
+      `${geoPath}/effectiveTopTubeMm`,
+      'Effective top tube',
+      warnings,
+    );
+    checkOutlierBound(
+      geo.frontCenterMm,
+      500,
+      950,
+      `${geoPath}/frontCenterMm`,
+      'Front center',
+      warnings,
+    );
+    checkForkWarnings(geo.fork, `${geoPath}/fork`, warnings);
+  }
+
+  checkClearances(frame.clearances, `${basePath}/clearances`, errors);
+  checkMounts(frame.mounts, `${basePath}/mounts`, warnings);
+  checkInterfaces(frame.interfaces, `${basePath}/interfaces`, warnings);
+  checkFrameForkProperties(frame, basePath, warnings);
+
+  // Only validate top-level Frame.profile; extensions remain opaque to the spec validator.
+  if (isRecord(frame.profile)) {
+    validateFrameProfile(frame.profile, `${basePath}/profile`, errors, warnings);
+  }
+}
+
+function validatePartEntity(
+  part: Record<string, unknown>,
+  basePath: string,
+  errors: ValidationIssue[],
+  warnings: ValidationIssue[],
+): void {
+  checkAsOf(part, basePath, errors);
+  checkProvenance(part.provenance, `${basePath}/provenance`, errors);
+  if (
+    part.weightSource !== undefined &&
+    typeof part.weightGrams !== 'number'
+  ) {
+    errors.push({
+      layer: 2,
+      path: `${basePath}/weightSource`,
+      message: 'weightSource must be omitted when weightGrams is null or omitted.',
+      code: 'WEIGHT_SOURCE_WITHOUT_WEIGHT',
+    });
+  }
+  if (
+    typeof part.type === 'string' &&
+    part.type.length > 0 &&
+    !PART_TYPES.has(part.type)
+  ) {
+    warnings.push({
+      layer: 2,
+      path: `${basePath}/type`,
+      message: `Unrecognized part type "${part.type}".`,
+      code: 'UNKNOWN_PART_TYPE',
+    });
+  }
+  if (
+    part.fork !== undefined &&
+    typeof part.type === 'string' &&
+    part.type.length > 0 &&
+    part.type !== 'fork'
+  ) {
+    warnings.push({
+      layer: 2,
+      path: `${basePath}/fork`,
+      message: `Part type "${part.type}" should only include fork geometry on type "fork".`,
+      code: 'NON_FORK_PART_GEOMETRY',
+    });
+  }
+  checkForkWarnings(part.fork, `${basePath}/fork`, warnings);
+  checkClearances(part.clearances, `${basePath}/clearances`, errors);
+  checkMounts(part.mounts, `${basePath}/mounts`, warnings);
+  checkInterfaces(part.interfaces, `${basePath}/interfaces`, warnings);
+}
+
+function validateBundleEntity(
+  bundle: Record<string, unknown>,
+  basePath: string,
+  errors: ValidationIssue[],
+): void {
+  checkAsOf(bundle, basePath, errors);
+  if (Array.isArray(bundle.items)) {
+    const seen = new Set<string>();
+    bundle.items.forEach((item, index) => {
+      if (!isRecord(item) || typeof item.partId !== 'string') {
+        return;
+      }
+      if (seen.has(item.partId)) {
+        errors.push({
+          layer: 2,
+          path: `${basePath}/items/${index}/partId`,
+          message: `Duplicate partId "${item.partId}" in bundle.items.`,
+          code: 'DUPLICATE_BUNDLE_PART_ID',
+        });
+      } else {
+        seen.add(item.partId);
+      }
+    });
+  }
+}
+
+function validateBuildEntity(
+  build: Record<string, unknown>,
+  basePath: string,
+  errors: ValidationIssue[],
+  warnings: ValidationIssue[],
+): void {
+  checkAsOf(build, basePath, errors);
+
+  if (isRecord(build.setup)) {
+    checkForkWarnings(build.setup.fork, `${basePath}/setup/fork`, warnings);
+    if (isRecord(build.setup.drivetrain)) {
+      const dt = build.setup.drivetrain;
+      const dtPath = `${basePath}/setup/drivetrain`;
+      if (
+        typeof dt.cassetteMinTeeth === 'number' &&
+        typeof dt.cassetteMaxTeeth === 'number' &&
+        dt.cassetteMinTeeth > dt.cassetteMaxTeeth
+      ) {
+        errors.push({
+          layer: 2,
+          path: dtPath,
+          message: `cassetteMinTeeth (${dt.cassetteMinTeeth}) must be <= cassetteMaxTeeth (${dt.cassetteMaxTeeth}).`,
+          code: 'INVALID_CASSETTE_RANGE',
+        });
+      }
+      if (
+        typeof dt.lowestRatio === 'number' &&
+        typeof dt.highestRatio === 'number' &&
+        dt.lowestRatio > dt.highestRatio
+      ) {
+        errors.push({
+          layer: 2,
+          path: dtPath,
+          message: `lowestRatio (${dt.lowestRatio}) must be <= highestRatio (${dt.highestRatio}).`,
+          code: 'INVALID_DRIVETRAIN_RATIO',
+        });
+      }
+    }
+  }
+
+  if (Array.isArray(build.parts)) {
+    build.parts.forEach((part, index) => {
+      if (isRecord(part)) {
+        validatePartEntity(part, `${basePath}/parts/${index}`, errors, warnings);
+      }
+    });
+  }
+}
+
+export function runLayer2Validation(
+  doc: Record<string, unknown>,
+  kind: SpecKind,
+): { errors: ValidationIssue[]; warnings: ValidationIssue[] } {
+  const errors: ValidationIssue[] = [];
+  const warnings: ValidationIssue[] = [];
+
+  if (kind === 'frame' && isRecord(doc.frame)) {
+    validateFrameEntity(doc.frame, '/frame', errors, warnings);
+  } else if (kind === 'part' && isRecord(doc.part)) {
+    validatePartEntity(doc.part, '/part', errors, warnings);
+  } else if (kind === 'bundle' && isRecord(doc.bundle)) {
+    validateBundleEntity(doc.bundle, '/bundle', errors);
+  } else if (kind === 'build') {
+    if (isRecord(doc.build)) {
+      validateBuildEntity(doc.build, '/build', errors, warnings);
+    }
+    if (isRecord(doc.frame)) {
+      validateFrameEntity(doc.frame, '/frame', errors, warnings);
+      if (
+        isRecord(doc.build) &&
+        typeof doc.frame.id === 'string' &&
+        typeof doc.build.frameId === 'string' &&
+        doc.frame.id !== doc.build.frameId
+      ) {
+        errors.push({
+          layer: 2,
+          path: '/build/frameId',
+          message: `build.frameId ("${doc.build.frameId}") must match embedded frame.id ("${doc.frame.id}").`,
+          code: 'FRAME_ID_MISMATCH',
+        });
+      }
+    }
+  }
+
+  return { errors, warnings };
+}
+
+/**
+ * Pure curation policy checks enforced on records published in the official openbikespec catalog.
+ * Unknown-property rejection is derived directly from JSON Schema in validateCatalogRecord().
+ */
+export function validateCatalogHygiene(
+  doc: Record<string, unknown>,
+  expectedKind: CatalogKind,
+): ValidationIssue[] {
+  const errors: ValidationIssue[] = [];
+  if (doc.kind !== expectedKind) {
+    errors.push({
+      layer: 2,
+      path: '/kind',
+      message: `Expected kind "${expectedKind}" for this catalog directory, got "${String(doc.kind ?? '')}".`,
+      code: 'CATALOG_KIND_MISMATCH',
+    });
+    return errors;
+  }
+
+  const entity = doc[expectedKind];
+  if (!isRecord(entity)) {
+    return errors;
+  }
+
+  const id = entity.id;
+  if (typeof id !== 'string' || !isValidCatalogId(id, expectedKind)) {
+    errors.push({
+      layer: 2,
+      path: `/${expectedKind}/id`,
+      message: `Catalog ID must match the ASCII openbikespec.org/${expectedKind}/... template. Got "${typeof id === 'string' ? id : ''}".`,
+      code: 'CATALOG_ID_NAMESPACE',
+    });
+  }
+
+  if (!isValidHttpsUrl(entity.sourceUrl)) {
+    errors.push({
+      layer: 2,
+      path: `/${expectedKind}/sourceUrl`,
+      message: `Catalog records must include a valid https:// sourceUrl on ${expectedKind}.`,
+      code: 'CATALOG_MISSING_SOURCE_URL',
+    });
+  }
+
+  if (typeof entity.asOf !== 'string' || !isValidIsoDate(entity.asOf)) {
+    errors.push({
+      layer: 2,
+      path: `/${expectedKind}/asOf`,
+      message: `Catalog records must include a valid YYYY-MM-DD asOf date on ${expectedKind}.`,
+      code: 'CATALOG_MISSING_AS_OF',
+    });
+  }
+
+  if (expectedKind === 'part') {
+    if (typeof entity.brand !== 'string' || entity.brand.trim().length === 0) {
+      errors.push({
+        layer: 2,
+        path: '/part/brand',
+        message: 'Catalog part records must include a non-empty brand.',
+        code: 'CATALOG_MISSING_BRAND',
+      });
+    }
+    if (typeof entity.type !== 'string' || entity.type.trim().length === 0) {
+      errors.push({
+        layer: 2,
+        path: '/part/type',
+        message: 'Catalog part records must include a non-empty type.',
+        code: 'CATALOG_MISSING_PART_TYPE',
+      });
+    }
+    if (entity.quantity !== undefined) {
+      errors.push({
+        layer: 2,
+        path: '/part/quantity',
+        message: 'Catalog .part.json records describe one unit; put quantity on bundle or build line items instead.',
+        code: 'CATALOG_PART_QUANTITY_FORBIDDEN',
+      });
+    }
+  } else if (expectedKind === 'frame') {
+    if (typeof entity.brand !== 'string' || entity.brand.trim().length === 0) {
+      errors.push({
+        layer: 2,
+        path: '/frame/brand',
+        message: 'Catalog frame records must include a non-empty brand.',
+        code: 'CATALOG_MISSING_BRAND',
+      });
+    }
+    if (typeof entity.model !== 'string' || entity.model.trim().length === 0) {
+      errors.push({
+        layer: 2,
+        path: '/frame/model',
+        message: 'Catalog frame records must include a non-empty model.',
+        code: 'CATALOG_MISSING_FRAME_MODEL',
+      });
+    }
+    if (typeof entity.sizeLabel !== 'string' || entity.sizeLabel.trim().length === 0) {
+      errors.push({
+        layer: 2,
+        path: '/frame/sizeLabel',
+        message: 'Catalog frame records must include a non-empty sizeLabel.',
+        code: 'CATALOG_MISSING_SIZE_LABEL',
+      });
+    }
+    if (
+      entity.stockForkId !== undefined &&
+      (typeof entity.stockForkId !== 'string' || !isValidCatalogId(entity.stockForkId, 'part'))
+    ) {
+      errors.push({
+        layer: 2,
+        path: '/frame/stockForkId',
+        message: `Catalog frame stockForkId must match the ASCII openbikespec.org/part/... template. Got "${String(entity.stockForkId ?? '')}".`,
+        code: 'CATALOG_INVALID_STOCK_FORK_ID',
+      });
+    }
+    if (
+      typeof id === 'string' &&
+      isValidCatalogId(id, 'frame') &&
+      typeof entity.brand === 'string' &&
+      entity.brand.trim().length > 0 &&
+      typeof entity.model === 'string' &&
+      entity.model.trim().length > 0 &&
+      typeof entity.sizeLabel === 'string' &&
+      entity.sizeLabel.trim().length > 0
+    ) {
+      const geo = isRecord(entity.geometry) ? entity.geometry : undefined;
+      try {
+        const expectedId = mintFrameId({
+          brand: entity.brand,
+          model: entity.model,
+          modelYear: typeof entity.modelYear === 'number' ? entity.modelYear : undefined,
+          revision: typeof entity.revision === 'string' ? entity.revision : undefined,
+          sizeLabel: entity.sizeLabel,
+          settingLabel: typeof geo?.settingLabel === 'string' ? geo.settingLabel : undefined,
+        });
+        if (expectedId !== id) {
+          errors.push({
+            layer: 2,
+            path: '/frame/id',
+            message: `Catalog frame ID "${id}" must match minted ID "${expectedId}".`,
+            code: 'CATALOG_FRAME_ID_MISMATCH',
+          });
+        }
+      } catch (err) {
+        errors.push({
+          layer: 2,
+          path: '/frame/id',
+          message: `Cannot derive canonical frame ID: ${err instanceof Error ? err.message : String(err)}.`,
+          code: 'CATALOG_FRAME_ID_MISMATCH',
+        });
+      }
+    }
+  }
+
+  return errors;
+}
