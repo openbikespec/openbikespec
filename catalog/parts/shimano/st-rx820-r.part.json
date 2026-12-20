@@ -24,7 +24,12 @@
       },
       {
         "role": "shift_actuation",
+        "position": "rear",
         "spec": "shimano_road_12_mech"
+      },
+      {
+        "role": "control_clamp",
+        "spec": "23.8"
       }
     ]
   }

@@ -29,12 +29,18 @@
       },
       {
         "role": "shift_actuation",
+        "position": "rear",
         "spec": "microshift_advent_x"
       },
       {
         "role": "chain_profile",
         "spec": "standard_10"
       }
-    ]
+    ],
+    "rearDerailleur": {
+      "speeds": 10,
+      "maxCogTeeth": 48,
+      "minCogTeeth": 11
+    }
   }
 }

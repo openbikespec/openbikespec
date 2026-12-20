@@ -20,6 +20,12 @@
     "sourceUrl": "https://www.pnwcomponents.com/products/range-dropper-lever",
     "asOf": "2026-12-19",
     "notes": "Compatible with cable-actuated dropper posts; does not support Shimano I-Spec mounts.",
-    "model": "Range Dropper Lever"
+    "model": "Range Dropper Lever",
+    "interfaces": [
+      {
+        "role": "control_clamp",
+        "spec": "22.2"
+      }
+    ]
   }
 }

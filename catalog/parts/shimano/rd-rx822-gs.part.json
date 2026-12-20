@@ -24,12 +24,18 @@
       },
       {
         "role": "shift_actuation",
+        "position": "rear",
         "spec": "shimano_road_12_mech"
       },
       {
         "role": "chain_profile",
         "spec": "shimano_hg_plus_12"
       }
-    ]
+    ],
+    "rearDerailleur": {
+      "speeds": 12,
+      "maxCogTeeth": 45,
+      "minCogTeeth": 10
+    }
   }
 }

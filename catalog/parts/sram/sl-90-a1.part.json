@@ -26,7 +26,12 @@
     "interfaces": [
       {
         "role": "shift_actuation",
+        "position": "rear",
         "spec": "sram_t_type_mech"
+      },
+      {
+        "role": "control_clamp",
+        "spec": "22.2"
       }
     ]
   }

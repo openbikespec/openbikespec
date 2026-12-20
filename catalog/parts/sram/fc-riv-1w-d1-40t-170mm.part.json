@@ -12,7 +12,10 @@
     "interfaces": [
       {
         "role": "crank_spindle",
-        "spec": "DUB-28.99"
+        "spec": "DUB-28.99",
+        "params": {
+          "spindleWidth": "road_wide"
+        }
       },
       {
         "role": "chain_profile",

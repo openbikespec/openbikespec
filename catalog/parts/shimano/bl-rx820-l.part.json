@@ -21,6 +21,10 @@
       {
         "role": "brake_actuation",
         "spec": "hydraulic_mineral_shimano"
+      },
+      {
+        "role": "control_clamp",
+        "spec": "23.8"
       }
     ]
   }

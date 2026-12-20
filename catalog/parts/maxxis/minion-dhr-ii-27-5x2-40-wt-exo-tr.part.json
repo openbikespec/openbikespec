@@ -32,7 +32,11 @@
     "tire": {
       "bsdMm": 584,
       "widthMm": 61,
-      "tubelessReady": true
+      "tubelessReady": true,
+      "recommendedRimWidthMm": {
+        "min": 30,
+        "max": 35
+      }
     }
   }
 }

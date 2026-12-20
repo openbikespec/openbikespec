@@ -32,6 +32,10 @@
     "sourceUrl": "https://productinfo.shimano.com/en/product/BR-M8120",
     "asOf": "2026-12-19",
     "notes": "Single caliper (front/rear); pair requires quantity 2. Claimed average weight 141 g caliper only (front 800mm kit 289 g).",
-    "model": "Deore XT BR-M8120"
+    "model": "Deore XT BR-M8120",
+    "brake": {
+      "pistons": 4,
+      "recommendedRotorThicknessMm": 1.8
+    }
   }
 }

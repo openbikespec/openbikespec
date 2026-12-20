@@ -29,12 +29,19 @@
       },
       {
         "role": "shift_actuation",
+        "position": "rear",
         "spec": "shimano_mtb_12_mech"
       },
       {
         "role": "chain_profile",
         "spec": "shimano_hg_plus_12"
       }
-    ]
+    ],
+    "rearDerailleur": {
+      "speeds": 12,
+      "maxCogTeeth": 51,
+      "minCogTeeth": 10,
+      "totalCapacityTeeth": 41
+    }
   }
 }

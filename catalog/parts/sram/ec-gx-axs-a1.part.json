@@ -26,6 +26,10 @@
       {
         "role": "shift_actuation",
         "spec": "sram_axs"
+      },
+      {
+        "role": "control_clamp",
+        "spec": "22.2"
       }
     ]
   }

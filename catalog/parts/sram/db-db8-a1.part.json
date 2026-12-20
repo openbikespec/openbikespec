@@ -23,6 +23,10 @@
       {
         "role": "brake_actuation",
         "spec": "hydraulic_mineral_sram"
+      },
+      {
+        "role": "control_clamp",
+        "spec": "22.2"
       }
     ],
     "provenance": {
@@ -31,6 +35,11 @@
     "sourceUrl": "https://www.sram.com/en/sram/models/db-db8-a1",
     "asOf": "2026-12-19",
     "notes": "Single-wheel brake unit; front and rear pair requires quantity 2 on a bundle or build line item. Weight omitted because not published by SRAM.",
-    "model": "DB8"
+    "model": "DB8",
+    "brake": {
+      "pistons": 4,
+      "minRotorThicknessMm": 1.85,
+      "maxRotorThicknessMm": 2
+    }
   }
 }

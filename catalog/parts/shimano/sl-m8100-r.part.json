@@ -25,7 +25,12 @@
     "interfaces": [
       {
         "role": "shift_actuation",
+        "position": "rear",
         "spec": "shimano_mtb_12_mech"
+      },
+      {
+        "role": "control_clamp",
+        "spec": "22.2"
       }
     ]
   }

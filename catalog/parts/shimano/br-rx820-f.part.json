@@ -27,6 +27,10 @@
     "notes": "Claimed average weight from Shimano product specification sheet.",
     "asOf": "2026-12-19",
     "sourceUrl": "https://productinfo.shimano.com/en/product/BR-RX820-F",
-    "model": "GRX BR-RX820"
+    "model": "GRX BR-RX820",
+    "brake": {
+      "pistons": 2,
+      "recommendedRotorThicknessMm": 1.8
+    }
   }
 }

@@ -26,7 +26,10 @@
       },
       {
         "role": "crank_spindle",
-        "spec": "HTII-24"
+        "spec": "HTII-24",
+        "params": {
+          "spindleWidth": "mtb"
+        }
       }
     ],
     "provenance": {

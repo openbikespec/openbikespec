@@ -30,6 +30,11 @@
         "role": "chain_profile",
         "spec": "sram_flattop_road"
       }
-    ]
+    ],
+    "rearDerailleur": {
+      "speeds": 12,
+      "maxCogTeeth": 44,
+      "minCogTeeth": 10
+    }
   }
 }

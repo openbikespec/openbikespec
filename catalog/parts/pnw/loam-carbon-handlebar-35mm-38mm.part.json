@@ -21,6 +21,10 @@
         "params": {
           "maxClampWidthMm": 70
         }
+      },
+      {
+        "role": "control_clamp",
+        "spec": "22.2"
       }
     ],
     "provenance": {

@@ -21,6 +21,10 @@
       {
         "role": "shift_actuation",
         "spec": "sram_axs"
+      },
+      {
+        "role": "control_clamp",
+        "spec": "23.8"
       }
     ],
     "provenance": {
@@ -29,6 +33,10 @@
     "notes": "One side unit; pair requires quantity 2 on a bundle or build line item. Weight omitted because not published on fetched SRAM page.",
     "asOf": "2026-12-19",
     "sourceUrl": "https://www.sram.com/en/sram/models/ed-riv-d1",
-    "model": "Rival eTap AXS HRD"
+    "model": "Rival eTap AXS HRD",
+    "brake": {
+      "pistons": 2,
+      "recommendedRotorThicknessMm": 1.85
+    }
   }
 }

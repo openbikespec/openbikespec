@@ -32,6 +32,10 @@
     "sourceUrl": "https://productinfo.shimano.com/en/product/BR-M8220",
     "asOf": "2026-12-19",
     "notes": "Single caliper (front/rear); pair requires quantity 2. Claimed average weight 148 g caliper only (complete kit 310 g front / 330 g rear).",
-    "model": "Deore XT BR-M8220"
+    "model": "Deore XT BR-M8220",
+    "brake": {
+      "pistons": 4,
+      "recommendedRotorThicknessMm": 1.8
+    }
   }
 }
