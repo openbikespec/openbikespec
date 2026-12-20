@@ -1,0 +1,13 @@
+{
+  "bad-country-code.part.json": "PATTERN",
+  "bad-date.frame.json": "PATTERN",
+  "bad-profile-stations.frame.json": "INVALID_PROFILE_STATIONS",
+  "duplicate-bundle-part.bundle.json": "DUPLICATE_BUNDLE_PART_ID",
+  "empty-bundle-items.bundle.json": "MINITEMS",
+  "incomplete-clearance.frame.json": "REQUIRED",
+  "invalid-calendar-date.frame.json": "INVALID_CALENDAR_DATE",
+  "negative-weight.part.json": "MINIMUM",
+  "uk-country-code.part.json": "INVALID_COUNTRY_CODE",
+  "weight-source-without-weight.part.json": "WEIGHT_SOURCE_WITHOUT_WEIGHT",
+  "wrong-version.build.json": "CONST"
+}

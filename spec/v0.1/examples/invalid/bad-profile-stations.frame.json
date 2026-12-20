@@ -1,0 +1,20 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "frame",
+  "frame": {
+    "name": "Bad Profile Stations",
+    "profile": {
+      "experimental": true,
+      "source": "measured",
+      "tubes": {
+        "downTube": {
+          "stations": [
+            [0.0, 52, 0],
+            [0.8, 54, -8],
+            [0.5, 56, 0]
+          ]
+        }
+      }
+    }
+  }
+}

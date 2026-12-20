@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openbikespec.org/v0.1/build.schema.json",
+  "title": "OpenBikeSpec v0.1 Build Document",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["specVersion", "kind", "build"],
+  "properties": {
+    "specVersion": { "$ref": "./common.schema.json#/$defs/SpecVersion" },
+    "kind": { "const": "build" },
+    "build": { "$ref": "./common.schema.json#/$defs/Build" },
+    "frame": { "$ref": "./common.schema.json#/$defs/Frame" },
+    "extensions": { "$ref": "./common.schema.json#/$defs/Extensions" }
+  }
+}

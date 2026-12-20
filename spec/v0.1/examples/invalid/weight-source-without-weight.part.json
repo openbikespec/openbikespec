@@ -1,0 +1,9 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "name": "Weight Source Without Weight",
+    "weightGrams": null,
+    "weightSource": "claimed"
+  }
+}

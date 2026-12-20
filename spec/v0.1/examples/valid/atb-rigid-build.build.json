@@ -1,0 +1,97 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "build",
+  "build": {
+    "id": "urn:uuid:6c4d5b20-8e3f-4c21-9b14-3b9b6a8b7d01",
+    "frameId": "example.com/frame/example-cycles/outpost-gravel/v3-0/56-mid-dropout",
+    "name": "700x45c Dynamo Bikepacker",
+    "asOf": "2026-12-15",
+    "setup": {
+      "wheels": {
+        "front": { "bsdMm": 622, "tireWidthMm": 45 },
+        "rear": { "bsdMm": 622, "tireWidthMm": 45 }
+      },
+      "cockpit": {
+        "barStyle": "drop-bar",
+        "stemLengthMm": 80,
+        "stemAngleDeg": -6,
+        "spacersHeightMm": 25,
+        "barWidthMm": 460,
+        "barReachMm": 70,
+        "barDropMm": 115,
+        "barFlareDeg": 16,
+        "hoodReachOffsetMm": 15
+      },
+      "seating": {
+        "saddleHeightMm": 745,
+        "saddleSetbackOffsetMm": 15
+      },
+      "crankLengthMm": 170,
+      "drivetrain": {
+        "type": "derailleur",
+        "chainrings": [38],
+        "cassetteMinTeeth": 10,
+        "cassetteMaxTeeth": 52
+      }
+    },
+    "feel": {
+      "notes": "Targets neutral wrist posture and upright visibility with a handlebar roll.",
+      "tags": ["all-day comfy", "loaded-stable"],
+      "reachFeel": 0,
+      "heightFeel": 1,
+      "handlingFeel": 0,
+      "comfortRating": 4
+    },
+    "parts": [
+      {
+        "id": "urn:uuid:6c4d5b20-8e3f-4c21-9b14-3b9b6a8b7d11",
+        "type": "stem",
+        "name": "Example Stem 80mm",
+        "brand": "Example Components",
+        "specs": "80mm, 0 deg, 31.8mm clamp",
+        "weightGrams": 149,
+        "weightSource": "claimed",
+        "interfaces": [
+          { "role": "steerer", "spec": "28.6_threadless" }
+        ],
+        "provenance": {
+          "originCountries": ["US"],
+          "originNote": "CNC machined in California."
+        }
+      },
+      {
+        "id": "urn:uuid:6c4d5b20-8e3f-4c21-9b14-3b9b6a8b7d12",
+        "type": "hub",
+        "name": "Example 12x100 Centerlock Dynamo Hub",
+        "brand": "Example Dynamo",
+        "specs": "6V/3W dynamo front hub, centerlock",
+        "weightGrams": 390,
+        "weightSource": "measured",
+        "interfaces": [
+          { "role": "axle", "position": "front", "spec": "12x100" },
+          { "role": "rotor_mount", "spec": "centerlock" }
+        ],
+        "provenance": {
+          "originCountries": ["DE"],
+          "originNote": "Manufactured in Germany."
+        }
+      },
+      {
+        "id": "urn:uuid:6c4d5b20-8e3f-4c21-9b14-3b9b6a8b7d13",
+        "type": "tire",
+        "name": "Example Gravel Tire 700x45c",
+        "brand": "Example Tires",
+        "specs": "700x45c, tubeless ready, folding",
+        "quantity": 2,
+        "weightGrams": 510,
+        "weightSource": "measured",
+        "interfaces": [
+          { "role": "wheel_bsd", "spec": "622" }
+        ],
+        "provenance": {
+          "originCountries": ["JP"]
+        }
+      }
+    ]
+  }
+}

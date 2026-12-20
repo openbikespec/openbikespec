@@ -1,0 +1,10 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "name": "UK Alias Country Code Part",
+    "provenance": {
+      "originCountries": ["UK"]
+    }
+  }
+}

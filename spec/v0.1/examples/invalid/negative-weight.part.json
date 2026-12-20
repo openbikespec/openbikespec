@@ -1,0 +1,8 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "name": "Negative Weight Part",
+    "weightGrams": -10
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "example.com/part/example-wheels/hawk30-29-boost-xd",
+    "name": "Example Hawk30 Carbon Wheelset",
+    "type": "wheelset",
+    "brand": "Example Wheels",
+    "modelYear": 2026,
+    "specs": "29er, 30mm internal width, XD, 28h",
+    "weightGrams": 1394,
+    "weightSource": "claimed",
+    "interfaces": [
+      { "role": "axle", "position": "front", "spec": "15x110" },
+      { "role": "axle", "position": "rear", "spec": "12x148" },
+      { "role": "wheel_bsd", "spec": "622", "params": { "internalWidthMm": 30 } },
+      { "role": "freehub", "spec": "XD" },
+      { "role": "rotor_mount", "spec": "6-bolt" }
+    ],
+    "provenance": {
+      "originCountries": ["US", "CA", "BE"],
+      "originNote": "Spokes and lacing USA; rims Canada; hubs Belgium."
+    },
+    "sourceUrl": "https://example.com/products/hawk30",
+    "asOf": "2026-12-15",
+    "notes": "Confirm non-Boost endcaps before fitting a 12x100 / 12x142 gravel frame."
+  }
+}

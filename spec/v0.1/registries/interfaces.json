@@ -1,0 +1,193 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "roles": [
+    {
+      "role": "wheel_bsd",
+      "matingPair": "Rim <-> Tire / Frame clearance",
+      "positions": ["front", "rear"],
+      "description": "Integer ETRTO bead seat diameter in millimeters.",
+      "canonicalSpecs": ["622", "584", "559", "507", "406"],
+      "exampleSpecs": ["622", "584", "559", "406"],
+      "optionalParams": ["internalWidthMm", "hookless"],
+      "standards": [
+        { "name": "ISO 5775-1 / ISO 5775-2 (ETRTO)", "url": "https://www.etrto.org/" }
+      ]
+    },
+    {
+      "role": "headset",
+      "matingPair": "Head tube <-> Headset cup/bearing",
+      "positions": ["upper", "lower"],
+      "description": "Individual SHIS upper or lower headset specification code.",
+      "specPattern": "^(EC|ZS|IS)\\d{2}(\\.\\d)?/\\d{2}(\\.\\d)?(-24tpi)?$",
+      "exampleSpecs": [
+        "ZS44/28.6",
+        "EC44/40",
+        "IS42/28.6",
+        "IS52/40",
+        "EC30/25.4-24tpi",
+        "EC30/26.4"
+      ],
+      "standards": [
+        { "name": "SHIS (Standardized Headset Identification System)" }
+      ]
+    },
+    {
+      "role": "steerer",
+      "matingPair": "Fork steerer <-> Stem",
+      "description": "Steerer clamp or quill insertion diameter with attachment type encoded to prevent threadless/quill mismatches.",
+      "canonicalSpecs": [
+        "28.6_threadless",
+        "31.8_threadless",
+        "22.2_quill",
+        "25.4_quill"
+      ],
+      "exampleSpecs": [
+        "28.6_threadless",
+        "22.2_quill",
+        "25.4_quill",
+        "31.8_threadless"
+      ],
+      "standards": [
+        { "name": "SHIS steerer OD / quill ID convention" }
+      ]
+    },
+    {
+      "role": "crown_race",
+      "matingPair": "Fork crown race seat <-> Lower headset bearing / Frame head tube",
+      "description": "SHIS lower crown race seat inner diameter in millimeters.",
+      "canonicalSpecs": ["26.4", "27.0", "30", "33", "40"],
+      "exampleSpecs": ["30", "40", "26.4", "33"],
+      "standards": [
+        { "name": "SHIS (Standardized Headset Identification System)" }
+      ]
+    },
+    {
+      "role": "bottom_bracket",
+      "matingPair": "Frame bottom bracket shell <-> Bottom bracket",
+      "description": "Bottom bracket shell thread or press-fit standard and shell width in millimeters.",
+      "canonicalSpecs": [
+        "BSA-68",
+        "BSA-73",
+        "T47-68",
+        "T47-73",
+        "T47-85.5",
+        "T47-86.5",
+        "PF41-86.5",
+        "PF41-92",
+        "PF30-68",
+        "PF30-73",
+        "BB30-68",
+        "BB30-73"
+      ],
+      "exampleSpecs": [
+        "BSA-68",
+        "BSA-73",
+        "T47-68",
+        "T47-86.5",
+        "PF41-86.5",
+        "PF41-92",
+        "PF30-68"
+      ],
+      "optionalParams": ["shellWidthMm", "shellIdMm"],
+      "standards": [
+        { "name": "ISO 6696 (BSA shell threads)" },
+        { "name": "T47 (M47x1)" }
+      ]
+    },
+    {
+      "role": "crank_spindle",
+      "matingPair": "Bottom bracket <-> Crankset",
+      "description": "Crank spindle diameter and retention interface standard.",
+      "canonicalSpecs": ["HTII-24", "DUB-28.99", "30mm", "JIS-square"],
+      "exampleSpecs": ["HTII-24", "DUB-28.99", "30mm", "JIS-square"],
+      "standards": [
+        { "name": "Shimano Hollowtech II" },
+        { "name": "SRAM DUB" }
+      ]
+    },
+    {
+      "role": "axle",
+      "matingPair": "Frame or fork dropouts <-> Hub",
+      "positions": ["front", "rear"],
+      "description": "Axle diameter and over-locknut hub spacing in millimeters. Use params.threadPitchMm for thru-axle thread pitch.",
+      "canonicalSpecs": [
+        "12x100",
+        "12x142",
+        "15x100",
+        "15x110",
+        "12x148",
+        "12x157",
+        "QR-100",
+        "QR-135"
+      ],
+      "exampleSpecs": ["12x100", "12x142", "15x110", "12x148", "QR-100", "QR-135"],
+      "optionalParams": ["threadPitchMm"],
+      "standards": [
+        { "name": "Shimano E-Thru" },
+        { "name": "Syntace X-12" },
+        { "name": "RockShox Maxle / Boost" },
+        { "name": "SRAM UDH (M12x1.0)", "url": "https://www.universalderailleurhanger.com/" }
+      ]
+    },
+    {
+      "role": "brake_mount",
+      "matingPair": "Frame or fork <-> Disc brake caliper",
+      "positions": ["front", "rear"],
+      "description": "Disc brake caliper mounting standard.",
+      "canonicalSpecs": ["flat_mount", "post_mount", "IS"],
+      "exampleSpecs": ["flat_mount", "post_mount", "IS"],
+      "optionalParams": ["nativeRotorMm", "maxRotorMm"],
+      "standards": [
+        { "name": "Shimano Flat Mount" },
+        { "name": "Post Mount (74mm)" },
+        { "name": "IS Mount (51mm)" }
+      ]
+    },
+    {
+      "role": "rotor_mount",
+      "matingPair": "Hub <-> Disc brake rotor",
+      "description": "Disc brake rotor attachment interface.",
+      "canonicalSpecs": ["centerlock", "6-bolt"],
+      "exampleSpecs": ["centerlock", "6-bolt"],
+      "optionalParams": ["lockringType"],
+      "standards": [
+        { "name": "Shimano Center Lock" },
+        { "name": "6-bolt (44mm BCD)" }
+      ]
+    },
+    {
+      "role": "freehub",
+      "matingPair": "Rear hub <-> Cassette",
+      "description": "Rear hub driver spline interface matching cassette lockring or threaded engagement.",
+      "canonicalSpecs": ["HG", "HG-11", "Micro Spline", "XD", "XDR", "N3W"],
+      "exampleSpecs": ["HG", "Micro Spline", "XD", "XDR", "N3W"],
+      "standards": [
+        { "name": "Shimano HG / Micro Spline" },
+        { "name": "SRAM XD / XDR" },
+        { "name": "Campagnolo N3W" },
+        { "name": "ISO 6698 (Freewheel threads)" }
+      ]
+    },
+    {
+      "role": "derailleur_hanger",
+      "matingPair": "Frame rear dropout <-> Rear derailleur",
+      "description": "Rear derailleur hanger interface standard.",
+      "canonicalSpecs": ["UDH"],
+      "exampleSpecs": ["UDH"],
+      "standards": [
+        { "name": "SRAM UDH", "url": "https://www.universalderailleurhanger.com/" }
+      ]
+    },
+    {
+      "role": "seatpost",
+      "matingPair": "Seat tube inner bore <-> Seatpost outer diameter",
+      "description": "Nominal seatpost diameter in millimeters.",
+      "canonicalSpecs": ["27.2", "30.9", "31.6"],
+      "exampleSpecs": ["27.2", "30.9", "31.6"],
+      "optionalParams": ["diameterMm"],
+      "standards": [
+        { "name": "Nominal seatpost OD / seat tube ID convention" }
+      ]
+    }
+  ]
+}

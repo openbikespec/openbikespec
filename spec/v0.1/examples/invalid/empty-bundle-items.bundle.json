@@ -1,0 +1,10 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "bundle",
+  "bundle": {
+    "id": "example.com/bundle/example/empty",
+    "name": "Empty Bundle",
+    "items": [],
+    "asOf": "2026-12-19"
+  }
+}

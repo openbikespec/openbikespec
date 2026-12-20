@@ -1,0 +1,21 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "description": "Conformance vectors for the OpenBikeSpec ASCII catalog slug() helper.",
+  "valid": [
+    { "input": "Cervélo", "expected": "cervelo" },
+    { "input": "  GRX RX822 1x12 (10–45T)  ", "expected": "grx-rx822-1x12-10-45t" },
+    { "input": "Shimano / Deore XT", "expected": "shimano-deore-xt" },
+    { "input": "---Secan 2.5---", "expected": "secan-2-5" },
+    { "input": "CaféCrème", "expected": "cafecreme" },
+    { "input": "FC-RX820-1", "expected": "fc-rx820-1" },
+    { "input": "56R", "expected": "56r" },
+    { "input": "Mid Dropout", "expected": "mid-dropout" }
+  ],
+  "empty": [
+    "シマノ",
+    "---",
+    "   ",
+    "///",
+    ""
+  ]
+}

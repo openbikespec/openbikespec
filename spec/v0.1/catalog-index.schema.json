@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openbikespec.org/v0.1/catalog-index.schema.json",
+  "title": "OpenBikeSpec v0.1 Catalog Index",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "specVersion",
+    "indexVersion",
+    "source",
+    "generatedAt",
+    "contentHash",
+    "frames",
+    "parts",
+    "bundles"
+  ],
+  "properties": {
+    "specVersion": { "$ref": "./common.schema.json#/$defs/SpecVersion" },
+    "indexVersion": { "const": 1 },
+    "source": { "type": "string", "minLength": 1 },
+    "generatedAt": { "$ref": "./common.schema.json#/$defs/IsoDate" },
+    "contentHash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "description": "SHA-256 hex digest of canonical JSON over { frames, parts, bundles }."
+    },
+    "frames": {
+      "type": "array",
+      "items": { "$ref": "./frame.schema.json" }
+    },
+    "parts": {
+      "type": "array",
+      "items": { "$ref": "./part.schema.json" }
+    },
+    "bundles": {
+      "type": "array",
+      "items": { "$ref": "./bundle.schema.json" }
+    }
+  }
+}

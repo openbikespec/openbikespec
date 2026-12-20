@@ -1,0 +1,19 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "locations": [
+    "down_tube",
+    "down_tube_underside",
+    "seat_tube",
+    "top_tube",
+    "fork_blade",
+    "fork_crown",
+    "seatstay",
+    "chainstay",
+    "rear_dropout"
+  ],
+  "kinds": [
+    "boss",
+    "rack",
+    "fender"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "frame",
+  "frame": {
+    "name": "Incomplete Clearance Frame",
+    "clearances": [
+      {
+        "bsdMm": 622,
+        "position": "rear"
+      }
+    ]
+  }
+}

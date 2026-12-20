@@ -1,0 +1,506 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openbikespec.org/v0.1/common.schema.json",
+  "title": "OpenBikeSpec v0.1 Common Definitions",
+  "$defs": {
+    "SpecVersion": {
+      "const": "openbikespec/v0.1"
+    },
+    "IsoDate": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "description": "ISO 8601 calendar date (YYYY-MM-DD)."
+    },
+    "IsoCountryCode": {
+      "type": "string",
+      "pattern": "^[A-Z]{2}$",
+      "description": "ISO 3166-1 alpha-2 uppercase country code."
+    },
+    "HttpUrl": {
+      "type": "string",
+      "pattern": "^https?://",
+      "description": "HTTP or HTTPS URL."
+    },
+    "NumberRange": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "min": { "type": "number" },
+        "max": { "type": "number" }
+      }
+    },
+    "Provenance": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "originCountries": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/IsoCountryCode" },
+          "uniqueItems": true
+        },
+        "originNote": { "type": "string" }
+      }
+    },
+    "Extensions": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "Tags": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true
+    },
+    "Mount": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["location", "kind"],
+      "properties": {
+        "location": { "type": "string", "minLength": 1 },
+        "kind": { "type": "string", "minLength": 1 },
+        "bolts": { "type": "integer", "minimum": 1 },
+        "count": { "type": "integer", "minimum": 1 },
+        "maxLoadKg": { "type": "number", "minimum": 0 },
+        "note": { "type": "string" }
+      }
+    },
+    "Interface": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["role", "spec"],
+      "properties": {
+        "role": { "type": "string", "minLength": 1 },
+        "position": {
+          "type": "string",
+          "enum": ["front", "rear", "upper", "lower", "left", "right"]
+        },
+        "spec": { "type": "string", "minLength": 1 },
+        "params": {
+          "type": "object",
+          "additionalProperties": {
+            "type": ["number", "string", "boolean"]
+          }
+        },
+        "standardUrl": {
+          "$ref": "#/$defs/HttpUrl",
+          "description": "Optional URL to a bespoke or unregistered mechanical standard specification."
+        },
+        "note": { "type": "string" }
+      }
+    },
+    "Clearance": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["bsdMm", "position", "maxTireWidthMm"],
+      "properties": {
+        "bsdMm": { "type": "integer", "exclusiveMinimum": 0 },
+        "position": { "type": "string", "enum": ["front", "rear"] },
+        "maxTireWidthMm": { "type": "number", "exclusiveMinimum": 0 },
+        "withFendersMm": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "Fork": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Fork geometry metrics (reference chart condition on Frame.geometry.fork, physical fork dimensions on Part.fork or Build.setup.fork).",
+      "properties": {
+        "offsetMm": { "type": "number", "minimum": 0 },
+        "axleToCrownMm": { "type": "number", "exclusiveMinimum": 0 },
+        "travelMm": { "type": "number", "minimum": 0 },
+        "sagPercent": { "type": "number", "minimum": 0, "maximum": 100 }
+      }
+    },
+    "WheelTire": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["bsdMm", "tireWidthMm"],
+      "properties": {
+        "bsdMm": { "type": "integer", "exclusiveMinimum": 0 },
+        "tireWidthMm": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "FrameGeometry": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "stackMm": { "type": "number", "exclusiveMinimum": 0 },
+        "reachMm": { "type": "number", "exclusiveMinimum": 0 },
+        "headTubeAngleDeg": { "type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 180 },
+        "seatTubeAngleDeg": { "type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 180 },
+        "seatTubeAngleActualDeg": { "type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 180 },
+        "bbDropMm": { "type": "number" },
+        "bbHeightMm": { "type": "number", "exclusiveMinimum": 0 },
+        "chainstayLengthMm": { "type": "number", "exclusiveMinimum": 0 },
+        "chainstayRangeMm": { "$ref": "#/$defs/NumberRange" },
+        "frontCenterMm": { "type": "number", "exclusiveMinimum": 0 },
+        "headTubeLengthMm": { "type": "number", "exclusiveMinimum": 0 },
+        "seatTubeLengthCtMm": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Seat tube length along its axis from BB center to top of seat tube (center-to-top)."
+        },
+        "seatTubeLengthCcMm": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Seat tube length along its axis from BB center to top-tube centerline intersection (center-to-center)."
+        },
+        "effectiveTopTubeMm": { "type": "number", "exclusiveMinimum": 0 },
+        "wheelbaseMm": { "type": "number", "exclusiveMinimum": 0 },
+        "standoverMm": { "type": "number", "exclusiveMinimum": 0 },
+        "rearTravelMm": { "type": "number", "minimum": 0 },
+        "fork": { "$ref": "#/$defs/Fork" },
+        "settingLabel": { "type": "string" }
+      }
+    },
+    "Point2D": {
+      "type": "array",
+      "prefixItems": [{ "type": "number" }, { "type": "number" }],
+      "items": false,
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "2D point [xMm, yMm] in BB-origin world coordinates (+X forward, +Y up)."
+    },
+    "Polyline2D": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/Point2D" },
+      "minItems": 3,
+      "description": "Closed polygon vertex ring in BB-origin mm."
+    },
+    "ContourBody": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["outer"],
+      "properties": {
+        "outer": { "$ref": "#/$defs/Polyline2D" },
+        "holes": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Polyline2D" }
+        }
+      }
+    },
+    "ShockProfile": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["mountA", "mountB"],
+      "properties": {
+        "mountA": { "$ref": "#/$defs/Point2D" },
+        "mountB": { "$ref": "#/$defs/Point2D" },
+        "bodyDepthMm": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "TubeStation": {
+      "anyOf": [
+        {
+          "type": "array",
+          "prefixItems": [
+            { "type": "number", "minimum": 0, "maximum": 1 },
+            { "type": "number", "exclusiveMinimum": 0 }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            { "type": "number", "minimum": 0, "maximum": 1 },
+            { "type": "number", "exclusiveMinimum": 0 },
+            { "type": "number" }
+          ],
+          "items": false,
+          "minItems": 3,
+          "maxItems": 3
+        }
+      ],
+      "description": "[t, depthMm] or [t, depthMm, bendMm] along a tube chord (t in [0, 1])."
+    },
+    "TubeProfile": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "depthMm": {
+          "anyOf": [
+            { "type": "number", "exclusiveMinimum": 0 },
+            {
+              "type": "array",
+              "prefixItems": [
+                { "type": "number", "exclusiveMinimum": 0 },
+                { "type": "number", "exclusiveMinimum": 0 }
+              ],
+              "items": false,
+              "minItems": 2,
+              "maxItems": 2
+            }
+          ]
+        },
+        "stations": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/TubeStation" },
+          "minItems": 2
+        },
+        "startOnSeatTube": { "type": "number", "minimum": 0, "maximum": 1 },
+        "endOnSeatTube": { "type": "number", "minimum": 0, "maximum": 1 },
+        "endOffsetFromHtTopMm": { "type": "number", "minimum": 0 },
+        "endOffsetFromHtBottomMm": { "type": "number", "minimum": 0 }
+      }
+    },
+    "FrameProfile": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Experimental in openbikespec/v0.1. Optional 2D visual shape profile in BB-origin mm (+X forward, +Y up).",
+      "properties": {
+        "experimental": { "type": "boolean" },
+        "source": {
+          "type": "string",
+          "enum": ["preset", "photo_derived", "cad", "measured"]
+        },
+        "note": { "type": "string" },
+        "tubes": {
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {
+            "headTube": { "$ref": "#/$defs/TubeProfile" },
+            "topTube": { "$ref": "#/$defs/TubeProfile" },
+            "downTube": { "$ref": "#/$defs/TubeProfile" },
+            "seatTube": { "$ref": "#/$defs/TubeProfile" },
+            "chainstay": { "$ref": "#/$defs/TubeProfile" },
+            "seatstay": { "$ref": "#/$defs/TubeProfile" },
+            "fork": { "$ref": "#/$defs/TubeProfile" }
+          }
+        },
+        "contours": {
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {
+            "frontTriangle": { "$ref": "#/$defs/ContourBody" },
+            "rearTriangle": { "$ref": "#/$defs/ContourBody" },
+            "fork": { "$ref": "#/$defs/ContourBody" },
+            "shock": { "$ref": "#/$defs/ShockProfile" }
+          }
+        }
+      }
+    },
+    "CockpitSetup": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "barStyle": { "type": "string" },
+        "stemLengthMm": { "type": "number", "minimum": 0 },
+        "stemAngleDeg": { "type": "number", "minimum": -90, "maximum": 90 },
+        "spacersHeightMm": { "type": "number", "minimum": 0 },
+        "barWidthMm": { "type": "number", "exclusiveMinimum": 0 },
+        "barReachMm": { "type": "number", "minimum": 0 },
+        "barDropMm": { "type": "number", "minimum": 0 },
+        "barFlareDeg": { "type": "number", "minimum": 0, "maximum": 90 },
+        "hoodReachOffsetMm": { "type": "number" },
+        "barRiseMm": { "type": "number" },
+        "barBacksweepDeg": { "type": "number", "minimum": 0, "maximum": 90 },
+        "barUpsweepDeg": { "type": "number", "minimum": 0, "maximum": 90 }
+      }
+    },
+    "SeatingSetup": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "saddleHeightMm": { "type": "number", "exclusiveMinimum": 0 },
+        "saddleSetbackOffsetMm": { "type": "number" },
+        "dropperTravelMm": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "DrivetrainSetup": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "type": { "type": "string" },
+        "chainrings": {
+          "type": "array",
+          "items": { "type": "integer", "minimum": 1 },
+          "minItems": 1
+        },
+        "cassetteMinTeeth": { "type": "integer", "minimum": 1 },
+        "cassetteMaxTeeth": { "type": "integer", "minimum": 1 },
+        "lowestRatio": { "type": "number", "exclusiveMinimum": 0 },
+        "highestRatio": { "type": "number", "exclusiveMinimum": 0 },
+        "gearRangePercent": { "type": "number", "minimum": 100 }
+      }
+    },
+    "BuildSetup": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "wheels": {
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {
+            "front": { "$ref": "#/$defs/WheelTire" },
+            "rear": { "$ref": "#/$defs/WheelTire" }
+          }
+        },
+        "cockpit": { "$ref": "#/$defs/CockpitSetup" },
+        "seating": { "$ref": "#/$defs/SeatingSetup" },
+        "crankLengthMm": { "type": "number", "exclusiveMinimum": 0 },
+        "fork": { "$ref": "#/$defs/Fork" },
+        "rearSagPercent": { "type": "number", "minimum": 0, "maximum": 100 },
+        "drivetrain": { "$ref": "#/$defs/DrivetrainSetup" }
+      }
+    },
+    "SubjectiveFeel": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "notes": { "type": "string" },
+        "tags": {
+          "type": "array",
+          "items": { "type": "string" },
+          "uniqueItems": true
+        },
+        "reachFeel": { "type": "integer", "minimum": -2, "maximum": 2 },
+        "heightFeel": { "type": "integer", "minimum": -2, "maximum": 2 },
+        "handlingFeel": { "type": "integer", "minimum": -2, "maximum": 2 },
+        "comfortRating": { "type": "integer", "minimum": 1, "maximum": 5 }
+      }
+    },
+    "Frame": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["name"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "brand": { "type": "string" },
+        "model": { "type": "string" },
+        "sku": { "type": "string" },
+        "modelYear": { "type": "integer", "minimum": 1800 },
+        "revision": { "type": "string" },
+        "supersedes": { "type": "string" },
+        "sizeLabel": { "type": "string" },
+        "discipline": { "type": "string" },
+        "material": { "type": "string" },
+        "tags": { "$ref": "#/$defs/Tags" },
+        "barStyle": { "type": "string" },
+        "weightGrams": { "type": "number", "minimum": 0 },
+        "stockForkId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Optional Part ID of the OEM stock fork supplied when sold as a frameset."
+        },
+        "maxSystemWeightKg": { "type": "number", "exclusiveMinimum": 0 },
+        "riderHeightMm": { "$ref": "#/$defs/NumberRange" },
+        "geometry": { "$ref": "#/$defs/FrameGeometry" },
+        "profile": { "$ref": "#/$defs/FrameProfile" },
+        "clearances": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Clearance" }
+        },
+        "mounts": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Mount" }
+        },
+        "interfaces": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Interface" }
+        },
+        "provenance": { "$ref": "#/$defs/Provenance" },
+        "sourceUrl": { "$ref": "#/$defs/HttpUrl" },
+        "asOf": { "$ref": "#/$defs/IsoDate" },
+        "notes": { "type": "string" },
+        "extensions": { "$ref": "#/$defs/Extensions" }
+      }
+    },
+    "Part": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["name"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "type": { "type": "string" },
+        "tags": { "$ref": "#/$defs/Tags" },
+        "brand": { "type": "string" },
+        "sku": { "type": "string" },
+        "modelYear": { "type": "integer", "minimum": 1800 },
+        "revision": { "type": "string" },
+        "supersedes": { "type": "string" },
+        "specs": { "type": "string" },
+        "quantity": { "type": "integer", "minimum": 1 },
+        "weightGrams": { "type": ["number", "null"], "minimum": 0 },
+        "weightSource": { "type": "string", "enum": ["claimed", "measured"] },
+        "fork": { "$ref": "#/$defs/Fork" },
+        "clearances": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Clearance" }
+        },
+        "mounts": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Mount" }
+        },
+        "interfaces": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Interface" }
+        },
+        "provenance": { "$ref": "#/$defs/Provenance" },
+        "sourceUrl": { "$ref": "#/$defs/HttpUrl" },
+        "asOf": { "$ref": "#/$defs/IsoDate" },
+        "notes": { "type": "string" },
+        "extensions": { "$ref": "#/$defs/Extensions" }
+      }
+    },
+    "BundleItem": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["partId"],
+      "properties": {
+        "partId": { "type": "string", "minLength": 1 },
+        "quantity": { "type": "integer", "minimum": 1 },
+        "optional": { "type": "boolean" },
+        "note": { "type": "string" }
+      }
+    },
+    "Bundle": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["id", "name", "items"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "brand": { "type": "string" },
+        "tags": { "$ref": "#/$defs/Tags" },
+        "modelYear": { "type": "integer", "minimum": 1800 },
+        "description": { "type": "string" },
+        "items": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/BundleItem" },
+          "minItems": 1
+        },
+        "sourceUrl": { "$ref": "#/$defs/HttpUrl" },
+        "asOf": { "$ref": "#/$defs/IsoDate" },
+        "notes": { "type": "string" },
+        "extensions": { "$ref": "#/$defs/Extensions" }
+      }
+    },
+    "Build": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Experimental in openbikespec/v0.1. Build configuration document referencing a Frame.",
+      "required": ["name"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "frameId": { "type": "string", "minLength": 1 },
+        "forkId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Optional Part ID of the fork installed on this build, superseding Frame.stockForkId."
+        },
+        "name": { "type": "string", "minLength": 1 },
+        "setup": { "$ref": "#/$defs/BuildSetup" },
+        "feel": { "$ref": "#/$defs/SubjectiveFeel" },
+        "parts": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Part" }
+        },
+        "asOf": { "$ref": "#/$defs/IsoDate" },
+        "notes": { "type": "string" },
+        "extensions": { "$ref": "#/$defs/Extensions" }
+      }
+    }
+  }
+}

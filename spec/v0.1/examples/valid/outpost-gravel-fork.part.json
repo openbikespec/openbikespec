@@ -1,0 +1,40 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "example.com/part/example-cycles/outpost-gravel-fork",
+    "name": "Example Outpost Gravel Fork",
+    "type": "fork",
+    "tags": ["gravel", "bikepacking", "oem-stock-fork"],
+    "brand": "Example Cycles",
+    "specs": "400mm axle-to-crown, 50mm offset, 12x100mm thru-axle, flat mount disc",
+    "weightGrams": 490,
+    "weightSource": "claimed",
+    "fork": {
+      "offsetMm": 50,
+      "axleToCrownMm": 400,
+      "travelMm": 0
+    },
+    "clearances": [
+      { "bsdMm": 622, "position": "front", "maxTireWidthMm": 50, "withFendersMm": 45 },
+      { "bsdMm": 584, "position": "front", "maxTireWidthMm": 57, "withFendersMm": 50 }
+    ],
+    "mounts": [
+      { "location": "fork_blade", "kind": "boss", "bolts": 3, "count": 2, "maxLoadKg": 3 },
+      { "location": "fork_blade", "kind": "fender" }
+    ],
+    "interfaces": [
+      { "role": "axle", "position": "front", "spec": "12x100" },
+      { "role": "steerer", "spec": "28.6_threadless" },
+      { "role": "crown_race", "spec": "40" },
+      { "role": "brake_mount", "position": "front", "spec": "flat_mount", "params": { "maxRotorMm": 180 } }
+    ],
+    "provenance": {
+      "originCountries": ["TW"],
+      "originNote": "Carbon fork manufactured in Taiwan."
+    },
+    "sourceUrl": "https://example.com/outpost-gravel",
+    "asOf": "2026-12-15",
+    "notes": "Internal dynamo cable routing through fork blade."
+  }
+}

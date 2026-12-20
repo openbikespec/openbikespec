@@ -1,0 +1,7 @@
+{
+  "specVersion": "openbikespec/v9.9",
+  "kind": "build",
+  "build": {
+    "name": "Unsupported Spec Version Build"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "name": "Invalid Origin Part",
+    "provenance": {
+      "originCountries": ["USA"]
+    }
+  }
+}

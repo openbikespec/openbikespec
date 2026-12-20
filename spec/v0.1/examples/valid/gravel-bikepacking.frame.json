@@ -1,0 +1,68 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "frame",
+  "frame": {
+    "id": "example.com/frame/example-cycles/outpost-gravel/v3-0/56-mid-dropout",
+    "name": "Example Outpost Gravel (56)",
+    "brand": "Example Cycles",
+    "model": "Outpost Gravel",
+    "modelYear": 2026,
+    "revision": "v3.0",
+    "supersedes": "example.com/frame/example-cycles/outpost-gravel/2022/56",
+    "sizeLabel": "56",
+    "discipline": "bikepacking",
+    "material": "steel",
+    "tags": ["gravel", "bikepacking"],
+    "barStyle": "drop-bar",
+    "weightGrams": 2150,
+    "stockForkId": "example.com/part/example-cycles/outpost-gravel-fork",
+    "maxSystemWeightKg": 135,
+    "riderHeightMm": { "min": 1750, "max": 1850 },
+    "geometry": {
+      "stackMm": 595,
+      "reachMm": 392,
+      "headTubeAngleDeg": 71.0,
+      "seatTubeAngleDeg": 73.5,
+      "bbDropMm": 72,
+      "chainstayLengthMm": 430,
+      "chainstayRangeMm": { "min": 425, "max": 445 },
+      "headTubeLengthMm": 165,
+      "seatTubeLengthCtMm": 530,
+      "effectiveTopTubeMm": 568,
+      "standoverMm": 808,
+      "settingLabel": "Mid Dropout",
+      "fork": {
+        "offsetMm": 50,
+        "axleToCrownMm": 400,
+        "travelMm": 0
+      }
+    },
+    "clearances": [
+      { "bsdMm": 622, "position": "rear", "maxTireWidthMm": 47, "withFendersMm": 42 },
+      { "bsdMm": 584, "position": "rear", "maxTireWidthMm": 54, "withFendersMm": 47 }
+    ],
+    "mounts": [
+      { "location": "down_tube", "kind": "boss", "bolts": 3, "count": 1 },
+      { "location": "seat_tube", "kind": "boss", "bolts": 2, "count": 1 },
+      { "location": "down_tube_underside", "kind": "boss", "bolts": 2, "count": 1 },
+      { "location": "top_tube", "kind": "boss", "bolts": 2, "count": 1 },
+      { "location": "rear_dropout", "kind": "rack" }
+    ],
+    "interfaces": [
+      { "role": "axle", "position": "rear", "spec": "12x142" },
+      { "role": "bottom_bracket", "spec": "BSA-68" },
+      { "role": "headset", "position": "upper", "spec": "ZS44/28.6" },
+      { "role": "headset", "position": "lower", "spec": "EC44/40" },
+      { "role": "seatpost", "spec": "27.2", "params": { "diameterMm": 27.2, "maxInsertionMm": 260, "dropperRouting": "internal" } },
+      { "role": "brake_mount", "position": "rear", "spec": "flat_mount", "params": { "maxRotorMm": 160 } },
+      { "role": "derailleur_hanger", "spec": "UDH" }
+    ],
+    "provenance": {
+      "originCountries": ["TW"],
+      "originNote": "Steel frame welded in Taiwan."
+    },
+    "sourceUrl": "https://example.com/outpost-gravel",
+    "notes": "Bare steel frame; stock fork referenced via stockForkId.",
+    "asOf": "2026-12-15"
+  }
+}

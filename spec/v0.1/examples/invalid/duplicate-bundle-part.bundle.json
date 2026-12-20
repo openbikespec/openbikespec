@@ -1,0 +1,12 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "bundle",
+  "bundle": {
+    "id": "example.com/bundle/example/dup",
+    "name": "Duplicate Part Bundle",
+    "items": [
+      { "partId": "example.com/part/example/a" },
+      { "partId": "example.com/part/example/a", "quantity": 2 }
+    ]
+  }
+}

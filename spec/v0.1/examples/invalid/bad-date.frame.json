@@ -1,0 +1,8 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "frame",
+  "frame": {
+    "name": "Invalid Date Frame",
+    "asOf": "12/15/2026"
+  }
+}

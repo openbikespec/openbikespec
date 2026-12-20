@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openbikespec.org/v0.1/bundle.schema.json",
+  "title": "OpenBikeSpec v0.1 Bundle Document",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["specVersion", "kind", "bundle"],
+  "properties": {
+    "specVersion": { "$ref": "./common.schema.json#/$defs/SpecVersion" },
+    "kind": { "const": "bundle" },
+    "bundle": { "$ref": "./common.schema.json#/$defs/Bundle" },
+    "extensions": { "$ref": "./common.schema.json#/$defs/Extensions" }
+  }
+}

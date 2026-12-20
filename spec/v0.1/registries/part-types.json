@@ -1,0 +1,31 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "types": [
+    "fork",
+    "headset",
+    "stem",
+    "handlebar",
+    "seatpost",
+    "saddle",
+    "pedal",
+    "crankset",
+    "bottom_bracket",
+    "cassette",
+    "chain",
+    "rear_derailleur",
+    "front_derailleur",
+    "shifter",
+    "shift_brake_lever",
+    "brake_lever",
+    "brake_caliper",
+    "rotor",
+    "wheelset",
+    "hub",
+    "rim",
+    "tire",
+    "rack",
+    "fender",
+    "bag",
+    "light"
+  ]
+}

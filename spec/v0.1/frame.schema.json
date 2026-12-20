@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openbikespec.org/v0.1/frame.schema.json",
+  "title": "OpenBikeSpec v0.1 Frame Document",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["specVersion", "kind", "frame"],
+  "properties": {
+    "specVersion": { "$ref": "./common.schema.json#/$defs/SpecVersion" },
+    "kind": { "const": "frame" },
+    "frame": { "$ref": "./common.schema.json#/$defs/Frame" },
+    "extensions": { "$ref": "./common.schema.json#/$defs/Extensions" }
+  }
+}
