@@ -5,9 +5,9 @@
       "role": "wheel_bsd",
       "matingPair": "Rim <-> Tire / Frame clearance",
       "positions": ["front", "rear"],
-      "description": "Integer ETRTO bead seat diameter in millimeters.",
-      "canonicalSpecs": ["622", "584", "559", "507", "406"],
-      "exampleSpecs": ["622", "584", "559", "406"],
+      "description": "Integer ETRTO bead seat diameter in millimeters (200-900mm). Frames and forks declare supported wheel sizes via clearances[].",
+      "specPattern": "^[1-9]\\d{2}$",
+      "exampleSpecs": ["686", "622", "584", "559", "406"],
       "optionalParams": [
         "internalWidthMm",
         "hookless",

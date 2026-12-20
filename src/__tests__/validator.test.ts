@@ -991,4 +991,57 @@ describe('OpenBikeSpec registries, validator, and catalog hygiene', () => {
     expect(hrdShiftBrakeLever.valid).toBe(true);
     expect(hrdShiftBrakeLever.warnings).toEqual([]);
   });
+
+  it('accepts valid 3-digit ETRTO wheel_bsd values and enforces 200-900mm bounds', () => {
+    const validWheel32 = validateDocument({
+      specVersion: SPEC_VERSION,
+      kind: 'part',
+      part: {
+        name: '32-inch Wheelset',
+        type: 'wheelset',
+        interfaces: [
+          { role: 'wheel_bsd', position: 'front', spec: '686' },
+          { role: 'wheel_bsd', position: 'rear', spec: '349' },
+        ],
+      },
+    });
+    expect(validWheel32.valid).toBe(true);
+    expect(validWheel32.warnings).toEqual([]);
+
+    for (const badSpec of ['150', '950', '700c']) {
+      const badWheel = validateDocument({
+        specVersion: SPEC_VERSION,
+        kind: 'part',
+        part: {
+          name: 'Bad Wheel BSD',
+          type: 'wheelset',
+          interfaces: [{ role: 'wheel_bsd', spec: badSpec }],
+        },
+      });
+      expect(badWheel.warnings.map((w) => w.code)).toContain('NON_CANONICAL_INTERFACE_SPEC');
+    }
+
+    const badClearance = validateDocument({
+      specVersion: SPEC_VERSION,
+      kind: 'frame',
+      frame: {
+        name: 'Bad Clearance Frame',
+        clearances: [{ bsdMm: 950, position: 'rear', maxTireWidthMm: 50 }],
+      },
+    });
+    expect(badClearance.valid).toBe(false);
+    expect(badClearance.errors.map((e) => e.code)).toContain('INVALID_WHEEL_BSD');
+
+    const badTireBsd = validateDocument({
+      specVersion: SPEC_VERSION,
+      kind: 'part',
+      part: {
+        name: 'Bad Tire BSD',
+        type: 'tire',
+        tire: { bsdMm: 150, widthMm: 35 },
+      },
+    });
+    expect(badTireBsd.valid).toBe(false);
+    expect(badTireBsd.errors.map((e) => e.code)).toContain('INVALID_TIRE_BSD');
+  });
 });

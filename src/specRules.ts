@@ -26,6 +26,9 @@ export interface ValidationResult {
   warnings: ValidationIssue[];
 }
 
+const MIN_WHEEL_BSD_MM = 200;
+const MAX_WHEEL_BSD_MM = 900;
+
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
@@ -183,6 +186,20 @@ function checkInterfaces(
         message: `Non-canonical spec "${spec}" for interface role "${role}".`,
         code: 'NON_CANONICAL_INTERFACE_SPEC',
       });
+    } else if (
+      role === 'wheel_bsd' &&
+      typeof spec === 'string' &&
+      /^[1-9]\d{2}$/.test(spec)
+    ) {
+      const bsdMm = Number(spec);
+      if (bsdMm < MIN_WHEEL_BSD_MM || bsdMm > MAX_WHEEL_BSD_MM) {
+        warnings.push({
+          layer: 2,
+          path: `${basePath}/${index}/spec`,
+          message: `Non-canonical spec "${spec}" for interface role "wheel_bsd" (expected ${MIN_WHEEL_BSD_MM}-${MAX_WHEEL_BSD_MM}mm).`,
+          code: 'NON_CANONICAL_INTERFACE_SPEC',
+        });
+      }
     }
 
     if (
@@ -214,6 +231,15 @@ function checkClearances(
   clearances.forEach((clearance, index) => {
     if (!isRecord(clearance)) {
       return;
+    }
+    const bsdMm = clearance.bsdMm;
+    if (typeof bsdMm === 'number' && (bsdMm < MIN_WHEEL_BSD_MM || bsdMm > MAX_WHEEL_BSD_MM)) {
+      errors.push({
+        layer: 2,
+        path: `${basePath}/${index}/bsdMm`,
+        message: `Clearance bsdMm (${bsdMm}) must be between ${MIN_WHEEL_BSD_MM} and ${MAX_WHEEL_BSD_MM} mm.`,
+        code: 'INVALID_WHEEL_BSD',
+      });
     }
     const maxWidth = clearance.maxTireWidthMm;
     const withFenders = clearance.withFendersMm;
@@ -649,6 +675,17 @@ function validatePartEntity(
   }
   if (isRecord(part.tire)) {
     checkRange(part.tire.recommendedRimWidthMm, `${basePath}/tire/recommendedRimWidthMm`, errors);
+    if (
+      typeof part.tire.bsdMm === 'number' &&
+      (part.tire.bsdMm < MIN_WHEEL_BSD_MM || part.tire.bsdMm > MAX_WHEEL_BSD_MM)
+    ) {
+      errors.push({
+        layer: 2,
+        path: `${basePath}/tire/bsdMm`,
+        message: `tire.bsdMm (${part.tire.bsdMm}) must be between ${MIN_WHEEL_BSD_MM} and ${MAX_WHEEL_BSD_MM} mm.`,
+        code: 'INVALID_TIRE_BSD',
+      });
+    }
     if (typeof part.tire.bsdMm === 'number' && Array.isArray(part.interfaces)) {
       const bsdEntries = part.interfaces.filter(
         (entry): entry is Record<string, unknown> => isRecord(entry) && entry.role === 'wheel_bsd',

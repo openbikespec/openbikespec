@@ -911,4 +911,142 @@ describe('interface matching and bundle compatibility', () => {
     expect(wirelessMatchesFrontAndRear.status).toBe('compatible');
     expect(wirelessMatchesFrontAndRear.mismatches).toEqual([]);
   });
+
+  it('enforces unified wheel-envelope checks and warns on unchecked front interfaces', () => {
+    const frame275 = {
+      interfaces: [{ role: 'axle', position: 'rear' as const, spec: '12x148' }],
+      clearances: [{ bsdMm: 584, position: 'rear' as const, maxTireWidthMm: 66 }],
+    };
+
+    const wheel32OnBare275 = evaluateBuildCompatibility(
+      [
+        {
+          name: '32-inch Boost Wheelset',
+          type: 'wheelset',
+          interfaces: [
+            { role: 'wheel_bsd', position: 'front', spec: '686' },
+            { role: 'wheel_bsd', position: 'rear', spec: '686' },
+            { role: 'axle', position: 'front', spec: '15x110' },
+            { role: 'axle', position: 'rear', spec: '12x148' },
+          ],
+        },
+      ],
+      { frame: frame275 },
+    );
+    expect(wheel32OnBare275.status).toBe('mismatch');
+    expect(wheel32OnBare275.mismatches.map((m) => m.comparison.key)).toEqual(['wheel_envelope::bsd']);
+    expect(wheel32OnBare275.mismatches[0].comparison.position).toBe('rear');
+    expect(wheel32OnBare275.warnings.map((w) => w.code)).toEqual(['UNCHECKED_FRONT_WITHOUT_FORK']);
+
+    const fork275 = {
+      name: '27.5 Fork',
+      type: 'fork',
+      interfaces: [
+        { role: 'axle', position: 'front' as const, spec: '15x110' },
+        { role: 'steerer', spec: '28.6_threadless' },
+      ],
+      clearances: [{ bsdMm: 584, position: 'front' as const, maxTireWidthMm: 81 }],
+    };
+
+    const tire29On275 = evaluateBuildCompatibility(
+      [
+        {
+          name: '29er Tire',
+          type: 'tire',
+          tire: { bsdMm: 622, widthMm: 58 },
+          interfaces: [{ role: 'wheel_bsd', spec: '622' }],
+        },
+      ],
+      { frame: frame275, stockFork: fork275 },
+    );
+    expect(tire29On275.status).toBe('mismatch');
+    expect(tire29On275.mismatches.map((m) => m.comparison.key)).toEqual(['wheel_envelope::bsd']);
+
+    const frame29 = {
+      interfaces: [{ role: 'axle', position: 'rear' as const, spec: '12x148' }],
+      clearances: [{ bsdMm: 622, position: 'rear' as const, maxTireWidthMm: 66 }],
+    };
+    const fork29 = {
+      interfaces: [{ role: 'axle', position: 'front' as const, spec: '15x110' }],
+      clearances: [{ bsdMm: 622, position: 'front' as const, maxTireWidthMm: 76 }],
+    };
+    const smallerWheelOn29 = evaluateBuildCompatibility(
+      [
+        {
+          name: '27.5 Boost Wheelset',
+          type: 'wheelset',
+          interfaces: [
+            { role: 'wheel_bsd', position: 'front', spec: '584' },
+            { role: 'wheel_bsd', position: 'rear', spec: '584' },
+            { role: 'axle', position: 'front', spec: '15x110' },
+            { role: 'axle', position: 'rear', spec: '12x148' },
+          ],
+        },
+      ],
+      { frame: frame29, stockFork: fork29 },
+    );
+    expect(smallerWheelOn29.status).toBe('compatible');
+    expect(smallerWheelOn29.mismatches).toEqual([]);
+    expect(smallerWheelOn29.warnings.map((w) => w.code)).toEqual([
+      'UNDECLARED_WHEEL_SIZE',
+      'UNDECLARED_WHEEL_SIZE',
+    ]);
+
+    const dualFrame = {
+      interfaces: [{ role: 'axle', position: 'rear' as const, spec: '12x142' }],
+      clearances: [
+        { bsdMm: 622, position: 'rear' as const, maxTireWidthMm: 45 },
+        { bsdMm: 584, position: 'rear' as const, maxTireWidthMm: 55 },
+      ],
+    };
+    const dualFork = {
+      interfaces: [{ role: 'axle', position: 'front' as const, spec: '12x100' }],
+      clearances: [
+        { bsdMm: 622, position: 'front' as const, maxTireWidthMm: 45 },
+        { bsdMm: 584, position: 'front' as const, maxTireWidthMm: 55 },
+      ],
+    };
+    const wheel650bOnDual = evaluateBuildCompatibility(
+      [
+        {
+          name: '650b Gravel Wheelset',
+          type: 'wheelset',
+          interfaces: [
+            { role: 'wheel_bsd', position: 'front', spec: '584' },
+            { role: 'wheel_bsd', position: 'rear', spec: '584' },
+            { role: 'axle', position: 'front', spec: '12x100' },
+            { role: 'axle', position: 'rear', spec: '12x142' },
+          ],
+        },
+      ],
+      { frame: dualFrame, stockFork: dualFork },
+    );
+    expect(wheel650bOnDual.status).toBe('compatible');
+    expect(wheel650bOnDual.warnings).toEqual([]);
+
+    const stemWithoutFork = evaluateBuildCompatibility(
+      [
+        {
+          name: 'Trail Stem',
+          type: 'stem',
+          interfaces: [{ role: 'steerer', spec: '28.6_threadless' }],
+        },
+      ],
+      { frame: frame275 },
+    );
+    expect(stemWithoutFork.warnings.map((w) => w.code)).toEqual(['UNCHECKED_FRONT_WITHOUT_FORK']);
+
+    const stemWithFork = evaluateBuildCompatibility(
+      [
+        {
+          name: 'Trail Stem',
+          type: 'stem',
+          interfaces: [{ role: 'steerer', spec: '28.6_threadless' }],
+        },
+        fork275,
+      ],
+      { frame: frame275 },
+    );
+    expect(stemWithFork.warnings).toEqual([]);
+  });
 });
