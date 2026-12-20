@@ -378,7 +378,7 @@ describe('interface matching and bundle compatibility', () => {
         {
           name: 'Rival Flattop Chain',
           type: 'chain',
-          interfaces: [{ role: 'chain_profile', spec: 'sram_flattop_road_12' }],
+          interfaces: [{ role: 'chain_profile', spec: 'sram_flattop_road' }],
         },
         {
           name: 'XT Cassette',
@@ -589,5 +589,249 @@ describe('interface matching and bundle compatibility', () => {
     );
     expect(wirelessDropper.status).toBe('compatible');
     expect(wirelessDropper.warnings).toEqual([]);
+  });
+
+  it('enforces RD speeds/capacity, FD rules, control_clamp, rim-tire, rotor thickness, shell width, and XDR spacers', () => {
+    const rdVsCas = evaluateBundleCompatibility(
+      [
+        {
+          name: '12s RD',
+          type: 'rear_derailleur',
+          rearDerailleur: { speeds: 12, maxCogTeeth: 44, minCogTeeth: 10 },
+        },
+        {
+          name: '13s Cassette',
+          type: 'cassette',
+          cassette: { speeds: 13, minTeeth: 10, maxTeeth: 46 },
+        },
+      ],
+      undefined,
+    );
+    expect(rdVsCas.status).toBe('mismatch');
+    expect(rdVsCas.mismatches.map((m) => m.comparison.key)).toEqual([
+      'drivetrain::speeds',
+      'drivetrain::max_cog',
+    ]);
+
+    const wrapExceeded = evaluateBundleCompatibility(
+      [
+        {
+          name: 'Short RD',
+          type: 'rear_derailleur',
+          rearDerailleur: { speeds: 12, maxCogTeeth: 40, minCogTeeth: 11, totalCapacityTeeth: 38 },
+        },
+        {
+          name: 'Wide Cassette',
+          type: 'cassette',
+          cassette: { speeds: 12, minTeeth: 11, maxTeeth: 36 },
+        },
+        {
+          name: '2x Crank',
+          type: 'crankset',
+          crankset: { chainrings: [50, 34] },
+        },
+      ],
+      undefined,
+    );
+    expect(wrapExceeded.status).toBe('mismatch');
+    expect(wrapExceeded.mismatches.some((m) => m.comparison.key === 'drivetrain::wrap_capacity')).toBe(
+      true,
+    );
+
+    const fdChecks = evaluateBundleCompatibility(
+      [
+        {
+          name: 'GRX FD',
+          type: 'front_derailleur',
+          frontDerailleur: {
+            speeds: 12,
+            maxChainringTeeth: 48,
+            minTopChainringTeeth: 46,
+            maxCapacityTeeth: 17,
+            chainlineMm: 47,
+          },
+        },
+        {
+          name: 'Road 1x Crank',
+          type: 'crankset',
+          crankset: { chainrings: [40], chainlineMm: 44.5 },
+        },
+      ],
+      undefined,
+    );
+    expect(fdChecks.status).toBe('mismatch');
+    expect(fdChecks.mismatches.map((m) => m.comparison.key)).toEqual([
+      'front_derailleur::chainrings',
+    ]);
+    expect(fdChecks.warnings.map((w) => w.code)).toEqual(['FRONT_DERAILLEUR_CHAINLINE']);
+
+    const fdChainlineOnly = evaluateBundleCompatibility(
+      [
+        {
+          name: 'GRX FD',
+          type: 'front_derailleur',
+          frontDerailleur: {
+            speeds: 12,
+            maxChainringTeeth: 48,
+            minTopChainringTeeth: 46,
+            maxCapacityTeeth: 17,
+            chainlineMm: 47,
+          },
+        },
+        {
+          name: 'Road 2x Crank',
+          type: 'crankset',
+          crankset: { chainrings: [48, 32], chainlineMm: 44.5 },
+        },
+      ],
+      undefined,
+    );
+    expect(fdChainlineOnly.status).toBe('compatible');
+    expect(fdChainlineOnly.warnings.map((w) => w.code)).toEqual(['FRONT_DERAILLEUR_CHAINLINE']);
+
+    const controlClampMismatch = evaluateBundleCompatibility(
+      [
+        {
+          name: 'Drop Bar',
+          type: 'handlebar',
+          interfaces: [{ role: 'control_clamp', spec: '23.8' }],
+        },
+        {
+          name: 'Flat Shifter',
+          type: 'shifter',
+          interfaces: [{ role: 'control_clamp', spec: '22.2' }],
+        },
+      ],
+      undefined,
+    );
+    expect(controlClampMismatch.status).toBe('mismatch');
+    expect(controlClampMismatch.mismatches[0].comparison.role).toBe('control_clamp');
+
+    const hooklessAndWidth = evaluateBundleCompatibility(
+      [
+        {
+          name: 'Wide Hookless Rim',
+          type: 'wheelset',
+          interfaces: [
+            {
+              role: 'wheel_bsd',
+              spec: '622',
+              params: { internalWidthMm: 32, hookless: true, minTireWidthMm: 40, maxTireWidthMm: 61 },
+            },
+          ],
+        },
+        {
+          name: 'Narrow Tube Tire',
+          type: 'tire',
+          tire: { bsdMm: 622, widthMm: 28, tubelessReady: false, recommendedRimWidthMm: { min: 19, max: 25 } },
+          interfaces: [{ role: 'wheel_bsd', spec: '622' }],
+        },
+      ],
+      undefined,
+    );
+    expect(hooklessAndWidth.status).toBe('mismatch');
+    expect(hooklessAndWidth.mismatches.map((m) => m.comparison.key)).toEqual([
+      'wheel_bsd::hookless',
+      'wheel_bsd::tire_width',
+    ]);
+    expect(hooklessAndWidth.warnings.map((w) => w.code)).toEqual([
+      'TIRE_RIM_WIDTH_RECOMMENDATION',
+    ]);
+
+    const asymmetricClearance = evaluateBuildCompatibility(
+      [
+        {
+          name: '45mm Tire',
+          type: 'tire',
+          tire: { bsdMm: 622, widthMm: 45 },
+          interfaces: [{ role: 'wheel_bsd', spec: '622' }],
+        },
+      ],
+      {
+        frame: { clearances: [{ bsdMm: 622, position: 'rear', maxTireWidthMm: 42 }] },
+        stockFork: { clearances: [{ bsdMm: 622, position: 'front', maxTireWidthMm: 50 }] },
+      },
+    );
+    expect(asymmetricClearance.status).toBe('compatible');
+    expect(asymmetricClearance.warnings.map((w) => w.code)).toEqual(['TIRE_POSITION_CLEARANCE']);
+
+    const tooThinRotor = evaluateBundleCompatibility(
+      [
+        {
+          name: 'Thick Brake',
+          type: 'brake',
+          brake: { pistons: 4, minRotorThicknessMm: 1.85, maxRotorThicknessMm: 2 },
+        },
+        { name: '1.8mm Rotor', type: 'rotor', rotor: { diameterMm: 180, thicknessMm: 1.8 } },
+      ],
+      undefined,
+    );
+    expect(tooThinRotor.status).toBe('mismatch');
+    expect(tooThinRotor.mismatches[0].comparison.key).toBe('brake_rotor::thickness');
+
+    const recThickness = evaluateBundleCompatibility(
+      [
+        {
+          name: 'Shimano Brake',
+          type: 'brake_caliper',
+          brake: { pistons: 4, recommendedRotorThicknessMm: 1.8 },
+        },
+        { name: '2.0mm Rotor', type: 'rotor', rotor: { diameterMm: 180, thicknessMm: 2 } },
+      ],
+      undefined,
+    );
+    expect(recThickness.status).toBe('compatible');
+    expect(recThickness.warnings.map((w) => w.code)).toEqual(['ROTOR_THICKNESS_RECOMMENDATION']);
+
+    const xdOnXdr = evaluateBundleCompatibility(
+      [
+        { name: 'XDR Wheel', type: 'wheelset', interfaces: [{ role: 'freehub', spec: 'XDR' }] },
+        { name: 'XD Cassette', type: 'cassette', interfaces: [{ role: 'freehub', spec: 'XD' }] },
+      ],
+      undefined,
+    );
+    expect(xdOnXdr.status).toBe('compatible');
+    expect(xdOnXdr.warnings.map((w) => w.code)).toEqual(['FREEHUB_SPACER_REQUIRED']);
+
+    const xdrOnXd = evaluateBundleCompatibility(
+      [
+        { name: 'XD Wheel', type: 'wheelset', interfaces: [{ role: 'freehub', spec: 'XD' }] },
+        { name: 'XDR Cassette', type: 'cassette', interfaces: [{ role: 'freehub', spec: 'XDR' }] },
+      ],
+      undefined,
+    );
+    expect(xdrOnXd.status).toBe('mismatch');
+
+    const hgOnHg11 = evaluateBundleCompatibility(
+      [
+        { name: 'HG-11 Wheel', type: 'wheelset', interfaces: [{ role: 'freehub', spec: 'HG-11' }] },
+        { name: 'HG Cassette', type: 'cassette', interfaces: [{ role: 'freehub', spec: 'HG' }] },
+      ],
+      undefined,
+    );
+    expect(hgOnHg11.status).toBe('compatible');
+    expect(hgOnHg11.warnings.map((w) => w.code)).toEqual(['FREEHUB_SPACER_REQUIRED']);
+
+    const hg11OnHg = evaluateBundleCompatibility(
+      [
+        { name: 'HG Wheel', type: 'wheelset', interfaces: [{ role: 'freehub', spec: 'HG' }] },
+        { name: 'HG-11 Cassette', type: 'cassette', interfaces: [{ role: 'freehub', spec: 'HG-11' }] },
+      ],
+      undefined,
+    );
+    expect(hg11OnHg.status).toBe('mismatch');
+
+    const roadCrankOnMtbFrame = evaluateBuildCompatibility(
+      [
+        {
+          name: 'Road Crank',
+          type: 'crankset',
+          interfaces: [{ role: 'crank_spindle', spec: 'HTII-24', params: { spindleWidth: 'road' } }],
+        },
+      ],
+      { frame: { interfaces: [{ role: 'bottom_bracket', spec: 'BSA-73' }] } },
+    );
+    expect(roadCrankOnMtbFrame.status).toBe('mismatch');
+    expect(roadCrankOnMtbFrame.mismatches[0].comparison.key).toBe('crank_spindle::shell_width');
   });
 });
