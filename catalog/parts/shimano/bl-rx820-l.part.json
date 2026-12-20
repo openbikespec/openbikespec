@@ -1,0 +1,20 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/shimano/bl-rx820-l",
+    "name": "GRX BL-RX820-L Brake Lever",
+    "brand": "Shimano",
+    "sku": "BL-RX820-L",
+    "type": "brake_lever",
+    "specs": "Left hydraulic disc brake lever, 1x setup",
+    "weightGrams": 222,
+    "weightSource": "claimed",
+    "provenance": {
+      "originCountries": []
+    },
+    "notes": "Claimed average weight from Shimano product specification sheet.",
+    "asOf": "2026-12-19",
+    "sourceUrl": "https://productinfo.shimano.com/en/product/BL-RX820-L"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/sram/cs-xg-1251-d1-10-44t",
+    "name": "XPLR XG-1251 Cassette (10-44T)",
+    "brand": "SRAM",
+    "sku": "CS-XG-1251-D1",
+    "type": "cassette",
+    "specs": "12-speed, 10-44T cassette, 440% range, Flattop chain compatible",
+    "weightGrams": 412,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "freehub",
+        "spec": "XDR"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "notes": "Claimed weight per SRAM specification.",
+    "asOf": "2026-12-19",
+    "sourceUrl": "https://www.sram.com/en/sram/models/cs-xg-1251-d1"
+  }
+}

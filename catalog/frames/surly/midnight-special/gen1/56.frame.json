@@ -1,0 +1,127 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "frame",
+  "frame": {
+    "id": "openbikespec.org/frame/surly/midnight-special/gen1/56",
+    "name": "Surly Midnight Special (56cm)",
+    "brand": "Surly",
+    "model": "Midnight Special",
+    "sku": "FM2630",
+    "revision": "gen1",
+    "sizeLabel": "56",
+    "material": "steel",
+    "tags": [
+      "all-road",
+      "road-plus"
+    ],
+    "stockForkId": "openbikespec.org/part/surly/midnight-special-fork-40mm",
+    "riderHeightMm": {
+      "min": 1730,
+      "max": 1830
+    },
+    "geometry": {
+      "stackMm": 580,
+      "reachMm": 393,
+      "headTubeAngleDeg": 73,
+      "seatTubeAngleDeg": 73,
+      "bbDropMm": 65,
+      "chainstayLengthMm": 425,
+      "headTubeLengthMm": 140,
+      "seatTubeLengthCtMm": 560,
+      "effectiveTopTubeMm": 570,
+      "wheelbaseMm": 1012,
+      "standoverMm": 827,
+      "fork": {
+        "offsetMm": 40,
+        "axleToCrownMm": 400,
+        "travelMm": 0
+      }
+    },
+    "clearances": [
+      {
+        "bsdMm": 622,
+        "position": "rear",
+        "maxTireWidthMm": 42,
+        "withFendersMm": 38
+      },
+      {
+        "bsdMm": 584,
+        "position": "rear",
+        "maxTireWidthMm": 59.7,
+        "withFendersMm": 50
+      }
+    ],
+    "mounts": [
+      {
+        "location": "down_tube",
+        "kind": "boss",
+        "bolts": 2,
+        "count": 1
+      },
+      {
+        "location": "seat_tube",
+        "kind": "boss",
+        "bolts": 2,
+        "count": 1
+      },
+      {
+        "location": "down_tube_underside",
+        "kind": "boss",
+        "bolts": 2,
+        "count": 1
+      },
+      {
+        "location": "rear_dropout",
+        "kind": "fender"
+      }
+    ],
+    "interfaces": [
+      {
+        "role": "axle",
+        "position": "rear",
+        "spec": "12x142"
+      },
+      {
+        "role": "bottom_bracket",
+        "spec": "BSA-68"
+      },
+      {
+        "role": "headset",
+        "position": "upper",
+        "spec": "ZS44/28.6"
+      },
+      {
+        "role": "headset",
+        "position": "lower",
+        "spec": "EC44/30"
+      },
+      {
+        "role": "headset",
+        "position": "lower",
+        "spec": "EC44/40"
+      },
+      {
+        "role": "seatpost",
+        "spec": "27.2",
+        "params": {
+          "diameterMm": 27.2
+        }
+      },
+      {
+        "role": "brake_mount",
+        "position": "rear",
+        "spec": "flat_mount",
+        "params": {
+          "nativeRotorMm": 140,
+          "maxRotorMm": 160
+        }
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "notes": "4130 Chromoly frame; stock fork referenced via stockForkId. 44mm head tube accepts EC44/30 (straight) or EC44/40 (tapered) lower cup. Max 650b tire width converted from 2.35 in (59.7 mm). Stainless Teal frameset SKU FM2630.",
+    "sourceUrl": "https://surlybikes.com/products/midnight-special-frameset-stainless-teal",
+    "asOf": "2026-12-19"
+  }
+}

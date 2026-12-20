@@ -1,0 +1,19 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/sram/cn-riv-e1",
+    "name": "Rival Flattop Chain",
+    "brand": "SRAM",
+    "sku": "CN-RIV-E1",
+    "type": "chain",
+    "specs": "12-speed road / 13-speed XPLR AXS Flattop chain, PowerLock",
+    "weightGrams": null,
+    "provenance": {
+      "originCountries": []
+    },
+    "notes": "E1 Flattop chain compatible with 12-speed AXS road/gravel. Weight omitted because not published on fetched SRAM page.",
+    "asOf": "2026-12-19",
+    "sourceUrl": "https://www.sram.com/en/sram/models/cn-riv-e1"
+  }
+}

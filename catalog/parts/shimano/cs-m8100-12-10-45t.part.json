@@ -1,0 +1,26 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/shimano/cs-m8100-12-10-45t",
+    "name": "Deore XT CS-M8100-12 Cassette (10-45T)",
+    "brand": "Shimano",
+    "sku": "CS-M8100-12",
+    "type": "cassette",
+    "specs": "12-speed, 10-45T cassette, Hyperglide+",
+    "weightGrams": 461,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "freehub",
+        "spec": "Micro Spline"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "notes": "Claimed average weight from Shimano product specification sheet.",
+    "asOf": "2026-12-19",
+    "sourceUrl": "https://productinfo.shimano.com/en/product/CS-M8100-12"
+  }
+}

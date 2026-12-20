@@ -1,0 +1,25 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/sram/ed-riv-d1",
+    "name": "Rival eTap AXS HRD Shift-Brake System (single side)",
+    "brand": "SRAM",
+    "sku": "ED-RIV-D1",
+    "type": "shift_brake_lever",
+    "specs": "Wireless shift lever and hydraulic flat-mount disc caliper (one side)",
+    "weightGrams": null,
+    "interfaces": [
+      {
+        "role": "brake_mount",
+        "spec": "flat_mount"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "notes": "One side unit; pair requires quantity 2 on a bundle or build line item. Weight omitted because not published on fetched SRAM page.",
+    "asOf": "2026-12-19",
+    "sourceUrl": "https://www.sram.com/en/sram/models/ed-riv-d1"
+  }
+}

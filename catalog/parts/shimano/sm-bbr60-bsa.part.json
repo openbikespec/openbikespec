@@ -1,0 +1,30 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/shimano/sm-bbr60-bsa",
+    "name": "SM-BBR60 Hollowtech II Bottom Bracket",
+    "brand": "Shimano",
+    "sku": "SM-BBR60",
+    "type": "bottom_bracket",
+    "specs": "Hollowtech II threaded BSA 68mm bottom bracket, 24mm spindle",
+    "weightGrams": 77,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "bottom_bracket",
+        "spec": "BSA-68"
+      },
+      {
+        "role": "crank_spindle",
+        "spec": "HTII-24"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "notes": "Claimed average weight from Shimano product specification sheet.",
+    "asOf": "2026-12-19",
+    "sourceUrl": "https://productinfo.shimano.com/en/product/SM-BBR60"
+  }
+}

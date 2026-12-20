@@ -1,0 +1,58 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "bundle",
+  "bundle": {
+    "id": "openbikespec.org/bundle/shimano/grx-rx822-1x12-10-45t",
+    "name": "GRX RX822 1x12 Groupset (10-45T)",
+    "brand": "Shimano",
+    "tags": [
+      "groupset",
+      "gravel",
+      "1x12",
+      "mechanical"
+    ],
+    "description": "Mechanical 1x12 gravel groupset with 40T 170mm crankset, 10-45T Micro Spline cassette, and flat-mount hydraulic disc brakes.",
+    "items": [
+      {
+        "partId": "openbikespec.org/part/shimano/st-rx820-r",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/shimano/bl-rx820-l",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/shimano/br-rx820-f",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/shimano/br-rx820-r",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/shimano/rd-rx822-gs",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/shimano/fc-rx820-1-40t-170mm",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/shimano/cs-m8100-12-10-45t",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/shimano/cn-m8100",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/shimano/sm-bbr60-bsa",
+        "quantity": 1,
+        "optional": true,
+        "note": "Select bottom bracket to match frame shell."
+      }
+    ],
+    "asOf": "2026-12-19",
+    "sourceUrl": "https://productinfo.shimano.com/en/product/RD-RX822-GS"
+  }
+}

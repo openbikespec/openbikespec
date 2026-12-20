@@ -1,0 +1,27 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/shimano/br-rx820-f",
+    "name": "GRX BR-RX820 Front Brake Caliper",
+    "brand": "Shimano",
+    "sku": "BR-RX820-F",
+    "type": "brake_caliper",
+    "specs": "Front hydraulic disc brake caliper, flat mount",
+    "weightGrams": 146,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "brake_mount",
+        "position": "front",
+        "spec": "flat_mount"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "notes": "Claimed average weight from Shimano product specification sheet.",
+    "asOf": "2026-12-19",
+    "sourceUrl": "https://productinfo.shimano.com/en/product/BR-RX820-F"
+  }
+}

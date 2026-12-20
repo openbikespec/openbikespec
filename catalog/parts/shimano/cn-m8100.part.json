@@ -1,0 +1,20 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/shimano/cn-m8100",
+    "name": "CN-M8100 12-Speed Chain",
+    "brand": "Shimano",
+    "sku": "CN-M8100",
+    "type": "chain",
+    "specs": "12-speed Hyperglide+ chain, 114 links",
+    "weightGrams": 252,
+    "weightSource": "claimed",
+    "provenance": {
+      "originCountries": []
+    },
+    "notes": "Claimed average weight for 114 links from Shimano product specification sheet.",
+    "asOf": "2026-12-19",
+    "sourceUrl": "https://productinfo.shimano.com/en/product/CN-M8100"
+  }
+}

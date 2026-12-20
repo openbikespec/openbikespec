@@ -1,0 +1,34 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/sram/bb-dub-bsa-a1",
+    "name": "DUB BSA Bottom Bracket",
+    "brand": "SRAM",
+    "sku": "BB-DUB-BSA-A1",
+    "type": "bottom_bracket",
+    "specs": "DUB BSA 68/73mm English threaded bottom bracket, 28.99mm spindle",
+    "weightGrams": 76,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "bottom_bracket",
+        "spec": "BSA-68"
+      },
+      {
+        "role": "bottom_bracket",
+        "spec": "BSA-73"
+      },
+      {
+        "role": "crank_spindle",
+        "spec": "DUB-28.99"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "notes": "Claimed weight based on BSA 68mm standard with spacers per SRAM specifications.",
+    "asOf": "2026-12-19",
+    "sourceUrl": "https://www.sram.com/en/sram/models/bb-dub-bsa-a1"
+  }
+}

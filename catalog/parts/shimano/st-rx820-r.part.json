@@ -1,0 +1,20 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/shimano/st-rx820-r",
+    "name": "GRX ST-RX820-R Dual Control Lever",
+    "brand": "Shimano",
+    "sku": "ST-RX820-R",
+    "type": "shift_brake_lever",
+    "specs": "Right lever, 12-speed mechanical shift, hydraulic disc brake",
+    "weightGrams": 289,
+    "weightSource": "claimed",
+    "provenance": {
+      "originCountries": []
+    },
+    "notes": "Claimed average weight from Shimano product specification sheet.",
+    "asOf": "2026-12-19",
+    "sourceUrl": "https://productinfo.shimano.com/en/product/ST-RX820-R"
+  }
+}

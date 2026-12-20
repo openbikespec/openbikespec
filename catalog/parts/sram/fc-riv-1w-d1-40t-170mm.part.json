@@ -1,0 +1,25 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/sram/fc-riv-1w-d1-40t-170mm",
+    "name": "Rival 1 Wide Crankset (40T, 170mm)",
+    "brand": "SRAM",
+    "sku": "FC-RIV-1W-D1",
+    "type": "crankset",
+    "specs": "1x12, 40T, 170mm crank, DUB Wide spindle, X-SYNC direct mount",
+    "weightGrams": null,
+    "interfaces": [
+      {
+        "role": "crank_spindle",
+        "spec": "DUB-28.99"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "notes": "Weight omitted because not published on fetched SRAM product page.",
+    "asOf": "2026-12-19",
+    "sourceUrl": "https://www.sram.com/en/sram/models/fc-riv-1w-d1"
+  }
+}

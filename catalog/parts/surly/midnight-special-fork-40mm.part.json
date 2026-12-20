@@ -1,0 +1,78 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/surly/midnight-special-fork-40mm",
+    "name": "Surly Midnight Special Fork (40mm Offset)",
+    "type": "fork",
+    "tags": [
+      "all-road",
+      "road-plus",
+      "steel",
+      "rigid",
+      "oem-stock-fork"
+    ],
+    "brand": "Surly",
+    "specs": "4130 Chromoly, 400mm axle-to-crown, 40mm offset, 1-1/8 in straight steerer, 12x100mm thru-axle, flat mount disc (140/160mm)",
+    "weightGrams": null,
+    "fork": {
+      "offsetMm": 40,
+      "axleToCrownMm": 400,
+      "travelMm": 0
+    },
+    "clearances": [
+      {
+        "bsdMm": 622,
+        "position": "front",
+        "maxTireWidthMm": 42,
+        "withFendersMm": 38
+      },
+      {
+        "bsdMm": 584,
+        "position": "front",
+        "maxTireWidthMm": 59.7,
+        "withFendersMm": 50
+      }
+    ],
+    "mounts": [
+      {
+        "location": "fork_blade",
+        "kind": "rack"
+      },
+      {
+        "location": "fork_blade",
+        "kind": "fender"
+      }
+    ],
+    "interfaces": [
+      {
+        "role": "axle",
+        "position": "front",
+        "spec": "12x100"
+      },
+      {
+        "role": "steerer",
+        "spec": "28.6_threadless"
+      },
+      {
+        "role": "crown_race",
+        "spec": "30"
+      },
+      {
+        "role": "brake_mount",
+        "position": "front",
+        "spec": "flat_mount",
+        "params": {
+          "nativeRotorMm": 140,
+          "maxRotorMm": 160
+        }
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://surlybikes.com/products/midnight-special-frameset-stainless-teal",
+    "asOf": "2026-12-19",
+    "notes": "Stock 4130 Chromoly fork supplied with Surly Midnight Special frameset sizes 56-64cm. Max 650b tire width converted from 2.35 in (59.7 mm)."
+  }
+}
