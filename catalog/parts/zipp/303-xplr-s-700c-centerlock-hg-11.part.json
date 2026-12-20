@@ -1,0 +1,71 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/zipp/303-xplr-s-700c-centerlock-hg-11",
+    "name": "Zipp 303 XPLR S 700c Wheelset (Center Lock, HG-11)",
+    "type": "wheelset",
+    "tags": [
+      "gravel",
+      "carbon",
+      "700c",
+      "hookless",
+      "tubeless"
+    ],
+    "brand": "Zipp",
+    "sku": "WH-303-XPS-A1",
+    "specs": "700c carbon hookless (TSS) gravel wheelset, 32mm internal width, 40mm external width, 54mm rim depth, 76D/176D hubs, 12x100mm front / 12x142mm rear, Center Lock, HG-11 driver, max 50 psi (3.45 bar), approved 40-61mm tubeless tires only",
+    "weightGrams": null,
+    "interfaces": [
+      {
+        "role": "wheel_bsd",
+        "position": "front",
+        "spec": "622",
+        "params": {
+          "internalWidthMm": 32,
+          "hookless": true,
+          "minTireWidthMm": 40,
+          "maxTireWidthMm": 61,
+          "maxTirePressureBar": 3.45
+        }
+      },
+      {
+        "role": "wheel_bsd",
+        "position": "rear",
+        "spec": "622",
+        "params": {
+          "internalWidthMm": 32,
+          "hookless": true,
+          "minTireWidthMm": 40,
+          "maxTireWidthMm": 61,
+          "maxTirePressureBar": 3.45
+        }
+      },
+      {
+        "role": "axle",
+        "position": "front",
+        "spec": "12x100"
+      },
+      {
+        "role": "axle",
+        "position": "rear",
+        "spec": "12x142"
+      },
+      {
+        "role": "rotor_mount",
+        "spec": "centerlock"
+      },
+      {
+        "role": "freehub",
+        "spec": "HG-11"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.sram.com/en/zipp/models/wh-303-xps-a1",
+    "asOf": "2026-12-20",
+    "notes": "Weight omitted because Zipp publishes claimed weight (1642 g) only for the XDR configuration. Hookless 32mm internal rim requires Zipp-approved 40-61mm tubeless tires and 50 psi (3.45 bar) max pressure.",
+    "model": "303 XPLR S"
+  }
+}

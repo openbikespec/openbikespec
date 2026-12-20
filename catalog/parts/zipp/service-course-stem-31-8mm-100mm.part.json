@@ -1,0 +1,41 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/zipp/service-course-stem-31-8mm-100mm",
+    "name": "Zipp Service Course Stem (31.8mm, 100mm, ±6°)",
+    "type": "stem",
+    "tags": [
+      "road",
+      "gravel",
+      "alloy"
+    ],
+    "brand": "Zipp",
+    "sku": "ST-SC-B2",
+    "specs": "6061 aluminum threadless stem, 100mm length, +/-6 deg reversible angle, 31.8mm bar clamp, 28.6mm (1-1/8 in) steerer clamp",
+    "weightGrams": 152,
+    "weightSource": "claimed",
+    "stem": {
+      "lengthMm": 100,
+      "angleDeg": 6,
+      "reversible": true
+    },
+    "interfaces": [
+      {
+        "role": "steerer",
+        "spec": "28.6_threadless"
+      },
+      {
+        "role": "handlebar_clamp",
+        "spec": "31.8"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.sram.com/en/zipp/models/st-sc-b2",
+    "asOf": "2026-12-20",
+    "notes": "Claimed weight for 100mm +/-6 deg variant. Reversible stem supports both +6 deg and -6 deg orientation.",
+    "model": "Service Course Stem"
+  }
+}

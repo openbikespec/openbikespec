@@ -1,0 +1,65 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/dt-swiss/gr-1600-spline-25-700c-centerlock-hg-11",
+    "name": "DT Swiss GR 1600 SPLINE 25 700c Wheelset (Center Lock, HG-11)",
+    "type": "wheelset",
+    "tags": [
+      "gravel",
+      "alloy",
+      "700c",
+      "tubeless"
+    ],
+    "brand": "DT Swiss",
+    "specs": "700c welded aluminum hooked tubeless-ready wheelset, 24mm internal width, 28mm outer width, 25mm rim height, DT Swiss 350 Ratchet 36 SL hubs, 12x100mm front / 12x142mm rear, Center Lock, Shimano Road HG-11 freehub, ASTM Category 2, 130 kg max system weight",
+    "weightGrams": 1745,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "wheel_bsd",
+        "position": "front",
+        "spec": "622",
+        "params": {
+          "internalWidthMm": 24,
+          "hookless": false
+        }
+      },
+      {
+        "role": "wheel_bsd",
+        "position": "rear",
+        "spec": "622",
+        "params": {
+          "internalWidthMm": 24,
+          "hookless": false
+        }
+      },
+      {
+        "role": "axle",
+        "position": "front",
+        "spec": "12x100"
+      },
+      {
+        "role": "axle",
+        "position": "rear",
+        "spec": "12x142"
+      },
+      {
+        "role": "rotor_mount",
+        "spec": "centerlock"
+      },
+      {
+        "role": "freehub",
+        "spec": "HG-11"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.dtswiss.com/en/wheels/wheels-road/gravel/gr-1600-spline",
+    "asOf": "2026-12-20",
+    "notes": "Claimed 700c set weight sums official DT Swiss front (830 g) and Shimano Road rear (915 g) weights. Max system weight 130 kg (ASTM 2).",
+    "model": "GR 1600 SPLINE 25",
+    "maxSystemWeightKg": 130
+  }
+}

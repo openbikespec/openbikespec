@@ -1,0 +1,46 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/zipp/service-course-70-xplr-31-8mm-420mm",
+    "name": "Zipp Service Course 70 XPLR Handlebar (31.8mm, 420mm)",
+    "type": "handlebar",
+    "tags": [
+      "gravel",
+      "drop-bar",
+      "alloy"
+    ],
+    "brand": "Zipp",
+    "sku": "HB-DBSC-70X-A2",
+    "specs": "6061 aluminum drop bar, 420mm width (center-to-center at hoods), 31.8mm clamp, 70mm reach, 115mm drop, 5 deg drop flare, 11 deg outsweep, 3 deg backsweep",
+    "weightGrams": 305,
+    "weightSource": "claimed",
+    "handlebar": {
+      "barStyle": "drop-bar",
+      "widthMm": 420,
+      "reachMm": 70,
+      "dropMm": 115,
+      "flareDeg": 5,
+      "backsweepDeg": 3,
+      "outsweepDeg": 11,
+      "widthMeasuredAt": "hoods"
+    },
+    "interfaces": [
+      {
+        "role": "handlebar_clamp",
+        "spec": "31.8"
+      },
+      {
+        "role": "control_clamp",
+        "spec": "23.8"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.sram.com/en/zipp/models/hb-dbsc-70x-a2",
+    "asOf": "2026-12-20",
+    "notes": "Claimed weight for 42cm width. Features 11 deg outsweep in addition to 5 deg drop flare.",
+    "model": "Service Course 70 XPLR"
+  }
+}
