@@ -4,6 +4,13 @@ All notable changes to the `openbikespec` package are documented in this file.
 
 This package follows Semantic Versioning while pre-1.0. The JSON wire format `specVersion` remains `"openbikespec/v0.1"`.
 
+## [0.3.1] - 2026-12-20
+
+### Added
+
+* **`34.9` canonical seatpost token:** Added `"34.9"` to `seatpost.canonicalSpecs` and `exampleSpecs` in `spec/v0.1/registries/interfaces.json` with validator test coverage.
+* **Catalog expansion (40 frames, 232 parts, 16 bundles):** Added Trek Checkpoint SL Gen 3, Canyon Grizl CF R126, Ibis Ripley V5, Neuhaus Metalworks Hummingbird Core, supporting forks, PF41-86.5 bottom brackets, Cane Creek 40 ZS44/ZS56 headset, PNW 34.9 mm droppers, DT Swiss 27.5"/650b wheelsets, Maxxis/Panaracer/Continental/Rene Herse tires, 6 RockShox fork variants, and `FC-RIV-1W-D1` chainline backfill.
+
 ## [0.3.0] - 2026-12-20
 
 ### Added
