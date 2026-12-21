@@ -218,8 +218,8 @@
       "role": "seatpost",
       "matingPair": "Seat tube inner bore <-> Seatpost outer diameter",
       "description": "Nominal seatpost diameter in millimeters.",
-      "canonicalSpecs": ["27.2", "30.9", "31.6"],
-      "exampleSpecs": ["27.2", "30.9", "31.6"],
+      "canonicalSpecs": ["27.2", "30.9", "31.6", "34.9"],
+      "exampleSpecs": ["27.2", "30.9", "31.6", "34.9"],
       "optionalParams": ["diameterMm", "minInsertionMm", "maxInsertionMm", "dropperRouting"],
       "paramTypes": {
         "diameterMm": "number",

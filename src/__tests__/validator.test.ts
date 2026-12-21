@@ -861,6 +861,9 @@ describe('OpenBikeSpec registries, validator, and catalog hygiene', () => {
     expect(INTERFACE_ROLES.has('front_derailleur_mount')).toBe(true);
     expect(isCanonicalInterfaceSpec('front_derailleur_mount', 'braze_on')).toBe(true);
     expect(isCanonicalInterfaceSpec('front_derailleur_mount', 'clamp_34.9')).toBe(true);
+    expect(isCanonicalInterfaceSpec('seatpost', '34.9')).toBe(true);
+    expect(isCanonicalInterfaceSpec('seatpost', '34.9mm')).toBe(false);
+    expect(isCanonicalInterfaceSpec('seatpost', '34.90')).toBe(false);
     expect(isCanonicalInterfaceSpec('freehub', 'HG-L2')).toBe(true);
     expect(isCanonicalInterfaceSpec('chain_profile', 'sram_flattop_road')).toBe(true);
     expect(isCanonicalInterfaceSpec('chain_profile', 'sram_flattop_road_12')).toBe(false);
