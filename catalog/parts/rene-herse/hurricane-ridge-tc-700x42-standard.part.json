@@ -1,0 +1,45 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/rene-herse/hurricane-ridge-tc-700x42-standard",
+    "name": "Rene Herse Hurricane Ridge TC 700Cx42 (Standard)",
+    "type": "tire",
+    "tags": [
+      "gravel",
+      "700c",
+      "tubeless",
+      "knobby"
+    ],
+    "brand": "Rene Herse",
+    "model": "Hurricane Ridge TC",
+    "specs": "700Cx42 (ETRTO 42-622), Standard casing, tan sidewalls, Tubeless-Compatible folding clincher, 17-28mm internal rim width (hooked or hookless; also approved for Zipp 303 XPLR and ENVE G SES 4.5 30-32mm internal rims), 75 psi / 5.2 bar max tubed, 60 psi / 4.0 bar max tubeless",
+    "weightGrams": 515,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "wheel_bsd",
+        "spec": "622"
+      }
+    ],
+    "provenance": {
+      "originCountries": [
+        "JP"
+      ]
+    },
+    "sourceUrl": "https://www.renehersecycles.com/shop/components/tires/700c/700cx42-hurricane-ridge-tc/",
+    "asOf": "2026-12-20",
+    "notes": "Standard casing (tan sidewall). Made in Japan. Approved on Zipp 303 XPLR and ENVE G SES 4.5 (30-32mm internal width) beyond base 17-28mm range. SKU omitted because not visibly printed on product page.",
+    "tire": {
+      "bsdMm": 622,
+      "widthMm": 42,
+      "tubelessReady": true,
+      "recommendedRimWidthMm": {
+        "min": 17,
+        "max": 28
+      },
+      "hooklessCompatible": true,
+      "maxHooklessPressureBar": 4
+    }
+  }
+}

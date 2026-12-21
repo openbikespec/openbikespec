@@ -1,0 +1,39 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/continental/terra-speed-protection-650bx40",
+    "name": "Continental Terra Speed ProTection 650bx40",
+    "type": "tire",
+    "tags": [
+      "gravel",
+      "650b",
+      "tubeless"
+    ],
+    "brand": "Continental",
+    "model": "Terra Speed ProTection",
+    "sku": "0101717",
+    "specs": "650x40B (ETRTO 40-584), BlackChili compound, ProTection casing, 3/180 TPI sidewalls (4/240 TPI under tread), Tubeless Ready, foldable bead, black/black, hookless compatible (3.5 bar / 51 psi max hookless; 5.0 bar / 73 psi max hooked)",
+    "weightGrams": 445,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "wheel_bsd",
+        "spec": "584"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.continental-tires.com/products/bicycle/tires/terra-speed-protection/",
+    "asOf": "2026-12-20",
+    "notes": "Black/Black TR variant (Art. No. 0101717 / EAN 4019238029635). Max hooked pressure 5.0 bar / 73 psi; max hookless pressure 3.5 bar / 51 psi.",
+    "tire": {
+      "bsdMm": 584,
+      "widthMm": 40,
+      "tubelessReady": true,
+      "hooklessCompatible": true,
+      "maxHooklessPressureBar": 3.5
+    }
+  }
+}

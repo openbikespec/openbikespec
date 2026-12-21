@@ -1,0 +1,39 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/maxxis/rekon-27-5x2-60-dual-exo-tr",
+    "name": "Maxxis Rekon 27.5x2.60\" (Dual, EXO, TR)",
+    "type": "tire",
+    "tags": [
+      "mtb",
+      "trail",
+      "27.5",
+      "tubeless"
+    ],
+    "brand": "Maxxis",
+    "model": "Rekon",
+    "sku": "TB91145300",
+    "specs": "27.5x2.60 in (ETRTO 66-584), Dual compound, 60 TPI, EXO sidewall protection, Tubeless Ready, foldable bead, 40 psi max",
+    "weightGrams": 880,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "wheel_bsd",
+        "spec": "584"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.maxxis.com/us/tire/rekon/",
+    "asOf": "2026-12-20",
+    "notes": "Part TB91145300 (black, Dual/EXO/TR, 40 psi max).",
+    "tire": {
+      "bsdMm": 584,
+      "widthMm": 66,
+      "tubelessReady": true,
+      "hooklessCompatible": true
+    }
+  }
+}

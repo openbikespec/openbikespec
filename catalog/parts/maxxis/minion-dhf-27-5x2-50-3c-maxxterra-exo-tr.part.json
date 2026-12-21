@@ -1,0 +1,40 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/maxxis/minion-dhf-27-5x2-50-3c-maxxterra-exo-tr",
+    "name": "Maxxis Minion DHF 27.5x2.50\" (3C MaxxTerra, EXO, TR)",
+    "type": "tire",
+    "tags": [
+      "mtb",
+      "trail",
+      "enduro",
+      "27.5",
+      "tubeless"
+    ],
+    "brand": "Maxxis",
+    "model": "Minion DHF",
+    "sku": "TB00681400",
+    "specs": "27.5x2.50 in (ETRTO 63-584), 3C MaxxTerra compound, 60 TPI, EXO sidewall protection, Tubeless Ready, foldable bead, 50 psi max",
+    "weightGrams": 1032,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "wheel_bsd",
+        "spec": "584"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.maxxis.com/us/tire/minion-dhf/",
+    "asOf": "2026-12-20",
+    "notes": "Current Maxxis part TB00681400 (black, MT/EXO/TR). WT designation not printed on this row.",
+    "tire": {
+      "bsdMm": 584,
+      "widthMm": 63,
+      "tubelessReady": true,
+      "hooklessCompatible": true
+    }
+  }
+}

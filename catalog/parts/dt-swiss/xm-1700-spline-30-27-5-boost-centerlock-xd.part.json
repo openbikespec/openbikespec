@@ -1,0 +1,66 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/dt-swiss/xm-1700-spline-30-27-5-boost-centerlock-xd",
+    "name": "DT Swiss XM 1700 SPLINE 30 27.5\" Wheelset (Boost, Center Lock, XD)",
+    "type": "wheelset",
+    "tags": [
+      "mtb",
+      "all-mountain",
+      "alloy",
+      "27.5",
+      "boost",
+      "tubeless"
+    ],
+    "brand": "DT Swiss",
+    "model": "XM 1700 SPLINE 30",
+    "specs": "27.5 in welded aluminum hooked tubeless-ready wheelset, 30mm internal width, 35mm outer width, 21mm rim height, DT Swiss 350 Ratchet hubs, 15x110mm front / 12x148mm rear Boost, Center Lock, SRAM XD freehub, ASTM Category 4",
+    "weightGrams": 1825,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "wheel_bsd",
+        "position": "front",
+        "spec": "584",
+        "params": {
+          "internalWidthMm": 30,
+          "hookless": false
+        }
+      },
+      {
+        "role": "wheel_bsd",
+        "position": "rear",
+        "spec": "584",
+        "params": {
+          "internalWidthMm": 30,
+          "hookless": false
+        }
+      },
+      {
+        "role": "axle",
+        "position": "front",
+        "spec": "15x110"
+      },
+      {
+        "role": "axle",
+        "position": "rear",
+        "spec": "12x148"
+      },
+      {
+        "role": "rotor_mount",
+        "spec": "centerlock"
+      },
+      {
+        "role": "freehub",
+        "spec": "XD"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.dtswiss.com/en/wheels/wheels-mtb/all-mountain/xm-1700-spline",
+    "asOf": "2026-12-20",
+    "notes": "Claimed 27.5 in set weight sums official DT Swiss front (847 g, article WXM1700BGIXSA27955) and SRAM XD rear (978 g) weights. Set SKU omitted because DT Swiss assigns separate front/rear article numbers. Hooked / Crotchet tubeless TC rim profile."
+  }
+}

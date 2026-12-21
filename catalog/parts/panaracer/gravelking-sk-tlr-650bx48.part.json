@@ -1,0 +1,39 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/panaracer/gravelking-sk-tlr-650bx48",
+    "name": "Panaracer GravelKing SK TLR 650bx48",
+    "type": "tire",
+    "tags": [
+      "gravel",
+      "650b",
+      "tubeless"
+    ],
+    "brand": "Panaracer",
+    "model": "GravelKing SK",
+    "sku": "RF650B48-GKSK-B2",
+    "specs": "650x48B / 27.5x1.90 in (ETRTO 48-584), ZSG Gravel compound, TuffTex casing, BeadLock, Tubeless Ready, foldable bead, black, 350 kPa / 50 psi max",
+    "weightGrams": 610,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "wheel_bsd",
+        "spec": "584"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://panaracer.com/en/products/gravel/gravelking-sk/",
+    "asOf": "2026-12-20",
+    "notes": "Standard TLR black sidewall variant (RF650B48-GKSK-B2). Max pressure 350 kPa / 50 psi (3.5 bar).",
+    "tire": {
+      "bsdMm": 584,
+      "widthMm": 48,
+      "tubelessReady": true,
+      "hooklessCompatible": true,
+      "maxHooklessPressureBar": 3.5
+    }
+  }
+}

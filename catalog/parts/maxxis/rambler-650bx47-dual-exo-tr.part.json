@@ -1,0 +1,38 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/maxxis/rambler-650bx47-dual-exo-tr",
+    "name": "Maxxis Rambler 650bx47 (Dual, EXO, TR)",
+    "type": "tire",
+    "tags": [
+      "gravel",
+      "650b",
+      "tubeless"
+    ],
+    "brand": "Maxxis",
+    "model": "Rambler",
+    "sku": "TB00172000",
+    "specs": "650x47B (ETRTO 47-584), Dual compound, 120 TPI, EXO sidewall protection, Tubeless Ready, foldable bead, black",
+    "weightGrams": 554,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "wheel_bsd",
+        "spec": "584"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.maxxis.com/us/tire/rambler/",
+    "asOf": "2026-12-20",
+    "notes": "Part TB00172000 (black wall, 120 TPI, EXO/TR).",
+    "tire": {
+      "bsdMm": 584,
+      "widthMm": 47,
+      "tubelessReady": true,
+      "hooklessCompatible": true
+    }
+  }
+}

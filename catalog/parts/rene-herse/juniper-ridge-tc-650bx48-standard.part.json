@@ -1,0 +1,45 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/rene-herse/juniper-ridge-tc-650bx48-standard",
+    "name": "Rene Herse Juniper Ridge TC 650Bx48 (Standard)",
+    "type": "tire",
+    "tags": [
+      "gravel",
+      "650b",
+      "tubeless",
+      "knobby"
+    ],
+    "brand": "Rene Herse",
+    "model": "Juniper Ridge TC",
+    "specs": "650Bx48 (ETRTO 48-584), Standard casing, tan sidewalls, Tubeless-Compatible folding clincher, 17-30mm internal rim width (hooked or hookless), 55 psi / 3.8 bar max (tubed and tubeless)",
+    "weightGrams": 510,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "wheel_bsd",
+        "spec": "584"
+      }
+    ],
+    "provenance": {
+      "originCountries": [
+        "JP"
+      ]
+    },
+    "sourceUrl": "https://www.renehersecycles.com/shop/components/tires/650b/650bx48-juniper-ridge-tc/",
+    "asOf": "2026-12-20",
+    "notes": "Standard casing (tan sidewall). Made in Japan. SKU omitted because not visibly printed on product page. TPI intentionally unpublished by Rene Herse.",
+    "tire": {
+      "bsdMm": 584,
+      "widthMm": 48,
+      "tubelessReady": true,
+      "recommendedRimWidthMm": {
+        "min": 17,
+        "max": 30
+      },
+      "hooklessCompatible": true,
+      "maxHooklessPressureBar": 3.8
+    }
+  }
+}
