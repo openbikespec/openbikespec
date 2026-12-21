@@ -1,0 +1,128 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "frame",
+  "frame": {
+    "id": "openbikespec.org/frame/trek/checkpoint-sl/gen3/m",
+    "name": "Trek Checkpoint SL Gen 3 (M)",
+    "brand": "Trek",
+    "model": "Checkpoint SL",
+    "revision": "gen3",
+    "sizeLabel": "M",
+    "discipline": "gravel",
+    "material": "carbon",
+    "tags": [
+      "gravel",
+      "carbon",
+      "udh",
+      "700c",
+      "t47"
+    ],
+    "barStyle": "drop-bar",
+    "weightGrams": null,
+    "stockForkId": "openbikespec.org/part/trek/checkpoint-sl-gen3-fork",
+    "geometry": {
+      "stackMm": 579,
+      "reachMm": 391,
+      "headTubeAngleDeg": 71.6,
+      "seatTubeAngleDeg": 72.8,
+      "seatTubeAngleActualDeg": 73.3,
+      "bbDropMm": 76,
+      "chainstayLengthMm": 430,
+      "headTubeLengthMm": 130,
+      "seatTubeLengthCtMm": 505,
+      "effectiveTopTubeMm": 566,
+      "wheelbaseMm": 1034,
+      "standoverMm": 799,
+      "fork": {
+        "offsetMm": 49,
+        "travelMm": 0
+      }
+    },
+    "clearances": [
+      {
+        "bsdMm": 622,
+        "position": "rear",
+        "maxTireWidthMm": 50,
+        "withFendersMm": 42
+      }
+    ],
+    "drivetrain": {
+      "frontDerailleurCompatible": true,
+      "maxChainring1xTeeth": 44,
+      "maxChainring2xTeeth": 46
+    },
+    "mounts": [
+      {
+        "location": "down_tube",
+        "kind": "boss",
+        "bolts": 2,
+        "count": 1
+      },
+      {
+        "location": "seat_tube",
+        "kind": "boss",
+        "bolts": 2,
+        "count": 1
+      },
+      {
+        "location": "top_tube",
+        "kind": "boss",
+        "bolts": 2,
+        "count": 1
+      },
+      {
+        "location": "rear_dropout",
+        "kind": "fender"
+      },
+      {
+        "location": "rear_dropout",
+        "kind": "rack"
+      }
+    ],
+    "interfaces": [
+      {
+        "role": "axle",
+        "position": "rear",
+        "spec": "12x142"
+      },
+      {
+        "role": "bottom_bracket",
+        "spec": "T47-85.5"
+      },
+      {
+        "role": "seatpost",
+        "spec": "27.2",
+        "params": {
+          "diameterMm": 27.2,
+          "dropperRouting": "internal"
+        }
+      },
+      {
+        "role": "brake_mount",
+        "position": "rear",
+        "spec": "flat_mount",
+        "params": {
+          "maxRotorMm": 180
+        }
+      },
+      {
+        "role": "derailleur_hanger",
+        "spec": "UDH"
+      },
+      {
+        "role": "derailleur_hanger",
+        "spec": "standard"
+      },
+      {
+        "role": "front_derailleur_mount",
+        "spec": "braze_on"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.trekbikes.com/us/en_US/bikes/bikepacking-touring-bikes/checkpoint/checkpoint-sl/f/F224-1/checkpoint-sl-frameset-gen-3/58669/5340023",
+    "asOf": "2026-12-20",
+    "notes": "500 Series OCLV Carbon with IsoSpeed and downtube storage. Standard Trek internal T47 85.5mm shell (product page lists bare T47); headset uses Trek RCS Headset System with unpublished SHIS. Removable FD hanger. Max 2x chainring 46/30T. Frame weight published only for size ML (1385 g)."
+  }
+}

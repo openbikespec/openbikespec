@@ -1,0 +1,38 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/sram/bb-dub-pf-a1-pf86-5",
+    "name": "SRAM DUB PressFit Road Bottom Bracket (PF41-86.5)",
+    "type": "bottom_bracket",
+    "tags": [
+      "road",
+      "gravel",
+      "press-fit"
+    ],
+    "brand": "SRAM",
+    "model": "DUB PressFit",
+    "sku": "BB-DUB-PF-A1",
+    "specs": "PF41-86.5 (BB86, 41mm ID x 86.5mm Road shell), DUB 28.99mm spindle, sealed steel cartridge bearings",
+    "weightGrams": null,
+    "interfaces": [
+      {
+        "role": "bottom_bracket",
+        "spec": "PF41-86.5"
+      },
+      {
+        "role": "crank_spindle",
+        "spec": "DUB-28.99",
+        "params": {
+          "spindleWidth": "road"
+        }
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.sram.com/en/sram/models/bb-dub-pf-a1",
+    "asOf": "2026-12-20",
+    "notes": "SRAM part 00.6418.025.000 (standard steel bearings, Road 86.5mm). Weight omitted because SRAM publishes 72 g only for the BB92 configuration."
+  }
+}

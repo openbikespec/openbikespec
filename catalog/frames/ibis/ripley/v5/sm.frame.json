@@ -1,0 +1,128 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "frame",
+  "frame": {
+    "id": "openbikespec.org/frame/ibis/ripley/v5/sm",
+    "name": "Ibis Ripley V5 (SM)",
+    "brand": "Ibis",
+    "model": "Ripley",
+    "revision": "v5",
+    "sizeLabel": "SM",
+    "discipline": "trail",
+    "material": "carbon",
+    "tags": [
+      "full-suspension",
+      "trail",
+      "dw-link",
+      "carbon",
+      "29er",
+      "mx-compatible",
+      "udh"
+    ],
+    "barStyle": "flat-bar",
+    "weightGrams": null,
+    "geometry": {
+      "stackMm": 613,
+      "reachMm": 440,
+      "headTubeAngleDeg": 64.9,
+      "seatTubeAngleDeg": 77.4,
+      "bbDropMm": 48,
+      "bbHeightMm": 326,
+      "chainstayLengthMm": 436,
+      "headTubeLengthMm": 85,
+      "seatTubeLengthCtMm": 395,
+      "effectiveTopTubeMm": 577,
+      "wheelbaseMm": 1187,
+      "standoverMm": 680,
+      "rearTravelMm": 130,
+      "fork": {
+        "travelMm": 140,
+        "offsetMm": 44,
+        "axleToCrownMm": 555
+      }
+    },
+    "clearances": [
+      {
+        "bsdMm": 622,
+        "position": "rear",
+        "maxTireWidthMm": 63.5
+      },
+      {
+        "bsdMm": 584,
+        "position": "rear",
+        "maxTireWidthMm": 63.5
+      }
+    ],
+    "drivetrain": {
+      "frontDerailleurCompatible": false,
+      "maxChainring1xTeeth": 34
+    },
+    "mounts": [
+      {
+        "location": "down_tube",
+        "kind": "boss",
+        "bolts": 2,
+        "count": 1
+      }
+    ],
+    "interfaces": [
+      {
+        "role": "axle",
+        "position": "rear",
+        "spec": "12x148"
+      },
+      {
+        "role": "bottom_bracket",
+        "spec": "BSA-73"
+      },
+      {
+        "role": "headset",
+        "position": "upper",
+        "spec": "ZS44/28.6"
+      },
+      {
+        "role": "headset",
+        "position": "lower",
+        "spec": "ZS56/40"
+      },
+      {
+        "role": "seatpost",
+        "spec": "34.9",
+        "params": {
+          "diameterMm": 34.9
+        }
+      },
+      {
+        "role": "brake_mount",
+        "position": "rear",
+        "spec": "post_mount",
+        "params": {
+          "nativeRotorMm": 180,
+          "maxRotorMm": 220
+        }
+      },
+      {
+        "role": "derailleur_hanger",
+        "spec": "UDH"
+      },
+      {
+        "role": "derailleur_hanger",
+        "spec": "standard"
+      },
+      {
+        "role": "rear_shock",
+        "spec": "210x52.5",
+        "params": {
+          "eyeToEyeMm": 210,
+          "strokeMm": 52.5
+        }
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.ibiscycles.com/bikes/ripley",
+    "asOf": "2026-12-20",
+    "notes": "Ibis Ripley V5 carbon dw-link frame, 130mm rear travel, optimized for 140mm fork (555mm A2C, 44mm offset; 130-150mm compatible). MX/27.5 in rear compatible via flip-chip. Max tire 29x2.5 in or 27.5x2.5 in (63.5mm, min 8mm clearance). Min round chainring 30T, max round 34T (max oval 32T). STOW downtube storage. Frame-only weight without shock unpublished (7.3 lbs / 3.3 kg XM with Fox Float)."
+  }
+}

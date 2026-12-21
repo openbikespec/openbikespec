@@ -1,0 +1,109 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "frame",
+  "frame": {
+    "id": "openbikespec.org/frame/canyon/grizl-cf/r126/s",
+    "name": "Canyon Grizl CF R126 (S)",
+    "brand": "Canyon",
+    "model": "Grizl CF",
+    "revision": "r126",
+    "sizeLabel": "S",
+    "discipline": "gravel",
+    "material": "carbon",
+    "tags": [
+      "gravel",
+      "carbon",
+      "700c",
+      "pf86"
+    ],
+    "barStyle": "drop-bar",
+    "weightGrams": null,
+    "stockForkId": "openbikespec.org/part/canyon/fk0143",
+    "riderHeightMm": {
+      "min": 1720,
+      "max": 1780
+    },
+    "geometry": {
+      "stackMm": 578,
+      "reachMm": 388,
+      "headTubeAngleDeg": 70.5,
+      "seatTubeAngleDeg": 73.5,
+      "bbDropMm": 75,
+      "chainstayLengthMm": 440,
+      "headTubeLengthMm": 141,
+      "seatTubeLengthCtMm": 492,
+      "effectiveTopTubeMm": 559,
+      "wheelbaseMm": 1059,
+      "standoverMm": 810,
+      "fork": {
+        "travelMm": 0
+      }
+    },
+    "clearances": [
+      {
+        "bsdMm": 622,
+        "position": "rear",
+        "maxTireWidthMm": 54
+      }
+    ],
+    "mounts": [
+      {
+        "location": "down_tube",
+        "kind": "boss",
+        "bolts": 2,
+        "count": 1
+      },
+      {
+        "location": "seat_tube",
+        "kind": "boss",
+        "bolts": 2,
+        "count": 1
+      },
+      {
+        "location": "rear_dropout",
+        "kind": "rack"
+      },
+      {
+        "location": "rear_dropout",
+        "kind": "fender"
+      }
+    ],
+    "interfaces": [
+      {
+        "role": "axle",
+        "position": "rear",
+        "spec": "12x142"
+      },
+      {
+        "role": "bottom_bracket",
+        "spec": "PF41-86.5"
+      },
+      {
+        "role": "seatpost",
+        "spec": "27.2",
+        "params": {
+          "diameterMm": 27.2
+        }
+      },
+      {
+        "role": "brake_mount",
+        "position": "rear",
+        "spec": "flat_mount"
+      },
+      {
+        "role": "derailleur_hanger",
+        "spec": "UDH"
+      },
+      {
+        "role": "derailleur_hanger",
+        "spec": "standard"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.canyon.com/en-us/gravel-bikes/adventure/grizl/cf/grizl-cf-7-axs/4554.html",
+    "asOf": "2026-12-20",
+    "notes": "Grizl CF platform R126. Internal LOAD downtube storage. Headset SHIS, max rotor size, and FD compatibility are not printed verbatim on the product page. UDH dropout confirmed via factory-equipped SRAM Rival XPLR AXS 13s direct-mount RD (Canyon UDH part 10006305); rear brake_mount (flat_mount) inferred from factory SRAM Rival XPLR AXS calipers (160mm stock rotor). Frame weight published only for size M (2.46 lbs / 1116 g)."
+  }
+}

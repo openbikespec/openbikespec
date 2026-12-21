@@ -1,0 +1,101 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "frame",
+  "frame": {
+    "id": "openbikespec.org/frame/neuhaus-metalworks/hummingbird/core/xl",
+    "name": "Neuhaus Metalworks Hummingbird Core (XL)",
+    "brand": "Neuhaus Metalworks",
+    "model": "Hummingbird",
+    "revision": "core",
+    "sizeLabel": "XL",
+    "discipline": "trail",
+    "material": "steel",
+    "tags": [
+      "hardtail",
+      "mtb",
+      "steel",
+      "29er",
+      "sliding-dropouts"
+    ],
+    "barStyle": "flat-bar",
+    "weightGrams": null,
+    "geometry": {
+      "stackMm": 661,
+      "reachMm": 485,
+      "headTubeAngleDeg": 66,
+      "seatTubeAngleDeg": 74.5,
+      "bbDropMm": 56,
+      "chainstayLengthMm": 420,
+      "chainstayRangeMm": {
+        "min": 420,
+        "max": 435
+      },
+      "headTubeLengthMm": 150,
+      "seatTubeLengthCtMm": 460,
+      "effectiveTopTubeMm": 668,
+      "wheelbaseMm": 1219,
+      "fork": {
+        "travelMm": 120
+      }
+    },
+    "clearances": [
+      {
+        "bsdMm": 622,
+        "position": "rear",
+        "maxTireWidthMm": 66
+      }
+    ],
+    "drivetrain": {
+      "maxChainring1xTeeth": 34
+    },
+    "mounts": [
+      {
+        "location": "down_tube",
+        "kind": "boss",
+        "bolts": 2,
+        "count": 1
+      },
+      {
+        "location": "seat_tube",
+        "kind": "boss",
+        "bolts": 2,
+        "count": 1
+      }
+    ],
+    "interfaces": [
+      {
+        "role": "axle",
+        "position": "rear",
+        "spec": "12x148"
+      },
+      {
+        "role": "bottom_bracket",
+        "spec": "BSA-73"
+      },
+      {
+        "role": "headset",
+        "position": "upper",
+        "spec": "IS42/28.6"
+      },
+      {
+        "role": "headset",
+        "position": "lower",
+        "spec": "IS52/40"
+      },
+      {
+        "role": "seatpost",
+        "spec": "31.6",
+        "params": {
+          "diameterMm": 31.6,
+          "maxInsertionMm": 340
+        }
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://neuhausmetalworks.com/products/hummingbird",
+    "asOf": "2026-12-20",
+    "notes": "Core Collection quad-butted heat-treated 4130 steel hardtail. Designed around 120mm fork (130mm max); offset and A2C unpublished. Chainstay adjustable 420-435mm via sliding dropouts; wheelbase 1219mm is min (420mm). Max tire 29x2.6 in (66mm). Chainline 52-55mm. Rear brake mount type, stock slider hanger (UDH vs standard), origin country, weight, and standover are not published verbatim on product page."
+  }
+}

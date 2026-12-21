@@ -1,0 +1,73 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/trek/checkpoint-sl-gen3-fork",
+    "name": "Trek Checkpoint SL Gen 3 Carbon Fork (49mm Offset)",
+    "type": "fork",
+    "tags": [
+      "gravel",
+      "carbon",
+      "rigid",
+      "700c"
+    ],
+    "brand": "Trek",
+    "model": "Checkpoint SL Gen 3 Fork",
+    "specs": "700c full carbon rigid gravel fork, 49mm offset, tapered steerer, 12x100mm thru-axle, flat mount disc (180mm max rotor), 50mm max tire clearance (42mm w/ fenders), rack and fender mounts",
+    "weightGrams": 536,
+    "weightSource": "claimed",
+    "fork": {
+      "offsetMm": 49,
+      "travelMm": 0
+    },
+    "clearances": [
+      {
+        "bsdMm": 622,
+        "position": "front",
+        "maxTireWidthMm": 50,
+        "withFendersMm": 42
+      }
+    ],
+    "mounts": [
+      {
+        "location": "fork_blade",
+        "kind": "boss",
+        "bolts": 3,
+        "count": 2
+      },
+      {
+        "location": "fork_blade",
+        "kind": "fender"
+      }
+    ],
+    "interfaces": [
+      {
+        "role": "axle",
+        "position": "front",
+        "spec": "12x100"
+      },
+      {
+        "role": "steerer",
+        "spec": "28.6_threadless"
+      },
+      {
+        "role": "crown_race",
+        "spec": "40"
+      },
+      {
+        "role": "brake_mount",
+        "position": "front",
+        "spec": "flat_mount",
+        "params": {
+          "maxRotorMm": 180
+        }
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.trekbikes.com/us/en_US/bikes/bikepacking-touring-bikes/checkpoint/checkpoint-sl/f/F224-1/checkpoint-sl-frameset-gen-3/58669/5340023",
+    "asOf": "2026-12-20",
+    "notes": "OEM stock fork for Trek Checkpoint SL Gen 3 frameset. Claimed weight 536 g (fork-only, painted). Axle-to-crown not published on product page. Lower bearing service part is 1.5 in (51.8x40x8mm); 1-1/8 in upper spacer spec."
+  }
+}

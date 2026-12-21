@@ -1,0 +1,39 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/shimano/sm-bb72-41b",
+    "name": "Shimano SM-BB72-41B Press-Fit Bottom Bracket (PF41-86.5)",
+    "type": "bottom_bracket",
+    "tags": [
+      "road",
+      "gravel",
+      "press-fit"
+    ],
+    "brand": "Shimano",
+    "model": "SM-BB72-41B",
+    "sku": "SM-BB72-41B",
+    "specs": "Press-Fit BB86 (PF41-86.5, 41mm ID x 86.5mm shell), Hollowtech II 24mm spindle",
+    "weightGrams": 69,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "bottom_bracket",
+        "spec": "PF41-86.5"
+      },
+      {
+        "role": "crank_spindle",
+        "spec": "HTII-24",
+        "params": {
+          "spindleWidth": "road"
+        }
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://productinfo.shimano.com/en/product/SM-BB72-41B",
+    "asOf": "2026-12-20",
+    "notes": "Claimed average weight from Shimano product specification sheet."
+  }
+}
