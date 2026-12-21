@@ -820,4 +820,219 @@ describe('catalog consumer robustness', () => {
       expect(matchingForkIds).not.toContain(excludedId);
     }
   });
+
+  it('validates new frame families, 27.5/650b wheelsets, Rene Herse tires, and RockShox forks', () => {
+    // Trek Checkpoint SL Gen 3 (ML): T47-85.5 + Force XPLR 13s + Oracle Ridge 700x48
+    const checkpointMl = getFrame('openbikespec.org/frame/trek/checkpoint-sl/gen3/ml');
+    const checkpointFork = checkpointMl.stockForkId ? getPart(checkpointMl.stockForkId) : undefined;
+    const checkpointBuild = evaluateBuildCompatibility(
+      [
+        ...getBundleParts('openbikespec.org/bundle/sram/force-xplr-axs-1x13-10-46t', {
+          includeOptional: false,
+        }),
+        getPart('openbikespec.org/part/sram/bb-dub-t47-a1-85-5'),
+        getPart('openbikespec.org/part/dt-swiss/gr-1600-spline-25-700c-centerlock-xdr'),
+        getPart('openbikespec.org/part/rene-herse/oracle-ridge-tc-700x48-standard'),
+        getPart('openbikespec.org/part/sram/rt-cln-a2-160mm-centerlock'),
+      ],
+      { frame: checkpointMl, stockFork: checkpointFork },
+    );
+    expect(checkpointBuild.status).toBe('compatible');
+    expect(checkpointBuild.mismatches).toEqual([]);
+    expect(checkpointBuild.warnings).toEqual([]);
+    expect(checkpointBuild.unknownParts).toBe(0);
+
+    const checkpointBadBb = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/sram/bb-dub-bsa-a1')],
+      { frame: checkpointMl, stockFork: checkpointFork },
+    );
+    expect(checkpointBadBb.status).toBe('mismatch');
+    expect(checkpointBadBb.mismatches.some((m) => m.comparison.role === 'bottom_bracket')).toBe(true);
+
+    const checkpointBadRotor = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/sram/rt-cln-a2-200mm-centerlock')],
+      { frame: checkpointMl, stockFork: checkpointFork },
+    );
+    expect(checkpointBadRotor.status).toBe('mismatch');
+    expect(
+      checkpointBadRotor.mismatches.some((m) => m.comparison.key === 'brake_mount::rotor_limit'),
+    ).toBe(true);
+
+    // Canyon Grizl CF R126 (M): PF41-86.5 with both Shimano SM-BB72-41B and SRAM DUB PF86.5
+    const grizlM = getFrame('openbikespec.org/frame/canyon/grizl-cf/r126/m');
+    const grizlFork = grizlM.stockForkId ? getPart(grizlM.stockForkId) : undefined;
+    const grizlGrxBuild = evaluateBuildCompatibility(
+      [
+        ...getBundleParts('openbikespec.org/bundle/shimano/grx-rx820-2x12-11-36t', {
+          includeOptional: false,
+        }),
+        getPart('openbikespec.org/part/shimano/sm-bb72-41b'),
+        getPart('openbikespec.org/part/dt-swiss/gr-1600-spline-25-700c-centerlock-hg-11'),
+        getPart('openbikespec.org/part/rene-herse/oracle-ridge-tc-700x48-standard'),
+      ],
+      { frame: grizlM, stockFork: grizlFork },
+    );
+    expect(grizlGrxBuild.status).toBe('compatible');
+    expect(grizlGrxBuild.mismatches).toEqual([]);
+    expect(grizlGrxBuild.warnings).toEqual([]);
+
+    const grizlSramBuild = evaluateBuildCompatibility(
+      [
+        ...getBundleParts('openbikespec.org/bundle/sram/force-xplr-axs-1x13-10-46t', {
+          includeOptional: false,
+        }),
+        getPart('openbikespec.org/part/sram/bb-dub-pf-a1-pf86-5'),
+        getPart('openbikespec.org/part/dt-swiss/gr-1600-spline-25-700c-centerlock-xdr'),
+        getPart('openbikespec.org/part/rene-herse/oracle-ridge-tc-700x48-standard'),
+      ],
+      { frame: grizlM, stockFork: grizlFork },
+    );
+    expect(grizlSramBuild.status).toBe('compatible');
+    expect(grizlSramBuild.mismatches).toEqual([]);
+    expect(grizlSramBuild.warnings).toEqual([]);
+
+    const grizlBadBb = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/sram/bb-dub-bsa-a1')],
+      { frame: grizlM, stockFork: grizlFork },
+    );
+    expect(grizlBadBb.status).toBe('mismatch');
+    expect(grizlBadBb.mismatches.some((m) => m.comparison.role === 'bottom_bracket')).toBe(true);
+
+    // Ibis Ripley V5 (MD): 34.9mm dropper, ZS44/ZS56 headset, 140mm Pike, 32T <= 34T max
+    const ripleyMd = getFrame('openbikespec.org/frame/ibis/ripley/v5/md');
+    const ripleyBuild = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/rockshox/fs-pike-ult-c2-29-140mm-44mm'),
+        getPart('openbikespec.org/part/cane-creek/40-zs44-zs56-40'),
+        getPart('openbikespec.org/part/pnw/loam-dropper-gen2-34-9-150mm'),
+        ...getBundleParts('openbikespec.org/bundle/sram/gx-eagle-transmission-1x12-10-52t'),
+        getPart('openbikespec.org/part/vittoria/mezcal-xc-trail-29x2-35'),
+      ],
+      { frame: ripleyMd },
+    );
+    expect(ripleyBuild.status).toBe('compatible');
+    expect(ripleyBuild.mismatches).toEqual([]);
+
+    const ripleyBadPost = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/pnw/loam-dropper-gen2-31-6-150mm')],
+      { frame: ripleyMd },
+    );
+    expect(ripleyBadPost.status).toBe('mismatch');
+    expect(ripleyBadPost.mismatches.some((m) => m.comparison.role === 'seatpost')).toBe(true);
+
+    const ripleyBadHeadset = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/cane-creek/40-is41-is52-40')],
+      { frame: ripleyMd },
+    );
+    expect(ripleyBadHeadset.status).toBe('mismatch');
+    expect(ripleyBadHeadset.mismatches.some((m) => m.comparison.role === 'headset')).toBe(true);
+
+    const ripleyBadCrank = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/sram/fc-apx-1w-d1-40t-170mm')],
+      { frame: ripleyMd },
+    );
+    expect(ripleyBadCrank.status).toBe('mismatch');
+    expect(
+      ripleyBadCrank.mismatches.some(
+        (m) => m.comparison.key === 'drivetrain::frame_chainring_clearance',
+      ),
+    ).toBe(true);
+
+    const ripleyBadFd = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/shimano/fd-rx820')],
+      { frame: ripleyMd },
+    );
+    expect(ripleyBadFd.status).toBe('mismatch');
+    expect(
+      ripleyBadFd.mismatches.some((m) => m.comparison.key === 'drivetrain::front_derailleur'),
+    ).toBe(true);
+
+    // Neuhaus Metalworks Hummingbird Core (M): 120mm Pike, IS42/IS52, 31.6mm dropper insertion, 29x2.6 Rekon
+    const hummingbirdM = getFrame('openbikespec.org/frame/neuhaus-metalworks/hummingbird/core/m');
+    const hummingbirdBuild = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/rockshox/fs-pike-ult-c2-29-120mm-44mm'),
+        getPart('openbikespec.org/part/cane-creek/40-is42-is52-40'),
+        getPart('openbikespec.org/part/pnw/loam-dropper-gen2-31-6-150mm'),
+        getPart('openbikespec.org/part/maxxis/rekon-29x2-60-dual-exo-tr'),
+      ],
+      { frame: hummingbirdM },
+    );
+    expect(hummingbirdBuild.status).toBe('compatible');
+    expect(hummingbirdBuild.mismatches).toEqual([]);
+    expect(hummingbirdBuild.warnings).toEqual([]);
+
+    const hummingbirdLongDropper = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/pnw/loam-dropper-gen2-31-6-175mm')],
+      { frame: hummingbirdM },
+    );
+    expect(hummingbirdLongDropper.status).toBe('compatible');
+    expect(hummingbirdLongDropper.warnings.map((w) => w.code)).toContain('SEATPOST_FULL_INSERTION');
+
+    const hummingbirdBadCrank = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/sram/fc-apx-1w-d1-40t-170mm')],
+      { frame: hummingbirdM },
+    );
+    expect(hummingbirdBadCrank.status).toBe('mismatch');
+    expect(
+      hummingbirdBadCrank.mismatches.some(
+        (m) => m.comparison.key === 'drivetrain::frame_chainring_clearance',
+      ),
+    ).toBe(true);
+
+    // Santa Cruz 5010 CC v4: full 27.5" build with XM 1700 XD, DHF/DHR II, Lyrik 27.5" 150mm
+    const sc5010 = getFrame('openbikespec.org/frame/santa-cruz/5010-cc/v4/m-low');
+    const sc5010Shock = sc5010.stockShockId ? getPart(sc5010.stockShockId) : undefined;
+    const sc5010Build = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/rockshox/fs-lyrk-ult-d2-27-5-150mm-37mm'),
+        getPart('openbikespec.org/part/dt-swiss/xm-1700-spline-30-27-5-boost-centerlock-xd'),
+        getPart('openbikespec.org/part/maxxis/minion-dhf-27-5x2-50-3c-maxxterra-exo-tr'),
+        getPart('openbikespec.org/part/maxxis/minion-dhr-ii-27-5x2-40-wt-exo-tr'),
+      ],
+      { frame: sc5010, stockShock: sc5010Shock },
+    );
+    expect(sc5010Build.status).toBe('compatible');
+    expect(sc5010Build.mismatches).toEqual([]);
+    expect(sc5010Build.warnings).toEqual([]);
+
+    const sc5010WrongTire = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/rockshox/fs-lyrk-ult-d2-27-5-150mm-37mm'),
+        getPart('openbikespec.org/part/dt-swiss/xm-1700-spline-30-27-5-boost-centerlock-xd'),
+        getPart('openbikespec.org/part/maxxis/minion-dhf-29x2-50-wt-3c-maxxterra-exo-tr'),
+      ],
+      { frame: sc5010, stockShock: sc5010Shock },
+    );
+    expect(sc5010WrongTire.status).toBe('mismatch');
+    expect(sc5010WrongTire.mismatches.some((m) => m.comparison.key === 'wheel_bsd')).toBe(true);
+
+    // Surly Midnight Special: 650b build with GR 1600 650b HG-11 + Rene Herse Switchback Hill & GravelKing SK 650bx48
+    const midnightSpecial = getFrame('openbikespec.org/frame/surly/midnight-special/gen1/54');
+    const midnightFork = midnightSpecial.stockForkId
+      ? getPart(midnightSpecial.stockForkId)
+      : undefined;
+    const midnight650bBuild = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/dt-swiss/gr-1600-spline-25-650b-centerlock-hg-11'),
+        getPart('openbikespec.org/part/rene-herse/switchback-hill-tc-650bx48-standard'),
+        getPart('openbikespec.org/part/panaracer/gravelking-sk-tlr-650bx48'),
+      ],
+      { frame: midnightSpecial, stockFork: midnightFork },
+    );
+    expect(midnight650bBuild.status).toBe('compatible');
+    expect(midnight650bBuild.mismatches).toEqual([]);
+    expect(midnight650bBuild.warnings).toEqual([]);
+
+    // Santa Cruz Tallboy CC v5: stock-travel 130mm Pike Ultimate 29"
+    const tallboy = getFrame('openbikespec.org/frame/santa-cruz/tallboy-cc/v5/m-low');
+    const tallboyShock = tallboy.stockShockId ? getPart(tallboy.stockShockId) : undefined;
+    const tallboy130Build = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/rockshox/fs-pike-ult-c2-29-130mm-44mm')],
+      { frame: tallboy, stockShock: tallboyShock },
+    );
+    expect(tallboy130Build.status).toBe('compatible');
+    expect(tallboy130Build.mismatches).toEqual([]);
+    expect(tallboy130Build.warnings).toEqual([]);
+  });
 });

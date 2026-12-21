@@ -30,6 +30,11 @@ Delete entries once resolved; `git log` holds history. Do not log Application La
 * **Integrated crown-race taper angle:** Santa Cruz Stigmata 4 fork uses a 36 deg integrated race, while Cane Creek 40 omits angle data. Wait for a second confirmed fork family and headset data before adding an angle parameter.
 * **T47A sub-widths:** Wheels Manufacturing BB-T47A-24MM supports 77 mm, 77.5 mm, and 79 mm shells. Add `T47A-77` and `T47A-77.5` after verified Felt or Factor frames enter the `Catalog`.
 * **Seatpost clamp diameter:** Santa Cruz Stigmata 4 (31.8 mm) and Tallboy v5 (36.4 mm) publish seat-clamp diameters. Defer a clamp role until seatpost clamp parts enter the `Catalog`.
+* **Frame chainline range (`frame.drivetrain.chainlineRangeMm`):** Esker Hayduke and Neuhaus Hummingbird publish `52-55 mm` chainlines. Queue a future schema PR so Layer 3 flags `47.5 mm` road-wide cranks on MTB frames.
+* **Approved fork travel range (`frame.forkTravelRangeMm`):** Ibis Ripley V5 (`130-150 mm`), Neuhaus Hummingbird (`120-130 mm`), and Santa Cruz 5010 v4 (`140-150 mm`) publish travel ranges. Queue a future schema PR for Layer 3 fork-travel warnings.
+* **Minimum 1x chainring tooth count:** Ibis Ripley V5 publishes a `30T` minimum round 1x ring. Wait for a second independent frame family before adding `minChainring1xTeeth`.
+* **Hooked versus hookless tire max pressure:** Continental Terra Speed (`5.0` vs `3.5 bar`) and Rene Herse Hurricane Ridge (`5.2` vs `4.0 bar`) split pressure limits. Defer a hooked-pressure field until Layer 3 compares `maxHooklessPressureBar` against `rim.params.maxTirePressureBar`.
+* **Headset external stack height:** Cane Creek 40 publishes `8 mm` upper and `4 mm` lower stack. Wait for a second headset family and frame stack limits before structuring.
 
 ## Experimental Sections
 
