@@ -1,0 +1,69 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/rockshox/fs-rudy-ult-a2-700c-30mm-45mm",
+    "name": "RockShox Rudy Ultimate XPLR 700c (30mm, 45mm Offset)",
+    "type": "fork",
+    "tags": [
+      "gravel",
+      "suspension",
+      "700c"
+    ],
+    "brand": "RockShox",
+    "model": "Rudy Ultimate XPLR",
+    "sku": "FS-RUDY-ULT-A2",
+    "specs": "700c, 30mm travel, 425mm A-C, 45mm offset, 30mm aluminum stanchions, Charger Race Day 2 damper, Solo Air spring, 1.5 in tapered steerer, 12x100mm thru-axle, flat mount (160-180mm)",
+    "weightGrams": null,
+    "fork": {
+      "offsetMm": 45,
+      "axleToCrownMm": 425,
+      "travelMm": 30
+    },
+    "clearances": [
+      {
+        "bsdMm": 622,
+        "position": "front",
+        "maxTireWidthMm": 50
+      }
+    ],
+    "mounts": [
+      {
+        "location": "fork_crown",
+        "kind": "fender",
+        "bolts": 3,
+        "note": "3-bolt short fender mount and full-fender compatibility"
+      }
+    ],
+    "interfaces": [
+      {
+        "role": "axle",
+        "position": "front",
+        "spec": "12x100"
+      },
+      {
+        "role": "steerer",
+        "spec": "28.6_threadless"
+      },
+      {
+        "role": "crown_race",
+        "spec": "40"
+      },
+      {
+        "role": "brake_mount",
+        "position": "front",
+        "spec": "flat_mount",
+        "params": {
+          "nativeRotorMm": 160,
+          "maxRotorMm": 180
+        }
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.sram.com/en/rockshox/models/fs-rudy-ult-a2",
+    "asOf": "2026-12-20",
+    "notes": "Weight omitted because not published on official SRAM product specification table. Axle-to-crown (425 mm) and max tire width (50 mm) from SRAM Front Suspension Specifications PDF."
+  }
+}
