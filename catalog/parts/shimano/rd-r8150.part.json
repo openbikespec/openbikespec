@@ -1,0 +1,48 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/shimano/rd-r8150",
+    "name": "Ultegra Di2 RD-R8150 Rear Derailleur",
+    "type": "rear_derailleur",
+    "tags": [
+      "road",
+      "2x12",
+      "wireless",
+      "di2"
+    ],
+    "brand": "Shimano",
+    "model": "Ultegra Di2 RD-R8150",
+    "sku": "RD-R8150",
+    "specs": "12-speed Di2 Shadow RD (built-in wireless unit, 1x EW-SD300 port, EW-EC300 charging port), standard hanger mount, 11-30T to 11-34T cassette range, 39T total capacity",
+    "weightGrams": 262,
+    "weightSource": "claimed",
+    "rearDerailleur": {
+      "speeds": 12,
+      "maxCogTeeth": 34,
+      "minLowCogTeeth": 30,
+      "minCogTeeth": 11,
+      "totalCapacityTeeth": 39
+    },
+    "interfaces": [
+      {
+        "role": "derailleur_hanger",
+        "spec": "standard"
+      },
+      {
+        "role": "shift_actuation",
+        "spec": "shimano_di2_12"
+      },
+      {
+        "role": "chain_profile",
+        "spec": "shimano_hg_plus_12"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://productinfo.shimano.com/en/product/RD-R8150",
+    "asOf": "2026-12-25",
+    "notes": "Claimed average weight from Shimano product specification table. Requires BT-DN300 battery and EW-SD300 wire."
+  }
+}
