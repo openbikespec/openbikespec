@@ -1257,5 +1257,106 @@ describe('catalog consumer robustness', () => {
     expect(
       spurWideRearTire.mismatches.some((m) => m.comparison.key === 'tire_clearance'),
     ).toBe(true);
+
+    // Shimano XTR M9100 1x12 drivetrain + M9120 4-piston brakes on Transition Spur V2 (LG, Low)
+    const xtrSpurBuild = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/rockshox/fs-pike-ult-c2-29-130mm-44mm'),
+        getPart('openbikespec.org/part/cane-creek/40-is42-is52-40'),
+        getPart('openbikespec.org/part/pnw/loam-dropper-gen2-31-6-175mm'),
+        ...getBundleParts('openbikespec.org/bundle/shimano/xtr-m9100-1x12-10-51t'),
+        getPart('openbikespec.org/part/shimano/bl-m9120'),
+        getPart('openbikespec.org/part/shimano/br-m9120'),
+        getPart('openbikespec.org/part/shimano/rt-cl800-180mm'),
+        getPart('openbikespec.org/part/berd/hawk30-talon-29-boost-micro-spline'),
+        getPart('openbikespec.org/part/vittoria/mezcal-xc-trail-29x2-35'),
+      ],
+      { frame: spurLgLow, stockShock: spurStockShock },
+    );
+    expect(xtrSpurBuild.status).toBe('compatible');
+    expect(xtrSpurBuild.mismatches).toEqual([]);
+    expect(xtrSpurBuild.warnings).toEqual([]);
+    expect(xtrSpurBuild.unknownParts).toBe(0);
+
+    // XTR BL-M9120 (standard mineral oil) rejects Deore XT BR-M8220 (low-viscosity mineral oil)
+    const xtrLeverWithLvCaliper = evaluateBundleCompatibility(
+      [
+        getPart('openbikespec.org/part/shimano/bl-m9120'),
+        getPart('openbikespec.org/part/shimano/br-m8220'),
+      ],
+      undefined,
+    );
+    expect(xtrLeverWithLvCaliper.status).toBe('mismatch');
+    expect(
+      xtrLeverWithLvCaliper.mismatches.some((m) => m.comparison.role === 'brake_actuation'),
+    ).toBe(true);
+
+    // XTR BR-M9120 (post mount) rejects flat-mount Caledonia frame
+    const xtrCaliperOnFlatMount = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/shimano/br-m9120')],
+      { frame: caledonia54, stockFork: caledoniaFork },
+    );
+    expect(xtrCaliperOnFlatMount.status).toBe('mismatch');
+    expect(
+      xtrCaliperOnFlatMount.mismatches.some((m) => m.comparison.role === 'brake_mount'),
+    ).toBe(true);
+
+    // XTR CS-M9101-12 (Micro Spline) rejects XD wheelset; CN-M9100 rejects SRAM T-Type cassette
+    const xtrCassetteOnXd = evaluateBundleCompatibility(
+      [
+        getPart('openbikespec.org/part/shimano/cs-m9101-12-10-51t'),
+        getPart('openbikespec.org/part/berd/hawk30-talon-29-boost-xd'),
+      ],
+      undefined,
+    );
+    expect(xtrCassetteOnXd.status).toBe('mismatch');
+    expect(xtrCassetteOnXd.mismatches.some((m) => m.comparison.role === 'freehub')).toBe(true);
+
+    const xtrChainOnTType = evaluateBundleCompatibility(
+      [
+        getPart('openbikespec.org/part/shimano/cn-m9100'),
+        getPart('openbikespec.org/part/sram/cs-xs-1275-a1-10-52t'),
+      ],
+      undefined,
+    );
+    expect(xtrChainOnTType.status).toBe('mismatch');
+    expect(xtrChainOnTType.mismatches.some((m) => m.comparison.role === 'chain_profile')).toBe(true);
+
+    // XTR SL-M9100-R rejects road/GRX mechanical RD; SM-BB93 (MTB HTII) rejects road FC-R8100; 22.2mm lever rejects drop bar
+    const xtrShifterWithGrxRd = evaluateBundleCompatibility(
+      [
+        getPart('openbikespec.org/part/shimano/sl-m9100-r'),
+        getPart('openbikespec.org/part/shimano/rd-rx820'),
+      ],
+      undefined,
+    );
+    expect(xtrShifterWithGrxRd.status).toBe('mismatch');
+    expect(
+      xtrShifterWithGrxRd.mismatches.some((m) => m.comparison.role === 'shift_actuation'),
+    ).toBe(true);
+
+    const smBb93WithRoadCrank = evaluateBundleCompatibility(
+      [
+        getPart('openbikespec.org/part/shimano/sm-bb93'),
+        getPart('openbikespec.org/part/shimano/fc-r8100-50-34t-170mm'),
+      ],
+      undefined,
+    );
+    expect(smBb93WithRoadCrank.status).toBe('mismatch');
+    expect(
+      smBb93WithRoadCrank.mismatches.some((m) => m.comparison.role === 'crank_spindle'),
+    ).toBe(true);
+
+    const xtrControlsOnDropBar = evaluateBundleCompatibility(
+      [
+        getPart('openbikespec.org/part/shimano/bl-m9120'),
+        getPart('openbikespec.org/part/salsa/cowchipper-31-8mm-440mm'),
+      ],
+      undefined,
+    );
+    expect(xtrControlsOnDropBar.status).toBe('mismatch');
+    expect(
+      xtrControlsOnDropBar.mismatches.some((m) => m.comparison.role === 'control_clamp'),
+    ).toBe(true);
   });
 });
