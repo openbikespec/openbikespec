@@ -1358,5 +1358,134 @@ describe('catalog consumer robustness', () => {
     expect(
       xtrControlsOnDropBar.mismatches.some((m) => m.comparison.role === 'control_clamp'),
     ).toBe(true);
+
+    // Ritchey WCS gravel/bikepacking cockpit builds (Beacon 440 + Toyon 80 on Cutthroat C; VentureMax 420 + Toyon 90 on Stigmata)
+    const ritcheyBeaconCutthroatBuild = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/cane-creek/40-is41-is52-40'),
+        getPart('openbikespec.org/part/sram/bb-dub-pf-a1-pf92'),
+        getPart('openbikespec.org/part/sram/fc-gx-d1-32t-170mm'),
+        getPart('openbikespec.org/part/sram/rd-gx-e-b1'),
+        getPart('openbikespec.org/part/sram/cs-xs-1275-a1-10-52t'),
+        getPart('openbikespec.org/part/sram/cn-ttyp-gx-a1'),
+        getPart('openbikespec.org/part/sram/ed-riv-d1'),
+        getPart('openbikespec.org/part/ritchey/wcs-toyon-stem-31-8mm-80mm'),
+        getPart('openbikespec.org/part/ritchey/wcs-beacon-31-8mm-440mm'),
+        getPart('openbikespec.org/part/thomson/elite-27-2-330mm-0mm'),
+        getPart('openbikespec.org/part/industry-nine/1-1-enduro-s-29-boost-6-bolt-xd'),
+        getPart('openbikespec.org/part/sram/rt-cln-a2-160mm-6-bolt'),
+        getPart('openbikespec.org/part/vittoria/mezcal-xc-trail-29x2-35'),
+      ],
+      { frame: cutthroat56, stockFork: cutthroatFork },
+    );
+    expect(ritcheyBeaconCutthroatBuild.status).toBe('compatible');
+    expect(ritcheyBeaconCutthroatBuild.mismatches).toEqual([]);
+    expect(ritcheyBeaconCutthroatBuild.warnings).toEqual([]);
+    expect(ritcheyBeaconCutthroatBuild.unknownParts).toBe(0);
+
+    const stigmataM = getFrame('openbikespec.org/frame/santa-cruz/stigmata-cc/v4/m');
+    const stigmataFork = stigmataM.stockForkId ? getPart(stigmataM.stockForkId) : undefined;
+    const ritcheyVentureMaxBuild = evaluateBuildCompatibility(
+      [
+        ...getBundleParts('openbikespec.org/bundle/shimano/grx-rx820-2x12-11-36t'),
+        getPart('openbikespec.org/part/cane-creek/40-is41-is52-40'),
+        getPart('openbikespec.org/part/ritchey/wcs-toyon-stem-31-8mm-90mm'),
+        getPart('openbikespec.org/part/ritchey/wcs-venturemax-31-8mm-420mm'),
+        getPart('openbikespec.org/part/zipp/sp-sc-b2-27-2-350mm-0mm'),
+        getPart('openbikespec.org/part/dt-swiss/gr-1600-spline-25-700c-centerlock-hg-11'),
+        getPart('openbikespec.org/part/shimano/rt-cl800-160mm'),
+        getPart('openbikespec.org/part/panaracer/gravelking-sk-tlr-700x40c'),
+      ],
+      { frame: stigmataM, stockFork: stigmataFork },
+    );
+    expect(ritcheyVentureMaxBuild.status).toBe('compatible');
+    expect(ritcheyVentureMaxBuild.mismatches).toEqual([]);
+    expect(ritcheyVentureMaxBuild.warnings).toEqual([]);
+    expect(ritcheyVentureMaxBuild.unknownParts).toBe(0);
+
+    // Remaining Ritchey widths pair cleanly with Toyon stems
+    const ritcheySiblingCockpit = evaluateBundleCompatibility(
+      [
+        getPart('openbikespec.org/part/ritchey/wcs-toyon-stem-31-8mm-90mm'),
+        getPart('openbikespec.org/part/ritchey/wcs-venturemax-31-8mm-440mm'),
+        getPart('openbikespec.org/part/shimano/st-rx820-r'),
+      ],
+      undefined,
+    );
+    expect(ritcheySiblingCockpit.status).toBe('compatible');
+    expect(ritcheySiblingCockpit.mismatches).toEqual([]);
+
+    const ritcheyBeacon420Cockpit = evaluateBundleCompatibility(
+      [
+        getPart('openbikespec.org/part/ritchey/wcs-toyon-stem-31-8mm-80mm'),
+        getPart('openbikespec.org/part/ritchey/wcs-beacon-31-8mm-420mm'),
+        getPart('openbikespec.org/part/shimano/st-rx820-r'),
+      ],
+      undefined,
+    );
+    expect(ritcheyBeacon420Cockpit.status).toBe('compatible');
+    expect(ritcheyBeacon420Cockpit.mismatches).toEqual([]);
+
+    // Ritchey 31.8mm cockpit mismatches 35.0mm MTB stem/bar and 22.2mm flat-bar controls
+    const ventureMaxOn35Stem = evaluateBundleCompatibility(
+      [
+        getPart('openbikespec.org/part/ritchey/wcs-venturemax-31-8mm-420mm'),
+        getPart('openbikespec.org/part/pnw/loam-stem-35mm-50mm'),
+      ],
+      undefined,
+    );
+    expect(ventureMaxOn35Stem.status).toBe('mismatch');
+    expect(
+      ventureMaxOn35Stem.mismatches.some((m) => m.comparison.role === 'handlebar_clamp'),
+    ).toBe(true);
+
+    const toyonOn35Bar = evaluateBundleCompatibility(
+      [
+        getPart('openbikespec.org/part/ritchey/wcs-toyon-stem-31-8mm-80mm'),
+        getPart('openbikespec.org/part/pnw/loam-carbon-handlebar-35mm-38mm'),
+      ],
+      undefined,
+    );
+    expect(toyonOn35Bar.status).toBe('mismatch');
+    expect(toyonOn35Bar.mismatches.some((m) => m.comparison.role === 'handlebar_clamp')).toBe(
+      true,
+    );
+
+    const flatShifterOnBeacon = evaluateBundleCompatibility(
+      [
+        getPart('openbikespec.org/part/ritchey/wcs-beacon-31-8mm-440mm'),
+        getPart('openbikespec.org/part/shimano/sl-m9100-r'),
+      ],
+      undefined,
+    );
+    expect(flatShifterOnBeacon.status).toBe('mismatch');
+    expect(
+      flatShifterOnBeacon.mismatches.some((m) => m.comparison.role === 'control_clamp'),
+    ).toBe(true);
+
+    // Clamp-zone width boundary: 110mm wide 31.8mm clamp exceeds VentureMax (100mm) but fits Beacon 420 (120mm)
+    const wideClampStem: CompatibilityPart = {
+      name: 'Synthetic Wide-Clamp 31.8mm Stem (110mm)',
+      type: 'stem',
+      interfaces: [
+        { role: 'steerer', spec: '28.6_threadless' },
+        { role: 'handlebar_clamp', spec: '31.8', params: { clampWidthMm: 110 } },
+      ],
+    };
+    const wideClampOnVentureMax = evaluateBundleCompatibility(
+      [wideClampStem, getPart('openbikespec.org/part/ritchey/wcs-venturemax-31-8mm-440mm')],
+      undefined,
+    );
+    expect(wideClampOnVentureMax.status).toBe('mismatch');
+    expect(
+      wideClampOnVentureMax.mismatches.some((m) => m.comparison.role === 'handlebar_clamp'),
+    ).toBe(true);
+
+    const wideClampOnBeacon = evaluateBundleCompatibility(
+      [wideClampStem, getPart('openbikespec.org/part/ritchey/wcs-beacon-31-8mm-420mm')],
+      undefined,
+    );
+    expect(wideClampOnBeacon.status).toBe('compatible');
+    expect(wideClampOnBeacon.mismatches).toEqual([]);
   });
 });
