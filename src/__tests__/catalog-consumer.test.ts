@@ -1034,5 +1034,74 @@ describe('catalog consumer robustness', () => {
     expect(tallboy130Build.status).toBe('compatible');
     expect(tallboy130Build.mismatches).toEqual([]);
     expect(tallboy130Build.warnings).toEqual([]);
+
+    // Salsa Cutthroat C (2026, 56cm): Boost drop-bar bikepacking mullet with stock Cutthroat Carbon Fork
+    const cutthroat56 = getFrame('openbikespec.org/frame/salsa/cutthroat-c/2026/56');
+    const cutthroatFork = cutthroat56.stockForkId ? getPart(cutthroat56.stockForkId) : undefined;
+    const cutthroatBuild = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/cane-creek/40-is41-is52-40'),
+        getPart('openbikespec.org/part/sram/bb-dub-pf-a1-pf92'),
+        getPart('openbikespec.org/part/sram/fc-gx-d1-32t-170mm'),
+        getPart('openbikespec.org/part/sram/rd-gx-e-b1'),
+        getPart('openbikespec.org/part/sram/cs-xs-1275-a1-10-52t'),
+        getPart('openbikespec.org/part/sram/cn-ttyp-gx-a1'),
+        getPart('openbikespec.org/part/sram/ed-riv-d1'),
+        getPart('openbikespec.org/part/salsa/cowchipper-31-8mm-440mm'),
+        getPart('openbikespec.org/part/zipp/service-course-stem-31-8mm-100mm'),
+        getPart('openbikespec.org/part/thomson/elite-27-2-330mm-0mm'),
+        getPart('openbikespec.org/part/industry-nine/1-1-enduro-s-29-boost-6-bolt-xd'),
+        getPart('openbikespec.org/part/sram/rt-cln-a2-160mm-6-bolt'),
+        getPart('openbikespec.org/part/vittoria/mezcal-xc-trail-29x2-35'),
+      ],
+      { frame: cutthroat56, stockFork: cutthroatFork },
+    );
+    expect(cutthroatBuild.status).toBe('compatible');
+    expect(cutthroatBuild.mismatches).toEqual([]);
+    expect(cutthroatBuild.warnings).toEqual([]);
+
+    // Cutthroat C rejects 12x100/12x142 non-Boost gravel wheels
+    const cutthroatNonBoost = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/dt-swiss/gr-1600-spline-25-700c-centerlock-xdr')],
+      { frame: cutthroat56, stockFork: cutthroatFork },
+    );
+    expect(cutthroatNonBoost.status).toBe('mismatch');
+    expect(cutthroatNonBoost.mismatches.some((m) => m.comparison.key === 'axle::rear')).toBe(true);
+    expect(cutthroatNonBoost.mismatches.some((m) => m.comparison.key === 'axle::front')).toBe(true);
+
+    // Cutthroat C rejects 29x2.6" rear tire (>61mm rear clearance) while accepting it on the 76.2mm front fork
+    const rekon26 = getPart('openbikespec.org/part/maxxis/rekon-29x2-60-dual-exo-tr');
+    const rearRekon26: CompatibilityPart = {
+      ...rekon26,
+      interfaces: (rekon26.interfaces ?? []).map((iface) =>
+        iface.role === 'wheel_bsd' ? { ...iface, position: 'rear' } : iface,
+      ),
+    };
+    const cutthroatWideRearTire = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/industry-nine/1-1-enduro-s-29-boost-6-bolt-xd'),
+        rearRekon26,
+      ],
+      { frame: cutthroat56, stockFork: cutthroatFork },
+    );
+    expect(cutthroatWideRearTire.status).toBe('mismatch');
+    expect(
+      cutthroatWideRearTire.mismatches.some((m) => m.comparison.key === 'tire_clearance'),
+    ).toBe(true);
+
+    // Cutthroat C PF41-92 shell rejects road-wide DUB cranksets
+    const cutthroatRoadWideCrank = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/sram/bb-dub-pf-a1-pf92'),
+        getPart('openbikespec.org/part/sram/fc-apx-1w-d1-40t-170mm'),
+      ],
+      { frame: cutthroat56, stockFork: cutthroatFork },
+    );
+    expect(cutthroatRoadWideCrank.status).toBe('mismatch');
+    expect(
+      cutthroatRoadWideCrank.mismatches.some(
+        (m) => m.comparison.key === 'crank_spindle::shell_width',
+      ),
+    ).toBe(true);
   });
 });
