@@ -1,0 +1,46 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/shimano/fc-m9120-1-32t-170mm",
+    "name": "XTR FC-M9120-1 Crankset (32T, 170mm)",
+    "type": "crankset",
+    "tags": [
+      "mtb",
+      "1x12"
+    ],
+    "brand": "Shimano",
+    "model": "XTR FC-M9120-1",
+    "sku": "FC-M9120-1",
+    "specs": "1x12 Hollowtech II crankset, 32T direct-mount chainring, 170mm crank arms, 52mm chainline, 168mm Q-factor, 135/141/142/148mm O.L.D.",
+    "weightGrams": 549,
+    "weightSource": "claimed",
+    "crankset": {
+      "armLengthMm": 170,
+      "chainrings": [
+        32
+      ],
+      "chainlineMm": 52,
+      "qFactorMm": 168
+    },
+    "interfaces": [
+      {
+        "role": "crank_spindle",
+        "spec": "HTII-24",
+        "params": {
+          "spindleWidth": "mtb"
+        }
+      },
+      {
+        "role": "chain_profile",
+        "spec": "shimano_hg_plus_12"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://productinfo.shimano.com/en/product/FC-M9120-1",
+    "asOf": "2026-12-25",
+    "notes": "Claimed average weight for 170mm arms with 32T chainring, without bottom bracket. Recommended BB: SM-BB93 (threaded 68/73mm) or SM-BB94-41A (press-fit)."
+  }
+}

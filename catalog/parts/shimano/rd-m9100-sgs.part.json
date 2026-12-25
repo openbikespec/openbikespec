@@ -1,0 +1,48 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/shimano/rd-m9100-sgs",
+    "name": "XTR RD-M9100-SGS Rear Derailleur",
+    "type": "rear_derailleur",
+    "tags": [
+      "mtb",
+      "1x12",
+      "mechanical"
+    ],
+    "brand": "Shimano",
+    "model": "XTR RD-M9100-SGS",
+    "sku": "RD-M9100-SGS",
+    "specs": "12-speed mechanical rear derailleur, long cage (SGS), Shadow RD+, 10-51T cassette compatible, 41T total capacity, conventional and UDH hanger compatible",
+    "weightGrams": 240,
+    "weightSource": "claimed",
+    "rearDerailleur": {
+      "speeds": 12,
+      "maxCogTeeth": 51,
+      "minLowCogTeeth": 51,
+      "minCogTeeth": 10,
+      "totalCapacityTeeth": 41
+    },
+    "interfaces": [
+      {
+        "role": "derailleur_hanger",
+        "spec": "standard"
+      },
+      {
+        "role": "shift_actuation",
+        "position": "rear",
+        "spec": "shimano_mtb_12_mech"
+      },
+      {
+        "role": "chain_profile",
+        "spec": "shimano_hg_plus_12"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://productinfo.shimano.com/en/product/RD-M9100-SGS",
+    "asOf": "2026-12-25",
+    "notes": "Claimed average weight from Shimano product specification sheet (with bumper on pulley cage)."
+  }
+}
