@@ -1103,5 +1103,81 @@ describe('catalog consumer robustness', () => {
         (m) => m.comparison.key === 'crank_spindle::shell_width',
       ),
     ).toBe(true);
+
+    // Shimano Ultegra Di2 R8170 2x12 road build on Cervelo Caledonia Gen 2 (54cm)
+    const caledonia54 = getFrame('openbikespec.org/frame/cervelo/caledonia/gen2/54');
+    const caledoniaFork = caledonia54.stockForkId ? getPart(caledonia54.stockForkId) : undefined;
+    const ultegraCaledoniaBuild = evaluateBuildCompatibility(
+      [
+        ...getBundleParts('openbikespec.org/bundle/shimano/ultegra-di2-r8170-2x12-11-34t', {
+          includeOptional: false,
+        }),
+        getPart('openbikespec.org/part/wheels-manufacturing/bb-t47a-24mm'),
+        getPart('openbikespec.org/part/cane-creek/40-is41-is52-40'),
+        getPart('openbikespec.org/part/zipp/sp-sc-b2-27-2-350mm-0mm'),
+        getPart('openbikespec.org/part/zipp/303-s-700c-centerlock-hg-11'),
+        getPart('openbikespec.org/part/continental/grand-prix-5000-s-tr-700x28c'),
+        getPart('openbikespec.org/part/shimano/rt-cl800-160mm'),
+      ],
+      { frame: caledonia54, stockFork: caledoniaFork },
+    );
+    expect(ultegraCaledoniaBuild.status).toBe('compatible');
+    expect(ultegraCaledoniaBuild.mismatches).toEqual([]);
+    expect(ultegraCaledoniaBuild.warnings).toEqual([]);
+    expect(ultegraCaledoniaBuild.unknownParts).toBe(0);
+
+    // Ultegra RD-R8150 (34T max cog, 39T capacity) rejects 11-36T cassette with 50-34T crankset
+    const ultegraOverRange = evaluateBundleCompatibility(
+      [
+        getPart('openbikespec.org/part/shimano/rd-r8150'),
+        getPart('openbikespec.org/part/shimano/fc-r8100-50-34t-170mm'),
+        getPart('openbikespec.org/part/shimano/cs-hg710-12-11-36t'),
+      ],
+      undefined,
+    );
+    expect(ultegraOverRange.status).toBe('mismatch');
+    expect(ultegraOverRange.mismatches.some((m) => m.comparison.key === 'drivetrain::max_cog')).toBe(
+      true,
+    );
+    expect(
+      ultegraOverRange.mismatches.some((m) => m.comparison.key === 'drivetrain::wrap_capacity'),
+    ).toBe(true);
+
+    // Ultegra FD-R8150 (16T capacity, 44.5mm chainline) rejects GRX 48-31T (17T spread, 47mm chainline)
+    const ultegraFdWithGrxCrank = evaluateBundleCompatibility(
+      [
+        getPart('openbikespec.org/part/shimano/fd-r8150'),
+        getPart('openbikespec.org/part/shimano/fc-rx820-2-48-31t-170mm'),
+      ],
+      undefined,
+    );
+    expect(ultegraFdWithGrxCrank.status).toBe('mismatch');
+    expect(
+      ultegraFdWithGrxCrank.mismatches.some((m) => m.comparison.key === 'front_derailleur::capacity'),
+    ).toBe(true);
+    expect(ultegraFdWithGrxCrank.warnings.map((w) => w.code)).toContain('FRONT_DERAILLEUR_CHAINLINE');
+
+    // Ultegra ST-R8170 Di2 lever rejects mechanical 105 RD-R7100; CS-R8101-12 rejects XDR freehub
+    const ultegraDi2WithMechRd = evaluateBundleCompatibility(
+      [
+        getPart('openbikespec.org/part/shimano/st-r8170-r'),
+        getPart('openbikespec.org/part/shimano/rd-r7100'),
+      ],
+      undefined,
+    );
+    expect(ultegraDi2WithMechRd.status).toBe('mismatch');
+    expect(
+      ultegraDi2WithMechRd.mismatches.some((m) => m.comparison.role === 'shift_actuation'),
+    ).toBe(true);
+
+    const ultegraCassetteOnXdr = evaluateBundleCompatibility(
+      [
+        getPart('openbikespec.org/part/shimano/cs-r8101-12-11-34t'),
+        getPart('openbikespec.org/part/zipp/303-s-700c-centerlock-xdr'),
+      ],
+      undefined,
+    );
+    expect(ultegraCassetteOnXdr.status).toBe('mismatch');
+    expect(ultegraCassetteOnXdr.mismatches.some((m) => m.comparison.role === 'freehub')).toBe(true);
   });
 });
