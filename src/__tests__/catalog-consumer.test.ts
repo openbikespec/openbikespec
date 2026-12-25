@@ -1179,5 +1179,83 @@ describe('catalog consumer robustness', () => {
     );
     expect(ultegraCassetteOnXdr.status).toBe('mismatch');
     expect(ultegraCassetteOnXdr.mismatches.some((m) => m.comparison.role === 'freehub')).toBe(true);
+
+    // Transition Spur V2 (LG, Low): 130mm Pike + IS42/IS52 + 175mm dropper (279<=288mm) + GX T-Type + stock FLOAT SL
+    const spurLgLow = getFrame('openbikespec.org/frame/transition/spur/v2/lg-low');
+    const spurStockShock = spurLgLow.stockShockId ? getPart(spurLgLow.stockShockId) : undefined;
+    expect(spurStockShock?.id).toBe('openbikespec.org/part/fox/float-sl-factory-190x45');
+    const spurBuild = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/rockshox/fs-pike-ult-c2-29-130mm-44mm'),
+        getPart('openbikespec.org/part/cane-creek/40-is42-is52-40'),
+        getPart('openbikespec.org/part/pnw/loam-dropper-gen2-31-6-175mm'),
+        ...getBundleParts('openbikespec.org/bundle/sram/gx-eagle-transmission-1x12-10-52t'),
+        getPart('openbikespec.org/part/sram/db-mvn-slv-a1'),
+        getPart('openbikespec.org/part/sram/rt-hs-2-a1-180mm-6-bolt'),
+        getPart('openbikespec.org/part/industry-nine/1-1-enduro-s-29-boost-6-bolt-xd'),
+        getPart('openbikespec.org/part/vittoria/mezcal-xc-trail-29x2-35'),
+      ],
+      { frame: spurLgLow, stockShock: spurStockShock },
+    );
+    expect(spurBuild.status).toBe('compatible');
+    expect(spurBuild.mismatches).toEqual([]);
+    expect(spurBuild.warnings).toEqual([]);
+    expect(spurBuild.unknownParts).toBe(0);
+
+    // Spur V2 MD (248mm max insertion) warns when paired with 254mm full-insertion 150mm dropper
+    const spurMdLow = getFrame('openbikespec.org/frame/transition/spur/v2/md-low');
+    const spurMdDropperWarn = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/pnw/loam-dropper-gen2-31-6-150mm')],
+      { frame: spurMdLow, stockShock: spurStockShock },
+    );
+    expect(spurMdDropperWarn.status).toBe('compatible');
+    expect(spurMdDropperWarn.mismatches).toEqual([]);
+    expect(spurMdDropperWarn.warnings.map((w) => w.code)).toContain('SEATPOST_FULL_INSERTION');
+
+    // Spur V2 rejects 210x55 rear shock, IS41 upper headset, 40T chainring (>36T), and 29x2.50" rear tire (>61mm)
+    const spurWrongShock = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/fox/float-x-factory-210x55')],
+      { frame: spurLgLow },
+    );
+    expect(spurWrongShock.status).toBe('mismatch');
+    expect(spurWrongShock.mismatches.some((m) => m.comparison.role === 'rear_shock')).toBe(true);
+
+    const spurWrongHeadset = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/cane-creek/40-is41-is52-40')],
+      { frame: spurLgLow, stockShock: spurStockShock },
+    );
+    expect(spurWrongHeadset.status).toBe('mismatch');
+    expect(spurWrongHeadset.mismatches.some((m) => m.comparison.role === 'headset')).toBe(true);
+
+    const spurOverMaxChainring = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/sram/fc-apx-1w-d1-40t-170mm')],
+      { frame: spurLgLow, stockShock: spurStockShock },
+    );
+    expect(spurOverMaxChainring.status).toBe('mismatch');
+    expect(
+      spurOverMaxChainring.mismatches.some(
+        (m) => m.comparison.key === 'drivetrain::frame_chainring_clearance',
+      ),
+    ).toBe(true);
+
+    const dhf25 = getPart('openbikespec.org/part/maxxis/minion-dhf-29x2-50-wt-3c-maxxterra-exo-tr');
+    const rearDhf25: CompatibilityPart = {
+      ...dhf25,
+      interfaces: (dhf25.interfaces ?? []).map((iface) =>
+        iface.role === 'wheel_bsd' ? { ...iface, position: 'rear' } : iface,
+      ),
+    };
+    const spurWideRearTire = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/rockshox/fs-pike-ult-c2-29-130mm-44mm'),
+        getPart('openbikespec.org/part/industry-nine/1-1-enduro-s-29-boost-6-bolt-xd'),
+        rearDhf25,
+      ],
+      { frame: spurLgLow, stockShock: spurStockShock },
+    );
+    expect(spurWideRearTire.status).toBe('mismatch');
+    expect(
+      spurWideRearTire.mismatches.some((m) => m.comparison.key === 'tire_clearance'),
+    ).toBe(true);
   });
 });
