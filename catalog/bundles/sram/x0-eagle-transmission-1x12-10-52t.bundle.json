@@ -1,0 +1,50 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "bundle",
+  "bundle": {
+    "id": "openbikespec.org/bundle/sram/x0-eagle-transmission-1x12-10-52t",
+    "name": "X0 Eagle Transmission 1x12 AXS Drivetrain (10-52T)",
+    "brand": "SRAM",
+    "tags": [
+      "groupset",
+      "mtb",
+      "1x12",
+      "wireless",
+      "axs",
+      "t-type"
+    ],
+    "description": "Wireless 1x12 SRAM X0 Eagle Transmission AXS drivetrain with 32T 170mm DUB Wide aluminum crankset, 10-52T XS-1295 XD cassette, X0 T-Type Flattop chain, and UDH Full Mount rear derailleur.",
+    "items": [
+      {
+        "partId": "openbikespec.org/part/sram/ec-axs-pod-b1",
+        "quantity": 1,
+        "note": "GS-X0-E-D1 retail groupset ships with AXS Pod Ultimate configuration."
+      },
+      {
+        "partId": "openbikespec.org/part/sram/rd-x0-e-b1",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/sram/fc-x0-d1-32t-170mm",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/sram/cs-xs-1295-a1-10-52t",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/sram/cn-ttyp-x0-a1",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/sram/bb-dub-bsa-a1",
+        "quantity": 1,
+        "optional": true,
+        "note": "Select DUB bottom bracket matching frame shell."
+      }
+    ],
+    "notes": "GS-X0-E-D1 groupset includes AXS battery, charger, and two crankset bashguards; bottom bracket sold separately.",
+    "sourceUrl": "https://www.sram.com/en/sram/models/gs-x0-e-d1",
+    "asOf": "2026-12-26"
+  }
+}
