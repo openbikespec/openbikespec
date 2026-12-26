@@ -1,0 +1,54 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/sram/cs-xg-1270-e1-10-33t",
+    "name": "Force XG-1270 Cassette (10-33T, 12-Speed)",
+    "type": "cassette",
+    "tags": [
+      "road",
+      "2x12",
+      "1x12"
+    ],
+    "brand": "SRAM",
+    "model": "XG-1270 Force",
+    "sku": "CS-XG-1270-E1",
+    "specs": "12-speed, 10-33T (10-11-12-13-14-15-17-19-21-24-28-33), 330% range, FULL PIN construction with nickel chrome silver finish, XDR driver body, Road Flattop D1/E1",
+    "weightGrams": null,
+    "cassette": {
+      "speeds": 12,
+      "minTeeth": 10,
+      "maxTeeth": 33,
+      "cogs": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17,
+        19,
+        21,
+        24,
+        28,
+        33
+      ]
+    },
+    "interfaces": [
+      {
+        "role": "freehub",
+        "spec": "XDR"
+      },
+      {
+        "role": "chain_profile",
+        "spec": "sram_flattop_road"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.sram.com/en/sram/models/cs-xg-1270-e1",
+    "asOf": "2026-12-26",
+    "notes": "Compatible with 1x and 2x 12-speed AXS road drivetrains using XDR driver bodies and Road Flattop D1/E1 chains. Weight omitted because standalone weight is not published on sram.com."
+  }
+}

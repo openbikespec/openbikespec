@@ -1,0 +1,53 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "bundle",
+  "bundle": {
+    "id": "openbikespec.org/bundle/sram/force-axs-2x12-10-33t",
+    "name": "Force AXS 2x12 Groupset (48-35T, 10-33T)",
+    "brand": "SRAM",
+    "tags": [
+      "groupset",
+      "road",
+      "2x12",
+      "wireless",
+      "axs"
+    ],
+    "description": "Wireless 2x12 SRAM Force AXS (E1) road groupset with 48-35T 170mm DUB crankset, braze-on front derailleur, 12-speed rear derailleur, 10-33T XDR cassette, Flattop chain, and flat-mount DOT 5.1 shift-brake systems.",
+    "items": [
+      {
+        "partId": "openbikespec.org/part/sram/fd-frc-e-e1",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/sram/rd-frc-e-e1",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/sram/cs-xg-1270-e1-10-33t",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/sram/fc-frc-e1-48-35t-170mm",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/sram/ed-frc-e1",
+        "quantity": 2,
+        "note": "Front and rear shift-brake units."
+      },
+      {
+        "partId": "openbikespec.org/part/sram/cn-frc-e1",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/sram/bb-dub-bsa-a1",
+        "quantity": 1,
+        "optional": true,
+        "note": "Select DUB bottom bracket to match frame shell."
+      }
+    ],
+    "notes": "Requires two AXS batteries and charger.",
+    "asOf": "2026-12-26",
+    "sourceUrl": "https://www.sram.com/en/sram/models/rd-frc-e-e1"
+  }
+}
