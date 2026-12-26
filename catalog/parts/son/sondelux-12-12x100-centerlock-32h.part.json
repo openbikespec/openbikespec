@@ -1,0 +1,45 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/son/sondelux-12-12x100-centerlock-32h",
+    "name": "SONdelux 12 Front Dynamo Hub (12x100, Center Lock, 32H)",
+    "type": "hub",
+    "tags": [
+      "road",
+      "gravel",
+      "bikepacking",
+      "dynamo",
+      "j-bend"
+    ],
+    "brand": "SON",
+    "model": "SONdelux 12",
+    "specs": "12x100mm thru-axle front hub dynamo, Center Lock disc, J-bend flange, 32H, 54mm PCD (21mm disc-side / 27mm connector-side flange-to-center), 6V/3W AC StVZO nominal output (at 20 km/h in 700c/29 in wheel), 4.8mm potential-free spade connectors, double-sealed SKF grooved ball bearings",
+    "weightGrams": 400,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "axle",
+        "position": "front",
+        "spec": "12x100"
+      },
+      {
+        "role": "rotor_mount",
+        "spec": "centerlock"
+      },
+      {
+        "role": "spoke_holes",
+        "spec": "32"
+      }
+    ],
+    "provenance": {
+      "originCountries": [
+        "DE"
+      ],
+      "originNote": "Manufactured and assembled in Tübingen, Germany per nabendynamo.de/en/about/production/."
+    },
+    "sourceUrl": "https://nabendynamo.de/en/products/hub-dynamos/for-thru-axles/",
+    "asOf": "2026-12-26",
+    "notes": "Claimed 400 g. StVZO 6V/3W compliance rated with Edelux II LED headlight per nabendynamo.de. Hollow 12 mm axle (100 mm OLD); radial spoke lacing is not permitted per SONdelux 12 datasheet. Flange dimensions per SON Spoke Length Calculator (nabendynamo.de/en/service/spoke-length/). Uses 4.8 mm potential-free AC spade connectors (convertible via SON Coaxial Adapter 72630); convertible to 9x100 mm QR via SON Axle-Adapter 75230. Finish-agnostic record (article numbers 393210 black, 393290 silver)."
+  }
+}
