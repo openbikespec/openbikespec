@@ -1907,5 +1907,133 @@ describe('catalog consumer robustness', () => {
     );
     expect(overlandOn650b.status).toBe('mismatch');
     expect(overlandOn650b.mismatches.some((m) => m.comparison.role === 'wheel_bsd')).toBe(true);
+
+    // Hope Tech 4 E4/V4 DOT brakes, Floating 180/200mm 6-bolt rotors (1.8mm), and Pro 5 Boost 32H hubs
+    const hopeE4XdBuild = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/rockshox/fs-lyrk-ult-d2-29-160mm-44mm'),
+        getPart('openbikespec.org/part/pnw/loam-carbon-handlebar-35mm-38mm'),
+        getPart('openbikespec.org/part/hope/tech-4-e4'),
+        getPart('openbikespec.org/part/hope/floating-rotor-180mm-6-bolt'),
+        getPart('openbikespec.org/part/hope/pro-5-front-15x110-6-bolt-32h'),
+        getPart('openbikespec.org/part/hope/pro-5-rear-12x148-6-bolt-32h-xd'),
+        getPart('openbikespec.org/part/sram/cs-xs-1275-a1-10-52t'),
+      ],
+      { frame: sb140Md, stockShock: sb140StockShock },
+    );
+    expect(hopeE4XdBuild.status).toBe('compatible');
+    expect(hopeE4XdBuild.mismatches).toEqual([]);
+    expect(hopeE4XdBuild.warnings).toEqual([]);
+    expect(hopeE4XdBuild.unknownParts).toBe(0);
+
+    const santaCruz5010MLow = getFrame('openbikespec.org/frame/santa-cruz/5010-cc/v4/m-low');
+    const hopeV4MicroSplineBuild = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/rockshox/fs-pike-ult-c2-27-5-140mm-37mm'),
+        getPart('openbikespec.org/part/pnw/loam-carbon-handlebar-35mm-38mm'),
+        getPart('openbikespec.org/part/hope/tech-4-v4'),
+        getPart('openbikespec.org/part/hope/floating-rotor-200mm-6-bolt'),
+        getPart('openbikespec.org/part/hope/pro-5-front-15x110-6-bolt-32h'),
+        getPart('openbikespec.org/part/hope/pro-5-rear-12x148-6-bolt-32h-micro-spline'),
+        getPart('openbikespec.org/part/shimano/cs-m9101-12-10-51t'),
+        getPart('openbikespec.org/part/race-face/ar-offset-30-27-5-32h'),
+      ],
+      { frame: santaCruz5010MLow },
+    );
+    expect(hopeV4MicroSplineBuild.status).toBe('compatible');
+    expect(hopeV4MicroSplineBuild.mismatches).toEqual([]);
+    expect(hopeV4MicroSplineBuild.warnings).toEqual([]);
+    expect(hopeV4MicroSplineBuild.unknownParts).toBe(0);
+
+    // 1.8mm Hope Floating rotors fail SRAM Maven Silver 1.85mm minimum rotor thickness
+    for (const hopeRotorId of [
+      'openbikespec.org/part/hope/floating-rotor-180mm-6-bolt',
+      'openbikespec.org/part/hope/floating-rotor-200mm-6-bolt',
+    ]) {
+      const mavenThinRotor = evaluateBundleCompatibility(
+        [getPart('openbikespec.org/part/sram/db-mvn-slv-a1'), getPart(hopeRotorId)],
+        undefined,
+      );
+      expect(mavenThinRotor.status).toBe('mismatch');
+      expect(
+        mavenThinRotor.mismatches.some((m) => m.comparison.key === 'brake_rotor::thickness'),
+      ).toBe(true);
+    }
+
+    // Hope Tech 4 brakes reject Shimano mineral-oil levers, flat-mount frames, and 23.8mm drop bars
+    const hopeWithShimanoLever = evaluateBundleCompatibility(
+      [
+        getPart('openbikespec.org/part/hope/tech-4-e4'),
+        getPart('openbikespec.org/part/shimano/bl-m8100'),
+      ],
+      undefined,
+    );
+    expect(hopeWithShimanoLever.status).toBe('mismatch');
+    expect(
+      hopeWithShimanoLever.mismatches.some((m) => m.comparison.role === 'brake_actuation'),
+    ).toBe(true);
+
+    const hopeV4OnFlatMountFrame = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/hope/tech-4-v4')],
+      { frame: crux56, stockFork: cruxStockFork },
+    );
+    expect(hopeV4OnFlatMountFrame.status).toBe('mismatch');
+    expect(
+      hopeV4OnFlatMountFrame.mismatches.some((m) => m.comparison.role === 'brake_mount'),
+    ).toBe(true);
+
+    const hopeE4OnDropBar = evaluateBundleCompatibility(
+      [
+        getPart('openbikespec.org/part/hope/tech-4-e4'),
+        getPart('openbikespec.org/part/zipp/service-course-70-xplr-31-8mm-420mm'),
+      ],
+      undefined,
+    );
+    expect(hopeE4OnDropBar.status).toBe('mismatch');
+    expect(hopeE4OnDropBar.mismatches.some((m) => m.comparison.role === 'control_clamp')).toBe(true);
+
+    // Hope Pro 5 6-bolt Boost hubs reject Centerlock rotors, cross-driver cassettes, and 12x100 forks
+    const pro5WithCenterlockRotor = evaluateBundleCompatibility(
+      [
+        getPart('openbikespec.org/part/hope/pro-5-front-15x110-6-bolt-32h'),
+        getPart('openbikespec.org/part/shimano/rt-cl800-180mm'),
+      ],
+      undefined,
+    );
+    expect(pro5WithCenterlockRotor.status).toBe('mismatch');
+    expect(
+      pro5WithCenterlockRotor.mismatches.some((m) => m.comparison.role === 'rotor_mount'),
+    ).toBe(true);
+
+    const pro5XdWithMicroSpline = evaluateBundleCompatibility(
+      [
+        getPart('openbikespec.org/part/hope/pro-5-rear-12x148-6-bolt-32h-xd'),
+        getPart('openbikespec.org/part/shimano/cs-m9101-12-10-51t'),
+      ],
+      undefined,
+    );
+    expect(pro5XdWithMicroSpline.status).toBe('mismatch');
+    expect(pro5XdWithMicroSpline.mismatches.some((m) => m.comparison.role === 'freehub')).toBe(
+      true,
+    );
+
+    const pro5MicroSplineWithXd = evaluateBundleCompatibility(
+      [
+        getPart('openbikespec.org/part/hope/pro-5-rear-12x148-6-bolt-32h-micro-spline'),
+        getPart('openbikespec.org/part/sram/cs-xs-1275-a1-10-52t'),
+      ],
+      undefined,
+    );
+    expect(pro5MicroSplineWithXd.status).toBe('mismatch');
+    expect(pro5MicroSplineWithXd.mismatches.some((m) => m.comparison.role === 'freehub')).toBe(
+      true,
+    );
+
+    const pro5FrontOnGravelFork = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/hope/pro-5-front-15x110-6-bolt-32h')],
+      { frame: crux56, stockFork: cruxStockFork },
+    );
+    expect(pro5FrontOnGravelFork.status).toBe('mismatch');
+    expect(pro5FrontOnGravelFork.mismatches.some((m) => m.comparison.role === 'axle')).toBe(true);
   });
 });
