@@ -2300,5 +2300,96 @@ describe('catalog consumer robustness', () => {
     expect(contiOnNarrowRim.status).toBe('compatible');
     expect(contiOnNarrowRim.mismatches).toEqual([]);
     expect(contiOnNarrowRim.warnings.map((w) => w.code)).toEqual(['TIRE_RIM_WIDTH_RECOMMENDATION']);
+
+    // Trek Domane SL Gen 4 (50-60) + size-split 53mm/48mm stock carbon forks
+    const domane54 = getFrame('openbikespec.org/frame/trek/domane-sl/gen4/54');
+    const domane54Fork = domane54.stockForkId ? getPart(domane54.stockForkId) : undefined;
+    const domane56 = getFrame('openbikespec.org/frame/trek/domane-sl/gen4/56');
+    const domane56Fork = domane56.stockForkId ? getPart(domane56.stockForkId) : undefined;
+    expect(domane54Fork?.id).toBe('openbikespec.org/part/trek/domane-sl-gen4-fork-53mm');
+    expect(domane54Fork?.fork?.offsetMm).toBe(53);
+    expect(domane54Fork?.weightGrams).toBeNull();
+    expect(domane56Fork?.id).toBe('openbikespec.org/part/trek/domane-sl-gen4-fork-48mm');
+    expect(domane56Fork?.fork?.offsetMm).toBe(48);
+    expect(domane56Fork?.weightGrams).toBe(433);
+    expect(domane56.weightGrams).toBe(1391);
+    expect(domane56.maxSystemWeightKg).toBe(125);
+
+    // Valid 2x12 road endurance build on Domane SL Gen 4 (56) with Ultegra Di2 R8170, 32mm GP5000 S TR, and 160mm rotors
+    const domaneUltegraBuild = evaluateBuildCompatibility(
+      [
+        ...getBundleParts('openbikespec.org/bundle/shimano/ultegra-di2-r8170-2x12-11-34t', {
+          includeOptional: false,
+        }),
+        getPart('openbikespec.org/part/zipp/303-s-700c-centerlock-hg-11'),
+        getPart('openbikespec.org/part/continental/grand-prix-5000-s-tr-700x32c'),
+        getPart('openbikespec.org/part/shimano/rt-cl800-160mm'),
+      ],
+      { frame: domane56, stockFork: domane56Fork },
+    );
+    expect(domaneUltegraBuild.status).toBe('compatible');
+    expect(domaneUltegraBuild.mismatches).toEqual([]);
+    expect(domaneUltegraBuild.warnings).toEqual([]);
+    expect(domaneUltegraBuild.unknownParts).toBe(0);
+
+    // Valid 1x12 all-road build on Domane SL Gen 4 (54) with T47-85.5 DUB BB and Rival XPLR AXS (conventional hanger)
+    const domaneRivalBuild = evaluateBuildCompatibility(
+      [
+        ...getBundleParts('openbikespec.org/bundle/sram/rival-xplr-axs-1x12-10-44t', {
+          includeOptional: false,
+        }),
+        getPart('openbikespec.org/part/sram/bb-dub-t47-a1-85-5'),
+        getPart('openbikespec.org/part/zipp/303-s-700c-centerlock-xdr'),
+        getPart('openbikespec.org/part/continental/grand-prix-5000-s-tr-700x32c'),
+        getPart('openbikespec.org/part/sram/rt-cln-a2-160mm-centerlock'),
+      ],
+      { frame: domane54, stockFork: domane54Fork },
+    );
+    expect(domaneRivalBuild.status).toBe('compatible');
+    expect(domaneRivalBuild.mismatches).toEqual([]);
+    expect(domaneRivalBuild.warnings).toEqual([]);
+    expect(domaneRivalBuild.unknownParts).toBe(0);
+
+    // Invalid: UDH-only Full Mount RD mismatches Domane SL Gen 4 conventional hanger (W524188)
+    const domaneUdhRd = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/sram/rd-frc-1e-e1')],
+      { frame: domane56, stockFork: domane56Fork },
+    );
+    expect(domaneUdhRd.status).toBe('mismatch');
+    expect(domaneUdhRd.mismatches.some((m) => m.comparison.role === 'derailleur_hanger')).toBe(true);
+
+    // Invalid: BSA-68 bottom bracket mismatches T47-85.5 shell
+    const domaneBadBb = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/sram/bb-dub-bsa-a1')],
+      { frame: domane56, stockFork: domane56Fork },
+    );
+    expect(domaneBadBb.status).toBe('mismatch');
+    expect(domaneBadBb.mismatches.some((m) => m.comparison.role === 'bottom_bracket')).toBe(true);
+
+    // Invalid: 180mm rotor exceeds 160mm max front and rear flat-mount limits
+    const domaneBadRotor = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/shimano/rt-cl800-180mm')],
+      { frame: domane56, stockFork: domane56Fork },
+    );
+    expect(domaneBadRotor.status).toBe('mismatch');
+    expect(
+      domaneBadRotor.mismatches.some((m) => m.comparison.key === 'brake_mount::rotor_limit'),
+    ).toBe(true);
+
+    // Invalid: 40mm gravel tire exceeds 38mm max front and rear clearance
+    const domaneBadTire = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/continental/terra-speed-protection-700x40c')],
+      { frame: domane56, stockFork: domane56Fork },
+    );
+    expect(domaneBadTire.status).toBe('mismatch');
+    expect(domaneBadTire.mismatches.some((m) => m.comparison.key === 'tire_clearance')).toBe(true);
+
+    // Proprietary KVF D-shaped seatpost omits round seatpost interface; round 27.2mm post stays unknown
+    const domaneRoundSeatpost = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/zipp/sp-sc-b2-27-2-350mm-0mm')],
+      { frame: domane56, stockFork: domane56Fork },
+    );
+    expect(domaneRoundSeatpost.status).toBe('unknown');
+    expect(domaneRoundSeatpost.mismatches).toEqual([]);
   });
 });
