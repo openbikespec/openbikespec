@@ -1487,5 +1487,98 @@ describe('catalog consumer robustness', () => {
     );
     expect(wideClampOnBeacon.status).toBe('compatible');
     expect(wideClampOnBeacon.mismatches).toEqual([]);
+
+    // BikeYoke Revive 3.0 droppers + Triggy Alpha remotes across 31.6mm and 34.9mm MTB builds
+    const bikeYokeSpurLgBuild = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/bikeyoke/revive-3-0-31-6-185mm'),
+        getPart('openbikespec.org/part/bikeyoke/triggy-alpha-long'),
+        getPart('openbikespec.org/part/pnw/loam-carbon-handlebar-35mm-38mm'),
+      ],
+      { frame: spurLgLow, stockShock: spurStockShock },
+    );
+    expect(bikeYokeSpurLgBuild.status).toBe('compatible');
+    expect(bikeYokeSpurLgBuild.mismatches).toEqual([]);
+    expect(bikeYokeSpurLgBuild.warnings).toEqual([]);
+    expect(bikeYokeSpurLgBuild.unknownParts).toBe(0);
+
+    const ripleyV5Lg = getFrame('openbikespec.org/frame/ibis/ripley/v5/lg');
+    const bikeYokeRipleyBuild = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/bikeyoke/revive-max-3-0-34-9-160mm'),
+        getPart('openbikespec.org/part/bikeyoke/triggy-alpha-short'),
+        getPart('openbikespec.org/part/pnw/loam-carbon-handlebar-35mm-38mm'),
+      ],
+      { frame: ripleyV5Lg },
+    );
+    expect(bikeYokeRipleyBuild.status).toBe('compatible');
+    expect(bikeYokeRipleyBuild.mismatches).toEqual([]);
+    expect(bikeYokeRipleyBuild.warnings).toEqual([]);
+    expect(bikeYokeRipleyBuild.unknownParts).toBe(0);
+
+    // Full-insertion warnings include the 21mm actuator foot (254mm on 160mm, 279mm on 185mm)
+    const bikeYokeSpurMdWarn = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/bikeyoke/revive-3-0-31-6-160mm')],
+      { frame: spurMdLow, stockShock: spurStockShock },
+    );
+    expect(bikeYokeSpurMdWarn.status).toBe('compatible');
+    expect(bikeYokeSpurMdWarn.mismatches).toEqual([]);
+    expect(bikeYokeSpurMdWarn.warnings.map((w) => w.code)).toContain('SEATPOST_FULL_INSERTION');
+
+    const bikeYokeHummingbirdMWarn = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/bikeyoke/revive-3-0-31-6-185mm')],
+      { frame: hummingbirdM },
+    );
+    expect(bikeYokeHummingbirdMWarn.status).toBe('compatible');
+    expect(bikeYokeHummingbirdMWarn.mismatches).toEqual([]);
+    expect(bikeYokeHummingbirdMWarn.warnings.map((w) => w.code)).toContain(
+      'SEATPOST_FULL_INSERTION',
+    );
+
+    // Diameter and control-clamp mismatches for BikeYoke posts and Triggy Alpha levers
+    const revive309OnSpur = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/bikeyoke/revive-3-0-30-9-160mm')],
+      { frame: spurLgLow, stockShock: spurStockShock },
+    );
+    expect(revive309OnSpur.status).toBe('mismatch');
+    expect(revive309OnSpur.mismatches.some((m) => m.comparison.role === 'seatpost')).toBe(true);
+
+    const revive316OnRipley = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/bikeyoke/revive-3-0-31-6-160mm')],
+      { frame: ripleyV5Lg },
+    );
+    expect(revive316OnRipley.status).toBe('mismatch');
+    expect(revive316OnRipley.mismatches.some((m) => m.comparison.role === 'seatpost')).toBe(true);
+
+    const reviveMaxOnSpur = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/bikeyoke/revive-max-3-0-34-9-160mm')],
+      { frame: spurLgLow, stockShock: spurStockShock },
+    );
+    expect(reviveMaxOnSpur.status).toBe('mismatch');
+    expect(reviveMaxOnSpur.mismatches.some((m) => m.comparison.role === 'seatpost')).toBe(true);
+
+    const triggyLongOnDropBar = evaluateBundleCompatibility(
+      [
+        getPart('openbikespec.org/part/bikeyoke/triggy-alpha-long'),
+        getPart('openbikespec.org/part/ritchey/wcs-beacon-31-8mm-440mm'),
+      ],
+      undefined,
+    );
+    expect(triggyLongOnDropBar.status).toBe('mismatch');
+    expect(
+      triggyLongOnDropBar.mismatches.some((m) => m.comparison.role === 'control_clamp'),
+    ).toBe(true);
+
+    const triggyShortOnDropBar = evaluateBundleCompatibility(
+      [
+        getPart('openbikespec.org/part/bikeyoke/triggy-alpha-short'),
+        getPart('openbikespec.org/part/ritchey/wcs-venturemax-31-8mm-420mm'),
+      ],
+      undefined,
+    );
+    expect(triggyShortOnDropBar.status).toBe('mismatch');
+    expect(
+      triggyShortOnDropBar.mismatches.some((m) => m.comparison.role === 'control_clamp'),
+    ).toBe(true);
   });
 });
