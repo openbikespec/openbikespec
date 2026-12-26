@@ -2535,5 +2535,170 @@ describe('catalog consumer robustness', () => {
       undefined,
     );
     expect(force12FdWith13sXplr.status).toBe('compatible');
+
+    // DT Swiss EX 1700 CLASSIC 30 (29" & 27.5", hooked TC) and XMC 1500 SPLINE 30 (29", hookless TSS)
+    const ex170029Xd = getPart('openbikespec.org/part/dt-swiss/ex-1700-classic-30-29-boost-centerlock-xd');
+    const ex170029Ms = getPart(
+      'openbikespec.org/part/dt-swiss/ex-1700-classic-30-29-boost-centerlock-micro-spline',
+    );
+    const ex1700275Xd = getPart(
+      'openbikespec.org/part/dt-swiss/ex-1700-classic-30-27-5-boost-centerlock-xd',
+    );
+    const ex1700275Ms = getPart(
+      'openbikespec.org/part/dt-swiss/ex-1700-classic-30-27-5-boost-centerlock-micro-spline',
+    );
+    const xmc150029Xd = getPart(
+      'openbikespec.org/part/dt-swiss/xmc-1500-spline-30-29-boost-centerlock-xd',
+    );
+    const xmc150029Ms = getPart(
+      'openbikespec.org/part/dt-swiss/xmc-1500-spline-30-29-boost-centerlock-micro-spline',
+    );
+    expect(ex170029Xd.weightGrams).toBe(2010);
+    expect(ex170029Ms.weightGrams).toBe(2015);
+    expect(ex1700275Xd.weightGrams).toBe(1919);
+    expect(ex1700275Ms.weightGrams).toBe(1924);
+    expect(xmc150029Xd.weightGrams).toBe(1599);
+    expect(xmc150029Ms.weightGrams).toBeNull();
+
+    // Valid 29" enduro build on Yeti SB140 (2026, LG) with EX 1700 CLASSIC 30 XD, GX T-Type, HS2 CL, Kryptotal 29x2.4
+    const yetiSb140Lg = getFrame('openbikespec.org/frame/yeti/sb140-29/2026/lg');
+    const yetiStockShock = yetiSb140Lg.stockShockId ? getPart(yetiSb140Lg.stockShockId) : undefined;
+    const yetiEx1700Build = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/rockshox/fs-lyrk-ult-d2-29-160mm-44mm'),
+        getPart('openbikespec.org/part/cane-creek/40-is41-is52-40'),
+        getPart('openbikespec.org/part/bikeyoke/revive-3-0-31-6-160mm'),
+        ...getBundleParts('openbikespec.org/bundle/sram/gx-eagle-transmission-1x12-10-52t'),
+        ex170029Xd,
+        getPart('openbikespec.org/part/sram/rt-hs-2-a1-200mm-centerlock'),
+        getPart('openbikespec.org/part/continental/kryptotal-fr-enduro-soft-29x2-40'),
+        getPart('openbikespec.org/part/continental/kryptotal-re-enduro-soft-29x2-40'),
+      ],
+      { frame: yetiSb140Lg, stockShock: yetiStockShock },
+    );
+    expect(yetiEx1700Build.status).toBe('compatible');
+    expect(yetiEx1700Build.mismatches).toEqual([]);
+    expect(yetiEx1700Build.warnings).toEqual([]);
+    expect(yetiEx1700Build.unknownParts).toBe(0);
+
+    // Valid 29" downcountry build on Transition Spur V2 (LG, Low) with hookless XMC 1500 Micro Spline + XTR M9100
+    const spurXmcBuild = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/rockshox/fs-pike-ult-c2-29-130mm-44mm'),
+        getPart('openbikespec.org/part/cane-creek/40-is42-is52-40'),
+        ...getBundleParts('openbikespec.org/bundle/shimano/xtr-m9100-1x12-10-51t'),
+        xmc150029Ms,
+        getPart('openbikespec.org/part/shimano/rt-cl800-180mm'),
+        getPart('openbikespec.org/part/schwalbe/thunder-burt-super-ground-29x2-25'),
+      ],
+      { frame: spurLgLow, stockShock: spurStockShock },
+    );
+    expect(spurXmcBuild.status).toBe('compatible');
+    expect(spurXmcBuild.mismatches).toEqual([]);
+    expect(spurXmcBuild.warnings).toEqual([]);
+    expect(spurXmcBuild.unknownParts).toBe(0);
+
+    // Valid 29" trail build on Ibis Ripley V5 (MD) with hookless XMC 1500 XD + GX T-Type + Mezcal 29x2.35
+    const ripleyXmcBuild = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/rockshox/fs-pike-ult-c2-29-140mm-44mm'),
+        getPart('openbikespec.org/part/cane-creek/40-zs44-zs56-40'),
+        getPart('openbikespec.org/part/pnw/loam-dropper-gen2-34-9-150mm'),
+        ...getBundleParts('openbikespec.org/bundle/sram/gx-eagle-transmission-1x12-10-52t'),
+        xmc150029Xd,
+        getPart('openbikespec.org/part/sram/rt-hs-2-a1-180mm-centerlock'),
+        getPart('openbikespec.org/part/vittoria/mezcal-xc-trail-29x2-35'),
+      ],
+      { frame: ripleyMd },
+    );
+    expect(ripleyXmcBuild.status).toBe('compatible');
+    expect(ripleyXmcBuild.mismatches).toEqual([]);
+    expect(ripleyXmcBuild.warnings).toEqual([]);
+    expect(ripleyXmcBuild.unknownParts).toBe(0);
+
+    // Valid 27.5" build on Santa Cruz 5010 CC v4 (M, Low) with EX 1700 CLASSIC 30 27.5" Micro Spline + XTR M9100
+    const sc5010Ex1700Build = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/rockshox/fs-lyrk-ult-d2-27-5-150mm-37mm'),
+        ...getBundleParts('openbikespec.org/bundle/shimano/xtr-m9100-1x12-10-51t'),
+        ex1700275Ms,
+        getPart('openbikespec.org/part/shimano/rt-cl800-180mm'),
+        getPart('openbikespec.org/part/maxxis/minion-dhf-27-5x2-50-3c-maxxterra-exo-tr'),
+        getPart('openbikespec.org/part/maxxis/minion-dhr-ii-27-5x2-40-wt-exo-tr'),
+      ],
+      { frame: sc5010, stockShock: sc5010Shock },
+    );
+    expect(sc5010Ex1700Build.status).toBe('compatible');
+    expect(sc5010Ex1700Build.mismatches).toEqual([]);
+    expect(sc5010Ex1700Build.warnings).toEqual([]);
+    expect(sc5010Ex1700Build.unknownParts).toBe(0);
+
+    // Invalid: 45mm gravel tire violates DT Swiss 30mm rim 47mm minimum tire width
+    const xmcNarrowTire = evaluateBundleCompatibility(
+      [xmc150029Xd, getPart('openbikespec.org/part/schwalbe/g-one-overland-pro-700x45c')],
+      undefined,
+    );
+    expect(xmcNarrowTire.status).toBe('mismatch');
+    expect(xmcNarrowTire.mismatches.some((m) => m.comparison.key === 'wheel_bsd::tire_width')).toBe(
+      true,
+    );
+
+    // Invalid vs valid hookless check: non-hookless 29x2.4" tire fails on hookless XMC 1500 but passes on hooked EX 1700
+    const hookedOnlyMtbTire: CompatibilityPart = {
+      ...getPart('openbikespec.org/part/continental/kryptotal-fr-enduro-soft-29x2-40'),
+      name: 'Synthetic Non-Hookless 29x2.4 Tire',
+      tire: {
+        bsdMm: 622,
+        widthMm: 60,
+        tubelessReady: false,
+        hooklessCompatible: false,
+      },
+    };
+    const xmcNonHookless = evaluateBundleCompatibility([xmc150029Xd, hookedOnlyMtbTire], undefined);
+    expect(xmcNonHookless.status).toBe('mismatch');
+    expect(xmcNonHookless.mismatches.some((m) => m.comparison.key === 'wheel_bsd::hookless')).toBe(
+      true,
+    );
+    const ex1700HookedNonTl = evaluateBundleCompatibility(
+      [ex170029Xd, hookedOnlyMtbTire],
+      undefined,
+    );
+    expect(ex1700HookedNonTl.status).toBe('compatible');
+    expect(ex1700HookedNonTl.mismatches).toEqual([]);
+
+    // Invalid: XD vs Micro Spline freehub and 6-bolt vs Center Lock rotor mismatches
+    const ex1700MsWithXdCassette = evaluateBundleCompatibility(
+      [ex170029Ms, getPart('openbikespec.org/part/sram/cs-xs-1275-a1-10-52t')],
+      undefined,
+    );
+    expect(ex1700MsWithXdCassette.status).toBe('mismatch');
+    expect(ex1700MsWithXdCassette.mismatches.some((m) => m.comparison.role === 'freehub')).toBe(
+      true,
+    );
+
+    const xmcXdWithMsCassette = evaluateBundleCompatibility(
+      [xmc150029Xd, getPart('openbikespec.org/part/shimano/cs-m9101-12-10-51t')],
+      undefined,
+    );
+    expect(xmcXdWithMsCassette.status).toBe('mismatch');
+    expect(xmcXdWithMsCassette.mismatches.some((m) => m.comparison.role === 'freehub')).toBe(true);
+
+    const ex1700ClWith6BoltRotor = evaluateBundleCompatibility(
+      [ex170029Xd, getPart('openbikespec.org/part/hope/floating-rotor-200mm-6-bolt')],
+      undefined,
+    );
+    expect(ex1700ClWith6BoltRotor.status).toBe('mismatch');
+    expect(ex1700ClWith6BoltRotor.mismatches.some((m) => m.comparison.role === 'rotor_mount')).toBe(
+      true,
+    );
+
+    // Invalid: Boost 15x110 / 12x148 XMC 1500 mismatches 12x100 / 12x142 road/gravel frame
+    const xmcOnRoadAxles = evaluateBuildCompatibility([xmc150029Xd], {
+      frame: domane56,
+      stockFork: domane56Fork,
+    });
+    expect(xmcOnRoadAxles.status).toBe('mismatch');
+    expect(xmcOnRoadAxles.mismatches.some((m) => m.comparison.key === 'axle::front')).toBe(true);
+    expect(xmcOnRoadAxles.mismatches.some((m) => m.comparison.key === 'axle::rear')).toBe(true);
   });
 });
