@@ -775,6 +775,9 @@ describe('catalog consumer robustness', () => {
       'openbikespec.org/part/maxxis/dissector-29x2-40-wt-3c-maxxterra-exo-tr',
       'openbikespec.org/part/maxxis/rekon-29x2-60-dual-exo-tr',
       'openbikespec.org/part/vittoria/mezcal-xc-trail-29x2-35',
+      'openbikespec.org/part/continental/kryptotal-fr-enduro-soft-29x2-40',
+      'openbikespec.org/part/continental/kryptotal-re-enduro-soft-29x2-40',
+      'openbikespec.org/part/continental/xynotal-enduro-soft-29x2-40',
     ]) {
       expect(fitting700cTubelessIds).not.toContain(excludedId);
     }
@@ -2169,5 +2172,133 @@ describe('catalog consumer robustness', () => {
         true,
       );
     }
+
+    // Continental Gravity MTB tires (Enduro Soft): Kryptotal-Fr 29x2.40, Kryptotal-Re 29x2.40 &
+    // 27.5x2.40, and Xynotal 29x2.40 on hookless and hooked 29er and 27.5" trail/enduro builds
+    const contiSb140HooklessBuild = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/rockshox/fs-lyrk-ult-d2-29-160mm-44mm'),
+        getPart('openbikespec.org/part/berd/hawk30-talon-29-boost-xd'),
+        getPart('openbikespec.org/part/continental/kryptotal-fr-enduro-soft-29x2-40'),
+        getPart('openbikespec.org/part/continental/kryptotal-re-enduro-soft-29x2-40'),
+      ],
+      { frame: sb140Md, stockShock: sb140StockShock },
+    );
+    expect(contiSb140HooklessBuild.status).toBe('compatible');
+    expect(contiSb140HooklessBuild.mismatches).toEqual([]);
+    expect(contiSb140HooklessBuild.warnings).toEqual([]);
+    expect(contiSb140HooklessBuild.unknownParts).toBe(0);
+
+    const contiXynotalBuild = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/rockshox/fs-lyrk-ult-d2-29-160mm-44mm'),
+        getPart('openbikespec.org/part/industry-nine/1-1-enduro-s-29-boost-6-bolt-xd'),
+        getPart('openbikespec.org/part/continental/xynotal-enduro-soft-29x2-40'),
+      ],
+      { frame: sb140Md, stockShock: sb140StockShock },
+    );
+    expect(contiXynotalBuild.status).toBe('compatible');
+    expect(contiXynotalBuild.mismatches).toEqual([]);
+    expect(contiXynotalBuild.warnings).toEqual([]);
+    expect(contiXynotalBuild.unknownParts).toBe(0);
+
+    const conti5010Build = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/rockshox/fs-lyrk-ult-d2-27-5-150mm-37mm'),
+        getPart('openbikespec.org/part/dt-swiss/xm-1700-spline-30-27-5-boost-centerlock-xd'),
+        getPart('openbikespec.org/part/continental/kryptotal-re-enduro-soft-27-5x2-40'),
+      ],
+      { frame: sc5010, stockShock: sc5010Shock },
+    );
+    expect(conti5010Build.status).toBe('compatible');
+    expect(conti5010Build.mismatches).toEqual([]);
+    expect(conti5010Build.warnings).toEqual([]);
+    expect(conti5010Build.unknownParts).toBe(0);
+
+    const conti275OnRim = evaluateBundleCompatibility(
+      [
+        getPart('openbikespec.org/part/race-face/ar-offset-30-27-5-32h'),
+        getPart('openbikespec.org/part/continental/kryptotal-re-enduro-soft-27-5x2-40'),
+      ],
+      undefined,
+    );
+    expect(conti275OnRim.status).toBe('compatible');
+    expect(conti275OnRim.mismatches).toEqual([]);
+    expect(conti275OnRim.warnings).toEqual([]);
+
+    // 60mm Continental 29x2.40" MTB tires fail S-Works Crux clearance (47mm), Zipp 303 S max
+    // tire width (50mm), and 27.5" XM 1700 wheelset BSD (584mm)
+    for (const conti29Id of [
+      'openbikespec.org/part/continental/kryptotal-fr-enduro-soft-29x2-40',
+      'openbikespec.org/part/continental/kryptotal-re-enduro-soft-29x2-40',
+      'openbikespec.org/part/continental/xynotal-enduro-soft-29x2-40',
+    ]) {
+      const contiOnCrux = evaluateBuildCompatibility([getPart(conti29Id)], {
+        frame: crux56,
+        stockFork: cruxStockFork,
+      });
+      expect(contiOnCrux.status).toBe('mismatch');
+      expect(contiOnCrux.mismatches.some((m) => m.comparison.key === 'tire_clearance')).toBe(true);
+
+      const contiOn303S = evaluateBundleCompatibility(
+        [getPart('openbikespec.org/part/zipp/303-s-700c-centerlock-xdr'), getPart(conti29Id)],
+        undefined,
+      );
+      expect(contiOn303S.status).toBe('mismatch');
+      expect(contiOn303S.mismatches.some((m) => m.comparison.key === 'wheel_bsd::tire_width')).toBe(
+        true,
+      );
+
+      const conti29On275Wheel = evaluateBundleCompatibility(
+        [
+          getPart('openbikespec.org/part/dt-swiss/xm-1700-spline-30-27-5-boost-centerlock-xd'),
+          getPart(conti29Id),
+        ],
+        undefined,
+      );
+      expect(conti29On275Wheel.status).toBe('mismatch');
+      expect(conti29On275Wheel.mismatches.some((m) => m.comparison.role === 'wheel_bsd')).toBe(
+        true,
+      );
+    }
+
+    // 27.5" Kryptotal-Re (584mm) fails 29" wheelset BSD and warns on 29"-only Yeti SB140 29
+    const conti275On29Wheel = evaluateBundleCompatibility(
+      [
+        getPart('openbikespec.org/part/berd/hawk30-talon-29-boost-xd'),
+        getPart('openbikespec.org/part/continental/kryptotal-re-enduro-soft-27-5x2-40'),
+      ],
+      undefined,
+    );
+    expect(conti275On29Wheel.status).toBe('mismatch');
+    expect(conti275On29Wheel.mismatches.some((m) => m.comparison.role === 'wheel_bsd')).toBe(true);
+
+    const conti275OnSb140 = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/rockshox/fs-lyrk-ult-d2-29-160mm-44mm'),
+        getPart('openbikespec.org/part/continental/kryptotal-re-enduro-soft-27-5x2-40'),
+      ],
+      { frame: sb140Md, stockShock: sb140StockShock },
+    );
+    expect(conti275OnSb140.status).toBe('compatible');
+    expect(conti275OnSb140.mismatches).toEqual([]);
+    expect(conti275OnSb140.warnings.map((w) => w.code)).toEqual(['UNDECLARED_WHEEL_SIZE']);
+
+    // Continental 21-35mm permitted inner rim width emits a recommendation warning on a 19mm rim
+    const syntheticNarrow19Rim: CompatibilityPart = {
+      name: 'Synthetic 19mm Internal 29er Rim',
+      type: 'rim',
+      interfaces: [{ role: 'wheel_bsd', spec: '622', params: { internalWidthMm: 19 } }],
+    };
+    const contiOnNarrowRim = evaluateBundleCompatibility(
+      [
+        syntheticNarrow19Rim,
+        getPart('openbikespec.org/part/continental/kryptotal-fr-enduro-soft-29x2-40'),
+      ],
+      undefined,
+    );
+    expect(contiOnNarrowRim.status).toBe('compatible');
+    expect(contiOnNarrowRim.mismatches).toEqual([]);
+    expect(contiOnNarrowRim.warnings.map((w) => w.code)).toEqual(['TIRE_RIM_WIDTH_RECOMMENDATION']);
   });
 });
