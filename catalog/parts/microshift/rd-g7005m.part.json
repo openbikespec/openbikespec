@@ -1,0 +1,48 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/microshift/rd-g7005m",
+    "name": "Sword RD-G7005M 1x Rear Derailleur",
+    "type": "rear_derailleur",
+    "tags": [
+      "gravel",
+      "1x10",
+      "mechanical"
+    ],
+    "brand": "microSHIFT",
+    "model": "Sword RD-G7005M",
+    "sku": "RD-G7005M",
+    "specs": "1x 9/10-speed mechanical rear derailleur, medium replaceable aluminum cage, switchable clutch, Igus parallelogram bushings, 42-48T max cog, 37T total capacity, orbital barrel adjuster",
+    "weightGrams": 305,
+    "weightSource": "claimed",
+    "rearDerailleur": {
+      "speeds": 10,
+      "maxCogTeeth": 48,
+      "minLowCogTeeth": 42,
+      "minCogTeeth": 11,
+      "totalCapacityTeeth": 37
+    },
+    "interfaces": [
+      {
+        "role": "derailleur_hanger",
+        "spec": "standard"
+      },
+      {
+        "role": "shift_actuation",
+        "position": "rear",
+        "spec": "microshift_advent_x"
+      },
+      {
+        "role": "chain_profile",
+        "spec": "standard_10"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.microshift.com/models/rd-g7005m/",
+    "asOf": "2026-12-26",
+    "notes": "Compatible with 10-speed Sword and ADVENT X shifters (also rated for 9-speed Sword Black / ADVENT shifters with 9-speed chains). Live product page lists 305g; 2026 microSHIFT catalog PDF lists 308g."
+  }
+}

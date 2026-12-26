@@ -1,0 +1,45 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/microshift/fc-g7000-40t-170mm",
+    "name": "Sword FC-G7000 1x Crankset (40T, 170mm)",
+    "type": "crankset",
+    "tags": [
+      "gravel",
+      "1x10"
+    ],
+    "brand": "microSHIFT",
+    "model": "Sword FC-G7000 1x",
+    "sku": "FC-G7000-4070",
+    "specs": "1x10 gravel crankset, 40T aluminum chain-retaining ring (110mm asymmetric 4-bolt BCD), 170mm aluminum crank arms, 50mm chainline, 24mm spindle for BSA 68mm and PF86.5 bottom brackets",
+    "weightGrams": 795,
+    "weightSource": "claimed",
+    "crankset": {
+      "armLengthMm": 170,
+      "chainrings": [
+        40
+      ],
+      "chainlineMm": 50
+    },
+    "interfaces": [
+      {
+        "role": "crank_spindle",
+        "spec": "HTII-24",
+        "params": {
+          "spindleWidth": "road"
+        }
+      },
+      {
+        "role": "chain_profile",
+        "spec": "standard_10"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.microshift.com/models/fc-g7000-40/",
+    "asOf": "2026-12-26",
+    "notes": "Variant SKU FC-G7000-4070 and 795g claimed weight (listed across 165-175mm arm lengths, without bottom bracket) from 2026 microSHIFT catalog PDF p. 35; live fc-g7000-40 product page lists 790g (172.5mm). Standard 24mm spindle fits Shimano road Hollowtech II bottom brackets (BSA 68mm, PF86.5); Q-factor omitted because unpublished by microSHIFT."
+  }
+}

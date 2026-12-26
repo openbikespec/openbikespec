@@ -1,0 +1,41 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/microshift/sb-g7000-b",
+    "name": "Sword SB-G7000-B 1x10 Drop Bar Shifters (Pair)",
+    "type": "shift_brake_lever",
+    "tags": [
+      "gravel",
+      "1x10",
+      "mechanical"
+    ],
+    "brand": "microSHIFT",
+    "model": "Sword SB-G7000-B",
+    "sku": "SB-G7000-B",
+    "specs": "1x10 mechanical drop-bar lever pair (right 10-speed shift/brake lever + left brake-only lever), internal cable routing, adjustable lever reach, aluminum/composite blades, road short-pull mechanical brake actuation",
+    "weightGrams": 466,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "brake_actuation",
+        "spec": "cable_short_pull"
+      },
+      {
+        "role": "shift_actuation",
+        "position": "rear",
+        "spec": "microshift_advent_x"
+      },
+      {
+        "role": "control_clamp",
+        "spec": "23.8"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.microshift.com/models/sb-g7000-b/",
+    "asOf": "2026-12-26",
+    "notes": "Claimed pair weight sum from microshift.com (276g right + 190g left); 2026 microSHIFT catalog PDF lists individual component SKUs SB-G7000-R-B (256g) and SB-G7000-L (176g). High-pivot brake lever geometry for road-pull mechanical brakes; compatible with Sword and ADVENT X rear derailleurs."
+  }
+}
