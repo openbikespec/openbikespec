@@ -1,0 +1,44 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/chris-king/dropset-2",
+    "name": "Chris King DropSet 2 Headset (IS42/28.6 | IS52/40)",
+    "type": "headset",
+    "tags": [
+      "road",
+      "gravel",
+      "mtb",
+      "integrated",
+      "tapered"
+    ],
+    "brand": "Chris King",
+    "model": "DropSet 2",
+    "specs": "IS42/28.6 upper (41.8mm bearing OD, 42.00mm headtube ID, 45 deg bearing seat, 2.8-3.0mm ream depth), IS52/40 lower (52.0mm bearing OD, 52.10mm headtube ID, 45 deg crown race / 45 deg bearing seat, 7.4-7.5mm ream depth), 9mm upper / 1mm lower stack (10mm total), GripLock bearing cap assembly, baseplate crown race included",
+    "weightGrams": null,
+    "interfaces": [
+      {
+        "role": "headset",
+        "position": "upper",
+        "spec": "IS42/28.6"
+      },
+      {
+        "role": "headset",
+        "position": "lower",
+        "spec": "IS52/40"
+      },
+      {
+        "role": "crown_race",
+        "spec": "40"
+      }
+    ],
+    "provenance": {
+      "originCountries": [
+        "US"
+      ]
+    },
+    "sourceUrl": "https://chrisking.com/pages/support",
+    "asOf": "2026-12-26",
+    "notes": "Verified via Chris King DropSet Manual (DropSet_Manual_Web.pdf, Rev. 07/18) and chrisking.com/pages/support (Portland, OR manufacture). Weight and colorway/bearing SKUs omitted because not published in the official manual. Uses 45 deg lower crown race angle (use supplied baseplate unless fork has an integrated 45 deg crown race seat)."
+  }
+}
