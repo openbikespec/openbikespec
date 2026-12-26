@@ -1801,5 +1801,111 @@ describe('catalog consumer robustness', () => {
     expect(
       sb140WideRearTire.mismatches.some((m) => m.comparison.key === 'tire_clearance'),
     ).toBe(true);
+
+    // Schwalbe gravel & XC bikepacking tires: 700x45c gravel (G-One Overland Pro, G-One RX Pro)
+    // and 29x2.25" / 57-622 XC (Thunder Burt Super Ground, Rick XC Pro)
+    const cruxOverlandBuild = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/zipp/303-xplr-s-700c-centerlock-xdr'),
+        getPart('openbikespec.org/part/schwalbe/g-one-overland-pro-700x45c'),
+      ],
+      { frame: crux56, stockFork: cruxStockFork },
+    );
+    expect(cruxOverlandBuild.status).toBe('compatible');
+    expect(cruxOverlandBuild.mismatches).toEqual([]);
+    expect(cruxOverlandBuild.warnings).toEqual([]);
+    expect(cruxOverlandBuild.unknownParts).toBe(0);
+
+    const cruxRxBuild = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/dt-swiss/gr-1600-spline-25-700c-centerlock-hg-11'),
+        getPart('openbikespec.org/part/schwalbe/g-one-rx-pro-700x45c'),
+      ],
+      { frame: crux56, stockFork: cruxStockFork },
+    );
+    expect(cruxRxBuild.status).toBe('compatible');
+    expect(cruxRxBuild.mismatches).toEqual([]);
+    expect(cruxRxBuild.warnings).toEqual([]);
+    expect(cruxRxBuild.unknownParts).toBe(0);
+
+    const schwalbeCutthroat56 = getFrame('openbikespec.org/frame/salsa/cutthroat-c/2026/56');
+    const schwalbeCutthroatFork = schwalbeCutthroat56.stockForkId
+      ? getPart(schwalbeCutthroat56.stockForkId)
+      : undefined;
+    const cutthroatThunderBurtBuild = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/berd/hawk30-talon-29-boost-xd'),
+        getPart('openbikespec.org/part/schwalbe/thunder-burt-super-ground-29x2-25'),
+      ],
+      { frame: schwalbeCutthroat56, stockFork: schwalbeCutthroatFork },
+    );
+    expect(cutthroatThunderBurtBuild.status).toBe('compatible');
+    expect(cutthroatThunderBurtBuild.mismatches).toEqual([]);
+    expect(cutthroatThunderBurtBuild.warnings).toEqual([]);
+    expect(cutthroatThunderBurtBuild.unknownParts).toBe(0);
+
+    const cutthroatRickBuild = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/berd/hawk30-talon-29-boost-micro-spline'),
+        getPart('openbikespec.org/part/schwalbe/rick-xc-pro-29x2-25'),
+      ],
+      { frame: schwalbeCutthroat56, stockFork: schwalbeCutthroatFork },
+    );
+    expect(cutthroatRickBuild.status).toBe('compatible');
+    expect(cutthroatRickBuild.mismatches).toEqual([]);
+    expect(cutthroatRickBuild.warnings).toEqual([]);
+    expect(cutthroatRickBuild.unknownParts).toBe(0);
+
+    // 45mm Schwalbe gravel tires exceed Midnight Special 42mm 700c clearance
+    const schwalbeMidnight54 = getFrame('openbikespec.org/frame/surly/midnight-special/gen1/54');
+    const schwalbeMidnightFork = schwalbeMidnight54.stockForkId
+      ? getPart(schwalbeMidnight54.stockForkId)
+      : undefined;
+    for (const gravelTireId of [
+      'openbikespec.org/part/schwalbe/g-one-overland-pro-700x45c',
+      'openbikespec.org/part/schwalbe/g-one-rx-pro-700x45c',
+    ]) {
+      const overClearance = evaluateBuildCompatibility([getPart(gravelTireId)], {
+        frame: schwalbeMidnight54,
+        stockFork: schwalbeMidnightFork,
+      });
+      expect(overClearance.status).toBe('mismatch');
+      expect(
+        overClearance.mismatches.some((m) => m.comparison.key === 'tire_clearance'),
+      ).toBe(true);
+    }
+
+    // 57mm 29x2.25" XC tires exceed S-Works Crux 47mm 700c clearance and Zipp 303 S 50mm max tire width
+    for (const xcTireId of [
+      'openbikespec.org/part/schwalbe/thunder-burt-super-ground-29x2-25',
+      'openbikespec.org/part/schwalbe/rick-xc-pro-29x2-25',
+    ]) {
+      const xcOnCrux = evaluateBuildCompatibility([getPart(xcTireId)], {
+        frame: crux56,
+        stockFork: cruxStockFork,
+      });
+      expect(xcOnCrux.status).toBe('mismatch');
+      expect(xcOnCrux.mismatches.some((m) => m.comparison.key === 'tire_clearance')).toBe(true);
+
+      const xcOn303S = evaluateBundleCompatibility(
+        [getPart('openbikespec.org/part/zipp/303-s-700c-centerlock-xdr'), getPart(xcTireId)],
+        undefined,
+      );
+      expect(xcOn303S.status).toBe('mismatch');
+      expect(xcOn303S.mismatches.some((m) => m.comparison.key === 'wheel_bsd::tire_width')).toBe(
+        true,
+      );
+    }
+
+    // 700c (622) Schwalbe tire rejects 650b (584) gravel wheelset
+    const overlandOn650b = evaluateBundleCompatibility(
+      [
+        getPart('openbikespec.org/part/dt-swiss/gr-1600-spline-25-650b-centerlock-hg-11'),
+        getPart('openbikespec.org/part/schwalbe/g-one-overland-pro-700x45c'),
+      ],
+      undefined,
+    );
+    expect(overlandOn650b.status).toBe('mismatch');
+    expect(overlandOn650b.mismatches.some((m) => m.comparison.role === 'wheel_bsd')).toBe(true);
   });
 });
