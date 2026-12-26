@@ -2700,5 +2700,139 @@ describe('catalog consumer robustness', () => {
     expect(xmcOnRoadAxles.status).toBe('mismatch');
     expect(xmcOnRoadAxles.mismatches.some((m) => m.comparison.key === 'axle::front')).toBe(true);
     expect(xmcOnRoadAxles.mismatches.some((m) => m.comparison.key === 'axle::rear')).toBe(true);
+
+    // SRAM X0 Eagle Transmission 1x12 AXS groupset + bundle (FC-X0-D1, RD-X0-E-B1, CS-XS-1295-A1, CN-TTYP-X0-A1)
+    const x0Crank = getPart('openbikespec.org/part/sram/fc-x0-d1-32t-170mm');
+    const x0Rd = getPart('openbikespec.org/part/sram/rd-x0-e-b1');
+    const x0Cassette = getPart('openbikespec.org/part/sram/cs-xs-1295-a1-10-52t');
+    const x0Chain = getPart('openbikespec.org/part/sram/cn-ttyp-x0-a1');
+    expect(x0Crank.weightGrams).toBe(685);
+    expect(x0Crank.crankset?.chainlineMm).toBe(55);
+    expect(x0Crank.crankset?.qFactorMm).toBe(174);
+    expect(x0Rd.weightGrams).toBe(466);
+    expect(x0Cassette.weightGrams).toBe(385);
+    expect(x0Chain.weightGrams).toBe(256);
+
+    // Valid 29" enduro build on Yeti SB140 (2026, LG) with X0 Eagle Transmission bundle + EX 1700 XD
+    const yetiX0Build = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/rockshox/fs-lyrk-ult-d2-29-160mm-44mm'),
+        getPart('openbikespec.org/part/cane-creek/40-is41-is52-40'),
+        getPart('openbikespec.org/part/bikeyoke/revive-3-0-31-6-160mm'),
+        ...getBundleParts('openbikespec.org/bundle/sram/x0-eagle-transmission-1x12-10-52t'),
+        ex170029Xd,
+        getPart('openbikespec.org/part/sram/rt-hs-2-a1-200mm-centerlock'),
+        getPart('openbikespec.org/part/continental/kryptotal-fr-enduro-soft-29x2-40'),
+        getPart('openbikespec.org/part/continental/kryptotal-re-enduro-soft-29x2-40'),
+      ],
+      { frame: yetiSb140Lg, stockShock: yetiStockShock },
+    );
+    expect(yetiX0Build.status).toBe('compatible');
+    expect(yetiX0Build.mismatches).toEqual([]);
+    expect(yetiX0Build.warnings).toEqual([]);
+    expect(yetiX0Build.unknownParts).toBe(0);
+
+    // Valid 29" downcountry build on Transition Spur V2 (LG, Low) with X0 Eagle Transmission bundle + XMC 1500 XD
+    const spurX0Build = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/rockshox/fs-pike-ult-c2-29-130mm-44mm'),
+        getPart('openbikespec.org/part/cane-creek/40-is42-is52-40'),
+        ...getBundleParts('openbikespec.org/bundle/sram/x0-eagle-transmission-1x12-10-52t'),
+        xmc150029Xd,
+        getPart('openbikespec.org/part/sram/rt-hs-2-a1-180mm-centerlock'),
+        getPart('openbikespec.org/part/schwalbe/thunder-burt-super-ground-29x2-25'),
+      ],
+      { frame: spurLgLow, stockShock: spurStockShock },
+    );
+    expect(spurX0Build.status).toBe('compatible');
+    expect(spurX0Build.mismatches).toEqual([]);
+    expect(spurX0Build.warnings).toEqual([]);
+    expect(spurX0Build.unknownParts).toBe(0);
+
+    // Valid backward compatibility: FC-X0-D1 T-Type crankset pairs with legacy Eagle 12-speed chain & drivetrain
+    const x0CrankLegacyEagle = evaluateBundleCompatibility(
+      [
+        x0Crank,
+        getPart('openbikespec.org/part/sram/cn-eagl-gx-a1'),
+        getPart('openbikespec.org/part/sram/cs-xg-1275-c1-10-52t'),
+        getPart('openbikespec.org/part/sram/rd-gx-1e-a1'),
+      ],
+      undefined,
+    );
+    expect(x0CrankLegacyEagle.status).toBe('compatible');
+    expect(x0CrankLegacyEagle.mismatches).toEqual([]);
+    expect(x0CrankLegacyEagle.warnings).toEqual([]);
+
+    // Warning: XS-1295 XD cassette on XDR driver requires 1.85mm spacer
+    const x0CassetteOnXdr = evaluateBundleCompatibility(
+      [x0Cassette, getPart('openbikespec.org/part/zipp/303-s-700c-centerlock-xdr')],
+      undefined,
+    );
+    expect(x0CassetteOnXdr.status).toBe('compatible');
+    expect(x0CassetteOnXdr.mismatches).toEqual([]);
+    expect(x0CassetteOnXdr.warnings.map((w) => w.code)).toEqual(['FREEHUB_SPACER_REQUIRED']);
+
+    // Invalid: X0 Full Mount UDH derailleur mismatches conventional-hanger frame
+    const x0RdOnConventionalHanger = evaluateBuildCompatibility([x0Rd], {
+      frame: domane56,
+      stockFork: domane56Fork,
+    });
+    expect(x0RdOnConventionalHanger.status).toBe('mismatch');
+    expect(
+      x0RdOnConventionalHanger.mismatches.some((m) => m.comparison.role === 'derailleur_hanger'),
+    ).toBe(true);
+
+    // Invalid: XS-1295 XD cassette mismatches Micro Spline wheelset
+    const x0CassetteOnMs = evaluateBundleCompatibility([x0Cassette, ex170029Ms], undefined);
+    expect(x0CassetteOnMs.status).toBe('mismatch');
+    expect(x0CassetteOnMs.mismatches.some((m) => m.comparison.role === 'freehub')).toBe(true);
+
+    // Invalid: X0 T-Type RD rejects legacy Eagle cassette; X0 T-Type chain rejects Shimano HG+ cassette
+    const x0RdWithLegacyEagle = evaluateBundleCompatibility(
+      [x0Rd, getPart('openbikespec.org/part/sram/cs-xg-1275-c1-10-52t')],
+      undefined,
+    );
+    expect(x0RdWithLegacyEagle.status).toBe('mismatch');
+    expect(x0RdWithLegacyEagle.mismatches.some((m) => m.comparison.role === 'chain_profile')).toBe(
+      true,
+    );
+
+    const x0ChainWithShimano = evaluateBundleCompatibility(
+      [x0Chain, getPart('openbikespec.org/part/shimano/cs-m9101-12-10-51t')],
+      undefined,
+    );
+    expect(x0ChainWithShimano.status).toBe('mismatch');
+    expect(x0ChainWithShimano.mismatches.some((m) => m.comparison.role === 'chain_profile')).toBe(
+      true,
+    );
+
+    // Invalid: X0 AXS RD rejects mechanical Eagle 90 T-Type shifter
+    const x0RdWithMechShifter = evaluateBundleCompatibility(
+      [x0Rd, getPart('openbikespec.org/part/sram/sl-90-a1')],
+      undefined,
+    );
+    expect(x0RdWithMechShifter.status).toBe('mismatch');
+    expect(x0RdWithMechShifter.mismatches.some((m) => m.comparison.role === 'shift_actuation')).toBe(
+      true,
+    );
+
+    // Invalid: FC-X0-D1 DUB MTB Wide crankset mismatches road internal T47-85.5 DUB BB and T47-85.5 frame shell
+    const x0CrankOnRoadT47Bb = evaluateBundleCompatibility(
+      [x0Crank, getPart('openbikespec.org/part/sram/bb-dub-t47-a1-85-5')],
+      undefined,
+    );
+    expect(x0CrankOnRoadT47Bb.status).toBe('mismatch');
+    expect(x0CrankOnRoadT47Bb.mismatches.some((m) => m.comparison.role === 'crank_spindle')).toBe(
+      true,
+    );
+
+    const x0CrankOnDomaneT47 = evaluateBuildCompatibility([x0Crank], {
+      frame: domane56,
+      stockFork: domane56Fork,
+    });
+    expect(x0CrankOnDomaneT47.status).toBe('mismatch');
+    expect(
+      x0CrankOnDomaneT47.mismatches.some((m) => m.comparison.key === 'crank_spindle::shell_width'),
+    ).toBe(true);
   });
 });
