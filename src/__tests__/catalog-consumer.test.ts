@@ -2391,5 +2391,149 @@ describe('catalog consumer robustness', () => {
     );
     expect(domaneRoundSeatpost.status).toBe('unknown');
     expect(domaneRoundSeatpost.mismatches).toEqual([]);
+
+    // SRAM Force AXS E1 2x12 road groupset + bundle
+    const domaneForce2xBuild = evaluateBuildCompatibility(
+      [
+        ...getBundleParts('openbikespec.org/bundle/sram/force-axs-2x12-10-33t', {
+          includeOptional: false,
+        }),
+        getPart('openbikespec.org/part/sram/bb-dub-t47-a1-85-5'),
+        getPart('openbikespec.org/part/zipp/303-s-700c-centerlock-xdr'),
+        getPart('openbikespec.org/part/continental/grand-prix-5000-s-tr-700x32c'),
+        getPart('openbikespec.org/part/sram/rt-cln-a2-160mm-centerlock'),
+      ],
+      { frame: domane56, stockFork: domane56Fork },
+    );
+    expect(domaneForce2xBuild.status).toBe('compatible');
+    expect(domaneForce2xBuild.mismatches).toEqual([]);
+    expect(domaneForce2xBuild.warnings).toEqual([]);
+    expect(domaneForce2xBuild.unknownParts).toBe(0);
+
+    const caledoniaForce54Fork = caledonia54.stockForkId
+      ? getPart(caledonia54.stockForkId)
+      : undefined;
+    const caledoniaForce2xBuild = evaluateBuildCompatibility(
+      [
+        ...getBundleParts('openbikespec.org/bundle/sram/force-axs-2x12-10-33t', {
+          includeOptional: false,
+        }),
+        getPart('openbikespec.org/part/sram/bb-dub-t47-a1-t47a-79'),
+        getPart('openbikespec.org/part/cane-creek/40-is41-is52-40'),
+        getPart('openbikespec.org/part/zipp/sp-sc-b2-27-2-350mm-0mm'),
+        getPart('openbikespec.org/part/zipp/303-s-700c-centerlock-xdr'),
+        getPart('openbikespec.org/part/continental/grand-prix-5000-s-tr-700x28c'),
+        getPart('openbikespec.org/part/sram/rt-cln-a2-160mm-centerlock'),
+      ],
+      { frame: caledonia54, stockFork: caledoniaForce54Fork },
+    );
+    expect(caledoniaForce2xBuild.status).toBe('compatible');
+    expect(caledoniaForce2xBuild.mismatches).toEqual([]);
+    expect(caledoniaForce2xBuild.warnings).toEqual([]);
+    expect(caledoniaForce2xBuild.unknownParts).toBe(0);
+
+    // Invalid: Force AXS 12s RD (36T max) rejects 10-44T XPLR cassette and 13-speed 10-46T cassette
+    const forceRdWith44t = evaluateBundleCompatibility(
+      [
+        getPart('openbikespec.org/part/sram/rd-frc-e-e1'),
+        getPart('openbikespec.org/part/sram/cs-xg-1251-d1-10-44t'),
+      ],
+      undefined,
+    );
+    expect(forceRdWith44t.status).toBe('mismatch');
+    expect(forceRdWith44t.mismatches.some((m) => m.comparison.key === 'drivetrain::max_cog')).toBe(
+      true,
+    );
+
+    const forceRd12With13s = evaluateBundleCompatibility(
+      [
+        getPart('openbikespec.org/part/sram/rd-frc-e-e1'),
+        getPart('openbikespec.org/part/sram/cs-xg-1371-e1-10-46t'),
+      ],
+      undefined,
+    );
+    expect(forceRd12With13s.status).toBe('mismatch');
+    expect(forceRd12With13s.mismatches.some((m) => m.comparison.key === 'drivetrain::speeds')).toBe(
+      true,
+    );
+
+    // Invalid: Force AXS FD rejects 1x Force XPLR crankset, clamp-only frame, and 1x-only MTB frame
+    const forceFdWith1x = evaluateBundleCompatibility(
+      [
+        getPart('openbikespec.org/part/sram/fd-frc-e-e1'),
+        getPart('openbikespec.org/part/sram/fc-frc-1w-e1-40t-170mm'),
+      ],
+      undefined,
+    );
+    expect(forceFdWith1x.status).toBe('mismatch');
+    expect(
+      forceFdWith1x.mismatches.some((m) => m.comparison.key === 'front_derailleur::chainrings'),
+    ).toBe(true);
+
+    const midnightSpecial54 = getFrame('openbikespec.org/frame/surly/midnight-special/gen1/54');
+    const forceFdOnClampFrame = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/sram/fd-frc-e-e1')],
+      { frame: midnightSpecial54 },
+    );
+    expect(forceFdOnClampFrame.status).toBe('mismatch');
+    expect(
+      forceFdOnClampFrame.mismatches.some((m) => m.comparison.role === 'front_derailleur_mount'),
+    ).toBe(true);
+
+    const tallboyMLow = getFrame('openbikespec.org/frame/santa-cruz/tallboy-cc/v5/m-low');
+    const forceFdOn1xFrame = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/sram/fd-frc-e-e1')],
+      { frame: tallboyMLow },
+    );
+    expect(forceFdOn1xFrame.status).toBe('mismatch');
+    expect(
+      forceFdOn1xFrame.mismatches.some((m) => m.comparison.key === 'drivetrain::front_derailleur'),
+    ).toBe(true);
+
+    // Invalid: Force XG-1270 XDR cassette mismatches HG-11 wheelset; DUB road 2x crank mismatches BSA-73 MTB shell
+    const forceCassetteOnHg11 = evaluateBundleCompatibility(
+      [
+        getPart('openbikespec.org/part/sram/cs-xg-1270-e1-10-33t'),
+        getPart('openbikespec.org/part/zipp/303-s-700c-centerlock-hg-11'),
+      ],
+      undefined,
+    );
+    expect(forceCassetteOnHg11.status).toBe('mismatch');
+    expect(forceCassetteOnHg11.mismatches.some((m) => m.comparison.role === 'freehub')).toBe(true);
+
+    const haydukeLg = getFrame('openbikespec.org/frame/esker/hayduke-lvs-ti/2026/lg');
+    const forceRoadCrankOnBsa73 = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/sram/fc-frc-e1-48-35t-170mm')],
+      { frame: haydukeLg },
+    );
+    expect(forceRoadCrankOnBsa73.status).toBe('mismatch');
+    expect(
+      forceRoadCrankOnBsa73.mismatches.some(
+        (m) => m.comparison.key === 'crank_spindle::shell_width',
+      ),
+    ).toBe(true);
+
+    // Known Layer 3 engine blind spots documented in review-inbox.md:
+    // 1. minLowCogTeeth (36T on RD-APX-1E-D1) is not yet checked against 10-33T cassette maxTeeth.
+    const apexXplrRdWith33t = evaluateBundleCompatibility(
+      [
+        getPart('openbikespec.org/part/sram/rd-apx-1e-d1'),
+        getPart('openbikespec.org/part/sram/cs-xg-1270-e1-10-33t'),
+      ],
+      undefined,
+    );
+    expect(apexXplrRdWith33t.status).toBe('compatible');
+
+    // 2. frontDerailleur.speeds (12s) and 1x-only RD limits are not yet enforced against 13s XPLR RD/cassette.
+    const force12FdWith13sXplr = evaluateBundleCompatibility(
+      [
+        getPart('openbikespec.org/part/sram/fd-frc-e-e1'),
+        getPart('openbikespec.org/part/sram/fc-frc-e1-48-35t-170mm'),
+        getPart('openbikespec.org/part/sram/rd-frc-1e-e1'),
+        getPart('openbikespec.org/part/sram/cs-xg-1371-e1-10-46t'),
+      ],
+      undefined,
+    );
+    expect(force12FdWith13sXplr.status).toBe('compatible');
   });
 });
