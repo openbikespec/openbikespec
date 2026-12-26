@@ -2978,5 +2978,124 @@ describe('catalog consumer robustness', () => {
         (m) => m.comparison.key === 'drivetrain::frame_chainring_clearance',
       ),
     ).toBe(true);
+
+    // Giant TCR Advanced Pro Gen 10 (XS-XL, PF41-86.5, 33mm rear clearance, omitted proprietary fork/seatpost/headset)
+    const tcrM = getFrame('openbikespec.org/frame/giant/tcr-advanced-pro/gen10/m');
+    const tcrXs = getFrame('openbikespec.org/frame/giant/tcr-advanced-pro/gen10/xs');
+    const tcrXl = getFrame('openbikespec.org/frame/giant/tcr-advanced-pro/gen10/xl');
+    expect(tcrM.weightGrams).toBe(800);
+    expect(tcrXs.weightGrams).toBeNull();
+    expect(tcrXl.weightGrams).toBeNull();
+    expect(tcrM.stockForkId).toBeUndefined();
+    expect(tcrM.geometry?.fork?.offsetMm).toBe(45);
+    expect(tcrM.riderHeightMm).toEqual({ min: 1710, max: 1810 });
+
+    // Valid 2x12 Shimano Ultegra Di2 R8170 road race build on Giant TCR Advanced Pro Gen 10 (M)
+    const tcrUltegraBuild = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/shimano/sm-bb72-41b'),
+        ...getBundleParts('openbikespec.org/bundle/shimano/ultegra-di2-r8170-2x12-11-34t', {
+          includeOptional: false,
+        }),
+        getPart('openbikespec.org/part/dt-swiss/er-1600-spline-30-700c-centerlock-hg-11'),
+        getPart('openbikespec.org/part/shimano/rt-cl800-160mm'),
+        getPart('openbikespec.org/part/continental/grand-prix-5000-s-tr-700x28c'),
+      ],
+      { frame: tcrM },
+    );
+    expect(tcrUltegraBuild.status).toBe('compatible');
+    expect(tcrUltegraBuild.mismatches).toEqual([]);
+    expect(tcrUltegraBuild.unknownParts).toBe(0);
+    expect(tcrUltegraBuild.warnings.every((w) => w.code === 'UNCHECKED_FRONT_WITHOUT_FORK')).toBe(
+      true,
+    );
+    expect(tcrUltegraBuild.warnings.length).toBeGreaterThan(0);
+
+    // Valid 2x12 SRAM Force AXS E1 road race build on Giant TCR Advanced Pro Gen 10 (M)
+    const tcrForceBuild = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/sram/bb-dub-pf-a1-pf86-5'),
+        ...getBundleParts('openbikespec.org/bundle/sram/force-axs-2x12-10-33t', {
+          includeOptional: false,
+        }),
+        getPart('openbikespec.org/part/dt-swiss/er-1600-spline-30-700c-centerlock-xdr'),
+        getPart('openbikespec.org/part/continental/grand-prix-5000-s-tr-700x32c'),
+      ],
+      { frame: tcrM },
+    );
+    expect(tcrForceBuild.status).toBe('compatible');
+    expect(tcrForceBuild.mismatches).toEqual([]);
+    expect(tcrForceBuild.unknownParts).toBe(0);
+    expect(tcrForceBuild.warnings.every((w) => w.code === 'UNCHECKED_FRONT_WITHOUT_FORK')).toBe(
+      true,
+    );
+
+    // Invalid: PF41-86.5 PowerCore shell rejects BSA-68 and PF41-92 BBs and DUB MTB Wide crankset
+    const bsaAndPf92OnTcr = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/shimano/sm-bbr60-bsa'),
+        getPart('openbikespec.org/part/sram/bb-dub-pf-a1-pf92'),
+        x0Crank,
+      ],
+      { frame: tcrM },
+    );
+    expect(bsaAndPf92OnTcr.status).toBe('mismatch');
+    expect(
+      bsaAndPf92OnTcr.mismatches.some((m) => m.comparison.role === 'bottom_bracket'),
+    ).toBe(true);
+    expect(
+      bsaAndPf92OnTcr.mismatches.some((m) => m.comparison.key === 'crank_spindle::shell_width'),
+    ).toBe(true);
+
+    // Invalid: conventional hanger rejects UDH-only Transmission RD; flat mount rejects post-mount brake;
+    // 12x142 rear axle rejects Boost wheelset; 33mm rear clearance rejects 40mm tire
+    const incompatiblePartsOnTcr = evaluateBuildCompatibility(
+      [
+        x0Rd,
+        getPart('openbikespec.org/part/sram/db-mvn-slv-a1'),
+        ex170029Xd,
+        getPart('openbikespec.org/part/continental/terra-speed-protection-700x40c'),
+      ],
+      { frame: tcrM },
+    );
+    expect(incompatiblePartsOnTcr.status).toBe('mismatch');
+    expect(
+      incompatiblePartsOnTcr.mismatches.some((m) => m.comparison.role === 'derailleur_hanger'),
+    ).toBe(true);
+    expect(
+      incompatiblePartsOnTcr.mismatches.some((m) => m.comparison.role === 'brake_mount'),
+    ).toBe(true);
+    expect(
+      incompatiblePartsOnTcr.mismatches.some((m) => m.comparison.key === 'axle::rear'),
+    ).toBe(true);
+    expect(
+      incompatiblePartsOnTcr.mismatches.some((m) => m.comparison.key === 'tire_clearance'),
+    ).toBe(true);
+
+    // Documented omitted-interface blind spots: proprietary Variant aero seatpost, OverDrive Aero
+    // headset, and D-shaped steerer fork are omitted rather than faking round standards.
+    const roundPostOnTcr = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/zipp/sp-sc-b2-27-2-350mm-0mm')],
+      { frame: tcrM },
+    );
+    expect(roundPostOnTcr.status).toBe('unknown');
+    expect(roundPostOnTcr.mismatches).toEqual([]);
+
+    const aftermarketHeadsetOnTcr = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/cane-creek/40-is41-is52-40')],
+      { frame: tcrM },
+    );
+    expect(aftermarketHeadsetOnTcr.status).toBe('unknown');
+    expect(aftermarketHeadsetOnTcr.mismatches).toEqual([]);
+
+    const roundStemOnTcr = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/zipp/service-course-stem-31-8mm-100mm'),
+        getPart('openbikespec.org/part/zipp/service-course-70-xplr-31-8mm-420mm'),
+      ],
+      { frame: tcrM },
+    );
+    expect(roundStemOnTcr.mismatches).toEqual([]);
+    expect(roundStemOnTcr.warnings.map((w) => w.code)).toContain('UNCHECKED_FRONT_WITHOUT_FORK');
   });
 });
