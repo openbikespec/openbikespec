@@ -1675,5 +1675,131 @@ describe('catalog consumer robustness', () => {
     );
     expect(boostWheelOnCrux.status).toBe('mismatch');
     expect(boostWheelOnCrux.mismatches.some((m) => m.comparison.role === 'axle')).toBe(true);
+
+    // Yeti SB140 29 (2026) + reused stock FOX FLOAT X Factory 210x55mm rear shock
+    const sb140Md = getFrame('openbikespec.org/frame/yeti/sb140-29/2026/md');
+    const sb140StockShock = sb140Md.stockShockId ? getPart(sb140Md.stockShockId) : undefined;
+    expect(sb140StockShock?.id).toBe('openbikespec.org/part/fox/float-x-factory-210x55');
+
+    const sb140Eagle90Build = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/rockshox/fs-lyrk-ult-d2-29-160mm-44mm'),
+        getPart('openbikespec.org/part/cane-creek/40-is41-is52-40'),
+        getPart('openbikespec.org/part/bikeyoke/revive-3-0-31-6-160mm'),
+        getPart('openbikespec.org/part/bikeyoke/triggy-alpha-long'),
+        getPart('openbikespec.org/part/pnw/loam-stem-35mm-50mm'),
+        getPart('openbikespec.org/part/pnw/loam-carbon-handlebar-35mm-38mm'),
+        ...getBundleParts('openbikespec.org/bundle/sram/eagle-90-transmission-1x12-10-52t'),
+        getPart('openbikespec.org/part/sram/db-mvn-slv-a1'),
+        getPart('openbikespec.org/part/sram/rt-hs-2-a1-180mm-6-bolt'),
+        getPart('openbikespec.org/part/industry-nine/1-1-enduro-s-29-boost-6-bolt-xd'),
+        getPart('openbikespec.org/part/maxxis/minion-dhf-29x2-50-wt-3c-maxxterra-exo-tr'),
+      ],
+      { frame: sb140Md, stockShock: sb140StockShock },
+    );
+    expect(sb140Eagle90Build.status).toBe('compatible');
+    expect(sb140Eagle90Build.mismatches).toEqual([]);
+    expect(sb140Eagle90Build.warnings).toEqual([]);
+    expect(sb140Eagle90Build.unknownParts).toBe(0);
+
+    // SB140 29 LG (316.8mm max insertion) accepts 210x55 RockShox shock override + 185mm dropper cleanly
+    const sb140Lg = getFrame('openbikespec.org/frame/yeti/sb140-29/2026/lg');
+    const sb140LgCustomShock = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/rockshox/rs-sdlx-ult-d1-210x55'),
+        getPart('openbikespec.org/part/bikeyoke/revive-3-0-31-6-185mm'),
+      ],
+      { frame: sb140Lg },
+    );
+    expect(sb140LgCustomShock.status).toBe('compatible');
+    expect(sb140LgCustomShock.mismatches).toEqual([]);
+    expect(sb140LgCustomShock.warnings).toEqual([]);
+
+    // SB140 29 SM (242.8mm max insertion) warns when paired with 254mm full-insertion 160mm dropper
+    const sb140Sm = getFrame('openbikespec.org/frame/yeti/sb140-29/2026/sm');
+    const sb140SmDropperWarn = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/bikeyoke/revive-3-0-31-6-160mm')],
+      { frame: sb140Sm, stockShock: sb140StockShock },
+    );
+    expect(sb140SmDropperWarn.status).toBe('compatible');
+    expect(sb140SmDropperWarn.mismatches).toEqual([]);
+    expect(sb140SmDropperWarn.warnings.map((w) => w.code)).toContain('SEATPOST_FULL_INSERTION');
+
+    // SB140 29 rejects 210x50 shock, IS42 upper headset, 40T ring (>34T), PF92 BB, 34.9mm post, 160/220mm rear rotors, and 29x2.8" rear tire
+    const sb140WrongShock = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/fox/float-x-factory-210x50')],
+      { frame: sb140Md },
+    );
+    expect(sb140WrongShock.status).toBe('mismatch');
+    expect(sb140WrongShock.mismatches.some((m) => m.comparison.role === 'rear_shock')).toBe(true);
+
+    const sb140WrongHeadset = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/cane-creek/40-is42-is52-40')],
+      { frame: sb140Md, stockShock: sb140StockShock },
+    );
+    expect(sb140WrongHeadset.status).toBe('mismatch');
+    expect(sb140WrongHeadset.mismatches.some((m) => m.comparison.role === 'headset')).toBe(true);
+
+    const sb140OverMaxChainring = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/sram/fc-apx-1w-d1-40t-170mm')],
+      { frame: sb140Md, stockShock: sb140StockShock },
+    );
+    expect(sb140OverMaxChainring.status).toBe('mismatch');
+    expect(
+      sb140OverMaxChainring.mismatches.some(
+        (m) => m.comparison.key === 'drivetrain::frame_chainring_clearance',
+      ),
+    ).toBe(true);
+
+    const sb140Pf92Bb = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/sram/bb-dub-pf-a1-pf92')],
+      { frame: sb140Md, stockShock: sb140StockShock },
+    );
+    expect(sb140Pf92Bb.status).toBe('mismatch');
+    expect(sb140Pf92Bb.mismatches.some((m) => m.comparison.role === 'bottom_bracket')).toBe(true);
+
+    const sb140Post349 = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/bikeyoke/revive-max-3-0-34-9-160mm')],
+      { frame: sb140Md, stockShock: sb140StockShock },
+    );
+    expect(sb140Post349.status).toBe('mismatch');
+    expect(sb140Post349.mismatches.some((m) => m.comparison.role === 'seatpost')).toBe(true);
+
+    const sb140Rotor160 = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/sram/rt-cln-a2-160mm-6-bolt')],
+      { frame: sb140Md, stockShock: sb140StockShock },
+    );
+    expect(sb140Rotor160.status).toBe('mismatch');
+    expect(sb140Rotor160.mismatches.some((m) => m.comparison.role === 'brake_mount')).toBe(true);
+
+    const sb140Rotor220 = evaluateBuildCompatibility(
+      [
+        {
+          name: 'Synthetic 220mm Rear Rotor',
+          type: 'rotor',
+          rotor: { diameterMm: 220, thicknessMm: 2.0 },
+          interfaces: [{ role: 'rotor_mount', position: 'rear', spec: '6-bolt' }],
+        },
+      ],
+      { frame: sb140Md, stockShock: sb140StockShock },
+    );
+    expect(sb140Rotor220.status).toBe('mismatch');
+    expect(sb140Rotor220.mismatches.some((m) => m.comparison.role === 'brake_mount')).toBe(true);
+
+    const sb140WideRearTire = evaluateBuildCompatibility(
+      [
+        {
+          name: 'Synthetic 29x2.80 Rear Tire',
+          type: 'tire',
+          tire: { bsdMm: 622, widthMm: 71 },
+          interfaces: [{ role: 'wheel_bsd', position: 'rear', spec: '622' }],
+        },
+      ],
+      { frame: sb140Md, stockShock: sb140StockShock },
+    );
+    expect(sb140WideRearTire.status).toBe('mismatch');
+    expect(
+      sb140WideRearTire.mismatches.some((m) => m.comparison.key === 'tire_clearance'),
+    ).toBe(true);
   });
 });
