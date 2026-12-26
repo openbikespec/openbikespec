@@ -3447,5 +3447,214 @@ describe('catalog consumer robustness', () => {
     expect(albert275OnSb140.status).toBe('compatible');
     expect(albert275OnSb140.mismatches).toEqual([]);
     expect(albert275OnSb140.warnings.map((w) => w.code)).toEqual(['UNDECLARED_WHEEL_SIZE']);
+
+    // Chris King DropSet 2/3 headsets and ThreadFit 24 / T47 24i / T47 30i bottom brackets
+    const ckDropSet2 = getPart('openbikespec.org/part/chris-king/dropset-2');
+    const ckDropSet3 = getPart('openbikespec.org/part/chris-king/dropset-3');
+    const ckThreadFit24 = getPart('openbikespec.org/part/chris-king/threadfit-24');
+    const ckT4724i = getPart('openbikespec.org/part/chris-king/threadfit-t47-24i');
+    const ckT4730i = getPart('openbikespec.org/part/chris-king/threadfit-t47-30i');
+
+    for (const ckPart of [ckDropSet2, ckDropSet3, ckThreadFit24, ckT4724i, ckT4730i]) {
+      expect(ckPart.provenance?.originCountries).toEqual(['US']);
+      expect(ckPart.weightGrams).toBeNull();
+    }
+
+    // Valid: DropSet 2 (IS42/IS52) on Neuhaus Hummingbird Core (M) + Pike Ultimate
+    const ckHummingbirdBuild = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/rockshox/fs-pike-ult-c2-29-120mm-44mm'),
+        ckDropSet2,
+        ckThreadFit24,
+        getPart('openbikespec.org/part/shimano/fc-m8100-1-32t-170mm'),
+      ],
+      { frame: hummingbirdM },
+    );
+    expect(ckHummingbirdBuild.status).toBe('compatible');
+    expect(ckHummingbirdBuild.mismatches).toEqual([]);
+    expect(ckHummingbirdBuild.warnings).toEqual([]);
+    expect(ckHummingbirdBuild.unknownParts).toBe(0);
+
+    // Valid: DropSet 3 (IS41/IS52 36 deg) + ThreadFit 24 on Santa Cruz Stigmata CC v4 (BSA-68) with GRX 24mm
+    const ckStigmataM = getFrame('openbikespec.org/frame/santa-cruz/stigmata-cc/v4/m');
+    const ckStigmataFork = ckStigmataM.stockForkId ? getPart(ckStigmataM.stockForkId) : undefined;
+    const ckStigmataBuild = evaluateBuildCompatibility(
+      [
+        ckDropSet3,
+        ckThreadFit24,
+        getPart('openbikespec.org/part/shimano/fc-rx820-1-40t-170mm'),
+      ],
+      { frame: ckStigmataM, stockFork: ckStigmataFork },
+    );
+    expect(ckStigmataBuild.status).toBe('compatible');
+    expect(ckStigmataBuild.mismatches).toEqual([]);
+    expect(ckStigmataBuild.warnings).toEqual([]);
+    expect(ckStigmataBuild.unknownParts).toBe(0);
+
+    // Valid: DropSet 3 on Cervelo Caledonia Gen 2 (IS41/IS52)
+    const ckCaledoniaHeadset = evaluateBuildCompatibility([ckDropSet3], {
+      frame: caledonia54,
+      stockFork: caledoniaFork,
+    });
+    expect(ckCaledoniaHeadset.status).toBe('compatible');
+    expect(ckCaledoniaHeadset.mismatches).toEqual([]);
+
+    // Invalid headsets: DropSet 2 rejects IS41/IS52 (Stigmata), IS42/IS49.5 (Crux), and ZS44/EC44 (Midnight Special);
+    // DropSet 3 rejects IS42/IS52 (Hummingbird)
+    const dropSet2OnStigmata = evaluateBuildCompatibility([ckDropSet2], {
+      frame: ckStigmataM,
+      stockFork: ckStigmataFork,
+    });
+    expect(dropSet2OnStigmata.status).toBe('mismatch');
+    expect(dropSet2OnStigmata.mismatches.some((m) => m.comparison.key === 'headset::upper')).toBe(
+      true,
+    );
+
+    const dropSet2OnCrux = evaluateBuildCompatibility([ckDropSet2], {
+      frame: crux56,
+      stockFork: cruxStockFork,
+    });
+    expect(dropSet2OnCrux.status).toBe('mismatch');
+    expect(dropSet2OnCrux.mismatches.some((m) => m.comparison.key === 'headset::lower')).toBe(true);
+
+    const dropSet2OnMidnight = evaluateBuildCompatibility([ckDropSet2], {
+      frame: midnightSpecial,
+      stockFork: midnightFork,
+    });
+    expect(dropSet2OnMidnight.status).toBe('mismatch');
+    expect(dropSet2OnMidnight.mismatches.some((m) => m.comparison.role === 'headset')).toBe(true);
+
+    const dropSet3OnHummingbird = evaluateBuildCompatibility([ckDropSet3], {
+      frame: hummingbirdM,
+    });
+    expect(dropSet3OnHummingbird.status).toBe('mismatch');
+    expect(
+      dropSet3OnHummingbird.mismatches.some((m) => m.comparison.key === 'headset::upper'),
+    ).toBe(true);
+
+    // Invalid ThreadFit 24 pairings: road 24mm crank on BSA-73 frame, DUB crank, and T47-85.5 frame
+    const ckThreadFit24RoadOn73 = evaluateBuildCompatibility(
+      [ckThreadFit24, getPart('openbikespec.org/part/shimano/fc-rx820-1-40t-170mm')],
+      { frame: sc5010, stockShock: sc5010Shock },
+    );
+    expect(ckThreadFit24RoadOn73.status).toBe('mismatch');
+    expect(
+      ckThreadFit24RoadOn73.mismatches.some(
+        (m) => m.comparison.key === 'crank_spindle::shell_width',
+      ),
+    ).toBe(true);
+
+    const ckThreadFit24WithDub = evaluateBuildCompatibility(
+      [ckThreadFit24, getPart('openbikespec.org/part/sram/fc-apx-1w-d1-40t-170mm')],
+      { frame: ckStigmataM, stockFork: ckStigmataFork },
+    );
+    expect(ckThreadFit24WithDub.status).toBe('mismatch');
+    expect(ckThreadFit24WithDub.mismatches.some((m) => m.comparison.role === 'crank_spindle')).toBe(
+      true,
+    );
+
+    const ckThreadFit24OnT47 = evaluateBuildCompatibility([ckThreadFit24], {
+      frame: checkpointMl,
+      stockFork: checkpointFork,
+    });
+    expect(ckThreadFit24OnT47.status).toBe('mismatch');
+    expect(ckThreadFit24OnT47.mismatches.some((m) => m.comparison.role === 'bottom_bracket')).toBe(
+      true,
+    );
+
+    // Valid: ThreadFit T47 24i and T47 30i on Trek Domane SL Gen 4 & Checkpoint SL Gen 3 (T47-85.5)
+    const ckDomane56 = getFrame('openbikespec.org/frame/trek/domane-sl/gen4/56');
+    const ckDomaneFork = ckDomane56.stockForkId ? getPart(ckDomane56.stockForkId) : undefined;
+    const ckDomaneShimano = evaluateBuildCompatibility(
+      [ckT4724i, getPart('openbikespec.org/part/shimano/fc-r8100-50-34t-170mm')],
+      { frame: ckDomane56, stockFork: ckDomaneFork },
+    );
+    expect(ckDomaneShimano.status).toBe('compatible');
+    expect(ckDomaneShimano.mismatches).toEqual([]);
+    expect(ckDomaneShimano.warnings).toEqual([]);
+
+    const ckDomaneSram = evaluateBuildCompatibility(
+      [ckT4730i, getPart('openbikespec.org/part/sram/fc-frc-e1-48-35t-170mm')],
+      { frame: ckDomane56, stockFork: ckDomaneFork },
+    );
+    expect(ckDomaneSram.status).toBe('compatible');
+    expect(ckDomaneSram.mismatches).toEqual([]);
+    expect(ckDomaneSram.warnings).toEqual([]);
+
+    const ckCheckpointGrx = evaluateBuildCompatibility(
+      [ckT4724i, getPart('openbikespec.org/part/shimano/fc-rx820-1-40t-170mm')],
+      { frame: checkpointMl, stockFork: checkpointFork },
+    );
+    expect(ckCheckpointGrx.status).toBe('compatible');
+    expect(ckCheckpointGrx.mismatches).toEqual([]);
+    expect(ckCheckpointGrx.warnings).toEqual([]);
+
+    const ckCheckpointApexWide = evaluateBuildCompatibility(
+      [ckT4730i, getPart('openbikespec.org/part/sram/fc-apx-1w-d1-40t-170mm')],
+      { frame: checkpointMl, stockFork: checkpointFork },
+    );
+    expect(ckCheckpointApexWide.status).toBe('compatible');
+    expect(ckCheckpointApexWide.mismatches).toEqual([]);
+    expect(ckCheckpointApexWide.warnings).toEqual([]);
+
+    // Invalid T47 24i & 30i pairings: T47A-79 shell, BSA-68 shell, cross-spindle, MTB cranks, and T47-73 DUB
+    for (const ckT47Bb of [ckT4724i, ckT4730i]) {
+      const onCaledoniaT47a = evaluateBuildCompatibility([ckT47Bb], {
+        frame: caledonia54,
+        stockFork: caledoniaFork,
+      });
+      expect(onCaledoniaT47a.status).toBe('mismatch');
+      expect(onCaledoniaT47a.mismatches.some((m) => m.comparison.role === 'bottom_bracket')).toBe(
+        true,
+      );
+
+      const onBsa68 = evaluateBuildCompatibility([ckT47Bb], {
+        frame: ckStigmataM,
+        stockFork: ckStigmataFork,
+      });
+      expect(onBsa68.status).toBe('mismatch');
+      expect(onBsa68.mismatches.some((m) => m.comparison.role === 'bottom_bracket')).toBe(true);
+    }
+
+    const ckT4724iWithMtb = evaluateBundleCompatibility(
+      [ckT4724i, getPart('openbikespec.org/part/shimano/fc-m8100-1-32t-170mm')],
+      undefined,
+    );
+    expect(ckT4724iWithMtb.status).toBe('mismatch');
+    expect(ckT4724iWithMtb.mismatches.some((m) => m.comparison.role === 'crank_spindle')).toBe(true);
+
+    const ckT4724iWithDub = evaluateBundleCompatibility(
+      [ckT4724i, getPart('openbikespec.org/part/sram/fc-frc-e1-48-35t-170mm')],
+      undefined,
+    );
+    expect(ckT4724iWithDub.status).toBe('mismatch');
+    expect(ckT4724iWithDub.mismatches.some((m) => m.comparison.role === 'crank_spindle')).toBe(true);
+
+    const ckT4730iWithHtii = evaluateBundleCompatibility(
+      [ckT4730i, getPart('openbikespec.org/part/shimano/fc-r8100-50-34t-170mm')],
+      undefined,
+    );
+    expect(ckT4730iWithHtii.status).toBe('mismatch');
+    expect(ckT4730iWithHtii.mismatches.some((m) => m.comparison.role === 'crank_spindle')).toBe(
+      true,
+    );
+
+    const ckT4730iWithMtbDub = evaluateBundleCompatibility(
+      [ckT4730i, getPart('openbikespec.org/part/sram/fc-gx-1-c1-32t-170mm')],
+      undefined,
+    );
+    expect(ckT4730iWithMtbDub.status).toBe('mismatch');
+    expect(ckT4730iWithMtbDub.mismatches.some((m) => m.comparison.role === 'crank_spindle')).toBe(
+      true,
+    );
+
+    const ckT4730iOnSyntheticT4773 = evaluateBundleCompatibility(
+      [ckT4730i, getPart('openbikespec.org/part/sram/fc-apx-1w-d1-40t-170mm')],
+      [{ role: 'bottom_bracket', spec: 'T47-73' }],
+    );
+    expect(ckT4730iOnSyntheticT4773.status).toBe('mismatch');
+    expect(
+      ckT4730iOnSyntheticT4773.mismatches.some((m) => m.comparison.role === 'bottom_bracket'),
+    ).toBe(true);
   });
 });
