@@ -1580,5 +1580,100 @@ describe('catalog consumer robustness', () => {
     expect(
       triggyShortOnDropBar.mismatches.some((m) => m.comparison.role === 'control_clamp'),
     ).toBe(true);
+
+    // Specialized S-Works Crux (2026 UDH) + stock FACT carbon fork: valid 1x13 UDH and 2x12 GRX builds
+    const crux56 = getFrame('openbikespec.org/frame/specialized/s-works-crux/2026/56');
+    const cruxStockFork = crux56.stockForkId ? getPart(crux56.stockForkId) : undefined;
+    expect(cruxStockFork?.id).toBe('openbikespec.org/part/specialized/s-works-crux-fact-carbon-fork');
+
+    const cruxForceXplrBuild = evaluateBuildCompatibility(
+      [
+        ...getBundleParts('openbikespec.org/bundle/sram/force-xplr-axs-1x13-10-46t'),
+        getPart('openbikespec.org/part/zipp/sp-sc-b2-27-2-350mm-0mm'),
+        getPart('openbikespec.org/part/zipp/303-xplr-s-700c-centerlock-xdr'),
+        getPart('openbikespec.org/part/sram/rt-cln-a2-160mm-centerlock'),
+        getPart('openbikespec.org/part/schwalbe/g-one-rs-pro-700x40c'),
+        getPart('openbikespec.org/part/ritchey/wcs-toyon-stem-31-8mm-90mm'),
+        getPart('openbikespec.org/part/ritchey/wcs-venturemax-31-8mm-420mm'),
+      ],
+      { frame: crux56, stockFork: cruxStockFork },
+    );
+    expect(cruxForceXplrBuild.status).toBe('compatible');
+    expect(cruxForceXplrBuild.mismatches).toEqual([]);
+    expect(cruxForceXplrBuild.warnings).toEqual([]);
+    expect(cruxForceXplrBuild.unknownParts).toBe(0);
+
+    const crux54 = getFrame('openbikespec.org/frame/specialized/s-works-crux/2026/54');
+    const cruxGrxDi2Build = evaluateBuildCompatibility(
+      [
+        ...getBundleParts('openbikespec.org/bundle/shimano/grx-di2-rx825-2x12-11-34t'),
+        getPart('openbikespec.org/part/thomson/elite-27-2-330mm-0mm'),
+        getPart('openbikespec.org/part/dt-swiss/gr-1600-spline-25-700c-centerlock-hg-11'),
+        getPart('openbikespec.org/part/shimano/rt-cl800-160mm'),
+        getPart('openbikespec.org/part/panaracer/gravelking-sk-tlr-700x40c'),
+      ],
+      { frame: crux54, stockFork: cruxStockFork },
+    );
+    expect(cruxGrxDi2Build.status).toBe('compatible');
+    expect(cruxGrxDi2Build.mismatches).toEqual([]);
+    expect(cruxGrxDi2Build.warnings).toEqual([]);
+    expect(cruxGrxDi2Build.unknownParts).toBe(0);
+
+    // S-Works Crux rejects standard IS52/40 lower headset (requires Specialized IS49.5/40 lower bearing)
+    const standardIs52OnCrux = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/cane-creek/40-is42-is52-40')],
+      { frame: crux56, stockFork: cruxStockFork },
+    );
+    expect(standardIs52OnCrux.status).toBe('mismatch');
+    expect(
+      standardIs52OnCrux.mismatches.some((m) => m.comparison.key === 'headset::lower'),
+    ).toBe(true);
+
+    // S-Works Crux rejects oversized 700c (>47mm) and 650b (>53.3mm) tires, T47 BB, 31.6mm post, and Boost wheels
+    const wide700cTireOnCrux = evaluateBuildCompatibility(
+      [
+        {
+          name: 'Synthetic 700x50 Gravel Tire',
+          type: 'tire',
+          tire: { bsdMm: 622, widthMm: 50 },
+          interfaces: [{ role: 'wheel_bsd', spec: '622' }],
+        },
+      ],
+      { frame: crux56, stockFork: cruxStockFork },
+    );
+    expect(wide700cTireOnCrux.status).toBe('mismatch');
+    expect(
+      wide700cTireOnCrux.mismatches.some((m) => m.comparison.key === 'tire_clearance'),
+    ).toBe(true);
+
+    const wide650bTireOnCrux = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/maxxis/minion-dhr-ii-27-5x2-40-wt-exo-tr')],
+      { frame: crux56, stockFork: cruxStockFork },
+    );
+    expect(wide650bTireOnCrux.status).toBe('mismatch');
+    expect(
+      wide650bTireOnCrux.mismatches.some((m) => m.comparison.key === 'tire_clearance'),
+    ).toBe(true);
+
+    const t47BbOnCrux = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/sram/bb-dub-t47-a1-85-5')],
+      { frame: crux56, stockFork: cruxStockFork },
+    );
+    expect(t47BbOnCrux.status).toBe('mismatch');
+    expect(t47BbOnCrux.mismatches.some((m) => m.comparison.role === 'bottom_bracket')).toBe(true);
+
+    const post316OnCrux = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/bikeyoke/revive-3-0-31-6-160mm')],
+      { frame: crux56, stockFork: cruxStockFork },
+    );
+    expect(post316OnCrux.status).toBe('mismatch');
+    expect(post316OnCrux.mismatches.some((m) => m.comparison.role === 'seatpost')).toBe(true);
+
+    const boostWheelOnCrux = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/industry-nine/1-1-enduro-s-29-boost-6-bolt-xd')],
+      { frame: crux56, stockFork: cruxStockFork },
+    );
+    expect(boostWheelOnCrux.status).toBe('mismatch');
+    expect(boostWheelOnCrux.mismatches.some((m) => m.comparison.role === 'axle')).toBe(true);
   });
 });
