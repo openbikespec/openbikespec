@@ -2834,5 +2834,149 @@ describe('catalog consumer robustness', () => {
     expect(
       x0CrankOnDomaneT47.mismatches.some((m) => m.comparison.key === 'crank_spindle::shell_width'),
     ).toBe(true);
+
+    // Pivot Switchblade Gen 3 (SWBV6, Low & High) + stock FOX FLOAT X Factory 185x55mm trunnion shock
+    const switchbladeMdLow = getFrame('openbikespec.org/frame/pivot/switchblade/gen3/md-low');
+    const switchbladeMdHigh = getFrame('openbikespec.org/frame/pivot/switchblade/gen3/md-high');
+    const switchbladeXsLow = getFrame('openbikespec.org/frame/pivot/switchblade/gen3/xs-low');
+    const switchbladeStockShock = switchbladeMdLow.stockShockId
+      ? getPart(switchbladeMdLow.stockShockId)
+      : undefined;
+    expect(switchbladeStockShock?.id).toBe('openbikespec.org/part/fox/float-x-factory-185x55-trunnion');
+    expect(switchbladeMdLow.geometry?.headTubeAngleDeg).toBe(65.2);
+    expect(switchbladeMdHigh.geometry?.headTubeAngleDeg).toBe(65.7);
+    expect(switchbladeMdLow.geometry?.bbDropMm).toBe(29);
+    expect(switchbladeMdHigh.geometry?.bbDropMm).toBe(23);
+    expect(switchbladeMdLow.geometry?.rearTravelMm).toBe(142);
+
+    // Valid 29" all-mountain build on Pivot Switchblade Gen 3 (MD, Low) with stock 185x55 trunnion shock
+    const switchbladeValidBuild = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/rockshox/fs-lyrk-ult-d2-29-160mm-44mm'),
+        getPart('openbikespec.org/part/cane-creek/40-zs44-zs56-40'),
+        getPart('openbikespec.org/part/sram/bb-dub-pf-a1-pf92'),
+        getPart('openbikespec.org/part/bikeyoke/revive-3-0-31-6-185mm'),
+        ...getBundleParts('openbikespec.org/bundle/sram/x0-eagle-transmission-1x12-10-52t', {
+          includeOptional: false,
+        }),
+        getPart('openbikespec.org/part/sram/db-mvn-slv-a1'),
+        getPart('openbikespec.org/part/sram/rt-hs-2-a1-200mm-centerlock'),
+        getPart('openbikespec.org/part/continental/kryptotal-fr-enduro-soft-29x2-40'),
+        getPart('openbikespec.org/part/continental/kryptotal-re-enduro-soft-29x2-40'),
+      ],
+      { frame: switchbladeMdLow, stockShock: switchbladeStockShock },
+    );
+    expect(switchbladeValidBuild.status).toBe('compatible');
+    expect(switchbladeValidBuild.mismatches).toEqual([]);
+    expect(switchbladeValidBuild.warnings).toEqual([]);
+    expect(switchbladeValidBuild.unknownParts).toBe(0);
+
+    // Valid MX rear clearance on Pivot Switchblade Gen 3 (MD, High) with 27.5x2.4" rear tire
+    const switchbladeMxBuild = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/rockshox/fs-lyrk-ult-d2-29-160mm-44mm'),
+        getPart('openbikespec.org/part/continental/kryptotal-re-enduro-soft-27-5x2-40'),
+      ],
+      { frame: switchbladeMdHigh, stockShock: switchbladeStockShock },
+    );
+    expect(switchbladeMxBuild.status).toBe('compatible');
+    expect(switchbladeMxBuild.mismatches).toEqual([]);
+
+    // Warning: 160mm BikeYoke Revive 3.0 (254mm full insertion) exceeds XS 220mm max insertion depth
+    const switchbladeXsDropperWarn = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/bikeyoke/revive-3-0-31-6-160mm')],
+      { frame: switchbladeXsLow, stockShock: switchbladeStockShock },
+    );
+    expect(switchbladeXsDropperWarn.status).toBe('compatible');
+    expect(switchbladeXsDropperWarn.mismatches).toEqual([]);
+    expect(switchbladeXsDropperWarn.warnings.map((w) => w.code)).toContain('SEATPOST_FULL_INSERTION');
+
+    // Invalid: 12x157 Super Boost Switchblade rejects 12x148 Boost wheelset and rear hub
+    const boostWheelOnSwitchblade = evaluateBuildCompatibility([ex170029Xd], {
+      frame: switchbladeMdLow,
+      stockShock: switchbladeStockShock,
+    });
+    expect(boostWheelOnSwitchblade.status).toBe('mismatch');
+    expect(
+      boostWheelOnSwitchblade.mismatches.some((m) => m.comparison.key === 'axle::rear'),
+    ).toBe(true);
+
+    const boostHubOnSwitchblade = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/hope/pro-5-rear-12x148-6-bolt-32h-xd')],
+      { frame: switchbladeMdLow, stockShock: switchbladeStockShock },
+    );
+    expect(boostHubOnSwitchblade.status).toBe('mismatch');
+    expect(boostHubOnSwitchblade.mismatches.some((m) => m.comparison.key === 'axle::rear')).toBe(
+      true,
+    );
+
+    // Invalid: 185x55-trunnion frame rejects standard-eyelet 210x55 shock (and vice versa)
+    const wrongShockOnSwitchblade = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/fox/float-x-factory-210x55')],
+      { frame: switchbladeMdLow },
+    );
+    expect(wrongShockOnSwitchblade.status).toBe('mismatch');
+    expect(
+      wrongShockOnSwitchblade.mismatches.some((m) => m.comparison.role === 'rear_shock'),
+    ).toBe(true);
+
+    const trunnionShockOnYeti = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/fox/float-x-factory-185x55-trunnion')],
+      { frame: yetiSb140Lg },
+    );
+    expect(trunnionShockOnYeti.status).toBe('mismatch');
+    expect(trunnionShockOnYeti.mismatches.some((m) => m.comparison.role === 'rear_shock')).toBe(
+      true,
+    );
+
+    // Invalid: PF41-92 shell rejects BSA-73 bottom bracket; ZS44/ZS56 head tube rejects IS41/IS52 headset
+    const bsaBbOnSwitchblade = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/sram/bb-dub-bsa-a1')],
+      { frame: switchbladeMdLow, stockShock: switchbladeStockShock },
+    );
+    expect(bsaBbOnSwitchblade.status).toBe('mismatch');
+    expect(
+      bsaBbOnSwitchblade.mismatches.some((m) => m.comparison.role === 'bottom_bracket'),
+    ).toBe(true);
+
+    const isHeadsetOnSwitchblade = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/cane-creek/40-is41-is52-40')],
+      { frame: switchbladeMdLow, stockShock: switchbladeStockShock },
+    );
+    expect(isHeadsetOnSwitchblade.status).toBe('mismatch');
+    expect(isHeadsetOnSwitchblade.mismatches.some((m) => m.comparison.role === 'headset')).toBe(
+      true,
+    );
+
+    // Invalid: 29x2.5" (63.5mm) rear clearance rejects 29x2.6" (66mm) tire; 1x 36T limit rejects FD and 40T crank
+    const wide29TireOnSwitchblade = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/maxxis/rekon-29x2-60-dual-exo-tr')],
+      { frame: switchbladeMdLow, stockShock: switchbladeStockShock },
+    );
+    expect(wide29TireOnSwitchblade.status).toBe('mismatch');
+    expect(
+      wide29TireOnSwitchblade.mismatches.some(
+        (m) => m.comparison.key === 'tire_clearance',
+      ),
+    ).toBe(true);
+
+    const fdAnd40tOnSwitchblade = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/shimano/fd-rx820'),
+        getPart('openbikespec.org/part/sram/fc-apx-1w-d1-40t-170mm'),
+      ],
+      { frame: switchbladeMdLow, stockShock: switchbladeStockShock },
+    );
+    expect(fdAnd40tOnSwitchblade.status).toBe('mismatch');
+    expect(
+      fdAnd40tOnSwitchblade.mismatches.some(
+        (m) => m.comparison.key === 'drivetrain::front_derailleur',
+      ),
+    ).toBe(true);
+    expect(
+      fdAnd40tOnSwitchblade.mismatches.some(
+        (m) => m.comparison.key === 'drivetrain::frame_chainring_clearance',
+      ),
+    ).toBe(true);
   });
 });
