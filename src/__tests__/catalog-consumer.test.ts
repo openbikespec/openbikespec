@@ -3656,5 +3656,81 @@ describe('catalog consumer robustness', () => {
     expect(
       ckT4730iOnSyntheticT4773.mismatches.some((m) => m.comparison.role === 'bottom_bracket'),
     ).toBe(true);
+
+    // RockShox SIDLuxe Ultimate 3P (190x45) and Vivid Ultimate D1 (230x60, 230x65, 205x60-trunnion)
+    const sidluxe190x45 = getPart('openbikespec.org/part/rockshox/rs-sidl-ult3-a2-190x45');
+    const vivid230x60 = getPart('openbikespec.org/part/rockshox/rs-vivd-ult-d1-230x60');
+    const vivid230x65 = getPart('openbikespec.org/part/rockshox/rs-vivd-ult-d1-230x65');
+    const vivid205x60Trunnion = getPart(
+      'openbikespec.org/part/rockshox/rs-vivd-ult-d1-205x60-trunnion',
+    );
+    expect(sidluxe190x45.weightGrams).toBe(247);
+    expect(vivid230x60.weightGrams).toBeNull();
+    expect(vivid230x65.weightGrams).toBeNull();
+    expect(vivid205x60Trunnion.weightGrams).toBeNull();
+
+    // Valid: SIDLuxe Ultimate 3P 190x45 on Transition Spur V2 and Santa Cruz Tallboy CC v5
+    const sidluxeOnSpur = evaluateBuildCompatibility(
+      [
+        sidluxe190x45,
+        getPart('openbikespec.org/part/rockshox/fs-sid-ult3-d1-29-120mm-44mm'),
+        getPart('openbikespec.org/part/cane-creek/40-is42-is52-40'),
+      ],
+      { frame: spurLgLow },
+    );
+    expect(sidluxeOnSpur.status).toBe('compatible');
+    expect(sidluxeOnSpur.mismatches).toEqual([]);
+    expect(sidluxeOnSpur.warnings).toEqual([]);
+    expect(sidluxeOnSpur.unknownParts).toBe(0);
+
+    const sidluxeOnTallboy = evaluateBuildCompatibility([sidluxe190x45], { frame: tallboy });
+    expect(sidluxeOnTallboy.status).toBe('compatible');
+    expect(sidluxeOnTallboy.mismatches).toEqual([]);
+    expect(sidluxeOnTallboy.warnings).toEqual([]);
+    expect(sidluxeOnTallboy.unknownParts).toBe(0);
+
+    // Valid & trunnion-guard checks for Vivid Ultimate D1 against enduro shock specs
+    for (const [shock, expectedSpec] of [
+      [vivid230x60, '230x60'],
+      [vivid230x65, '230x65'],
+      [vivid205x60Trunnion, '205x60-trunnion'],
+    ] as const) {
+      const matched = evaluateBundleCompatibility([shock], [
+        { role: 'rear_shock', spec: expectedSpec },
+      ]);
+      expect(matched.status).toBe('compatible');
+      expect(matched.mismatches).toEqual([]);
+      expect(matched.warnings).toEqual([]);
+    }
+
+    const vividTrunnionOnStandardEyelet = evaluateBundleCompatibility([vivid205x60Trunnion], [
+      { role: 'rear_shock', spec: '205x60' },
+    ]);
+    expect(vividTrunnionOnStandardEyelet.status).toBe('mismatch');
+    expect(
+      vividTrunnionOnStandardEyelet.mismatches.some((m) => m.comparison.role === 'rear_shock'),
+    ).toBe(true);
+
+    // Invalid: Vivid sizes rejected on 190x45 (Spur V2), 210x55 (SB140), and 185x55-trunnion (Switchblade)
+    for (const shock of [vivid230x60, vivid230x65, vivid205x60Trunnion]) {
+      for (const frame of [spurLgLow, sb140Md, switchbladeMdLow]) {
+        const res = evaluateBuildCompatibility([shock], { frame });
+        expect(res.status).toBe('mismatch');
+        expect(res.mismatches.some((m) => m.comparison.role === 'rear_shock')).toBe(true);
+      }
+    }
+
+    // Invalid: SIDLuxe 190x45 rejected on 210x55 (SB140) and 185x55-trunnion (Switchblade)
+    for (const frame of [sb140Md, switchbladeMdLow]) {
+      const res = evaluateBuildCompatibility([sidluxe190x45], { frame });
+      expect(res.status).toBe('mismatch');
+      expect(res.mismatches.some((m) => m.comparison.role === 'rear_shock')).toBe(true);
+    }
+
+    // Hardtail frame without rear_shock interface evaluates shock as unknown rather than compatible
+    const sidluxeOnHardtail = evaluateBuildCompatibility([sidluxe190x45], { frame: hummingbirdM });
+    expect(sidluxeOnHardtail.status).toBe('unknown');
+    expect(sidluxeOnHardtail.unknownParts).toBe(1);
+    expect(sidluxeOnHardtail.mismatches).toEqual([]);
   });
 });
