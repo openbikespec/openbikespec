@@ -3097,5 +3097,188 @@ describe('catalog consumer robustness', () => {
     );
     expect(roundStemOnTcr.mismatches).toEqual([]);
     expect(roundStemOnTcr.warnings.map((w) => w.code)).toContain('UNCHECKED_FRONT_WITHOUT_FORK');
+
+    // microSHIFT Sword 1x10 mechanical gravel groupset + bundle (reusing ADVENT X CS-G104 11-48T)
+    const swordLevers = getPart('openbikespec.org/part/microshift/sb-g7000-b');
+    const swordRd = getPart('openbikespec.org/part/microshift/rd-g7005m');
+    const swordCrank = getPart('openbikespec.org/part/microshift/fc-g7000-40t-170mm');
+    const swordCassette = getPart('openbikespec.org/part/microshift/cs-g104-11-48t');
+    const swordBundleParts = getBundleParts('openbikespec.org/bundle/microshift/sword-1x10-11-48t');
+    expect(swordLevers.weightGrams).toBe(466);
+    expect(swordRd.weightGrams).toBe(305);
+    expect(swordRd.rearDerailleur).toEqual({
+      speeds: 10,
+      maxCogTeeth: 48,
+      minLowCogTeeth: 42,
+      minCogTeeth: 11,
+      totalCapacityTeeth: 37,
+    });
+    expect(swordCrank.weightGrams).toBe(795);
+    expect(swordCrank.crankset).toEqual({
+      armLengthMm: 170,
+      chainrings: [40],
+      chainlineMm: 50,
+    });
+    expect(swordBundleParts.map((p) => p.id)).toEqual([
+      'openbikespec.org/part/microshift/sb-g7000-b',
+      'openbikespec.org/part/microshift/rd-g7005m',
+      'openbikespec.org/part/microshift/fc-g7000-40t-170mm',
+      'openbikespec.org/part/microshift/cs-g104-11-48t',
+    ]);
+
+    const swordBundleCompat = evaluateBundleCompatibility(swordBundleParts, undefined);
+    expect(swordBundleCompat.status).toBe('compatible');
+    expect(swordBundleCompat.checkedParts).toBe(4);
+    expect(swordBundleCompat.unknownParts).toBe(0);
+    expect(swordBundleCompat.mismatches).toEqual([]);
+    expect(swordBundleCompat.warnings).toEqual([]);
+
+    // Valid BSA-68 gravel build with Sword 1x10 bundle, Shimano SM-BBR60 24mm road BB, Ritchey drop bar,
+    // and Zipp 303 S HG-11 wheelset (emits expected 1.85mm freehub spacer warning for HG cassette)
+    const swordOnStigmata = evaluateBuildCompatibility(
+      [
+        ...swordBundleParts,
+        getPart('openbikespec.org/part/shimano/sm-bbr60-bsa'),
+        getPart('openbikespec.org/part/ritchey/wcs-venturemax-31-8mm-420mm'),
+        getPart('openbikespec.org/part/zipp/303-s-700c-centerlock-hg-11'),
+      ],
+      {
+        frame: stigmataM,
+        stockFork: stigmataM.stockForkId ? getPart(stigmataM.stockForkId) : undefined,
+      },
+    );
+    expect(swordOnStigmata.status).toBe('compatible');
+    expect(swordOnStigmata.mismatches).toEqual([]);
+    expect(swordOnStigmata.unknownParts).toBe(0);
+    expect(swordOnStigmata.warnings.map((w) => w.code)).toEqual(['FREEHUB_SPACER_REQUIRED']);
+
+    // Valid PF41-86.5 gravel build with Sword 1x10 bundle and Shimano SM-BB72-41B 24mm road BB
+    const swordOnGrizl = evaluateBuildCompatibility(
+      [
+        ...swordBundleParts,
+        getPart('openbikespec.org/part/shimano/sm-bb72-41b'),
+        getPart('openbikespec.org/part/ritchey/wcs-venturemax-31-8mm-420mm'),
+      ],
+      {
+        frame: grizlM,
+        stockFork: grizlM.stockForkId ? getPart(grizlM.stockForkId) : undefined,
+      },
+    );
+    expect(swordOnGrizl.status).toBe('compatible');
+    expect(swordOnGrizl.mismatches).toEqual([]);
+    expect(swordOnGrizl.warnings).toEqual([]);
+    expect(swordOnGrizl.unknownParts).toBe(0);
+
+    // Valid microSHIFT Sword <-> ADVENT X 10-speed pull-ratio cross-compatibility in both directions
+    const swordLeversWithAdventXRd = evaluateBundleCompatibility(
+      [swordLevers, getPart('openbikespec.org/part/microshift/rd-m6205am'), swordCassette],
+      undefined,
+    );
+    expect(swordLeversWithAdventXRd.status).toBe('compatible');
+    expect(swordLeversWithAdventXRd.mismatches).toEqual([]);
+
+    const adventXShifterWithSwordRd = evaluateBundleCompatibility(
+      [getPart('openbikespec.org/part/microshift/sl-m9605-r'), swordRd, swordCassette],
+      undefined,
+    );
+    expect(adventXShifterWithSwordRd.status).toBe('compatible');
+    expect(adventXShifterWithSwordRd.mismatches).toEqual([]);
+
+    // Invalid: Sword 24mm road crankset rejects MTB HTII BB, DUB BB, and BSA-73 MTB frame shell
+    const swordCrankOnMtbBb = evaluateBundleCompatibility(
+      [swordCrank, getPart('openbikespec.org/part/shimano/bb-mt801')],
+      undefined,
+    );
+    expect(swordCrankOnMtbBb.status).toBe('mismatch');
+    expect(swordCrankOnMtbBb.mismatches.some((m) => m.comparison.role === 'crank_spindle')).toBe(
+      true,
+    );
+
+    const swordCrankOnDubBb = evaluateBundleCompatibility(
+      [swordCrank, getPart('openbikespec.org/part/sram/bb-dub-bsa-a1')],
+      undefined,
+    );
+    expect(swordCrankOnDubBb.status).toBe('mismatch');
+    expect(swordCrankOnDubBb.mismatches.some((m) => m.comparison.role === 'crank_spindle')).toBe(
+      true,
+    );
+
+    const swordCrankOnBsa73Frame = evaluateBuildCompatibility([swordCrank], {
+      frame: yetiSb140Lg,
+    });
+    expect(swordCrankOnBsa73Frame.status).toBe('mismatch');
+    expect(
+      swordCrankOnBsa73Frame.mismatches.some(
+        (m) => m.comparison.key === 'crank_spindle::shell_width',
+      ),
+    ).toBe(true);
+
+    // Invalid: Sword short-pull drop-bar levers reject hydraulic caliper, 22.2mm flat bar, and Shimano RD
+    const swordLeverMismatches = evaluateBundleCompatibility(
+      [
+        swordLevers,
+        getPart('openbikespec.org/part/shimano/br-rx820-f'),
+        getPart('openbikespec.org/part/pnw/loam-carbon-handlebar-35mm-38mm'),
+        getPart('openbikespec.org/part/shimano/rd-rx822-gs'),
+      ],
+      undefined,
+    );
+    expect(swordLeverMismatches.status).toBe('mismatch');
+    expect(
+      swordLeverMismatches.mismatches.some((m) => m.comparison.role === 'brake_actuation'),
+    ).toBe(true);
+    expect(
+      swordLeverMismatches.mismatches.some((m) => m.comparison.role === 'control_clamp'),
+    ).toBe(true);
+    expect(
+      swordLeverMismatches.mismatches.some((m) => m.comparison.key === 'shift_actuation::rear'),
+    ).toBe(true);
+
+    // Invalid: Sword 10-speed RD rejects 12-speed HG+ chain and 2x wrap overload (54T > 37T)
+    const swordRdChainMismatch = evaluateBundleCompatibility(
+      [swordRd, getPart('openbikespec.org/part/shimano/cn-m8100')],
+      undefined,
+    );
+    expect(swordRdChainMismatch.status).toBe('mismatch');
+    expect(swordRdChainMismatch.mismatches.some((m) => m.comparison.role === 'chain_profile')).toBe(
+      true,
+    );
+
+    const swordRdWrapOverload = evaluateBundleCompatibility(
+      [
+        swordRd,
+        swordCassette,
+        {
+          name: 'Hypothetical 10s 46-30T 2x Crankset',
+          type: 'crankset',
+          crankset: { armLengthMm: 170, chainrings: [46, 30], chainlineMm: 47 },
+          interfaces: [{ role: 'chain_profile', spec: 'standard_10' }],
+        },
+      ],
+      undefined,
+    );
+    expect(swordRdWrapOverload.status).toBe('mismatch');
+    expect(
+      swordRdWrapOverload.mismatches.some((m) => m.comparison.key === 'drivetrain::wrap_capacity'),
+    ).toBe(true);
+
+    // Documented Layer 3 blind spot: RD-G7005M minLowCogTeeth (42T) is not yet enforced against smaller cassettes
+    const swordRdSmallLowCog = evaluateBundleCompatibility(
+      [
+        swordRd,
+        {
+          name: 'Hypothetical 10s 11-36T Cassette',
+          type: 'cassette',
+          cassette: { speeds: 10, minTeeth: 11, maxTeeth: 36 },
+          interfaces: [
+            { role: 'freehub', spec: 'HG' },
+            { role: 'chain_profile', spec: 'standard_10' },
+          ],
+        },
+      ],
+      undefined,
+    );
+    expect(swordRdSmallLowCog.status).toBe('compatible');
+    expect(swordRdSmallLowCog.mismatches).toEqual([]);
   });
 });
