@@ -778,6 +778,10 @@ describe('catalog consumer robustness', () => {
       'openbikespec.org/part/continental/kryptotal-fr-enduro-soft-29x2-40',
       'openbikespec.org/part/continental/kryptotal-re-enduro-soft-29x2-40',
       'openbikespec.org/part/continental/xynotal-enduro-soft-29x2-40',
+      'openbikespec.org/part/schwalbe/magic-mary-trail-pro-29x2-40',
+      'openbikespec.org/part/schwalbe/magic-mary-radial-trail-pro-29x2-50',
+      'openbikespec.org/part/schwalbe/albert-radial-trail-pro-29x2-50',
+      'openbikespec.org/part/schwalbe/nobby-nic-trail-pro-29x2-40',
     ]) {
       expect(fitting700cTubelessIds).not.toContain(excludedId);
     }
@@ -2232,6 +2236,10 @@ describe('catalog consumer robustness', () => {
       'openbikespec.org/part/continental/kryptotal-fr-enduro-soft-29x2-40',
       'openbikespec.org/part/continental/kryptotal-re-enduro-soft-29x2-40',
       'openbikespec.org/part/continental/xynotal-enduro-soft-29x2-40',
+      'openbikespec.org/part/schwalbe/magic-mary-trail-pro-29x2-40',
+      'openbikespec.org/part/schwalbe/magic-mary-radial-trail-pro-29x2-50',
+      'openbikespec.org/part/schwalbe/albert-radial-trail-pro-29x2-50',
+      'openbikespec.org/part/schwalbe/nobby-nic-trail-pro-29x2-40',
     ]) {
       const contiOnCrux = evaluateBuildCompatibility([getPart(conti29Id)], {
         frame: crux56,
@@ -3280,5 +3288,164 @@ describe('catalog consumer robustness', () => {
     );
     expect(swordRdSmallLowCog.status).toBe('compatible');
     expect(swordRdSmallLowCog.mismatches).toEqual([]);
+
+    // Schwalbe Trail Pro gravity/trail MTB tires (diagonal & radial): Magic Mary 29x2.40,
+    // Magic Mary Radial 29x2.50, Albert Radial 29x2.50 & 27.5x2.50, and Nobby Nic 29x2.40
+    const magicMaryDiag = getPart('openbikespec.org/part/schwalbe/magic-mary-trail-pro-29x2-40');
+    const magicMaryRadial = getPart(
+      'openbikespec.org/part/schwalbe/magic-mary-radial-trail-pro-29x2-50',
+    );
+    const albertRadial29 = getPart(
+      'openbikespec.org/part/schwalbe/albert-radial-trail-pro-29x2-50',
+    );
+    const albertRadial275 = getPart(
+      'openbikespec.org/part/schwalbe/albert-radial-trail-pro-27-5x2-50',
+    );
+    const nobbyNicTrailPro = getPart('openbikespec.org/part/schwalbe/nobby-nic-trail-pro-29x2-40');
+
+    expect(magicMaryDiag.weightGrams).toBe(1155);
+    expect(magicMaryDiag.tire).toEqual({
+      bsdMm: 622,
+      widthMm: 62,
+      tubelessReady: true,
+      hooklessCompatible: true,
+    });
+    expect(magicMaryRadial.weightGrams).toBe(1190);
+    expect(magicMaryRadial.tire).toEqual({
+      bsdMm: 622,
+      widthMm: 63,
+      tubelessReady: true,
+      hooklessCompatible: true,
+    });
+    expect(albertRadial29.weightGrams).toBe(1170);
+    expect(albertRadial29.tire).toEqual({
+      bsdMm: 622,
+      widthMm: 63,
+      tubelessReady: true,
+      hooklessCompatible: true,
+    });
+    expect(albertRadial275.weightGrams).toBe(1100);
+    expect(albertRadial275.tire).toEqual({
+      bsdMm: 584,
+      widthMm: 63,
+      tubelessReady: true,
+      hooklessCompatible: true,
+    });
+    expect(nobbyNicTrailPro.weightGrams).toBe(955);
+    expect(nobbyNicTrailPro.tire).toEqual({
+      bsdMm: 622,
+      widthMm: 62,
+      tubelessReady: true,
+      hooklessCompatible: true,
+    });
+
+    // Valid 29er hookless radial enduro/trail build on Yeti SB140 29
+    const schwalbeRadialSb140Build = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/rockshox/fs-lyrk-ult-d2-29-160mm-44mm'),
+        getPart('openbikespec.org/part/berd/hawk30-talon-29-boost-xd'),
+        magicMaryRadial,
+        albertRadial29,
+      ],
+      { frame: sb140Md, stockShock: sb140StockShock },
+    );
+    expect(schwalbeRadialSb140Build.status).toBe('compatible');
+    expect(schwalbeRadialSb140Build.mismatches).toEqual([]);
+    expect(schwalbeRadialSb140Build.warnings).toEqual([]);
+    expect(schwalbeRadialSb140Build.unknownParts).toBe(0);
+
+    // Valid 29er hooked diagonal trail build on Yeti SB140 29 with DT Swiss EX 1700 Classic 30
+    const schwalbeDiagSb140Build = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/rockshox/fs-lyrk-ult-d2-29-160mm-44mm'),
+        ex170029Xd,
+        magicMaryDiag,
+        nobbyNicTrailPro,
+      ],
+      { frame: sb140Md, stockShock: sb140StockShock },
+    );
+    expect(schwalbeDiagSb140Build.status).toBe('compatible');
+    expect(schwalbeDiagSb140Build.mismatches).toEqual([]);
+    expect(schwalbeDiagSb140Build.warnings).toEqual([]);
+    expect(schwalbeDiagSb140Build.unknownParts).toBe(0);
+
+    // Valid 27.5" build on Santa Cruz 5010 CC v4 with Albert Radial 27.5x2.50"
+    const schwalbe5010Build = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/rockshox/fs-lyrk-ult-d2-27-5-150mm-37mm'),
+        getPart('openbikespec.org/part/dt-swiss/ex-1700-classic-30-27-5-boost-centerlock-xd'),
+        albertRadial275,
+      ],
+      { frame: sc5010, stockShock: sc5010Shock },
+    );
+    expect(schwalbe5010Build.status).toBe('compatible');
+    expect(schwalbe5010Build.mismatches).toEqual([]);
+    expect(schwalbe5010Build.warnings).toEqual([]);
+    expect(schwalbe5010Build.unknownParts).toBe(0);
+
+    // Invalid: 62mm and 63mm 29er Schwalbe MTB tires fail S-Works Crux (47mm), Zipp 303 XPLR S
+    // hookless gravel wheelset (61mm max tire width), and 27.5" EX 1700 wheelset BSD (584mm)
+    for (const schwalbe29Tire of [
+      magicMaryDiag,
+      magicMaryRadial,
+      albertRadial29,
+      nobbyNicTrailPro,
+    ]) {
+      const tireOnCrux = evaluateBuildCompatibility([schwalbe29Tire], {
+        frame: crux56,
+        stockFork: cruxStockFork,
+      });
+      expect(tireOnCrux.status).toBe('mismatch');
+      expect(tireOnCrux.mismatches.some((m) => m.comparison.key === 'tire_clearance')).toBe(true);
+
+      const tireOn303Xplr = evaluateBundleCompatibility(
+        [getPart('openbikespec.org/part/zipp/303-xplr-s-700c-centerlock-xdr'), schwalbe29Tire],
+        undefined,
+      );
+      expect(tireOn303Xplr.status).toBe('mismatch');
+      expect(
+        tireOn303Xplr.mismatches.some((m) => m.comparison.key === 'wheel_bsd::tire_width'),
+      ).toBe(true);
+
+      const tire29On275Wheel = evaluateBundleCompatibility(
+        [
+          getPart('openbikespec.org/part/dt-swiss/ex-1700-classic-30-27-5-boost-centerlock-xd'),
+          schwalbe29Tire,
+        ],
+        undefined,
+      );
+      expect(tire29On275Wheel.status).toBe('mismatch');
+      expect(tire29On275Wheel.mismatches.some((m) => m.comparison.role === 'wheel_bsd')).toBe(true);
+    }
+
+    // Invalid / warning: 63mm Magic Mary Radial exceeds 60mm SID SL XC fork clearance (warns
+    // unpositioned against 76.2mm Hayduke rear; hard-mismatches when positioned front)
+    const radialOnSidUnpositioned = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/rockshox/fs-sids-ult3-d1-29-110mm-44mm'),
+        magicMaryRadial,
+      ],
+      { frame: getFrame('openbikespec.org/frame/esker/hayduke-lvs-ti/2026/lg') },
+    );
+    expect(radialOnSidUnpositioned.status).toBe('compatible');
+    expect(radialOnSidUnpositioned.warnings.map((w) => w.code)).toEqual([
+      'TIRE_POSITION_CLEARANCE',
+    ]);
+
+    // Invalid / warning: 27.5" Albert Radial (584mm) fails 29" wheelset BSD and warns on 29"-only SB140
+    const albert275On29Wheel = evaluateBundleCompatibility(
+      [getPart('openbikespec.org/part/berd/hawk30-talon-29-boost-xd'), albertRadial275],
+      undefined,
+    );
+    expect(albert275On29Wheel.status).toBe('mismatch');
+    expect(albert275On29Wheel.mismatches.some((m) => m.comparison.role === 'wheel_bsd')).toBe(true);
+
+    const albert275OnSb140 = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/rockshox/fs-lyrk-ult-d2-29-160mm-44mm'), albertRadial275],
+      { frame: sb140Md, stockShock: sb140StockShock },
+    );
+    expect(albert275OnSb140.status).toBe('compatible');
+    expect(albert275OnSb140.mismatches).toEqual([]);
+    expect(albert275OnSb140.warnings.map((w) => w.code)).toEqual(['UNDECLARED_WHEEL_SIZE']);
   });
 });
