@@ -2035,5 +2035,139 @@ describe('catalog consumer robustness', () => {
     );
     expect(pro5FrontOnGravelFork.status).toBe('mismatch');
     expect(pro5FrontOnGravelFork.mismatches.some((m) => m.comparison.role === 'axle')).toBe(true);
+
+    // SON thru-axle dynamo front hubs: SON 28 15 110 Boost on Salsa Cutthroat C stock fork,
+    // plus SONdelux 12 and SON 28 12 (12x100 Center Lock) on gravel forks
+    const sonCutthroat6BoltBuild = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/son/son-28-15-110-6-bolt-32h'),
+        getPart('openbikespec.org/part/hope/pro-5-rear-12x148-6-bolt-32h-xd'),
+        getPart('openbikespec.org/part/sram/rt-cln-a2-160mm-6-bolt'),
+      ],
+      { frame: cutthroat56, stockFork: cutthroatFork },
+    );
+    expect(sonCutthroat6BoltBuild.status).toBe('compatible');
+    expect(sonCutthroat6BoltBuild.mismatches).toEqual([]);
+    expect(sonCutthroat6BoltBuild.warnings).toEqual([]);
+    expect(sonCutthroat6BoltBuild.unknownParts).toBe(0);
+
+    const sonCutthroatCenterLockBuild = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/son/son-28-15-110-centerlock-32h'),
+        getPart('openbikespec.org/part/shimano/rt-cl800-160mm'),
+      ],
+      { frame: cutthroat56, stockFork: cutthroatFork },
+    );
+    expect(sonCutthroatCenterLockBuild.status).toBe('compatible');
+    expect(sonCutthroatCenterLockBuild.mismatches).toEqual([]);
+    expect(sonCutthroatCenterLockBuild.warnings).toEqual([]);
+    expect(sonCutthroatCenterLockBuild.unknownParts).toBe(0);
+
+    const sonDeluxCruxBuild = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/son/sondelux-12-12x100-centerlock-32h'),
+        getPart('openbikespec.org/part/shimano/rt-cl800-160mm'),
+      ],
+      { frame: crux56, stockFork: cruxStockFork },
+    );
+    expect(sonDeluxCruxBuild.status).toBe('compatible');
+    expect(sonDeluxCruxBuild.mismatches).toEqual([]);
+    expect(sonDeluxCruxBuild.warnings).toEqual([]);
+    expect(sonDeluxCruxBuild.unknownParts).toBe(0);
+
+    const son28StigmataBuild = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/son/son-28-12-12x100-centerlock-32h'),
+        getPart('openbikespec.org/part/shimano/rt-cl800-160mm'),
+      ],
+      { frame: stigmataM, stockFork: stigmataFork },
+    );
+    expect(son28StigmataBuild.status).toBe('compatible');
+    expect(son28StigmataBuild.mismatches).toEqual([]);
+    expect(son28StigmataBuild.warnings).toEqual([]);
+    expect(son28StigmataBuild.unknownParts).toBe(0);
+
+    // 32H SON dynamo hub pairs with 32H rim and rejects 28H rim
+    const son32hRimMatch = evaluateBundleCompatibility(
+      [
+        getPart('openbikespec.org/part/son/son-28-15-110-6-bolt-32h'),
+        getPart('openbikespec.org/part/race-face/ar-offset-30-27-5-32h'),
+      ],
+      undefined,
+    );
+    expect(son32hRimMatch.status).toBe('compatible');
+    expect(son32hRimMatch.mismatches).toEqual([]);
+
+    const synthetic28hRim: CompatibilityPart = {
+      name: 'Synthetic 28H 700c Rim',
+      type: 'rim',
+      interfaces: [
+        { role: 'wheel_bsd', spec: '622' },
+        { role: 'spoke_holes', spec: '28' },
+      ],
+    };
+    const son32hOn28hRim = evaluateBundleCompatibility(
+      [getPart('openbikespec.org/part/son/sondelux-12-12x100-centerlock-32h'), synthetic28hRim],
+      undefined,
+    );
+    expect(son32hOn28hRim.status).toBe('mismatch');
+    expect(son32hOn28hRim.mismatches.some((m) => m.comparison.role === 'spoke_holes')).toBe(true);
+
+    // SON 12x100 hubs reject 15x110 Boost forks; SON 28 15 110 Boost hubs reject 12x100 gravel forks
+    for (const nonBoostSonId of [
+      'openbikespec.org/part/son/sondelux-12-12x100-centerlock-32h',
+      'openbikespec.org/part/son/son-28-12-12x100-centerlock-32h',
+    ]) {
+      const son12OnBoostFork = evaluateBuildCompatibility([getPart(nonBoostSonId)], {
+        frame: cutthroat56,
+        stockFork: cutthroatFork,
+      });
+      expect(son12OnBoostFork.status).toBe('mismatch');
+      expect(son12OnBoostFork.mismatches.some((m) => m.comparison.key === 'axle::front')).toBe(
+        true,
+      );
+    }
+
+    for (const boostSonId of [
+      'openbikespec.org/part/son/son-28-15-110-6-bolt-32h',
+      'openbikespec.org/part/son/son-28-15-110-centerlock-32h',
+    ]) {
+      const sonBoostOnGravelFork = evaluateBuildCompatibility([getPart(boostSonId)], {
+        frame: crux56,
+        stockFork: cruxStockFork,
+      });
+      expect(sonBoostOnGravelFork.status).toBe('mismatch');
+      expect(sonBoostOnGravelFork.mismatches.some((m) => m.comparison.key === 'axle::front')).toBe(
+        true,
+      );
+    }
+
+    // SON rotor-mount checks: 6-bolt hub rejects Center Lock rotor; Center Lock hubs reject 6-bolt rotor
+    const son6BoltWithClRotor = evaluateBundleCompatibility(
+      [
+        getPart('openbikespec.org/part/son/son-28-15-110-6-bolt-32h'),
+        getPart('openbikespec.org/part/shimano/rt-cl800-180mm'),
+      ],
+      undefined,
+    );
+    expect(son6BoltWithClRotor.status).toBe('mismatch');
+    expect(son6BoltWithClRotor.mismatches.some((m) => m.comparison.role === 'rotor_mount')).toBe(
+      true,
+    );
+
+    for (const clSonId of [
+      'openbikespec.org/part/son/sondelux-12-12x100-centerlock-32h',
+      'openbikespec.org/part/son/son-28-12-12x100-centerlock-32h',
+      'openbikespec.org/part/son/son-28-15-110-centerlock-32h',
+    ]) {
+      const sonClWith6BoltRotor = evaluateBundleCompatibility(
+        [getPart(clSonId), getPart('openbikespec.org/part/sram/rt-cln-a2-160mm-6-bolt')],
+        undefined,
+      );
+      expect(sonClWith6BoltRotor.status).toBe('mismatch');
+      expect(sonClWith6BoltRotor.mismatches.some((m) => m.comparison.role === 'rotor_mount')).toBe(
+        true,
+      );
+    }
   });
 });
