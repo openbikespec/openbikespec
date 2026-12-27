@@ -781,6 +781,10 @@ describe('catalog consumer robustness', () => {
       'openbikespec.org/part/maxxis/assegai-29x2-50-wt-3c-maxxterra-exo-plus-tr',
       'openbikespec.org/part/maxxis/dissector-29x2-40-wt-3c-maxxterra-exo-tr',
       'openbikespec.org/part/maxxis/rekon-29x2-60-dual-exo-tr',
+      'openbikespec.org/part/maxxis/forekaster-29x2-40-maxxterra-exo-tr',
+      'openbikespec.org/part/maxxis/aspen-29x2-40-maxxspeed-120tpi-exo-tr',
+      'openbikespec.org/part/maxxis/shorty-29x2-40-3c-maxxgrip-dd-tr',
+      'openbikespec.org/part/maxxis/shorty-29x2-40-3c-maxxterra-exo-tr',
       'openbikespec.org/part/vittoria/mezcal-xc-trail-29x2-35',
       'openbikespec.org/part/continental/kryptotal-fr-enduro-soft-29x2-40',
       'openbikespec.org/part/continental/kryptotal-re-enduro-soft-29x2-40',
@@ -4440,5 +4444,104 @@ describe('catalog consumer robustness', () => {
       undefined,
     );
     expect(rx822SgsWith1045.status).toBe('compatible');
+  });
+
+  it('validates Maxxis Forekaster, Aspen, and Shorty 29x2.40 MTB tires across XC, trail, and wet-enduro builds', () => {
+    const forekaster = getPart('openbikespec.org/part/maxxis/forekaster-29x2-40-maxxterra-exo-tr');
+    const aspen = getPart('openbikespec.org/part/maxxis/aspen-29x2-40-maxxspeed-120tpi-exo-tr');
+    const shortyDd = getPart('openbikespec.org/part/maxxis/shorty-29x2-40-3c-maxxgrip-dd-tr');
+    const shortyExo = getPart('openbikespec.org/part/maxxis/shorty-29x2-40-3c-maxxterra-exo-tr');
+
+    const spurLgLow = getFrame('openbikespec.org/frame/transition/spur/v2/lg-low');
+    const spurShock = spurLgLow.stockShockId ? getPart(spurLgLow.stockShockId) : undefined;
+    const ripmoLg = getFrame('openbikespec.org/frame/ibis/ripmo/v3/lg');
+    const ripmoShock = ripmoLg.stockShockId ? getPart(ripmoLg.stockShockId) : undefined;
+    const crux56 = getFrame('openbikespec.org/frame/specialized/s-works-crux/2026/56');
+    const cruxFork = crux56.stockForkId ? getPart(crux56.stockForkId) : undefined;
+
+    // Valid: Downcountry/XC Transition Spur V2 (61mm rear clearance) + SID Ultimate 120mm + hookless 30mm XMC 1500 + Forekaster + Aspen
+    const spurXcBuild = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/rockshox/fs-sid-ult3-d1-29-120mm-44mm'),
+        getPart('openbikespec.org/part/dt-swiss/xmc-1500-spline-30-29-boost-centerlock-xd'),
+        forekaster,
+        aspen,
+      ],
+      { frame: spurLgLow, stockShock: spurShock },
+    );
+    expect(spurXcBuild.status).toBe('compatible');
+    expect(spurXcBuild.mismatches).toEqual([]);
+    expect(spurXcBuild.warnings).toEqual([]);
+    expect(spurXcBuild.unknownParts).toBe(0);
+
+    // Valid: Wet all-mountain/enduro Ibis Ripmo V3 (63.5mm rear clearance) + Lyrik Ultimate 160mm + hooked 30mm EX 1700 + Shorty DD & EXO
+    const ripmoWetBuild = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/rockshox/fs-lyrk-ult-d2-29-160mm-44mm'),
+        getPart('openbikespec.org/part/dt-swiss/ex-1700-classic-30-29-boost-centerlock-xd'),
+        shortyDd,
+        shortyExo,
+      ],
+      { frame: ripmoLg, stockShock: ripmoShock },
+    );
+    expect(ripmoWetBuild.status).toBe('compatible');
+    expect(ripmoWetBuild.mismatches).toEqual([]);
+    expect(ripmoWetBuild.warnings).toEqual([]);
+    expect(ripmoWetBuild.unknownParts).toBe(0);
+
+    // Warning: Aspen Wide Trail XC (25-30mm recommended rim width) emits TIRE_RIM_WIDTH_RECOMMENDATION on 30.5mm I9 Enduro S
+    const aspenOnWideRim = evaluateBundleCompatibility(
+      [getPart('openbikespec.org/part/industry-nine/1-1-enduro-s-29-boost-6-bolt-xd'), aspen],
+      undefined,
+    );
+    expect(aspenOnWideRim.status).toBe('compatible');
+    expect(aspenOnWideRim.mismatches).toEqual([]);
+    expect(aspenOnWideRim.warnings.map((w) => w.code)).toEqual(['TIRE_RIM_WIDTH_RECOMMENDATION']);
+
+    // Warning: Forekaster & Shorty (30-35mm recommended rim width) emit TIRE_RIM_WIDTH_RECOMMENDATION on 26mm DT Swiss G 1800
+    const forekasterOn26mm = evaluateBundleCompatibility(
+      [getPart('openbikespec.org/part/dt-swiss/g-1800-spline-20-700c-centerlock-xdr'), forekaster],
+      undefined,
+    );
+    expect(forekasterOn26mm.status).toBe('compatible');
+    expect(forekasterOn26mm.mismatches).toEqual([]);
+    expect(forekasterOn26mm.warnings.map((w) => w.code)).toEqual(['TIRE_RIM_WIDTH_RECOMMENDATION']);
+
+    // Valid: Aspen (25-30mm recommended rim width) fits cleanly on 26mm DT Swiss G 1800 (35-71mm tire range) with zero warnings
+    const aspenOn26mm = evaluateBundleCompatibility(
+      [getPart('openbikespec.org/part/dt-swiss/g-1800-spline-20-700c-centerlock-xdr'), aspen],
+      undefined,
+    );
+    expect(aspenOn26mm.status).toBe('compatible');
+    expect(aspenOn26mm.mismatches).toEqual([]);
+    expect(aspenOn26mm.warnings).toEqual([]);
+
+    // Invalid: 61mm Forekaster exceeds Specialized S-Works Crux 47mm tire clearance
+    const forekasterOnCrux = evaluateBuildCompatibility([forekaster], {
+      frame: crux56,
+      stockFork: cruxFork,
+    });
+    expect(forekasterOnCrux.status).toBe('mismatch');
+    expect(forekasterOnCrux.mismatches.some((m) => m.comparison.key === 'tire_clearance')).toBe(
+      true,
+    );
+
+    // Invalid: 61mm Aspen exceeds Zipp 303 S 50mm max tire width
+    const aspenOn303S = evaluateBundleCompatibility(
+      [getPart('openbikespec.org/part/zipp/303-s-700c-centerlock-xdr'), aspen],
+      undefined,
+    );
+    expect(aspenOn303S.status).toBe('mismatch');
+    expect(aspenOn303S.mismatches.some((m) => m.comparison.key === 'wheel_bsd::tire_width')).toBe(
+      true,
+    );
+
+    // Invalid: 29" (622mm) Shorty DD mismatches 27.5" (584mm) DT Swiss EX 1700 wheelset
+    const shortyOn275 = evaluateBundleCompatibility(
+      [getPart('openbikespec.org/part/dt-swiss/ex-1700-classic-30-27-5-boost-centerlock-xd'), shortyDd],
+      undefined,
+    );
+    expect(shortyOn275.status).toBe('mismatch');
+    expect(shortyOn275.mismatches.some((m) => m.comparison.key === 'wheel_bsd')).toBe(true);
   });
 });
