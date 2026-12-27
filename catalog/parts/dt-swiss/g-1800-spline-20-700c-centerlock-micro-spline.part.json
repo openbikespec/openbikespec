@@ -1,0 +1,69 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/dt-swiss/g-1800-spline-20-700c-centerlock-micro-spline",
+    "name": "DT Swiss G 1800 SPLINE 20 700c Wheelset (Center Lock, Micro Spline)",
+    "type": "wheelset",
+    "tags": [
+      "gravel",
+      "alloy",
+      "700c",
+      "tubeless"
+    ],
+    "brand": "DT Swiss",
+    "model": "G 1800 SPLINE 20",
+    "specs": "700c sleeve-joint aluminum hooked tubeless-ready (TC) gravel wheelset, 26mm internal width, 30mm outer width, 20mm rim height, DT Swiss 370 hubs with Ratchet LN 36 SL, DT aero comp wide straightpull / DT new aero II straightpull spokes (2-cross), DT ProLock Squorx ProHead aluminum nipples, 12x100mm front / 12x142mm rear, Center Lock, Shimano Micro Spline freehub (ASL12R), ASTM Category 2, 130 kg max system weight",
+    "weightGrams": 1691,
+    "weightSource": "claimed",
+    "maxSystemWeightKg": 130,
+    "interfaces": [
+      {
+        "role": "wheel_bsd",
+        "position": "front",
+        "spec": "622",
+        "params": {
+          "internalWidthMm": 26,
+          "hookless": false,
+          "minTireWidthMm": 35,
+          "maxTireWidthMm": 71
+        }
+      },
+      {
+        "role": "wheel_bsd",
+        "position": "rear",
+        "spec": "622",
+        "params": {
+          "internalWidthMm": 26,
+          "hookless": false,
+          "minTireWidthMm": 35,
+          "maxTireWidthMm": 71
+        }
+      },
+      {
+        "role": "axle",
+        "position": "front",
+        "spec": "12x100"
+      },
+      {
+        "role": "axle",
+        "position": "rear",
+        "spec": "12x142"
+      },
+      {
+        "role": "rotor_mount",
+        "spec": "centerlock"
+      },
+      {
+        "role": "freehub",
+        "spec": "Micro Spline"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.dtswiss.com/en/wheels/wheels-road/gravel/g-1800-spline-classic",
+    "asOf": "2026-12-27",
+    "notes": "Claimed 700c set weight sums official DT Swiss front (784 g, article W0G1800AIDXSA29062) and Shimano Micro Spline rear (907 g, article W0G1800NID9SA29065, Shim. RD.12SP Light ASL12R) weights. Set SKU omitted because DT Swiss assigns separate front and rear article numbers. Hooked / Crotchet tubeless TC rim profile; DT Swiss Wheels User Manual V2026.07 specifies 35-71 mm permitted (43-60 mm recommended) tire widths for 26-27 mm inner width and defers maximum pressure to the tire manufacturer. E-bike approved (max 32 km/h or 250 W). Includes 29 mm tubeless tape and 18-25 mm aluminum tubeless valves."
+  }
+}
