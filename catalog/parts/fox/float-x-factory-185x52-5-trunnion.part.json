@@ -1,0 +1,37 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/fox/float-x-factory-185x52-5-trunnion",
+    "name": "FOX FLOAT X Factory Rear Shock (185x52.5mm Trunnion)",
+    "type": "rear_shock",
+    "tags": [
+      "mtb",
+      "suspension",
+      "air-shock",
+      "trunnion",
+      "trail",
+      "all-mountain"
+    ],
+    "brand": "FOX",
+    "model": "FLOAT X Factory",
+    "specs": "185mm eye-to-eye x 52.5mm stroke, 54mm M10x1 metric trunnion upper mount, EVOL air sleeve, 2-position Open/Firm lever, external LSC and LSR adjust, 150 psi IFP, Kashima Coat",
+    "weightGrams": null,
+    "interfaces": [
+      {
+        "role": "rear_shock",
+        "spec": "185x52.5-trunnion",
+        "params": {
+          "eyeToEyeMm": 185,
+          "strokeMm": 52.5
+        }
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://tech.ridefox.com/bike/parts-drawings/1132/float-x-part-information",
+    "asOf": "2026-12-27",
+    "notes": "2022-2027 FOX FLOAT X Factory 185x52.5mm metric trunnion rear shock verified via FOX Bike Tech Help Center (parts-drawings/1132 and spec-sheets/2821 CAD drawing FLOAT-X-Trunnion.jpg: 54mm trunnion width, 2x M10x1 threads; stock shock on Giant Trance X Advanced 0). Size-specific Kashima assemblies: shaft 230-45-402, rebound rod 210-84-402, air sleeve 806-29-812-KIT, body 209-95-102; uses 803-01-937 clip-together air volume tuning kit, 150 psi +/- 10 psi IFP nitrogen charge, FOX 4 WT damper fluid, FOX 20 WT Gold air chamber oil, and 125-hour full service interval. Frame-specific lower mounting hardware sold separately. Weight and variant SKU omitted because FOX does not publish them on tech.ridefox.com specification documents."
+  }
+}

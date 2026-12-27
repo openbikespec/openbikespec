@@ -1,0 +1,140 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "frame",
+  "frame": {
+    "id": "openbikespec.org/frame/giant/trance-x-advanced/gen2/s-mid",
+    "name": "Giant Trance X Advanced Gen 2 (S, Mid)",
+    "brand": "Giant",
+    "model": "Trance X Advanced",
+    "revision": "gen2",
+    "sizeLabel": "S",
+    "discipline": "trail",
+    "material": "carbon",
+    "tags": [
+      "full-suspension",
+      "trail",
+      "all-mountain",
+      "maestro",
+      "carbon",
+      "29er",
+      "mx-compatible",
+      "flip-chip",
+      "pf92",
+      "udh"
+    ],
+    "barStyle": "flat-bar",
+    "weightGrams": null,
+    "maxSystemWeightKg": 136,
+    "stockShockId": "openbikespec.org/part/fox/float-x-factory-185x52-5-trunnion",
+    "riderHeightMm": {
+      "min": 1630,
+      "max": 1720
+    },
+    "geometry": {
+      "stackMm": 614,
+      "reachMm": 430,
+      "headTubeAngleDeg": 64.8,
+      "seatTubeAngleDeg": 77.2,
+      "bbDropMm": 35,
+      "chainstayLengthMm": 439,
+      "chainstayRangeMm": {
+        "min": 438,
+        "max": 440
+      },
+      "headTubeLengthMm": 100,
+      "seatTubeLengthCtMm": 400,
+      "effectiveTopTubeMm": 570,
+      "wheelbaseMm": 1190,
+      "standoverMm": 737,
+      "rearTravelMm": 140,
+      "settingLabel": "Mid",
+      "fork": {
+        "offsetMm": 44,
+        "travelMm": 150
+      }
+    },
+    "clearances": [
+      {
+        "bsdMm": 622,
+        "position": "rear",
+        "maxTireWidthMm": 63.5
+      },
+      {
+        "bsdMm": 584,
+        "position": "rear",
+        "maxTireWidthMm": 63.5
+      }
+    ],
+    "drivetrain": {
+      "frontDerailleurCompatible": false,
+      "maxChainring1xTeeth": 34
+    },
+    "mounts": [
+      {
+        "location": "down_tube",
+        "kind": "boss",
+        "bolts": 2,
+        "count": 1,
+        "note": "Bottle cage mount on integrated down-tube storage door."
+      },
+      {
+        "location": "top_tube",
+        "kind": "boss",
+        "bolts": 2,
+        "count": 1,
+        "note": "Under-top-tube accessory mount."
+      }
+    ],
+    "interfaces": [
+      {
+        "role": "axle",
+        "position": "rear",
+        "spec": "12x148",
+        "params": {
+          "threadPitchMm": 1
+        }
+      },
+      {
+        "role": "bottom_bracket",
+        "spec": "PF41-92"
+      },
+      {
+        "role": "seatpost",
+        "spec": "30.9",
+        "params": {
+          "diameterMm": 30.9,
+          "maxInsertionMm": 280,
+          "dropperRouting": "internal"
+        }
+      },
+      {
+        "role": "brake_mount",
+        "position": "rear",
+        "spec": "post_mount"
+      },
+      {
+        "role": "derailleur_hanger",
+        "spec": "UDH"
+      },
+      {
+        "role": "derailleur_hanger",
+        "spec": "standard"
+      },
+      {
+        "role": "rear_shock",
+        "spec": "185x52.5-trunnion",
+        "params": {
+          "eyeToEyeMm": 185,
+          "strokeMm": 52.5
+        },
+        "note": "Trunnion upper mount (54mm x M10, no bushing required per Giant 2023-2026 Dual Suspension User Manual); lower eyelet hardware dimensions unpublished."
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.giant-bicycles.com/ca/trance-x-advanced-0-2024",
+    "asOf": "2026-12-27",
+    "notes": "2nd-generation Giant Trance X Advanced (MY24-MY26 Advanced-grade composite front and rear triangles with Advanced Forged Composite upper rocker arm), 140mm Maestro rear travel paired with 150mm / 44mm offset reference fork (fork A2C unpublished; 30% / 15.75mm recommended shock sag per Giant 2023-2026 Dual Suspension User Manual). stockShockId reflects the Trance X Advanced 0 reference build's factory FOX FLOAT X Factory 185x52.5mm trunnion shock (Trance X Advanced 1 ships with FOX FLOAT X Performance Elite and Advanced 2 with FOX FLOAT Performance in the same 185x52.5mm trunnion size). Geometry reflects Giant's neutral Mid Maestro 3 flip-chip position and 0mm headset chip with 29in front and rear wheels; Maestro 3 Low shifts S geometry to 64.4 deg HTA, 76.8 deg STA, 40mm BB drop, 440mm chainstay, 426mm reach, 617mm stack, 571mm ETT, 1190mm wheelbase, and 733mm standover, while High shifts to 65.1 deg HTA, 77.5 deg STA, 30mm BB drop, 438mm chainstay, 434mm reach, 611mm stack, 569mm ETT, 1189mm wheelbase, and 742mm standover. Proprietary 3-position Flip Chip - Headset provides -5mm (Short), 0mm (Mid), or +5mm (Long) reach adjustment for tapered 1-1/8in to 1-1/2in OverDrive steerers; standard aftermarket SHIS cups do not fit and headset SHIS is omitted. Supports 29in or 27.5in rear wheel (2.5in / 63.5mm max tire clearance). PowerCore 92mm press-fit BB shell (PF41-92), 1x only, 55mm chainline, 34T max chainring. UDH dropout (M12x1.0 thru-axle) and conventional hanger compatibility verified across factory SRAM X0/GX Eagle AXS T-Type (Advanced 0/1) and Shimano SLX M7100 (Advanced 2) builds. Rear post_mount verified via factory Shimano Deore XT BR-M8120 / Deore BR-M6120 calipers (180mm stock rear rotor; native and max rear rotor sizes unpublished). Integrated down-tube storage compartment with 2-bolt bottle cage mount on door and 2-bolt under-top-tube accessory mount. Combined rider, bicycle, and cargo weight limit 136 kg (300 lb, ASTM Condition 4 All Mountain per Giant US Owner's Manual). Frame weight unpublished by Giant."
+  }
+}
