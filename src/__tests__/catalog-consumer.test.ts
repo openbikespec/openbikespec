@@ -5253,4 +5253,125 @@ describe('catalog consumer robustness', () => {
     expect(enduraceBareReplacementFork.mismatches).toEqual([]);
     expect(enduraceBareReplacementFork.unknownParts).toBe(1);
   });
+
+  it('validates Canyon Spectral CF M179 trail frames (XS MX-only and S-XL 29"/MX)', () => {
+    const spectralIds = [
+      'openbikespec.org/frame/canyon/spectral-cf/m179/xs',
+      'openbikespec.org/frame/canyon/spectral-cf/m179/s',
+      'openbikespec.org/frame/canyon/spectral-cf/m179/m',
+      'openbikespec.org/frame/canyon/spectral-cf/m179/l',
+      'openbikespec.org/frame/canyon/spectral-cf/m179/xl',
+    ];
+    for (const id of spectralIds) {
+      const f = getFrame(id);
+      expect(f.weightGrams).toBeNull();
+      expect(f.maxSystemWeightKg).toBe(120);
+      expect(f.stockShockId).toBe('openbikespec.org/part/fox/float-x-factory-210x55');
+      expect(f.geometry?.rearTravelMm).toBe(140);
+    }
+
+    const spectralXs = getFrame('openbikespec.org/frame/canyon/spectral-cf/m179/xs');
+    const spectralM = getFrame('openbikespec.org/frame/canyon/spectral-cf/m179/m');
+    const floatX210 = getPart('openbikespec.org/part/fox/float-x-factory-210x55');
+
+    // XS is MX-only (584 rear only); S-XL accept both 622 and 584 rear with 429-437mm CS range
+    expect(spectralXs.clearances?.map((c) => c.bsdMm)).toEqual([584]);
+    expect(spectralM.clearances?.map((c) => c.bsdMm)).toEqual([622, 584]);
+    expect(spectralM.geometry?.chainstayRangeMm).toEqual({ min: 429, max: 437 });
+
+    // Valid: Spectral CF 9-style 29er trail build (X0 Transmission, BSA-73, 150mm Lyrik, Maven + 200mm HS2, 34.9mm dropper).
+    // Bare proprietary-headset frame omits SHIS headset/crown_race, so the aftermarket fork accounts for unknownParts: 1.
+    const spectral29Build = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/rockshox/fs-lyrk-ult-d2-29-150mm-44mm'),
+        ...getBundleParts('openbikespec.org/bundle/sram/x0-eagle-transmission-1x12-10-52t', {
+          includeOptional: false,
+        }),
+        getPart('openbikespec.org/part/sram/bb-dub-bsa-a1'),
+        getPart('openbikespec.org/part/dt-swiss/ex-1700-classic-30-29-boost-centerlock-xd'),
+        getPart('openbikespec.org/part/maxxis/minion-dhr-ii-29x2-40-wt-3c-maxxterra-exo-tr'),
+        getPart('openbikespec.org/part/sram/db-mvn-slv-a1'),
+        getPart('openbikespec.org/part/sram/rt-hs-2-a1-200mm-centerlock'),
+        getPart('openbikespec.org/part/bikeyoke/revive-max-3-0-34-9-160mm'),
+      ],
+      { frame: spectralM, stockShock: floatX210 },
+    );
+    expect(spectral29Build.status).toBe('no_known_conflicts');
+    expect(spectral29Build.mismatches).toEqual([]);
+    expect(spectral29Build.warnings).toEqual([]);
+    expect(spectral29Build.unknownParts).toBe(1);
+
+    // Valid: XS accepts 27.5" rear Boost wheelset + 27.5x2.40" tire with Shimano Deore XT M8200 1x12 and 34.9mm dropper
+    const spectralXs275Build = evaluateBuildCompatibility(
+      [
+        ...getBundleParts('openbikespec.org/bundle/shimano/deore-xt-m8200-1x12-10-51t', {
+          includeOptional: false,
+        }),
+        getPart('openbikespec.org/part/shimano/sm-bb93'),
+        getPart('openbikespec.org/part/dt-swiss/ex-1700-classic-30-27-5-boost-centerlock-micro-spline'),
+        getPart('openbikespec.org/part/maxxis/minion-dhr-ii-27-5x2-40-wt-exo-tr'),
+        getPart('openbikespec.org/part/bikeyoke/revive-max-3-0-34-9-160mm'),
+      ],
+      { frame: spectralXs, stockShock: floatX210 },
+    );
+    expect(spectralXs275Build.status).toBe('compatible');
+    expect(spectralXs275Build.mismatches).toEqual([]);
+    expect(spectralXs275Build.warnings.map((w) => w.code)).toEqual(['UNCHECKED_FRONT_WITHOUT_FORK']);
+    expect(spectralXs275Build.unknownParts).toBe(0);
+
+    // Invalid: XS rejects 29" rear wheelset because XS is mixed-wheel (27.5" rear) only
+    const spectralXs29Wheel = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/dt-swiss/ex-1700-classic-30-29-boost-centerlock-xd')],
+      { frame: spectralXs, stockShock: floatX210 },
+    );
+    expect(spectralXs29Wheel.status).toBe('mismatch');
+    expect(
+      spectralXs29Wheel.mismatches.some((m) => m.comparison.key === 'wheel_envelope::bsd'),
+    ).toBe(true);
+
+    // Invalid: trunnion 185x55 shock, 31.6mm dropper, 2.60" tire (>63.5mm), PF92 BB, flat-mount rear brake, and 2x FD all mismatch
+    const spectralWrongHardware = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/fox/float-x-factory-185x55-trunnion'),
+        getPart('openbikespec.org/part/bikeyoke/revive-3-0-31-6-160mm'),
+        getPart('openbikespec.org/part/maxxis/rekon-29x2-60-dual-exo-tr'),
+        getPart('openbikespec.org/part/sram/bb-dub-pf-a1-pf92'),
+        getPart('openbikespec.org/part/shimano/br-rx820-r'),
+        getPart('openbikespec.org/part/shimano/fd-rx820'),
+      ],
+      { frame: spectralM },
+    );
+    expect(spectralWrongHardware.status).toBe('mismatch');
+    expect(spectralWrongHardware.mismatches.some((m) => m.comparison.role === 'rear_shock')).toBe(
+      true,
+    );
+    expect(spectralWrongHardware.mismatches.some((m) => m.comparison.role === 'seatpost')).toBe(
+      true,
+    );
+    expect(
+      spectralWrongHardware.mismatches.some((m) => m.comparison.key === 'tire_clearance'),
+    ).toBe(true);
+    expect(
+      spectralWrongHardware.mismatches.some((m) => m.comparison.role === 'bottom_bracket'),
+    ).toBe(true);
+    expect(
+      spectralWrongHardware.mismatches.some((m) => m.comparison.key === 'brake_mount::rear'),
+    ).toBe(true);
+    expect(
+      spectralWrongHardware.mismatches.some(
+        (m) => m.comparison.key === 'drivetrain::front_derailleur',
+      ),
+    ).toBe(true);
+
+    // Documented Layer 3 blind spot (tracked in review-inbox.md Run 47 Pass B):
+    // Bare Spectral CF M179 omitting unpublished-SHIS GP7337-01 headset leaves aftermarket SHIS
+    // headsets and standalone forks unknown on head-tube fit instead of validating tapered steerer fit
+    const spectralBareHeadset = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/cane-creek/40-is42-is52-40')],
+      { frame: spectralM, stockShock: floatX210 },
+    );
+    expect(spectralBareHeadset.status).toBe('unknown');
+    expect(spectralBareHeadset.mismatches).toEqual([]);
+    expect(spectralBareHeadset.unknownParts).toBe(1);
+  });
 });
