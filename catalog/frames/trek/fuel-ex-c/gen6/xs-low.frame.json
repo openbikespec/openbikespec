@@ -1,0 +1,125 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "frame",
+  "frame": {
+    "id": "openbikespec.org/frame/trek/fuel-ex-c/gen6/xs-low",
+    "name": "Trek Fuel EX C Gen 6 (XS, Low)",
+    "brand": "Trek",
+    "model": "Fuel EX C",
+    "revision": "gen6",
+    "sizeLabel": "XS",
+    "discipline": "trail",
+    "material": "carbon",
+    "tags": [
+      "full-suspension",
+      "trail",
+      "all-mountain",
+      "carbon",
+      "27.5",
+      "flip-chip",
+      "udh",
+      "bsa"
+    ],
+    "barStyle": "flat-bar",
+    "weightGrams": null,
+    "stockShockId": "openbikespec.org/part/fox/float-x-factory-185x55-trunnion",
+    "maxSystemWeightKg": 136,
+    "geometry": {
+      "stackMm": 574,
+      "reachMm": 400,
+      "headTubeAngleDeg": 64.5,
+      "seatTubeAngleDeg": 78.6,
+      "seatTubeAngleActualDeg": 70.8,
+      "bbDropMm": 25,
+      "bbHeightMm": 332,
+      "chainstayLengthMm": 435,
+      "headTubeLengthMm": 95,
+      "seatTubeLengthCtMm": 360,
+      "effectiveTopTubeMm": 516,
+      "wheelbaseMm": 1145,
+      "standoverMm": 716,
+      "rearTravelMm": 140,
+      "settingLabel": "Low",
+      "fork": {
+        "offsetMm": 44,
+        "axleToCrownMm": 534,
+        "travelMm": 140
+      }
+    },
+    "clearances": [
+      {
+        "bsdMm": 584,
+        "position": "rear",
+        "maxTireWidthMm": 63.5
+      }
+    ],
+    "drivetrain": {
+      "frontDerailleurCompatible": false,
+      "maxChainring1xTeeth": 34
+    },
+    "mounts": [
+      {
+        "location": "down_tube",
+        "kind": "boss",
+        "bolts": 2,
+        "count": 1
+      }
+    ],
+    "interfaces": [
+      {
+        "role": "axle",
+        "position": "rear",
+        "spec": "12x148",
+        "params": {
+          "threadPitchMm": 1
+        }
+      },
+      {
+        "role": "bottom_bracket",
+        "spec": "BSA-73"
+      },
+      {
+        "role": "seatpost",
+        "spec": "34.9",
+        "params": {
+          "diameterMm": 34.9,
+          "maxInsertionMm": 205,
+          "dropperRouting": "internal"
+        }
+      },
+      {
+        "role": "brake_mount",
+        "position": "rear",
+        "spec": "post_mount",
+        "params": {
+          "nativeRotorMm": 180,
+          "maxRotorMm": 203
+        }
+      },
+      {
+        "role": "derailleur_hanger",
+        "spec": "UDH"
+      },
+      {
+        "role": "derailleur_hanger",
+        "spec": "standard"
+      },
+      {
+        "role": "rear_shock",
+        "spec": "185x55-trunnion",
+        "params": {
+          "eyeToEyeMm": 185,
+          "strokeMm": 55,
+          "lowerHardwareMm": "40x8"
+        },
+        "note": "Trunnion upper mount (54x10mm, M10x1x19mm bolts W5270031); lower eyelet uses 40x8mm hardware with Mino Link progression chip (M8x1x60mm bolt W5274968)."
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.trekbikes.com/us/en_US/bikes/mountain-bikes/trail-mountain-bikes/all-mountain-bikes/fuel/fuel-ex/fuel-ex-c-gen-6-frameset/p/37141/",
+    "asOf": "2026-12-27",
+    "notes": "Trek Fuel EX C Gen 6 OCLV Mountain Carbon frame (2023 Fuel EX Service Manual Rev 2, 2023-10-13), 140mm ABP rear travel. Dedicated 27.5 in wheel size XS frame; geometry reflects stock Low Mino Link and 0 deg neutral headset cups with 140mm fork (534mm recommended / 550mm max A2C, 150mm max fork travel, 44mm offset). High Mino Link shifts XS geometry to 64.9 deg HTA, 337mm BB height, 434mm chainstay, 404mm reach, and 572mm stack. Proprietary Trek angle-adjust headset cups (5304949 0 deg upper and press-fit lower cups; optional +/-1 deg upper W5295319 and lower W5294449) with FSA W531676 (41.0x30.2x6.5mm) upper and W532843 (51.8x40.0x8.0mm) lower cartridge bearings and W532844 crown race; SHIS omitted because standard aftermarket ZS/IS cups do not fit. Max rear tire 27.5x2.5 in (63.5mm, 6mm clearance recommended). 1x only, 55mm chainline, 28T min / 34T max round (32T max oval) chainring, 3-bolt ISCG-05 tabs, guided internal routing for mechanical or wireless shifting. 39.5mm seatpost clamp OD; M12x1.0 (12.7mm thread) UDH rear thru-axle (Bontrager Switch W583469/W5272776). Internal downtube storage with BITS bag and 2-bolt cage mount on door; air and coil 185x55mm trunnion shocks compatible with flip-chip leverage progression. Combined bicycle, rider, and cargo weight limit 136 kg (300 lb). Bare frame weight without shock unpublished (Trek lists 3.40 kg / 7.5 lb for pre-production painted size M frameset with shock)."
+  }
+}
