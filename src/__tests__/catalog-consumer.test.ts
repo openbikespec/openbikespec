@@ -5147,4 +5147,110 @@ describe('catalog consumer robustness', () => {
     expect(fuelExMForkBlindSpot.mismatches).toEqual([]);
     expect(fuelExMForkBlindSpot.unknownParts).toBe(1);
   });
+
+  it('validates Canyon Endurace CF R129 frames and FK0154 1-1/4" steerer stock fork', () => {
+    const enduraceIds = [
+      'openbikespec.org/frame/canyon/endurace-cf/r129/2xs',
+      'openbikespec.org/frame/canyon/endurace-cf/r129/xs',
+      'openbikespec.org/frame/canyon/endurace-cf/r129/s',
+      'openbikespec.org/frame/canyon/endurace-cf/r129/m',
+      'openbikespec.org/frame/canyon/endurace-cf/r129/l',
+      'openbikespec.org/frame/canyon/endurace-cf/r129/xl',
+      'openbikespec.org/frame/canyon/endurace-cf/r129/2xl',
+    ];
+    for (const id of enduraceIds) {
+      const f = getFrame(id);
+      expect(f.weightGrams).toBe(id.endsWith('/m') ? 1080 : null);
+      expect(f.maxSystemWeightKg).toBe(120);
+      expect(f.stockForkId).toBe('openbikespec.org/part/canyon/fk0154');
+    }
+
+    const enduraceM = getFrame('openbikespec.org/frame/canyon/endurace-cf/r129/m');
+    const fk0154 = getPart('openbikespec.org/part/canyon/fk0154');
+    expect(fk0154.weightGrams).toBe(500);
+
+    // Valid: Shimano 105 R7100 2x12 PF41-86.5 endurance road build with 700x32c tires and 27.2mm post
+    const endurace105Build = evaluateBuildCompatibility(
+      [
+        ...getBundleParts('openbikespec.org/bundle/shimano/105-r7100-2x12-11-34t', {
+          includeOptional: false,
+        }),
+        getPart('openbikespec.org/part/shimano/sm-bb72-41b'),
+        getPart('openbikespec.org/part/dt-swiss/erc-1400-dicut-45-700c-centerlock-hg-11'),
+        getPart('openbikespec.org/part/continental/grand-prix-5000-s-tr-700x32c'),
+        getPart('openbikespec.org/part/zipp/sp-sc-b2-27-2-350mm-0mm'),
+        getPart('openbikespec.org/part/shimano/rt-cl800-160mm'),
+      ],
+      { frame: enduraceM, stockFork: fk0154 },
+    );
+    expect(endurace105Build.status).toBe('compatible');
+    expect(endurace105Build.mismatches).toEqual([]);
+    expect(endurace105Build.warnings).toEqual([]);
+    expect(endurace105Build.unknownParts).toBe(0);
+
+    // Valid: SRAM Force XPLR AXS 1x13 UDH all-road build with DUB PF86.5 and 700x32c tires
+    const enduraceXplrBuild = evaluateBuildCompatibility(
+      [
+        ...getBundleParts('openbikespec.org/bundle/sram/force-xplr-axs-1x13-10-46t', {
+          includeOptional: false,
+        }),
+        getPart('openbikespec.org/part/sram/bb-dub-pf-a1-pf86-5'),
+        getPart('openbikespec.org/part/dt-swiss/erc-1400-dicut-45-700c-centerlock-xdr'),
+        getPart('openbikespec.org/part/continental/grand-prix-5000-s-tr-700x32c'),
+        getPart('openbikespec.org/part/zipp/sp-sc-b2-27-2-350mm-0mm'),
+        getPart('openbikespec.org/part/sram/rt-cln-a2-160mm-centerlock'),
+      ],
+      { frame: enduraceM, stockFork: fk0154 },
+    );
+    expect(enduraceXplrBuild.status).toBe('compatible');
+    expect(enduraceXplrBuild.mismatches).toEqual([]);
+    expect(enduraceXplrBuild.warnings).toEqual([]);
+    expect(enduraceXplrBuild.unknownParts).toBe(0);
+
+    // Invalid: standard 1-1/8" stem (28.6_threadless) rejects FK0154's 1-1/4" (31.8_threadless) steerer;
+    // tapered 40mm headset rejects FK0154's 33mm crown race; 700x40c tire exceeds 38mm clearance;
+    // BSA BB, 31.6mm seatpost, and Boost wheelset all mismatch
+    const enduraceWrongHardware = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/zipp/service-course-stem-31-8mm-100mm'),
+        getPart('openbikespec.org/part/cane-creek/40-is42-is52-40'),
+        getPart('openbikespec.org/part/continental/terra-speed-protection-700x40c'),
+        getPart('openbikespec.org/part/sram/bb-dub-bsa-a1'),
+        getPart('openbikespec.org/part/bikeyoke/revive-3-0-31-6-160mm'),
+        getPart('openbikespec.org/part/dt-swiss/ex-1700-classic-30-29-boost-centerlock-xd'),
+      ],
+      { frame: enduraceM, stockFork: fk0154 },
+    );
+    expect(enduraceWrongHardware.status).toBe('mismatch');
+    expect(enduraceWrongHardware.mismatches.some((m) => m.comparison.role === 'steerer')).toBe(true);
+    expect(enduraceWrongHardware.mismatches.some((m) => m.comparison.role === 'crown_race')).toBe(
+      true,
+    );
+    expect(
+      enduraceWrongHardware.mismatches.some((m) => m.comparison.key === 'tire_clearance'),
+    ).toBe(true);
+    expect(
+      enduraceWrongHardware.mismatches.some((m) => m.comparison.role === 'bottom_bracket'),
+    ).toBe(true);
+    expect(enduraceWrongHardware.mismatches.some((m) => m.comparison.role === 'seatpost')).toBe(
+      true,
+    );
+    expect(enduraceWrongHardware.mismatches.some((m) => m.comparison.key === 'axle::rear')).toBe(
+      true,
+    );
+    expect(enduraceWrongHardware.mismatches.some((m) => m.comparison.key === 'axle::front')).toBe(
+      true,
+    );
+
+    // Documented Layer 3 blind spot (tracked in review-inbox.md Run 44 Pass B):
+    // Bare frame omitting non-SHIS Acros GP7172-01 headset leaves replacement 1.5" tapered forks
+    // and aftermarket SHIS headsets unknown instead of mismatching
+    const enduraceBareReplacementFork = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/trek/domane-sl-gen4-fork-48mm')],
+      { frame: enduraceM },
+    );
+    expect(enduraceBareReplacementFork.status).toBe('unknown');
+    expect(enduraceBareReplacementFork.mismatches).toEqual([]);
+    expect(enduraceBareReplacementFork.unknownParts).toBe(1);
+  });
 });
