@@ -5958,4 +5958,177 @@ describe('catalog consumer robustness', () => {
     expect(mxMissing275Tire.status).toBe('compatible');
     expect(mxMissing275Tire.warnings).toEqual([]);
   });
+
+  it('validates Giant Trance X Advanced Gen 2 frames and stock FOX FLOAT X Factory 185x52.5mm trunnion shock', () => {
+    const tranceS = getFrame('openbikespec.org/frame/giant/trance-x-advanced/gen2/s-mid');
+    const tranceM = getFrame('openbikespec.org/frame/giant/trance-x-advanced/gen2/m-mid');
+    const tranceL = getFrame('openbikespec.org/frame/giant/trance-x-advanced/gen2/l-mid');
+    const tranceXl = getFrame('openbikespec.org/frame/giant/trance-x-advanced/gen2/xl-mid');
+    const stockShock = getPart('openbikespec.org/part/fox/float-x-factory-185x52-5-trunnion');
+
+    // Frame invariants across all 4 sizes (Mid Maestro 3 setting, 140mm Maestro travel, PF41-92, 185x52.5-trunnion, UDH, 136 kg limit)
+    for (const f of [tranceS, tranceM, tranceL, tranceXl]) {
+      expect(f.stockShockId).toBe(stockShock.id);
+      expect(f.maxSystemWeightKg).toBe(136);
+      expect(f.geometry?.rearTravelMm).toBe(140);
+      expect(f.geometry?.settingLabel).toBe('Mid');
+      expect(f.geometry?.fork?.travelMm).toBe(150);
+      expect(f.geometry?.fork?.offsetMm).toBe(44);
+      expect(f.drivetrain?.frontDerailleurCompatible).toBe(false);
+      expect(f.drivetrain?.maxChainring1xTeeth).toBe(34);
+    }
+
+    const pf92DubBb = getPart('openbikespec.org/part/sram/bb-dub-pf-a1-pf92');
+    const x0Crank = getPart('openbikespec.org/part/sram/fc-x0-d1-32t-170mm');
+    const x0Rd = getPart('openbikespec.org/part/sram/rd-x0-e-b1');
+    const x0Cassette = getPart('openbikespec.org/part/sram/cs-xs-1295-a1-10-52t');
+    const x0Chain = getPart('openbikespec.org/part/sram/cn-ttyp-x0-a1');
+    const axsPod = getPart('openbikespec.org/part/sram/ec-axs-pod-b1');
+    const xtCaliper = getPart('openbikespec.org/part/shimano/br-m8120');
+    const xtLever = getPart('openbikespec.org/part/shimano/bl-m8100');
+    const rsv30Hd29 = getPart('openbikespec.org/part/reserve/30-hd-carbon-29-boost-dt350-6-bolt-xd');
+    const rearTire24 = getPart('openbikespec.org/part/continental/kryptotal-re-enduro-soft-29x2-40');
+    const transfer309_180 = getPart('openbikespec.org/part/fox/transfer-factory-30-9-180mm');
+    const transfer309_150 = getPart('openbikespec.org/part/fox/transfer-factory-30-9-150mm');
+    const lyrik150 = getPart('openbikespec.org/part/rockshox/fs-lyrk-ult-d2-29-150mm-44mm');
+
+    // Valid Trance X Advanced 0 reference drivetrain, brakes, wheels, tire, dropper, and stock shock on M (without bare-frame fork)
+    const validTrance0Core = evaluateBuildCompatibility(
+      [
+        stockShock,
+        pf92DubBb,
+        x0Crank,
+        x0Rd,
+        x0Cassette,
+        x0Chain,
+        axsPod,
+        xtCaliper,
+        xtLever,
+        rsv30Hd29,
+        rearTire24,
+        transfer309_180,
+      ],
+      { frame: tranceM },
+    );
+    expect(validTrance0Core.status).toBe('compatible');
+    expect(validTrance0Core.mismatches).toEqual([]);
+    expect(validTrance0Core.warnings.map((w) => w.code)).toEqual(['UNCHECKED_FRONT_WITHOUT_FORK']);
+
+    // Valid M build with 150 mm tapered fork: clears UNCHECKED_FRONT_WITHOUT_FORK; proprietary Flip Chip - Headset omits SHIS, so fork evaluates unknown (unknownParts: 1)
+    const validTrance0WithFork = evaluateBuildCompatibility(
+      [
+        stockShock,
+        lyrik150,
+        pf92DubBb,
+        x0Crank,
+        x0Rd,
+        x0Cassette,
+        x0Chain,
+        axsPod,
+        xtCaliper,
+        xtLever,
+        rsv30Hd29,
+        rearTire24,
+        transfer309_180,
+      ],
+      { frame: tranceM },
+    );
+    expect(validTrance0WithFork.status).toBe('no_known_conflicts');
+    expect(validTrance0WithFork.mismatches).toEqual([]);
+    expect(validTrance0WithFork.warnings).toEqual([]);
+    expect(validTrance0WithFork.unknownParts).toBe(1);
+
+    // Seatpost max insertion depth: 180 mm Transfer (288 mm full insertion) fits M (305 mm) cleanly, warns on S (280 mm); 150 mm Transfer (253 mm) fits S cleanly
+    const sWith180Dropper = evaluateBuildCompatibility([transfer309_180], { frame: tranceS });
+    expect(sWith180Dropper.status).toBe('compatible');
+    expect(sWith180Dropper.warnings.some((w) => w.code === 'SEATPOST_FULL_INSERTION')).toBe(true);
+
+    const sWith150Dropper = evaluateBuildCompatibility([transfer309_150], { frame: tranceS });
+    expect(sWith150Dropper.status).toBe('compatible');
+    expect(sWith150Dropper.warnings).toEqual([]);
+
+    // Invalid: 185x55-trunnion shock (MY23 Trance X / Trance X SX) rejected on 185x52.5-trunnion Trance X Advanced Gen 2, and vice versa on Trek Fuel EX Gen 6
+    const wrongStrokeOnTrance = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/fox/float-x-factory-185x55-trunnion')],
+      { frame: tranceM },
+    );
+    expect(wrongStrokeOnTrance.status).toBe('mismatch');
+    expect(wrongStrokeOnTrance.mismatches.some((m) => m.comparison.role === 'rear_shock')).toBe(
+      true,
+    );
+
+    const tranceShockOnFuelEx = evaluateBuildCompatibility([stockShock], {
+      frame: getFrame('openbikespec.org/frame/trek/fuel-ex-c/gen6/m-low'),
+    });
+    expect(tranceShockOnFuelEx.status).toBe('mismatch');
+    expect(tranceShockOnFuelEx.mismatches.some((m) => m.comparison.role === 'rear_shock')).toBe(
+      true,
+    );
+
+    // Invalid: BSA-73 bottom bracket rejected on PF41-92 shell
+    const bsaBbMismatch = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/sram/bb-dub-bsa-a1')],
+      { frame: tranceM },
+    );
+    expect(bsaBbMismatch.status).toBe('mismatch');
+    expect(bsaBbMismatch.mismatches.some((m) => m.comparison.role === 'bottom_bracket')).toBe(true);
+
+    // Invalid: 31.6 mm seatpost rejected on 30.9 mm seat tube
+    const wrongSeatpost = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/fox/transfer-factory-31-6-150mm')],
+      { frame: tranceM },
+    );
+    expect(wrongSeatpost.status).toBe('mismatch');
+    expect(wrongSeatpost.mismatches.some((m) => m.comparison.role === 'seatpost')).toBe(true);
+
+    // Invalid: front derailleur rejected on 1x-only frame
+    const fdMismatch = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/shimano/fd-r8150')],
+      { frame: tranceM },
+    );
+    expect(fdMismatch.status).toBe('mismatch');
+    expect(fdMismatch.mismatches.some((m) => m.comparison.key === 'drivetrain::front_derailleur')).toBe(
+      true,
+    );
+
+    // Invalid: 29x2.60" (66 mm) tire exceeds 2.5" (63.5 mm) rear tire clearance
+    const oversizeRearTire = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/maxxis/rekon-29x2-60-dual-exo-tr')],
+      { frame: tranceM },
+    );
+    expect(oversizeRearTire.status).toBe('mismatch');
+    expect(oversizeRearTire.mismatches.some((m) => m.comparison.key === 'tire_clearance')).toBe(
+      true,
+    );
+
+    // Invalid: 12x142 gravel wheelset rejected on 12x148 Boost dropouts
+    const nonBoostWheelset = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/dt-swiss/g-1800-spline-20-700c-centerlock-xdr')],
+      { frame: tranceM },
+    );
+    expect(nonBoostWheelset.status).toBe('mismatch');
+    expect(nonBoostWheelset.mismatches.some((m) => m.comparison.role === 'axle')).toBe(true);
+
+    // Known Layer 3 blind spots tracked in review-inbox.md (Run 55):
+    // 1. 52 mm Boost MTB crank passes on 55 mm chainline frame until frame.drivetrain.chainlineRangeMm is wired.
+    const narrowBoostChainline = evaluateBuildCompatibility(
+      [pf92DubBb, getPart('openbikespec.org/part/sram/fc-gx-1-c1-32t-170mm')],
+      { frame: tranceM },
+    );
+    expect(narrowBoostChainline.status).toBe('compatible');
+    expect(narrowBoostChainline.warnings).toEqual([]);
+
+    // 2. Straight 1-1/8" fork (crown_race 30) and aftermarket SHIS headset evaluate unknown on bare proprietary-headset frame.
+    const straightForkUnknown = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/surly/midnight-special-fork-40mm')],
+      { frame: tranceM },
+    );
+    expect(straightForkUnknown.status).toBe('unknown');
+
+    const shisHeadsetUnknown = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/cane-creek/40-zs44-zs56-40')],
+      { frame: tranceM },
+    );
+    expect(shisHeadsetUnknown.status).toBe('unknown');
+  });
 });
