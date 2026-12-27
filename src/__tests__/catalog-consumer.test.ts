@@ -4211,4 +4211,92 @@ describe('catalog consumer robustness', () => {
       true,
     );
   });
+
+  it('validates Magura Storm HC and MDR-P 2.0mm MTB rotors across 6-bolt, Center Lock, and brake thickness checks', () => {
+    const stormHc180 = getPart('openbikespec.org/part/magura/storm-hc-180mm-6-bolt');
+    const stormHc203 = getPart('openbikespec.org/part/magura/storm-hc-203mm-6-bolt');
+    const mdrP180 = getPart('openbikespec.org/part/magura/mdr-p-180mm-6-bolt');
+    const mdrP203 = getPart('openbikespec.org/part/magura/mdr-p-203mm-6-bolt');
+    const mdrPCl180 = getPart('openbikespec.org/part/magura/mdr-p-cl-180mm');
+    const mdrPCl203 = getPart('openbikespec.org/part/magura/mdr-p-cl-203mm');
+
+    const ripmoLg = getFrame('openbikespec.org/frame/ibis/ripmo/v3/lg');
+    const sb140Lg = getFrame('openbikespec.org/frame/yeti/sb140-29/2026/lg');
+    const spurMdLow = getFrame('openbikespec.org/frame/transition/spur/v2/md-low');
+    const lyrik160 = getPart('openbikespec.org/part/rockshox/fs-lyrk-ult-d2-29-160mm-44mm');
+    const maven = getPart('openbikespec.org/part/sram/db-mvn-slv-a1');
+    const motive = getPart('openbikespec.org/part/sram/db-motv-slv-a1');
+    const hopeV4 = getPart('openbikespec.org/part/hope/tech-4-v4');
+    const shimanoXt4p = getPart('openbikespec.org/part/shimano/br-m8120');
+    const i9SixBoltWheels = getPart(
+      'openbikespec.org/part/industry-nine/1-1-enduro-s-29-boost-6-bolt-xd',
+    );
+    const dtEx1700ClWheels = getPart(
+      'openbikespec.org/part/dt-swiss/ex-1700-classic-30-29-boost-centerlock-xd',
+    );
+
+    // Valid: Storm HC 2.0mm 6-bolt rotors (180/203mm) with SRAM Maven Silver + 6-bolt Boost wheelset on Ibis Ripmo V3
+    const ripmoMavenStormHc = evaluateBuildCompatibility(
+      [lyrik160, maven, i9SixBoltWheels, stormHc203, stormHc180],
+      { frame: ripmoLg },
+    );
+    expect(ripmoMavenStormHc.status).toBe('compatible');
+    expect(ripmoMavenStormHc.mismatches).toEqual([]);
+    expect(ripmoMavenStormHc.warnings).toEqual([]);
+    expect(ripmoMavenStormHc.unknownParts).toBe(0);
+
+    // Valid: MDR-P 2.0mm 6-bolt rotors (180/203mm) with SRAM Motive Silver + Hope Pro 5 6-bolt hubs on Ibis Ripmo V3
+    const ripmoMotiveMdrP = evaluateBuildCompatibility(
+      [
+        lyrik160,
+        motive,
+        getPart('openbikespec.org/part/hope/pro-5-front-15x110-6-bolt-32h'),
+        getPart('openbikespec.org/part/hope/pro-5-rear-12x148-6-bolt-32h-xd'),
+        mdrP203,
+        mdrP180,
+      ],
+      { frame: ripmoLg },
+    );
+    expect(ripmoMotiveMdrP.status).toBe('compatible');
+    expect(ripmoMotiveMdrP.mismatches).toEqual([]);
+    expect(ripmoMotiveMdrP.warnings).toEqual([]);
+    expect(ripmoMotiveMdrP.unknownParts).toBe(0);
+
+    // Valid: MDR-P CL 2.0mm Center Lock rotors (180/203mm) with Hope Tech 4 V4 + DT Swiss EX 1700 CL on Yeti SB140 29
+    const sb140HopeMdrPCl = evaluateBuildCompatibility(
+      [lyrik160, hopeV4, dtEx1700ClWheels, mdrPCl203, mdrPCl180],
+      { frame: sb140Lg },
+    );
+    expect(sb140HopeMdrPCl.status).toBe('compatible');
+    expect(sb140HopeMdrPCl.mismatches).toEqual([]);
+    expect(sb140HopeMdrPCl.warnings).toEqual([]);
+    expect(sb140HopeMdrPCl.unknownParts).toBe(0);
+
+    // Warning: Shimano 4-piston caliper (1.8mm recommended) emits thickness recommendation warning with 2.0mm Magura rotors
+    const xtWithStormHc = evaluateBundleCompatibility([shimanoXt4p, stormHc203], undefined);
+    expect(xtWithStormHc.status).toBe('compatible');
+    expect(xtWithStormHc.mismatches).toEqual([]);
+    expect(xtWithStormHc.warnings.map((w) => w.code)).toEqual(['ROTOR_THICKNESS_RECOMMENDATION']);
+
+    const xtWithMdrPCl = evaluateBundleCompatibility([shimanoXt4p, mdrPCl203], undefined);
+    expect(xtWithMdrPCl.status).toBe('compatible');
+    expect(xtWithMdrPCl.mismatches).toEqual([]);
+    expect(xtWithMdrPCl.warnings.map((w) => w.code)).toEqual(['ROTOR_THICKNESS_RECOMMENDATION']);
+
+    // Invalid: 203mm Magura rotors exceed Transition Spur V2 maxRotorMm (200mm)
+    const stormHc203OnSpur = evaluateBuildCompatibility([stormHc203], { frame: spurMdLow });
+    expect(stormHc203OnSpur.status).toBe('mismatch');
+    expect(
+      stormHc203OnSpur.mismatches.some((m) => m.comparison.key === 'brake_mount::rotor_limit'),
+    ).toBe(true);
+
+    // Invalid: rotor_mount mismatches (6-bolt MDR-P on Center Lock wheels; Center Lock MDR-P CL on 6-bolt wheels)
+    const mdrPSixBoltOnCl = evaluateBundleCompatibility([dtEx1700ClWheels, mdrP203], undefined);
+    expect(mdrPSixBoltOnCl.status).toBe('mismatch');
+    expect(mdrPSixBoltOnCl.mismatches.some((m) => m.comparison.role === 'rotor_mount')).toBe(true);
+
+    const mdrPClOnSixBolt = evaluateBundleCompatibility([i9SixBoltWheels, mdrPCl180], undefined);
+    expect(mdrPClOnSixBolt.status).toBe('mismatch');
+    expect(mdrPClOnSixBolt.mismatches.some((m) => m.comparison.role === 'rotor_mount')).toBe(true);
+  });
 });
