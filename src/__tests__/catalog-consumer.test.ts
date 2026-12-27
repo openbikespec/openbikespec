@@ -5374,4 +5374,134 @@ describe('catalog consumer robustness', () => {
     expect(spectralBareHeadset.mismatches).toEqual([]);
     expect(spectralBareHeadset.unknownParts).toBe(1);
   });
+
+  it('validates FOX Transfer Factory droppers and MY26 FLOAT X2 / DHX2 rear shocks', () => {
+    const ripmoLg = getFrame('openbikespec.org/frame/ibis/ripmo/v3/lg');
+    const fuelExLLow = getFrame('openbikespec.org/frame/trek/fuel-ex-c/gen6/l-low');
+    const sb140Lg = getFrame('openbikespec.org/frame/yeti/sb140-29/2026/lg');
+    const sb140Sm = getFrame('openbikespec.org/frame/yeti/sb140-29/2026/sm');
+    const sb140StockShock = sb140Lg.stockShockId ? getPart(sb140Lg.stockShockId) : undefined;
+    const fuelExStockShock = fuelExLLow.stockShockId ? getPart(fuelExLLow.stockShockId) : undefined;
+
+    // Valid: Ibis Ripmo V3 LG (230x60 shock, 34.9mm internal dropper, 320mm max insertion) accepts
+    // MY26 DHX2 Factory 230x60 coil shock and Transfer Factory 34.9x180mm (286mm full insertion)
+    const ripmoDhx2TransferBuild = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/fox/dhx2-factory-230x60'),
+        getPart('openbikespec.org/part/fox/transfer-factory-34-9-180mm'),
+        getPart('openbikespec.org/part/rockshox/fs-lyrk-ult-d2-29-160mm-44mm'),
+        getPart('openbikespec.org/part/cane-creek/40-zs44-zs56-40'),
+        ...getBundleParts('openbikespec.org/bundle/shimano/deore-xt-m8200-1x12-10-51t', {
+          includeOptional: false,
+        }),
+        getPart('openbikespec.org/part/shimano/sm-bb93'),
+        getPart('openbikespec.org/part/dt-swiss/ex-1700-classic-30-29-boost-centerlock-micro-spline'),
+        getPart('openbikespec.org/part/maxxis/minion-dhf-29x2-50-wt-3c-maxxterra-exo-tr'),
+      ],
+      { frame: ripmoLg },
+    );
+    expect(ripmoDhx2TransferBuild.status).toBe('compatible');
+    expect(ripmoDhx2TransferBuild.mismatches).toEqual([]);
+    expect(ripmoDhx2TransferBuild.warnings).toEqual([]);
+    expect(ripmoDhx2TransferBuild.unknownParts).toBe(0);
+
+    // Valid: 34.9x150mm Transfer Factory (251mm full insertion) fits Trek Fuel EX Gen 6 L (281mm max)
+    // cleanly, while 34.9x180mm (286mm full insertion) triggers SEATPOST_FULL_INSERTION warning
+    const fuelEx150 = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/fox/transfer-factory-34-9-150mm')],
+      { frame: fuelExLLow, stockShock: fuelExStockShock },
+    );
+    expect(fuelEx150.status).toBe('compatible');
+    expect(fuelEx150.mismatches).toEqual([]);
+    expect(fuelEx150.warnings).toEqual([]);
+
+    const fuelEx180Warn = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/fox/transfer-factory-34-9-180mm')],
+      { frame: fuelExLLow, stockShock: fuelExStockShock },
+    );
+    expect(fuelEx180Warn.status).toBe('compatible');
+    expect(fuelEx180Warn.mismatches).toEqual([]);
+    expect(fuelEx180Warn.warnings.map((w) => w.code)).toContain('SEATPOST_FULL_INSERTION');
+
+    // Valid: 31.6x150mm (253mm) & 31.6x180mm (288mm) fit Yeti SB140 29 LG (316.8mm max) cleanly;
+    // SB140 29 SM (242.8mm max) warns SEATPOST_FULL_INSERTION on both
+    for (const postId of [
+      'openbikespec.org/part/fox/transfer-factory-31-6-150mm',
+      'openbikespec.org/part/fox/transfer-factory-31-6-180mm',
+    ]) {
+      const lgFit = evaluateBuildCompatibility([getPart(postId)], {
+        frame: sb140Lg,
+        stockShock: sb140StockShock,
+      });
+      expect(lgFit.status).toBe('compatible');
+      expect(lgFit.mismatches).toEqual([]);
+      expect(lgFit.warnings).toEqual([]);
+
+      const smWarn = evaluateBuildCompatibility([getPart(postId)], {
+        frame: sb140Sm,
+        stockShock: sb140StockShock,
+      });
+      expect(smWarn.status).toBe('compatible');
+      expect(smWarn.mismatches).toEqual([]);
+      expect(smWarn.warnings.map((w) => w.code)).toContain('SEATPOST_FULL_INSERTION');
+    }
+
+    // Valid: synthetic 30.9mm internal-dropper frame accepts 30.9x150mm (253<=265mm) cleanly and
+    // warns SEATPOST_FULL_INSERTION on 30.9x180mm (288>265mm)
+    const synthetic309Frame = {
+      name: 'Synthetic 30.9mm Trail Frame',
+      interfaces: [
+        {
+          role: 'seatpost',
+          spec: '30.9',
+          params: { diameterMm: 30.9, maxInsertionMm: 265, dropperRouting: 'internal' },
+        },
+      ],
+    };
+    const fit309x150 = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/fox/transfer-factory-30-9-150mm')],
+      { frame: synthetic309Frame },
+    );
+    expect(fit309x150.status).toBe('compatible');
+    expect(fit309x150.mismatches).toEqual([]);
+    expect(fit309x150.warnings).toEqual([]);
+
+    const warn309x180 = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/fox/transfer-factory-30-9-180mm')],
+      { frame: synthetic309Frame },
+    );
+    expect(warn309x180.status).toBe('compatible');
+    expect(warn309x180.mismatches).toEqual([]);
+    expect(warn309x180.warnings.map((w) => w.code)).toContain('SEATPOST_FULL_INSERTION');
+
+    // Invalid: 230x65mm FLOAT X2 Factory and DHX2 Factory reject Ibis Ripmo V3 (230x60mm shock)
+    for (const shockId of [
+      'openbikespec.org/part/fox/float-x2-factory-230x65',
+      'openbikespec.org/part/fox/dhx2-factory-230x65',
+    ]) {
+      const wrongShock = evaluateBuildCompatibility([getPart(shockId)], { frame: ripmoLg });
+      expect(wrongShock.status).toBe('mismatch');
+      expect(wrongShock.mismatches.some((m) => m.comparison.role === 'rear_shock')).toBe(true);
+    }
+
+    // Invalid: 30.9mm and 31.6mm Transfer Factory posts mismatch 34.9mm Ripmo V3 seat tube;
+    // 34.9mm Transfer Factory post mismatches 31.6mm Yeti SB140 seat tube
+    for (const wrongPostId of [
+      'openbikespec.org/part/fox/transfer-factory-30-9-150mm',
+      'openbikespec.org/part/fox/transfer-factory-30-9-180mm',
+      'openbikespec.org/part/fox/transfer-factory-31-6-150mm',
+      'openbikespec.org/part/fox/transfer-factory-31-6-180mm',
+    ]) {
+      const wrongDia = evaluateBuildCompatibility([getPart(wrongPostId)], { frame: ripmoLg });
+      expect(wrongDia.status).toBe('mismatch');
+      expect(wrongDia.mismatches.some((m) => m.comparison.role === 'seatpost')).toBe(true);
+    }
+
+    const post349OnSb140 = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/fox/transfer-factory-34-9-150mm')],
+      { frame: sb140Lg, stockShock: sb140StockShock },
+    );
+    expect(post349OnSb140.status).toBe('mismatch');
+    expect(post349OnSb140.mismatches.some((m) => m.comparison.role === 'seatpost')).toBe(true);
+  });
 });
