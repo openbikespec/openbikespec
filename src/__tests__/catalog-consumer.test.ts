@@ -764,11 +764,18 @@ describe('catalog consumer robustness', () => {
       'openbikespec.org/part/maxxis/rambler-700x40c-dual-exo-tr',
       'openbikespec.org/part/panaracer/gravelking-sk-tlr-700x40c',
       'openbikespec.org/part/panaracer/gravelking-ss-tlr-700x40c',
+      'openbikespec.org/part/pirelli/cinturato-gravel-h-high-performance-700x40c',
+      'openbikespec.org/part/pirelli/cinturato-gravel-m-high-performance-700x40c',
+      'openbikespec.org/part/pirelli/p-zero-race-tlr-700x28c',
+      'openbikespec.org/part/pirelli/p-zero-race-tlr-700x30c',
+      'openbikespec.org/part/pirelli/p-zero-race-tlr-rs-700x28c',
+      'openbikespec.org/part/pirelli/p-zero-race-tlr-rs-700x30c',
       'openbikespec.org/part/schwalbe/g-one-rs-pro-700x40c',
     ]) {
       expect(fitting700cTubelessIds).toContain(expectedId);
     }
     for (const excludedId of [
+      'openbikespec.org/part/pirelli/cinturato-gravel-m-high-performance-700x45c',
       'openbikespec.org/part/maxxis/minion-dhf-29x2-50-wt-3c-maxxterra-exo-tr',
       'openbikespec.org/part/maxxis/minion-dhr-ii-29x2-40-wt-3c-maxxterra-exo-tr',
       'openbikespec.org/part/maxxis/assegai-29x2-50-wt-3c-maxxterra-exo-plus-tr',
@@ -3732,5 +3739,98 @@ describe('catalog consumer robustness', () => {
     expect(sidluxeOnHardtail.status).toBe('unknown');
     expect(sidluxeOnHardtail.unknownParts).toBe(1);
     expect(sidluxeOnHardtail.mismatches).toEqual([]);
+
+    // Pirelli Cinturato Gravel M/H High Performance Line & P ZERO Race TLR / RS tires
+    const pirelliGravelH40 = getPart(
+      'openbikespec.org/part/pirelli/cinturato-gravel-h-high-performance-700x40c',
+    );
+    const pirelliGravelM40 = getPart(
+      'openbikespec.org/part/pirelli/cinturato-gravel-m-high-performance-700x40c',
+    );
+    const pirelliGravelM45 = getPart(
+      'openbikespec.org/part/pirelli/cinturato-gravel-m-high-performance-700x45c',
+    );
+    const pirelliPZero28 = getPart('openbikespec.org/part/pirelli/p-zero-race-tlr-700x28c');
+    const pirelliPZero30 = getPart('openbikespec.org/part/pirelli/p-zero-race-tlr-700x30c');
+    const pirelliPZeroRs28 = getPart('openbikespec.org/part/pirelli/p-zero-race-tlr-rs-700x28c');
+    const pirelliPZeroRs30 = getPart('openbikespec.org/part/pirelli/p-zero-race-tlr-rs-700x30c');
+
+    for (const [tire, expectedWeight] of [
+      [pirelliGravelH40, 500],
+      [pirelliGravelM40, 520],
+      [pirelliGravelM45, 570],
+      [pirelliPZero28, 315],
+      [pirelliPZero30, 335],
+      [pirelliPZeroRs28, 290],
+      [pirelliPZeroRs30, 310],
+    ] as const) {
+      expect(tire.weightGrams).toBe(expectedWeight);
+      expect(tire.provenance?.originCountries).toEqual(['IT']);
+      expect(tire.tire?.hooklessCompatible).toBe(true);
+      expect(tire.tire?.maxHooklessPressureBar).toBeUndefined();
+    }
+
+    // Valid road builds: P ZERO Race TLR & RS 28c/30c on Cervelo Caledonia Gen 2 + hookless Zipp 303 S
+    for (const roadTire of [pirelliPZero28, pirelliPZero30, pirelliPZeroRs28, pirelliPZeroRs30]) {
+      const roadBuild = evaluateBuildCompatibility(
+        [getPart('openbikespec.org/part/zipp/303-s-700c-centerlock-xdr'), roadTire],
+        { frame: caledonia54, stockFork: caledoniaFork },
+      );
+      expect(roadBuild.status).toBe('compatible');
+      expect(roadBuild.mismatches).toEqual([]);
+      expect(roadBuild.warnings).toEqual([]);
+      expect(roadBuild.unknownParts).toBe(0);
+    }
+
+    // Valid gravel builds: Cinturato Gravel H/M 40c & 45c on Santa Cruz Stigmata 4 + hookless Zipp 303 XPLR S
+    for (const gravelTire of [pirelliGravelH40, pirelliGravelM40, pirelliGravelM45]) {
+      const gravelBuild = evaluateBuildCompatibility(
+        [getPart('openbikespec.org/part/zipp/303-xplr-s-700c-centerlock-xdr'), gravelTire],
+        { frame: ckStigmataM, stockFork: ckStigmataFork },
+      );
+      expect(gravelBuild.status).toBe('compatible');
+      expect(gravelBuild.mismatches).toEqual([]);
+      expect(gravelBuild.warnings).toEqual([]);
+      expect(gravelBuild.unknownParts).toBe(0);
+    }
+
+    // Invalid: road 28c/30c tires rejected on wide 32mm-internal hookless Zipp 303 XPLR S (40-61mm)
+    for (const roadTire of [pirelliPZero28, pirelliPZeroRs30]) {
+      const narrowOnXplr = evaluateBundleCompatibility(
+        [getPart('openbikespec.org/part/zipp/303-xplr-s-700c-centerlock-xdr'), roadTire],
+        undefined,
+      );
+      expect(narrowOnXplr.status).toBe('mismatch');
+      expect(narrowOnXplr.mismatches.some((m) => m.comparison.key === 'wheel_bsd::tire_width')).toBe(
+        true,
+      );
+    }
+
+    // Invalid: Cinturato Gravel M 700x45c exceeds Surly Midnight Special (42mm rear 700c) and Caledonia (34mm)
+    const pirelli45OnMidnight = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/dt-swiss/gr-1600-spline-25-700c-centerlock-hg-11'), pirelliGravelM45],
+      { frame: midnightSpecial, stockFork: midnightFork },
+    );
+    expect(pirelli45OnMidnight.status).toBe('mismatch');
+    expect(pirelli45OnMidnight.mismatches.some((m) => m.comparison.key === 'tire_clearance')).toBe(
+      true,
+    );
+
+    const pirelli45OnCaledonia = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/zipp/303-s-700c-centerlock-xdr'), pirelliGravelM45],
+      { frame: caledonia54, stockFork: caledoniaFork },
+    );
+    expect(pirelli45OnCaledonia.status).toBe('mismatch');
+    expect(pirelli45OnCaledonia.mismatches.some((m) => m.comparison.key === 'tire_clearance')).toBe(
+      true,
+    );
+
+    // Invalid: 700c Cinturato Gravel M rejected on 650b wheelset
+    const pirelli700On650b = evaluateBundleCompatibility(
+      [getPart('openbikespec.org/part/dt-swiss/gr-1600-spline-25-650b-centerlock-hg-11'), pirelliGravelM40],
+      undefined,
+    );
+    expect(pirelli700On650b.status).toBe('mismatch');
+    expect(pirelli700On650b.mismatches.some((m) => m.comparison.key === 'wheel_bsd')).toBe(true);
   });
 });
