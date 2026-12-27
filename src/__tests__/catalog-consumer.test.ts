@@ -4974,4 +4974,177 @@ describe('catalog consumer robustness', () => {
       klamperFmOnSpur.mismatches.some((m) => m.comparison.role === 'brake_mount'),
     ).toBe(true);
   });
+
+  it('validates Trek Fuel EX C Gen 6 carbon trail frames across 27.5" and 29" builds', () => {
+    const fuelExIds = [
+      'openbikespec.org/frame/trek/fuel-ex-c/gen6/xs-low',
+      'openbikespec.org/frame/trek/fuel-ex-c/gen6/s-27-5-low',
+      'openbikespec.org/frame/trek/fuel-ex-c/gen6/s-29-low',
+      'openbikespec.org/frame/trek/fuel-ex-c/gen6/m-low',
+      'openbikespec.org/frame/trek/fuel-ex-c/gen6/ml-low',
+      'openbikespec.org/frame/trek/fuel-ex-c/gen6/l-low',
+      'openbikespec.org/frame/trek/fuel-ex-c/gen6/xl-low',
+    ];
+    for (const id of fuelExIds) {
+      const f = getFrame(id);
+      expect(f.weightGrams).toBeNull();
+      expect(f.maxSystemWeightKg).toBe(136);
+      expect(f.stockShockId).toBe('openbikespec.org/part/fox/float-x-factory-185x55-trunnion');
+      expect(f.geometry?.rearTravelMm).toBe(140);
+      expect(f.geometry?.settingLabel).toBe('Low');
+    }
+
+    const fuelExXs = getFrame('openbikespec.org/frame/trek/fuel-ex-c/gen6/xs-low');
+    const fuelExS275 = getFrame('openbikespec.org/frame/trek/fuel-ex-c/gen6/s-27-5-low');
+    const fuelExM = getFrame('openbikespec.org/frame/trek/fuel-ex-c/gen6/m-low');
+    const floatX185 = getPart('openbikespec.org/part/fox/float-x-factory-185x55-trunnion');
+
+    // Valid: M (29") chassis build (frame + stock FOX FLOAT X Factory 185x55 trunnion + SRAM X0 Eagle
+    // Transmission + 34.9mm BikeYoke Revive Max 160mm (254mm <= 255mm max insertion) + Shimano 4-piston brakes)
+    const fuelExMChassisBuild = evaluateBuildCompatibility(
+      [
+        ...getBundleParts('openbikespec.org/bundle/sram/x0-eagle-transmission-1x12-10-52t'),
+        getPart('openbikespec.org/part/bikeyoke/revive-max-3-0-34-9-160mm'),
+        getPart('openbikespec.org/part/shimano/br-m8120'),
+        getPart('openbikespec.org/part/shimano/bl-m8100'),
+        getPart('openbikespec.org/part/shimano/rt-cl800-180mm'),
+      ],
+      { frame: fuelExM, stockShock: floatX185 },
+    );
+    expect(fuelExMChassisBuild.status).toBe('compatible');
+    expect(fuelExMChassisBuild.mismatches).toEqual([]);
+    expect(fuelExMChassisBuild.warnings).toEqual([]);
+    expect(fuelExMChassisBuild.unknownParts).toBe(0);
+
+    // Valid: M (29") full wheel/fork/tire build (150mm Lyrik Ultimate 29", Boost 29" wheels, 29x2.50" tire);
+    // fork evaluates unknown (unknownParts: 1 -> no_known_conflicts) because proprietary angle-adjust headset omits SHIS/crown_race
+    const fuelExMFullBuild = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/rockshox/fs-lyrk-ult-d2-29-150mm-44mm'),
+        ...getBundleParts('openbikespec.org/bundle/sram/x0-eagle-transmission-1x12-10-52t'),
+        getPart('openbikespec.org/part/bikeyoke/revive-max-3-0-34-9-160mm'),
+        getPart('openbikespec.org/part/dt-swiss/ex-1700-classic-30-29-boost-centerlock-xd'),
+        getPart('openbikespec.org/part/maxxis/minion-dhf-29x2-50-wt-3c-maxxterra-exo-tr'),
+        getPart('openbikespec.org/part/shimano/br-m8120'),
+        getPart('openbikespec.org/part/shimano/bl-m8100'),
+        getPart('openbikespec.org/part/shimano/rt-cl800-180mm'),
+      ],
+      { frame: fuelExM, stockShock: floatX185 },
+    );
+    expect(fuelExMFullBuild.status).toBe('no_known_conflicts');
+    expect(fuelExMFullBuild.mismatches).toEqual([]);
+    expect(fuelExMFullBuild.warnings).toEqual([]);
+    expect(fuelExMFullBuild.unknownParts).toBe(1);
+
+    // Valid: M (29") also accepts a 27.5" rear wheel/tire (mullet setup, High Mino Link + 160mm fork per Trek FAQ)
+    const fuelExMMulletRear = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/dt-swiss/ex-1700-classic-30-27-5-boost-centerlock-xd'),
+        getPart('openbikespec.org/part/maxxis/minion-dhr-ii-27-5x2-40-wt-exo-tr'),
+      ],
+      { frame: fuelExM, stockShock: floatX185 },
+    );
+    expect(fuelExMMulletRear.status).toBe('compatible');
+    expect(fuelExMMulletRear.mismatches).toEqual([]);
+    expect(fuelExMMulletRear.warnings.map((w) => w.code)).toEqual(['UNCHECKED_FRONT_WITHOUT_FORK']);
+
+    // Valid: XS (27.5" dedicated) build with 27.5" wheelset/tire and Shimano Deore XT M8100 1x12
+    const fuelExXsBuild = evaluateBuildCompatibility(
+      [
+        ...getBundleParts('openbikespec.org/bundle/shimano/deore-xt-m8100-1x12-10-51t'),
+        getPart('openbikespec.org/part/dt-swiss/ex-1700-classic-30-27-5-boost-centerlock-micro-spline'),
+        getPart('openbikespec.org/part/maxxis/minion-dhr-ii-27-5x2-40-wt-exo-tr'),
+      ],
+      { frame: fuelExXs, stockShock: floatX185 },
+    );
+    expect(fuelExXsBuild.status).toBe('compatible');
+    expect(fuelExXsBuild.mismatches).toEqual([]);
+    expect(fuelExXsBuild.warnings.map((w) => w.code)).toEqual(['UNCHECKED_FRONT_WITHOUT_FORK']);
+
+    // Warning: 34.9mm x 160mm BikeYoke Revive Max (254mm full insertion) exceeds XS 205mm max seatpost insertion
+    const fuelExXsDeepDropper = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/bikeyoke/revive-max-3-0-34-9-160mm')],
+      { frame: fuelExXs, stockShock: floatX185 },
+    );
+    expect(fuelExXsDeepDropper.status).toBe('compatible');
+    expect(fuelExXsDeepDropper.warnings.map((w) => w.code)).toContain('SEATPOST_FULL_INSERTION');
+
+    // Invalid: dedicated 27.5" XS and S 27.5 frames reject 29" wheelsets
+    for (const small275 of [fuelExXs, fuelExS275]) {
+      const wheelMismatch = evaluateBuildCompatibility(
+        [getPart('openbikespec.org/part/dt-swiss/ex-1700-classic-30-29-boost-centerlock-xd')],
+        { frame: small275, stockShock: floatX185 },
+      );
+      expect(wheelMismatch.status).toBe('mismatch');
+      expect(wheelMismatch.mismatches.some((m) => m.comparison.key === 'wheel_envelope::bsd')).toBe(
+        true,
+      );
+    }
+
+    // Invalid: 160mm rear rotor (<180mm native), 210x55 shock (!= 185x55-trunnion), 31.6mm seatpost,
+    // PF92 BB, 40T chainring (>34T max), and front derailleur all mismatch M
+    const fuelExMWrongHardware = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/sram/rt-cln-a2-160mm-6-bolt'),
+        getPart('openbikespec.org/part/fox/float-x-factory-210x55'),
+        getPart('openbikespec.org/part/bikeyoke/revive-3-0-31-6-160mm'),
+        getPart('openbikespec.org/part/sram/bb-dub-pf-a1-pf92'),
+        getPart('openbikespec.org/part/sram/fc-apx-1w-d1-40t-170mm'),
+        getPart('openbikespec.org/part/shimano/fd-rx820'),
+      ],
+      { frame: fuelExM },
+    );
+    expect(fuelExMWrongHardware.status).toBe('mismatch');
+    expect(
+      fuelExMWrongHardware.mismatches.some((m) => m.comparison.key === 'brake_mount::rotor_limit'),
+    ).toBe(true);
+    expect(fuelExMWrongHardware.mismatches.some((m) => m.comparison.role === 'rear_shock')).toBe(
+      true,
+    );
+    expect(fuelExMWrongHardware.mismatches.some((m) => m.comparison.role === 'seatpost')).toBe(
+      true,
+    );
+    expect(
+      fuelExMWrongHardware.mismatches.some((m) => m.comparison.role === 'bottom_bracket'),
+    ).toBe(true);
+    expect(
+      fuelExMWrongHardware.mismatches.some(
+        (m) => m.comparison.key === 'drivetrain::frame_chainring_clearance',
+      ),
+    ).toBe(true);
+    expect(
+      fuelExMWrongHardware.mismatches.some((m) => m.comparison.key === 'drivetrain::front_derailleur'),
+    ).toBe(true);
+
+    // Invalid: 29x2.60" (66mm) rear-positioned tire exceeds 63.5mm (2.5") rear clearance
+    const rekon26 = getPart('openbikespec.org/part/maxxis/rekon-29x2-60-dual-exo-tr');
+    const rearRekon26: CompatibilityPart = {
+      ...rekon26,
+      interfaces: (rekon26.interfaces ?? []).map((iface) =>
+        iface.role === 'wheel_bsd' ? { ...iface, position: 'rear' } : iface,
+      ),
+    };
+    const fuelExMOversizedTire = evaluateBuildCompatibility([rearRekon26], {
+      frame: fuelExM,
+      stockShock: floatX185,
+    });
+    expect(fuelExMOversizedTire.status).toBe('mismatch');
+    expect(
+      fuelExMOversizedTire.mismatches.some((m) => m.comparison.key === 'tire_clearance'),
+    ).toBe(true);
+
+    // Documented Layer 3 engine blind spots (tracked in review-inbox.md Run 43 Pass B):
+    // 1) Bare proprietary-headset frame omitting headset/crown_race leaves forks unknown (even 180mm ZEB);
+    // 2) 55mm-only frame chainline silently passes 52mm Boost MTB cranks (FC-M8100-1).
+    const fuelExMForkBlindSpot = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/rockshox/fs-zeb-ult-a3-29-180mm-44mm'),
+        getPart('openbikespec.org/part/shimano/fc-m8100-1-32t-170mm'),
+      ],
+      { frame: fuelExM, stockShock: floatX185 },
+    );
+    expect(fuelExMForkBlindSpot.status).toBe('no_known_conflicts');
+    expect(fuelExMForkBlindSpot.mismatches).toEqual([]);
+    expect(fuelExMForkBlindSpot.unknownParts).toBe(1);
+  });
 });
