@@ -1,0 +1,35 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/magura/mdr-p-180mm-6-bolt",
+    "name": "Magura MDR-P 180mm Rotor (6-Bolt)",
+    "type": "rotor",
+    "tags": [
+      "mtb",
+      "disc-brake",
+      "two-piece"
+    ],
+    "brand": "Magura",
+    "model": "MDR-P",
+    "specs": "180mm two-piece disc brake rotor (aluminum-magnesium-silicon alloy inner ring, martensitic chrome steel outer ring), 2.0mm nominal thickness (1.8mm wear limit), 6-bolt mount",
+    "weightGrams": 190,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "rotor_mount",
+        "spec": "6-bolt"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://magura.com/product/mdr-p/",
+    "asOf": "2026-12-27",
+    "notes": "Claimed 190g from magura.com product page (180/203/220mm listed as 190/216/241g; weighing condition not specified by Magura). 2.0mm nominal thickness and 1.8mm minimum wear limit. Includes 6 steel mounting bolts (Torx T25, 6 Nm tightening torque per MAGURA Disc Brake Rotor Assembly Instructions 2600859-02-2025). Not approved for use with Centerlock adapters per MAGURA assembly instructions.",
+    "rotor": {
+      "diameterMm": 180,
+      "thicknessMm": 2
+    }
+  }
+}
