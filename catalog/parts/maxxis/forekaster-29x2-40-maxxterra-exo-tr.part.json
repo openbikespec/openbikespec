@@ -1,0 +1,44 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/maxxis/forekaster-29x2-40-maxxterra-exo-tr",
+    "name": "Maxxis Forekaster 29x2.40\" (MaxxTerra, EXO, TR)",
+    "type": "tire",
+    "tags": [
+      "mtb",
+      "xc",
+      "trail",
+      "29er",
+      "tubeless"
+    ],
+    "brand": "Maxxis",
+    "model": "Forekaster",
+    "sku": "TB00677100",
+    "specs": "29x2.40 in (ETRTO 61-622), MaxxTerra compound, 60 TPI, EXO sidewall protection, optimized for 30-35mm internal rim width, Tubeless Ready, foldable bead, 50 psi max, black",
+    "weightGrams": 939,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "wheel_bsd",
+        "spec": "622"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.maxxis.com/us/tire/forekaster/",
+    "asOf": "2026-12-27",
+    "notes": "Gen 2 Forekaster (released July 2022) black MaxxTerra EXO/TR 29x2.40 variant (TB00677100).",
+    "tire": {
+      "bsdMm": 622,
+      "widthMm": 61,
+      "tubelessReady": true,
+      "recommendedRimWidthMm": {
+        "min": 30,
+        "max": 35
+      },
+      "hooklessCompatible": true
+    }
+  }
+}
