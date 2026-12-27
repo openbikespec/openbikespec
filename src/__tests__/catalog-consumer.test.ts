@@ -4299,4 +4299,146 @@ describe('catalog consumer robustness', () => {
     expect(mdrPClOnSixBolt.status).toBe('mismatch');
     expect(mdrPClOnSixBolt.mismatches.some((m) => m.comparison.role === 'rotor_mount')).toBe(true);
   });
+
+  it('validates Shimano GRX RD-RX822-SGS, RX610 1x12 parts, and 10-51T bikepacking bundles', () => {
+    const rdRx822Sgs = getPart('openbikespec.org/part/shimano/rd-rx822-sgs');
+    const fcRx61038 = getPart('openbikespec.org/part/shimano/fc-rx610-1-38t-170mm');
+    const fcRx61040 = getPart('openbikespec.org/part/shimano/fc-rx610-1-40t-170mm');
+    const stRx610R = getPart('openbikespec.org/part/shimano/st-rx610-r');
+    const blRx610L = getPart('openbikespec.org/part/shimano/bl-rx610-l');
+    const brRx410F = getPart('openbikespec.org/part/shimano/br-rx410-f');
+    const brRx410R = getPart('openbikespec.org/part/shimano/br-rx410-r');
+
+    const crux56 = getFrame('openbikespec.org/frame/specialized/s-works-crux/2026/56');
+    const cruxFork = crux56.stockForkId ? getPart(crux56.stockForkId) : undefined;
+    const grizlM = getFrame('openbikespec.org/frame/canyon/grizl-cf/r126/m');
+    const grizlFork = grizlM.stockForkId ? getPart(grizlM.stockForkId) : undefined;
+    const checkpointMl = getFrame('openbikespec.org/frame/trek/checkpoint-sl/gen3/ml');
+    const checkpointFork = checkpointMl.stockForkId
+      ? getPart(checkpointMl.stockForkId)
+      : undefined;
+    const ripmoLg = getFrame('openbikespec.org/frame/ibis/ripmo/v3/lg');
+
+    // Valid: Specialized S-Works Crux (BSA-68, UDH) + GRX RX822-SGS 1x12 10-51T bundle + Micro Spline GRC 1400
+    const cruxRx822SgsBuild = evaluateBuildCompatibility(
+      [
+        ...getBundleParts('openbikespec.org/bundle/shimano/grx-rx822-sgs-1x12-10-51t'),
+        getPart('openbikespec.org/part/dt-swiss/grc-1400-dicut-30-700c-centerlock-micro-spline'),
+        getPart('openbikespec.org/part/schwalbe/g-one-overland-pro-700x45c'),
+        getPart('openbikespec.org/part/shimano/rt-cl800-160mm'),
+        getPart('openbikespec.org/part/ritchey/wcs-venturemax-31-8mm-440mm'),
+      ],
+      { frame: crux56, stockFork: cruxFork },
+    );
+    expect(cruxRx822SgsBuild.status).toBe('compatible');
+    expect(cruxRx822SgsBuild.mismatches).toEqual([]);
+    expect(cruxRx822SgsBuild.warnings).toEqual([]);
+    expect(cruxRx822SgsBuild.unknownParts).toBe(0);
+
+    // Valid: Canyon Grizl CF R126 (PF41-86.5) + GRX RX610 1x12 38T / 10-51T bundle + SM-BB72-41B + G 1800 Micro Spline + RT-CL700
+    const grizlRx610Build = evaluateBuildCompatibility(
+      [
+        ...getBundleParts('openbikespec.org/bundle/shimano/grx-rx610-1x12-10-51t', {
+          includeOptional: false,
+        }),
+        getPart('openbikespec.org/part/shimano/sm-bb72-41b'),
+        getPart('openbikespec.org/part/dt-swiss/g-1800-spline-20-700c-centerlock-micro-spline'),
+        getPart('openbikespec.org/part/pirelli/cinturato-gravel-m-high-performance-700x45c'),
+        getPart('openbikespec.org/part/shimano/rt-cl700-160mm'),
+        getPart('openbikespec.org/part/ritchey/wcs-beacon-31-8mm-440mm'),
+      ],
+      { frame: grizlM, stockFork: grizlFork },
+    );
+    expect(grizlRx610Build.status).toBe('compatible');
+    expect(grizlRx610Build.mismatches).toEqual([]);
+    expect(grizlRx610Build.warnings).toEqual([]);
+    expect(grizlRx610Build.unknownParts).toBe(0);
+
+    // Valid: Trek Checkpoint SL Gen 3 (T47-85.5) + FC-RX610-1 40T 170mm + RD-RX822-SGS + RX610 controls/calipers + Chris King T47 24i
+    const checkpointRx61040tBuild = evaluateBuildCompatibility(
+      [
+        stRx610R,
+        blRx610L,
+        brRx410F,
+        brRx410R,
+        rdRx822Sgs,
+        fcRx61040,
+        getPart('openbikespec.org/part/shimano/cs-m8100-12-10-51t'),
+        getPart('openbikespec.org/part/shimano/cn-m8100'),
+        getPart('openbikespec.org/part/chris-king/threadfit-t47-24i'),
+        getPart('openbikespec.org/part/dt-swiss/g-1800-spline-20-700c-centerlock-micro-spline'),
+        getPart('openbikespec.org/part/shimano/rt-cl700-160mm'),
+      ],
+      { frame: checkpointMl, stockFork: checkpointFork },
+    );
+    expect(checkpointRx61040tBuild.status).toBe('compatible');
+    expect(checkpointRx61040tBuild.mismatches).toEqual([]);
+    expect(checkpointRx61040tBuild.warnings).toEqual([]);
+    expect(checkpointRx61040tBuild.unknownParts).toBe(0);
+
+    // Invalid: Micro Spline 10-51T GRX RX610 bundle paired with HG-11 gravel wheelset fails freehub check
+    const rx610OnHg11Wheel = evaluateBuildCompatibility(
+      [
+        ...getBundleParts('openbikespec.org/bundle/shimano/grx-rx610-1x12-10-51t'),
+        getPart('openbikespec.org/part/dt-swiss/g-1800-spline-20-700c-centerlock-hg-11'),
+      ],
+      { frame: crux56, stockFork: cruxFork },
+    );
+    expect(rx610OnHg11Wheel.status).toBe('mismatch');
+    expect(rx610OnHg11Wheel.mismatches.some((m) => m.comparison.role === 'freehub')).toBe(true);
+
+    // Invalid: ST-RX610-R (shimano_road_12_mech) paired with MTB RD-M8100-SGS (shimano_mtb_12_mech) fails shift_actuation
+    const rx610WithMtbRd = evaluateBundleCompatibility(
+      [stRx610R, getPart('openbikespec.org/part/shimano/rd-m8100-sgs')],
+      undefined,
+    );
+    expect(rx610WithMtbRd.status).toBe('mismatch');
+    expect(rx610WithMtbRd.mismatches.some((m) => m.comparison.role === 'shift_actuation')).toBe(
+      true,
+    );
+
+    // Invalid: ST-RX610-R / BL-RX610-L (hydraulic_mineral_shimano) paired with LV caliper BR-M8220 fails brake_actuation
+    const rx610WithLvCaliper = evaluateBundleCompatibility(
+      [stRx610R, blRx610L, getPart('openbikespec.org/part/shimano/br-m8220')],
+      undefined,
+    );
+    expect(rx610WithLvCaliper.status).toBe('mismatch');
+    expect(rx610WithLvCaliper.mismatches.some((m) => m.comparison.role === 'brake_actuation')).toBe(
+      true,
+    );
+
+    // Invalid: FC-RX610-1 (HTII-24 road spindle) on BSA-73 MTB frame fails crank_spindle::shell_width
+    const rx610CrankOnBsa73 = evaluateBuildCompatibility([fcRx61038], { frame: ripmoLg });
+    expect(rx610CrankOnBsa73.status).toBe('mismatch');
+    expect(
+      rx610CrankOnBsa73.mismatches.some((m) => m.comparison.key === 'crank_spindle::shell_width'),
+    ).toBe(true);
+
+    // Invalid: ST-RX610-R (23.8mm drop-bar clamp) paired with 22.2mm MTB riser bar fails control_clamp
+    const rx610OnFlatBar = evaluateBundleCompatibility(
+      [stRx610R, getPart('openbikespec.org/part/pnw/loam-carbon-handlebar-35mm-38mm')],
+      undefined,
+    );
+    expect(rx610OnFlatBar.status).toBe('mismatch');
+    expect(rx610OnFlatBar.mismatches.some((m) => m.comparison.role === 'control_clamp')).toBe(true);
+
+    // Warning: BR-RX410-F (1.8mm recommended) emits ROTOR_THICKNESS_RECOMMENDATION with 2.0mm Magura rotor
+    const rx410With2mmRotor = evaluateBundleCompatibility(
+      [brRx410F, getPart('openbikespec.org/part/magura/mdr-p-cl-180mm')],
+      undefined,
+    );
+    expect(rx410With2mmRotor.status).toBe('compatible');
+    expect(rx410With2mmRotor.mismatches).toEqual([]);
+    expect(rx410With2mmRotor.warnings.map((w) => w.code)).toEqual([
+      'ROTOR_THICKNESS_RECOMMENDATION',
+    ]);
+
+    // Active Layer 3 blind spot: RD-RX822-SGS sets minLowCogTeeth=51, but compatibility.ts does not yet
+    // enforce cassette.maxTeeth >= rearDerailleur.minLowCogTeeth against 10-45T cassettes.
+    const rx822SgsWith1045 = evaluateBundleCompatibility(
+      [rdRx822Sgs, getPart('openbikespec.org/part/shimano/cs-m8100-12-10-45t')],
+      undefined,
+    );
+    expect(rx822SgsWith1045.status).toBe('compatible');
+  });
 });
