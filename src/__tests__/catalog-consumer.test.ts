@@ -4670,4 +4670,160 @@ describe('catalog consumer robustness', () => {
     expect(wrongHardware.mismatches.some((m) => m.comparison.key === 'axle::front')).toBe(true);
     expect(wrongHardware.mismatches.some((m) => m.comparison.key === 'axle::rear')).toBe(true);
   });
+
+  it('validates Specialized Stumpjumper 15 (S1-S6) frames and FOX FLOAT Factory GENIE shocks', () => {
+    const sj15S1 = getFrame('openbikespec.org/frame/specialized/stumpjumper-15/2025/s1');
+    const sj15S3 = getFrame('openbikespec.org/frame/specialized/stumpjumper-15/2025/s3');
+    const sj15S4 = getFrame('openbikespec.org/frame/specialized/stumpjumper-15/2025/s4');
+    const genie210x525 = sj15S1.stockShockId ? getPart(sj15S1.stockShockId) : undefined;
+    const genie210x55 = sj15S4.stockShockId ? getPart(sj15S4.stockShockId) : undefined;
+    expect(genie210x525?.id).toBe('openbikespec.org/part/fox/float-factory-genie-210x52-5');
+    expect(genie210x55?.id).toBe('openbikespec.org/part/fox/float-factory-genie-210x55');
+
+    // Valid: S4 29er build (210x55 GENIE shock, 150mm fork, X0 Transmission, Maven Silver + 200mm rotor, 34.9mm 160mm dropper <= 255mm max insertion)
+    const sj15S4Build = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/rockshox/fs-lyrk-ult-d2-29-150mm-44mm'),
+        ...getBundleParts('openbikespec.org/bundle/sram/x0-eagle-transmission-1x12-10-52t'),
+        getPart('openbikespec.org/part/sram/db-mvn-slv-a1'),
+        getPart('openbikespec.org/part/sram/rt-hs-2-a1-200mm-centerlock'),
+        getPart('openbikespec.org/part/dt-swiss/xmc-1500-spline-30-29-boost-centerlock-xd'),
+        getPart('openbikespec.org/part/continental/kryptotal-fr-enduro-soft-29x2-40'),
+        getPart('openbikespec.org/part/continental/kryptotal-re-enduro-soft-29x2-40'),
+        getPart('openbikespec.org/part/bikeyoke/revive-max-3-0-34-9-160mm'),
+        getPart('openbikespec.org/part/bikeyoke/triggy-alpha-long'),
+        getPart('openbikespec.org/part/pnw/loam-stem-35mm-50mm'),
+        getPart('openbikespec.org/part/pnw/loam-carbon-handlebar-35mm-38mm'),
+      ],
+      { frame: sj15S4, stockShock: genie210x55 },
+    );
+    expect(sj15S4Build.status).toBe('compatible');
+    expect(sj15S4Build.mismatches).toEqual([]);
+    expect(sj15S4Build.warnings).toEqual([]);
+    expect(sj15S4Build.unknownParts).toBe(0);
+
+    // Valid: S1 mixed-wheel build (210x52.5 GENIE shock, 140mm 29er fork, 29" front / 27.5" rear mullet tires, native 180mm rear rotor)
+    const front29Tire = getPart('openbikespec.org/part/continental/kryptotal-fr-enduro-soft-29x2-40');
+    const rear275Tire = getPart(
+      'openbikespec.org/part/continental/kryptotal-re-enduro-soft-27-5x2-40',
+    );
+    const sj15S1MulletBuild = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/rockshox/fs-pike-ult-c2-29-140mm-44mm'),
+        ...getBundleParts('openbikespec.org/bundle/sram/x0-eagle-transmission-1x12-10-52t'),
+        getPart('openbikespec.org/part/sram/db-mvn-slv-a1'),
+        getPart('openbikespec.org/part/sram/rt-hs-2-a1-180mm-6-bolt'),
+        getPart('openbikespec.org/part/hope/pro-5-front-15x110-6-bolt-32h'),
+        getPart('openbikespec.org/part/hope/pro-5-rear-12x148-6-bolt-32h-xd'),
+        {
+          ...front29Tire,
+          interfaces: front29Tire.interfaces?.map((i) => ({ ...i, position: 'front' as const })),
+        },
+        {
+          ...rear275Tire,
+          interfaces: rear275Tire.interfaces?.map((i) => ({ ...i, position: 'rear' as const })),
+        },
+        getPart('openbikespec.org/part/pnw/loam-stem-35mm-50mm'),
+        getPart('openbikespec.org/part/pnw/loam-carbon-handlebar-35mm-38mm'),
+      ],
+      { frame: sj15S1, stockShock: genie210x525 },
+    );
+    expect(sj15S1MulletBuild.status).toBe('compatible');
+    expect(sj15S1MulletBuild.mismatches).toEqual([]);
+    expect(sj15S1MulletBuild.warnings).toEqual([]);
+    expect(sj15S1MulletBuild.unknownParts).toBe(0);
+
+    // Warning: S1 (245mm max insertion) warns when paired with 254mm full-insertion 34.9mm 160mm dropper
+    const sj15S1DropperWarn = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/bikeyoke/revive-max-3-0-34-9-160mm')],
+      { frame: sj15S1, stockShock: genie210x525 },
+    );
+    expect(sj15S1DropperWarn.status).toBe('compatible');
+    expect(sj15S1DropperWarn.mismatches).toEqual([]);
+    expect(sj15S1DropperWarn.warnings.map((w) => w.code)).toContain('SEATPOST_FULL_INSERTION');
+
+    // Invalid: S1 is mixed-wheel (27.5" rear) only and rejects a 29" rear wheelset
+    const sj15S1Full29Wheel = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/dt-swiss/ex-1700-classic-30-29-boost-centerlock-xd')],
+      { frame: sj15S1, stockShock: genie210x525 },
+    );
+    expect(sj15S1Full29Wheel.status).toBe('mismatch');
+    expect(
+      sj15S1Full29Wheel.mismatches.some((m) => m.comparison.key === 'wheel_envelope::bsd'),
+    ).toBe(true);
+
+    // Invalid: S1 (210x52.5) rejects 210x55 GENIE shock; S4 (210x55) rejects 210x52.5 GENIE shock
+    const sj15S1LongShock = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/fox/float-factory-genie-210x55')],
+      { frame: sj15S1 },
+    );
+    expect(sj15S1LongShock.status).toBe('mismatch');
+    expect(sj15S1LongShock.mismatches.some((m) => m.comparison.role === 'rear_shock')).toBe(true);
+
+    const sj15S4ShortShock = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/fox/float-factory-genie-210x52-5')],
+      { frame: sj15S4 },
+    );
+    expect(sj15S4ShortShock.status).toBe('mismatch');
+    expect(sj15S4ShortShock.mismatches.some((m) => m.comparison.role === 'rear_shock')).toBe(true);
+
+    // Invalid: S3 (200mm native rear post mount) rejects 180mm rear rotor
+    const sj15S3SmallRotor = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/sram/rt-hs-2-a1-180mm-centerlock')],
+      { frame: sj15S3, stockShock: genie210x55 },
+    );
+    expect(sj15S3SmallRotor.status).toBe('mismatch');
+    expect(
+      sj15S3SmallRotor.mismatches.some((m) => m.comparison.key === 'brake_mount::rotor_limit'),
+    ).toBe(true);
+
+    // Invalid: 29x2.50" rear tire (63.5mm) exceeds 61mm (2.4") max rear tire clearance
+    const sj15S4OversizedTire = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/maxxis/minion-dhf-29x2-50-wt-3c-maxxterra-exo-tr')],
+      { frame: sj15S4, stockShock: genie210x55 },
+    );
+    expect(sj15S4OversizedTire.status).toBe('mismatch');
+    expect(
+      sj15S4OversizedTire.mismatches.some((m) => m.comparison.key === 'tire_clearance'),
+    ).toBe(true);
+
+    // Invalid: 31.6mm seatpost, PF92 BB, IS41/28.6 upper headset, and 40T (>34T) chainring mismatch S4
+    const sj15S4WrongHardware = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/bikeyoke/revive-3-0-31-6-160mm'),
+        getPart('openbikespec.org/part/sram/bb-dub-pf-a1-pf92'),
+        getPart('openbikespec.org/part/chris-king/dropset-3'),
+        getPart('openbikespec.org/part/sram/fc-apx-1w-d1-40t-170mm'),
+      ],
+      { frame: sj15S4, stockShock: genie210x55 },
+    );
+    expect(sj15S4WrongHardware.status).toBe('mismatch');
+    expect(sj15S4WrongHardware.mismatches.some((m) => m.comparison.role === 'seatpost')).toBe(true);
+    expect(sj15S4WrongHardware.mismatches.some((m) => m.comparison.role === 'bottom_bracket')).toBe(
+      true,
+    );
+    expect(sj15S4WrongHardware.mismatches.some((m) => m.comparison.key === 'headset::upper')).toBe(
+      true,
+    );
+    expect(
+      sj15S4WrongHardware.mismatches.some(
+        (m) => m.comparison.key === 'drivetrain::frame_chainring_clearance',
+      ),
+    ).toBe(true);
+
+    // Documented Layer 3 engine blind spots (tracked in review-inbox.md Pass B):
+    // wireless-only frame routing vs mechanical XT M8100, 55mm-only frame chainline vs 52mm crank,
+    // and S1 140-150mm approved fork travel range vs 160mm fork currently evaluate compatible.
+    const sj15BlindSpots = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/rockshox/fs-lyrk-ult-d2-29-160mm-44mm'),
+        getPart('openbikespec.org/part/shimano/rd-m8100-sgs'),
+        getPart('openbikespec.org/part/shimano/sl-m8100-r'),
+        getPart('openbikespec.org/part/shimano/fc-m8100-1-32t-170mm'),
+      ],
+      { frame: sj15S1, stockShock: genie210x525 },
+    );
+    expect(sj15BlindSpots.status).toBe('compatible');
+    expect(sj15BlindSpots.mismatches).toEqual([]);
+  });
 });
