@@ -5760,4 +5760,202 @@ describe('catalog consumer robustness', () => {
     );
     expect(rival12FdWith13sXplr.status).toBe('compatible');
   });
+
+  it('evaluates Reserve 30|HD Carbon (29" & MX) and 30|SL Carbon Boost MTB wheelsets across valid, invalid, and MX builds', () => {
+    const rsv30Hd29Dt350 = getPart(
+      'openbikespec.org/part/reserve/30-hd-carbon-29-boost-dt350-6-bolt-xd',
+    );
+    const rsv30HdMxDt350 = getPart(
+      'openbikespec.org/part/reserve/30-hd-carbon-mx-boost-dt350-6-bolt-xd',
+    );
+    const rsv30Hd29Sidekick = getPart(
+      'openbikespec.org/part/reserve/30-hd-carbon-29-boost-sidekick-6-bolt-xd',
+    );
+    const rsv30HdMxSidekick = getPart(
+      'openbikespec.org/part/reserve/30-hd-carbon-mx-boost-sidekick-6-bolt-xd',
+    );
+    const rsv30Sl29Dt350 = getPart(
+      'openbikespec.org/part/reserve/30-sl-carbon-29-boost-dt350-6-bolt-xd',
+    );
+
+    expect(rsv30Hd29Dt350.weightGrams).toBe(1791);
+    expect(rsv30HdMxDt350.weightGrams).toBe(1788);
+    expect(rsv30Hd29Sidekick.weightGrams).toBe(1894);
+    expect(rsv30HdMxSidekick.weightGrams).toBe(1891);
+    expect(rsv30Sl29Dt350.weightGrams).toBe(1694);
+
+    for (const wheelset of [
+      rsv30Hd29Dt350,
+      rsv30HdMxDt350,
+      rsv30Hd29Sidekick,
+      rsv30HdMxSidekick,
+      rsv30Sl29Dt350,
+    ]) {
+      const wheelBsds = (wheelset.interfaces ?? []).filter((i) => i.role === 'wheel_bsd');
+      expect(wheelBsds).toHaveLength(2);
+      for (const iface of wheelBsds) {
+        expect(iface.params?.internalWidthMm).toBe(30);
+        expect(iface.params?.minTireWidthMm).toBe(55);
+        expect(iface.params?.maxTireWidthMm).toBe(66);
+        expect(iface.params?.maxTirePressureBar).toBe(3.4);
+        expect(iface.params?.hookless).toBeUndefined();
+      }
+    }
+
+    // Valid 29" trail/all-mountain build: Yeti SB140 29 + Lyrik 160mm + 30|HD 29 DT 350 + X0 T-Type + 6-bolt rotors + 29x2.40" tires
+    const yetiSb140Md = getFrame('openbikespec.org/frame/yeti/sb140-29/2026/md');
+    const lyrik160 = getPart('openbikespec.org/part/rockshox/fs-lyrk-ult-d2-29-160mm-44mm');
+    const x0BundleParts = getBundleParts(
+      'openbikespec.org/bundle/sram/x0-eagle-transmission-1x12-10-52t',
+    );
+    const valid29TrailBuild = evaluateBuildCompatibility(
+      [
+        lyrik160,
+        rsv30Hd29Dt350,
+        ...x0BundleParts,
+        getPart('openbikespec.org/part/hope/floating-rotor-200mm-6-bolt'),
+        getPart('openbikespec.org/part/continental/kryptotal-fr-enduro-soft-29x2-40'),
+        getPart('openbikespec.org/part/continental/kryptotal-re-enduro-soft-29x2-40'),
+      ],
+      { frame: yetiSb140Md },
+    );
+    expect(valid29TrailBuild.status).toBe('compatible');
+    expect(valid29TrailBuild.mismatches).toEqual([]);
+    expect(valid29TrailBuild.warnings).toEqual([]);
+
+    // Valid 29" lightweight trail/downcountry build: Transition Spur V2 + Pike 120mm + 30|SL 29 DT 350 + GX T-Type + 29x2.25" tire
+    const spurLgLow = getFrame('openbikespec.org/frame/transition/spur/v2/lg-low');
+    const pike120 = getPart('openbikespec.org/part/rockshox/fs-pike-ult-c2-29-120mm-44mm');
+    const gxTTypeParts = getBundleParts(
+      'openbikespec.org/bundle/sram/gx-eagle-transmission-1x12-10-52t',
+    );
+    const valid29SlBuild = evaluateBuildCompatibility(
+      [
+        pike120,
+        rsv30Sl29Dt350,
+        ...gxTTypeParts,
+        getPart('openbikespec.org/part/hope/floating-rotor-180mm-6-bolt'),
+        getPart('openbikespec.org/part/schwalbe/rick-xc-pro-29x2-25'),
+      ],
+      { frame: spurLgLow },
+    );
+    expect(valid29SlBuild.status).toBe('compatible');
+    expect(valid29SlBuild.mismatches).toEqual([]);
+    expect(valid29SlBuild.warnings).toEqual([]);
+
+    // Valid upper tire-width boundary (66 mm = 2.60") on 30|HD 29 e13 Sidekick + Yeti SB140 29 (66 mm clearance)
+    const valid26TireBuild = evaluateBuildCompatibility(
+      [
+        lyrik160,
+        rsv30Hd29Sidekick,
+        getPart('openbikespec.org/part/maxxis/rekon-29x2-60-dual-exo-tr'),
+      ],
+      { frame: yetiSb140Md },
+    );
+    expect(valid26TireBuild.status).toBe('compatible');
+    expect(valid26TireBuild.mismatches).toEqual([]);
+    expect(valid26TireBuild.warnings).toEqual([]);
+
+    // Invalid: 6-bolt Reserve wheelset rejects Center Lock rotor
+    const clRotorMismatch = evaluateBundleCompatibility(
+      [rsv30Hd29Dt350, getPart('openbikespec.org/part/magura/mdr-p-cl-203mm')],
+      undefined,
+    );
+    expect(clRotorMismatch.status).toBe('mismatch');
+    expect(clRotorMismatch.mismatches.some((m) => m.comparison.role === 'rotor_mount')).toBe(true);
+
+    // Invalid: XD Reserve wheelset rejects Shimano Micro Spline cassette
+    const microSplineMismatch = evaluateBundleCompatibility(
+      [rsv30Sl29Dt350, getPart('openbikespec.org/part/shimano/cs-m9101-12-10-51t')],
+      undefined,
+    );
+    expect(microSplineMismatch.status).toBe('mismatch');
+    expect(microSplineMismatch.mismatches.some((m) => m.comparison.role === 'freehub')).toBe(true);
+
+    // Invalid: 12x148 Boost wheelset rejected on 12x157 Super Boost Pivot Switchblade Gen 3
+    const switchbladeMd = getFrame('openbikespec.org/frame/pivot/switchblade/gen3/md-low');
+    const superBoostMismatch = evaluateBuildCompatibility([rsv30Hd29Dt350], {
+      frame: switchbladeMd,
+    });
+    expect(superBoostMismatch.status).toBe('mismatch');
+    expect(superBoostMismatch.mismatches.some((m) => m.comparison.role === 'axle')).toBe(true);
+
+    // Invalid: 45 mm gravel tire is narrower than Reserve 30|SL's 55 mm (2.2") minimum tire width
+    const narrowTireMismatch = evaluateBundleCompatibility(
+      [
+        rsv30Sl29Dt350,
+        getPart('openbikespec.org/part/pirelli/cinturato-gravel-m-high-performance-700x45c'),
+      ],
+      undefined,
+    );
+    expect(narrowTireMismatch.status).toBe('mismatch');
+    expect(
+      narrowTireMismatch.mismatches.some((m) => m.comparison.key === 'wheel_bsd::tire_width'),
+    ).toBe(true);
+
+    // Invalid vs valid MX rear wheel size: Stumpjumper 15 S2 (MX-only, 584 mm rear) rejects 29" rear wheelset
+    // but accepts 30|HD MX (622 front / 584 rear) paired with a 29" Lyrik 150 mm fork
+    const stumpyS2 = getFrame('openbikespec.org/frame/specialized/stumpjumper-15/2025/s2');
+    const lyrik150 = getPart('openbikespec.org/part/rockshox/fs-lyrk-ult-d2-29-150mm-44mm');
+    const stumpyS2With29Wheelset = evaluateBuildCompatibility([lyrik150, rsv30Hd29Dt350], {
+      frame: stumpyS2,
+    });
+    expect(stumpyS2With29Wheelset.status).toBe('mismatch');
+    expect(
+      stumpyS2With29Wheelset.mismatches.some((m) => m.comparison.key === 'wheel_envelope::bsd'),
+    ).toBe(true);
+
+    const stumpyS2WithMxWheelset = evaluateBuildCompatibility([lyrik150, rsv30HdMxSidekick], {
+      frame: stumpyS2,
+    });
+    expect(stumpyS2WithMxWheelset.status).toBe('compatible');
+    expect(stumpyS2WithMxWheelset.mismatches).toEqual([]);
+    expect(stumpyS2WithMxWheelset.warnings).toEqual([]);
+
+    // Known Layer 3 MX engine blind spots documented in review-inbox.md (Run 53):
+    const ripmoMd = getFrame('openbikespec.org/frame/ibis/ripmo/v3/md');
+
+    // 1. Bug A: On Ibis Ripmo V3 (rear 584 max 63.5 mm) + 29" fork + 30|HD MX, a 27.5x2.60" (66 mm)
+    //    tire hits undeclared_smaller on the 29" fork and width_mismatch on the rear stay, and
+    //    checkWheelEnvelope currently drops width_mismatch behind undeclared_smaller.
+    const mxOversizeRearTire = evaluateBuildCompatibility(
+      [
+        lyrik160,
+        rsv30HdMxDt350,
+        getPart('openbikespec.org/part/maxxis/rekon-27-5x2-60-dual-exo-tr'),
+      ],
+      { frame: ripmoMd },
+    );
+    expect(mxOversizeRearTire.status).toBe('compatible');
+    expect(mxOversizeRearTire.mismatches).toEqual([]);
+    expect(mxOversizeRearTire.warnings.some((w) => w.code === 'UNDECLARED_WHEEL_SIZE')).toBe(true);
+
+    // 2. Bug B: Valid MX build with 29" front + 27.5" rear tires currently emits a spurious
+    //    UNDECLARED_WHEEL_SIZE warning when checking the unpositioned 27.5" tire against the 29" fork.
+    const validMxWithTires = evaluateBuildCompatibility(
+      [
+        lyrik160,
+        rsv30HdMxDt350,
+        getPart('openbikespec.org/part/continental/kryptotal-fr-enduro-soft-29x2-40'),
+        getPart('openbikespec.org/part/continental/kryptotal-re-enduro-soft-27-5x2-40'),
+      ],
+      { frame: ripmoMd },
+    );
+    expect(validMxWithTires.status).toBe('compatible');
+    expect(validMxWithTires.mismatches).toEqual([]);
+    expect(validMxWithTires.warnings.some((w) => w.code === 'UNDECLARED_WHEEL_SIZE')).toBe(true);
+
+    // 3. Bug C: 30|HD MX (622 front / 584 rear) paired with only a 29" tire (no 27.5" rear tire)
+    //    currently passes with zero warnings because unpositioned 622 intersects {622, 584}.
+    const mxMissing275Tire = evaluateBuildCompatibility(
+      [
+        lyrik160,
+        rsv30HdMxDt350,
+        getPart('openbikespec.org/part/continental/kryptotal-fr-enduro-soft-29x2-40'),
+      ],
+      { frame: ripmoMd },
+    );
+    expect(mxMissing275Tire.status).toBe('compatible');
+    expect(mxMissing275Tire.warnings).toEqual([]);
+  });
 });
