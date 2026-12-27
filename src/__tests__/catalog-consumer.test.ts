@@ -5504,4 +5504,260 @@ describe('catalog consumer robustness', () => {
     expect(post349OnSb140.status).toBe('mismatch');
     expect(post349OnSb140.mismatches.some((m) => m.comparison.role === 'seatpost')).toBe(true);
   });
+
+  it('validates SRAM Rival AXS (E1) 2x12 road groupset and 10-36T bundle across road builds', () => {
+    const rivalCrank = getPart('openbikespec.org/part/sram/fc-riv-e1-48-35t-170mm');
+    const rivalFd = getPart('openbikespec.org/part/sram/fd-riv-e-e1');
+    const rivalRd = getPart('openbikespec.org/part/sram/rd-riv-e-e1');
+    const rivalCassette = getPart('openbikespec.org/part/sram/cs-xg-1250-d1-10-36t');
+    const rivalLevers = getPart('openbikespec.org/part/sram/ed-riv-e1');
+    const rivalBundleParts = getBundleParts('openbikespec.org/bundle/sram/rival-axs-2x12-10-36t', {
+      includeOptional: false,
+    });
+
+    expect(rivalCrank.weightGrams).toBeNull();
+    expect(rivalCrank.crankset).toEqual({
+      armLengthMm: 170,
+      chainrings: [48, 35],
+      chainlineMm: 45,
+      qFactorMm: 145,
+    });
+    expect(rivalFd.frontDerailleur).toEqual({
+      speeds: 12,
+      maxChainringTeeth: 50,
+      minTopChainringTeeth: 46,
+      maxCapacityTeeth: 13,
+      chainlineMm: 45,
+    });
+    expect(rivalRd.rearDerailleur).toEqual({
+      speeds: 12,
+      maxCogTeeth: 36,
+      minLowCogTeeth: 28,
+      minCogTeeth: 10,
+    });
+    expect(rivalCassette.cassette).toEqual({
+      speeds: 12,
+      minTeeth: 10,
+      maxTeeth: 36,
+      cogs: [10, 11, 12, 13, 15, 17, 19, 21, 24, 28, 32, 36],
+    });
+    expect(rivalLevers.brake).toEqual({
+      pistons: 2,
+      recommendedRotorThicknessMm: 1.85,
+    });
+    expect(rivalBundleParts.map((p) => p.id)).toEqual([
+      'openbikespec.org/part/sram/fd-riv-e-e1',
+      'openbikespec.org/part/sram/rd-riv-e-e1',
+      'openbikespec.org/part/sram/cs-xg-1250-d1-10-36t',
+      'openbikespec.org/part/sram/fc-riv-e1-48-35t-170mm',
+      'openbikespec.org/part/sram/ed-riv-e1',
+      'openbikespec.org/part/sram/cn-riv-e1',
+    ]);
+
+    const rivalBundleCompat = evaluateBundleCompatibility(
+      getBundleParts('openbikespec.org/bundle/sram/rival-axs-2x12-10-36t'),
+      undefined,
+    );
+    expect(rivalBundleCompat.status).toBe('compatible');
+    expect(rivalBundleCompat.mismatches).toEqual([]);
+    expect(rivalBundleCompat.warnings).toEqual([]);
+    expect(rivalBundleCompat.unknownParts).toBe(0);
+
+    // Valid: Canyon Endurace CF R129 (M) + FK0154 + PF86.5 DUB BB + Rival AXS 2x12 10-36T + ERC 1400 XDR
+    const enduraceM = getFrame('openbikespec.org/frame/canyon/endurace-cf/r129/m');
+    const enduraceFork = enduraceM.stockForkId ? getPart(enduraceM.stockForkId) : undefined;
+    const enduraceRivalBuild = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/sram/bb-dub-pf-a1-pf86-5'),
+        ...rivalBundleParts,
+        getPart('openbikespec.org/part/dt-swiss/erc-1400-dicut-45-700c-centerlock-xdr'),
+        getPart('openbikespec.org/part/sram/rt-cln-a2-160mm-centerlock'),
+        getPart('openbikespec.org/part/pirelli/p-zero-race-tlr-700x30c'),
+        getPart('openbikespec.org/part/zipp/sp-sc-b2-27-2-350mm-0mm'),
+        getPart('openbikespec.org/part/zipp/service-course-70-xplr-31-8mm-420mm'),
+      ],
+      { frame: enduraceM, stockFork: enduraceFork },
+    );
+    expect(enduraceRivalBuild.status).toBe('compatible');
+    expect(enduraceRivalBuild.mismatches).toEqual([]);
+    expect(enduraceRivalBuild.warnings).toEqual([]);
+    expect(enduraceRivalBuild.unknownParts).toBe(0);
+
+    // Valid: Trek Domane SL Gen 4 (56) + T47-85.5 DUB BB + Rival AXS 2x12 10-36T + ER 1600 XDR
+    const domane56 = getFrame('openbikespec.org/frame/trek/domane-sl/gen4/56');
+    const domane56Fork = domane56.stockForkId ? getPart(domane56.stockForkId) : undefined;
+    const domaneRivalBuild = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/sram/bb-dub-t47-a1-85-5'),
+        ...rivalBundleParts,
+        getPart('openbikespec.org/part/dt-swiss/er-1600-spline-30-700c-centerlock-xdr'),
+        getPart('openbikespec.org/part/sram/rt-cln-a2-160mm-centerlock'),
+        getPart('openbikespec.org/part/continental/grand-prix-5000-s-tr-700x32c'),
+      ],
+      { frame: domane56, stockFork: domane56Fork },
+    );
+    expect(domaneRivalBuild.status).toBe('compatible');
+    expect(domaneRivalBuild.mismatches).toEqual([]);
+    expect(domaneRivalBuild.warnings).toEqual([]);
+    expect(domaneRivalBuild.unknownParts).toBe(0);
+
+    // Valid: Giant TCR Advanced Pro Gen 10 (M) + PF86.5 DUB BB + Rival AXS 2x12 10-36T
+    const tcrM = getFrame('openbikespec.org/frame/giant/tcr-advanced-pro/gen10/m');
+    const tcrRivalBuild = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/sram/bb-dub-pf-a1-pf86-5'),
+        ...rivalBundleParts,
+        getPart('openbikespec.org/part/dt-swiss/er-1600-spline-30-700c-centerlock-xdr'),
+        getPart('openbikespec.org/part/sram/rt-cln-a2-160mm-centerlock'),
+        getPart('openbikespec.org/part/pirelli/p-zero-race-tlr-700x28c'),
+      ],
+      { frame: tcrM },
+    );
+    expect(tcrRivalBuild.status).toBe('compatible');
+    expect(tcrRivalBuild.mismatches).toEqual([]);
+    expect(tcrRivalBuild.unknownParts).toBe(0);
+    expect(tcrRivalBuild.warnings.every((w) => w.code === 'UNCHECKED_FRONT_WITHOUT_FORK')).toBe(
+      true,
+    );
+
+    // Valid cross-tier SRAM AXS road pairing: Rival E1 drivetrain with Force XG-1270 10-33T cassette
+    const rivalWithForceCassette = evaluateBundleCompatibility(
+      [
+        rivalFd,
+        rivalRd,
+        rivalCrank,
+        rivalLevers,
+        getPart('openbikespec.org/part/sram/cn-riv-e1'),
+        getPart('openbikespec.org/part/sram/cs-xg-1270-e1-10-33t'),
+      ],
+      undefined,
+    );
+    expect(rivalWithForceCassette.status).toBe('compatible');
+    expect(rivalWithForceCassette.mismatches).toEqual([]);
+    expect(rivalWithForceCassette.warnings).toEqual([]);
+
+    // Invalid: Rival AXS 12s RD (36T max) rejects 10-44T XPLR cassette and 13-speed 10-46T cassette
+    const rivalRdWith44t = evaluateBundleCompatibility(
+      [rivalRd, getPart('openbikespec.org/part/sram/cs-xg-1251-d1-10-44t')],
+      undefined,
+    );
+    expect(rivalRdWith44t.status).toBe('mismatch');
+    expect(rivalRdWith44t.mismatches.some((m) => m.comparison.key === 'drivetrain::max_cog')).toBe(
+      true,
+    );
+
+    const rivalRdWith13s = evaluateBundleCompatibility(
+      [rivalRd, getPart('openbikespec.org/part/sram/cs-xg-1371-e1-10-46t')],
+      undefined,
+    );
+    expect(rivalRdWith13s.status).toBe('mismatch');
+    expect(rivalRdWith13s.mismatches.some((m) => m.comparison.key === 'drivetrain::speeds')).toBe(
+      true,
+    );
+
+    // Invalid: Rival AXS FD rejects 1x Rival XPLR crankset, clamp-only frame, and 1x-only MTB frame
+    const rivalFdWith1x = evaluateBundleCompatibility(
+      [rivalFd, getPart('openbikespec.org/part/sram/fc-riv-1w-d1-40t-170mm')],
+      undefined,
+    );
+    expect(rivalFdWith1x.status).toBe('mismatch');
+    expect(
+      rivalFdWith1x.mismatches.some((m) => m.comparison.key === 'front_derailleur::chainrings'),
+    ).toBe(true);
+
+    const midnightSpecial54 = getFrame('openbikespec.org/frame/surly/midnight-special/gen1/54');
+    const rivalFdOnClampFrame = evaluateBuildCompatibility([rivalFd], {
+      frame: midnightSpecial54,
+    });
+    expect(rivalFdOnClampFrame.status).toBe('mismatch');
+    expect(
+      rivalFdOnClampFrame.mismatches.some((m) => m.comparison.role === 'front_derailleur_mount'),
+    ).toBe(true);
+
+    const tallboyMLow = getFrame('openbikespec.org/frame/santa-cruz/tallboy-cc/v5/m-low');
+    const rivalFdOn1xFrame = evaluateBuildCompatibility([rivalFd], { frame: tallboyMLow });
+    expect(rivalFdOn1xFrame.status).toBe('mismatch');
+    expect(
+      rivalFdOn1xFrame.mismatches.some((m) => m.comparison.key === 'drivetrain::front_derailleur'),
+    ).toBe(true);
+
+    // Invalid: XG-1250 XDR cassette mismatches HG-11 wheelset and Shimano HG+ chain;
+    // DUB road 2x crankset mismatches BSA-73 MTB shell and Shimano HTII BB
+    const rivalCassetteOnHg11 = evaluateBundleCompatibility(
+      [rivalCassette, getPart('openbikespec.org/part/dt-swiss/erc-1400-dicut-45-700c-centerlock-hg-11')],
+      undefined,
+    );
+    expect(rivalCassetteOnHg11.status).toBe('mismatch');
+    expect(rivalCassetteOnHg11.mismatches.some((m) => m.comparison.role === 'freehub')).toBe(true);
+
+    const rivalCassetteWithShimanoChain = evaluateBundleCompatibility(
+      [rivalCassette, getPart('openbikespec.org/part/shimano/cn-m8100')],
+      undefined,
+    );
+    expect(rivalCassetteWithShimanoChain.status).toBe('mismatch');
+    expect(
+      rivalCassetteWithShimanoChain.mismatches.some((m) => m.comparison.role === 'chain_profile'),
+    ).toBe(true);
+
+    const haydukeLg = getFrame('openbikespec.org/frame/esker/hayduke-lvs-ti/2026/lg');
+    const rivalCrankOnBsa73 = evaluateBuildCompatibility([rivalCrank], { frame: haydukeLg });
+    expect(rivalCrankOnBsa73.status).toBe('mismatch');
+    expect(
+      rivalCrankOnBsa73.mismatches.some((m) => m.comparison.key === 'crank_spindle::shell_width'),
+    ).toBe(true);
+
+    const rivalCrankOnShimanoBb = evaluateBundleCompatibility(
+      [rivalCrank, getPart('openbikespec.org/part/shimano/sm-bbr60-bsa')],
+      undefined,
+    );
+    expect(rivalCrankOnShimanoBb.status).toBe('mismatch');
+    expect(
+      rivalCrankOnShimanoBb.mismatches.some((m) => m.comparison.role === 'crank_spindle'),
+    ).toBe(true);
+
+    // Invalid: Rival E1 HRD levers reject post-mount frame, 22.2mm MTB bar, and Shimano Di2 RD
+    const rivalLeversMismatches = evaluateBuildCompatibility(
+      [
+        rivalLevers,
+        getPart('openbikespec.org/part/pnw/loam-carbon-handlebar-35mm-38mm'),
+        getPart('openbikespec.org/part/shimano/rd-r8150'),
+      ],
+      { frame: haydukeLg },
+    );
+    expect(rivalLeversMismatches.status).toBe('mismatch');
+    expect(
+      rivalLeversMismatches.mismatches.some((m) => m.comparison.role === 'brake_mount'),
+    ).toBe(true);
+    expect(
+      rivalLeversMismatches.mismatches.some((m) => m.comparison.role === 'control_clamp'),
+    ).toBe(true);
+    expect(
+      rivalLeversMismatches.mismatches.some((m) => m.comparison.role === 'shift_actuation'),
+    ).toBe(true);
+
+    // Known Layer 3 engine blind spots documented in review-inbox.md:
+    // 1. 1x-only RD-RIV1-E-D1 is not yet blocked on 2x Rival crankset + FD (no maxFrontChainrings).
+    const rival2xWith1xXplrRd = evaluateBundleCompatibility(
+      [
+        rivalFd,
+        rivalCrank,
+        rivalCassette,
+        getPart('openbikespec.org/part/sram/rd-riv1-e-d1'),
+      ],
+      undefined,
+    );
+    expect(rival2xWith1xXplrRd.status).toBe('compatible');
+
+    // 2. frontDerailleur.speeds (12s) is not yet enforced against 13s Force XPLR RD/cassette.
+    const rival12FdWith13sXplr = evaluateBundleCompatibility(
+      [
+        rivalFd,
+        rivalCrank,
+        getPart('openbikespec.org/part/sram/rd-frc-1e-e1'),
+        getPart('openbikespec.org/part/sram/cs-xg-1371-e1-10-46t'),
+      ],
+      undefined,
+    );
+    expect(rival12FdWith13sXplr.status).toBe('compatible');
+  });
 });
