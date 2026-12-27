@@ -1,0 +1,136 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "frame",
+  "frame": {
+    "id": "openbikespec.org/frame/ibis/ripmo/v3/sm",
+    "name": "Ibis Ripmo V3 (SM)",
+    "brand": "Ibis",
+    "model": "Ripmo",
+    "revision": "v3",
+    "sizeLabel": "SM",
+    "discipline": "trail",
+    "material": "carbon",
+    "tags": [
+      "full-suspension",
+      "trail",
+      "all-mountain",
+      "dw-link",
+      "carbon",
+      "29er",
+      "mx-compatible",
+      "udh"
+    ],
+    "barStyle": "flat-bar",
+    "weightGrams": null,
+    "stockShockId": "openbikespec.org/part/fox/float-x2-factory-230x60",
+    "riderHeightMm": {
+      "min": 1520,
+      "max": 1680
+    },
+    "geometry": {
+      "stackMm": 616,
+      "reachMm": 436,
+      "headTubeAngleDeg": 64.5,
+      "seatTubeAngleDeg": 77,
+      "bbDropMm": 36,
+      "bbHeightMm": 338,
+      "chainstayLengthMm": 435,
+      "headTubeLengthMm": 85,
+      "seatTubeLengthCtMm": 395,
+      "effectiveTopTubeMm": 578,
+      "wheelbaseMm": 1195,
+      "standoverMm": 693,
+      "rearTravelMm": 150,
+      "fork": {
+        "travelMm": 160,
+        "offsetMm": 44,
+        "axleToCrownMm": 575
+      }
+    },
+    "clearances": [
+      {
+        "bsdMm": 622,
+        "position": "rear",
+        "maxTireWidthMm": 63.5
+      },
+      {
+        "bsdMm": 584,
+        "position": "rear",
+        "maxTireWidthMm": 63.5
+      }
+    ],
+    "drivetrain": {
+      "frontDerailleurCompatible": false,
+      "maxChainring1xTeeth": 34
+    },
+    "mounts": [
+      {
+        "location": "down_tube",
+        "kind": "boss",
+        "bolts": 2,
+        "count": 1
+      }
+    ],
+    "interfaces": [
+      {
+        "role": "axle",
+        "position": "rear",
+        "spec": "12x148"
+      },
+      {
+        "role": "bottom_bracket",
+        "spec": "BSA-73"
+      },
+      {
+        "role": "headset",
+        "position": "upper",
+        "spec": "ZS44/28.6"
+      },
+      {
+        "role": "headset",
+        "position": "lower",
+        "spec": "ZS56/40"
+      },
+      {
+        "role": "seatpost",
+        "spec": "34.9",
+        "params": {
+          "diameterMm": 34.9,
+          "maxInsertionMm": 300,
+          "dropperRouting": "internal"
+        }
+      },
+      {
+        "role": "brake_mount",
+        "position": "rear",
+        "spec": "post_mount",
+        "params": {
+          "nativeRotorMm": 180,
+          "maxRotorMm": 220
+        }
+      },
+      {
+        "role": "derailleur_hanger",
+        "spec": "UDH"
+      },
+      {
+        "role": "derailleur_hanger",
+        "spec": "standard"
+      },
+      {
+        "role": "rear_shock",
+        "spec": "230x60",
+        "params": {
+          "eyeToEyeMm": 230,
+          "strokeMm": 60
+        }
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.ibiscycles.com/bikes/ripmo",
+    "asOf": "2026-12-27",
+    "notes": "Ibis Ripmo V3 carbon dw-link frame, 150mm rear travel, optimized for 160mm fork (575mm A2C, 44mm offset; 150-170mm compatible). Published geometry reflects the 29 in setting (SM ships MX with 432mm MX chainstay; flip chip supports 29 in or 27.5 in rear on all sizes and must match installed wheel size; seat tube angle measured at 650mm saddle height). Max tire 29x2.5 in or 27.5x2.5 in (63.5mm, min 8mm clearance). 55mm chainline (SRAM DUB Wide or Shimano 120/125 series cranks); 30T min / 34T max round chainring (32T max oval). 230x60mm air or coil shock compatible (MY26 frame-only ships with FOX FLOAT X2 Factory 230x60mm Traction Tune). Removable ISCG-05 tab mount sold separately; STOW internal downtube storage; fits one 22oz water bottle on size SM. Bare frame weight without shock unpublished (7.6 lbs / 3.5 kg claimed for size XM with FOX FLOAT X shock)."
+  }
+}
