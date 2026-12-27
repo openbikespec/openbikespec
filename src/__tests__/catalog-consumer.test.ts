@@ -3984,5 +3984,231 @@ describe('catalog consumer robustness', () => {
     expect(ripmoWithFd.mismatches.some((m) => m.comparison.key === 'drivetrain::front_derailleur')).toBe(
       true,
     );
+
+    // DT Swiss G 1800 SPLINE/CLASSIC 20, GRC 1400 DICUT 30, and ERC 1400 DICUT 45 wheelsets
+    const g1800SplineHg11 = getPart(
+      'openbikespec.org/part/dt-swiss/g-1800-spline-20-700c-centerlock-hg-11',
+    );
+    const g1800SplineXdr = getPart(
+      'openbikespec.org/part/dt-swiss/g-1800-spline-20-700c-centerlock-xdr',
+    );
+    const g1800SplineMs = getPart(
+      'openbikespec.org/part/dt-swiss/g-1800-spline-20-700c-centerlock-micro-spline',
+    );
+    const g1800ClassicHg11 = getPart(
+      'openbikespec.org/part/dt-swiss/g-1800-classic-20-700c-centerlock-hg-11',
+    );
+    const g1800ClassicXdr = getPart(
+      'openbikespec.org/part/dt-swiss/g-1800-classic-20-700c-centerlock-xdr',
+    );
+    const grc1400Hg11 = getPart(
+      'openbikespec.org/part/dt-swiss/grc-1400-dicut-30-700c-centerlock-hg-11',
+    );
+    const grc1400Xdr = getPart(
+      'openbikespec.org/part/dt-swiss/grc-1400-dicut-30-700c-centerlock-xdr',
+    );
+    const grc1400Ms = getPart(
+      'openbikespec.org/part/dt-swiss/grc-1400-dicut-30-700c-centerlock-micro-spline',
+    );
+    const erc1400Hg11 = getPart(
+      'openbikespec.org/part/dt-swiss/erc-1400-dicut-45-700c-centerlock-hg-11',
+    );
+    const erc1400Xdr = getPart(
+      'openbikespec.org/part/dt-swiss/erc-1400-dicut-45-700c-centerlock-xdr',
+    );
+
+    expect(g1800SplineHg11.weightGrams).toBe(1704);
+    expect(g1800SplineXdr.weightGrams).toBe(1681);
+    expect(g1800SplineMs.weightGrams).toBe(1691);
+    expect(g1800ClassicHg11.weightGrams).toBe(1880);
+    expect(g1800ClassicXdr.weightGrams).toBe(1858);
+    expect(g1800ClassicHg11.maxSystemWeightKg).toBe(150);
+    expect(g1800ClassicXdr.maxSystemWeightKg).toBe(150);
+    expect(grc1400Hg11.weightGrams).toBe(1431);
+    expect(grc1400Xdr.weightGrams).toBeNull();
+    expect(grc1400Ms.weightGrams).toBe(1430);
+    expect(erc1400Hg11.weightGrams).toBe(1528);
+    expect(erc1400Xdr.weightGrams).toBeNull();
+    expect(erc1400Hg11.maxSystemWeightKg).toBe(120);
+
+    for (const dtWheel of [
+      g1800SplineHg11,
+      g1800SplineXdr,
+      g1800SplineMs,
+      g1800ClassicHg11,
+      g1800ClassicXdr,
+      grc1400Hg11,
+      grc1400Xdr,
+      grc1400Ms,
+      erc1400Hg11,
+      erc1400Xdr,
+    ]) {
+      expect(dtWheel.provenance?.originCountries).toEqual([]);
+      const bsdIfaces = (dtWheel.interfaces ?? []).filter((i) => i.role === 'wheel_bsd');
+      expect(bsdIfaces).toHaveLength(2);
+      for (const iface of bsdIfaces) {
+        expect(iface.spec).toBe('622');
+        expect(iface.params?.hookless).toBe(false);
+      }
+    }
+
+    // Valid: Specialized Crux 56 + GRX RX822 1x12 (10-45T Micro Spline) + GRC 1400 DICUT 30 MS + 700x45c
+    const cruxGrc1400MsBuild = evaluateBuildCompatibility(
+      [
+        ...getBundleParts('openbikespec.org/bundle/shimano/grx-rx822-1x12-10-45t'),
+        grc1400Ms,
+        pirelliGravelM45,
+        getPart('openbikespec.org/part/shimano/rt-cl800-160mm'),
+      ],
+      { frame: crux56, stockFork: cruxStockFork },
+    );
+    expect(cruxGrc1400MsBuild.status).toBe('compatible');
+    expect(cruxGrc1400MsBuild.mismatches).toEqual([]);
+    expect(cruxGrc1400MsBuild.warnings).toEqual([]);
+    expect(cruxGrc1400MsBuild.unknownParts).toBe(0);
+
+    // Valid: Specialized Crux 56 + Force XPLR 1x13 + G 1800 SPLINE 20 XDR + G-One Overland Pro 700x45c
+    const cruxG1800XdrBuild = evaluateBuildCompatibility(
+      [
+        ...getBundleParts('openbikespec.org/bundle/sram/force-xplr-axs-1x13-10-46t'),
+        g1800SplineXdr,
+        getPart('openbikespec.org/part/schwalbe/g-one-overland-pro-700x45c'),
+        getPart('openbikespec.org/part/sram/rt-cln-a2-160mm-centerlock'),
+      ],
+      { frame: crux56, stockFork: cruxStockFork },
+    );
+    expect(cruxG1800XdrBuild.status).toBe('compatible');
+    expect(cruxG1800XdrBuild.mismatches).toEqual([]);
+    expect(cruxG1800XdrBuild.warnings).toEqual([]);
+    expect(cruxG1800XdrBuild.unknownParts).toBe(0);
+
+    // Valid: Specialized Crux 54 + GRX Di2 RX825 2x12 + G 1800 CLASSIC 20 HG-11 (150 kg) + 700x40c
+    const cruxG1800ClassicBuild = evaluateBuildCompatibility(
+      [
+        ...getBundleParts('openbikespec.org/bundle/shimano/grx-di2-rx825-2x12-11-34t'),
+        g1800ClassicHg11,
+        pirelliGravelH40,
+        getPart('openbikespec.org/part/shimano/rt-cl800-160mm'),
+      ],
+      { frame: crux54, stockFork: cruxStockFork },
+    );
+    expect(cruxG1800ClassicBuild.status).toBe('compatible');
+    expect(cruxG1800ClassicBuild.mismatches).toEqual([]);
+    expect(cruxG1800ClassicBuild.warnings).toEqual([]);
+    expect(cruxG1800ClassicBuild.unknownParts).toBe(0);
+
+    // Valid: Trek Domane SL Gen 4 (56) + Ultegra Di2 R8170 2x12 + ERC 1400 DICUT 45 HG-11 + P ZERO Race 700x30c
+    const domaneErc1400Hg11Build = evaluateBuildCompatibility(
+      [
+        ...getBundleParts('openbikespec.org/bundle/shimano/ultegra-di2-r8170-2x12-11-34t', {
+          includeOptional: false,
+        }),
+        getPart('openbikespec.org/part/chris-king/threadfit-t47-24i'),
+        erc1400Hg11,
+        pirelliPZero30,
+        getPart('openbikespec.org/part/shimano/rt-cl800-160mm'),
+      ],
+      { frame: domane56, stockFork: domane56Fork },
+    );
+    expect(domaneErc1400Hg11Build.status).toBe('compatible');
+    expect(domaneErc1400Hg11Build.mismatches).toEqual([]);
+    expect(domaneErc1400Hg11Build.warnings).toEqual([]);
+    expect(domaneErc1400Hg11Build.unknownParts).toBe(0);
+
+    // Valid: Giant TCR Advanced Pro Gen 10 (M) + Force AXS 2x12 + ERC 1400 DICUT 45 XDR + P ZERO Race RS 700x28c
+    const tcrErc1400XdrBuild = evaluateBuildCompatibility(
+      [
+        ...getBundleParts('openbikespec.org/bundle/sram/force-axs-2x12-10-33t', {
+          includeOptional: false,
+        }),
+        getPart('openbikespec.org/part/sram/bb-dub-pf-a1-pf86-5'),
+        erc1400Xdr,
+        pirelliPZeroRs28,
+        getPart('openbikespec.org/part/sram/rt-cln-a2-160mm-centerlock'),
+      ],
+      { frame: tcrM },
+    );
+    expect(tcrErc1400XdrBuild.status).toBe('compatible');
+    expect(tcrErc1400XdrBuild.mismatches).toEqual([]);
+    expect(tcrErc1400XdrBuild.warnings.map((w) => w.code)).toEqual([
+      'UNCHECKED_FRONT_WITHOUT_FORK',
+    ]);
+    expect(tcrErc1400XdrBuild.unknownParts).toBe(0);
+
+    // Invalid: tire width bounds per DT Swiss Wheels User Manual V2026.07 (26mm/24mm/22mm inner widths)
+    const g1800TooNarrowTire = evaluateBundleCompatibility(
+      [g1800SplineHg11, getPart('openbikespec.org/part/continental/grand-prix-5000-s-tr-700x32c')],
+      undefined,
+    );
+    expect(g1800TooNarrowTire.status).toBe('mismatch');
+    expect(
+      g1800TooNarrowTire.mismatches.some((m) => m.comparison.key === 'wheel_bsd::tire_width'),
+    ).toBe(true);
+
+    const grc1400TooNarrowTire = evaluateBundleCompatibility(
+      [grc1400Hg11, pirelliPZero28],
+      undefined,
+    );
+    expect(grc1400TooNarrowTire.status).toBe('mismatch');
+    expect(
+      grc1400TooNarrowTire.mismatches.some((m) => m.comparison.key === 'wheel_bsd::tire_width'),
+    ).toBe(true);
+
+    const erc1400TooWideTire = evaluateBundleCompatibility(
+      [erc1400Hg11, getPart('openbikespec.org/part/maxxis/rekon-29x2-60-dual-exo-tr')],
+      undefined,
+    );
+    expect(erc1400TooWideTire.status).toBe('mismatch');
+    expect(
+      erc1400TooWideTire.mismatches.some((m) => m.comparison.key === 'wheel_bsd::tire_width'),
+    ).toBe(true);
+
+    // Invalid: freehub mismatches (Micro Spline vs HG-11/XDR; XDR vs HG-11)
+    const msCassetteOnG1800Hg11 = evaluateBundleCompatibility(
+      [g1800SplineHg11, getPart('openbikespec.org/part/shimano/cs-m8100-12-10-45t')],
+      undefined,
+    );
+    expect(msCassetteOnG1800Hg11.status).toBe('mismatch');
+    expect(msCassetteOnG1800Hg11.mismatches.some((m) => m.comparison.role === 'freehub')).toBe(
+      true,
+    );
+
+    const msCassetteOnGrc1400Xdr = evaluateBundleCompatibility(
+      [grc1400Xdr, getPart('openbikespec.org/part/shimano/cs-m8100-12-10-45t')],
+      undefined,
+    );
+    expect(msCassetteOnGrc1400Xdr.status).toBe('mismatch');
+    expect(msCassetteOnGrc1400Xdr.mismatches.some((m) => m.comparison.role === 'freehub')).toBe(
+      true,
+    );
+
+    const xdrCassetteOnErc1400Hg11 = evaluateBundleCompatibility(
+      [erc1400Hg11, getPart('openbikespec.org/part/sram/cs-xg-1270-e1-10-33t')],
+      undefined,
+    );
+    expect(xdrCassetteOnErc1400Hg11.status).toBe('mismatch');
+    expect(xdrCassetteOnErc1400Hg11.mismatches.some((m) => m.comparison.role === 'freehub')).toBe(
+      true,
+    );
+
+    // Invalid: 6-bolt rotor rejected on Center Lock GRC 1400; 12x100/12x142 G 1800 rejected on Boost Cutthroat
+    const sixBoltOnGrc1400 = evaluateBundleCompatibility(
+      [grc1400Hg11, getPart('openbikespec.org/part/sram/rt-cln-a2-160mm-6-bolt')],
+      undefined,
+    );
+    expect(sixBoltOnGrc1400.status).toBe('mismatch');
+    expect(sixBoltOnGrc1400.mismatches.some((m) => m.comparison.role === 'rotor_mount')).toBe(true);
+
+    const g1800OnBoostCutthroat = evaluateBuildCompatibility([g1800ClassicXdr], {
+      frame: cutthroat56,
+      stockFork: cutthroatFork,
+    });
+    expect(g1800OnBoostCutthroat.status).toBe('mismatch');
+    expect(g1800OnBoostCutthroat.mismatches.some((m) => m.comparison.key === 'axle::front')).toBe(
+      true,
+    );
+    expect(g1800OnBoostCutthroat.mismatches.some((m) => m.comparison.key === 'axle::rear')).toBe(
+      true,
+    );
   });
 });
