@@ -1,0 +1,50 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/sram/ed-riv-e1",
+    "name": "Rival AXS HRD Shift-Brake System (single side)",
+    "type": "shift_brake_lever",
+    "tags": [
+      "road",
+      "gravel",
+      "wireless",
+      "axs",
+      "hydraulic",
+      "carbon"
+    ],
+    "brand": "SRAM",
+    "model": "Rival AXS HRD",
+    "sku": "ED-RIV-E1",
+    "specs": "Wireless AXS shift lever with carbon brake blade, Reach Adjust, and hydraulic flat-mount 2-piston disc caliper (one side), DOT 5.1 fluid, steel-backed organic pads, recommended Paceline rotor",
+    "weightGrams": null,
+    "brake": {
+      "pistons": 2,
+      "recommendedRotorThicknessMm": 1.85
+    },
+    "interfaces": [
+      {
+        "role": "brake_mount",
+        "spec": "flat_mount"
+      },
+      {
+        "role": "brake_actuation",
+        "spec": "hydraulic_dot"
+      },
+      {
+        "role": "shift_actuation",
+        "spec": "sram_axs"
+      },
+      {
+        "role": "control_clamp",
+        "spec": "23.8"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.sram.com/en/sram/models/ed-riv-e1",
+    "asOf": "2026-12-27",
+    "notes": "One side unit; pair requires quantity 2 on a bundle or build line item. Weight omitted because not published on sram.com."
+  }
+}

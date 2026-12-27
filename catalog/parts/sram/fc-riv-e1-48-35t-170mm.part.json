@@ -1,0 +1,46 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/sram/fc-riv-e1-48-35t-170mm",
+    "name": "Rival 2x Crankset (48-35T, 170mm)",
+    "type": "crankset",
+    "tags": [
+      "road",
+      "2x12"
+    ],
+    "brand": "SRAM",
+    "model": "Rival 2x",
+    "sku": "FC-RIV-E1",
+    "specs": "2x12 road crankset, 170mm aluminum crank arms, 48/35T integrated aluminum 8-bolt direct-mount chainring, 0mm offset, 13T front jump, 45.0mm chainline, 145mm Q-factor, DUB road spindle, Road Flattop D1/E1",
+    "weightGrams": null,
+    "crankset": {
+      "armLengthMm": 170,
+      "chainrings": [
+        48,
+        35
+      ],
+      "chainlineMm": 45,
+      "qFactorMm": 145
+    },
+    "interfaces": [
+      {
+        "role": "crank_spindle",
+        "spec": "DUB-28.99",
+        "params": {
+          "spindleWidth": "road"
+        }
+      },
+      {
+        "role": "chain_profile",
+        "spec": "sram_flattop_road"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.sram.com/en/sram/models/fc-riv-e1",
+    "asOf": "2026-12-27",
+    "notes": "Standard DUB Road spindle (45.0mm chainline; 145mm Q-factor per SRAM Road Frame Fit Specifications). Weight omitted because exact 48/35T 170mm weight is not published on sram.com."
+  }
+}
