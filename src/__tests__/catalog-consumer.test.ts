@@ -3832,5 +3832,157 @@ describe('catalog consumer robustness', () => {
     );
     expect(pirelli700On650b.status).toBe('mismatch');
     expect(pirelli700On650b.mismatches.some((m) => m.comparison.key === 'wheel_bsd')).toBe(true);
+
+    // Ibis Ripmo V3 (SM-XL) frames and stock FOX FLOAT X2 Factory (230x60mm) rear shock
+    const ripmoFloatX2 = getPart('openbikespec.org/part/fox/float-x2-factory-230x60');
+    expect(ripmoFloatX2.weightGrams).toBeNull();
+    expect(ripmoFloatX2.provenance?.originCountries).toEqual([]);
+
+    const ripmoSizes = [
+      ['openbikespec.org/frame/ibis/ripmo/v3/sm', 300],
+      ['openbikespec.org/frame/ibis/ripmo/v3/md', 310],
+      ['openbikespec.org/frame/ibis/ripmo/v3/xm', 310],
+      ['openbikespec.org/frame/ibis/ripmo/v3/lg', 320],
+      ['openbikespec.org/frame/ibis/ripmo/v3/xl', 385],
+    ] as const;
+
+    for (const [frameId, expectedMaxInsertion] of ripmoSizes) {
+      const ripmoFrame = getFrame(frameId);
+      expect(ripmoFrame.stockShockId).toBe(ripmoFloatX2.id);
+      const seatpostIface = ripmoFrame.interfaces?.find((i) => i.role === 'seatpost');
+      expect(seatpostIface?.spec).toBe('34.9');
+      expect(seatpostIface?.params?.maxInsertionMm).toBe(expectedMaxInsertion);
+    }
+
+    const ripmoXm = getFrame('openbikespec.org/frame/ibis/ripmo/v3/xm');
+    const ripmoSm = getFrame('openbikespec.org/frame/ibis/ripmo/v3/sm');
+    const ripmoLg = getFrame('openbikespec.org/frame/ibis/ripmo/v3/lg');
+
+    // Valid full 29er all-mountain build on Ibis Ripmo V3 XM with stock FOX FLOAT X2 Factory 230x60 shock
+    const ripmoFull29Build = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/rockshox/fs-lyrk-ult-d2-29-160mm-44mm'),
+        getPart('openbikespec.org/part/cane-creek/40-zs44-zs56-40'),
+        getPart('openbikespec.org/part/bikeyoke/revive-max-3-0-34-9-160mm'),
+        ...getBundleParts('openbikespec.org/bundle/sram/x0-eagle-transmission-1x12-10-52t'),
+        getPart('openbikespec.org/part/sram/db-mvn-slv-a1'),
+        getPart('openbikespec.org/part/sram/rt-hs-2-a1-200mm-centerlock'),
+        getPart('openbikespec.org/part/dt-swiss/ex-1700-classic-30-29-boost-centerlock-xd'),
+        getPart('openbikespec.org/part/maxxis/assegai-29x2-50-wt-3c-maxxterra-exo-plus-tr'),
+        getPart('openbikespec.org/part/maxxis/minion-dhr-ii-29x2-40-wt-3c-maxxterra-exo-tr'),
+      ],
+      { frame: ripmoXm, stockShock: ripmoFloatX2 },
+    );
+    expect(ripmoFull29Build.status).toBe('compatible');
+    expect(ripmoFull29Build.mismatches).toEqual([]);
+    expect(ripmoFull29Build.warnings).toEqual([]);
+    expect(ripmoFull29Build.unknownParts).toBe(0);
+
+    // Valid aftermarket 230x60 shock swap (RockShox Vivid Ultimate D1) on Ripmo V3 LG
+    const ripmoWithVivid230x60 = evaluateBuildCompatibility([vivid230x60], { frame: ripmoLg });
+    expect(ripmoWithVivid230x60.status).toBe('compatible');
+    expect(ripmoWithVivid230x60.mismatches).toEqual([]);
+    expect(ripmoWithVivid230x60.warnings).toEqual([]);
+    expect(ripmoWithVivid230x60.unknownParts).toBe(0);
+
+    // Valid MX 27.5" rear tire clearance on Ripmo V3 SM (584 BSD, 63.5mm max)
+    const ripmoMxRearTire = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/rockshox/fs-lyrk-ult-d2-29-160mm-44mm'),
+        getPart('openbikespec.org/part/maxxis/minion-dhr-ii-27-5x2-40-wt-exo-tr'),
+      ],
+      { frame: ripmoSm, stockShock: ripmoFloatX2 },
+    );
+    expect(ripmoMxRearTire.status).toBe('compatible');
+    expect(ripmoMxRearTire.mismatches).toEqual([]);
+
+    // Invalid: wrong shock eye-to-eye / stroke / trunnion rejected on Ripmo V3
+    for (const wrongShock of [
+      vivid230x65,
+      vivid205x60Trunnion,
+      getPart('openbikespec.org/part/fox/float-x-factory-210x55'),
+    ]) {
+      const res = evaluateBuildCompatibility([wrongShock], { frame: ripmoXm });
+      expect(res.status).toBe('mismatch');
+      expect(res.mismatches.some((m) => m.comparison.role === 'rear_shock')).toBe(true);
+    }
+
+    // Invalid: FOX FLOAT X2 Factory 230x60 rejected on 210x55 (SB140) and 185x55-trunnion (Switchblade)
+    for (const otherFrame of [sb140Md, switchbladeMdLow]) {
+      const res = evaluateBuildCompatibility([ripmoFloatX2], { frame: otherFrame });
+      expect(res.status).toBe('mismatch');
+      expect(res.mismatches.some((m) => m.comparison.role === 'rear_shock')).toBe(true);
+    }
+
+    // Invalid: 31.6mm dropper rejected on 34.9mm Ripmo V3 seat tube
+    const ripmoWrongSeatpost = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/bikeyoke/revive-3-0-31-6-160mm')],
+      { frame: ripmoXm },
+    );
+    expect(ripmoWrongSeatpost.status).toBe('mismatch');
+    expect(ripmoWrongSeatpost.mismatches.some((m) => m.comparison.role === 'seatpost')).toBe(true);
+
+    // Tire clearance: 29x2.60" tire (66mm) exceeds Ripmo V3 2.5" (63.5mm) rear clearance
+    const ripmoWideTireBare = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/maxxis/rekon-29x2-60-dual-exo-tr')],
+      { frame: ripmoXm, stockShock: ripmoFloatX2 },
+    );
+    expect(ripmoWideTireBare.status).toBe('mismatch');
+    expect(ripmoWideTireBare.mismatches.some((m) => m.comparison.key === 'tire_clearance')).toBe(
+      true,
+    );
+
+    const ripmoWideTireWithFork = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/rockshox/fs-lyrk-ult-d2-29-160mm-44mm'),
+        getPart('openbikespec.org/part/maxxis/rekon-29x2-60-dual-exo-tr'),
+      ],
+      { frame: ripmoXm, stockShock: ripmoFloatX2 },
+    );
+    expect(ripmoWideTireWithFork.status).toBe('compatible');
+    expect(ripmoWideTireWithFork.warnings.map((w) => w.code)).toContain('TIRE_POSITION_CLEARANCE');
+
+    // Invalid: 160mm rotor rejected on 180mm native rear post mount
+    const ripmoSmallRotor = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/sram/rt-cln-a2-160mm-centerlock')],
+      { frame: ripmoXm },
+    );
+    expect(ripmoSmallRotor.status).toBe('mismatch');
+    expect(ripmoSmallRotor.mismatches.some((m) => m.comparison.key === 'brake_mount::rotor_limit')).toBe(
+      true,
+    );
+
+    // Invalid: IS41/IS52 headset, PF41-92 BB, 40T chainring, and front derailleur rejected on Ripmo V3
+    const ripmoWrongHeadset = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/cane-creek/40-is41-is52-40')],
+      { frame: ripmoXm },
+    );
+    expect(ripmoWrongHeadset.status).toBe('mismatch');
+    expect(ripmoWrongHeadset.mismatches.some((m) => m.comparison.role === 'headset')).toBe(true);
+
+    const ripmoWrongBb = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/sram/bb-dub-pf-a1-pf92')],
+      { frame: ripmoXm },
+    );
+    expect(ripmoWrongBb.status).toBe('mismatch');
+    expect(ripmoWrongBb.mismatches.some((m) => m.comparison.role === 'bottom_bracket')).toBe(true);
+
+    const ripmoBigRing = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/sram/fc-apx-1w-d1-40t-170mm')],
+      { frame: ripmoXm },
+    );
+    expect(ripmoBigRing.status).toBe('mismatch');
+    expect(
+      ripmoBigRing.mismatches.some((m) => m.comparison.key === 'drivetrain::frame_chainring_clearance'),
+    ).toBe(true);
+
+    const ripmoWithFd = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/shimano/fd-rx820')],
+      { frame: ripmoXm },
+    );
+    expect(ripmoWithFd.status).toBe('mismatch');
+    expect(ripmoWithFd.mismatches.some((m) => m.comparison.key === 'drivetrain::front_derailleur')).toBe(
+      true,
+    );
   });
 });
