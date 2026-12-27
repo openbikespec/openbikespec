@@ -4544,4 +4544,130 @@ describe('catalog consumer robustness', () => {
     expect(shortyOn275.status).toBe('mismatch');
     expect(shortyOn275.mismatches.some((m) => m.comparison.key === 'wheel_bsd')).toBe(true);
   });
+
+  it('validates Cannondale Topstone Carbon Gen 3 frames and stock fork across 1x, 2x, UDH, headset, and rotor checks', () => {
+    const topstone47 = getFrame('openbikespec.org/frame/cannondale/topstone-carbon/gen3/47');
+    const topstone54 = getFrame('openbikespec.org/frame/cannondale/topstone-carbon/gen3/54');
+    const topstone56 = getFrame('openbikespec.org/frame/cannondale/topstone-carbon/gen3/56');
+    const topstoneFork = topstone56.stockForkId ? getPart(topstone56.stockForkId) : undefined;
+    expect(topstoneFork?.id).toBe('openbikespec.org/part/cannondale/topstone-carbon-gen3-fork');
+
+    const tire45 = getPart('openbikespec.org/part/schwalbe/g-one-overland-pro-700x45c');
+    const tire48 = getPart('openbikespec.org/part/rene-herse/oracle-ridge-tc-700x48-standard');
+    const tire57 = getPart('openbikespec.org/part/schwalbe/thunder-burt-super-ground-29x2-25');
+
+    // Valid: Topstone Carbon Gen 3 (56cm, BSA-68) + GRX RX610 1x12 10-51T bundle + 48mm tires (<= 52mm 1x rear / 56mm front)
+    const grx1xBuild = evaluateBuildCompatibility(
+      [
+        ...getBundleParts('openbikespec.org/bundle/shimano/grx-rx610-1x12-10-51t'),
+        getPart('openbikespec.org/part/dt-swiss/g-1800-spline-20-700c-centerlock-micro-spline'),
+        tire48,
+        getPart('openbikespec.org/part/shimano/rt-cl700-160mm'),
+        getPart('openbikespec.org/part/ritchey/wcs-venturemax-31-8mm-440mm'),
+        getPart('openbikespec.org/part/ritchey/wcs-toyon-stem-31-8mm-90mm'),
+        getPart('openbikespec.org/part/zipp/sp-sc-b2-27-2-350mm-0mm'),
+      ],
+      { frame: topstone56, stockFork: topstoneFork },
+    );
+    expect(grx1xBuild.status).toBe('compatible');
+    expect(grx1xBuild.mismatches).toEqual([]);
+    expect(grx1xBuild.warnings).toEqual([]);
+    expect(grx1xBuild.unknownParts).toBe(0);
+
+    // Valid: Topstone Carbon Gen 3 (54cm, UDH, BSA-68) + SRAM Force XPLR AXS 1x13 Full Mount + 180mm max rotor
+    const forceXplrBuild = evaluateBuildCompatibility(
+      [
+        ...getBundleParts('openbikespec.org/bundle/sram/force-xplr-axs-1x13-10-46t'),
+        getPart('openbikespec.org/part/dt-swiss/grc-1400-dicut-30-700c-centerlock-xdr'),
+        getPart('openbikespec.org/part/pirelli/cinturato-gravel-m-high-performance-700x45c'),
+        getPart('openbikespec.org/part/sram/rt-cln-a2-180mm-centerlock'),
+        getPart('openbikespec.org/part/sram/rt-cln-a2-160mm-centerlock'),
+      ],
+      { frame: topstone54, stockFork: topstoneFork },
+    );
+    expect(forceXplrBuild.status).toBe('compatible');
+    expect(forceXplrBuild.mismatches).toEqual([]);
+    expect(forceXplrBuild.warnings).toEqual([]);
+    expect(forceXplrBuild.unknownParts).toBe(0);
+
+    // Valid: Topstone Carbon Gen 3 (56cm) + 2x12 Shimano GRX Di2 RX825 + 45mm tires (exact 2x rear limit)
+    const grxDi22xBuild = evaluateBuildCompatibility(
+      [
+        ...getBundleParts('openbikespec.org/bundle/shimano/grx-di2-rx825-2x12-11-34t'),
+        getPart('openbikespec.org/part/dt-swiss/grc-1400-dicut-30-700c-centerlock-hg-11'),
+        tire45,
+        getPart('openbikespec.org/part/shimano/rt-cl800-160mm'),
+      ],
+      { frame: topstone56, stockFork: topstoneFork },
+    );
+    expect(grxDi22xBuild.status).toBe('compatible');
+    expect(grxDi22xBuild.mismatches).toEqual([]);
+    expect(grxDi22xBuild.warnings).toEqual([]);
+    expect(grxDi22xBuild.unknownParts).toBe(0);
+
+    // Warning: 2x GRX Di2 build with 48mm tire exceeds rear withFrontDerailleurMm (45mm) while fitting 1x (52mm) and fork (56mm)
+    const grx2xWideTire = evaluateBuildCompatibility(
+      [
+        ...getBundleParts('openbikespec.org/bundle/shimano/grx-di2-rx825-2x12-11-34t'),
+        getPart('openbikespec.org/part/dt-swiss/grc-1400-dicut-30-700c-centerlock-hg-11'),
+        tire48,
+      ],
+      { frame: topstone56, stockFork: topstoneFork },
+    );
+    expect(grx2xWideTire.status).toBe('compatible');
+    expect(grx2xWideTire.mismatches).toEqual([]);
+    expect(grx2xWideTire.warnings.map((w) => w.code)).toContain('TIRE_POSITION_CLEARANCE');
+
+    // Invalid: 57mm tire exceeds both rear (52mm) and stock fork (56mm) clearances
+    const oversizedTire = evaluateBuildCompatibility([tire57], {
+      frame: topstone56,
+      stockFork: topstoneFork,
+    });
+    expect(oversizedTire.status).toBe('mismatch');
+    expect(oversizedTire.mismatches.some((m) => m.comparison.key === 'tire_clearance')).toBe(true);
+
+    // Invalid: IS42/28.6 and IS41/28.6 upper headsets mismatch Topstone Gen 3 IS52/28.6 upper head tube
+    const wrongHeadsetIs42 = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/chris-king/dropset-2')],
+      { frame: topstone56, stockFork: topstoneFork },
+    );
+    expect(wrongHeadsetIs42.status).toBe('mismatch');
+    expect(wrongHeadsetIs42.mismatches.some((m) => m.comparison.key === 'headset::upper')).toBe(
+      true,
+    );
+
+    const wrongHeadsetIs41 = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/chris-king/dropset-3')],
+      { frame: topstone47, stockFork: topstoneFork },
+    );
+    expect(wrongHeadsetIs41.status).toBe('mismatch');
+    expect(wrongHeadsetIs41.mismatches.some((m) => m.comparison.key === 'headset::upper')).toBe(
+      true,
+    );
+
+    // Invalid: 200mm rotor exceeds 180mm flat-mount maxRotorMm on frame and stock fork
+    const oversizedRotor = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/sram/rt-cln-a2-200mm-centerlock')],
+      { frame: topstone56, stockFork: topstoneFork },
+    );
+    expect(oversizedRotor.status).toBe('mismatch');
+    expect(
+      oversizedRotor.mismatches.some((m) => m.comparison.key === 'brake_mount::rotor_limit'),
+    ).toBe(true);
+
+    // Invalid: PF41-86.5 BB, 30.9mm seatpost, and Boost wheelset mismatch BSA-68 / 27.2 / 12x100-12x142
+    const wrongHardware = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/shimano/sm-bb72-41b'),
+        getPart('openbikespec.org/part/bikeyoke/revive-3-0-30-9-160mm'),
+        getPart('openbikespec.org/part/dt-swiss/ex-1700-classic-30-29-boost-centerlock-xd'),
+      ],
+      { frame: topstone56, stockFork: topstoneFork },
+    );
+    expect(wrongHardware.status).toBe('mismatch');
+    expect(wrongHardware.mismatches.some((m) => m.comparison.role === 'bottom_bracket')).toBe(true);
+    expect(wrongHardware.mismatches.some((m) => m.comparison.role === 'seatpost')).toBe(true);
+    expect(wrongHardware.mismatches.some((m) => m.comparison.key === 'axle::front')).toBe(true);
+    expect(wrongHardware.mismatches.some((m) => m.comparison.key === 'axle::rear')).toBe(true);
+  });
 });
