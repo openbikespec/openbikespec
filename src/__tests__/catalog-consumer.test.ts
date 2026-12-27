@@ -4826,4 +4826,152 @@ describe('catalog consumer robustness', () => {
     expect(sj15BlindSpots.status).toBe('compatible');
     expect(sj15BlindSpots.mismatches).toEqual([]);
   });
+
+  it('validates Paul Component Klamper mechanical disc brake calipers across flat-mount and post-mount builds', () => {
+    const klamperFmShort = getPart(
+      'openbikespec.org/part/paul-component/klamper-flat-mount-short-pull',
+    );
+    const klamperPmShort = getPart(
+      'openbikespec.org/part/paul-component/klamper-post-mount-short-pull',
+    );
+    const klamperPmLong = getPart(
+      'openbikespec.org/part/paul-component/klamper-post-mount-long-pull',
+    );
+    for (const caliper of [klamperFmShort, klamperPmShort, klamperPmLong]) {
+      expect(caliper.weightGrams).toBe(211);
+      expect(caliper.brake).toEqual({ pistons: 1 });
+      expect(caliper.provenance?.originCountries).toEqual(['US']);
+    }
+
+    const swordBundleParts = getBundleParts('openbikespec.org/bundle/microshift/sword-1x10-11-48t');
+    const swordLevers = getPart('openbikespec.org/part/microshift/sb-g7000-b');
+    const swordRd = getPart('openbikespec.org/part/microshift/rd-g7005m');
+    const midnightSpecial = getFrame('openbikespec.org/frame/surly/midnight-special/gen1/54');
+    const midnightFork = midnightSpecial.stockForkId
+      ? getPart(midnightSpecial.stockForkId)
+      : undefined;
+    const cutthroat56 = getFrame('openbikespec.org/frame/salsa/cutthroat-c/2026/56');
+    const cutthroatFork = cutthroat56.stockForkId ? getPart(cutthroat56.stockForkId) : undefined;
+    const spurLgLow = getFrame('openbikespec.org/frame/transition/spur/v2/lg-low');
+    const spurStockShock = spurLgLow.stockShockId ? getPart(spurLgLow.stockShockId) : undefined;
+
+    // Valid: Surly Midnight Special 54 + microSHIFT Sword 1x10 bundle + Flat Mount Short-Pull Klamper
+    const klamperMidnightBuild = evaluateBuildCompatibility(
+      [
+        ...swordBundleParts,
+        klamperFmShort,
+        getPart('openbikespec.org/part/shimano/sm-bbr60-bsa'),
+        getPart('openbikespec.org/part/ritchey/wcs-beacon-31-8mm-440mm'),
+        getPart('openbikespec.org/part/dt-swiss/gr-1600-spline-25-700c-centerlock-hg-11'),
+        getPart('openbikespec.org/part/shimano/rt-cl800-160mm'),
+      ],
+      { frame: midnightSpecial, stockFork: midnightFork },
+    );
+    expect(klamperMidnightBuild.status).toBe('compatible');
+    expect(klamperMidnightBuild.mismatches).toEqual([]);
+    expect(klamperMidnightBuild.unknownParts).toBe(0);
+    expect(klamperMidnightBuild.warnings.map((w) => w.code)).toEqual(['FREEHUB_SPACER_REQUIRED']);
+
+    // Valid: Salsa Cutthroat C 56 + microSHIFT Sword SB-G7000-B + Flat Mount Short-Pull Klamper
+    const klamperCutthroatBuild = evaluateBuildCompatibility(
+      [
+        swordLevers,
+        swordRd,
+        klamperFmShort,
+        getPart('openbikespec.org/part/ritchey/wcs-beacon-31-8mm-440mm'),
+        getPart('openbikespec.org/part/sram/rt-cln-a2-160mm-6-bolt'),
+      ],
+      { frame: cutthroat56, stockFork: cutthroatFork },
+    );
+    expect(klamperCutthroatBuild.status).toBe('compatible');
+    expect(klamperCutthroatBuild.mismatches).toEqual([]);
+    expect(klamperCutthroatBuild.warnings).toEqual([]);
+    expect(klamperCutthroatBuild.unknownParts).toBe(0);
+
+    // Valid: Post Mount Short-Pull Klamper with Sword drop-bar levers on post-mount MTB frame + fork
+    const klamperPmShortBuild = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/rockshox/fs-pike-ult-c2-29-130mm-44mm'),
+        swordLevers,
+        klamperPmShort,
+        getPart('openbikespec.org/part/ritchey/wcs-beacon-31-8mm-440mm'),
+        getPart('openbikespec.org/part/sram/rt-hs-2-a1-180mm-6-bolt'),
+      ],
+      { frame: spurLgLow, stockShock: spurStockShock },
+    );
+    expect(klamperPmShortBuild.status).toBe('compatible');
+    expect(klamperPmShortBuild.mismatches).toEqual([]);
+    expect(klamperPmShortBuild.warnings).toEqual([]);
+    expect(klamperPmShortBuild.unknownParts).toBe(0);
+
+    // Valid: Post Mount Long-Pull Klamper mounts cleanly on post-mount MTB frame + fork
+    const klamperPmLongBuild = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/rockshox/fs-pike-ult-c2-29-130mm-44mm'),
+        klamperPmLong,
+      ],
+      { frame: spurLgLow, stockShock: spurStockShock },
+    );
+    expect(klamperPmLongBuild.status).toBe('compatible');
+    expect(klamperPmLongBuild.mismatches).toEqual([]);
+    expect(klamperPmLongBuild.warnings).toEqual([]);
+    expect(klamperPmLongBuild.unknownParts).toBe(0);
+
+    // Invalid: Flat Mount Short-Pull Klamper rejects Shimano mineral-oil and SRAM DOT hydraulic levers
+    for (const hydroLeverId of [
+      'openbikespec.org/part/shimano/st-rx820-r',
+      'openbikespec.org/part/sram/ed-riv-d1',
+      'openbikespec.org/part/shimano/bl-m9120',
+    ]) {
+      const klamperWithHydro = evaluateBundleCompatibility(
+        [klamperFmShort, getPart(hydroLeverId)],
+        undefined,
+      );
+      expect(klamperWithHydro.status).toBe('mismatch');
+      expect(
+        klamperWithHydro.mismatches.some((m) => m.comparison.role === 'brake_actuation'),
+      ).toBe(true);
+    }
+
+    // Invalid: Post Mount Long-Pull Klamper rejects short-pull microSHIFT Sword levers
+    const klamperLongWithShortLever = evaluateBundleCompatibility(
+      [klamperPmLong, swordLevers],
+      undefined,
+    );
+    expect(klamperLongWithShortLever.status).toBe('mismatch');
+    expect(
+      klamperLongWithShortLever.mismatches.some((m) => m.comparison.role === 'brake_actuation'),
+    ).toBe(true);
+
+    // Invalid: brake_mount mismatches (Post Mount Klamper on Flat Mount frames, Flat Mount on Post Mount)
+    const klamperPmOnMidnight = evaluateBuildCompatibility(
+      [klamperPmShort],
+      { frame: midnightSpecial, stockFork: midnightFork },
+    );
+    expect(klamperPmOnMidnight.status).toBe('mismatch');
+    expect(
+      klamperPmOnMidnight.mismatches.some((m) => m.comparison.role === 'brake_mount'),
+    ).toBe(true);
+
+    const klamperPmOnCutthroat = evaluateBuildCompatibility(
+      [klamperPmShort],
+      { frame: cutthroat56, stockFork: cutthroatFork },
+    );
+    expect(klamperPmOnCutthroat.status).toBe('mismatch');
+    expect(
+      klamperPmOnCutthroat.mismatches.some((m) => m.comparison.role === 'brake_mount'),
+    ).toBe(true);
+
+    const klamperFmOnSpur = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/rockshox/fs-pike-ult-c2-29-130mm-44mm'),
+        klamperFmShort,
+      ],
+      { frame: spurLgLow, stockShock: spurStockShock },
+    );
+    expect(klamperFmOnSpur.status).toBe('mismatch');
+    expect(
+      klamperFmOnSpur.mismatches.some((m) => m.comparison.role === 'brake_mount'),
+    ).toBe(true);
+  });
 });
