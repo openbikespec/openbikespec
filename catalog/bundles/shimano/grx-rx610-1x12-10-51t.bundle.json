@@ -1,0 +1,59 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "bundle",
+  "bundle": {
+    "id": "openbikespec.org/bundle/shimano/grx-rx610-1x12-10-51t",
+    "name": "GRX RX610 1x12 Groupset (38T, 10-51T)",
+    "brand": "Shimano",
+    "tags": [
+      "groupset",
+      "gravel",
+      "bikepacking",
+      "1x12",
+      "mechanical"
+    ],
+    "description": "Wide-range mechanical 1x12 gravel and bikepacking groupset with FC-RX610-1 38T 170mm crankset, RD-RX822-SGS rear derailleur, 10-51T Micro Spline cassette, and BR-RX410 flat-mount hydraulic disc brakes.",
+    "items": [
+      {
+        "partId": "openbikespec.org/part/shimano/st-rx610-r",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/shimano/bl-rx610-l",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/shimano/br-rx410-f",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/shimano/br-rx410-r",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/shimano/rd-rx822-sgs",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/shimano/fc-rx610-1-38t-170mm",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/shimano/cs-m7100-12-10-51t",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/shimano/cn-m7100",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/shimano/sm-bbr60-bsa",
+        "quantity": 1,
+        "optional": true,
+        "note": "Select bottom bracket to match frame shell (Shimano recommends BB-RS501 threaded BSA 68mm or BB-RS500-PB press-fit for FC-RX610-1)."
+      }
+    ],
+    "sourceUrl": "https://productinfo.shimano.com/en/product/FC-RX610-1",
+    "asOf": "2026-12-27"
+  }
+}
