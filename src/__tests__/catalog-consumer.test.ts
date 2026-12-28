@@ -8015,4 +8015,134 @@ describe('catalog consumer robustness', () => {
       ).toBe(true);
     }
   });
+
+  it('evaluates Teravail Rutland Gen 2 and Cannonball Gen 2 bikepacking tires across gravel, 29er, rim-width, and hookless builds', () => {
+    const rutland40 = getPart('openbikespec.org/part/teravail/rutland-gen-2-700x40c-durable');
+    const rutland45 = getPart('openbikespec.org/part/teravail/rutland-gen-2-700x45c-durable');
+    const rutland50 = getPart('openbikespec.org/part/teravail/rutland-gen-2-700x50c-durable');
+    const cannonball40 = getPart('openbikespec.org/part/teravail/cannonball-gen-2-700x40c-durable');
+    const cannonball45 = getPart('openbikespec.org/part/teravail/cannonball-gen-2-700x45c-durable');
+    const cannonball55 = getPart('openbikespec.org/part/teravail/cannonball-gen-2-700x55c-durable');
+
+    for (const [tire, expectedSku, expectedWeight, expectedWidth, expectedRecRim] of [
+      [rutland40, 'TR00041', 545, 40, { min: 22, max: 28 }],
+      [rutland45, 'TR00043', 620, 45, { min: 22, max: 28 }],
+      [rutland50, 'TR00045', 695, 50, { min: 24, max: 30 }],
+      [cannonball40, 'TR00019', 525, 40, { min: 22, max: 28 }],
+      [cannonball45, 'TR00023', 600, 45, { min: 22, max: 28 }],
+      [cannonball55, 'TR00031', 735, 55, undefined],
+    ] as const) {
+      expect(tire.sku).toBe(expectedSku);
+      expect(tire.weightGrams).toBe(expectedWeight);
+      expect(tire.weightSource).toBe('claimed');
+      expect(tire.provenance?.originCountries).toEqual([]);
+      expect(tire.tire?.bsdMm).toBe(622);
+      expect(tire.tire?.widthMm).toBe(expectedWidth);
+      expect(tire.tire?.tubelessReady).toBe(true);
+      expect(tire.tire?.hooklessCompatible).toBeUndefined();
+      expect(tire.tire?.recommendedRimWidthMm).toEqual(expectedRecRim);
+    }
+
+    const topstone56 = getFrame('openbikespec.org/frame/cannondale/topstone-carbon/gen3/56');
+    const topstoneFork = topstone56.stockForkId ? getPart(topstone56.stockForkId) : undefined;
+    const cutthroat56 = getFrame('openbikespec.org/frame/salsa/cutthroat-c/2026/56');
+    const cutthroatFork = cutthroat56.stockForkId ? getPart(cutthroat56.stockForkId) : undefined;
+    const crux56 = getFrame('openbikespec.org/frame/specialized/s-works-crux/2026/56');
+    const cruxFork = crux56.stockForkId ? getPart(crux56.stockForkId) : undefined;
+
+    const dtG1800 = getPart(
+      'openbikespec.org/part/dt-swiss/g-1800-spline-20-700c-centerlock-xdr',
+    );
+    const dtEx1700 = getPart(
+      'openbikespec.org/part/dt-swiss/ex-1700-classic-30-29-boost-centerlock-xd',
+    );
+    const dtErc1400 = getPart(
+      'openbikespec.org/part/dt-swiss/erc-1400-dicut-45-700c-centerlock-xdr',
+    );
+    const dtGr1600650b = getPart(
+      'openbikespec.org/part/dt-swiss/gr-1600-spline-25-650b-centerlock-xdr',
+    );
+    const reserve4249Ta = getPart(
+      'openbikespec.org/part/reserve/42-49-ta-700c-dt350-centerlock-xdr',
+    );
+    const zipp303S = getPart('openbikespec.org/part/zipp/303-s-700c-centerlock-xdr');
+    const zipp303Xplr = getPart('openbikespec.org/part/zipp/303-xplr-s-700c-centerlock-xdr');
+
+    // Valid gravel builds: 40c, 45c, and 50c Gen 2 tires fit Topstone Carbon (52mm 1x rear / 56mm fork) on 26mm DT G 1800
+    for (const tire of [rutland40, rutland45, rutland50, cannonball40, cannonball45]) {
+      const build = evaluateBuildCompatibility([dtG1800, tire], {
+        frame: topstone56,
+        stockFork: topstoneFork,
+      });
+      expect(build.status).toBe('compatible');
+      expect(build.mismatches).toEqual([]);
+      expect(build.warnings).toEqual([]);
+      expect(build.unknownParts).toBe(0);
+    }
+
+    // Valid high-volume bikepacking build: Rutland 700x50c and Cannonball 700x55c on Salsa Cutthroat C with 30mm Boost 29er wheelset
+    for (const tire of [rutland50, cannonball55]) {
+      const cutthroatBuild = evaluateBuildCompatibility([dtEx1700, tire], {
+        frame: cutthroat56,
+        stockFork: cutthroatFork,
+      });
+      expect(cutthroatBuild.status).toBe('compatible');
+      expect(cutthroatBuild.mismatches).toEqual([]);
+      expect(cutthroatBuild.warnings).toEqual([]);
+      expect(cutthroatBuild.unknownParts).toBe(0);
+    }
+
+    // Soft rim-width recommendation warnings: 50c (24-30mm rec) on 22mm ERC 1400, and 40c (22-28mm rec) on 32mm Zipp 303 XPLR S
+    const narrowRimWarn = evaluateBundleCompatibility([dtErc1400, rutland50], undefined);
+    expect(narrowRimWarn.status).toBe('compatible');
+    expect(narrowRimWarn.mismatches).toEqual([]);
+    expect(narrowRimWarn.warnings.some((w) => w.code === 'TIRE_RIM_WIDTH_RECOMMENDATION')).toBe(
+      true,
+    );
+
+    const wideRimWarn = evaluateBundleCompatibility([zipp303Xplr, rutland40], undefined);
+    expect(wideRimWarn.status).toBe('compatible');
+    expect(wideRimWarn.mismatches).toEqual([]);
+    expect(wideRimWarn.warnings.some((w) => w.code === 'TIRE_RIM_WIDTH_RECOMMENDATION')).toBe(
+      true,
+    );
+
+    // Documented Layer 3 blind spot: omitted tire.hooklessCompatible currently passes silently on hookless rims (Zipp 303 S)
+    const unverifiedHooklessPass = evaluateBundleCompatibility([zipp303S, cannonball45], undefined);
+    expect(unverifiedHooklessPass.status).toBe('compatible');
+    expect(unverifiedHooklessPass.mismatches).toEqual([]);
+    expect(unverifiedHooklessPass.warnings).toEqual([]);
+
+    // Mixed front/rear clearance warning: 55c Cannonball fits Topstone 56mm fork but exceeds 52mm rear clearance
+    const topstone55Warn = evaluateBuildCompatibility([dtG1800, cannonball55], {
+      frame: topstone56,
+      stockFork: topstoneFork,
+    });
+    expect(topstone55Warn.status).toBe('compatible');
+    expect(topstone55Warn.mismatches).toEqual([]);
+    expect(topstone55Warn.warnings.some((w) => w.code === 'TIRE_POSITION_CLEARANCE')).toBe(true);
+
+    // Invalid: 50c Rutland and 55c Cannonball exceed Specialized S-Works Crux 47mm front & rear 700c clearance
+    for (const wideTire of [rutland50, cannonball55]) {
+      const cruxFail = evaluateBuildCompatibility([dtG1800, wideTire], {
+        frame: crux56,
+        stockFork: cruxFork,
+      });
+      expect(cruxFail.status).toBe('mismatch');
+      expect(cruxFail.mismatches.some((m) => m.comparison.role === 'tire_clearance')).toBe(true);
+    }
+
+    // Invalid: 45c tires exceed Reserve 42|49 TA road rim 40mm max tire width; 700c (622 BSD) rejected on 650b (584 BSD) wheelset
+    for (const tire45 of [rutland45, cannonball45]) {
+      const rimWidthFail = evaluateBundleCompatibility([reserve4249Ta, tire45], undefined);
+      expect(rimWidthFail.status).toBe('mismatch');
+      expect(
+        rimWidthFail.mismatches.some((m) => m.comparison.key === 'wheel_bsd::tire_width'),
+      ).toBe(true);
+    }
+
+    const bsdMismatch = evaluateBundleCompatibility([dtGr1600650b, rutland40], undefined);
+    expect(bsdMismatch.status).toBe('mismatch');
+    expect(bsdMismatch.mismatches.some((m) => m.comparison.role === 'wheel_bsd')).toBe(true);
+  });
 });
