@@ -826,6 +826,8 @@ describe('catalog consumer robustness', () => {
       'openbikespec.org/part/rockshox/fs-sid-ult3-d1-29-120mm-44mm',
       'openbikespec.org/part/rockshox/fs-lyrk-ult-d2-29-150mm-44mm',
       'openbikespec.org/part/rockshox/fs-lyrk-ult-d2-29-160mm-44mm',
+      'openbikespec.org/part/cane-creek/helm-mkii-air-29-150mm-44mm',
+      'openbikespec.org/part/cane-creek/helm-mkii-air-29-160mm-44mm',
     ]) {
       expect(matchingForkIds).toContain(expectedId);
     }
@@ -6243,5 +6245,226 @@ describe('catalog consumer robustness', () => {
     expect(logoOnRacklessRoad.status).toBe('unknown');
     expect(logoOnRacklessRoad.mismatches).toEqual([]);
     expect(logoOnRacklessRoad.unknownParts).toBe(1);
+  });
+
+  it('validates Cane Creek Kitsuma G2 Air shocks and Helm MKII Air 29er forks across MTB builds', () => {
+    const kitsuma210x55 = getPart('openbikespec.org/part/cane-creek/kitsuma-g2-air-210x55');
+    const kitsuma230x60 = getPart('openbikespec.org/part/cane-creek/kitsuma-g2-air-230x60');
+    const kitsuma230x65 = getPart('openbikespec.org/part/cane-creek/kitsuma-g2-air-230x65');
+    const kitsuma205Trunnion = getPart(
+      'openbikespec.org/part/cane-creek/kitsuma-g2-air-205x60-trunnion',
+    );
+    const helm150 = getPart('openbikespec.org/part/cane-creek/helm-mkii-air-29-150mm-44mm');
+    const helm160 = getPart('openbikespec.org/part/cane-creek/helm-mkii-air-29-160mm-44mm');
+
+    const expectedShocks = [
+      { part: kitsuma210x55, sku: 'BCD2004', spec: '210x55', eye: 210, stroke: 55 },
+      { part: kitsuma230x60, sku: 'BCD2006', spec: '230x60', eye: 230, stroke: 60 },
+      { part: kitsuma230x65, sku: 'BCD2008', spec: '230x65', eye: 230, stroke: 65 },
+      { part: kitsuma205Trunnion, sku: 'BCD2018', spec: '205x60-trunnion', eye: 205, stroke: 60 },
+    ];
+    for (const { part, sku, spec, eye, stroke } of expectedShocks) {
+      expect(part.type).toBe('rear_shock');
+      expect(part.brand).toBe('Cane Creek');
+      expect(part.model).toBe('Kitsuma G2 Air');
+      expect(part.sku).toBe(sku);
+      expect(part.weightGrams).toBeNull();
+      expect(part.weightSource).toBeUndefined();
+      expect(part.provenance?.originCountries).toEqual(['US']);
+      const shockIface = part.interfaces?.find((i) => i.role === 'rear_shock');
+      expect(shockIface?.spec).toBe(spec);
+      expect(shockIface?.params).toEqual({ eyeToEyeMm: eye, strokeMm: stroke });
+    }
+
+    for (const { part, travelMm, axleToCrownMm } of [
+      { part: helm150, travelMm: 150, axleToCrownMm: 563 },
+      { part: helm160, travelMm: 160, axleToCrownMm: 573 },
+    ]) {
+      expect(part.type).toBe('fork');
+      expect(part.brand).toBe('Cane Creek');
+      expect(part.model).toBe('Helm MKII Air');
+      expect(part.weightGrams).toBeNull();
+      expect(part.weightSource).toBeUndefined();
+      expect(part.provenance?.originCountries).toEqual([]);
+      expect(part.fork).toEqual({ offsetMm: 44, axleToCrownMm, travelMm });
+      expect(part.mounts?.[0]?.bolts).toBe(3);
+      expect(part.clearances).toEqual([
+        { bsdMm: 622, position: 'front', maxTireWidthMm: 64, withFendersMm: 63.5 },
+        { bsdMm: 584, position: 'front', maxTireWidthMm: 75, withFendersMm: 63.5 },
+      ]);
+    }
+
+    // Valid build 1: Yeti SB140 29 (LG) with Kitsuma G2 Air 210x55 + Helm MKII Air 29" 160mm + X0 T-Type
+    const sb140Lg = getFrame('openbikespec.org/frame/yeti/sb140-29/2026/lg');
+    const yetiCaneCreekBuild = evaluateBuildCompatibility(
+      [
+        kitsuma210x55,
+        helm160,
+        getPart('openbikespec.org/part/cane-creek/40-is41-is52-40'),
+        getPart('openbikespec.org/part/bikeyoke/revive-3-0-31-6-185mm'),
+        ...getBundleParts('openbikespec.org/bundle/sram/x0-eagle-transmission-1x12-10-52t'),
+        getPart('openbikespec.org/part/sram/db-mvn-slv-a1'),
+        getPart('openbikespec.org/part/sram/rt-hs-2-a1-200mm-centerlock'),
+        getPart('openbikespec.org/part/dt-swiss/ex-1700-classic-30-29-boost-centerlock-xd'),
+        getPart('openbikespec.org/part/continental/kryptotal-fr-enduro-soft-29x2-40'),
+        getPart('openbikespec.org/part/continental/kryptotal-re-enduro-soft-29x2-40'),
+      ],
+      { frame: sb140Lg },
+    );
+    expect(yetiCaneCreekBuild.status).toBe('compatible');
+    expect(yetiCaneCreekBuild.mismatches).toEqual([]);
+    expect(yetiCaneCreekBuild.warnings).toEqual([]);
+    expect(yetiCaneCreekBuild.unknownParts).toBe(0);
+
+    // Valid build 2: Ibis Ripmo V3 (MD) with Kitsuma G2 Air 230x60 + Helm MKII Air 29" 160mm + XTR M9100
+    const ripmoMd = getFrame('openbikespec.org/frame/ibis/ripmo/v3/md');
+    const ripmoCaneCreekBuild = evaluateBuildCompatibility(
+      [
+        kitsuma230x60,
+        helm160,
+        getPart('openbikespec.org/part/cane-creek/40-zs44-zs56-40'),
+        getPart('openbikespec.org/part/fox/transfer-factory-34-9-180mm'),
+        ...getBundleParts('openbikespec.org/bundle/shimano/xtr-m9100-1x12-10-51t'),
+        getPart('openbikespec.org/part/shimano/bl-m9120'),
+        getPart('openbikespec.org/part/shimano/br-m9120'),
+        getPart('openbikespec.org/part/shimano/rt-cl800-203mm'),
+        getPart('openbikespec.org/part/dt-swiss/ex-1700-classic-30-29-boost-centerlock-micro-spline'),
+        getPart('openbikespec.org/part/continental/kryptotal-fr-enduro-soft-29x2-40'),
+      ],
+      { frame: ripmoMd },
+    );
+    expect(ripmoCaneCreekBuild.status).toBe('compatible');
+    expect(ripmoCaneCreekBuild.mismatches).toEqual([]);
+    expect(ripmoCaneCreekBuild.warnings).toEqual([]);
+    expect(ripmoCaneCreekBuild.unknownParts).toBe(0);
+
+    // Valid build 3: Helm MKII Air 29" 150mm + Kitsuma G2 Air 210x55 on Specialized Stumpjumper 15 (S4)
+    const sj15S4 = getFrame('openbikespec.org/frame/specialized/stumpjumper-15/2025/s4');
+    const sj15CaneCreekBuild = evaluateBuildCompatibility(
+      [
+        kitsuma210x55,
+        helm150,
+        getPart('openbikespec.org/part/cane-creek/40-is42-is52-40'),
+        getPart('openbikespec.org/part/sram/rt-hs-2-a1-200mm-centerlock'),
+        getPart('openbikespec.org/part/dt-swiss/ex-1700-classic-30-29-boost-centerlock-xd'),
+        getPart('openbikespec.org/part/continental/kryptotal-fr-enduro-soft-29x2-40'),
+      ],
+      { frame: sj15S4 },
+    );
+    expect(sj15CaneCreekBuild.status).toBe('compatible');
+    expect(sj15CaneCreekBuild.mismatches).toEqual([]);
+    expect(sj15CaneCreekBuild.warnings).toEqual([]);
+    expect(sj15CaneCreekBuild.unknownParts).toBe(0);
+
+    // Valid dual-wheel clearance: Helm MKII Air 29"/27.5+ (584 -> 75mm) accepts 27.5x2.50" (63mm) cleanly
+    const sc5010 = getFrame('openbikespec.org/frame/santa-cruz/5010-cc/v4/m-low');
+    const sc5010Shock = sc5010.stockShockId ? getPart(sc5010.stockShockId) : undefined;
+    const helm275PlusBuild = evaluateBuildCompatibility(
+      [
+        helm150,
+        getPart('openbikespec.org/part/dt-swiss/ex-1700-classic-30-27-5-boost-centerlock-xd'),
+        getPart('openbikespec.org/part/schwalbe/albert-radial-trail-pro-27-5x2-50'),
+      ],
+      { frame: sc5010, stockShock: sc5010Shock },
+    );
+    expect(helm275PlusBuild.status).toBe('compatible');
+    expect(helm275PlusBuild.mismatches).toEqual([]);
+    expect(helm275PlusBuild.warnings).toEqual([]);
+
+    // Invalid shock builds: wrong eye-to-eye/stroke and trunnion vs standard eyelet mismatches
+    const wrongShockOnSb140 = evaluateBuildCompatibility([kitsuma230x60], { frame: sb140Lg });
+    expect(wrongShockOnSb140.status).toBe('mismatch');
+    expect(wrongShockOnSb140.mismatches.some((m) => m.comparison.role === 'rear_shock')).toBe(true);
+
+    const longStrokeOnRipmo = evaluateBuildCompatibility([kitsuma230x65], { frame: ripmoMd });
+    expect(longStrokeOnRipmo.status).toBe('mismatch');
+    expect(longStrokeOnRipmo.mismatches.some((m) => m.comparison.role === 'rear_shock')).toBe(true);
+
+    const switchbladeMdLow = getFrame('openbikespec.org/frame/pivot/switchblade/gen3/md-low');
+    const wrongTrunnionOnSwitchblade = evaluateBuildCompatibility([kitsuma205Trunnion], {
+      frame: switchbladeMdLow,
+    });
+    expect(wrongTrunnionOnSwitchblade.status).toBe('mismatch');
+    expect(
+      wrongTrunnionOnSwitchblade.mismatches.some((m) => m.comparison.role === 'rear_shock'),
+    ).toBe(true);
+
+    const trunnionOnStandardRipmo = evaluateBuildCompatibility([kitsuma205Trunnion], {
+      frame: ripmoMd,
+    });
+    expect(trunnionOnStandardRipmo.status).toBe('mismatch');
+    expect(
+      trunnionOnStandardRipmo.mismatches.some((m) => m.comparison.role === 'rear_shock'),
+    ).toBe(true);
+
+    // Invalid fork builds: 160mm rotor below 180mm native minimum, 29x2.60" (66mm > 64mm) tire, 12x100 front axle, flat-mount caliper
+    const helmSmallRotor = evaluateBuildCompatibility(
+      [helm150, getPart('openbikespec.org/part/shimano/rt-cl800-160mm')],
+      { frame: sb140Lg },
+    );
+    expect(helmSmallRotor.status).toBe('mismatch');
+    expect(
+      helmSmallRotor.mismatches.some((m) => m.comparison.key === 'brake_mount::rotor_limit'),
+    ).toBe(true);
+
+    // Unpositioned 29x2.60" (66mm) tire fits SB140 rear (66mm) but warns on Helm MKII front (64mm); front-positioned rejects
+    const rekon26 = getPart('openbikespec.org/part/maxxis/rekon-29x2-60-dual-exo-tr');
+    const helmWide29TireWarn = evaluateBuildCompatibility(
+      [
+        helm160,
+        getPart('openbikespec.org/part/dt-swiss/ex-1700-classic-30-29-boost-centerlock-xd'),
+        rekon26,
+      ],
+      { frame: sb140Lg },
+    );
+    expect(helmWide29TireWarn.status).toBe('compatible');
+    expect(helmWide29TireWarn.warnings.map((w) => w.code)).toContain('TIRE_POSITION_CLEARANCE');
+
+    const frontRekon26: CompatibilityPart = {
+      ...rekon26,
+      interfaces: (rekon26.interfaces ?? []).map((iface) =>
+        iface.role === 'wheel_bsd' ? { ...iface, position: 'front' } : iface,
+      ),
+    };
+    const helmWide29TireMismatch = evaluateBuildCompatibility(
+      [
+        helm160,
+        getPart('openbikespec.org/part/dt-swiss/ex-1700-classic-30-29-boost-centerlock-xd'),
+        frontRekon26,
+      ],
+      { frame: sb140Lg },
+    );
+    expect(helmWide29TireMismatch.status).toBe('mismatch');
+    expect(
+      helmWide29TireMismatch.mismatches.some((m) => m.comparison.key === 'tire_clearance'),
+    ).toBe(true);
+
+    const helmNonBoostWheel = evaluateBuildCompatibility(
+      [helm150, getPart('openbikespec.org/part/dt-swiss/gr-1600-spline-25-700c-centerlock-xdr')],
+      { frame: sb140Lg },
+    );
+    expect(helmNonBoostWheel.status).toBe('mismatch');
+    expect(helmNonBoostWheel.mismatches.some((m) => m.comparison.key === 'axle::front')).toBe(true);
+
+    const helmFlatMountCaliper = evaluateBuildCompatibility(
+      [helm150, getPart('openbikespec.org/part/shimano/br-r8170-f')],
+      { frame: sb140Lg },
+    );
+    expect(helmFlatMountCaliper.status).toBe('mismatch');
+    expect(helmFlatMountCaliper.mismatches.some((m) => m.comparison.role === 'brake_mount')).toBe(
+      true,
+    );
+
+    // Documented Layer 3 non-goal (Pass B Cut): brand-specific 3D caliper clearance caveat (Hope Tech 4 V4 on 180mm direct post-mount)
+    const helmHope180Caveat = evaluateBuildCompatibility(
+      [
+        helm160,
+        getPart('openbikespec.org/part/hope/tech-4-v4'),
+        getPart('openbikespec.org/part/hope/floating-rotor-180mm-6-bolt'),
+      ],
+      { frame: sb140Lg },
+    );
+    expect(helmHope180Caveat.status).toBe('compatible');
+    expect(helmHope180Caveat.mismatches).toEqual([]);
   });
 });
