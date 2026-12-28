@@ -1,0 +1,76 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/cane-creek/helm-mkii-air-29-150mm-44mm",
+    "name": "Cane Creek Helm MKII Air 29\" (150mm, 44mm Offset)",
+    "type": "fork",
+    "tags": [
+      "mtb",
+      "suspension",
+      "all-mountain",
+      "enduro",
+      "29er"
+    ],
+    "brand": "Cane Creek",
+    "model": "Helm MKII Air",
+    "specs": "29/27.5+ in, 150mm travel (100-160mm internal spacer adjustable), 563mm A-C, 44mm offset, 35mm stanchions, SKF wiper seals, closed-cartridge mono-tube damper (2.5wt oil, 10-pos HSC, 10-pos LSC, 10-pos LSR), independent positive/negative air spring (30-150 psi, 8-pos indexed air volume), 1.5 in tapered steerer, 15x110mm Boost D-LOC bolt-on thru-axle, post mount (180mm native)",
+    "weightGrams": null,
+    "fork": {
+      "offsetMm": 44,
+      "axleToCrownMm": 563,
+      "travelMm": 150
+    },
+    "clearances": [
+      {
+        "bsdMm": 622,
+        "position": "front",
+        "maxTireWidthMm": 64,
+        "withFendersMm": 63.5
+      },
+      {
+        "bsdMm": 584,
+        "position": "front",
+        "maxTireWidthMm": 75,
+        "withFendersMm": 63.5
+      }
+    ],
+    "mounts": [
+      {
+        "location": "fork_crown",
+        "kind": "fender",
+        "bolts": 3,
+        "note": "3-bolt short fender mount on back of fork arch (max 2.5 in tire with Helm fender)"
+      }
+    ],
+    "interfaces": [
+      {
+        "role": "axle",
+        "position": "front",
+        "spec": "15x110"
+      },
+      {
+        "role": "steerer",
+        "spec": "28.6_threadless"
+      },
+      {
+        "role": "crown_race",
+        "spec": "40"
+      },
+      {
+        "role": "brake_mount",
+        "position": "front",
+        "spec": "post_mount",
+        "params": {
+          "nativeRotorMm": 180
+        }
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.canecreek.com/pages/forks-product-support",
+    "asOf": "2026-12-28",
+    "notes": "Verified via canecreek.com/pages/forks-product-support, HelmMKII_UserManual_04_03_2025.pdf (AAG0632_Rev2), SP-HELM-005-50hr-Service PDF, Helm-Fender-8.5x11 PDF, and Cane Creek Support KB. Axle-to-crown is 563 mm at 150 mm travel (573 mm at 160 mm, proportional to travel change); max tire diameters 749 mm (29\") and 739 mm (27.5+\"). Requires proprietary D-LOC 15x110mm thru-axle; max 30 mm spacers below stem. Select Hope Tech calipers require a 200 mm rotor with adapter rather than native 180 mm. Max rotor size, variant SKU, and origin omitted as unpublished on official support docs; weight omitted because FAQ lists 2080 g without specifying wheel size or travel."
+  }
+}

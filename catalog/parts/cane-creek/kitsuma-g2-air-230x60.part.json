@@ -1,0 +1,41 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/cane-creek/kitsuma-g2-air-230x60",
+    "name": "Cane Creek Kitsuma G2 Air Rear Shock (230x60mm)",
+    "type": "rear_shock",
+    "tags": [
+      "mtb",
+      "suspension",
+      "air-shock",
+      "all-mountain",
+      "enduro",
+      "downhill"
+    ],
+    "brand": "Cane Creek",
+    "model": "Kitsuma G2 Air",
+    "sku": "BCD2006",
+    "specs": "230mm eye-to-eye x 60mm stroke, standard eyelets (15.02mm open ID / 12.7mm w/ bushing), twin-tube damper (Motorex 4wt oil), 9.5mm solid steel shaft, 57.75mm air can (50-300 psi, max 9 volume reducer strips), tool-free single-turn 11-position HSC/LSC/HSR/LSR, 3-position Climb Switch (Open/Climb/Locked)",
+    "weightGrams": null,
+    "interfaces": [
+      {
+        "role": "rear_shock",
+        "spec": "230x60",
+        "params": {
+          "eyeToEyeMm": 230,
+          "strokeMm": 60
+        }
+      }
+    ],
+    "provenance": {
+      "originCountries": [
+        "US"
+      ],
+      "originNote": "Hand-built in Fletcher, NC, USA per canecreek.com/products/kitsuma-g2-air."
+    },
+    "sourceUrl": "https://www.canecreek.com/products/kitsuma-g2-air",
+    "asOf": "2026-12-28",
+    "notes": "Second-generation Kitsuma Air (G2, Black variant SKU BCD2006) verified via canecreek.com/products/kitsuma-g2-air, Kitsuma_Manual_2025_04_01.pdf, and KITSUMA-AIR-USER-SPEC CAD drawing. Frame-specific mounting hardware sold separately; rotatable air can (81.90mm max diameter at air valve). Weight omitted because Cane Creek publishes +/- 585 g (*varies by size) without tying it to 230x60mm."
+  }
+}
