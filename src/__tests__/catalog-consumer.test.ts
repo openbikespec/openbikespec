@@ -7382,4 +7382,209 @@ describe('catalog consumer robustness', () => {
     expect(cableLeverWithHydraulicPost.status).toBe('compatible');
     expect(cableLeverWithHydraulicPost.mismatches).toEqual([]);
   });
+
+  it('evaluates Stan\'s Flow MK4 and Crest MK4 29er rims and M-Pulse Boost wheelsets', () => {
+    const flowRim = getPart('openbikespec.org/part/stans/flow-mk4-29-32h');
+    const crestRim = getPart('openbikespec.org/part/stans/crest-mk4-29-32h');
+    const flowXdr = getPart('openbikespec.org/part/stans/flow-mk4-m-pulse-29-boost-6-bolt-xdr');
+    const flowMs = getPart(
+      'openbikespec.org/part/stans/flow-mk4-m-pulse-29-boost-6-bolt-micro-spline',
+    );
+    const crestXdr = getPart('openbikespec.org/part/stans/crest-mk4-m-pulse-29-boost-6-bolt-xdr');
+    const crestMs = getPart(
+      'openbikespec.org/part/stans/crest-mk4-m-pulse-29-boost-6-bolt-micro-spline',
+    );
+
+    expect(flowRim.weightGrams).toBe(521);
+    expect(flowRim.sku).toBe('RTF490002');
+    expect(crestRim.weightGrams).toBe(399);
+    expect(crestRim.sku).toBe('RTC490002');
+    expect(flowXdr.weightGrams).toBe(1882);
+    expect(flowXdr.maxSystemWeightKg).toBe(136);
+    expect(flowXdr.sku).toBeUndefined();
+    expect(flowMs.weightGrams).toBe(1882);
+    expect(flowMs.maxSystemWeightKg).toBe(136);
+    expect(crestXdr.weightGrams).toBe(1638);
+    expect(crestXdr.maxSystemWeightKg).toBe(109);
+    expect(crestXdr.sku).toBeUndefined();
+    expect(crestMs.weightGrams).toBe(1638);
+    expect(crestMs.maxSystemWeightKg).toBe(109);
+
+    // Valid custom 32H trail wheel build: Flow MK4 rim + Hope Pro 5 Boost 32H hubs on Esker Japhy
+    const japhyLg = getFrame('openbikespec.org/frame/esker/japhy/2026/lg');
+    const flowHopeBuild = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/rockshox/fs-pike-ult-c2-29-120mm-44mm'),
+        flowRim,
+        getPart('openbikespec.org/part/hope/pro-5-front-15x110-6-bolt-32h'),
+        getPart('openbikespec.org/part/hope/pro-5-rear-12x148-6-bolt-32h-xd'),
+        getPart('openbikespec.org/part/hope/floating-rotor-180mm-6-bolt'),
+        getPart('openbikespec.org/part/maxxis/minion-dhf-29x2-50-wt-3c-maxxterra-exo-tr'),
+      ],
+      { frame: japhyLg },
+    );
+    expect(flowHopeBuild.status).toBe('compatible');
+    expect(flowHopeBuild.mismatches).toEqual([]);
+    expect(flowHopeBuild.warnings).toEqual([]);
+    expect(flowHopeBuild.unknownParts).toBe(0);
+
+    // Valid custom 32H dynamo bikepacking build: Crest MK4 rim + SON 28 15 110 + Hope Pro 5 MS + Aspen 2.40"
+    const cutthroat56 = getFrame('openbikespec.org/frame/salsa/cutthroat-c/2026/56');
+    const cutthroatFork = cutthroat56.stockForkId ? getPart(cutthroat56.stockForkId) : undefined;
+    const crestSonBuild = evaluateBuildCompatibility(
+      [
+        crestRim,
+        getPart('openbikespec.org/part/son/son-28-15-110-6-bolt-32h'),
+        getPart('openbikespec.org/part/hope/pro-5-rear-12x148-6-bolt-32h-micro-spline'),
+        getPart('openbikespec.org/part/sram/rt-cln-a2-160mm-6-bolt'),
+        getPart('openbikespec.org/part/maxxis/aspen-29x2-40-maxxspeed-120tpi-exo-tr'),
+      ],
+      { frame: cutthroat56, stockFork: cutthroatFork },
+    );
+    expect(crestSonBuild.status).toBe('compatible');
+    expect(crestSonBuild.mismatches).toEqual([]);
+    expect(crestSonBuild.warnings).toEqual([]);
+    expect(crestSonBuild.unknownParts).toBe(0);
+
+    // Flow MK4 (30mm inner, no artificial hard minTireWidthMm) accepts 57-622 Vittoria Mezcal 29x2.35"
+    const flowMezcal = evaluateBundleCompatibility(
+      [flowRim, getPart('openbikespec.org/part/vittoria/mezcal-xc-trail-29x2-35')],
+      undefined,
+    );
+    expect(flowMezcal.status).toBe('compatible');
+    expect(flowMezcal.mismatches).toEqual([]);
+    expect(flowMezcal.warnings).toEqual([]);
+
+    // Valid Flow MK4 M-Pulse XDR wheelset + XD MTB Transmission cassette emits FREEHUB_SPACER_REQUIRED (1.85mm)
+    const ripmoMd = getFrame('openbikespec.org/frame/ibis/ripmo/v3/md');
+    const ripmoShock = ripmoMd.stockShockId ? getPart(ripmoMd.stockShockId) : undefined;
+    const flowXdrBuild = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/rockshox/fs-lyrk-ult-d2-29-160mm-44mm'),
+        flowXdr,
+        ...getBundleParts('openbikespec.org/bundle/sram/gx-eagle-transmission-1x12-10-52t'),
+        getPart('openbikespec.org/part/sram/rt-hs-2-a1-180mm-6-bolt'),
+        getPart('openbikespec.org/part/continental/kryptotal-fr-enduro-soft-29x2-40'),
+      ],
+      { frame: ripmoMd, stockShock: ripmoShock },
+    );
+    expect(flowXdrBuild.status).toBe('compatible');
+    expect(flowXdrBuild.mismatches).toEqual([]);
+    expect(flowXdrBuild.warnings.map((w) => w.code)).toContain('FREEHUB_SPACER_REQUIRED');
+    expect(flowXdrBuild.unknownParts).toBe(0);
+
+    // Valid Flow MK4 M-Pulse Micro Spline wheelset + Shimano XTR 1x12 build (zero warnings)
+    const spurLgLow = getFrame('openbikespec.org/frame/transition/spur/v2/lg-low');
+    const spurShock = spurLgLow.stockShockId ? getPart(spurLgLow.stockShockId) : undefined;
+    const flowMsBuild = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/rockshox/fs-pike-ult-c2-29-130mm-44mm'),
+        flowMs,
+        ...getBundleParts('openbikespec.org/bundle/shimano/xtr-m9100-1x12-10-51t'),
+        getPart('openbikespec.org/part/hope/floating-rotor-180mm-6-bolt'),
+        getPart('openbikespec.org/part/maxxis/forekaster-29x2-40-maxxterra-exo-tr'),
+      ],
+      { frame: spurLgLow, stockShock: spurShock },
+    );
+    expect(flowMsBuild.status).toBe('compatible');
+    expect(flowMsBuild.mismatches).toEqual([]);
+    expect(flowMsBuild.warnings).toEqual([]);
+    expect(flowMsBuild.unknownParts).toBe(0);
+
+    // Valid Crest MK4 M-Pulse XDR (native XDR cassette, 0 warnings) and Micro Spline builds on Cutthroat C
+    const crestXdrBuild = evaluateBuildCompatibility(
+      [
+        crestXdr,
+        getPart('openbikespec.org/part/sram/cs-xg-1251-d1-10-44t'),
+        getPart('openbikespec.org/part/sram/rt-cln-a2-160mm-6-bolt'),
+        getPart('openbikespec.org/part/schwalbe/g-one-overland-pro-700x45c'),
+      ],
+      { frame: cutthroat56, stockFork: cutthroatFork },
+    );
+    expect(crestXdrBuild.status).toBe('compatible');
+    expect(crestXdrBuild.mismatches).toEqual([]);
+    expect(crestXdrBuild.warnings).toEqual([]);
+    expect(crestXdrBuild.unknownParts).toBe(0);
+
+    const crestMsBuild = evaluateBuildCompatibility(
+      [
+        crestMs,
+        getPart('openbikespec.org/part/shimano/cs-m8100-12-10-51t'),
+        getPart('openbikespec.org/part/sram/rt-cln-a2-160mm-6-bolt'),
+        getPart('openbikespec.org/part/schwalbe/thunder-burt-super-ground-29x2-25'),
+      ],
+      { frame: cutthroat56, stockFork: cutthroatFork },
+    );
+    expect(crestMsBuild.status).toBe('compatible');
+    expect(crestMsBuild.mismatches).toEqual([]);
+    expect(crestMsBuild.warnings).toEqual([]);
+    expect(crestMsBuild.unknownParts).toBe(0);
+
+    // Warning: 25mm Crest MK4 paired with Maxxis WT Minion DHF (recommended 30-35mm rim width)
+    const crestWithWtTire = evaluateBundleCompatibility(
+      [crestXdr, getPart('openbikespec.org/part/maxxis/minion-dhf-29x2-50-wt-3c-maxxterra-exo-tr')],
+      undefined,
+    );
+    expect(crestWithWtTire.status).toBe('compatible');
+    expect(crestWithWtTire.mismatches).toEqual([]);
+    expect(crestWithWtTire.warnings.map((w) => w.code)).toContain('TIRE_RIM_WIDTH_RECOMMENDATION');
+
+    // Invalid: 32H rim rejects 28H hub; 30mm Flow rim rejects 28mm road tire & 27.5" tire
+    const spokeMismatch = evaluateBundleCompatibility(
+      [flowRim, getPart('openbikespec.org/part/industry-nine/1-1-front-15x110-6-bolt-28h')],
+      undefined,
+    );
+    expect(spokeMismatch.status).toBe('mismatch');
+    expect(spokeMismatch.mismatches.some((m) => m.comparison.role === 'spoke_holes')).toBe(true);
+
+    const narrowRoadTireOnFlow = evaluateBundleCompatibility(
+      [flowRim, getPart('openbikespec.org/part/continental/grand-prix-5000-s-tr-700x28c')],
+      undefined,
+    );
+    expect(narrowRoadTireOnFlow.status).toBe('mismatch');
+    expect(
+      narrowRoadTireOnFlow.mismatches.some((m) => m.comparison.key === 'wheel_bsd::tire_width'),
+    ).toBe(true);
+
+    const wrongBsdTireOnFlow = evaluateBundleCompatibility(
+      [flowRim, getPart('openbikespec.org/part/maxxis/minion-dhf-27-5x2-50-3c-maxxterra-exo-tr')],
+      undefined,
+    );
+    expect(wrongBsdTireOnFlow.status).toBe('mismatch');
+    expect(wrongBsdTireOnFlow.mismatches.some((m) => m.comparison.role === 'wheel_bsd')).toBe(true);
+
+    // Invalid: freehub, rotor_mount, and non-Boost axle mismatches on M-Pulse wheelsets
+    const msCassetteOnXdr = evaluateBundleCompatibility(
+      [flowXdr, getPart('openbikespec.org/part/shimano/cs-m9101-12-10-51t')],
+      undefined,
+    );
+    expect(msCassetteOnXdr.status).toBe('mismatch');
+    expect(msCassetteOnXdr.mismatches.some((m) => m.comparison.role === 'freehub')).toBe(true);
+
+    const xdCassetteOnMs = evaluateBundleCompatibility(
+      [crestMs, getPart('openbikespec.org/part/sram/cs-xs-1275-a1-10-52t')],
+      undefined,
+    );
+    expect(xdCassetteOnMs.status).toBe('mismatch');
+    expect(xdCassetteOnMs.mismatches.some((m) => m.comparison.role === 'freehub')).toBe(true);
+
+    const clRotorOnSixBolt = evaluateBundleCompatibility(
+      [flowMs, getPart('openbikespec.org/part/shimano/rt-cl800-180mm')],
+      undefined,
+    );
+    expect(clRotorOnSixBolt.status).toBe('mismatch');
+    expect(clRotorOnSixBolt.mismatches.some((m) => m.comparison.role === 'rotor_mount')).toBe(true);
+
+    const stigmataM = getFrame('openbikespec.org/frame/santa-cruz/stigmata-cc/v4/m');
+    const stigmataFork = stigmataM.stockForkId ? getPart(stigmataM.stockForkId) : undefined;
+    const boostOnGravelFrame = evaluateBuildCompatibility([crestXdr], {
+      frame: stigmataM,
+      stockFork: stigmataFork,
+    });
+    expect(boostOnGravelFrame.status).toBe('mismatch');
+    expect(boostOnGravelFrame.mismatches.some((m) => m.comparison.key === 'axle::front')).toBe(
+      true,
+    );
+    expect(boostOnGravelFrame.mismatches.some((m) => m.comparison.key === 'axle::rear')).toBe(true);
+  });
 });
