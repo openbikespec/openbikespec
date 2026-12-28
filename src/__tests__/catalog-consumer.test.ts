@@ -9010,4 +9010,230 @@ describe('catalog consumer robustness', () => {
       ).toBe(true);
     }
   });
+
+  it('validates Otso Waheela C (gen1) frames and Lithic Hiili 420mm stock fork compatibility', () => {
+    const waheelaS = getFrame('openbikespec.org/frame/otso/waheela-c/gen1/s');
+    const waheelaM = getFrame('openbikespec.org/frame/otso/waheela-c/gen1/m');
+    const waheelaL = getFrame('openbikespec.org/frame/otso/waheela-c/gen1/l');
+    const waheelaXl = getFrame('openbikespec.org/frame/otso/waheela-c/gen1/xl');
+    const hiiliFork = waheelaL.stockForkId ? getPart(waheelaL.stockForkId) : undefined;
+
+    expect(hiiliFork?.id).toBe('openbikespec.org/part/lithic/hiili-420mm-triple-mounts');
+    expect(hiiliFork?.weightGrams).toBe(515);
+    expect(hiiliFork?.fork).toEqual({ offsetMm: 47, axleToCrownMm: 420, travelMm: 0 });
+    expect(waheelaS.weightGrams).toBeNull();
+    expect(waheelaM.weightGrams).toBeNull();
+    expect(waheelaL.weightGrams).toBe(1140.5);
+    expect(waheelaXl.weightGrams).toBeNull();
+    expect(waheelaL.provenance?.originCountries).toEqual(['TW']);
+    expect(waheelaL.geometry?.chainstayRangeMm).toEqual({ min: 420, max: 440 });
+
+    // Valid 2x12 Shimano GRX RX820 gravel build on Waheela C (L) with ZS44/ZS56 headset, 30.9mm dropper, and 700x50c tires
+    const grx2xBuild = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/cane-creek/40-zs44-zs56-40'),
+        getPart('openbikespec.org/part/bikeyoke/revive-3-0-30-9-160mm'),
+        getPart('openbikespec.org/part/ritchey/wcs-toyon-stem-31-8mm-90mm'),
+        getPart('openbikespec.org/part/ritchey/wcs-venturemax-31-8mm-440mm'),
+        ...getBundleParts('openbikespec.org/bundle/shimano/grx-rx820-2x12-11-36t'),
+        getPart('openbikespec.org/part/dt-swiss/g-1800-spline-20-700c-centerlock-hg-11'),
+        getPart('openbikespec.org/part/shimano/rt-cl800-160mm'),
+        getPart('openbikespec.org/part/teravail/rutland-gen-2-700x50c-durable'),
+      ],
+      { frame: waheelaL, stockFork: hiiliFork },
+    );
+    expect(grx2xBuild.status).toBe('compatible');
+    expect(grx2xBuild.mismatches).toEqual([]);
+    expect(grx2xBuild.warnings).toEqual([]);
+    expect(grx2xBuild.unknownParts).toBe(0);
+
+    // Valid 1x12 SRAM Rival XPLR AXS build on Waheela C (M) with OneUp V3 30.9x150mm dropper and 700x45c tires
+    const rival1xBuild = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/cane-creek/40-zs44-zs56-40'),
+        getPart('openbikespec.org/part/oneup/dropper-post-v3-30-9-150mm'),
+        ...getBundleParts('openbikespec.org/bundle/sram/rival-xplr-axs-1x12-10-44t'),
+        getPart('openbikespec.org/part/dt-swiss/g-1800-spline-20-700c-centerlock-xdr'),
+        getPart('openbikespec.org/part/sram/rt-cln-a2-160mm-centerlock'),
+        getPart('openbikespec.org/part/teravail/rutland-gen-2-700x45c-durable'),
+      ],
+      { frame: waheelaM, stockFork: hiiliFork },
+    );
+    expect(rival1xBuild.status).toBe('compatible');
+    expect(rival1xBuild.mismatches).toEqual([]);
+    expect(rival1xBuild.warnings).toEqual([]);
+    expect(rival1xBuild.unknownParts).toBe(0);
+
+    // 30.9mm dropper insertion across frame sizes (S: 250mm, M: 290mm, L: 320mm, XL: 310mm)
+    const oneup309OnS = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/oneup/dropper-post-v3-30-9-150mm')],
+      { frame: waheelaS, stockFork: hiiliFork },
+    );
+    expect(oneup309OnS.status).toBe('compatible');
+    expect(oneup309OnS.warnings).toEqual([]);
+
+    const bikeyoke309OnS = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/bikeyoke/revive-3-0-30-9-160mm')],
+      { frame: waheelaS, stockFork: hiiliFork },
+    );
+    expect(bikeyoke309OnS.status).toBe('compatible');
+    expect(bikeyoke309OnS.warnings.map((w) => w.code)).toContain('SEATPOST_FULL_INSERTION');
+
+    for (const frame of [waheelaM, waheelaL, waheelaXl]) {
+      const fox180Dropper = evaluateBuildCompatibility(
+        [getPart('openbikespec.org/part/fox/transfer-factory-30-9-180mm')],
+        { frame, stockFork: hiiliFork },
+      );
+      expect(fox180Dropper.status).toBe('compatible');
+      expect(fox180Dropper.warnings).toEqual([]);
+    }
+
+    const wrongDiameterPost = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/oneup/dropper-post-v3-31-6-150mm')],
+      { frame: waheelaL, stockFork: hiiliFork },
+    );
+    expect(wrongDiameterPost.status).toBe('mismatch');
+    expect(wrongDiameterPost.mismatches.some((m) => m.comparison.role === 'seatpost')).toBe(true);
+
+    // ZS44/ZS56 head tube + 40mm crown race rejects IS and EC44 headsets and straight 30mm crown race
+    for (const badHeadsetId of [
+      'openbikespec.org/part/cane-creek/40-is41-is52-40',
+      'openbikespec.org/part/cane-creek/40-zs44-ec44-40',
+      'openbikespec.org/part/cane-creek/40-zs44-ec44-30',
+    ]) {
+      const headsetCheck = evaluateBuildCompatibility([getPart(badHeadsetId)], {
+        frame: waheelaL,
+        stockFork: hiiliFork,
+      });
+      expect(headsetCheck.status).toBe('mismatch');
+      expect(headsetCheck.mismatches.some((m) => m.comparison.role === 'headset')).toBe(true);
+    }
+
+    // Non-UDH proprietary Tuning Chip hanger rejects SRAM Transmission and 13-speed XPLR Full Mount RDs
+    for (const udhRdId of [
+      'openbikespec.org/part/sram/rd-x0-e-b1',
+      'openbikespec.org/part/sram/rd-frc-1e-e1',
+    ]) {
+      const udhCheck = evaluateBuildCompatibility([getPart(udhRdId)], {
+        frame: waheelaL,
+        stockFork: hiiliFork,
+      });
+      expect(udhCheck.status).toBe('mismatch');
+      expect(udhCheck.mismatches.some((m) => m.comparison.role === 'derailleur_hanger')).toBe(true);
+    }
+
+    const eagle70OnWaheela = evaluateBuildCompatibility(
+      getBundleParts('openbikespec.org/bundle/sram/eagle-70-transmission-1x12-10-52t'),
+      { frame: waheelaL, stockFork: hiiliFork },
+    );
+    expect(eagle70OnWaheela.status).toBe('mismatch');
+    expect(
+      eagle70OnWaheela.mismatches.some((m) => m.comparison.role === 'derailleur_hanger'),
+    ).toBe(true);
+
+    // Size-dependent rear tire clearance: S (50mm) vs M/L/XL (53mm) with Lithic Hiili front (54mm)
+    const rutland50OnS = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/teravail/rutland-gen-2-700x50c-durable')],
+      { frame: waheelaS, stockFork: hiiliFork },
+    );
+    expect(rutland50OnS.status).toBe('compatible');
+    expect(rutland50OnS.mismatches).toEqual([]);
+    expect(rutland50OnS.warnings).toEqual([]);
+
+    const synthetic700x52Tire: CompatibilityPart = {
+      name: 'Synthetic 700x52mm Gravel Tire',
+      type: 'tire',
+      tire: { bsdMm: 622, widthMm: 52, tubelessReady: true },
+      interfaces: [{ role: 'wheel_bsd', spec: '622' }],
+    };
+    const tire52OnL = evaluateBuildCompatibility([synthetic700x52Tire], {
+      frame: waheelaL,
+      stockFork: hiiliFork,
+    });
+    expect(tire52OnL.status).toBe('compatible');
+    expect(tire52OnL.mismatches).toEqual([]);
+    expect(tire52OnL.warnings).toEqual([]);
+
+    const tire52OnS = evaluateBuildCompatibility([synthetic700x52Tire], {
+      frame: waheelaS,
+      stockFork: hiiliFork,
+    });
+    expect(tire52OnS.status).toBe('compatible');
+    expect(tire52OnS.warnings.map((w) => w.code)).toContain('TIRE_POSITION_CLEARANCE');
+
+    const tire52RearOnS = evaluateBuildCompatibility(
+      [
+        {
+          ...synthetic700x52Tire,
+          interfaces: [{ role: 'wheel_bsd', position: 'rear', spec: '622' }],
+        },
+      ],
+      { frame: waheelaS, stockFork: hiiliFork },
+    );
+    expect(tire52RearOnS.status).toBe('mismatch');
+    expect(tire52RearOnS.mismatches.some((m) => m.comparison.role === 'tire_clearance')).toBe(true);
+
+    for (const frame of [waheelaS, waheelaL]) {
+      const tire55Check = evaluateBuildCompatibility(
+        [getPart('openbikespec.org/part/teravail/cannonball-gen-2-700x55c-durable')],
+        { frame, stockFork: hiiliFork },
+      );
+      expect(tire55Check.status).toBe('mismatch');
+      expect(tire55Check.mismatches.some((m) => m.comparison.role === 'tire_clearance')).toBe(true);
+    }
+
+    // Invalid axle, bottom bracket, and brake mount pairings
+    const boostWheelOnWaheela = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/dt-swiss/ex-1700-classic-30-29-boost-centerlock-xd')],
+      { frame: waheelaL, stockFork: hiiliFork },
+    );
+    expect(boostWheelOnWaheela.status).toBe('mismatch');
+    expect(boostWheelOnWaheela.mismatches.some((m) => m.comparison.key === 'axle::front')).toBe(
+      true,
+    );
+    expect(boostWheelOnWaheela.mismatches.some((m) => m.comparison.key === 'axle::rear')).toBe(
+      true,
+    );
+
+    const pressfitAndPostMountOnWaheela = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/sram/bb-dub-pf-a1-pf86-5'),
+        getPart('openbikespec.org/part/paul-component/klamper-post-mount-short-pull'),
+      ],
+      { frame: waheelaL, stockFork: hiiliFork },
+    );
+    expect(pressfitAndPostMountOnWaheela.status).toBe('mismatch');
+    expect(
+      pressfitAndPostMountOnWaheela.mismatches.some((m) => m.comparison.role === 'bottom_bracket'),
+    ).toBe(true);
+    expect(
+      pressfitAndPostMountOnWaheela.mismatches.some((m) => m.comparison.role === 'brake_mount'),
+    ).toBe(true);
+
+    // Documented Layer 3 engine bug (review-inbox.md Run 83): when the rear declares 584 (53mm max)
+    // and the stock fork omits unpublished 584 clearance, an unpositioned 27.5x2.40" (60mm) tire
+    // currently gets only UNDECLARED_WHEEL_SIZE (swallowing rear width_mismatch), whereas an
+    // explicitly rear-positioned 60mm tire mismatches cleanly.
+    const conti275 = getPart('openbikespec.org/part/continental/kryptotal-re-enduro-soft-27-5x2-40');
+    const unpositioned275OnWaheela = evaluateBuildCompatibility([conti275], {
+      frame: waheelaM,
+      stockFork: hiiliFork,
+    });
+    expect(unpositioned275OnWaheela.status).toBe('compatible');
+    expect(unpositioned275OnWaheela.warnings.map((w) => w.code)).toEqual(['UNDECLARED_WHEEL_SIZE']);
+
+    const rearPositioned275OnWaheela = evaluateBuildCompatibility(
+      [
+        {
+          ...conti275,
+          interfaces: [{ role: 'wheel_bsd', position: 'rear', spec: '584' }],
+        },
+      ],
+      { frame: waheelaM, stockFork: hiiliFork },
+    );
+    expect(rearPositioned275OnWaheela.status).toBe('mismatch');
+    expect(
+      rearPositioned275OnWaheela.mismatches.some((m) => m.comparison.role === 'tire_clearance'),
+    ).toBe(true);
+  });
 });
