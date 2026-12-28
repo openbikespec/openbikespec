@@ -9236,4 +9236,209 @@ describe('catalog consumer robustness', () => {
       rearPositioned275OnWaheela.mismatches.some((m) => m.comparison.role === 'tire_clearance'),
     ).toBe(true);
   });
+
+  it('validates TRP Spyre and Spyke dual-piston mechanical disc brake calipers across flat-mount and post-mount builds', () => {
+    const spyreFm = getPart('openbikespec.org/part/trp/spyre-flat-mount');
+    const spyrePm = getPart('openbikespec.org/part/trp/spyre-post-mount');
+    const spykePm = getPart('openbikespec.org/part/trp/spyke-post-mount');
+
+    expect(spyreFm.model).toBe('Spyre');
+    expect(spyreFm.sku).toBe('ABMD000033');
+    expect(spyreFm.weightGrams).toBe(154);
+    expect(spyrePm.model).toBe('Spyre');
+    expect(spyrePm.sku).toBe('ABMD000014');
+    expect(spyrePm.weightGrams).toBe(154);
+    expect(spykePm.model).toBe('Spyke');
+    expect(spykePm.sku).toBe('ABMD000055');
+    expect(spykePm.weightGrams).toBe(169);
+
+    for (const caliper of [spyreFm, spyrePm, spykePm]) {
+      expect(caliper.type).toBe('brake_caliper');
+      expect(caliper.brake).toEqual({ pistons: 2, recommendedRotorThicknessMm: 1.8 });
+      expect(caliper.provenance?.originCountries).toEqual([]);
+    }
+
+    const swordBundleParts = getBundleParts('openbikespec.org/bundle/microshift/sword-1x10-11-48t');
+    const swordLevers = getPart('openbikespec.org/part/microshift/sb-g7000-b');
+    const swordRd = getPart('openbikespec.org/part/microshift/rd-g7005m');
+    const stargazerM = getFrame('openbikespec.org/frame/tumbleweed/stargazer/gen2/m');
+    const stargazerFork = stargazerM.stockForkId ? getPart(stargazerM.stockForkId) : undefined;
+    const cutthroat56 = getFrame('openbikespec.org/frame/salsa/cutthroat-c/2026/56');
+    const cutthroatFork = cutthroat56.stockForkId ? getPart(cutthroat56.stockForkId) : undefined;
+    const waheelaL = getFrame('openbikespec.org/frame/otso/waheela-c/gen1/l');
+    const waheelaFork = waheelaL.stockForkId ? getPart(waheelaL.stockForkId) : undefined;
+    const japhyMd = getFrame('openbikespec.org/frame/esker/japhy/2026/md');
+    const pike120 = getPart('openbikespec.org/part/rockshox/fs-pike-ult-c2-29-120mm-44mm');
+
+    // Valid: Tumbleweed Stargazer Gen 2 (M) + microSHIFT Sword + TRP Spyre Flat Mount + 1.85mm rotor
+    const spyreStargazerBuild = evaluateBuildCompatibility(
+      [
+        swordLevers,
+        spyreFm,
+        getPart('openbikespec.org/part/ritchey/wcs-beacon-31-8mm-440mm'),
+        getPart('openbikespec.org/part/sram/rt-cln-a2-160mm-centerlock'),
+      ],
+      { frame: stargazerM, stockFork: stargazerFork },
+    );
+    expect(spyreStargazerBuild.status).toBe('compatible');
+    expect(spyreStargazerBuild.mismatches).toEqual([]);
+    expect(spyreStargazerBuild.warnings).toEqual([]);
+    expect(spyreStargazerBuild.unknownParts).toBe(0);
+
+    // Valid: Salsa Cutthroat C (56) + microSHIFT Sword + TRP Spyre Flat Mount + Shimano 1.75mm rotor
+    const spyreCutthroatBuild = evaluateBuildCompatibility(
+      [
+        swordLevers,
+        swordRd,
+        spyreFm,
+        getPart('openbikespec.org/part/ritchey/wcs-beacon-31-8mm-440mm'),
+        getPart('openbikespec.org/part/shimano/sm-rt86-160mm'),
+      ],
+      { frame: cutthroat56, stockFork: cutthroatFork },
+    );
+    expect(spyreCutthroatBuild.status).toBe('compatible');
+    expect(spyreCutthroatBuild.mismatches).toEqual([]);
+    expect(spyreCutthroatBuild.warnings).toEqual([]);
+    expect(spyreCutthroatBuild.unknownParts).toBe(0);
+
+    // Valid: Otso Waheela C (L) + full Sword 1x10 bundle + TRP Spyre Flat Mount + RT-CL800 1.75mm rotor
+    const spyreWaheelaBuild = evaluateBuildCompatibility(
+      [
+        ...swordBundleParts,
+        getPart('openbikespec.org/part/shimano/sm-bbr60-bsa'),
+        spyreFm,
+        getPart('openbikespec.org/part/ritchey/wcs-venturemax-31-8mm-440mm'),
+        getPart('openbikespec.org/part/dt-swiss/g-1800-spline-20-700c-centerlock-hg-11'),
+        getPart('openbikespec.org/part/shimano/rt-cl800-160mm'),
+      ],
+      { frame: waheelaL, stockFork: waheelaFork },
+    );
+    expect(spyreWaheelaBuild.status).toBe('compatible');
+    expect(spyreWaheelaBuild.mismatches).toEqual([]);
+    expect(spyreWaheelaBuild.warnings.map((w) => w.code)).toEqual(['FREEHUB_SPACER_REQUIRED']);
+    expect(spyreWaheelaBuild.unknownParts).toBe(0);
+
+    // Valid: Esker Japhy (MD) + Pike 120mm + TRP Spyke Post Mount + Hope 1.8mm 180mm rotor
+    const spykeJaphyBuild = evaluateBuildCompatibility(
+      [pike120, spykePm, getPart('openbikespec.org/part/hope/floating-rotor-180mm-6-bolt')],
+      { frame: japhyMd },
+    );
+    expect(spykeJaphyBuild.status).toBe('compatible');
+    expect(spykeJaphyBuild.mismatches).toEqual([]);
+    expect(spykeJaphyBuild.warnings).toEqual([]);
+    expect(spykeJaphyBuild.unknownParts).toBe(0);
+
+    // Valid: Esker Japhy (MD) drop-bar MTB build with microSHIFT Sword + TRP Spyre Post Mount + 1.85mm rotor
+    const spyrePmJaphyBuild = evaluateBuildCompatibility(
+      [
+        pike120,
+        swordLevers,
+        spyrePm,
+        getPart('openbikespec.org/part/ritchey/wcs-beacon-31-8mm-440mm'),
+        getPart('openbikespec.org/part/sram/rt-cln-a2-180mm-6-bolt'),
+      ],
+      { frame: japhyMd },
+    );
+    expect(spyrePmJaphyBuild.status).toBe('compatible');
+    expect(spyrePmJaphyBuild.mismatches).toEqual([]);
+    expect(spyrePmJaphyBuild.warnings).toEqual([]);
+    expect(spyrePmJaphyBuild.unknownParts).toBe(0);
+
+    // Advisory rotor-thickness warning (no hard mismatch) when pairing 1.8mm-intended TRP calipers
+    // with 2.0mm MTB rotors or a 2.3mm tandem rotor
+    const spyrePmWithHs2 = evaluateBundleCompatibility(
+      [spyrePm, getPart('openbikespec.org/part/sram/rt-hs-2-a1-180mm-6-bolt')],
+      undefined,
+    );
+    expect(spyrePmWithHs2.status).toBe('compatible');
+    expect(spyrePmWithHs2.mismatches).toEqual([]);
+    expect(spyrePmWithHs2.warnings.map((w) => w.code)).toEqual(['ROTOR_THICKNESS_RECOMMENDATION']);
+
+    const spykePmWithStormHc = evaluateBundleCompatibility(
+      [spykePm, getPart('openbikespec.org/part/magura/storm-hc-180mm-6-bolt')],
+      undefined,
+    );
+    expect(spykePmWithStormHc.status).toBe('compatible');
+    expect(spykePmWithStormHc.mismatches).toEqual([]);
+    expect(spykePmWithStormHc.warnings.map((w) => w.code)).toEqual([
+      'ROTOR_THICKNESS_RECOMMENDATION',
+    ]);
+
+    const spyreFmWithTandemRotor = evaluateBundleCompatibility(
+      [
+        spyreFm,
+        {
+          name: 'Synthetic 2.3mm Tandem Rotor',
+          type: 'rotor',
+          rotor: { diameterMm: 203, thicknessMm: 2.3 },
+          interfaces: [{ role: 'rotor_mount', spec: '6-bolt' }],
+        },
+      ],
+      undefined,
+    );
+    expect(spyreFmWithTandemRotor.status).toBe('compatible');
+    expect(spyreFmWithTandemRotor.mismatches).toEqual([]);
+    expect(spyreFmWithTandemRotor.warnings.map((w) => w.code)).toEqual([
+      'ROTOR_THICKNESS_RECOMMENDATION',
+    ]);
+
+    // Invalid: all three TRP mechanical calipers reject Shimano mineral-oil and SRAM DOT hydraulic levers
+    for (const caliper of [spyreFm, spyrePm, spykePm]) {
+      for (const hydroLeverId of [
+        'openbikespec.org/part/shimano/st-rx820-r',
+        'openbikespec.org/part/sram/ed-riv-e1',
+        'openbikespec.org/part/shimano/bl-m9120',
+      ]) {
+        const res = evaluateBundleCompatibility([caliper, getPart(hydroLeverId)], undefined);
+        expect(res.status).toBe('mismatch');
+        expect(res.mismatches.some((m) => m.comparison.role === 'brake_actuation')).toBe(true);
+      }
+    }
+
+    // Invalid: long-pull TRP Spyke rejects short-pull microSHIFT Sword levers
+    const spykeWithShortLever = evaluateBundleCompatibility([spykePm, swordLevers], undefined);
+    expect(spykeWithShortLever.status).toBe('mismatch');
+    expect(
+      spykeWithShortLever.mismatches.some((m) => m.comparison.role === 'brake_actuation'),
+    ).toBe(true);
+
+    // Invalid: brake_mount mismatches (post-mount TRP calipers on flat-mount frames; flat-mount Spyre on post-mount MTB)
+    for (const pmCaliper of [spyrePm, spykePm]) {
+      for (const target of [
+        { frame: stargazerM, stockFork: stargazerFork },
+        { frame: cutthroat56, stockFork: cutthroatFork },
+        { frame: waheelaL, stockFork: waheelaFork },
+      ]) {
+        const res = evaluateBuildCompatibility([pmCaliper], target);
+        expect(res.status).toBe('mismatch');
+        expect(res.mismatches.some((m) => m.comparison.role === 'brake_mount')).toBe(true);
+      }
+    }
+
+    const spyreFmOnJaphy = evaluateBuildCompatibility([pike120, spyreFm], { frame: japhyMd });
+    expect(spyreFmOnJaphy.status).toBe('mismatch');
+    expect(spyreFmOnJaphy.mismatches.some((m) => m.comparison.role === 'brake_mount')).toBe(true);
+
+    // Documented Layer 3 engine blind spots (review-inbox.md Runs 12 & 84):
+    // 1) Standalone passing brake+rotor thickness check returns status 'unknown' (checkedParts: 0).
+    const standalonePassingRotor = evaluateBundleCompatibility(
+      [spyreFm, getPart('openbikespec.org/part/shimano/rt-cl800-160mm')],
+      undefined,
+    );
+    expect(standalonePassingRotor.status).toBe('unknown');
+    expect(standalonePassingRotor.checkedParts).toBe(0);
+    expect(standalonePassingRotor.mismatches).toEqual([]);
+
+    // 2) Unpositioned flat_mount caliper passes silently on a mixed-mount bike (post_mount rear + flat_mount fork).
+    const mixedMountBike = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/enve/adventure-fork-49mm'),
+        spyreFm,
+      ],
+      { frame: getFrame('openbikespec.org/frame/transition/spur/v2/lg-low') },
+    );
+    expect(mixedMountBike.status).toBe('compatible');
+    expect(mixedMountBike.mismatches).toEqual([]);
+    expect(mixedMountBike.warnings).toEqual([]);
+  });
 });
