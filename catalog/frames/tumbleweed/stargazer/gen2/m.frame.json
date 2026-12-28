@@ -1,0 +1,134 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "frame",
+  "frame": {
+    "id": "openbikespec.org/frame/tumbleweed/stargazer/gen2/m",
+    "name": "Tumbleweed Stargazer Gen 2 (M)",
+    "brand": "Tumbleweed",
+    "model": "Stargazer",
+    "revision": "gen2",
+    "sizeLabel": "M",
+    "discipline": "bikepacking",
+    "material": "steel",
+    "tags": [
+      "bikepacking",
+      "drop-bar-mtb",
+      "steel",
+      "29er",
+      "27.5-plus",
+      "boost",
+      "udh"
+    ],
+    "barStyle": "drop-bar",
+    "weightGrams": null,
+    "stockForkId": "openbikespec.org/part/tumbleweed/stargazer-fork",
+    "geometry": {
+      "stackMm": 597,
+      "reachMm": 382,
+      "headTubeAngleDeg": 69,
+      "seatTubeAngleDeg": 73,
+      "bbDropMm": 63.5,
+      "chainstayLengthMm": 450,
+      "headTubeLengthMm": 140,
+      "seatTubeLengthCtMm": 430,
+      "effectiveTopTubeMm": 565,
+      "wheelbaseMm": 1091,
+      "standoverMm": 784,
+      "fork": {
+        "offsetMm": 55,
+        "axleToCrownMm": 440,
+        "travelMm": 0
+      }
+    },
+    "clearances": [
+      {
+        "bsdMm": 622,
+        "position": "rear",
+        "maxTireWidthMm": 63.5
+      },
+      {
+        "bsdMm": 584,
+        "position": "rear",
+        "maxTireWidthMm": 76.2
+      }
+    ],
+    "drivetrain": {
+      "frontDerailleurCompatible": false,
+      "maxChainring1xTeeth": 38
+    },
+    "mounts": [
+      {
+        "location": "rear_dropout",
+        "kind": "rack",
+        "note": "Rear rack compatible (182mm outer-to-outer rear triangle mounts per Tumbleweed General FAQs)"
+      },
+      {
+        "location": "rear_dropout",
+        "kind": "fender",
+        "note": "Rear fender compatible"
+      }
+    ],
+    "interfaces": [
+      {
+        "role": "axle",
+        "position": "rear",
+        "spec": "12x148",
+        "params": {
+          "threadPitchMm": 1
+        },
+        "note": "12x148mm Boost thru-axle included (M12x1.0, 179.5mm shaft length per Tumbleweed General FAQs)"
+      },
+      {
+        "role": "bottom_bracket",
+        "spec": "BSA-73"
+      },
+      {
+        "role": "headset",
+        "position": "upper",
+        "spec": "ZS44/28.6"
+      },
+      {
+        "role": "headset",
+        "position": "lower",
+        "spec": "EC44/30"
+      },
+      {
+        "role": "headset",
+        "position": "lower",
+        "spec": "EC44/40"
+      },
+      {
+        "role": "seatpost",
+        "spec": "31.6",
+        "params": {
+          "diameterMm": 31.6,
+          "dropperRouting": "internal"
+        }
+      },
+      {
+        "role": "brake_mount",
+        "position": "rear",
+        "spec": "flat_mount",
+        "params": {
+          "nativeRotorMm": 160,
+          "maxRotorMm": 180
+        },
+        "note": "Direct-mount caliper for 160mm rotor; use 160mm rear flat-mount adapter for 180mm rotor"
+      },
+      {
+        "role": "derailleur_hanger",
+        "spec": "UDH"
+      },
+      {
+        "role": "derailleur_hanger",
+        "spec": "standard"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://tumbleweed.cc/products/stargazer-udh",
+    "asOf": "2026-12-28",
+    "notes": "Stargazer Gen 2 (UDH) size Medium heat-treated size-specific triple- and quad-butted Chromoly steel drop-bar bikepacking frame with integrated internal head-tube gussets. Stock unicrown Chromoly rigid fork referenced via stockForkId (440mm A2C, 55mm offset, 30mm crown race); Tumbleweed General FAQs (tumbleweed.cc/pages/tumbleweed-general-faqs) state the Stargazer is not designed or tested for suspension forks. 44mm ID head tube accepts ZS44/28.6 upper and EC44/30 (stock straight-steerer fork) or EC44/40 (tapered rigid fork) lower cups. BB drop (63.5mm) and chainstay length (450mm) measured at BB shell center; standover measured at top-tube center with a 29x2.25 in (730mm OD) tire. Rear tire clearance uses the conservative Specs table rating of 29x2.5 in (63.5mm) and 27.5x3.0 in (76.2mm); overview copy also mentions up to 29x2.6 in, and fendered tire clearance is unpublished. 1x Boost drivetrain specific (38T max chainring; numeric chainline unpublished; not designed for a front derailleur). Includes 12x148mm M12x1.0 (179.5mm shaft length) rear thru-axle and 34.9mm seatpost clamp; max seatpost insertion depth unpublished. Specs list three bottle mounts on the frame triangle (exact per-tube locations and bolt counts unpublished) plus rear rack (182mm outer-to-outer rear triangle mounts per General FAQs) and fender mounts. Tumbleweed General FAQs recommend a maximum rider plus gear weight limit of 350 lb (159 kg, excluding bicycle weight, so maxSystemWeightKg is omitted). Frame weight, rider height range, country of manufacture, and variant SKUs are unpublished."
+  }
+}
