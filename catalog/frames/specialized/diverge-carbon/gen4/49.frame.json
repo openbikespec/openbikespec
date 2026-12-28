@@ -1,0 +1,152 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "frame",
+  "frame": {
+    "id": "openbikespec.org/frame/specialized/diverge-carbon/gen4/49",
+    "name": "Specialized Diverge 4 Carbon (49cm)",
+    "brand": "Specialized",
+    "model": "Diverge Carbon",
+    "revision": "gen4",
+    "sizeLabel": "49",
+    "discipline": "gravel",
+    "material": "carbon",
+    "tags": [
+      "gravel",
+      "carbon",
+      "future-shock",
+      "swat",
+      "udh",
+      "700c",
+      "bsa"
+    ],
+    "barStyle": "drop-bar",
+    "weightGrams": null,
+    "maxSystemWeightKg": 125,
+    "geometry": {
+      "stackMm": 563,
+      "reachMm": 365,
+      "headTubeAngleDeg": 70,
+      "seatTubeAngleDeg": 74.5,
+      "bbDropMm": 85,
+      "bbHeightMm": 272.5,
+      "chainstayLengthMm": 430,
+      "frontCenterMm": 604,
+      "headTubeLengthMm": 90,
+      "seatTubeLengthCtMm": 400,
+      "effectiveTopTubeMm": 521,
+      "wheelbaseMm": 1019,
+      "standoverMm": 706,
+      "fork": {
+        "offsetMm": 55,
+        "axleToCrownMm": 391,
+        "travelMm": 0
+      }
+    },
+    "clearances": [
+      {
+        "bsdMm": 622,
+        "position": "rear",
+        "maxTireWidthMm": 50
+      }
+    ],
+    "drivetrain": {
+      "frontDerailleurCompatible": true,
+      "maxChainring1xTeeth": 48,
+      "maxChainring2xTeeth": 48
+    },
+    "mounts": [
+      {
+        "location": "down_tube",
+        "kind": "boss",
+        "bolts": 2,
+        "count": 1,
+        "note": "Bottle cage mount on SWAT 4.0 downtube storage door (reversible high/low threaded insert; high position recommended on sizes 49-52 with two bottles)"
+      },
+      {
+        "location": "seat_tube",
+        "kind": "boss",
+        "bolts": 2,
+        "count": 1
+      },
+      {
+        "location": "top_tube",
+        "kind": "boss",
+        "bolts": 2,
+        "count": 1,
+        "note": "Top tube accessory bosses (M5); do not strap bags around the Future Shock boot"
+      },
+      {
+        "location": "down_tube_underside",
+        "kind": "boss",
+        "bolts": 2,
+        "count": 1,
+        "note": "Outer bracket accessory bosses below downtube (M5)"
+      },
+      {
+        "location": "seatstay",
+        "kind": "fender",
+        "note": "Integrated rear fender mount on size 49 (no separate seatstay bridge required)"
+      },
+      {
+        "location": "chainstay",
+        "kind": "fender",
+        "note": "Bottom bracket rear fender mount (M5)"
+      },
+      {
+        "location": "rear_dropout",
+        "kind": "rack",
+        "maxLoadKg": 14,
+        "note": "Dropout rear rack mounts (M5); pairs with seatpost clamp-style upper rear rack mount (M5)"
+      }
+    ],
+    "interfaces": [
+      {
+        "role": "axle",
+        "position": "rear",
+        "spec": "12x142"
+      },
+      {
+        "role": "bottom_bracket",
+        "spec": "BSA-68"
+      },
+      {
+        "role": "seatpost",
+        "spec": "27.2",
+        "params": {
+          "diameterMm": 27.2,
+          "minInsertionMm": 75,
+          "maxInsertionMm": 175,
+          "dropperRouting": "internal"
+        }
+      },
+      {
+        "role": "brake_mount",
+        "position": "rear",
+        "spec": "flat_mount",
+        "params": {
+          "nativeRotorMm": 160,
+          "maxRotorMm": 180
+        }
+      },
+      {
+        "role": "derailleur_hanger",
+        "spec": "UDH"
+      },
+      {
+        "role": "derailleur_hanger",
+        "spec": "standard"
+      },
+      {
+        "role": "front_derailleur_mount",
+        "spec": "braze_on",
+        "note": "Removable braze-on front derailleur hanger (M4 mounting bolts; blocking bolts installed for 1x setups)"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.specialized.com/us/en/diverge-4-pro-sram-force-xplr/p/4296445",
+    "asOf": "2026-12-28",
+    "notes": "4th-generation Specialized Diverge Carbon (FACT 9r carbon chassis shared by Diverge 4 Sport Carbon, Comp Carbon, Expert, and Pro; Diverge 4 Carbon User Manual 0000215917_UM_R2 04/25). Bare frame weight unpublished (complete size 56 Diverge 4 Pro claimed 8.72 kg). Geometry from User Manual: stackMm, reachMm, and effectiveTopTubeMm are measured with Future Shock to the bottom of the stem using a 0 mm headset cover; headTubeLengthMm is bare head tube length (138 mm with Future Shock); specialized.com product chart lists 700 mm standover on 700x45c tires. Headset and stockForkId omitted because Diverge 4 uses an integrated proprietary Future Shock 3.0 system (20 mm damped suspension cartridge above the head tube; 30 mm max stack above collar/steerer; accepts Future Stem or standard 1-1/8 in / 28.6 mm stems via included 24.5 mm ID / 28.6 mm OD shim S234800001; 1.5 in 45.8x36.8x6.5 mm 45 deg upper bearing and 1.8 in 56.8x47.8x6.5 mm 45 deg lower bearing). Included rigid FACT Carbon fork has 391 mm A2C, 55 mm offset, 12x100 mm thru-axle, 160-180 mm front flat-mount disc, 700x50 mm tire clearance, M5 fork blade rack/cage mounts, M5 fender-only fork crown mount, pre-cut size-specific steerer, and 1.8 in lower bearing seat. Max rear tire clearance 700x50 mm (6 mm CEN minimum; specialized.com notes 2.2 in MTB tires also fit with appropriate clearance; manual Sec. 4.2 lists \"700 x 45c / 700 x 50c (with fender)\" without a separate unambiguous fendered limit). Front chainline 44.5-49 mm; 1x chainrings Shimano 31-48T / SRAM 32-46T; 2x chainrings Shimano 30/46T-31/48T / SRAM 30/43T only; compatible with mechanical, Shimano Di2 (downtube bulkhead battery required with dropper post), and wireless drivetrains. Rear flat-mount chainstay thickness 30 mm; BSA-68 shell requires sleeved BB. 30.8 mm seatpost collar (rear rack compatible); SWAT 4.0 downtube storage. ASTM Condition 2; 125 kg (275 lb) structural weight limit (rider and cargo), 14 kg (30 lb) front and rear cargo limits, 0 kg tow limit."
+  }
+}
