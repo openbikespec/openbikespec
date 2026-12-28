@@ -8145,4 +8145,234 @@ describe('catalog consumer robustness', () => {
     expect(bsdMismatch.status).toBe('mismatch');
     expect(bsdMismatch.mismatches.some((m) => m.comparison.role === 'wheel_bsd')).toBe(true);
   });
+
+  it('evaluates Surly Karate Monkey Gen 3 frames (XS-XL) and stock rigid fork across rigid, suspension, Gnot-Boost, and IS-mount builds', () => {
+    const kmFork = getPart('openbikespec.org/part/surly/karate-monkey-fork');
+    expect(kmFork.sku).toBeUndefined();
+    expect(kmFork.weightGrams).toBeNull();
+    expect(kmFork.provenance?.originCountries).toEqual([]);
+    expect(kmFork.fork).toEqual({ offsetMm: 47, axleToCrownMm: 483, travelMm: 0 });
+
+    for (const [size, expectedSku] of [
+      ['xs', 'FM1533'],
+      ['s', 'FM1534'],
+      ['m', 'FM1535'],
+      ['l', 'FM1536'],
+      ['xl', 'FM1537'],
+    ] as const) {
+      const frame = getFrame(`openbikespec.org/frame/surly/karate-monkey/gen3/${size}`);
+      expect(frame.sku).toBe(expectedSku);
+      expect(frame.weightGrams).toBeNull();
+      expect(frame.provenance?.originCountries).toEqual([]);
+      expect(frame.stockForkId).toBe(kmFork.id);
+      expect(frame.geometry?.fork).toEqual(kmFork.fork);
+    }
+
+    const kmM = getFrame('openbikespec.org/frame/surly/karate-monkey/gen3/m');
+
+    // Valid rigid 29er ATB/bikepacking build on stock straight-steerer rigid fork (ZS44/EC44-30, BSA-73, 32T 1x, 30.9 dropper, 29x2.40)
+    const rigid29Build = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/cane-creek/40-zs44-ec44-30'),
+        getPart('openbikespec.org/part/shimano/bb-mt801'),
+        getPart('openbikespec.org/part/shimano/fc-m8100-1-32t-170mm'),
+        getPart('openbikespec.org/part/shimano/rd-m8100-sgs'),
+        getPart('openbikespec.org/part/shimano/sl-m8100-r'),
+        getPart('openbikespec.org/part/shimano/cs-m8100-12-10-51t'),
+        getPart('openbikespec.org/part/shimano/cn-m8100'),
+        getPart('openbikespec.org/part/bikeyoke/revive-3-0-30-9-160mm'),
+        getPart('openbikespec.org/part/bikeyoke/triggy-alpha-long'),
+        getPart('openbikespec.org/part/pnw/loam-stem-35mm-50mm'),
+        getPart('openbikespec.org/part/pnw/loam-carbon-handlebar-35mm-38mm'),
+        getPart('openbikespec.org/part/dt-swiss/ex-1700-classic-30-29-boost-centerlock-micro-spline'),
+        getPart('openbikespec.org/part/shimano/rt-cl800-180mm'),
+        getPart('openbikespec.org/part/maxxis/forekaster-29x2-40-maxxterra-exo-tr'),
+      ],
+      { frame: kmM, stockFork: kmFork },
+    );
+    expect(rigid29Build.status).toBe('compatible');
+    expect(rigid29Build.mismatches).toEqual([]);
+    expect(rigid29Build.warnings).toEqual([]);
+    expect(rigid29Build.unknownParts).toBe(0);
+
+    // Valid 27.5+ suspension fork swap: 140mm tapered Pike (EC44/40) + 27.5 Boost wheelset + 27.5x2.60" tire
+    const suspension275Build = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/rockshox/fs-pike-ult-c2-27-5-140mm-37mm'),
+        getPart('openbikespec.org/part/cane-creek/40-zs44-ec44-40'),
+        getPart('openbikespec.org/part/dt-swiss/ex-1700-classic-30-27-5-boost-centerlock-xd'),
+        getPart('openbikespec.org/part/maxxis/rekon-27-5x2-60-dual-exo-tr'),
+      ],
+      { frame: kmM, stockFork: kmFork },
+    );
+    expect(suspension275Build.status).toBe('compatible');
+    expect(suspension275Build.mismatches).toEqual([]);
+    expect(suspension275Build.warnings).toEqual([]);
+    expect(suspension275Build.unknownParts).toBe(0);
+
+    // Valid Gnot-Boost multi-spacing rear dropouts: 12x142 thru-axle hub and QR-135 hub (with Surly 10/12 washers)
+    const gnotBoost142 = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/white-industries/cld-rear-12x142-centerlock-32h-xdr')],
+      { frame: kmM, stockFork: kmFork },
+    );
+    expect(gnotBoost142.status).toBe('compatible');
+    expect(gnotBoost142.mismatches).toEqual([]);
+    expect(gnotBoost142.warnings).toEqual([]);
+
+    const gnotBoostQr135 = evaluateBuildCompatibility(
+      [
+        {
+          name: 'Synthetic QR-135 Rear Hub',
+          type: 'hub',
+          interfaces: [{ role: 'axle', position: 'rear', spec: 'QR-135' }],
+        },
+      ],
+      { frame: kmM, stockFork: kmFork },
+    );
+    expect(gnotBoostQr135.status).toBe('compatible');
+    expect(gnotBoostQr135.mismatches).toEqual([]);
+
+    // Invalid: tapered EC44/40 headset mismatches straight 1-1/8" stock fork (crown_race 30 vs 40)
+    const taperedHeadsetOnStockFork = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/cane-creek/40-zs44-ec44-40')],
+      { frame: kmM, stockFork: kmFork },
+    );
+    expect(taperedHeadsetOnStockFork.status).toBe('mismatch');
+    expect(
+      taperedHeadsetOnStockFork.mismatches.some((m) => m.comparison.role === 'crown_race'),
+    ).toBe(true);
+
+    // Invalid: SRAM UDH Full Mount derailleur rejected on conventional standard hanger
+    const udhRdOnKm = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/sram/rd-gx-e-b1')],
+      { frame: kmM, stockFork: kmFork },
+    );
+    expect(udhRdOnKm.status).toBe('mismatch');
+    expect(udhRdOnKm.mismatches.some((m) => m.comparison.role === 'derailleur_hanger')).toBe(true);
+
+    // Invalid: 29x2.60" (66mm) exceeds 29x2.5" (63.5mm) clearance; 27.5x3.25" (82mm) exceeds 27.5x3.0" (76.2mm) clearance
+    const rekon29x26OnKm = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/maxxis/rekon-29x2-60-dual-exo-tr')],
+      { frame: kmM, stockFork: kmFork },
+    );
+    expect(rekon29x26OnKm.status).toBe('mismatch');
+    expect(
+      rekon29x26OnKm.mismatches.some((m) => m.comparison.role === 'tire_clearance'),
+    ).toBe(true);
+
+    const wide275TireOnKm = evaluateBuildCompatibility(
+      [
+        {
+          name: 'Synthetic 27.5x3.25 Tire',
+          type: 'tire',
+          tire: { bsdMm: 584, widthMm: 82 },
+          interfaces: [{ role: 'wheel_bsd', spec: '584' }],
+        },
+      ],
+      { frame: kmM, stockFork: kmFork },
+    );
+    expect(wide275TireOnKm.status).toBe('mismatch');
+    expect(
+      wide275TireOnKm.mismatches.some((m) => m.comparison.role === 'tire_clearance'),
+    ).toBe(true);
+
+    // Invalid: 34T 1x crank exceeds 32T Boost limit, 31.6mm seatpost, PF92 BB, 12x100 front wheel, 220mm rotor, braze-on FD
+    const crank34tOnKm = evaluateBuildCompatibility(
+      [
+        {
+          name: 'Synthetic 34T Boost MTB Crankset',
+          type: 'crankset',
+          crankset: { armLengthMm: 170, chainrings: [34], chainlineMm: 52 },
+          interfaces: [
+            { role: 'crank_spindle', spec: 'HTII-24', params: { spindleWidth: 'mtb' } },
+          ],
+        },
+      ],
+      { frame: kmM, stockFork: kmFork },
+    );
+    expect(crank34tOnKm.status).toBe('mismatch');
+    expect(
+      crank34tOnKm.mismatches.some(
+        (m) => m.comparison.key === 'drivetrain::frame_chainring_clearance',
+      ),
+    ).toBe(true);
+
+    const post316OnKm = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/bikeyoke/revive-3-0-31-6-160mm')],
+      { frame: kmM, stockFork: kmFork },
+    );
+    expect(post316OnKm.status).toBe('mismatch');
+    expect(post316OnKm.mismatches.some((m) => m.comparison.role === 'seatpost')).toBe(true);
+
+    const pf92OnKm = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/sram/bb-dub-pf-a1-pf92')],
+      { frame: kmM, stockFork: kmFork },
+    );
+    expect(pf92OnKm.status).toBe('mismatch');
+    expect(pf92OnKm.mismatches.some((m) => m.comparison.role === 'bottom_bracket')).toBe(true);
+
+    const gravelFrontWheelOnKm = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/dt-swiss/gr-1600-spline-25-700c-centerlock-hg-11')],
+      { frame: kmM, stockFork: kmFork },
+    );
+    expect(gravelFrontWheelOnKm.status).toBe('mismatch');
+    expect(
+      gravelFrontWheelOnKm.mismatches.some((m) => m.comparison.key === 'axle::front'),
+    ).toBe(true);
+
+    const rotor220OnKm = evaluateBuildCompatibility(
+      [
+        {
+          name: 'Synthetic 220mm Rotor',
+          type: 'rotor',
+          rotor: { diameterMm: 220, thicknessMm: 2.0 },
+          interfaces: [{ role: 'rotor_mount', spec: '6-bolt' }],
+        },
+      ],
+      { frame: kmM, stockFork: kmFork },
+    );
+    expect(rotor220OnKm.status).toBe('mismatch');
+    expect(rotor220OnKm.mismatches.some((m) => m.comparison.role === 'brake_mount')).toBe(true);
+
+    const brazeOnFdOnKm = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/shimano/fd-r8150')],
+      { frame: kmM, stockFork: kmFork },
+    );
+    expect(brazeOnFdOnKm.status).toBe('mismatch');
+    expect(
+      brazeOnFdOnKm.mismatches.some((m) => m.comparison.role === 'front_derailleur_mount'),
+    ).toBe(true);
+
+    // Documented Layer 3 blind spots:
+    // 1. Post-mount caliper directly on stock 51mm IS frame/fork currently hard-mismatches (no IS-to-PM adapter warning rule yet)
+    const pmCaliperOnStockIs = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/shimano/br-m8120')],
+      { frame: kmM, stockFork: kmFork },
+    );
+    expect(pmCaliperOnStockIs.status).toBe('mismatch');
+    expect(pmCaliperOnStockIs.mismatches.some((m) => m.comparison.role === 'brake_mount')).toBe(
+      true,
+    );
+
+    // 2. Unpositioned post-mount caliper passes silently once a post-mount suspension fork is installed, ignoring rear IS mount
+    const pmCaliperWithPmFork = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/rockshox/fs-pike-ult-c2-27-5-140mm-37mm'),
+        getPart('openbikespec.org/part/shimano/br-m8120'),
+      ],
+      { frame: kmM, stockFork: kmFork },
+    );
+    expect(pmCaliperWithPmFork.status).toBe('compatible');
+    expect(pmCaliperWithPmFork.mismatches).toEqual([]);
+    expect(pmCaliperWithPmFork.warnings).toEqual([]);
+
+    // 3. Oversized 180mm / 596mm A2C fork (>551mm max A2C / 140mm travel) passes until fork travel/A2C bounds are modeled
+    const oversizedForkOnKm = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/rockshox/fs-zeb-ult-a3-29-180mm-44mm')],
+      { frame: kmM, stockFork: kmFork },
+    );
+    expect(oversizedForkOnKm.status).toBe('compatible');
+    expect(oversizedForkOnKm.mismatches).toEqual([]);
+    expect(oversizedForkOnKm.warnings).toEqual([]);
+  });
 });
