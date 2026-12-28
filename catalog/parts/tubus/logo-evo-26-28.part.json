@@ -1,0 +1,26 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/tubus/logo-evo-26-28",
+    "name": "Tubus Logo Evo Rear Rack (26\"/28\")",
+    "type": "rack",
+    "tags": [
+      "touring",
+      "bikepacking",
+      "rear-rack"
+    ],
+    "brand": "Tubus",
+    "model": "Logo Evo",
+    "sku": "80100",
+    "specs": "Rear rack with lower pannier rail and 3D feet, 25CrMo4 steel, 26\"/28\" wheels, 10 mm tubes, 26 kg max load (tested to 40 kg), 60 mm max tire / 65 mm max mudguard width, 370 mm height",
+    "weightGrams": 866,
+    "weightSource": "claimed",
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.tubus.com/en/LOGO-EVO-26-28/80100",
+    "asOf": "2026-12-27",
+    "notes": "Black 26\"/28\" variant (Art. No. 80100); Tubus lists approx. 866 g. Rated 26 kg max load per ISO 11243:2023 (tested with 40 kg; not approved for child seats). Technical drawing tz_logoevo_2.0.pdf specifies 370 mm overall height, 315 mm lower pannier rail height (190 mm rail length), 290 mm top deck length (85 mm rear / 99 mm front width), 3D feet with 140-170 mm permitted foot distance, 40 mm max upper strut spacing, 50 mm rear light mount hole spacing, and 60 mm tire / 65 mm mudguard orientation clearance."
+  }
+}

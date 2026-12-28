@@ -1,0 +1,26 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/tubus/tara-26-28",
+    "name": "Tubus Tara Lowrider Front Rack (26\"/28\")",
+    "type": "rack",
+    "tags": [
+      "touring",
+      "bikepacking",
+      "front-rack"
+    ],
+    "brand": "Tubus",
+    "model": "Tara",
+    "sku": "200001-001",
+    "specs": "Front lowrider rack, 25CrMo4 steel, 26\"/28\" wheels, 14 mm / 10 mm tubes, 18 kg max load, 50 mm max tire width",
+    "weightGrams": 599,
+    "weightSource": "claimed",
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.tubus.com/en/TARA/200001-001",
+    "asOf": "2026-12-27",
+    "notes": "Black variant (Art. No. 200001-001); Tubus lists approx. 599 g. Technical drawing 200001-001_tz_tara_6.0.pdf specifies 14 mm main hoop / 10 mm pannier rails, 180 mm horizontal rail length, 394 mm arm length, 25 mm slotted upper mount, 124-134 mm lower dropout eyelet spacing, 130-140 mm mid-blade eyelet spacing, and 50 mm orientation tire clearance on a 28\" trekking bike. Requires a rigid fork approved by the fork or bicycle manufacturer for rack mounting with dropout and mid-blade eyelets (optional LM-1 / LM-BF clamp kits available for eyeletless rigid forks); not suitable for suspension forks or carbon forks without eyelets. Not approved for child seats."
+  }
+}
