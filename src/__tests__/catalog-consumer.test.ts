@@ -7310,4 +7310,76 @@ describe('catalog consumer robustness', () => {
     expect(pedalReport.checkedParts).toBe(0);
     expect(pedalReport.mismatches).toEqual([]);
   });
+
+  it('evaluates Wolf Tooth ReMote Pro 22.2mm lever and Waveform Aluminum flat pedals', () => {
+    const remotePro = getPart('openbikespec.org/part/wolf-tooth/remote-pro-22-2mm');
+    const waveformLarge = getPart('openbikespec.org/part/wolf-tooth/waveform-aluminum-pedals-large');
+    const waveformSmall = getPart('openbikespec.org/part/wolf-tooth/waveform-aluminum-pedals-small');
+
+    expect(remotePro.weightGrams).toBe(48.5);
+    expect(remotePro.sku).toBe('REMOTE-PRO-CLMP');
+    expect(remotePro.provenance?.originCountries).toEqual(['US']);
+    expect(waveformLarge.weightGrams).toBe(384);
+    expect(waveformSmall.weightGrams).toBe(373);
+    expect(waveformLarge.provenance?.originCountries).toEqual(['US']);
+    expect(waveformSmall.provenance?.originCountries).toEqual(['US']);
+
+    // Valid: ReMote Pro 22.2mm clamp pairs cleanly with 22.2mm MTB handlebar on Esker Japhy build
+    const japhyLg = getFrame('openbikespec.org/frame/esker/japhy/2026/lg');
+    const validMtbCockpit = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/pnw/loam-carbon-handlebar-35mm-38mm'),
+        getPart('openbikespec.org/part/oneup/dropper-post-v3-31-6-150mm'),
+        remotePro,
+      ],
+      { frame: japhyLg },
+    );
+    expect(validMtbCockpit.status).toBe('compatible');
+    expect(validMtbCockpit.mismatches).toEqual([]);
+    expect(validMtbCockpit.warnings).toEqual([]);
+    expect(validMtbCockpit.unknownParts).toBe(0);
+
+    // Adding zero-interface Waveform flat pedals reports no_known_conflicts with 1 unknown part
+    const mtbWithLargePedals = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/pnw/loam-carbon-handlebar-35mm-38mm'),
+        getPart('openbikespec.org/part/oneup/dropper-post-v3-31-6-150mm'),
+        remotePro,
+        waveformLarge,
+      ],
+      { frame: japhyLg },
+    );
+    expect(mtbWithLargePedals.status).toBe('no_known_conflicts');
+    expect(mtbWithLargePedals.mismatches).toEqual([]);
+    expect(mtbWithLargePedals.warnings).toEqual([]);
+    expect(mtbWithLargePedals.unknownParts).toBe(1);
+
+    const standalonePedals = evaluateBuildCompatibility([waveformLarge, waveformSmall], undefined);
+    expect(standalonePedals.status).toBe('unknown');
+    expect(standalonePedals.checkedParts).toBe(0);
+    expect(standalonePedals.mismatches).toEqual([]);
+
+    // Invalid: 22.2mm ReMote Pro clamp rejects 23.8mm drop bars
+    for (const dropBarId of [
+      'openbikespec.org/part/ritchey/wcs-venturemax-31-8mm-420mm',
+      'openbikespec.org/part/zipp/service-course-70-xplr-31-8mm-420mm',
+    ]) {
+      const onDropBar = evaluateBundleCompatibility([getPart(dropBarId), remotePro], undefined);
+      expect(onDropBar.status).toBe('mismatch');
+      expect(onDropBar.mismatches.some((m) => m.comparison.role === 'control_clamp')).toBe(true);
+    }
+
+    // Known Layer 3 blind spot logged in review-inbox.md: mechanical ReMote Pro currently passes
+    // alongside hydraulic RockShox Reverb Stealth until dropper_actuation has 2+ non-cable families
+    const cableLeverWithHydraulicPost = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/pnw/loam-carbon-handlebar-35mm-38mm'),
+        getPart('openbikespec.org/part/rockshox/sp-rvb-s-c1-31-6-150mm'),
+        remotePro,
+      ],
+      { frame: japhyLg },
+    );
+    expect(cableLeverWithHydraulicPost.status).toBe('compatible');
+    expect(cableLeverWithHydraulicPost.mismatches).toEqual([]);
+  });
 });
