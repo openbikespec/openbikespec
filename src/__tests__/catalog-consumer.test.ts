@@ -7056,4 +7056,160 @@ describe('catalog consumer robustness', () => {
     expect(sram2x4835.status).toBe('compatible');
     expect(sram2x4835.mismatches).toEqual([]);
   });
+
+  it('builds valid and invalid 2026 Esker Japhy steel trail hardtail configurations', () => {
+    const japhySm = getFrame('openbikespec.org/frame/esker/japhy/2026/sm');
+    const japhyMd = getFrame('openbikespec.org/frame/esker/japhy/2026/md');
+    const japhyLg = getFrame('openbikespec.org/frame/esker/japhy/2026/lg');
+    const japhyXl = getFrame('openbikespec.org/frame/esker/japhy/2026/xl');
+
+    expect(japhySm.weightGrams).toBeNull();
+    expect(japhyMd.weightGrams).toBe(2855);
+    expect(japhyLg.weightGrams).toBeNull();
+    expect(japhyXl.weightGrams).toBeNull();
+    expect(japhyMd.geometry?.chainstayRangeMm).toEqual({ min: 430, max: 444 });
+    expect(japhySm.mounts?.some((m) => m.location === 'seat_tube')).toBe(false);
+    expect(japhyMd.mounts?.some((m) => m.location === 'seat_tube')).toBe(true);
+
+    // Valid build 1: S1/SM with 120mm Pike Ultimate, ZS44/EC44 tapered headset, X0 Eagle Transmission,
+    // Motive Silver + 180mm 6-bolt rotors, I9 1/1 Enduro S, Maxxis Rekon 29x2.6", and 150mm PNW dropper (254<=255mm)
+    const japhySmX0Build = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/rockshox/fs-pike-ult-c2-29-120mm-44mm'),
+        getPart('openbikespec.org/part/cane-creek/40-zs44-ec44-40'),
+        getPart('openbikespec.org/part/pnw/loam-dropper-gen2-31-6-150mm'),
+        getPart('openbikespec.org/part/pnw/loam-lever-gen2'),
+        getPart('openbikespec.org/part/pnw/loam-stem-35mm-50mm'),
+        getPart('openbikespec.org/part/pnw/loam-carbon-handlebar-35mm-38mm'),
+        ...getBundleParts('openbikespec.org/bundle/sram/x0-eagle-transmission-1x12-10-52t'),
+        getPart('openbikespec.org/part/sram/db-motv-slv-a1'),
+        getPart('openbikespec.org/part/sram/rt-cln-a2-180mm-6-bolt'),
+        getPart('openbikespec.org/part/industry-nine/1-1-enduro-s-29-boost-6-bolt-xd'),
+        getPart('openbikespec.org/part/maxxis/rekon-29x2-60-dual-exo-tr'),
+      ],
+      { frame: japhySm },
+    );
+    expect(japhySmX0Build.status).toBe('compatible');
+    expect(japhySmX0Build.mismatches).toEqual([]);
+    expect(japhySmX0Build.warnings).toEqual([]);
+    expect(japhySmX0Build.unknownParts).toBe(0);
+
+    // Valid build 2: S4/XL with 120mm SID Ultimate, Eagle 70 mechanical Transmission, and 175mm dropper (279<=305mm)
+    const japhyXlEagle70Build = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/rockshox/fs-sid-ult3-d1-29-120mm-44mm'),
+        getPart('openbikespec.org/part/cane-creek/40-zs44-ec44-40'),
+        getPart('openbikespec.org/part/pnw/loam-dropper-gen2-31-6-175mm'),
+        getPart('openbikespec.org/part/pnw/loam-lever-gen2'),
+        getPart('openbikespec.org/part/pnw/loam-stem-35mm-50mm'),
+        getPart('openbikespec.org/part/pnw/loam-carbon-handlebar-35mm-38mm'),
+        ...getBundleParts('openbikespec.org/bundle/sram/eagle-70-transmission-1x12-10-52t'),
+        getPart('openbikespec.org/part/sram/db-db8-a1'),
+        getPart('openbikespec.org/part/sram/rt-cln-a2-180mm-6-bolt'),
+        getPart('openbikespec.org/part/maxxis/rekon-29x2-60-dual-exo-tr'),
+      ],
+      { frame: japhyXl },
+    );
+    expect(japhyXlEagle70Build.status).toBe('compatible');
+    expect(japhyXlEagle70Build.mismatches).toEqual([]);
+    expect(japhyXlEagle70Build.warnings).toEqual([]);
+    expect(japhyXlEagle70Build.unknownParts).toBe(0);
+
+    // Seatpost insertion boundary: MD (240mm max) warns on 150mm Loam (254mm full insertion),
+    // and LG (270mm max) warns on 175mm Loam (279mm full insertion)
+    const japhyMdDropperWarn = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/pnw/loam-dropper-gen2-31-6-150mm')],
+      { frame: japhyMd },
+    );
+    expect(japhyMdDropperWarn.status).toBe('compatible');
+    expect(japhyMdDropperWarn.mismatches).toEqual([]);
+    expect(japhyMdDropperWarn.warnings.map((w) => w.code)).toContain('SEATPOST_FULL_INSERTION');
+
+    const japhyLgDropperWarn = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/pnw/loam-dropper-gen2-31-6-175mm')],
+      { frame: japhyLg },
+    );
+    expect(japhyLgDropperWarn.status).toBe('compatible');
+    expect(japhyLgDropperWarn.mismatches).toEqual([]);
+    expect(japhyLgDropperWarn.warnings.map((w) => w.code)).toContain('SEATPOST_FULL_INSERTION');
+
+    // Invalid: straight 1-1/8" EC44/30 headset mismatches tapered 1.5" Pike crown race
+    const straightHeadsetWithTaperedFork = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/rockshox/fs-pike-ult-c2-29-120mm-44mm'),
+        getPart('openbikespec.org/part/cane-creek/40-zs44-ec44-30'),
+      ],
+      { frame: japhyMd },
+    );
+    expect(straightHeadsetWithTaperedFork.status).toBe('mismatch');
+    expect(
+      straightHeadsetWithTaperedFork.mismatches.some((m) => m.comparison.role === 'crown_race'),
+    ).toBe(true);
+
+    // Invalid: ZS56/40 lower headset rejects straight 44mm head tube (EC44/40 or EC44/30)
+    const wrongLowerHeadset = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/cane-creek/40-zs44-zs56-40')],
+      { frame: japhyMd },
+    );
+    expect(wrongLowerHeadset.status).toBe('mismatch');
+    expect(wrongLowerHeadset.mismatches.some((m) => m.comparison.role === 'headset')).toBe(true);
+
+    // Invalid: 160mm rotor is below the 180mm native post-mount rear UDH Portage plate
+    const rotorTooSmall = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/sram/rt-cln-a2-160mm-6-bolt')],
+      { frame: japhyMd },
+    );
+    expect(rotorTooSmall.status).toBe('mismatch');
+    expect(
+      rotorTooSmall.mismatches.some((m) => m.comparison.key === 'brake_mount::rotor_limit'),
+    ).toBe(true);
+
+    // Invalid: 12x142 road/gravel rear hub spacing rejects 12x148 Boost Portage dropouts
+    const nonBoostWheel = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/dt-swiss/gr-1600-spline-25-700c-centerlock-xdr')],
+      { frame: japhyMd },
+    );
+    expect(nonBoostWheel.status).toBe('mismatch');
+    expect(nonBoostWheel.mismatches.some((m) => m.comparison.role === 'axle')).toBe(true);
+
+    // Invalid: PF41-92 press-fit BB rejects BSA-73 threaded shell
+    const pressfitBb = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/sram/bb-dub-pf-a1-pf92')],
+      { frame: japhyMd },
+    );
+    expect(pressfitBb.status).toBe('mismatch');
+    expect(pressfitBb.mismatches.some((m) => m.comparison.role === 'bottom_bracket')).toBe(true);
+
+    // Invalid: 34.9mm dropper rejects 31.6mm seat tube
+    const wrongSeatpost = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/pnw/loam-dropper-gen2-34-9-150mm')],
+      { frame: japhyMd },
+    );
+    expect(wrongSeatpost.status).toBe('mismatch');
+    expect(wrongSeatpost.mismatches.some((m) => m.comparison.role === 'seatpost')).toBe(true);
+
+    // Invalid: 40T 1x chainring exceeds 34T maxChainring1xTeeth
+    const chainringTooLarge = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/sram/fc-apx-1w-d1-40t-170mm')],
+      { frame: japhyMd },
+    );
+    expect(chainringTooLarge.status).toBe('mismatch');
+    expect(
+      chainringTooLarge.mismatches.some(
+        (m) => m.comparison.key === 'drivetrain::frame_chainring_clearance',
+      ),
+    ).toBe(true);
+
+    // Known Layer 3 blind spot tracked in docs/GOVERNANCE.md & review-inbox.md:
+    // 180mm ZEB Ultimate passes until frame.forkTravelRangeMm (110-130mm) is modeled.
+    const overForkedZeb = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/rockshox/fs-zeb-ult-a3-29-180mm-44mm'),
+        getPart('openbikespec.org/part/cane-creek/40-zs44-ec44-40'),
+      ],
+      { frame: japhyMd },
+    );
+    expect(overForkedZeb.status).toBe('compatible');
+    expect(overForkedZeb.mismatches).toEqual([]);
+  });
 });
