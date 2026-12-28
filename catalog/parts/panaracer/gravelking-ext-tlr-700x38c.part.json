@@ -1,0 +1,42 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/panaracer/gravelking-ext-tlr-700x38c",
+    "name": "Panaracer GravelKing EXT TLR 700x38c",
+    "type": "tire",
+    "tags": [
+      "gravel",
+      "700c",
+      "tubeless"
+    ],
+    "brand": "Panaracer",
+    "model": "GravelKing EXT",
+    "sku": "RF738-GKEXT-B2",
+    "specs": "700x38C (ETRTO 40-622 per 2026 catalog), ZSG Gravel compound, TuffTex casing, BeadLock, mud/wet-gravel tread, Tubeless Ready, hookless compatible, folding bead, black, 400 kPa / 60 psi max TLR (525 kPa / 75 psi max tubed)",
+    "weightGrams": 450,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "wheel_bsd",
+        "spec": "622"
+      }
+    ],
+    "provenance": {
+      "originCountries": [
+        "JP"
+      ],
+      "originNote": "Made in Japan (Tamba factory, Hyogo Prefecture) per Panaracer 2026 Product Catalog (panaracer2026_en.pdf pp. 22, 24)."
+    },
+    "sourceUrl": "https://panaracer.com/en/products/gravel_en/gravelking_en/gravelking-ext/",
+    "asOf": "2026-12-28",
+    "notes": "Standard TuffTex TLR black sidewall variant (RF738-GKEXT-B2); also offered with brown sidewall (RF738-GKEXT-D2) at identical claimed weight. Panaracer 2026 Product Catalog (https://panaracer.com/wp/wp-content/uploads/2026/04/panaracer2026_en.pdf pp. 15, 22, April 2026) lists ETRTO 40-622 (the 2024 product webpage lists 38-622). Max pressure 400 kPa / 60 psi (4.0 bar) TLR (hookless compatible via BeadLock) and 525 kPa / 75 psi tubed.",
+    "tire": {
+      "bsdMm": 622,
+      "widthMm": 40,
+      "tubelessReady": true,
+      "hooklessCompatible": true,
+      "maxHooklessPressureBar": 4
+    }
+  }
+}

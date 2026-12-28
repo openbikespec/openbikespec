@@ -1,0 +1,42 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/panaracer/gravelking-x1-tlr-650bx48",
+    "name": "Panaracer GravelKing X1 TLR 650bx48",
+    "type": "tire",
+    "tags": [
+      "gravel",
+      "650b",
+      "tubeless"
+    ],
+    "brand": "Panaracer",
+    "model": "GravelKing X1",
+    "sku": "RF650B48-GKX1-B2",
+    "specs": "650x48B / 27.5x1.90 in (ETRTO 48-584), ZSG Gravel compound, TuffTex casing, BeadLock, Tubeless Ready, hookless compatible, folding bead, black, 350 kPa / 50 psi max",
+    "weightGrams": 610,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "wheel_bsd",
+        "spec": "584"
+      }
+    ],
+    "provenance": {
+      "originCountries": [
+        "JP"
+      ],
+      "originNote": "Made in Japan (Tamba factory, Hyogo Prefecture) per Panaracer 2026 Product Catalog (panaracer2026_en.pdf pp. 16, 24)."
+    },
+    "sourceUrl": "https://panaracer.com/en/products/gravel_en/gravelking_en/gravelking-x1_tlr/",
+    "asOf": "2026-12-28",
+    "notes": "Standard TuffTex TLR black sidewall variant (RF650B48-GKX1-B2); also offered with brown sidewall (RF650B48-GKX1-D2) at identical claimed weight. Max pressure 350 kPa / 50 psi (3.5 bar; hookless compatible via BeadLock) per panaracer.com and Panaracer 2026 Product Catalog (pp. 15-16).",
+    "tire": {
+      "bsdMm": 584,
+      "widthMm": 48,
+      "tubelessReady": true,
+      "hooklessCompatible": true,
+      "maxHooklessPressureBar": 3.5
+    }
+  }
+}

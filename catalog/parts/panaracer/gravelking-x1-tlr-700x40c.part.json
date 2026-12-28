@@ -1,0 +1,42 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/panaracer/gravelking-x1-tlr-700x40c",
+    "name": "Panaracer GravelKing X1 TLR 700x40c",
+    "type": "tire",
+    "tags": [
+      "gravel",
+      "700c",
+      "tubeless"
+    ],
+    "brand": "Panaracer",
+    "model": "GravelKing X1",
+    "sku": "RF740-GKX1-B2",
+    "specs": "700x40C (ETRTO 40-622), ZSG Gravel compound, TuffTex casing, BeadLock, Tubeless Ready, hookless compatible, folding bead, black, 400 kPa / 60 psi max TLR (525 kPa / 75 psi max tubed)",
+    "weightGrams": 480,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "wheel_bsd",
+        "spec": "622"
+      }
+    ],
+    "provenance": {
+      "originCountries": [
+        "JP"
+      ],
+      "originNote": "Made in Japan (Tamba factory, Hyogo Prefecture) per Panaracer 2026 Product Catalog (panaracer2026_en.pdf pp. 16, 24)."
+    },
+    "sourceUrl": "https://panaracer.com/en/products/gravel_en/gravelking_en/gravelking-x1_tlr/",
+    "asOf": "2026-12-28",
+    "notes": "Standard TuffTex TLR black sidewall variant (RF740-GKX1-B2); also offered with brown sidewall (RF740-GKX1-D2) at identical claimed weight. Max pressure 400 kPa / 60 psi (4.0 bar) TLR (hookless compatible via BeadLock) and 525 kPa / 75 psi tubed per panaracer.com and Panaracer 2026 Product Catalog (pp. 15-16).",
+    "tire": {
+      "bsdMm": 622,
+      "widthMm": 40,
+      "tubelessReady": true,
+      "hooklessCompatible": true,
+      "maxHooklessPressureBar": 4
+    }
+  }
+}
