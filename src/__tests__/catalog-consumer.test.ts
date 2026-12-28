@@ -8375,4 +8375,225 @@ describe('catalog consumer robustness', () => {
     expect(oversizedForkOnKm.mismatches).toEqual([]);
     expect(oversizedForkOnKm.warnings).toEqual([]);
   });
+
+  it('validates Santa Cruz Hightower CC v4 frames and FOX FLOAT X Factory 230x57.5mm rear shock', () => {
+    const lowIds = [
+      'openbikespec.org/frame/santa-cruz/hightower-cc/v4/s-low',
+      'openbikespec.org/frame/santa-cruz/hightower-cc/v4/m-low',
+      'openbikespec.org/frame/santa-cruz/hightower-cc/v4/l-low',
+      'openbikespec.org/frame/santa-cruz/hightower-cc/v4/xl-low',
+      'openbikespec.org/frame/santa-cruz/hightower-cc/v4/xxl-low',
+    ];
+    const mHigh = getFrame('openbikespec.org/frame/santa-cruz/hightower-cc/v4/m-high');
+    const stockShock = getPart('openbikespec.org/part/fox/float-x-factory-230x57-5');
+
+    expect(stockShock.type).toBe('rear_shock');
+    expect(stockShock.weightGrams).toBeNull();
+    expect(stockShock.weightSource).toBeUndefined();
+    expect(stockShock.sku).toBeUndefined();
+    expect(stockShock.provenance?.originCountries).toEqual([]);
+
+    for (const id of [...lowIds, mHigh.id!]) {
+      const f = getFrame(id);
+      expect(f.stockShockId).toBe(stockShock.id);
+      expect(f.geometry?.rearTravelMm).toBe(150);
+      expect(f.geometry?.fork).toEqual({ travelMm: 160, offsetMm: 44, axleToCrownMm: 571 });
+      expect(f.weightGrams).toBeNull();
+      expect(f.weightSource).toBeUndefined();
+      expect(f.maxSystemWeightKg).toBeUndefined();
+      expect(f.sku).toBeUndefined();
+      expect(f.provenance?.originCountries).toEqual([]);
+      expect(f.drivetrain).toEqual({ frontDerailleurCompatible: false, maxChainring1xTeeth: 36 });
+      expect(f.clearances).toEqual([{ bsdMm: 622, position: 'rear', maxTireWidthMm: 63.5 }]);
+    }
+
+    const mLow = getFrame('openbikespec.org/frame/santa-cruz/hightower-cc/v4/m-low');
+    expect(mLow.geometry?.settingLabel).toBe('Low');
+    expect(mLow.geometry?.headTubeAngleDeg).toBe(63.9);
+    expect(mLow.geometry?.seatTubeAngleDeg).toBe(77.6);
+    expect(mLow.geometry?.reachMm).toBe(457);
+    expect(mLow.geometry?.stackMm).toBe(634);
+    expect(mLow.geometry?.bbDropMm).toBe(32);
+    expect(mLow.geometry?.bbHeightMm).toBe(341);
+
+    expect(mHigh.geometry?.settingLabel).toBe('High');
+    expect(mHigh.geometry?.headTubeAngleDeg).toBe(64.2);
+    expect(mHigh.geometry?.seatTubeAngleDeg).toBe(77.9);
+    expect(mHigh.geometry?.reachMm).toBe(460);
+    expect(mHigh.geometry?.stackMm).toBe(632);
+    expect(mHigh.geometry?.bbDropMm).toBe(29);
+    expect(mHigh.geometry?.bbHeightMm).toBe(344);
+
+    // Valid complete Hightower CC v4 X0 AXS RSV 29er build with stock FOX FLOAT X Factory 230x57.5 shock
+    const validBuild = evaluateBuildCompatibility(
+      [
+        stockShock,
+        getPart('openbikespec.org/part/rockshox/fs-lyrk-ult-d2-29-160mm-44mm'),
+        getPart('openbikespec.org/part/chris-king/dropset-3'),
+        getPart('openbikespec.org/part/sram/bb-dub-bsa-a1'),
+        getPart('openbikespec.org/part/sram/fc-x0-d1-32t-170mm'),
+        getPart('openbikespec.org/part/sram/rd-x0-e-b1'),
+        getPart('openbikespec.org/part/sram/ec-axs-pod-b1'),
+        getPart('openbikespec.org/part/sram/cs-xs-1295-a1-10-52t'),
+        getPart('openbikespec.org/part/sram/cn-ttyp-x0-a1'),
+        getPart('openbikespec.org/part/sram/db-mvn-slv-a1'),
+        getPart('openbikespec.org/part/sram/rt-hs-2-a1-200mm-6-bolt'),
+        getPart('openbikespec.org/part/fox/transfer-factory-31-6-180mm'),
+        getPart('openbikespec.org/part/wolf-tooth/remote-pro-22-2mm'),
+        getPart('openbikespec.org/part/pnw/loam-stem-35mm-50mm'),
+        getPart('openbikespec.org/part/pnw/loam-carbon-handlebar-35mm-38mm'),
+        getPart('openbikespec.org/part/reserve/30-hd-carbon-29-boost-dt350-6-bolt-xd'),
+        getPart('openbikespec.org/part/maxxis/forekaster-29x2-40-maxxterra-exo-tr'),
+      ],
+      { frame: mLow, stockShock },
+    );
+    expect(validBuild.status).toBe('compatible');
+    expect(validBuild.mismatches).toEqual([]);
+    expect(validBuild.warnings).toEqual([]);
+    expect(validBuild.unknownParts).toBe(0);
+
+    // Invalid: wrong rear shock length/stroke (230x60mm or 210x55mm vs 230x57.5mm)
+    const wrongStrokeShock = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/fox/float-x2-factory-230x60')],
+      { frame: mLow, stockShock },
+    );
+    expect(wrongStrokeShock.status).toBe('mismatch');
+    expect(wrongStrokeShock.mismatches.some((m) => m.comparison.role === 'rear_shock')).toBe(true);
+
+    // Invalid: IS42/28.6 upper headset mismatches IS41/28.6 head tube
+    const wrongHeadset = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/chris-king/dropset-2')],
+      { frame: mLow, stockShock },
+    );
+    expect(wrongHeadset.status).toBe('mismatch');
+    expect(wrongHeadset.mismatches.some((m) => m.comparison.key === 'headset::upper')).toBe(true);
+
+    // Invalid: PF92 bottom bracket mismatches BSA-73 threaded shell
+    const wrongBb = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/sram/bb-dub-pf-a1-pf92')],
+      { frame: mLow, stockShock },
+    );
+    expect(wrongBb.status).toBe('mismatch');
+    expect(wrongBb.mismatches.some((m) => m.comparison.role === 'bottom_bracket')).toBe(true);
+
+    // Invalid: 34.9mm dropper post mismatches 31.6mm seat tube
+    const wrongSeatpost = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/fox/transfer-factory-34-9-180mm')],
+      { frame: mLow, stockShock },
+    );
+    expect(wrongSeatpost.status).toBe('mismatch');
+    expect(wrongSeatpost.mismatches.some((m) => m.comparison.role === 'seatpost')).toBe(true);
+
+    // Invalid: 29x2.60" (66mm) exceeds 29x2.5" (63.5mm) rear tire clearance
+    const oversizedTire = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/maxxis/rekon-29x2-60-dual-exo-tr')],
+      { frame: mLow, stockShock },
+    );
+    expect(oversizedTire.status).toBe('mismatch');
+    expect(oversizedTire.mismatches.some((m) => m.comparison.role === 'tire_clearance')).toBe(true);
+
+    // Warning: 27.5" rear tire/wheel on 29er-only frame triggers UNDECLARED_WHEEL_SIZE warning
+    const rear275Tire = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/dt-swiss/ex-1700-classic-30-27-5-boost-centerlock-xd'),
+        getPart('openbikespec.org/part/continental/kryptotal-re-enduro-soft-27-5x2-40'),
+      ],
+      { frame: mLow, stockShock },
+    );
+    expect(rear275Tire.status).toBe('compatible');
+    expect(rear275Tire.mismatches).toEqual([]);
+    expect(rear275Tire.warnings.some((w) => w.code === 'UNDECLARED_WHEEL_SIZE')).toBe(true);
+
+    // Invalid: front derailleur on 1x-only frame, >36T 1x ring, 160mm (<180mm native) & 223mm (>220mm max) rotors, 12x142 rear hub
+    const fdOnHightower = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/shimano/fd-r8150')],
+      { frame: mLow, stockShock },
+    );
+    expect(fdOnHightower.status).toBe('mismatch');
+    expect(
+      fdOnHightower.mismatches.some((m) => m.comparison.key === 'drivetrain::front_derailleur'),
+    ).toBe(true);
+
+    const crank38tOnHightower = evaluateBuildCompatibility(
+      [
+        {
+          name: 'Synthetic 38T MTB Wide Crankset',
+          type: 'crankset',
+          crankset: { armLengthMm: 170, chainrings: [38], chainlineMm: 55 },
+          interfaces: [
+            { role: 'crank_spindle', spec: 'DUB-28.99', params: { spindleWidth: 'mtb_wide' } },
+          ],
+        },
+      ],
+      { frame: mLow, stockShock },
+    );
+    expect(crank38tOnHightower.status).toBe('mismatch');
+    expect(
+      crank38tOnHightower.mismatches.some(
+        (m) => m.comparison.key === 'drivetrain::frame_chainring_clearance',
+      ),
+    ).toBe(true);
+
+    const rotor160Rear = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/sram/rt-cln-a2-160mm-6-bolt')],
+      { frame: mLow, stockShock },
+    );
+    expect(rotor160Rear.status).toBe('mismatch');
+    expect(rotor160Rear.mismatches.some((m) => m.comparison.role === 'brake_mount')).toBe(true);
+
+    const rotor223Rear = evaluateBuildCompatibility(
+      [
+        {
+          name: 'Synthetic 223mm Rotor',
+          type: 'rotor',
+          rotor: { diameterMm: 223, thicknessMm: 2.0 },
+          interfaces: [{ role: 'rotor_mount', spec: '6-bolt' }],
+        },
+      ],
+      { frame: mLow, stockShock },
+    );
+    expect(rotor223Rear.status).toBe('mismatch');
+    expect(rotor223Rear.mismatches.some((m) => m.comparison.role === 'brake_mount')).toBe(true);
+
+    const rear142Hub = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/white-industries/cld-rear-12x142-centerlock-32h-xdr')],
+      { frame: mLow, stockShock },
+    );
+    expect(rear142Hub.status).toBe('mismatch');
+    expect(rear142Hub.mismatches.some((m) => m.comparison.key === 'axle::rear')).toBe(true);
+
+    // Documented Layer 3 blind spots:
+    // 1. Mechanical shifting passes on wireless-only Carbon CC frame (second brand alongside Stumpjumper 15)
+    const mechShiftOnCc = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/shimano/rd-m8100-sgs'),
+        getPart('openbikespec.org/part/shimano/sl-m8100-r'),
+      ],
+      { frame: mLow, stockShock },
+    );
+    expect(mechShiftOnCc.status).toBe('compatible');
+    expect(mechShiftOnCc.mismatches).toEqual([]);
+    expect(mechShiftOnCc.warnings).toEqual([]);
+
+    // 2. 52mm Boost MTB crank passes on 55mm chainline frame until Frame.drivetrain.chainlineRangeMm is modeled
+    const crank52mmOnHightower = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/shimano/bb-mt801'),
+        getPart('openbikespec.org/part/shimano/fc-m8100-1-32t-170mm'),
+      ],
+      { frame: mLow, stockShock },
+    );
+    expect(crank52mmOnHightower.status).toBe('compatible');
+    expect(crank52mmOnHightower.mismatches).toEqual([]);
+    expect(crank52mmOnHightower.warnings).toEqual([]);
+
+    // 3. Schwalbe 29x2.50" Radial tire passes <=63.5mm width check despite Santa Cruz FAQ #10 diameter exclusion
+    const radial25TireOnHightower = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/schwalbe/albert-radial-trail-pro-29x2-50')],
+      { frame: mLow, stockShock },
+    );
+    expect(radial25TireOnHightower.status).toBe('compatible');
+    expect(radial25TireOnHightower.mismatches).toEqual([]);
+    expect(radial25TireOnHightower.warnings).toEqual([]);
+  });
 });
