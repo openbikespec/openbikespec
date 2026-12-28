@@ -6467,4 +6467,242 @@ describe('catalog consumer robustness', () => {
     expect(helmHope180Caveat.status).toBe('compatible');
     expect(helmHope180Caveat.mismatches).toEqual([]);
   });
+
+  it('validates Reserve 40|44 GR gravel and 42|49 TA road wheelsets across Crux, Domane, and Endurace builds', () => {
+    const rsv4044Hg = getPart('openbikespec.org/part/reserve/40-44-gr-700c-dt350-centerlock-hg-11');
+    const rsv4044Xdr = getPart('openbikespec.org/part/reserve/40-44-gr-700c-dt350-centerlock-xdr');
+    const rsv4249Hg = getPart('openbikespec.org/part/reserve/42-49-ta-700c-dt350-centerlock-hg-11');
+    const rsv4249Xdr = getPart('openbikespec.org/part/reserve/42-49-ta-700c-dt350-centerlock-xdr');
+
+    // Verify asymmetric front/rear internal widths, semi-hooked flag, tire ranges, pressure limits, and honest null weights
+    for (const wheelset of [rsv4044Hg, rsv4044Xdr]) {
+      expect(wheelset.weightGrams).toBeNull();
+      expect(wheelset.weightSource).toBeUndefined();
+      const front = wheelset.interfaces?.find(
+        (i) => i.role === 'wheel_bsd' && i.position === 'front',
+      );
+      const rear = wheelset.interfaces?.find(
+        (i) => i.role === 'wheel_bsd' && i.position === 'rear',
+      );
+      expect(front?.spec).toBe('622');
+      expect(rear?.spec).toBe('622');
+      expect(front?.params).toEqual({
+        internalWidthMm: 27.4,
+        hookless: false,
+        minTireWidthMm: 35,
+        maxTireWidthMm: 55,
+        maxTirePressureBar: 5.5,
+      });
+      expect(rear?.params).toEqual({
+        internalWidthMm: 27,
+        hookless: false,
+        minTireWidthMm: 35,
+        maxTireWidthMm: 55,
+        maxTirePressureBar: 5.5,
+      });
+    }
+
+    for (const wheelset of [rsv4249Hg, rsv4249Xdr]) {
+      expect(wheelset.weightGrams).toBeNull();
+      expect(wheelset.weightSource).toBeUndefined();
+      const front = wheelset.interfaces?.find(
+        (i) => i.role === 'wheel_bsd' && i.position === 'front',
+      );
+      const rear = wheelset.interfaces?.find(
+        (i) => i.role === 'wheel_bsd' && i.position === 'rear',
+      );
+      expect(front?.spec).toBe('622');
+      expect(rear?.spec).toBe('622');
+      expect(front?.params).toEqual({
+        internalWidthMm: 25.4,
+        hookless: false,
+        minTireWidthMm: 28,
+        maxTireWidthMm: 40,
+        maxTirePressureBar: 6.9,
+      });
+      expect(rear?.params).toEqual({
+        internalWidthMm: 24.8,
+        hookless: false,
+        minTireWidthMm: 28,
+        maxTireWidthMm: 40,
+        maxTirePressureBar: 6.9,
+      });
+    }
+
+    // Valid gravel build 1: Specialized S-Works Crux (56) + Reserve 40|44 GR XDR + SRAM Force XPLR AXS 1x13 + 700x45c
+    const crux56 = getFrame('openbikespec.org/frame/specialized/s-works-crux/2026/56');
+    const cruxFork = crux56.stockForkId ? getPart(crux56.stockForkId) : undefined;
+    const validCruxXplrBuild = evaluateBuildCompatibility(
+      [
+        rsv4044Xdr,
+        ...getBundleParts('openbikespec.org/bundle/sram/force-xplr-axs-1x13-10-46t'),
+        getPart('openbikespec.org/part/sram/rt-cln-a2-160mm-centerlock'),
+        getPart('openbikespec.org/part/pirelli/cinturato-gravel-m-high-performance-700x45c'),
+      ],
+      { frame: crux56, stockFork: cruxFork },
+    );
+    expect(validCruxXplrBuild.status).toBe('compatible');
+    expect(validCruxXplrBuild.mismatches).toEqual([]);
+    expect(validCruxXplrBuild.warnings).toEqual([]);
+
+    // Valid gravel build 2: Specialized S-Works Crux (56) + Reserve 40|44 GR HG-11 + Shimano GRX RX820 2x12 + 700x40c
+    const validCruxGrxBuild = evaluateBuildCompatibility(
+      [
+        rsv4044Hg,
+        ...getBundleParts('openbikespec.org/bundle/shimano/grx-rx820-2x12-11-36t'),
+        getPart('openbikespec.org/part/shimano/rt-cl800-160mm'),
+        getPart('openbikespec.org/part/schwalbe/g-one-rs-pro-700x40c'),
+      ],
+      { frame: crux56, stockFork: cruxFork },
+    );
+    expect(validCruxGrxBuild.status).toBe('compatible');
+    expect(validCruxGrxBuild.mismatches).toEqual([]);
+    expect(validCruxGrxBuild.warnings).toEqual([]);
+
+    // Valid endurance road build 1: Trek Domane SL Gen 4 (56) + Reserve 42|49 TA HG-11 + Shimano Ultegra Di2 R8170 + 700x30c
+    const domane56 = getFrame('openbikespec.org/frame/trek/domane-sl/gen4/56');
+    const domaneFork = domane56.stockForkId ? getPart(domane56.stockForkId) : undefined;
+    const ultegraNoBsa = getBundleParts(
+      'openbikespec.org/bundle/shimano/ultegra-di2-r8170-2x12-11-34t',
+    ).filter((p) => p.type !== 'bottom_bracket');
+    const validDomaneUltegraBuild = evaluateBuildCompatibility(
+      [
+        rsv4249Hg,
+        getPart('openbikespec.org/part/chris-king/threadfit-t47-24i'),
+        ...ultegraNoBsa,
+        getPart('openbikespec.org/part/shimano/rt-cl800-160mm'),
+        getPart('openbikespec.org/part/pirelli/p-zero-race-tlr-700x30c'),
+      ],
+      { frame: domane56, stockFork: domaneFork },
+    );
+    expect(validDomaneUltegraBuild.status).toBe('compatible');
+    expect(validDomaneUltegraBuild.mismatches).toEqual([]);
+    expect(validDomaneUltegraBuild.warnings).toEqual([]);
+
+    // Valid endurance road build 2: Canyon Endurace CF R129 (M) + Reserve 42|49 TA XDR + SRAM Force AXS 2x12 + 700x32c
+    const enduraceM = getFrame('openbikespec.org/frame/canyon/endurace-cf/r129/m');
+    const enduraceFork = enduraceM.stockForkId ? getPart(enduraceM.stockForkId) : undefined;
+    const forceRoadNoBsa = getBundleParts(
+      'openbikespec.org/bundle/sram/force-axs-2x12-10-33t',
+    ).filter((p) => p.type !== 'bottom_bracket');
+    const validEnduraceForceBuild = evaluateBuildCompatibility(
+      [
+        rsv4249Xdr,
+        getPart('openbikespec.org/part/sram/bb-dub-pf-a1-pf86-5'),
+        ...forceRoadNoBsa,
+        getPart('openbikespec.org/part/sram/rt-cln-a2-160mm-centerlock'),
+        getPart('openbikespec.org/part/continental/grand-prix-5000-s-tr-700x32c'),
+      ],
+      { frame: enduraceM, stockFork: enduraceFork },
+    );
+    expect(validEnduraceForceBuild.status).toBe('compatible');
+    expect(validEnduraceForceBuild.mismatches).toEqual([]);
+    expect(validEnduraceForceBuild.warnings).toEqual([]);
+
+    // Semi-hooked compatibility (hookless: false): non-hookless clincher tire passes on 42|49 TA and 40|44 GR
+    const nonHooklessRoadTire: CompatibilityPart = {
+      ...getPart('openbikespec.org/part/pirelli/p-zero-race-tlr-700x30c'),
+      name: 'Synthetic Clincher 700x30c (Non-Hookless)',
+      tire: {
+        widthMm: 30,
+        tubelessReady: false,
+        hooklessCompatible: false,
+      },
+    };
+    const nonHooklessOn4249 = evaluateBundleCompatibility(
+      [rsv4249Hg, nonHooklessRoadTire],
+      undefined,
+    );
+    expect(nonHooklessOn4249.status).toBe('compatible');
+    expect(nonHooklessOn4249.mismatches).toEqual([]);
+
+    // Invalid tire-width boundaries: 30c below 40|44 GR min (35mm), 57mm above 40|44 GR max (55mm), 45c above 42|49 TA max (40mm)
+    const roadTireOn4044 = evaluateBundleCompatibility(
+      [rsv4044Hg, getPart('openbikespec.org/part/pirelli/p-zero-race-tlr-700x30c')],
+      undefined,
+    );
+    expect(roadTireOn4044.status).toBe('mismatch');
+    expect(roadTireOn4044.mismatches.some((m) => m.comparison.key === 'wheel_bsd::tire_width')).toBe(
+      true,
+    );
+
+    const mtbTireOn4044 = evaluateBundleCompatibility(
+      [rsv4044Xdr, getPart('openbikespec.org/part/schwalbe/rick-xc-pro-29x2-25')],
+      undefined,
+    );
+    expect(mtbTireOn4044.status).toBe('mismatch');
+    expect(mtbTireOn4044.mismatches.some((m) => m.comparison.key === 'wheel_bsd::tire_width')).toBe(
+      true,
+    );
+
+    const wideGravelTireOn4249 = evaluateBundleCompatibility(
+      [
+        rsv4249Xdr,
+        getPart('openbikespec.org/part/pirelli/cinturato-gravel-m-high-performance-700x45c'),
+      ],
+      undefined,
+    );
+    expect(wideGravelTireOn4249.status).toBe('mismatch');
+    expect(
+      wideGravelTireOn4249.mismatches.some((m) => m.comparison.key === 'wheel_bsd::tire_width'),
+    ).toBe(true);
+
+    // Invalid freehub pairings and valid HG-11 spacer warning
+    const xdrCassetteOnHg4044 = evaluateBundleCompatibility(
+      [rsv4044Hg, getPart('openbikespec.org/part/sram/cs-xg-1270-e1-10-33t')],
+      undefined,
+    );
+    expect(xdrCassetteOnHg4044.status).toBe('mismatch');
+    expect(xdrCassetteOnHg4044.mismatches.some((m) => m.comparison.role === 'freehub')).toBe(true);
+
+    const hgCassetteOnXdr4249 = evaluateBundleCompatibility(
+      [rsv4249Xdr, getPart('openbikespec.org/part/shimano/cs-r8101-12-11-34t')],
+      undefined,
+    );
+    expect(hgCassetteOnXdr4249.status).toBe('mismatch');
+    expect(hgCassetteOnXdr4249.mismatches.some((m) => m.comparison.role === 'freehub')).toBe(true);
+
+    const hg10SpacerWarning = evaluateBundleCompatibility(
+      [rsv4044Hg, getPart('openbikespec.org/part/microshift/cs-g104-11-48t')],
+      undefined,
+    );
+    expect(hg10SpacerWarning.status).toBe('compatible');
+    expect(hg10SpacerWarning.warnings.some((w) => w.code === 'FREEHUB_SPACER_REQUIRED')).toBe(true);
+
+    // Invalid rotor mount (6-bolt on Center Lock) and axle spacing (12x142 on 12x148 Boost MTB frame)
+    const sixBoltMismatch = evaluateBundleCompatibility(
+      [rsv4249Hg, getPart('openbikespec.org/part/sram/rt-cln-a2-160mm-6-bolt')],
+      undefined,
+    );
+    expect(sixBoltMismatch.status).toBe('mismatch');
+    expect(sixBoltMismatch.mismatches.some((m) => m.comparison.role === 'rotor_mount')).toBe(true);
+
+    const boostAxleMismatch = evaluateBuildCompatibility([rsv4044Xdr], {
+      frame: getFrame('openbikespec.org/frame/yeti/sb140-29/2026/md'),
+    });
+    expect(boostAxleMismatch.status).toBe('mismatch');
+    expect(boostAxleMismatch.mismatches.some((m) => m.comparison.role === 'axle')).toBe(true);
+
+    // Known Layer 3 diagnostic blind spot on asymmetric front/rear internalWidthMm (review-inbox.md Run 60):
+    // 42|49 TA (25.4mm front / 24.8mm rear) vs 25-30mm recommended rim range warns only for rear 24.8mm
+    // without reporting rim.position, and overwrites earlier front messages when both rims fall outside range.
+    const asymmetricRimRangeTire: CompatibilityPart = {
+      ...getPart('openbikespec.org/part/continental/grand-prix-5000-s-tr-700x32c'),
+      name: 'Synthetic 700x32c Tire (25-30mm Recommended Rim)',
+      tire: {
+        widthMm: 32,
+        tubelessReady: true,
+        hooklessCompatible: true,
+        recommendedRimWidthMm: { min: 25, max: 30 },
+      },
+    };
+    const asymmetricRimWarning = evaluateBundleCompatibility(
+      [rsv4249Hg, asymmetricRimRangeTire],
+      undefined,
+    );
+    expect(asymmetricRimWarning.status).toBe('compatible');
+    expect(asymmetricRimWarning.warnings).toHaveLength(1);
+    expect(asymmetricRimWarning.warnings[0]?.code).toBe('TIRE_RIM_WIDTH_RECOMMENDATION');
+    expect(asymmetricRimWarning.warnings[0]?.message).toContain('24.8mm');
+  });
 });
