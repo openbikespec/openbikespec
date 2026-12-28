@@ -7212,4 +7212,102 @@ describe('catalog consumer robustness', () => {
     expect(overForkedZeb.status).toBe('compatible');
     expect(overForkedZeb.mismatches).toEqual([]);
   });
+
+  it('evaluates OneUp Dropper Post V3, Remote V3, and flat pedals across gravel and MTB builds', () => {
+    const v3_272_90 = getPart('openbikespec.org/part/oneup/dropper-post-v3-27-2-90mm');
+    const v3_272_120 = getPart('openbikespec.org/part/oneup/dropper-post-v3-27-2-120mm');
+    const v3_309_150 = getPart('openbikespec.org/part/oneup/dropper-post-v3-30-9-150mm');
+    const v3_316_150 = getPart('openbikespec.org/part/oneup/dropper-post-v3-31-6-150mm');
+    const remoteV3 = getPart('openbikespec.org/part/oneup/dropper-post-remote-v3');
+    const compPedals = getPart('openbikespec.org/part/oneup/composite-pedals');
+    const aluPedals = getPart('openbikespec.org/part/oneup/aluminum-pedals');
+
+    for (const post of [v3_272_90, v3_272_120, v3_309_150, v3_316_150]) {
+      expect(post.seatpost?.fullInsertionMm).toBeDefined();
+      expect(post.seatpost?.stackHeightMm).toBeDefined();
+      expect(post.seatpost?.lengthMm).toBeDefined();
+      expect((post.seatpost?.fullInsertionMm ?? 0) + (post.seatpost?.stackHeightMm ?? 0)).toBe(
+        post.seatpost?.lengthMm,
+      );
+    }
+
+    // 27.2mm V3 120mm fits Salsa Cutthroat C 56cm and Specialized Diverge 4 56cm (240mm max) cleanly
+    const cutthroat56 = getFrame('openbikespec.org/frame/salsa/cutthroat-c/2026/56');
+    const cutthroatReport = evaluateBuildCompatibility([v3_272_120], { frame: cutthroat56 });
+    expect(cutthroatReport.status).toBe('compatible');
+    expect(cutthroatReport.mismatches).toEqual([]);
+    expect(cutthroatReport.warnings).toEqual([]);
+
+    const diverge56 = getFrame('openbikespec.org/frame/specialized/diverge-carbon/gen4/56');
+    const divergeReport = evaluateBuildCompatibility([v3_272_120], { frame: diverge56 });
+    expect(divergeReport.status).toBe('compatible');
+    expect(divergeReport.mismatches).toEqual([]);
+    expect(divergeReport.warnings).toEqual([]);
+
+    // Specialized S-Works Crux 56cm (200mm max insertion): 90mm slams cleanly, 120mm warns
+    const crux56 = getFrame('openbikespec.org/frame/specialized/s-works-crux/2026/56');
+    const crux90 = evaluateBuildCompatibility([v3_272_90], { frame: crux56 });
+    expect(crux90.status).toBe('compatible');
+    expect(crux90.mismatches).toEqual([]);
+    expect(crux90.warnings).toEqual([]);
+
+    const crux120 = evaluateBuildCompatibility([v3_272_120], { frame: crux56 });
+    expect(crux120.status).toBe('compatible');
+    expect(crux120.mismatches).toEqual([]);
+    expect(crux120.warnings.some((w) => w.code === 'SEATPOST_FULL_INSERTION')).toBe(true);
+
+    // Cannondale Topstone Carbon Gen 3 56cm (170mm Kingpin-limited insertion): even 90mm (181mm) warns
+    const topstone56 = getFrame('openbikespec.org/frame/cannondale/topstone-carbon/gen3/56');
+    const topstone90 = evaluateBuildCompatibility([v3_272_90], { frame: topstone56 });
+    expect(topstone90.status).toBe('compatible');
+    expect(topstone90.mismatches).toEqual([]);
+    expect(topstone90.warnings.some((w) => w.code === 'SEATPOST_FULL_INSERTION')).toBe(true);
+
+    // MTB 30.9mm and 31.6mm V3 150mm (244mm full insertion)
+    const tranceMid = getFrame('openbikespec.org/frame/giant/trance-x-advanced/gen2/m-mid');
+    const tranceReport = evaluateBuildCompatibility([v3_309_150], { frame: tranceMid });
+    expect(tranceReport.status).toBe('compatible');
+    expect(tranceReport.mismatches).toEqual([]);
+    expect(tranceReport.warnings).toEqual([]);
+
+    const japhyMd = getFrame('openbikespec.org/frame/esker/japhy/2026/md');
+    const japhyMdReport = evaluateBuildCompatibility([v3_316_150], { frame: japhyMd });
+    expect(japhyMdReport.status).toBe('compatible');
+    expect(japhyMdReport.mismatches).toEqual([]);
+    expect(japhyMdReport.warnings.some((w) => w.code === 'SEATPOST_FULL_INSERTION')).toBe(true);
+
+    const japhyLg = getFrame('openbikespec.org/frame/esker/japhy/2026/lg');
+    const japhyLgReport = evaluateBuildCompatibility([v3_316_150], { frame: japhyLg });
+    expect(japhyLgReport.status).toBe('compatible');
+    expect(japhyLgReport.mismatches).toEqual([]);
+    expect(japhyLgReport.warnings).toEqual([]);
+
+    // Seatpost diameter mismatch: 30.9mm post rejected on 27.2mm Cutthroat C
+    const wrongDiameter = evaluateBuildCompatibility([v3_309_150], { frame: cutthroat56 });
+    expect(wrongDiameter.status).toBe('mismatch');
+    expect(wrongDiameter.mismatches.some((m) => m.comparison.role === 'seatpost')).toBe(true);
+
+    // Dropper Remote V3 (22.2mm control_clamp) fits MTB flat bar and rejects 23.8mm drop bar
+    const flatBarRemote = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/pnw/loam-carbon-handlebar-35mm-38mm'), remoteV3],
+      undefined,
+    );
+    expect(flatBarRemote.status).toBe('compatible');
+    expect(flatBarRemote.mismatches).toEqual([]);
+
+    const dropBarRemote = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/ritchey/wcs-venturemax-31-8mm-420mm'), remoteV3],
+      undefined,
+    );
+    expect(dropBarRemote.status).toBe('mismatch');
+    expect(dropBarRemote.mismatches.some((m) => m.comparison.role === 'control_clamp')).toBe(true);
+
+    // Zero-interface flat pedals evaluate cleanly as unknown alongside other catalog pedals
+    expect(compPedals.weightGrams).toBe(355);
+    expect(aluPedals.weightGrams).toBe(386);
+    const pedalReport = evaluateBuildCompatibility([compPedals, aluPedals], undefined);
+    expect(pedalReport.status).toBe('unknown');
+    expect(pedalReport.checkedParts).toBe(0);
+    expect(pedalReport.mismatches).toEqual([]);
+  });
 });
