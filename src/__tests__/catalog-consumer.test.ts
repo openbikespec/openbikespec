@@ -8596,4 +8596,194 @@ describe('catalog consumer robustness', () => {
     expect(radial25TireOnHightower.mismatches).toEqual([]);
     expect(radial25TireOnHightower.warnings).toEqual([]);
   });
+
+  it('exercises Tumbleweed Stargazer Gen 2 frameset, stock steel fork, and flat-mount Boost bikepacking checks', () => {
+    const sizeIds = [
+      'openbikespec.org/frame/tumbleweed/stargazer/gen2/s',
+      'openbikespec.org/frame/tumbleweed/stargazer/gen2/m',
+      'openbikespec.org/frame/tumbleweed/stargazer/gen2/xm',
+      'openbikespec.org/frame/tumbleweed/stargazer/gen2/l',
+      'openbikespec.org/frame/tumbleweed/stargazer/gen2/xl',
+    ];
+    const stockFork = getPart('openbikespec.org/part/tumbleweed/stargazer-fork');
+
+    expect(stockFork.type).toBe('fork');
+    expect(stockFork.fork).toEqual({ offsetMm: 55, axleToCrownMm: 440, travelMm: 0 });
+    expect(stockFork.weightGrams).toBeNull();
+    expect(stockFork.weightSource).toBeUndefined();
+    expect(stockFork.sku).toBeUndefined();
+    expect(stockFork.provenance?.originCountries).toEqual([]);
+    expect(stockFork.clearances).toEqual([
+      { bsdMm: 622, position: 'front', maxTireWidthMm: 63.5 },
+      { bsdMm: 584, position: 'front', maxTireWidthMm: 76.2 },
+    ]);
+
+    for (const id of sizeIds) {
+      const f = getFrame(id);
+      expect(f.stockForkId).toBe(stockFork.id);
+      expect(f.geometry?.fork).toEqual({ offsetMm: 55, axleToCrownMm: 440, travelMm: 0 });
+      expect(f.geometry?.bbDropMm).toBe(63.5);
+      expect(f.geometry?.chainstayLengthMm).toBe(450);
+      expect(f.weightGrams).toBeNull();
+      expect(f.weightSource).toBeUndefined();
+      expect(f.maxSystemWeightKg).toBeUndefined();
+      expect(f.sku).toBeUndefined();
+      expect(f.provenance?.originCountries).toEqual([]);
+      expect(f.drivetrain).toEqual({ frontDerailleurCompatible: false, maxChainring1xTeeth: 38 });
+      expect(f.clearances).toEqual([
+        { bsdMm: 622, position: 'rear', maxTireWidthMm: 63.5 },
+        { bsdMm: 584, position: 'rear', maxTireWidthMm: 76.2 },
+      ]);
+    }
+
+    const stargazerM = getFrame('openbikespec.org/frame/tumbleweed/stargazer/gen2/m');
+    expect(stargazerM.geometry?.stackMm).toBe(597);
+    expect(stargazerM.geometry?.reachMm).toBe(382);
+    expect(stargazerM.geometry?.effectiveTopTubeMm).toBe(565);
+    expect(stargazerM.geometry?.seatTubeLengthCtMm).toBe(430);
+    expect(stargazerM.geometry?.wheelbaseMm).toBe(1091);
+
+    // Valid complete drop-bar MTB AXS mullet 29er bikepacking build with stock straight-steerer fork
+    const valid29erMulletBuild = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/cane-creek/40-zs44-ec44-30'),
+        getPart('openbikespec.org/part/ritchey/wcs-toyon-stem-31-8mm-80mm'),
+        getPart('openbikespec.org/part/ritchey/wcs-beacon-31-8mm-440mm'),
+        getPart('openbikespec.org/part/sram/ed-riv-e1'),
+        getPart('openbikespec.org/part/sram/bb-dub-bsa-a1'),
+        getPart('openbikespec.org/part/sram/fc-gx-d1-32t-170mm'),
+        getPart('openbikespec.org/part/sram/rd-gx-e-b1'),
+        getPart('openbikespec.org/part/sram/cs-xs-1275-a1-10-52t'),
+        getPart('openbikespec.org/part/sram/cn-ttyp-gx-a1'),
+        getPart('openbikespec.org/part/oneup/dropper-post-v3-31-6-150mm'),
+        getPart('openbikespec.org/part/dt-swiss/ex-1700-classic-30-29-boost-centerlock-xd'),
+        getPart('openbikespec.org/part/sram/rt-cln-a2-180mm-centerlock'),
+        getPart('openbikespec.org/part/maxxis/forekaster-29x2-40-maxxterra-exo-tr'),
+      ],
+      { frame: stargazerM, stockFork },
+    );
+    expect(valid29erMulletBuild.status).toBe('compatible');
+    expect(valid29erMulletBuild.mismatches).toEqual([]);
+    expect(valid29erMulletBuild.warnings).toEqual([]);
+    expect(valid29erMulletBuild.unknownParts).toBe(0);
+
+    // Valid 27.5+ wheel/tire build and mechanical flat-mount + Boost dynamo hub build
+    const stargazerXm = getFrame('openbikespec.org/frame/tumbleweed/stargazer/gen2/xm');
+    const valid275PlusBuild = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/dt-swiss/ex-1700-classic-30-27-5-boost-centerlock-xd'),
+        getPart('openbikespec.org/part/schwalbe/albert-radial-trail-pro-27-5x2-50'),
+        getPart('openbikespec.org/part/paul-component/klamper-flat-mount-short-pull'),
+        getPart('openbikespec.org/part/sram/rt-cln-a2-160mm-centerlock'),
+      ],
+      { frame: stargazerXm, stockFork },
+    );
+    expect(valid275PlusBuild.status).toBe('compatible');
+    expect(valid275PlusBuild.mismatches).toEqual([]);
+    expect(valid275PlusBuild.warnings).toEqual([]);
+    expect(valid275PlusBuild.unknownParts).toBe(0);
+
+    const validDynamoFront = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/son/son-28-15-110-centerlock-32h'),
+        getPart('openbikespec.org/part/sram/rt-cln-a2-160mm-centerlock'),
+      ],
+      { frame: stargazerXm, stockFork },
+    );
+    expect(validDynamoFront.status).toBe('compatible');
+    expect(validDynamoFront.mismatches).toEqual([]);
+    expect(validDynamoFront.warnings).toEqual([]);
+
+    // Invalid: tapered EC44/40 headset mismatches stock fork 30mm crown race
+    const wrongCrownRaceHeadset = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/cane-creek/40-zs44-ec44-40')],
+      { frame: stargazerM, stockFork },
+    );
+    expect(wrongCrownRaceHeadset.status).toBe('mismatch');
+    expect(wrongCrownRaceHeadset.mismatches.some((m) => m.comparison.role === 'crown_race')).toBe(
+      true,
+    );
+
+    // Invalid: 200mm rotor exceeds 180mm max flat-mount rotor limit front and rear
+    const oversizedRotor = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/sram/rt-cln-a2-200mm-centerlock')],
+      { frame: stargazerM, stockFork },
+    );
+    expect(oversizedRotor.status).toBe('mismatch');
+    expect(oversizedRotor.mismatches.some((m) => m.comparison.role === 'brake_mount')).toBe(true);
+
+    // Invalid: post-mount caliper mismatches flat-mount frame and fork
+    const postMountCaliper = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/paul-component/klamper-post-mount-short-pull')],
+      { frame: stargazerM, stockFork },
+    );
+    expect(postMountCaliper.status).toBe('mismatch');
+    expect(postMountCaliper.mismatches.some((m) => m.comparison.role === 'brake_mount')).toBe(true);
+
+    // Invalid: 12x100 / 12x142 non-Boost gravel wheelset mismatches 15x110 / 12x148 Boost dropouts
+    const nonBoostWheels = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/dt-swiss/g-1800-spline-20-700c-centerlock-xdr')],
+      { frame: stargazerM, stockFork },
+    );
+    expect(nonBoostWheels.status).toBe('mismatch');
+    expect(nonBoostWheels.mismatches.some((m) => m.comparison.key === 'axle::front')).toBe(true);
+    expect(nonBoostWheels.mismatches.some((m) => m.comparison.key === 'axle::rear')).toBe(true);
+
+    // Invalid: 29x2.60" (66mm) exceeds conservative Specs-table 29x2.5" (63.5mm) clearance
+    const oversized29Tire = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/maxxis/rekon-29x2-60-dual-exo-tr')],
+      { frame: stargazerM, stockFork },
+    );
+    expect(oversized29Tire.status).toBe('mismatch');
+    expect(oversized29Tire.mismatches.some((m) => m.comparison.role === 'tire_clearance')).toBe(
+      true,
+    );
+
+    // Invalid: front derailleur on 1x-only frame, >38T road-spindle crank, 30.9mm post, and PF92 BB
+    const fdOnStargazer = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/shimano/fd-rx820')],
+      { frame: stargazerM, stockFork },
+    );
+    expect(fdOnStargazer.status).toBe('mismatch');
+    expect(
+      fdOnStargazer.mismatches.some((m) => m.comparison.key === 'drivetrain::front_derailleur'),
+    ).toBe(true);
+
+    const crank40tRoadOnStargazer = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/white-industries/g30-40t-170mm')],
+      { frame: stargazerM, stockFork },
+    );
+    expect(crank40tRoadOnStargazer.status).toBe('mismatch');
+    expect(
+      crank40tRoadOnStargazer.mismatches.some(
+        (m) => m.comparison.key === 'drivetrain::frame_chainring_clearance',
+      ),
+    ).toBe(true);
+
+    const wrongSeatpost = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/oneup/dropper-post-v3-30-9-150mm')],
+      { frame: stargazerM, stockFork },
+    );
+    expect(wrongSeatpost.status).toBe('mismatch');
+    expect(wrongSeatpost.mismatches.some((m) => m.comparison.role === 'seatpost')).toBe(true);
+
+    const wrongBb = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/sram/bb-dub-pf-a1-pf92')],
+      { frame: stargazerM, stockFork },
+    );
+    expect(wrongBb.status).toBe('mismatch');
+    expect(wrongBb.mismatches.some((m) => m.comparison.role === 'bottom_bracket')).toBe(true);
+
+    // Documented Layer 3 blind spot: suspension fork passes on rigid-only EC44/40 frame until Frame.forkTravelRangeMm ({ min: 0, max: 0 }) is modeled
+    const suspensionForkOnRigidOnly = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/cane-creek/40-zs44-ec44-40'),
+        getPart('openbikespec.org/part/rockshox/fs-pike-ult-c2-29-120mm-44mm'),
+      ],
+      { frame: stargazerM, stockFork },
+    );
+    expect(suspensionForkOnRigidOnly.status).toBe('compatible');
+    expect(suspensionForkOnRigidOnly.mismatches).toEqual([]);
+    expect(suspensionForkOnRigidOnly.warnings).toEqual([]);
+  });
 });
