@@ -7917,4 +7917,102 @@ describe('catalog consumer robustness', () => {
     expect(xdCassetteOnXmrMs.status).toBe('mismatch');
     expect(xdCassetteOnXmrMs.mismatches.some((m) => m.comparison.role === 'freehub')).toBe(true);
   });
+
+  it('evaluates Panaracer GravelKing X1 and EXT TLR tires across 700c, 650b, hookless, and road builds', () => {
+    const x1_40 = getPart('openbikespec.org/part/panaracer/gravelking-x1-tlr-700x40c');
+    const x1_45 = getPart('openbikespec.org/part/panaracer/gravelking-x1-tlr-700x45c');
+    const x1_650b48 = getPart('openbikespec.org/part/panaracer/gravelking-x1-tlr-650bx48');
+    const ext_38 = getPart('openbikespec.org/part/panaracer/gravelking-ext-tlr-700x38c');
+    const ext_45 = getPart('openbikespec.org/part/panaracer/gravelking-ext-tlr-700x45c');
+
+    for (const [tire, expectedSku, expectedWeight, expectedBsd, expectedWidth, expectedMaxBar] of [
+      [x1_40, 'RF740-GKX1-B2', 480, 622, 40, 4],
+      [x1_45, 'RF745-GKX1-B2', 560, 622, 45, 4],
+      [x1_650b48, 'RF650B48-GKX1-B2', 610, 584, 48, 3.5],
+      [ext_38, 'RF738-GKEXT-B2', 450, 622, 40, 4],
+      [ext_45, 'RF745-GKEXT-B2', 560, 622, 45, 4],
+    ] as const) {
+      expect(tire.sku).toBe(expectedSku);
+      expect(tire.weightGrams).toBe(expectedWeight);
+      expect(tire.weightSource).toBe('claimed');
+      expect(tire.provenance?.originCountries).toEqual(['JP']);
+      expect(tire.tire).toEqual({
+        bsdMm: expectedBsd,
+        widthMm: expectedWidth,
+        tubelessReady: true,
+        hooklessCompatible: true,
+        maxHooklessPressureBar: expectedMaxBar,
+      });
+    }
+
+    const stigmataM = getFrame('openbikespec.org/frame/santa-cruz/stigmata-cc/v4/m');
+    const stigmataFork = stigmataM.stockForkId ? getPart(stigmataM.stockForkId) : undefined;
+    const crux56 = getFrame('openbikespec.org/frame/specialized/s-works-crux/2026/56');
+    const cruxFork = crux56.stockForkId ? getPart(crux56.stockForkId) : undefined;
+    const zipp303Xplr = getPart('openbikespec.org/part/zipp/303-xplr-s-700c-centerlock-xdr');
+    const reserve4044Gr = getPart('openbikespec.org/part/reserve/40-44-gr-700c-dt350-centerlock-xdr');
+    const reserve4249Ta = getPart('openbikespec.org/part/reserve/42-49-ta-700c-dt350-centerlock-xdr');
+    const dtGr1600700c = getPart(
+      'openbikespec.org/part/dt-swiss/gr-1600-spline-25-700c-centerlock-hg-11',
+    );
+    const dtGr1600650b = getPart(
+      'openbikespec.org/part/dt-swiss/gr-1600-spline-25-650b-centerlock-xdr',
+    );
+
+    // Valid 700c gravel builds: all four 622 BSD X1/EXT tires pass cleanly on hookless 303 XPLR S & semi-hooked Reserve 40|44 GR
+    for (const wheelset of [zipp303Xplr, reserve4044Gr]) {
+      for (const tire of [x1_40, x1_45, ext_38, ext_45]) {
+        const build = evaluateBuildCompatibility([wheelset, tire], {
+          frame: stigmataM,
+          stockFork: stigmataFork,
+        });
+        expect(build.status).toBe('compatible');
+        expect(build.mismatches).toEqual([]);
+        expect(build.warnings).toEqual([]);
+        expect(build.unknownParts).toBe(0);
+      }
+    }
+
+    // Valid 650b gravel build: GravelKing X1 TLR 650bx48 on Specialized S-Works Crux (650bx53mm clearance)
+    const crux650bBuild = evaluateBuildCompatibility([dtGr1600650b, x1_650b48], {
+      frame: crux56,
+      stockFork: cruxFork,
+    });
+    expect(crux650bBuild.status).toBe('compatible');
+    expect(crux650bBuild.mismatches).toEqual([]);
+    expect(crux650bBuild.warnings).toEqual([]);
+    expect(crux650bBuild.unknownParts).toBe(0);
+
+    // Invalid: 650b (584 BSD) X1 rejected on 700c (622 BSD) wheelset, and 700c EXT rejected on 650b wheelset
+    const bsd650bOn700c = evaluateBundleCompatibility([dtGr1600700c, x1_650b48], undefined);
+    expect(bsd650bOn700c.status).toBe('mismatch');
+    expect(bsd650bOn700c.mismatches.some((m) => m.comparison.role === 'wheel_bsd')).toBe(true);
+
+    const bsd700cOn650b = evaluateBundleCompatibility([dtGr1600650b, ext_45], undefined);
+    expect(bsd700cOn650b.status).toBe('mismatch');
+    expect(bsd700cOn650b.mismatches.some((m) => m.comparison.role === 'wheel_bsd')).toBe(true);
+
+    // Invalid: 45c X1 and EXT exceed Reserve 42|49 TA road rim 40mm max tire width
+    for (const tire45 of [x1_45, ext_45]) {
+      const tooWideForRim = evaluateBundleCompatibility([reserve4249Ta, tire45], undefined);
+      expect(tooWideForRim.status).toBe('mismatch');
+      expect(tooWideForRim.mismatches.some((m) => m.comparison.key === 'wheel_bsd::tire_width')).toBe(
+        true,
+      );
+    }
+
+    // Invalid: 40-622 EXT 700x38c (2026 catalog ETRTO) and 45-622 X1 exceed Trek Domane SL Gen 4 38mm road clearance
+    const domane54 = getFrame('openbikespec.org/frame/trek/domane-sl/gen4/54');
+    const domaneFork = domane54.stockForkId ? getPart(domane54.stockForkId) : undefined;
+    for (const tire of [ext_38, x1_45]) {
+      const clearanceFail = evaluateBuildCompatibility([dtGr1600700c, tire], {
+        frame: domane54,
+        stockFork: domaneFork,
+      });
+      expect(clearanceFail.status).toBe('mismatch');
+      expect(
+        clearanceFail.mismatches.some((m) => m.comparison.role === 'tire_clearance'),
+      ).toBe(true);
+    }
+  });
 });
