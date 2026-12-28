@@ -1,0 +1,42 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/trp/spyke-post-mount",
+    "name": "TRP Spyke Post Mount Mechanical Disc Brake Caliper",
+    "type": "brake_caliper",
+    "tags": [
+      "bikepacking",
+      "mtb",
+      "mechanical",
+      "post-mount",
+      "long-pull"
+    ],
+    "brand": "TRP",
+    "model": "Spyke",
+    "sku": "ABMD000055",
+    "specs": "Dual-piston mechanical disc brake caliper (MD-M600), post mount, long-pull cable actuation (linear-pull levers), 1.8 mm intended rotor thickness, TRP SP10.11 / P-A12RS pads",
+    "weightGrams": 169,
+    "weightSource": "claimed",
+    "brake": {
+      "pistons": 2,
+      "recommendedRotorThicknessMm": 1.8
+    },
+    "interfaces": [
+      {
+        "role": "brake_mount",
+        "spec": "post_mount"
+      },
+      {
+        "role": "brake_actuation",
+        "spec": "cable_long_pull"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://trpcycling.com/products/spyke",
+    "asOf": "2026-12-28",
+    "notes": "Sold per wheel (front or rear); pair requires quantity 2. Model No. MD-M600 per official 2024 TRP Pad Compatibility Chart; Caliper variant SKU ABMD000055 on trpcycling.com. Claimed weight 169 g per caliper (hardware inclusion or exclusion omitted on product page). Post mount installation per official spyke_manual.pdf; compatible with all linear-pull (long-pull) brake levers. Intended rotor thickness 1.8 mm. Uses TRP SP10.11 (same pad shape as Spyre) or P-A12RS pads per 2024 TRP Pad Compatibility Chart. MTB cable end (for linear-pull brake lever) and compressionless brake housing recommended."
+  }
+}
