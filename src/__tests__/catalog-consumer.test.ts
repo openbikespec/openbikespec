@@ -8786,4 +8786,228 @@ describe('catalog consumer robustness', () => {
     expect(suspensionForkOnRigidOnly.mismatches).toEqual([]);
     expect(suspensionForkOnRigidOnly.warnings).toEqual([]);
   });
+
+  it('exercises ENVE Adventure Fork flip-chip settings and Gravel IN-Route Handlebar compatibility', () => {
+    const fork49 = getPart('openbikespec.org/part/enve/adventure-fork-49mm');
+    const fork55 = getPart('openbikespec.org/part/enve/adventure-fork-55-5mm');
+    const bar420 = getPart('openbikespec.org/part/enve/gravel-in-route-handlebar-31-8mm-420mm');
+    const bar440 = getPart('openbikespec.org/part/enve/gravel-in-route-handlebar-31-8mm-440mm');
+
+    expect(fork49.model).toBe('Adventure Fork');
+    expect(fork55.model).toBe('Adventure Fork');
+    expect(fork49.sku).toBe('200-2010-001');
+    expect(fork55.sku).toBe('200-2010-001');
+    expect(fork49.weightGrams).toBe(575);
+    expect(fork55.weightGrams).toBe(575);
+    expect(fork49.fork).toEqual({ offsetMm: 49, axleToCrownMm: 398, travelMm: 0 });
+    expect(fork55.fork).toEqual({ offsetMm: 55.5, axleToCrownMm: 406, travelMm: 0 });
+    expect(fork49.clearances).toEqual([
+      { bsdMm: 622, position: 'front', maxTireWidthMm: 53 },
+      { bsdMm: 584, position: 'front', maxTireWidthMm: 61 },
+    ]);
+    expect(fork55.clearances).toEqual([
+      { bsdMm: 622, position: 'front', maxTireWidthMm: 58 },
+      { bsdMm: 584, position: 'front', maxTireWidthMm: 66 },
+    ]);
+    expect(fork49.provenance?.originCountries).toEqual([]);
+    expect(fork55.provenance?.originCountries).toEqual([]);
+
+    expect(bar420.model).toBe('Gravel IN-Route Handlebar');
+    expect(bar440.model).toBe('Gravel IN-Route Handlebar');
+    expect(bar420.sku).toBe('300-1025-005');
+    expect(bar440.sku).toBe('300-1025-006');
+    expect(bar420.weightGrams).toBe(246);
+    expect(bar440.weightGrams).toBe(261);
+    expect(bar420.handlebar).toEqual({
+      barStyle: 'drop-bar',
+      widthMm: 420,
+      widthMeasuredAt: 'hoods',
+      reachMm: 80,
+      dropMm: 120,
+    });
+    expect(bar440.handlebar).toEqual({
+      barStyle: 'drop-bar',
+      widthMm: 440,
+      widthMeasuredAt: 'hoods',
+      reachMm: 80,
+      dropMm: 120,
+    });
+    expect(bar420.provenance?.originCountries).toEqual([]);
+    expect(bar440.provenance?.originCountries).toEqual([]);
+
+    const stigmataM = getFrame('openbikespec.org/frame/santa-cruz/stigmata-cc/v4/m');
+    const stem90 = getPart('openbikespec.org/part/ritchey/wcs-toyon-stem-31-8mm-90mm');
+    const dropLevers = getPart('openbikespec.org/part/sram/ed-riv-e1');
+    const dynamoFront = getPart('openbikespec.org/part/son/sondelux-12-12x100-centerlock-32h');
+    const flatMountCaliper = getPart(
+      'openbikespec.org/part/paul-component/klamper-flat-mount-short-pull',
+    );
+    const rotor160 = getPart('openbikespec.org/part/sram/rt-cln-a2-160mm-centerlock');
+    const rotor180 = getPart('openbikespec.org/part/sram/rt-cln-a2-180mm-centerlock');
+    const rotor200 = getPart('openbikespec.org/part/sram/rt-cln-a2-200mm-centerlock');
+    const rotor140: Part = {
+      name: 'Synthetic 140mm Center Lock Rotor',
+      type: 'rotor',
+      rotor: { diameterMm: 140, thicknessMm: 1.8 },
+      interfaces: [{ role: 'rotor_mount', spec: 'centerlock' }],
+    };
+
+    const tire700x50 = getPart('openbikespec.org/part/teravail/rutland-gen-2-700x50c-durable');
+    const tire700x55 = getPart('openbikespec.org/part/teravail/cannonball-gen-2-700x55c-durable');
+    const tire29x225 = getPart('openbikespec.org/part/schwalbe/thunder-burt-super-ground-29x2-25');
+    const tire29x240 = getPart('openbikespec.org/part/maxxis/aspen-29x2-40-maxxspeed-120tpi-exo-tr');
+    const tire275x240 = getPart('openbikespec.org/part/maxxis/minion-dhr-ii-27-5x2-40-wt-exo-tr');
+    const tire275x260 = getPart('openbikespec.org/part/maxxis/rekon-27-5x2-60-dual-exo-tr');
+
+    // Valid full bikepacking cockpit + fork swap on Santa Cruz Stigmata 4 (49mm setting with 160mm rotor & 700x50c)
+    const valid49Build = evaluateBuildCompatibility(
+      [
+        fork49,
+        getPart('openbikespec.org/part/cane-creek/40-is41-is52-40'),
+        stem90,
+        bar420,
+        dropLevers,
+        dynamoFront,
+        rotor160,
+        tire700x50,
+      ],
+      { frame: stigmataM },
+    );
+    expect(valid49Build.status).toBe('compatible');
+    expect(valid49Build.mismatches).toEqual([]);
+    expect(valid49Build.warnings).toEqual([]);
+    expect(valid49Build.unknownParts).toBe(0);
+
+    // Valid 55.5mm flip-chip build with 440mm Gravel IN-Route bar, 180mm rotor, and flat-mount mechanical caliper
+    const valid55Build = evaluateBuildCompatibility(
+      [
+        fork55,
+        getPart('openbikespec.org/part/cane-creek/40-is41-is52-40'),
+        stem90,
+        bar440,
+        getPart('openbikespec.org/part/microshift/sb-g7000-b'),
+        flatMountCaliper,
+        dynamoFront,
+        rotor180,
+      ],
+      { frame: stigmataM },
+    );
+    expect(valid55Build.status).toBe('compatible');
+    expect(valid55Build.mismatches).toEqual([]);
+    expect(valid55Build.warnings).toEqual([]);
+    expect(valid55Build.unknownParts).toBe(0);
+
+    // Flip-chip rotor boundaries: 140mm fits 49mm (140/160) only; 180mm fits 55.5mm (160/180) only; 200mm fails both
+    const rotor140On49 = evaluateBuildCompatibility([rotor140], { stockFork: fork49 });
+    expect(rotor140On49.status).toBe('compatible');
+    expect(rotor140On49.mismatches).toEqual([]);
+
+    const rotor140On55 = evaluateBuildCompatibility([rotor140], { stockFork: fork55 });
+    expect(rotor140On55.status).toBe('mismatch');
+    expect(rotor140On55.mismatches.some((m) => m.comparison.key === 'brake_mount::rotor_limit')).toBe(
+      true,
+    );
+
+    const rotor180On49 = evaluateBuildCompatibility([rotor180], { stockFork: fork49 });
+    expect(rotor180On49.status).toBe('mismatch');
+    expect(rotor180On49.mismatches.some((m) => m.comparison.key === 'brake_mount::rotor_limit')).toBe(
+      true,
+    );
+
+    const rotor180On55 = evaluateBuildCompatibility([rotor180], { stockFork: fork55 });
+    expect(rotor180On55.status).toBe('compatible');
+    expect(rotor180On55.mismatches).toEqual([]);
+
+    for (const fork of [fork49, fork55]) {
+      const rotor200Check = evaluateBuildCompatibility([rotor200], { stockFork: fork });
+      expect(rotor200Check.status).toBe('mismatch');
+      expect(
+        rotor200Check.mismatches.some((m) => m.comparison.key === 'brake_mount::rotor_limit'),
+      ).toBe(true);
+    }
+
+    // Flip-chip 700c/29" tire clearance boundaries: 55mm & 57mm fail 49mm (53mm max) but pass 55.5mm (58mm max); 61mm fails both
+    for (const wide700 of [tire700x55, tire29x225]) {
+      const on49 = evaluateBuildCompatibility([wide700], { stockFork: fork49 });
+      expect(on49.status).toBe('mismatch');
+      expect(on49.mismatches.some((m) => m.comparison.role === 'tire_clearance')).toBe(true);
+
+      const on55 = evaluateBuildCompatibility([wide700], { stockFork: fork55 });
+      expect(on55.status).toBe('compatible');
+      expect(on55.mismatches).toEqual([]);
+    }
+
+    for (const fork of [fork49, fork55]) {
+      const on61 = evaluateBuildCompatibility([tire29x240], { stockFork: fork });
+      expect(on61.status).toBe('mismatch');
+      expect(on61.mismatches.some((m) => m.comparison.role === 'tire_clearance')).toBe(true);
+    }
+
+    // Flip-chip 27.5"/650b tire clearance boundaries: 2.4" (61mm) passes both; 2.6" (66mm) fails 49mm (61mm) but passes 55.5mm (66mm)
+    expect(evaluateBuildCompatibility([tire275x240], { stockFork: fork49 }).status).toBe(
+      'compatible',
+    );
+    expect(evaluateBuildCompatibility([tire275x240], { stockFork: fork55 }).status).toBe(
+      'compatible',
+    );
+
+    const tire275x260On49 = evaluateBuildCompatibility([tire275x260], { stockFork: fork49 });
+    expect(tire275x260On49.status).toBe('mismatch');
+    expect(tire275x260On49.mismatches.some((m) => m.comparison.role === 'tire_clearance')).toBe(
+      true,
+    );
+
+    const tire275x260On55 = evaluateBuildCompatibility([tire275x260], { stockFork: fork55 });
+    expect(tire275x260On55.status).toBe('compatible');
+    expect(tire275x260On55.mismatches).toEqual([]);
+
+    // Invalid fork pairings: Boost 15x110 hub, post-mount caliper, and straight 30mm crown-race headset
+    const boostHubOnAdventure = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/son/son-28-15-110-centerlock-32h')],
+      { stockFork: fork55 },
+    );
+    expect(boostHubOnAdventure.status).toBe('mismatch');
+    expect(boostHubOnAdventure.mismatches.some((m) => m.comparison.key === 'axle::front')).toBe(
+      true,
+    );
+
+    const postMountOnAdventure = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/paul-component/klamper-post-mount-short-pull')],
+      { stockFork: fork49 },
+    );
+    expect(postMountOnAdventure.status).toBe('mismatch');
+    expect(postMountOnAdventure.mismatches.some((m) => m.comparison.role === 'brake_mount')).toBe(
+      true,
+    );
+
+    const straightCrownRaceOnAdventure = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/cane-creek/40-zs44-ec44-30')],
+      { stockFork: fork49 },
+    );
+    expect(straightCrownRaceOnAdventure.status).toBe('mismatch');
+    expect(
+      straightCrownRaceOnAdventure.mismatches.some((m) => m.comparison.role === 'crown_race'),
+    ).toBe(true);
+
+    // Invalid handlebar pairings: 35.0mm MTB stem and 22.2mm flat-bar shifter reject 31.8mm/23.8mm drop bar
+    for (const bar of [bar420, bar440]) {
+      const stem35Mismatch = evaluateBundleCompatibility(
+        [bar, getPart('openbikespec.org/part/pnw/loam-stem-35mm-50mm')],
+        undefined,
+      );
+      expect(stem35Mismatch.status).toBe('mismatch');
+      expect(
+        stem35Mismatch.mismatches.some((m) => m.comparison.role === 'handlebar_clamp'),
+      ).toBe(true);
+
+      const flatControlMismatch = evaluateBundleCompatibility(
+        [bar, getPart('openbikespec.org/part/shimano/sl-m8100-r')],
+        undefined,
+      );
+      expect(flatControlMismatch.status).toBe('mismatch');
+      expect(
+        flatControlMismatch.mismatches.some((m) => m.comparison.role === 'control_clamp'),
+      ).toBe(true);
+    }
+  });
 });
