@@ -1,0 +1,66 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/white-industries/g30-40t-170mm",
+    "name": "White Industries G30 Gravel Crankset (40T TSR 1x, 170mm)",
+    "type": "crankset",
+    "tags": [
+      "gravel",
+      "bikepacking",
+      "road",
+      "1x",
+      "30mm"
+    ],
+    "brand": "White Industries",
+    "model": "G30",
+    "specs": "1x 30mm modular gravel crankset, 2024-T365 aluminum M30 mountain arms (170mm) with R30 68/86 road spindle (91mm +/- 1mm outer bearing width), MR30 TSR 40T narrow-wide 7075-T6 aluminum direct-mount chainring (3mm inward offset, sold separately), 46.5mm chainline, 171mm Q-factor (144.6mm inner arm width)",
+    "weightGrams": null,
+    "crankset": {
+      "armLengthMm": 170,
+      "chainrings": [
+        40
+      ],
+      "chainlineMm": 46.5,
+      "qFactorMm": 171
+    },
+    "interfaces": [
+      {
+        "role": "crank_spindle",
+        "spec": "30mm",
+        "params": {
+          "spindleWidth": "road"
+        }
+      },
+      {
+        "role": "chain_profile",
+        "spec": "shimano_hg_plus_12"
+      },
+      {
+        "role": "chain_profile",
+        "spec": "sram_eagle_12"
+      },
+      {
+        "role": "chain_profile",
+        "spec": "sram_t_type_12"
+      },
+      {
+        "role": "chain_profile",
+        "spec": "sram_flattop_road"
+      },
+      {
+        "role": "chain_profile",
+        "spec": "standard_10"
+      }
+    ],
+    "provenance": {
+      "originCountries": [
+        "US"
+      ],
+      "originNote": "CNC-machined and assembled in Petaluma, California, USA per whiteind.com."
+    },
+    "sourceUrl": "https://www.whiteind.com/product/g30-cranks/",
+    "asOf": "2026-12-28",
+    "notes": "Configured with separately sold White Industries MR30 TSR 40T 1x chainring (whiteind.com/product/mr30-tsr-1x-chainrings/; 3 mm offset facing inward yields 46.5 mm chainline; 0 mm flat Boost ring yields 49.5 mm; 3 mm ring flipped outward yields 52.5 mm; v2 VBC 2x ring set yields 45 mm). Weight omitted because White Industries publishes 570 g for bare 175 mm arms with spindle only and omits 170 mm crank and MR30 TSR 40T chainring weights. R30 68/86 spindle targets 91 mm +/- 1 mm mounted outer bearing width (fits 68 mm BSA/T47/PF30 and 86/86.5 mm T47/BB86 shells; incompatible with 73 mm BSA/T47/PF30 shells per White Industries MARG30 compatibility chart V1; also listed for BB92 with White Industries BBI30BB8692). MR30 TSR chainring supports Shimano 9-12s (including 12s Quick-Link), SRAM 10-12s, SRAM 12s Road Flattop, SRAM 12s Eagle Transmission T-Type, and 3/32 in single-speed chains (excludes half-link and 1/8 in chains; 13s Flattop not listed). Bottom bracket and chainring sold separately; box includes crank arms, 30 mm spindle, bolts, extractor caps, chainring lockring, and preload adjuster. Colorway SKUs omitted."
+  }
+}
