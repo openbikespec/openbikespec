@@ -6871,4 +6871,189 @@ describe('catalog consumer robustness', () => {
     });
     expect(eagle70OnWirelessOnlyFrame.status).toBe('compatible');
   });
+
+  it('validates Specialized Diverge 4 Carbon frames across 1x/2x gravel builds and Future Shock blind spots', () => {
+    const divergeSizes = [
+      { size: '49', stackMm: 563, reachMm: 365, maxInsertionMm: 175 },
+      { size: '52', stackMm: 579, reachMm: 374, maxInsertionMm: 180 },
+      { size: '54', stackMm: 592, reachMm: 387, maxInsertionMm: 200 },
+      { size: '56', stackMm: 610, reachMm: 400, maxInsertionMm: 240 },
+      { size: '58', stackMm: 635, reachMm: 412, maxInsertionMm: 270 },
+      { size: '61', stackMm: 659, reachMm: 425, maxInsertionMm: 300 },
+    ];
+
+    for (const { size, stackMm, reachMm, maxInsertionMm } of divergeSizes) {
+      const frame = getFrame(`openbikespec.org/frame/specialized/diverge-carbon/gen4/${size}`);
+      expect(frame.brand).toBe('Specialized');
+      expect(frame.model).toBe('Diverge Carbon');
+      expect(frame.revision).toBe('gen4');
+      expect(frame.weightGrams).toBeNull();
+      expect(frame.weightSource).toBeUndefined();
+      expect(frame.maxSystemWeightKg).toBe(125);
+      expect(frame.stockForkId).toBeUndefined();
+      expect(frame.geometry?.stackMm).toBe(stackMm);
+      expect(frame.geometry?.reachMm).toBe(reachMm);
+      expect(frame.geometry?.fork).toEqual({ offsetMm: 55, axleToCrownMm: 391, travelMm: 0 });
+      expect(frame.clearances).toEqual([{ bsdMm: 622, position: 'rear', maxTireWidthMm: 50 }]);
+      expect(frame.drivetrain).toEqual({
+        frontDerailleurCompatible: true,
+        maxChainring1xTeeth: 48,
+        maxChainring2xTeeth: 48,
+      });
+      expect(frame.interfaces?.some((i) => i.role === 'headset')).toBe(false);
+      const seatpostIface = frame.interfaces?.find((i) => i.role === 'seatpost');
+      expect(seatpostIface?.params).toEqual({
+        diameterMm: 27.2,
+        minInsertionMm: 75,
+        maxInsertionMm,
+        dropperRouting: 'internal',
+      });
+      const rearBrake = frame.interfaces?.find((i) => i.role === 'brake_mount');
+      expect(rearBrake?.params).toEqual({ nativeRotorMm: 160, maxRotorMm: 180 });
+      expect(frame.mounts?.some((m) => m.location === 'rear_dropout' && m.maxLoadKg === 14)).toBe(
+        true,
+      );
+      const seatstayFender = frame.mounts?.find(
+        (m) => m.location === 'seatstay' && m.kind === 'fender',
+      );
+      if (size === '49') {
+        expect(seatstayFender?.note).toContain('Integrated rear fender mount');
+      } else {
+        expect(seatstayFender?.note).toContain('Removable seatstay bridge');
+      }
+    }
+
+    const diverge56 = getFrame('openbikespec.org/frame/specialized/diverge-carbon/gen4/56');
+    const diverge54 = getFrame('openbikespec.org/frame/specialized/diverge-carbon/gen4/54');
+
+    // Valid build 1: Diverge 4 Carbon 56cm + SRAM Force XPLR AXS 1x13 + Reserve 40|44 GR XDR + 700x45c
+    // Emits UNCHECKED_FRONT_WITHOUT_FORK because Future Shock 3.0 stockForkId is honestly omitted.
+    const divergeForceXplr = evaluateBuildCompatibility(
+      [
+        ...getBundleParts('openbikespec.org/bundle/sram/force-xplr-axs-1x13-10-46t'),
+        getPart('openbikespec.org/part/reserve/40-44-gr-700c-dt350-centerlock-xdr'),
+        getPart('openbikespec.org/part/schwalbe/g-one-overland-pro-700x45c'),
+        getPart('openbikespec.org/part/sram/rt-cln-a2-160mm-centerlock'),
+        getPart('openbikespec.org/part/thomson/elite-27-2-330mm-0mm'),
+        getPart('openbikespec.org/part/ritchey/wcs-venturemax-31-8mm-420mm'),
+      ],
+      { frame: diverge56 },
+    );
+    expect(divergeForceXplr.status).toBe('compatible');
+    expect(divergeForceXplr.mismatches).toEqual([]);
+    expect(divergeForceXplr.unknownParts).toBe(0);
+    expect(divergeForceXplr.warnings.every((w) => w.code === 'UNCHECKED_FRONT_WITHOUT_FORK')).toBe(
+      true,
+    );
+    expect(divergeForceXplr.warnings.length).toBeGreaterThan(0);
+
+    // Valid build 2: Diverge 4 Carbon 54cm + Shimano GRX RX820 2x12 (48/31T, braze-on FD, BSA-68) + 180mm rotor
+    const divergeGrx2x = evaluateBuildCompatibility(
+      [
+        ...getBundleParts('openbikespec.org/bundle/shimano/grx-rx820-2x12-11-36t'),
+        getPart('openbikespec.org/part/reserve/40-44-gr-700c-dt350-centerlock-hg-11'),
+        getPart('openbikespec.org/part/pirelli/cinturato-gravel-m-high-performance-700x45c'),
+        getPart('openbikespec.org/part/shimano/rt-cl800-180mm'),
+        getPart('openbikespec.org/part/thomson/elite-27-2-330mm-0mm'),
+        getPart('openbikespec.org/part/ritchey/wcs-beacon-31-8mm-420mm'),
+      ],
+      { frame: diverge54 },
+    );
+    expect(divergeGrx2x.status).toBe('compatible');
+    expect(divergeGrx2x.mismatches).toEqual([]);
+    expect(divergeGrx2x.unknownParts).toBe(0);
+    expect(divergeGrx2x.warnings.every((w) => w.code === 'UNCHECKED_FRONT_WITHOUT_FORK')).toBe(
+      true,
+    );
+
+    // Invalid: 200mm rotor exceeds 180mm rear flat-mount ceiling
+    const rotorTooLarge = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/sram/rt-hs-2-a1-200mm-centerlock')],
+      { frame: diverge56 },
+    );
+    expect(rotorTooLarge.status).toBe('mismatch');
+    expect(rotorTooLarge.mismatches.some((m) => m.comparison.key === 'brake_mount::rotor_limit')).toBe(
+      true,
+    );
+
+    // Invalid: 29x2.25" (57mm) MTB tire exceeds 700x50mm rear clearance
+    const tireTooWide = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/schwalbe/thunder-burt-super-ground-29x2-25')],
+      { frame: diverge56 },
+    );
+    expect(tireTooWide.status).toBe('mismatch');
+    expect(tireTooWide.mismatches.some((m) => m.comparison.role === 'tire_clearance')).toBe(true);
+
+    // Invalid: 12x148 Boost rear wheelset rejects 12x142 rear dropouts
+    const boostWheel = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/dt-swiss/ex-1700-classic-30-29-boost-centerlock-xd')],
+      { frame: diverge56 },
+    );
+    expect(boostWheel.status).toBe('mismatch');
+    expect(boostWheel.mismatches.some((m) => m.comparison.role === 'axle')).toBe(true);
+
+    // Invalid: PF41-86.5 press-fit BB rejects BSA-68 shell
+    const pressfitBb = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/sram/bb-dub-pf-a1-pf86-5')],
+      { frame: diverge56 },
+    );
+    expect(pressfitBb.status).toBe('mismatch');
+    expect(pressfitBb.mismatches.some((m) => m.comparison.role === 'bottom_bracket')).toBe(true);
+
+    // Invalid: 31.6mm dropper seatpost rejects 27.2mm seat tube
+    const wrongSeatpost = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/pnw/loam-dropper-gen2-31-6-150mm')],
+      { frame: diverge56 },
+    );
+    expect(wrongSeatpost.status).toBe('mismatch');
+    expect(wrongSeatpost.mismatches.some((m) => m.comparison.role === 'seatpost')).toBe(true);
+
+    // Invalid: 50/34T road 2x crankset exceeds 48T maxChainring2xTeeth
+    const crankTooLarge = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/shimano/sm-bbr60-bsa'),
+        getPart('openbikespec.org/part/shimano/fc-r8100-50-34t-170mm'),
+      ],
+      { frame: diverge56 },
+    );
+    expect(crankTooLarge.status).toBe('mismatch');
+    expect(
+      crankTooLarge.mismatches.some((m) => m.comparison.key === 'drivetrain::frame_chainring_clearance'),
+    ).toBe(true);
+
+    // Known Layer 3 blind spots tracked in review-inbox.md:
+    // 1. Omitted headset & stockForkId allow an incompatible 1-1/8"-1.5" fork + SHIS headset without mismatch.
+    const aftermarketForkAndHeadset = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/rockshox/fs-rudy-ult-a2-700c-40mm-45mm'),
+        getPart('openbikespec.org/part/cane-creek/40-is42-is52-40'),
+      ],
+      { frame: diverge56 },
+    );
+    expect(aftermarketForkAndHeadset.status).toBe('no_known_conflicts');
+    expect(aftermarketForkAndHeadset.mismatches).toEqual([]);
+
+    // 2. BSA-68 permits a 55mm MTB Wide crankset until frame.drivetrain.chainlineRangeMm is modeled.
+    const mtbWideCrank = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/sram/bb-dub-bsa-a1'),
+        getPart('openbikespec.org/part/sram/fc-gx-1-c1-32t-170mm'),
+      ],
+      { frame: diverge56 },
+    );
+    expect(mtbWideCrank.status).toBe('compatible');
+    expect(mtbWideCrank.mismatches).toEqual([]);
+
+    // 3. Brand-split SRAM 2x 48/35T passes maxChainring2xTeeth: 48 (Shimano GRX 48/31T envelope).
+    const sram2x4835 = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/sram/bb-dub-bsa-a1'),
+        getPart('openbikespec.org/part/sram/fc-frc-e1-48-35t-170mm'),
+        getPart('openbikespec.org/part/sram/fd-frc-e-e1'),
+      ],
+      { frame: diverge56 },
+    );
+    expect(sram2x4835.status).toBe('compatible');
+    expect(sram2x4835.mismatches).toEqual([]);
+  });
 });
