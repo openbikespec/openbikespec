@@ -7688,4 +7688,233 @@ describe('catalog consumer robustness', () => {
       ).toBe(true);
     }
   });
+
+  it('evaluates White Industries CLD/XMR+ hubs, G30 crankset, and External BSA 30mm BB across gravel and MTB builds', () => {
+    const cldFront = getPart('openbikespec.org/part/white-industries/cld-front-12x100-centerlock-32h');
+    const cldRearHg11 = getPart(
+      'openbikespec.org/part/white-industries/cld-rear-12x142-centerlock-32h-hg-11',
+    );
+    const cldRearXdr = getPart(
+      'openbikespec.org/part/white-industries/cld-rear-12x142-centerlock-32h-xdr',
+    );
+    const xmrBoostFront = getPart(
+      'openbikespec.org/part/white-industries/xmr-boost-front-15x110-6-bolt-32h',
+    );
+    const xmrBoostRearXdr = getPart(
+      'openbikespec.org/part/white-industries/xmr-boost-rear-12x148-6-bolt-32h-xdr',
+    );
+    const xmrBoostRearMs = getPart(
+      'openbikespec.org/part/white-industries/xmr-boost-rear-12x148-6-bolt-32h-micro-spline',
+    );
+    const g30Crank = getPart('openbikespec.org/part/white-industries/g30-40t-170mm');
+    const bsa30Bb = getPart('openbikespec.org/part/white-industries/external-bsa-30mm');
+
+    for (const [part, expectedWeight] of [
+      [cldFront, 146],
+      [cldRearHg11, 280],
+      [cldRearXdr, 280],
+      [xmrBoostFront, 180],
+      [xmrBoostRearXdr, 306],
+      [xmrBoostRearMs, 306],
+      [bsa30Bb, 83],
+    ] as const) {
+      expect(part.weightGrams).toBe(expectedWeight);
+      expect(part.weightSource).toBe('claimed');
+      expect(part.sku).toBeUndefined();
+      expect(part.provenance?.originCountries).toEqual(['US']);
+    }
+
+    expect(g30Crank.weightGrams).toBeNull();
+    expect(g30Crank.weightSource).toBeUndefined();
+    expect(g30Crank.sku).toBeUndefined();
+    expect(g30Crank.provenance?.originCountries).toEqual(['US']);
+    expect(g30Crank.crankset).toEqual({
+      armLengthMm: 170,
+      chainrings: [40],
+      chainlineMm: 46.5,
+      qFactorMm: 171,
+    });
+
+    // Valid gravel build (BSA-68 + 12x100/12x142 Center Lock CLD XDR + G30 40T + External BSA 30mm BB)
+    const stigmataM = getFrame('openbikespec.org/frame/santa-cruz/stigmata-cc/v4/m');
+    const stigmataFork = stigmataM.stockForkId ? getPart(stigmataM.stockForkId) : undefined;
+    const cldXdrGravelBuild = evaluateBuildCompatibility(
+      [
+        cldFront,
+        cldRearXdr,
+        bsa30Bb,
+        g30Crank,
+        getPart('openbikespec.org/part/stans/crest-mk4-29-32h'),
+        getPart('openbikespec.org/part/shimano/rt-cl800-160mm'),
+        getPart('openbikespec.org/part/sram/cs-xg-1251-d1-10-44t'),
+        getPart('openbikespec.org/part/sram/cn-riv-e1'),
+        getPart('openbikespec.org/part/sram/rd-riv1-e-d1'),
+        getPart('openbikespec.org/part/sram/ed-riv-d1'),
+      ],
+      { frame: stigmataM, stockFork: stigmataFork },
+    );
+    expect(cldXdrGravelBuild.status).toBe('compatible');
+    expect(cldXdrGravelBuild.mismatches).toEqual([]);
+    expect(cldXdrGravelBuild.warnings).toEqual([]);
+    expect(cldXdrGravelBuild.unknownParts).toBe(0);
+
+    // Valid gravel build: CLD Rear HG-11 with 12-speed HG-11 road/gravel cassette + G30 40T + HG+ 12s chain
+    const cldHg11Build = evaluateBuildCompatibility(
+      [
+        cldFront,
+        cldRearHg11,
+        bsa30Bb,
+        g30Crank,
+        getPart('openbikespec.org/part/shimano/rt-cl800-160mm'),
+        getPart('openbikespec.org/part/shimano/cs-hg710-12-11-36t'),
+        getPart('openbikespec.org/part/shimano/cn-m8100'),
+      ],
+      { frame: stigmataM, stockFork: stigmataFork },
+    );
+    expect(cldHg11Build.status).toBe('compatible');
+    expect(cldHg11Build.mismatches).toEqual([]);
+    expect(cldHg11Build.warnings).toEqual([]);
+    expect(cldHg11Build.unknownParts).toBe(0);
+
+    // Valid cross-brand 30mm T47-85.5 pairing: Trek Domane SL Gen 4 + Chris King ThreadFit T47 30i + G30 40T
+    const domane54 = getFrame('openbikespec.org/frame/trek/domane-sl/gen4/54');
+    const domaneFork = domane54.stockForkId ? getPart(domane54.stockForkId) : undefined;
+    const domaneG30Build = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/chris-king/threadfit-t47-30i'),
+        g30Crank,
+        cldFront,
+        cldRearHg11,
+      ],
+      { frame: domane54, stockFork: domaneFork },
+    );
+    expect(domaneG30Build.status).toBe('compatible');
+    expect(domaneG30Build.mismatches).toEqual([]);
+    expect(domaneG30Build.warnings).toEqual([]);
+    expect(domaneG30Build.unknownParts).toBe(0);
+
+    // Valid Boost MTB/bikepacking build: XMR+ Boost 6-bolt 32H (Micro Spline) + Stan's Flow MK4 32H + XT 10-51T
+    const spurLgLow = getFrame('openbikespec.org/frame/transition/spur/v2/lg-low');
+    const spurStockShock = spurLgLow.stockShockId ? getPart(spurLgLow.stockShockId) : undefined;
+    const xmrMsBoostBuild = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/rockshox/fs-pike-ult-c2-29-130mm-44mm'),
+        xmrBoostFront,
+        xmrBoostRearMs,
+        getPart('openbikespec.org/part/stans/flow-mk4-29-32h'),
+        getPart('openbikespec.org/part/sram/rt-hs-2-a1-180mm-6-bolt'),
+        getPart('openbikespec.org/part/shimano/cs-m8100-12-10-51t'),
+      ],
+      { frame: spurLgLow, stockShock: spurStockShock },
+    );
+    expect(xmrMsBoostBuild.status).toBe('compatible');
+    expect(xmrMsBoostBuild.mismatches).toEqual([]);
+    expect(xmrMsBoostBuild.warnings).toEqual([]);
+    expect(xmrMsBoostBuild.unknownParts).toBe(0);
+
+    // Advisory spacer warnings: XD cassette on XMR+ Boost XDR (1.85mm spacer included) & 10s HG on CLD HG-11
+    const xmrXdrWithXdCassette = evaluateBundleCompatibility(
+      [xmrBoostRearXdr, getPart('openbikespec.org/part/sram/cs-xs-1275-a1-10-52t')],
+      undefined,
+    );
+    expect(xmrXdrWithXdCassette.status).toBe('compatible');
+    expect(xmrXdrWithXdCassette.mismatches).toEqual([]);
+    expect(xmrXdrWithXdCassette.warnings.map((w) => w.code)).toContain('FREEHUB_SPACER_REQUIRED');
+
+    const cldHg11With10sHg = evaluateBundleCompatibility(
+      [cldRearHg11, getPart('openbikespec.org/part/microshift/cs-g104-11-48t')],
+      undefined,
+    );
+    expect(cldHg11With10sHg.status).toBe('compatible');
+    expect(cldHg11With10sHg.mismatches).toEqual([]);
+    expect(cldHg11With10sHg.warnings.map((w) => w.code)).toContain('FREEHUB_SPACER_REQUIRED');
+
+    // Invalid: G30 road 30mm spindle (91mm OBW) rejected on BSA-73 frame even with External BSA 30mm BB
+    const g30OnBsa73 = evaluateBuildCompatibility([bsa30Bb, g30Crank], {
+      frame: spurLgLow,
+      stockShock: spurStockShock,
+    });
+    expect(g30OnBsa73.status).toBe('mismatch');
+    expect(
+      g30OnBsa73.mismatches.some((m) => m.comparison.key === 'crank_spindle::shell_width'),
+    ).toBe(true);
+
+    // Invalid: External BSA 30mm BB rejects HTII-24 and DUB-28.99 cranksets; G30 rejects DUB BSA BB
+    const bsa30WithHtii = evaluateBundleCompatibility(
+      [bsa30Bb, getPart('openbikespec.org/part/shimano/fc-rx820-1-40t-170mm')],
+      undefined,
+    );
+    expect(bsa30WithHtii.status).toBe('mismatch');
+    expect(bsa30WithHtii.mismatches.some((m) => m.comparison.role === 'crank_spindle')).toBe(true);
+
+    const bsa30WithDub = evaluateBundleCompatibility(
+      [bsa30Bb, getPart('openbikespec.org/part/sram/fc-apx-1w-d1-40t-170mm')],
+      undefined,
+    );
+    expect(bsa30WithDub.status).toBe('mismatch');
+    expect(bsa30WithDub.mismatches.some((m) => m.comparison.role === 'crank_spindle')).toBe(true);
+
+    const g30WithDubBb = evaluateBundleCompatibility(
+      [g30Crank, getPart('openbikespec.org/part/sram/bb-dub-bsa-a1')],
+      undefined,
+    );
+    expect(g30WithDubBb.status).toBe('mismatch');
+    expect(g30WithDubBb.mismatches.some((m) => m.comparison.role === 'crank_spindle')).toBe(true);
+
+    // Invalid: hub axle, rotor_mount, and freehub mismatches across CLD and XMR+ Boost
+    const cldOnBoostBike = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/rockshox/fs-pike-ult-c2-29-130mm-44mm'), cldFront, cldRearXdr],
+      { frame: spurLgLow, stockShock: spurStockShock },
+    );
+    expect(cldOnBoostBike.status).toBe('mismatch');
+    expect(cldOnBoostBike.mismatches.some((m) => m.comparison.key === 'axle::front')).toBe(true);
+    expect(cldOnBoostBike.mismatches.some((m) => m.comparison.key === 'axle::rear')).toBe(true);
+
+    const xmrBoostOnGravelFrame = evaluateBuildCompatibility([xmrBoostFront, xmrBoostRearXdr], {
+      frame: stigmataM,
+      stockFork: stigmataFork,
+    });
+    expect(xmrBoostOnGravelFrame.status).toBe('mismatch');
+    expect(xmrBoostOnGravelFrame.mismatches.some((m) => m.comparison.key === 'axle::front')).toBe(
+      true,
+    );
+    expect(xmrBoostOnGravelFrame.mismatches.some((m) => m.comparison.key === 'axle::rear')).toBe(
+      true,
+    );
+
+    const sixBoltRotorOnCld = evaluateBundleCompatibility(
+      [cldFront, getPart('openbikespec.org/part/sram/rt-hs-2-a1-180mm-6-bolt')],
+      undefined,
+    );
+    expect(sixBoltRotorOnCld.status).toBe('mismatch');
+    expect(sixBoltRotorOnCld.mismatches.some((m) => m.comparison.role === 'rotor_mount')).toBe(true);
+
+    const clRotorOnXmrBoost = evaluateBundleCompatibility(
+      [xmrBoostFront, getPart('openbikespec.org/part/shimano/rt-cl800-180mm')],
+      undefined,
+    );
+    expect(clRotorOnXmrBoost.status).toBe('mismatch');
+    expect(clRotorOnXmrBoost.mismatches.some((m) => m.comparison.role === 'rotor_mount')).toBe(true);
+
+    const xdrCassetteOnCldHg11 = evaluateBundleCompatibility(
+      [cldRearHg11, getPart('openbikespec.org/part/sram/cs-xg-1251-d1-10-44t')],
+      undefined,
+    );
+    expect(xdrCassetteOnCldHg11.status).toBe('mismatch');
+    expect(xdrCassetteOnCldHg11.mismatches.some((m) => m.comparison.role === 'freehub')).toBe(true);
+
+    const msCassetteOnXmrXdr = evaluateBundleCompatibility(
+      [xmrBoostRearXdr, getPart('openbikespec.org/part/shimano/cs-m8100-12-10-51t')],
+      undefined,
+    );
+    expect(msCassetteOnXmrXdr.status).toBe('mismatch');
+    expect(msCassetteOnXmrXdr.mismatches.some((m) => m.comparison.role === 'freehub')).toBe(true);
+
+    const xdCassetteOnXmrMs = evaluateBundleCompatibility(
+      [xmrBoostRearMs, getPart('openbikespec.org/part/sram/cs-xs-1275-a1-10-52t')],
+      undefined,
+    );
+    expect(xdCassetteOnXmrMs.status).toBe('mismatch');
+    expect(xdCassetteOnXmrMs.mismatches.some((m) => m.comparison.role === 'freehub')).toBe(true);
+  });
 });
