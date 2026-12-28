@@ -6705,4 +6705,170 @@ describe('catalog consumer robustness', () => {
     expect(asymmetricRimWarning.warnings[0]?.code).toBe('TIRE_RIM_WIDTH_RECOMMENDATION');
     expect(asymmetricRimWarning.warnings[0]?.message).toContain('24.8mm');
   });
+
+  it('validates SRAM Eagle 70 mechanical T-Type 1x12 drivetrain and HG splined cassette builds', () => {
+    const rd70 = getPart('openbikespec.org/part/sram/rd-70-a1');
+    const sl70 = getPart('openbikespec.org/part/sram/sl-70-a1');
+    const fc70 = getPart('openbikespec.org/part/sram/fc-70-a1-32t-170mm');
+    const cs1270 = getPart('openbikespec.org/part/sram/cs-xs-1270-a1-10-52t');
+    const cn70 = getPart('openbikespec.org/part/sram/cn-ttyp-70-a1');
+
+    expect(rd70.weightGrams).toBe(415);
+    expect(sl70.weightGrams).toBe(145);
+    expect(fc70.weightGrams).toBe(895);
+    expect(fc70.crankset?.chainlineMm).toBe(55);
+    expect(fc70.crankset?.qFactorMm).toBe(174);
+    expect(cs1270.weightGrams).toBe(565);
+    expect(cs1270.cassette?.minTeeth).toBe(10);
+    expect(cs1270.cassette?.maxTeeth).toBe(52);
+    expect(cn70.weightGrams).toBe(270);
+
+    // Valid complete 29" trail build: Yeti SB140 (MD) + Eagle 70 bundle + Industry Nine 1/1 HG Boost wheelset
+    const yetiMd = getFrame('openbikespec.org/frame/yeti/sb140-29/2026/md');
+    const yetiStockShock = yetiMd.stockShockId ? getPart(yetiMd.stockShockId) : undefined;
+    const eagle70Parts = getBundleParts(
+      'openbikespec.org/bundle/sram/eagle-70-transmission-1x12-10-52t',
+    );
+    const i9HgWheelset = getPart('openbikespec.org/part/industry-nine/1-1-enduro-s-29-boost-6-bolt-hg');
+
+    const validYetiEagle70Build = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/rockshox/fs-lyrk-ult-d2-29-160mm-44mm'),
+        getPart('openbikespec.org/part/cane-creek/40-is41-is52-40'),
+        getPart('openbikespec.org/part/pnw/loam-carbon-handlebar-35mm-38mm'),
+        ...eagle70Parts,
+        i9HgWheelset,
+        getPart('openbikespec.org/part/sram/rt-hs-2-a1-200mm-6-bolt'),
+        getPart('openbikespec.org/part/continental/kryptotal-fr-enduro-soft-29x2-40'),
+        getPart('openbikespec.org/part/continental/kryptotal-re-enduro-soft-29x2-40'),
+      ],
+      { frame: yetiMd, stockShock: yetiStockShock },
+    );
+    expect(validYetiEagle70Build.status).toBe('compatible');
+    expect(validYetiEagle70Build.mismatches).toEqual([]);
+    expect(validYetiEagle70Build.warnings).toEqual([]);
+    expect(validYetiEagle70Build.unknownParts).toBe(0);
+
+    // Valid cross-tier mechanical T-Type mix (SL-70 <-> RD-90) and FC-70 backward compatibility with Eagle 12s
+    const crossTierMech = evaluateBundleCompatibility(
+      [sl70, getPart('openbikespec.org/part/sram/rd-90-a1')],
+      undefined,
+    );
+    expect(crossTierMech.status).toBe('compatible');
+    expect(crossTierMech.mismatches).toEqual([]);
+
+    const fc70LegacyEagle = evaluateBundleCompatibility(
+      [
+        fc70,
+        getPart('openbikespec.org/part/sram/cn-eagl-gx-a1'),
+        getPart('openbikespec.org/part/sram/cs-xg-1275-c1-10-52t'),
+        getPart('openbikespec.org/part/sram/rd-gx-1e-a1'),
+      ],
+      undefined,
+    );
+    expect(fc70LegacyEagle.status).toBe('compatible');
+    expect(fc70LegacyEagle.mismatches).toEqual([]);
+    expect(fc70LegacyEagle.warnings).toEqual([]);
+
+    // Warning: CS-XS-1270 (HG splined 8/9/10) on HG-11 road/gravel driver requires 1.85mm spacer
+    const cs1270OnHg11 = evaluateBundleCompatibility(
+      [cs1270, getPart('openbikespec.org/part/reserve/40-44-gr-700c-dt350-centerlock-hg-11')],
+      undefined,
+    );
+    expect(cs1270OnHg11.status).toBe('compatible');
+    expect(cs1270OnHg11.mismatches).toEqual([]);
+    expect(cs1270OnHg11.warnings.map((w) => w.code)).toEqual(['FREEHUB_SPACER_REQUIRED']);
+
+    // Invalid freehubs: CS-XS-1270 (HG) rejects XD and Micro Spline Boost wheelsets
+    const cs1270OnXd = evaluateBundleCompatibility(
+      [cs1270, getPart('openbikespec.org/part/dt-swiss/ex-1700-classic-30-29-boost-centerlock-xd')],
+      undefined,
+    );
+    expect(cs1270OnXd.status).toBe('mismatch');
+    expect(cs1270OnXd.mismatches.some((m) => m.comparison.role === 'freehub')).toBe(true);
+
+    const cs1270OnMs = evaluateBundleCompatibility(
+      [
+        cs1270,
+        getPart('openbikespec.org/part/dt-swiss/ex-1700-classic-30-29-boost-centerlock-micro-spline'),
+      ],
+      undefined,
+    );
+    expect(cs1270OnMs.status).toBe('mismatch');
+    expect(cs1270OnMs.mismatches.some((m) => m.comparison.role === 'freehub')).toBe(true);
+
+    // Invalid hanger: RD-70-A1 Full Mount UDH rejects conventional-hanger frame
+    const domane56 = getFrame('openbikespec.org/frame/trek/domane-sl/gen4/56');
+    const domane56Fork = domane56.stockForkId ? getPart(domane56.stockForkId) : undefined;
+    const rd70OnConventionalHanger = evaluateBuildCompatibility([rd70], {
+      frame: domane56,
+      stockFork: domane56Fork,
+    });
+    expect(rd70OnConventionalHanger.status).toBe('mismatch');
+    expect(
+      rd70OnConventionalHanger.mismatches.some((m) => m.comparison.role === 'derailleur_hanger'),
+    ).toBe(true);
+
+    // Invalid shift actuation: mechanical RD-70 rejects AXS Pod; mechanical SL-70 rejects AXS RD-X0
+    const rd70WithAxsPod = evaluateBundleCompatibility(
+      [rd70, getPart('openbikespec.org/part/sram/ec-axs-pod-b1')],
+      undefined,
+    );
+    expect(rd70WithAxsPod.status).toBe('mismatch');
+    expect(rd70WithAxsPod.mismatches.some((m) => m.comparison.role === 'shift_actuation')).toBe(
+      true,
+    );
+
+    const sl70WithAxsRd = evaluateBundleCompatibility(
+      [sl70, getPart('openbikespec.org/part/sram/rd-x0-e-b1')],
+      undefined,
+    );
+    expect(sl70WithAxsRd.status).toBe('mismatch');
+    expect(sl70WithAxsRd.mismatches.some((m) => m.comparison.role === 'shift_actuation')).toBe(true);
+
+    // Invalid control clamp: SL-70 (22.2mm flat bar) rejects 23.8mm drop handlebar
+    const sl70OnDropBar = evaluateBundleCompatibility(
+      [sl70, getPart('openbikespec.org/part/ritchey/wcs-venturemax-31-8mm-420mm')],
+      undefined,
+    );
+    expect(sl70OnDropBar.status).toBe('mismatch');
+    expect(sl70OnDropBar.mismatches.some((m) => m.comparison.role === 'control_clamp')).toBe(true);
+
+    // Invalid chain profiles: T-Type RD-70/CN-70 reject legacy Eagle and Shimano HG+ cassettes
+    const rd70WithLegacyEagle = evaluateBundleCompatibility(
+      [rd70, getPart('openbikespec.org/part/sram/cs-xg-1275-c1-10-52t')],
+      undefined,
+    );
+    expect(rd70WithLegacyEagle.status).toBe('mismatch');
+    expect(rd70WithLegacyEagle.mismatches.some((m) => m.comparison.role === 'chain_profile')).toBe(
+      true,
+    );
+
+    const cn70WithShimano = evaluateBundleCompatibility(
+      [cn70, getPart('openbikespec.org/part/shimano/cs-m9101-12-10-51t')],
+      undefined,
+    );
+    expect(cn70WithShimano.status).toBe('mismatch');
+    expect(cn70WithShimano.mismatches.some((m) => m.comparison.role === 'chain_profile')).toBe(
+      true,
+    );
+
+    // Invalid spindle width: FC-70-A1 DUB MTB Wide rejects road T47-85.5 DUB BB
+    const fc70WithRoadBb = evaluateBundleCompatibility(
+      [fc70, getPart('openbikespec.org/part/sram/bb-dub-t47-a1-85-5')],
+      undefined,
+    );
+    expect(fc70WithRoadBb.status).toBe('mismatch');
+    expect(fc70WithRoadBb.mismatches.some((m) => m.comparison.role === 'crank_spindle')).toBe(true);
+
+    // Known Layer 3 single-family blind spot (review-inbox.md Run 62):
+    // Mechanical Eagle 70 Transmission passes on wireless-only Stumpjumper 15 until shift routing is modeled.
+    const stumpyS4 = getFrame('openbikespec.org/frame/specialized/stumpjumper-15/2025/s4');
+    const stumpyS4Shock = stumpyS4.stockShockId ? getPart(stumpyS4.stockShockId) : undefined;
+    const eagle70OnWirelessOnlyFrame = evaluateBuildCompatibility(eagle70Parts, {
+      frame: stumpyS4,
+      stockShock: stumpyS4Shock,
+    });
+    expect(eagle70OnWirelessOnlyFrame.status).toBe('compatible');
+  });
 });
