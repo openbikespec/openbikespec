@@ -1,0 +1,45 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/enve/gravel-in-route-handlebar-31-8mm-440mm",
+    "name": "ENVE Gravel IN-Route Handlebar (31.8mm, 440mm)",
+    "type": "handlebar",
+    "tags": [
+      "gravel",
+      "bikepacking",
+      "drop-bar",
+      "carbon",
+      "flared"
+    ],
+    "brand": "ENVE",
+    "model": "Gravel IN-Route Handlebar",
+    "sku": "300-1025-006",
+    "specs": "Carbon fiber flared gravel drop bar, 440mm width center-to-center at hoods (560mm drops center-to-center; 120mm / 12cm compound flare), 31.8mm clamp, 80mm reach, 120mm drop, IN-Route internal routing",
+    "weightGrams": 261,
+    "weightSource": "claimed",
+    "handlebar": {
+      "barStyle": "drop-bar",
+      "widthMm": 440,
+      "widthMeasuredAt": "hoods",
+      "reachMm": 80,
+      "dropMm": 120
+    },
+    "interfaces": [
+      {
+        "role": "handlebar_clamp",
+        "spec": "31.8"
+      },
+      {
+        "role": "control_clamp",
+        "spec": "23.8"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://enve.com/products/gravel-handlebar",
+    "asOf": "2026-12-28",
+    "notes": "Also referred to on the ENVE product page as G Series Handlebar / Gravel Bar. Claimed weight 261 g for 44 cm width (440 mm center-to-center at hoods, 560 mm center-to-center at drops; 12 cm compound flare with flare angle in degrees unpublished). Supports IN-Route internal cable/hose routing. Compatible with Clip-On Extensions; not compatible with Aero Clip-On Extensions."
+  }
+}
