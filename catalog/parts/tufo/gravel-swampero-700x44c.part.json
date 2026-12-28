@@ -1,0 +1,45 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/tufo/gravel-swampero-700x44c",
+    "name": "Tufo Gravel Swampero 700x44c",
+    "type": "tire",
+    "tags": [
+      "gravel",
+      "700c",
+      "tubeless",
+      "hookless-compatible"
+    ],
+    "brand": "Tufo",
+    "model": "Gravel Swampero",
+    "specs": "700x44C (ETRTO 44-622), Standard casing, 210/375 TPI, directional arrow-shaped tread, Grip Silica tread compound, Tubeless Ready (TR) compound, Puncture Barrier Standard under-tread ply, Jubena sidewall protection, hookless compatible, 1.7-4 bar (24.7-58 psi), recommended inner rim width 21-27mm (19-32mm possible)",
+    "weightGrams": 450,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "wheel_bsd",
+        "spec": "622"
+      }
+    ],
+    "provenance": {
+      "originCountries": [
+        "CZ"
+      ],
+      "originNote": "All TUFO tyres are produced at the TUFO plant in Otrokovice, Czech Republic per tufo.com/en/about-us/."
+    },
+    "sourceUrl": "https://www.tufo.com/en/gravel/detail/gravel-swampero/",
+    "asOf": "2026-12-28",
+    "notes": "Standard casing (distinct from Gravel Swampero HD). Offered in Black and Black-Beige sidewalls at identical claimed weight; SKU omitted because tufo.com does not publish variant SKUs. Rim inner width bounds per official TUFO Tire and Rim Compatibility Chart (TUFO_tab_A4_TIRE_WIDTHS); compatible with ETRTO hooked and hookless rims within tyre and rim maximum pressure limits (no separate hookless pressure rating published).",
+    "tire": {
+      "bsdMm": 622,
+      "widthMm": 44,
+      "tubelessReady": true,
+      "recommendedRimWidthMm": {
+        "min": 21,
+        "max": 27
+      },
+      "hooklessCompatible": true
+    }
+  }
+}

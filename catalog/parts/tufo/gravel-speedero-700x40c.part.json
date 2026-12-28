@@ -1,0 +1,45 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/tufo/gravel-speedero-700x40c",
+    "name": "Tufo Gravel Speedero 700x40c",
+    "type": "tire",
+    "tags": [
+      "gravel",
+      "700c",
+      "tubeless",
+      "hookless-compatible"
+    ],
+    "brand": "Tufo",
+    "model": "Gravel Speedero",
+    "specs": "700x40C (ETRTO 40-622), Standard casing, 210/375 TPI, Grip Silica tread compound, Tubeless Ready (TR) compound, Puncture Barrier Standard under-tread ply, Jubena sidewall protection, hookless compatible, 2-5 bar (30-70 psi), recommended inner rim width 19-25mm (17-30mm possible)",
+    "weightGrams": 430,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "wheel_bsd",
+        "spec": "622"
+      }
+    ],
+    "provenance": {
+      "originCountries": [
+        "CZ"
+      ],
+      "originNote": "All TUFO tyres are produced at the TUFO plant in Otrokovice, Czech Republic per tufo.com/en/about-us/."
+    },
+    "sourceUrl": "https://www.tufo.com/en/gravel/detail/gravel-speedero/",
+    "asOf": "2026-12-28",
+    "notes": "Standard casing (distinct from Gravel Speedero HD). Offered in Black and Black-Beige sidewalls at identical claimed weight; SKU omitted because tufo.com does not publish variant SKUs. Rim inner width bounds per official TUFO Tire and Rim Compatibility Chart (TUFO_tab_A4_TIRE_WIDTHS); compatible with ETRTO hooked and hookless rims within tyre and rim maximum pressure limits (no separate hookless pressure rating published).",
+    "tire": {
+      "bsdMm": 622,
+      "widthMm": 40,
+      "tubelessReady": true,
+      "recommendedRimWidthMm": {
+        "min": 19,
+        "max": 25
+      },
+      "hooklessCompatible": true
+    }
+  }
+}
