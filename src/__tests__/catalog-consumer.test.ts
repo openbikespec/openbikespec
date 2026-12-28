@@ -6131,4 +6131,117 @@ describe('catalog consumer robustness', () => {
     );
     expect(shisHeadsetUnknown.status).toBe('unknown');
   });
+
+  it('validates Tubus Tara, Logo, and Vega touring racks and documents honest unknown rack-mount status', () => {
+    const tara = getPart('openbikespec.org/part/tubus/tara-26-28');
+    const logoClassic2628 = getPart('openbikespec.org/part/tubus/logo-classic-26-28');
+    const logoClassic29 = getPart('openbikespec.org/part/tubus/logo-classic-29');
+    const logoEvo = getPart('openbikespec.org/part/tubus/logo-evo-26-28');
+    const vegaClassic = getPart('openbikespec.org/part/tubus/vega-classic-26-28');
+    const vegaEvo = getPart('openbikespec.org/part/tubus/vega-evo-26-28');
+
+    const expectedRacks = [
+      { part: tara, model: 'Tara', sku: '200001-001', weightGrams: 599 },
+      { part: logoClassic2628, model: 'Logo Classic', sku: '80001', weightGrams: 830 },
+      { part: logoClassic29, model: 'Logo Classic', sku: '82001', weightGrams: 920 },
+      { part: logoEvo, model: 'Logo Evo', sku: '80100', weightGrams: 866 },
+      { part: vegaClassic, model: 'Vega Classic', sku: '44000', weightGrams: 628 },
+      { part: vegaEvo, model: 'Vega Evo', sku: '44100', weightGrams: 582 },
+    ];
+    for (const { part, model, sku, weightGrams } of expectedRacks) {
+      expect(part.type).toBe('rack');
+      expect(part.brand).toBe('Tubus');
+      expect(part.model).toBe(model);
+      expect(part.sku).toBe(sku);
+      expect(part.weightGrams).toBe(weightGrams);
+      expect(part.weightSource).toBe('claimed');
+      expect(part.interfaces).toBeUndefined();
+    }
+
+    // Rack parts currently omit interfaces (first rack brand in catalog; rack-mount compatibility deferred in review-inbox.md Run 56)
+    // and therefore evaluate as honest unknown on rack-equipped frames/forks without false passes or false mismatches.
+    const topstone56 = getFrame('openbikespec.org/frame/cannondale/topstone-carbon/gen3/56');
+    const topstoneFork = topstone56.stockForkId ? getPart(topstone56.stockForkId) : undefined;
+    expect(topstoneFork?.mounts?.some((m) => m.kind === 'rack' && m.maxLoadKg === 18)).toBe(true);
+
+    const taraOnTopstone = evaluateBuildCompatibility([tara], {
+      frame: topstone56,
+      stockFork: topstoneFork,
+    });
+    expect(taraOnTopstone.status).toBe('unknown');
+    expect(taraOnTopstone.checkedParts).toBe(0);
+    expect(taraOnTopstone.unknownParts).toBe(1);
+    expect(taraOnTopstone.mismatches).toEqual([]);
+    expect(taraOnTopstone.warnings).toEqual([]);
+
+    const haydukeLg = getFrame('openbikespec.org/frame/esker/hayduke-lvs-ti/2026/lg');
+    const forkYeah = getPart('openbikespec.org/part/esker/fork-yeah');
+    expect(haydukeLg.mounts?.some((m) => m.kind === 'rack')).toBe(true);
+    const logo29OnHayduke = evaluateBuildCompatibility([logoClassic29], {
+      frame: haydukeLg,
+      stockFork: forkYeah,
+    });
+    expect(logo29OnHayduke.status).toBe('unknown');
+    expect(logo29OnHayduke.unknownParts).toBe(1);
+    expect(logo29OnHayduke.mismatches).toEqual([]);
+
+    const checkpointM = getFrame('openbikespec.org/frame/trek/checkpoint-sl/gen3/m');
+    const checkpointFork = checkpointM.stockForkId ? getPart(checkpointM.stockForkId) : undefined;
+    for (const rearRack of [logoClassic2628, logoEvo, vegaClassic, vegaEvo]) {
+      const res = evaluateBuildCompatibility([rearRack], {
+        frame: checkpointM,
+        stockFork: checkpointFork,
+      });
+      expect(res.status).toBe('unknown');
+      expect(res.unknownParts).toBe(1);
+      expect(res.mismatches).toEqual([]);
+    }
+
+    // Adding front and rear Tubus racks to a fully compatible bikepacking build preserves zero mismatches
+    // and downgrades overall status from compatible to no_known_conflicts with exactly 2 unknown rack parts.
+    const cutthroat56 = getFrame('openbikespec.org/frame/salsa/cutthroat-c/2026/56');
+    const cutthroatFork = cutthroat56.stockForkId ? getPart(cutthroat56.stockForkId) : undefined;
+    const loadedCutthroatBuild = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/cane-creek/40-is41-is52-40'),
+        getPart('openbikespec.org/part/sram/bb-dub-pf-a1-pf92'),
+        getPart('openbikespec.org/part/sram/fc-gx-d1-32t-170mm'),
+        getPart('openbikespec.org/part/sram/rd-gx-e-b1'),
+        getPart('openbikespec.org/part/sram/cs-xs-1275-a1-10-52t'),
+        getPart('openbikespec.org/part/sram/cn-ttyp-gx-a1'),
+        getPart('openbikespec.org/part/sram/ed-riv-d1'),
+        getPart('openbikespec.org/part/ritchey/wcs-toyon-stem-31-8mm-80mm'),
+        getPart('openbikespec.org/part/ritchey/wcs-beacon-31-8mm-440mm'),
+        getPart('openbikespec.org/part/thomson/elite-27-2-330mm-0mm'),
+        getPart('openbikespec.org/part/industry-nine/1-1-enduro-s-29-boost-6-bolt-xd'),
+        getPart('openbikespec.org/part/sram/rt-cln-a2-160mm-6-bolt'),
+        getPart('openbikespec.org/part/vittoria/mezcal-xc-trail-29x2-35'),
+        tara,
+        logoClassic29,
+      ],
+      { frame: cutthroat56, stockFork: cutthroatFork },
+    );
+    expect(loadedCutthroatBuild.status).toBe('no_known_conflicts');
+    expect(loadedCutthroatBuild.mismatches).toEqual([]);
+    expect(loadedCutthroatBuild.warnings).toEqual([]);
+    expect(loadedCutthroatBuild.checkedParts).toBe(13);
+    expect(loadedCutthroatBuild.unknownParts).toBe(2);
+
+    // Known Layer 3 blind spots tracked in review-inbox.md (Run 56):
+    // 1. Lowrider Tara on a suspension fork evaluates unknown (not mismatch) until rack-mount matching exists.
+    const taraOnSuspensionFork = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/rockshox/fs-pike-ult-c2-29-130mm-44mm'), tara],
+      { frame: haydukeLg },
+    );
+    expect(taraOnSuspensionFork.status).toBe('no_known_conflicts');
+    expect(taraOnSuspensionFork.mismatches).toEqual([]);
+    expect(taraOnSuspensionFork.unknownParts).toBe(1);
+
+    // 2. Rear rack on a rack-less road frame evaluates unknown (not mismatch) until rack-mount matching exists.
+    const tcrM = getFrame('openbikespec.org/frame/giant/tcr-advanced-pro/gen10/m');
+    const logoOnRacklessRoad = evaluateBuildCompatibility([logoClassic2628], { frame: tcrM });
+    expect(logoOnRacklessRoad.status).toBe('unknown');
+    expect(logoOnRacklessRoad.mismatches).toEqual([]);
+    expect(logoOnRacklessRoad.unknownParts).toBe(1);
+  });
 });
