@@ -1,0 +1,80 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/surly/karate-monkey-fork",
+    "name": "Surly Karate Monkey Fork",
+    "type": "fork",
+    "tags": [
+      "atb",
+      "bikepacking",
+      "mtb",
+      "steel",
+      "rigid",
+      "27.5-plus",
+      "29er",
+      "boost",
+      "oem-stock-fork"
+    ],
+    "brand": "Surly",
+    "model": "Karate Monkey Fork",
+    "specs": "4130 Chromoly Natch tubing, double-butted tapered blades, TIG welded, ED coated, 483mm axle-to-crown, 47mm offset, 28.6mm (1-1/8 in) straight steerer, 30mm crown race, 15x110mm Boost thru-axle, 51mm IS disc mount (203mm max rotor), 27.5x3.0 in / 29x2.5 in tire clearance, 2 Three-Pack mounts",
+    "weightGrams": null,
+    "fork": {
+      "offsetMm": 47,
+      "axleToCrownMm": 483,
+      "travelMm": 0
+    },
+    "clearances": [
+      {
+        "bsdMm": 584,
+        "position": "front",
+        "maxTireWidthMm": 76.2
+      },
+      {
+        "bsdMm": 622,
+        "position": "front",
+        "maxTireWidthMm": 63.5
+      }
+    ],
+    "mounts": [
+      {
+        "location": "fork_blade",
+        "kind": "boss",
+        "bolts": 3,
+        "count": 2,
+        "note": "One Three-Pack accessory mount on each fork blade"
+      }
+    ],
+    "interfaces": [
+      {
+        "role": "axle",
+        "position": "front",
+        "spec": "15x110",
+        "note": "Surly 15x110mm thru-axle included (thread pitch unpublished)"
+      },
+      {
+        "role": "steerer",
+        "spec": "28.6_threadless"
+      },
+      {
+        "role": "crown_race",
+        "spec": "30"
+      },
+      {
+        "role": "brake_mount",
+        "position": "front",
+        "spec": "IS",
+        "params": {
+          "maxRotorMm": 203
+        }
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://surlybikes.com/products/karate-monkey-frameset-peach-salmon-sundae",
+    "asOf": "2026-12-28",
+    "notes": "OEM stock rigid 4130 Chromoly fork supplied with current Gnot-Boost Surly Karate Monkey frameset (sizes XS-XL); no standalone fork product page or SKU is published on surlybikes.com. Suspension-corrected 483mm axle-to-crown, 47mm offset, ASTM Condition 3. Max tire widths converted from 27.5 x 3.0 in (76.2 mm) and 29 x 2.5 in (63.5 mm). Front Fender Mounts listed as N/A in Surly Frame Specs; Front Rack not compatible per Surly Rack Fit Guide. Fork weight, steerer length, and axle thread pitch are unpublished."
+  }
+}
