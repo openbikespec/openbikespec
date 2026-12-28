@@ -7587,4 +7587,105 @@ describe('catalog consumer robustness', () => {
     );
     expect(boostOnGravelFrame.mismatches.some((m) => m.comparison.key === 'axle::rear')).toBe(true);
   });
+
+  it('evaluates Tufo Gravel Thundero, Swampero, and Speedero tires across gravel and road builds', () => {
+    const thundero40 = getPart('openbikespec.org/part/tufo/gravel-thundero-700x40c');
+    const thundero44 = getPart('openbikespec.org/part/tufo/gravel-thundero-700x44c');
+    const swampero40 = getPart('openbikespec.org/part/tufo/gravel-swampero-700x40c');
+    const swampero44 = getPart('openbikespec.org/part/tufo/gravel-swampero-700x44c');
+    const speedero40 = getPart('openbikespec.org/part/tufo/gravel-speedero-700x40c');
+
+    for (const [tire, expectedWeight, expectedWidth, expectedRecRim] of [
+      [thundero40, 430, 40, { min: 19, max: 25 }],
+      [thundero44, 450, 44, { min: 21, max: 27 }],
+      [swampero40, 430, 40, { min: 19, max: 25 }],
+      [swampero44, 450, 44, { min: 21, max: 27 }],
+      [speedero40, 430, 40, { min: 19, max: 25 }],
+    ] as const) {
+      expect(tire.weightGrams).toBe(expectedWeight);
+      expect(tire.weightSource).toBe('claimed');
+      expect(tire.sku).toBeUndefined();
+      expect(tire.provenance?.originCountries).toEqual(['CZ']);
+      expect(tire.tire?.bsdMm).toBe(622);
+      expect(tire.tire?.widthMm).toBe(expectedWidth);
+      expect(tire.tire?.tubelessReady).toBe(true);
+      expect(tire.tire?.hooklessCompatible).toBe(true);
+      expect(tire.tire?.maxHooklessPressureBar).toBeUndefined();
+      expect(tire.tire?.recommendedRimWidthMm).toEqual(expectedRecRim);
+    }
+
+    const stigmataM = getFrame('openbikespec.org/frame/santa-cruz/stigmata-cc/v4/m');
+    const stigmataFork = stigmataM.stockForkId ? getPart(stigmataM.stockForkId) : undefined;
+    const zipp303s = getPart('openbikespec.org/part/zipp/303-s-700c-centerlock-xdr');
+    const dtGrc1400 = getPart('openbikespec.org/part/dt-swiss/grc-1400-dicut-30-700c-centerlock-xdr');
+    const dtG1800 = getPart('openbikespec.org/part/dt-swiss/g-1800-spline-20-700c-centerlock-hg-11');
+    const zipp303Xplr = getPart('openbikespec.org/part/zipp/303-xplr-s-700c-centerlock-xdr');
+    const reserve4249 = getPart('openbikespec.org/part/reserve/42-49-ta-700c-dt350-centerlock-xdr');
+    const dtGr1600650b = getPart(
+      'openbikespec.org/part/dt-swiss/gr-1600-spline-25-650b-centerlock-xdr',
+    );
+
+    // Valid gravel builds: all 5 Tufo tires pass cleanly on 23mm hookless Zipp 303 S & 24mm DT GRC 1400
+    for (const wheelset of [zipp303s, dtGrc1400]) {
+      for (const tire of [thundero40, thundero44, swampero40, swampero44, speedero40]) {
+        const build = evaluateBuildCompatibility([wheelset, tire], {
+          frame: stigmataM,
+          stockFork: stigmataFork,
+        });
+        expect(build.status).toBe('compatible');
+        expect(build.mismatches).toEqual([]);
+        expect(build.warnings).toEqual([]);
+        expect(build.unknownParts).toBe(0);
+      }
+    }
+
+    // Valid gravel build: 44c tires (21-27mm rec) pass cleanly on 26mm DT Swiss G 1800 SPLINE 20
+    for (const tire of [thundero44, swampero44]) {
+      const build = evaluateBuildCompatibility([dtG1800, tire], {
+        frame: stigmataM,
+        stockFork: stigmataFork,
+      });
+      expect(build.status).toBe('compatible');
+      expect(build.mismatches).toEqual([]);
+      expect(build.warnings).toEqual([]);
+      expect(build.unknownParts).toBe(0);
+    }
+
+    // Advisory warning: 40c tires (19-25mm rec, 17-30mm possible) on 26mm DT G 1800 & 32mm Zipp 303 XPLR S
+    // Note: 32mm also exceeds Tufo's 30mm possible ceiling for 40c; Layer 3 emits a recommendation warning only.
+    for (const wideWheelset of [dtG1800, zipp303Xplr]) {
+      const wideResult = evaluateBundleCompatibility([wideWheelset, thundero40], undefined);
+      expect(wideResult.status).toBe('compatible');
+      expect(wideResult.mismatches).toEqual([]);
+      expect(wideResult.warnings.map((w) => w.code)).toContain('TIRE_RIM_WIDTH_RECOMMENDATION');
+    }
+
+    // Invalid: 44c tires exceed Reserve 42|49 TA 40mm max tire width
+    for (const tire44 of [thundero44, swampero44]) {
+      const tooWideForRim = evaluateBundleCompatibility([reserve4249, tire44], undefined);
+      expect(tooWideForRim.status).toBe('mismatch');
+      expect(tooWideForRim.mismatches.some((m) => m.comparison.key === 'wheel_bsd::tire_width')).toBe(
+        true,
+      );
+    }
+
+    // Invalid: 700c (622 BSD) Tufo tire rejected on 650b (584 BSD) DT Swiss GR 1600 wheelset
+    const wrongBsd = evaluateBundleCompatibility([dtGr1600650b, speedero40], undefined);
+    expect(wrongBsd.status).toBe('mismatch');
+    expect(wrongBsd.mismatches.some((m) => m.comparison.role === 'wheel_bsd')).toBe(true);
+
+    // Invalid: 40c and 44c gravel tires exceed Trek Domane SL Gen 4 38mm road clearance
+    const domane54 = getFrame('openbikespec.org/frame/trek/domane-sl/gen4/54');
+    const domaneFork = domane54.stockForkId ? getPart(domane54.stockForkId) : undefined;
+    for (const tire of [speedero40, thundero44]) {
+      const clearanceFail = evaluateBuildCompatibility([zipp303s, tire], {
+        frame: domane54,
+        stockFork: domaneFork,
+      });
+      expect(clearanceFail.status).toBe('mismatch');
+      expect(
+        clearanceFail.mismatches.some((m) => m.comparison.role === 'tire_clearance'),
+      ).toBe(true);
+    }
+  });
 });
