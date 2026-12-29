@@ -10454,4 +10454,155 @@ describe('catalog consumer robustness', () => {
     expect(cableLeverWithHydraulicPost.status).toBe('no_known_conflicts');
     expect(cableLeverWithHydraulicPost.mismatches).toEqual([]);
   });
+
+  it('validates TRP RS01E 6-bolt and RC04E Center Lock 2.3mm disc rotors', () => {
+    const rs01e180 = getPart('openbikespec.org/part/trp/rs01e-180mm-6-bolt');
+    const rs01e203 = getPart('openbikespec.org/part/trp/rs01e-203mm-6-bolt');
+    const rc04e180 = getPart('openbikespec.org/part/trp/rc04e-180mm-centerlock');
+    const rc04e203 = getPart('openbikespec.org/part/trp/rc04e-203mm-centerlock');
+
+    expect(rs01e180.type).toBe('rotor');
+    expect(rs01e180.model).toBe('RS01E');
+    expect(rs01e180.sku).toBe('ABRT000163');
+    expect(rs01e180.weightGrams).toBe(187);
+    expect(rs01e180.weightSource).toBe('claimed');
+    expect(rs01e180.rotor).toEqual({ diameterMm: 180, thicknessMm: 2.3 });
+    expect(rs01e180.provenance?.originCountries).toEqual([]);
+
+    expect(rs01e203.type).toBe('rotor');
+    expect(rs01e203.model).toBe('RS01E');
+    expect(rs01e203.sku).toBe('ABRT000161');
+    expect(rs01e203.weightGrams).toBe(238);
+    expect(rs01e203.weightSource).toBe('claimed');
+    expect(rs01e203.rotor).toEqual({ diameterMm: 203, thicknessMm: 2.3 });
+    expect(rs01e203.provenance?.originCountries).toEqual([]);
+
+    expect(rc04e180.type).toBe('rotor');
+    expect(rc04e180.model).toBe('RC04E');
+    expect(rc04e180.sku).toBe('ABRT000199');
+    expect(rc04e180.weightGrams).toBeNull();
+    expect(rc04e180.weightSource).toBeUndefined();
+    expect(rc04e180.rotor).toEqual({ diameterMm: 180, thicknessMm: 2.3 });
+    expect(rc04e180.provenance?.originCountries).toEqual([]);
+
+    expect(rc04e203.type).toBe('rotor');
+    expect(rc04e203.model).toBe('RC04E');
+    expect(rc04e203.sku).toBe('ABRT000198');
+    expect(rc04e203.weightGrams).toBeNull();
+    expect(rc04e203.weightSource).toBeUndefined();
+    expect(rc04e203.rotor).toEqual({ diameterMm: 203, thicknessMm: 2.3 });
+    expect(rc04e203.provenance?.originCountries).toEqual([]);
+
+    const yetiLg = getFrame('openbikespec.org/frame/yeti/sb140-29/2026/lg');
+    const yetiShock = yetiLg.stockShockId ? getPart(yetiLg.stockShockId) : undefined;
+    const spurLgLow = getFrame('openbikespec.org/frame/transition/spur/v2/lg-low');
+    const spurShock = spurLgLow.stockShockId ? getPart(spurLgLow.stockShockId) : undefined;
+    const lyrik160 = getPart('openbikespec.org/part/rockshox/fs-lyrk-ult-d2-29-160mm-44mm');
+    const pike130 = getPart('openbikespec.org/part/rockshox/fs-pike-ult-c2-29-130mm-44mm');
+    const loamBar = getPart('openbikespec.org/part/pnw/loam-carbon-handlebar-35mm-38mm');
+    const reserve30Hd6Bolt = getPart(
+      'openbikespec.org/part/reserve/30-hd-carbon-29-boost-dt350-6-bolt-xd',
+    );
+    const ex1700Cl = getPart('openbikespec.org/part/dt-swiss/ex-1700-classic-30-29-boost-centerlock-xd');
+    const hopeV4 = getPart('openbikespec.org/part/hope/tech-4-v4');
+
+    // Valid 6-bolt gravity build: Hope Tech 4 V4 (3.3mm max) + TRP RS01E 203mm (2.3mm) on Yeti SB140
+    const yeti6BoltBuild = evaluateBuildCompatibility(
+      [
+        lyrik160,
+        getPart('openbikespec.org/part/cane-creek/40-is41-is52-40'),
+        loamBar,
+        reserve30Hd6Bolt,
+        hopeV4,
+        rs01e203,
+      ],
+      { frame: yetiLg, stockShock: yetiShock },
+    );
+    expect(yeti6BoltBuild.status).toBe('compatible');
+    expect(yeti6BoltBuild.mismatches).toEqual([]);
+    expect(yeti6BoltBuild.warnings).toEqual([]);
+    expect(yeti6BoltBuild.unknownParts).toBe(0);
+
+    // Valid Center Lock build: Hope Tech 4 V4 (3.3mm max) + TRP RC04E 180mm (2.3mm) on Transition Spur V2
+    const spurCenterlockBuild = evaluateBuildCompatibility(
+      [
+        pike130,
+        getPart('openbikespec.org/part/cane-creek/40-is42-is52-40'),
+        loamBar,
+        ex1700Cl,
+        hopeV4,
+        rc04e180,
+      ],
+      { frame: spurLgLow, stockShock: spurShock },
+    );
+    expect(spurCenterlockBuild.status).toBe('compatible');
+    expect(spurCenterlockBuild.mismatches).toEqual([]);
+    expect(spurCenterlockBuild.warnings).toEqual([]);
+    expect(spurCenterlockBuild.unknownParts).toBe(0);
+
+    // Invalid thickness (hard mismatch): SRAM Maven Silver (2.0mm max) rejects 2.3mm TRP rotors
+    const mavenSilver = getPart('openbikespec.org/part/sram/db-mvn-slv-a1');
+    for (const rotor of [rs01e180, rs01e203, rc04e180, rc04e203]) {
+      const res = evaluateBundleCompatibility([mavenSilver, rotor], undefined);
+      expect(res.status).toBe('mismatch');
+      expect(res.mismatches.some((m) => m.comparison.key === 'brake_rotor::thickness')).toBe(true);
+    }
+
+    // Advisory rotor-thickness warnings (diff >= 0.15mm, no hard mismatch):
+    // 2.3mm TRP rotors paired with 1.8mm Shimano/TRP Spyre/Spyke and 1.95mm Hayes Dominion A4
+    for (const [brakeId, rotor] of [
+      ['openbikespec.org/part/shimano/br-m8120', rs01e180],
+      ['openbikespec.org/part/shimano/br-m8120', rc04e203],
+      ['openbikespec.org/part/trp/spyre-post-mount', rs01e180],
+      ['openbikespec.org/part/trp/spyre-flat-mount', rc04e180],
+      ['openbikespec.org/part/trp/spyke-post-mount', rs01e203],
+      ['openbikespec.org/part/hayes/dominion-a4', rs01e203],
+      ['openbikespec.org/part/hayes/dominion-a4', rc04e180],
+    ] as const) {
+      const res = evaluateBundleCompatibility([getPart(brakeId), rotor], undefined);
+      expect(res.status).toBe('compatible');
+      expect(res.mismatches).toEqual([]);
+      expect(res.warnings.map((w) => w.code)).toEqual(['ROTOR_THICKNESS_RECOMMENDATION']);
+    }
+
+    // Hub rotor_mount checks: 6-bolt RS01E passes 6-bolt & rejects Center Lock; Center Lock RC04E vice versa
+    for (const rotor of [rs01e180, rs01e203]) {
+      const matching = evaluateBundleCompatibility([reserve30Hd6Bolt, rotor], undefined);
+      expect(matching.status).toBe('compatible');
+      expect(matching.mismatches).toEqual([]);
+
+      const mismatched = evaluateBundleCompatibility([ex1700Cl, rotor], undefined);
+      expect(mismatched.status).toBe('mismatch');
+      expect(mismatched.mismatches.some((m) => m.comparison.role === 'rotor_mount')).toBe(true);
+    }
+
+    for (const rotor of [rc04e180, rc04e203]) {
+      const matching = evaluateBundleCompatibility([ex1700Cl, rotor], undefined);
+      expect(matching.status).toBe('compatible');
+      expect(matching.mismatches).toEqual([]);
+
+      const mismatched = evaluateBundleCompatibility([reserve30Hd6Bolt, rotor], undefined);
+      expect(mismatched.status).toBe('mismatch');
+      expect(mismatched.mismatches.some((m) => m.comparison.role === 'rotor_mount')).toBe(true);
+    }
+
+    // Invalid diameter: 203mm RS01E and RC04E exceed 200mm max rotor limits on Transition Spur V2 + SID SL
+    const sidSl110 = getPart('openbikespec.org/part/rockshox/fs-sids-ult3-d1-29-110mm-44mm');
+    for (const rotor of [rs01e203, rc04e203]) {
+      const res = evaluateBuildCompatibility([sidSl110, rotor], {
+        frame: spurLgLow,
+        stockShock: spurShock,
+      });
+      expect(res.status).toBe('mismatch');
+      expect(res.mismatches.some((m) => m.comparison.key === 'brake_mount::rotor_limit')).toBe(
+        true,
+      );
+    }
+
+    // Documented Layer 3 blind spot (Runs 12 & 91): standalone passing brake+rotor thickness returns 'unknown'
+    const standalonePassing = evaluateBundleCompatibility([hopeV4, rs01e203], undefined);
+    expect(standalonePassing.status).toBe('unknown');
+    expect(standalonePassing.checkedParts).toBe(0);
+    expect(standalonePassing.mismatches).toEqual([]);
+  });
 });
