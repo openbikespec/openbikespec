@@ -10252,4 +10252,206 @@ describe('catalog consumer robustness', () => {
     expect(unverifiedHeadsetOnSutra.status).toBe('compatible');
     expect(unverifiedHeadsetOnSutra.warnings).toEqual([]);
   });
+
+  it('validates PNW Coast Suspension Dropper (Internal/External), Coast Handlebar Gen 2, and Drop Bar Lever Kit', () => {
+    const coastInternal = getPart(
+      'openbikespec.org/part/pnw/coast-suspension-dropper-27-2-100mm-internal',
+    );
+    const coastExternal = getPart(
+      'openbikespec.org/part/pnw/coast-suspension-dropper-27-2-100mm-external',
+    );
+    const coastBar = getPart('openbikespec.org/part/pnw/coast-handlebar-gen2-31-8mm-480mm');
+    const dropBarLever = getPart('openbikespec.org/part/pnw/drop-bar-lever-kit-24mm');
+
+    expect(coastInternal.sku).toBe('CSDP272100IS');
+    expect(coastInternal.weightGrams).toBe(596);
+    expect(coastInternal.weightSource).toBe('claimed');
+    expect(coastInternal.maxSystemWeightKg).toBeUndefined();
+    expect(coastInternal.provenance?.originCountries).toEqual([]);
+    expect(coastInternal.seatpost).toEqual({
+      travelMm: 100,
+      lengthMm: 385,
+      minInsertionMm: 145,
+      fullInsertionMm: 215,
+      stackHeightMm: 170,
+      dropperRouting: 'internal',
+    });
+
+    expect(coastExternal.sku).toBe('CSDP272100ES');
+    expect(coastExternal.weightGrams).toBe(622);
+    expect(coastExternal.weightSource).toBe('claimed');
+    expect(coastExternal.maxSystemWeightKg).toBeUndefined();
+    expect(coastExternal.provenance?.originCountries).toEqual([]);
+    expect(coastExternal.seatpost).toEqual({
+      travelMm: 100,
+      lengthMm: 380,
+      minInsertionMm: 122,
+      fullInsertionMm: 200,
+      stackHeightMm: 180,
+      dropperRouting: 'external',
+    });
+
+    expect(coastBar.sku).toBe('CHB480318G2');
+    expect(coastBar.weightGrams).toBe(324);
+    expect(coastBar.weightSource).toBe('claimed');
+    expect(coastBar.provenance?.originCountries).toEqual([]);
+    expect(coastBar.handlebar).toEqual({
+      barStyle: 'drop-bar',
+      widthMm: 480,
+      widthMeasuredAt: 'hoods',
+      reachMm: 65,
+      dropMm: 105,
+      flareDeg: 20,
+    });
+
+    expect(dropBarLever.sku).toBe('RAINIERCXLEVER');
+    expect(dropBarLever.weightGrams).toBeNull();
+    expect(dropBarLever.weightSource).toBeUndefined();
+    expect(dropBarLever.provenance?.originCountries).toEqual([]);
+
+    const toyonStem = getPart('openbikespec.org/part/ritchey/wcs-toyon-stem-31-8mm-80mm');
+
+    // Valid gravel build on Specialized Diverge 4 Carbon 56cm (27.2mm internal, 240mm max insertion):
+    // Coast Internal (145mm min / 215mm full) slams cleanly with zero seatpost warnings.
+    const diverge56 = getFrame('openbikespec.org/frame/specialized/diverge-carbon/gen4/56');
+    const divergeCoastBuild = evaluateBuildCompatibility(
+      [
+        coastInternal,
+        coastBar,
+        dropBarLever,
+        toyonStem,
+        getPart('openbikespec.org/part/shimano/st-rx820-r'),
+        getPart('openbikespec.org/part/shimano/bl-rx820-l'),
+      ],
+      { frame: diverge56 },
+    );
+    expect(divergeCoastBuild.status).toBe('compatible');
+    expect(divergeCoastBuild.mismatches).toEqual([]);
+    expect(divergeCoastBuild.warnings.map((w) => w.code)).toEqual(['UNCHECKED_FRONT_WITHOUT_FORK']);
+
+    // Valid with SEATPOST_FULL_INSERTION warning on Cannondale Topstone Carbon Gen 3 56cm (170mm max insertion):
+    // Coast Internal (145mm min <= 170mm, 215mm full > 170mm) installs but cannot slam completely.
+    const topstone56 = getFrame('openbikespec.org/frame/cannondale/topstone-carbon/gen3/56');
+    const topstoneFork = topstone56.stockForkId ? getPart(topstone56.stockForkId) : undefined;
+    const topstone56Coast = evaluateBuildCompatibility(
+      [
+        coastInternal,
+        coastBar,
+        dropBarLever,
+        toyonStem,
+        getPart('openbikespec.org/part/shimano/st-rx820-r'),
+      ],
+      { frame: topstone56, stockFork: topstoneFork },
+    );
+    expect(topstone56Coast.status).toBe('compatible');
+    expect(topstone56Coast.mismatches).toEqual([]);
+    expect(topstone56Coast.warnings.map((w) => w.code)).toEqual(['SEATPOST_FULL_INSERTION']);
+    expect(topstone56Coast.unknownParts).toBe(0);
+
+    // Invalid insertion on Cannondale Topstone Carbon Gen 3 47cm (135mm max insertion):
+    // Coast Internal min insertion (145mm) exceeds frame max insertion (135mm).
+    const topstone47 = getFrame('openbikespec.org/frame/cannondale/topstone-carbon/gen3/47');
+    const topstone47Coast = evaluateBuildCompatibility([coastInternal], {
+      frame: topstone47,
+      stockFork: topstoneFork,
+    });
+    expect(topstone47Coast.status).toBe('mismatch');
+    expect(
+      topstone47Coast.mismatches.some((m) => m.comparison.key === 'seatpost::insertion'),
+    ).toBe(true);
+
+    // Valid external-dropper steel touring build on Surly Midnight Special 54cm (27.2mm, no internal-only lock)
+    const midnightSpecial54 = getFrame('openbikespec.org/frame/surly/midnight-special/gen1/54');
+    const midnightSpecialFork = midnightSpecial54.stockForkId
+      ? getPart(midnightSpecial54.stockForkId)
+      : undefined;
+    const surlyExternalBuild = evaluateBuildCompatibility(
+      [
+        coastExternal,
+        coastBar,
+        dropBarLever,
+        toyonStem,
+        getPart('openbikespec.org/part/microshift/sb-g7000-b'),
+      ],
+      { frame: midnightSpecial54, stockFork: midnightSpecialFork },
+    );
+    expect(surlyExternalBuild.status).toBe('compatible');
+    expect(surlyExternalBuild.mismatches).toEqual([]);
+    expect(surlyExternalBuild.warnings).toEqual([]);
+    expect(surlyExternalBuild.unknownParts).toBe(0);
+
+    // Valid cross-brand drop-bar lever pairing on sibling 23.8mm flared drop bars
+    for (const barId of [
+      'openbikespec.org/part/ritchey/wcs-venturemax-31-8mm-440mm',
+      'openbikespec.org/part/enve/gravel-in-route-handlebar-31-8mm-440mm',
+    ]) {
+      const pairing = evaluateBundleCompatibility([getPart(barId), dropBarLever], undefined);
+      expect(pairing.status).toBe('compatible');
+      expect(pairing.mismatches).toEqual([]);
+      expect(pairing.warnings).toEqual([]);
+    }
+
+    // Invalid: 35mm stem rejected on 31.8mm Coast Handlebar Gen 2
+    const stem35OnCoastBar = evaluateBundleCompatibility(
+      [getPart('openbikespec.org/part/pnw/loam-stem-35mm-50mm'), coastBar],
+      undefined,
+    );
+    expect(stem35OnCoastBar.status).toBe('mismatch');
+    expect(stem35OnCoastBar.mismatches.some((m) => m.comparison.role === 'handlebar_clamp')).toBe(
+      true,
+    );
+
+    // Invalid: 22.2mm MTB dropper levers rejected on 23.8mm Coast Handlebar Gen 2,
+    // and 23.8mm Drop Bar Lever Kit rejected on 22.2mm flat bar
+    const mtbLeverOnCoastBar = evaluateBundleCompatibility(
+      [coastBar, getPart('openbikespec.org/part/pnw/loam-lever-gen2')],
+      undefined,
+    );
+    expect(mtbLeverOnCoastBar.status).toBe('mismatch');
+    expect(
+      mtbLeverOnCoastBar.mismatches.some((m) => m.comparison.role === 'control_clamp'),
+    ).toBe(true);
+
+    const dropLeverOnFlatBar = evaluateBundleCompatibility(
+      [getPart('openbikespec.org/part/pnw/range-handlebar-gen4-35mm-38mm'), dropBarLever],
+      undefined,
+    );
+    expect(dropLeverOnFlatBar.status).toBe('mismatch');
+    expect(
+      dropLeverOnFlatBar.mismatches.some((m) => m.comparison.role === 'control_clamp'),
+    ).toBe(true);
+
+    // Invalid: 27.2mm Coast droppers rejected on 31.6mm Kona Sutra LTD frame
+    const sutra54 = getFrame('openbikespec.org/frame/kona/sutra-ltd/2026/54');
+    for (const post of [coastInternal, coastExternal]) {
+      const wrongDiameter = evaluateBuildCompatibility([post], { frame: sutra54 });
+      expect(wrongDiameter.status).toBe('mismatch');
+      expect(wrongDiameter.mismatches.some((m) => m.comparison.role === 'seatpost')).toBe(true);
+    }
+
+    // Known Layer 3 blind spots documented in review-inbox.md:
+    // 1. External-routed dropper currently emits a hard seatpost::routing mismatch on internal-routed
+    //    frames (queued to downgrade to a Layer 3 warning in a dedicated engine PR).
+    const externalOnInternalFrame = evaluateBuildCompatibility([coastExternal], {
+      frame: topstone56,
+      stockFork: topstoneFork,
+    });
+    expect(externalOnInternalFrame.status).toBe('mismatch');
+    expect(
+      externalOnInternalFrame.mismatches.some((m) => m.comparison.key === 'seatpost::routing'),
+    ).toBe(true);
+
+    // 2. No dropper_lever <-> seatpost actuation rule exists yet, so pairing mechanical cable
+    //    Drop Bar Lever Kit with hydraulic RockShox Reverb Stealth C1 does not flag a mismatch.
+    const cableLeverWithHydraulicPost = evaluateBundleCompatibility(
+      [
+        coastBar,
+        dropBarLever,
+        getPart('openbikespec.org/part/rockshox/sp-rvb-s-c1-31-6-150mm'),
+      ],
+      undefined,
+    );
+    expect(cableLeverWithHydraulicPost.status).toBe('no_known_conflicts');
+    expect(cableLeverWithHydraulicPost.mismatches).toEqual([]);
+  });
 });
