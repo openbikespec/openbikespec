@@ -12904,4 +12904,193 @@ describe('catalog consumer robustness', () => {
     expect(mechShiftBlindSpot.status).toBe('compatible');
     expect(mechShiftBlindSpot.mismatches).toEqual([]);
   });
+
+  it('validates Cane Creek Invert Gravel CS/SL forks, eeSilk+ seatpost, and eeSilk Stem CS', () => {
+    const invertCs40 = getPart('openbikespec.org/part/cane-creek/invert-cs-40mm');
+    const invertSl30 = getPart('openbikespec.org/part/cane-creek/invert-sl-30mm');
+    const eeSilkPlus = getPart('openbikespec.org/part/cane-creek/eesilk-plus-alloy-27-2mm');
+    const eeSilkStem = getPart('openbikespec.org/part/cane-creek/eesilk-stem-cs-90mm');
+
+    // Verify metadata, honest weight omission on non-variant-specific Invert & eeSilk Stem, and Fletcher US origin
+    expect(invertCs40.sku).toBe('BBG0005');
+    expect(invertCs40.fork).toEqual({ offsetMm: 45, axleToCrownMm: 435, travelMm: 40 });
+    expect(invertCs40.weightGrams).toBeNull();
+    expect(invertCs40.weightSource).toBeUndefined();
+    expect(invertCs40.provenance?.originCountries).toEqual(['US']);
+
+    expect(invertSl30.sku).toBe('BBG0004');
+    expect(invertSl30.fork).toEqual({ offsetMm: 45, axleToCrownMm: 425, travelMm: 30 });
+    expect(invertSl30.weightGrams).toBeNull();
+    expect(invertSl30.weightSource).toBeUndefined();
+    expect(invertSl30.provenance?.originCountries).toEqual(['US']);
+
+    expect(eeSilkPlus.sku).toBe('SP8A272');
+    expect(eeSilkPlus.weightGrams).toBe(373);
+    expect(eeSilkPlus.weightSource).toBe('claimed');
+    expect(eeSilkPlus.seatpost).toEqual({ lengthMm: 387, setbackMm: 12 });
+    expect(eeSilkPlus.seatpost?.travelMm).toBeUndefined();
+    expect(eeSilkPlus.provenance?.originCountries).toEqual([]);
+
+    expect(eeSilkStem.sku).toBe('BAJ0070');
+    expect(eeSilkStem.weightGrams).toBeNull();
+    expect(eeSilkStem.weightSource).toBeUndefined();
+    expect(eeSilkStem.stem).toEqual({
+      lengthMm: 90,
+      angleDeg: -6,
+      reversible: false,
+      stackHeightMm: 49,
+    });
+    expect(eeSilkStem.provenance?.originCountries).toEqual([]);
+
+    const topstone54 = getFrame('openbikespec.org/frame/cannondale/topstone-carbon/gen3/54');
+    const stigmataM = getFrame('openbikespec.org/frame/santa-cruz/stigmata-cc/v4/m');
+    const crux54 = getFrame('openbikespec.org/frame/specialized/s-works-crux/2026/54');
+    const waheelaM = getFrame('openbikespec.org/frame/otso/waheela-c/gen1/m');
+    const sutra54 = getFrame('openbikespec.org/frame/kona/sutra-ltd/2026/54');
+    const gravelWheelset = getPart(
+      'openbikespec.org/part/dt-swiss/g-1800-spline-20-700c-centerlock-xdr',
+    );
+    const gravelBar = getPart(
+      'openbikespec.org/part/enve/gravel-in-route-handlebar-31-8mm-440mm',
+    );
+    const tire50 = getPart('openbikespec.org/part/teravail/rutland-gen-2-700x50c-durable');
+    const tire45 = getPart('openbikespec.org/part/teravail/rutland-gen-2-700x45c-durable');
+    const tire55 = getPart('openbikespec.org/part/teravail/cannonball-gen-2-700x55c-durable');
+
+    // Valid: Full Cane Creek Invert CS 40mm + eeSilk+ + eeSilk Stem CS build on Topstone Carbon Gen 3
+    // with 12x100/12x142 wheelset, flat-mount 180mm rotor, 700x50mm tire, and 31.8mm flared drop bar.
+    const topstoneInvertBuild = evaluateBuildCompatibility(
+      [
+        invertCs40,
+        eeSilkPlus,
+        eeSilkStem,
+        gravelBar,
+        gravelWheelset,
+        ...getBundleParts('openbikespec.org/bundle/sram/force-xplr-axs-1x13-10-46t', {
+          includeOptional: true,
+        }),
+        getPart('openbikespec.org/part/sram/rt-cln-a2-180mm-centerlock'),
+        tire50,
+      ],
+      { frame: topstone54 },
+    );
+    expect(topstoneInvertBuild.status).toBe('compatible');
+    expect(topstoneInvertBuild.mismatches).toEqual([]);
+    expect(topstoneInvertBuild.unknownParts).toBe(0);
+
+    // Valid: Invert CS 40mm + 36-deg Chris King DropSet 3 + eeSilk cockpit on Stigmata CC v4 (IS41/IS52)
+    const stigmataInvertBuild = evaluateBuildCompatibility(
+      [
+        invertCs40,
+        getPart('openbikespec.org/part/chris-king/dropset-3'),
+        eeSilkPlus,
+        eeSilkStem,
+        gravelBar,
+        gravelWheelset,
+        getPart('openbikespec.org/part/trp/spyre-flat-mount'),
+        getPart('openbikespec.org/part/shimano/rt-cl800-160mm'),
+        tire50,
+      ],
+      { frame: stigmataM },
+    );
+    expect(stigmataInvertBuild.status).toBe('compatible');
+    expect(stigmataInvertBuild.mismatches).toEqual([]);
+    expect(stigmataInvertBuild.unknownParts).toBe(0);
+
+    // Valid: Invert SL 30mm + eeSilk+ + eeSilk Stem CS on Specialized S-Works Crux (700x45mm tire)
+    const cruxInvertSlBuild = evaluateBuildCompatibility(
+      [
+        invertSl30,
+        eeSilkPlus,
+        eeSilkStem,
+        gravelBar,
+        gravelWheelset,
+        getPart('openbikespec.org/part/sram/rt-cln-a2-160mm-centerlock'),
+        tire45,
+      ],
+      { frame: crux54 },
+    );
+    expect(cruxInvertSlBuild.status).toBe('compatible');
+    expect(cruxInvertSlBuild.mismatches).toEqual([]);
+    expect(cruxInvertSlBuild.unknownParts).toBe(0);
+
+    // Invalid: Invert 700x50mm front clearance rejects 700x55mm tire (even on 52-53mm frames)
+    for (const fork of [invertCs40, invertSl30]) {
+      const tireMismatch = evaluateBuildCompatibility([fork, gravelWheelset, tire55], {
+        frame: waheelaM,
+      });
+      expect(tireMismatch.status).toBe('mismatch');
+      expect(tireMismatch.mismatches.some((m) => m.comparison.key === 'tire_clearance')).toBe(true);
+    }
+
+    // Invalid: Invert 12x100 front axle rejects 15x110 Boost wheelset
+    const boostAxleMismatch = evaluateBuildCompatibility(
+      [
+        invertCs40,
+        getPart('openbikespec.org/part/dt-swiss/ex-1700-classic-30-29-boost-centerlock-xd'),
+      ],
+      { frame: topstone54 },
+    );
+    expect(boostAxleMismatch.status).toBe('mismatch');
+    expect(boostAxleMismatch.mismatches.some((m) => m.comparison.key === 'axle::front')).toBe(true);
+
+    // Invalid: Invert flat_mount 160-180mm rejects post-mount brake caliper and 203mm rotor
+    const postMountMismatch = evaluateBuildCompatibility(
+      [invertCs40, getPart('openbikespec.org/part/sram/db-mvn-slv-a1')],
+      { frame: topstone54 },
+    );
+    expect(postMountMismatch.status).toBe('mismatch');
+    expect(postMountMismatch.mismatches.some((m) => m.comparison.role === 'brake_mount')).toBe(
+      true,
+    );
+
+    const rotorMismatch = evaluateBuildCompatibility(
+      [invertSl30, getPart('openbikespec.org/part/shimano/rt-cl800-203mm')],
+      { frame: topstone54 },
+    );
+    expect(rotorMismatch.status).toBe('mismatch');
+    expect(
+      rotorMismatch.mismatches.some((m) => m.comparison.key === 'brake_mount::rotor_limit'),
+    ).toBe(true);
+
+    // Invalid: Tapered SHIS 40 Invert crown race rejected by straight 1-1/8" EC34/30 head tube
+    const straightHeadTubeMismatch = evaluateBuildCompatibility([invertCs40], {
+      frame: getFrame('openbikespec.org/frame/surly/bridge-club/gen1/m'),
+    });
+    expect(straightHeadTubeMismatch.status).toBe('mismatch');
+    expect(
+      straightHeadTubeMismatch.mismatches.some((m) => m.comparison.role === 'crown_race'),
+    ).toBe(true);
+
+    // Invalid: eeSilk+ Alloy 27.2mm seatpost rejected by 31.6mm (Sutra LTD) and 30.9mm (Waheela C) frames
+    for (const badFrame of [sutra54, waheelaM]) {
+      const seatpostMismatch = evaluateBuildCompatibility([eeSilkPlus], { frame: badFrame });
+      expect(seatpostMismatch.status).toBe('mismatch');
+      expect(seatpostMismatch.mismatches.some((m) => m.comparison.role === 'seatpost')).toBe(true);
+    }
+
+    // Invalid: eeSilk Stem CS 31.8mm bar clamp rejects 35.0mm MTB handlebar
+    const barClampMismatch = evaluateBuildCompatibility(
+      [
+        invertCs40,
+        eeSilkStem,
+        getPart('openbikespec.org/part/race-face/era-handlebar-35mm-20mm-800mm'),
+      ],
+      { frame: topstone54 },
+    );
+    expect(barClampMismatch.status).toBe('mismatch');
+    expect(barClampMismatch.mismatches.some((m) => m.comparison.role === 'handlebar_clamp')).toBe(
+      true,
+    );
+
+    // Queued Layer 3 blind spot (Pass B Keep in review-inbox.md):
+    // Invert's integrated 36-deg SHIS 40 crown race currently passes with Chris King DropSet 2 (45-deg
+    // lower bearing) on IS42/IS52 frames pending crown_race.params.angleDeg enforcement.
+    const crownRaceAngleBlindSpot = evaluateBuildCompatibility(
+      [invertCs40, getPart('openbikespec.org/part/chris-king/dropset-2')],
+      { frame: getFrame('openbikespec.org/frame/revel/rascal/v2/m') },
+    );
+    expect(crownRaceAngleBlindSpot.status).toBe('compatible');
+    expect(crownRaceAngleBlindSpot.mismatches).toEqual([]);
+  });
 });
