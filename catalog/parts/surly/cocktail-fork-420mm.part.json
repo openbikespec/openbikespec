@@ -1,0 +1,106 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/surly/cocktail-fork-420mm",
+    "name": "Surly Cocktail Fork (420mm)",
+    "type": "fork",
+    "tags": [
+      "atb",
+      "bikepacking",
+      "touring",
+      "steel",
+      "rigid",
+      "26-plus",
+      "27.5-plus",
+      "700c",
+      "qr",
+      "oem-stock-fork"
+    ],
+    "brand": "Surly",
+    "model": "Cocktail Fork",
+    "sku": "FK1181",
+    "specs": "4130 Chromoly Natch tubing, double-butted tapered blades, TIG welded, ED coated, 420mm axle-to-crown, 45mm offset, 340mm straight 28.6mm (1-1/8 in) threadless steerer, 30mm crown race, QR 10x100mm dropout, 51mm IS disc mount (203mm max rotor), 26x3.0 in / 27.5x2.8 in / 700x47mm tire clearance, 2 Four-Pack blade mounts, upper/mid-blade/lower rack mounts, crown light/fender mount, dynamo cable port",
+    "weightGrams": null,
+    "fork": {
+      "offsetMm": 45,
+      "axleToCrownMm": 420,
+      "travelMm": 0
+    },
+    "clearances": [
+      {
+        "bsdMm": 559,
+        "position": "front",
+        "maxTireWidthMm": 76.2,
+        "withFendersMm": 71.1
+      },
+      {
+        "bsdMm": 584,
+        "position": "front",
+        "maxTireWidthMm": 71.1,
+        "withFendersMm": 66
+      },
+      {
+        "bsdMm": 622,
+        "position": "front",
+        "maxTireWidthMm": 47,
+        "withFendersMm": 47
+      }
+    ],
+    "mounts": [
+      {
+        "location": "fork_blade",
+        "kind": "boss",
+        "bolts": 4,
+        "count": 2,
+        "maxLoadKg": 3,
+        "note": "Two Four-Pack blade mounts (3 kg / 6.6 lb max load)"
+      },
+      {
+        "location": "fork_blade",
+        "kind": "rack",
+        "maxLoadKg": 13.6,
+        "note": "Upper, mid-blade, and lower rack mounts (compatible with Surly 8-Pack and 24-Pack racks; 30 lb / 13.6 kg max load)"
+      },
+      {
+        "location": "fork_blade",
+        "kind": "fender",
+        "note": "Lower dropout fender eyelets; quick-release fenders only per Surly steel fork instructions"
+      },
+      {
+        "location": "fork_crown",
+        "kind": "fender",
+        "note": "Crown light and fender mount"
+      }
+    ],
+    "interfaces": [
+      {
+        "role": "axle",
+        "position": "front",
+        "spec": "QR-100"
+      },
+      {
+        "role": "steerer",
+        "spec": "28.6_threadless"
+      },
+      {
+        "role": "crown_race",
+        "spec": "30"
+      },
+      {
+        "role": "brake_mount",
+        "position": "front",
+        "spec": "IS",
+        "params": {
+          "maxRotorMm": 203
+        }
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://surlybikes.com/products/cocktail-fork",
+    "asOf": "2026-12-29",
+    "notes": "OEM stock rigid 4130 Chromoly fork supplied with Surly Bridge Club framesets (420mm Black variant SKU FK1181; separate 445mm variant is SKU FK0845). Straight 1-1/8 in (28.6mm) x 340mm uncut threadless steerer with 30mm crown race seat, QR 100mm dropout (listed as 10x100mm by Surly), and dynamo cable port. Max tire widths converted from 26 x 3.0 in (76.2 mm; 2.8 in / 71.1 mm fendered), 27.5 x 2.8 in (71.1 mm; 2.6 in / 66.0 mm fendered), and 700c x 47 mm (with or without fenders) with 6mm minimum clearance; quick-release fenders only per Surly steel fork instructions (85-000990_INST01.pdf). Four-Pack blade mount load rating is 3 kg (6.6 lb); front rack load rating converted from 30 lb (13.6 kg). Official product page lists weight as TBD (Shopify shipping weight excluded); manufacture origin is unpublished."
+  }
+}
