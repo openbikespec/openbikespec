@@ -11,11 +11,14 @@
       "carbon",
       "rigid",
       "29er",
+      "27.5-plus",
+      "26-plus",
       "boost"
     ],
     "brand": "Salsa",
     "model": "Cutthroat Carbon Fork",
-    "specs": "29er full carbon rigid bikepacking fork, 483mm axle-to-crown, 51mm offset, 1-1/8 to 1-1/2 in tapered steerer, 15x110mm Boost thru-axle, flat mount disc (160mm native / 180mm max), 29 x 3.0 in (76.2mm) max tire clearance, dual Three-Pack mounts, lowrider rack mounts, internal dynamo routing",
+    "sku": "FK1528",
+    "specs": "Full carbon rigid bikepacking fork, 483mm axle-to-crown, 51mm offset, 28.6mm (1-1/8 to 1-1/2 in) tapered steerer, integrated SHIS 40 (36-degree) crown race, 15x110mm Boost thru-axle (M15x1.5, 135mm), flat mount disc (160mm native / 180mm max, 35mm thickness), 29 x 3.0 in / 27.5 x 3.0 in / 26 x 3.0 in (76.2mm) max tire clearance, dual Three-Pack mounts (3 kg max), lowrider rack mounts, bolt-on fender mounts, internal dynamo routing",
     "weightGrams": 730,
     "weightSource": "claimed",
     "fork": {
@@ -28,6 +31,16 @@
         "bsdMm": 622,
         "position": "front",
         "maxTireWidthMm": 76.2
+      },
+      {
+        "bsdMm": 584,
+        "position": "front",
+        "maxTireWidthMm": 76.2
+      },
+      {
+        "bsdMm": 559,
+        "position": "front",
+        "maxTireWidthMm": 76.2
       }
     ],
     "mounts": [
@@ -36,19 +49,29 @@
         "kind": "boss",
         "bolts": 3,
         "count": 2,
-        "note": "One Three-Pack mount set on each fork leg"
+        "maxLoadKg": 3,
+        "note": "One Three-Pack mount set on each fork leg (3 kg / 6.6 lb max load)"
       },
       {
         "location": "fork_blade",
         "kind": "rack",
         "note": "Lowrider front rack compatible (Salsa Down Under rack recommended)"
+      },
+      {
+        "location": "fork_blade",
+        "kind": "fender",
+        "note": "Bolt-on front fender mounts"
       }
     ],
     "interfaces": [
       {
         "role": "axle",
         "position": "front",
-        "spec": "15x110"
+        "spec": "15x110",
+        "params": {
+          "threadPitchMm": 1.5
+        },
+        "note": "Includes Salsa Deadbolt Ultralight 15x110mm thru-axle (15 x 135L, M15x1.5, 12mm thread length)"
       },
       {
         "role": "steerer",
@@ -56,7 +79,8 @@
       },
       {
         "role": "crown_race",
-        "spec": "40"
+        "spec": "40",
+        "note": "Integrated SHIS 40 (36-degree) carbon crown race"
       },
       {
         "role": "brake_mount",
@@ -72,7 +96,7 @@
       "originCountries": []
     },
     "sourceUrl": "https://www.salsacycles.com/products/cutthroat-carbon-fork",
-    "asOf": "2026-12-25",
-    "notes": "OEM stock fork for Salsa Cutthroat C frameset. Claimed weight 730 g (weight condition unpublished on product page). Max front tire clearance 29 x 3.0 in (76.2 mm). Uses 35 mm thick flat-mount frame standard (42 mm caliper bolts), includes Salsa Deadbolt Ultralight 15x110 mm thru-axle, and provides internal dynamo hub wire routing."
+    "asOf": "2026-12-29",
+    "notes": "OEM stock fork for Salsa Cutthroat C and 2026 Salsa Fargo Steel framesets (listed as Cutthroat Carbon Deluxe on 2026-fargo-steel-frameset; standalone Cutthroat Carbon Fork SKU FK1528). Claimed weight 730 g (weight condition unpublished on product page). Uncut tapered steerer length is unpublished; integrated SHIS 40 crown race uses a 36-degree bearing angle. Max front tire clearance 29 x 3.0 in (76.2 mm) on standalone fork page, plus 27.5 x 3.0 in and 26 x 3.0 in (76.2 mm) per 2026 Fargo Steel frameset specs. Uses 35 mm thick flat-mount standard (42 mm caliper bolts, 160-180 mm rotors), includes Salsa Deadbolt Ultralight 15x110 mm thru-axle (15 x 135L, M15x1.5, 12 mm thread length), and provides dual Three-Pack blade mounts (3 kg / 6.6 lb max load), lowrider rack mounts (Salsa Down Under), bolt-on front fender mounts (per 2026 Fargo / Salsa fork specs), and internal dynamo hub cable routing. Rated ASTM Condition 3; manufacture origin is unpublished."
   }
 }
