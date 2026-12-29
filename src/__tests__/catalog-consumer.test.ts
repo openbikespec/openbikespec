@@ -9777,4 +9777,181 @@ describe('catalog consumer robustness', () => {
     expect(zebOnOffering.status).toBe('compatible');
     expect(zebOnOffering.mismatches).toEqual([]);
   });
+
+  it('validates Race Face Turbine Stem, Era 35 Handlebar, and Turbine 30 Boost 6-bolt wheelset builds', () => {
+    const turbineStem40 = getPart('openbikespec.org/part/race-face/turbine-stem-35mm-40mm');
+    const turbineStem50 = getPart('openbikespec.org/part/race-face/turbine-stem-35mm-50mm');
+    const eraBar = getPart('openbikespec.org/part/race-face/era-handlebar-35mm-20mm-800mm');
+    const turbine30Xd = getPart('openbikespec.org/part/race-face/turbine-30-29-boost-6-bolt-xd');
+    const turbine30Ms = getPart(
+      'openbikespec.org/part/race-face/turbine-30-29-boost-6-bolt-micro-spline',
+    );
+
+    // Core provenance, weight, SKU, and system-limit assertions
+    expect(turbineStem40.weightGrams).toBe(125);
+    expect(turbineStem40.maxSystemWeightKg).toBe(150);
+    expect(turbineStem40.sku).toBeUndefined();
+    expect(turbineStem50.weightGrams).toBe(135);
+    expect(turbineStem50.maxSystemWeightKg).toBe(150);
+    expect(eraBar.weightGrams).toBeNull();
+    expect(eraBar.weightSource).toBeUndefined();
+    expect(eraBar.maxSystemWeightKg).toBeUndefined();
+    expect(turbine30Xd.weightGrams).toBe(1865);
+    expect(turbine30Xd.maxSystemWeightKg).toBe(140);
+    expect(turbine30Ms.weightGrams).toBe(1865);
+    expect(turbine30Ms.maxSystemWeightKg).toBe(140);
+    for (const part of [turbineStem40, turbineStem50, eraBar, turbine30Xd, turbine30Ms]) {
+      expect(part.provenance?.originCountries).toEqual([]);
+      expect(part.sku).toBeUndefined();
+    }
+
+    const sb140Md = getFrame('openbikespec.org/frame/yeti/sb140-29/2026/md');
+    const sb140Shock = sb140Md.stockShockId ? getPart(sb140Md.stockShockId) : undefined;
+    const lyrik160 = getPart('openbikespec.org/part/rockshox/fs-lyrk-ult-d2-29-160mm-44mm');
+    const hs2200SixBolt = getPart('openbikespec.org/part/sram/rt-hs-2-a1-200mm-6-bolt');
+    const dhr29x24 = getPart(
+      'openbikespec.org/part/maxxis/minion-dhr-ii-29x2-40-wt-3c-maxxterra-exo-tr',
+    );
+    const rekon29x26 = getPart('openbikespec.org/part/maxxis/rekon-29x2-60-dual-exo-tr');
+    const dominionA4 = getPart('openbikespec.org/part/hayes/dominion-a4');
+
+    // Valid full 29er Boost XD trail build (Turbine Stem 40mm + Era 35 bar + Turbine 30 XD + X0 Transmission)
+    const validXdBuild = evaluateBuildCompatibility(
+      [
+        lyrik160,
+        turbineStem40,
+        eraBar,
+        turbine30Xd,
+        ...getBundleParts('openbikespec.org/bundle/sram/x0-eagle-transmission-1x12-10-52t', {
+          includeOptional: true,
+        }),
+        dominionA4,
+        hs2200SixBolt,
+        dhr29x24,
+      ],
+      { frame: sb140Md, stockShock: sb140Shock },
+    );
+    expect(validXdBuild.status).toBe('compatible');
+    expect(validXdBuild.mismatches).toEqual([]);
+    expect(validXdBuild.warnings).toEqual([]);
+    expect(validXdBuild.unknownParts).toBe(0);
+
+    // Valid full 29er Boost Micro Spline trail build (Turbine Stem 50mm + Era 35 bar + Turbine 30 MS + XTR M9100)
+    const validMsBuild = evaluateBuildCompatibility(
+      [
+        lyrik160,
+        turbineStem50,
+        eraBar,
+        turbine30Ms,
+        ...getBundleParts('openbikespec.org/bundle/shimano/xtr-m9100-1x12-10-51t', {
+          includeOptional: true,
+        }),
+        hs2200SixBolt,
+        rekon29x26,
+      ],
+      { frame: sb140Md, stockShock: sb140Shock },
+    );
+    expect(validMsBuild.status).toBe('compatible');
+    expect(validMsBuild.mismatches).toEqual([]);
+    expect(validMsBuild.warnings).toEqual([]);
+    expect(validMsBuild.unknownParts).toBe(0);
+
+    // Invalid: 35.0mm Turbine Stem rejects 31.8mm handlebar, and 31.8mm stem rejects 35.0mm Era Handlebar
+    const bar318 = getPart('openbikespec.org/part/ritchey/wcs-venturemax-31-8mm-420mm');
+    const stem318 = getPart('openbikespec.org/part/ritchey/wcs-toyon-stem-31-8mm-80mm');
+    const stem35WithBar318 = evaluateBundleCompatibility([turbineStem40, bar318], undefined);
+    expect(stem35WithBar318.status).toBe('mismatch');
+    expect(
+      stem35WithBar318.mismatches.some((m) => m.comparison.role === 'handlebar_clamp'),
+    ).toBe(true);
+
+    const stem318WithEra = evaluateBundleCompatibility([stem318, eraBar], undefined);
+    expect(stem318WithEra.status).toBe('mismatch');
+    expect(stem318WithEra.mismatches.some((m) => m.comparison.role === 'handlebar_clamp')).toBe(
+      true,
+    );
+
+    // Era Handlebar 60mm max stem clamp width passes 58mm PNW Loam Stem and rejects 64mm direct-mount stem
+    const pnwLoamStem = getPart('openbikespec.org/part/pnw/loam-stem-35mm-50mm');
+    const eraWithPnw = evaluateBundleCompatibility([pnwLoamStem, eraBar], undefined);
+    expect(eraWithPnw.status).toBe('compatible');
+    expect(eraWithPnw.mismatches).toEqual([]);
+
+    const wideDirectMountStem: CompatibilityPart = {
+      name: 'Synthetic 64mm Direct-Mount Stem',
+      type: 'stem',
+      interfaces: [
+        { role: 'steerer', spec: '28.6_threadless' },
+        { role: 'handlebar_clamp', spec: '35.0', params: { clampWidthMm: 64 } },
+      ],
+    };
+    const eraWithWideStem = evaluateBundleCompatibility([wideDirectMountStem, eraBar], undefined);
+    expect(eraWithWideStem.status).toBe('mismatch');
+    expect(eraWithWideStem.mismatches.some((m) => m.comparison.role === 'handlebar_clamp')).toBe(
+      true,
+    );
+
+    // Invalid: 1-1/8" Turbine Stem rejects 1-1/4" (31.8_threadless) Canyon Endurace CF FK0154 fork steerer
+    const enduraceM = getFrame('openbikespec.org/frame/canyon/endurace-cf/r129/m');
+    const canyon125Fork = enduraceM.stockForkId ? getPart(enduraceM.stockForkId) : undefined;
+    const turbineStemOn125Fork = evaluateBuildCompatibility([turbineStem50], {
+      frame: enduraceM,
+      stockFork: canyon125Fork,
+    });
+    expect(turbineStemOn125Fork.status).toBe('mismatch');
+    expect(turbineStemOn125Fork.mismatches.some((m) => m.comparison.role === 'steerer')).toBe(true);
+
+    // Invalid: Era Handlebar 22.2mm MTB control clamp rejects 23.8mm drop-bar levers
+    const grxLever = getPart('openbikespec.org/part/shimano/st-rx820-r');
+    const eraWithDropLever = evaluateBundleCompatibility([eraBar, grxLever], undefined);
+    expect(eraWithDropLever.status).toBe('mismatch');
+    expect(eraWithDropLever.mismatches.some((m) => m.comparison.role === 'control_clamp')).toBe(
+      true,
+    );
+
+    // Invalid: XD vs Micro Spline freehub mismatches
+    const xtrMsCassette = getPart('openbikespec.org/part/shimano/cs-m9101-12-10-51t');
+    const x0XdCassette = getPart('openbikespec.org/part/sram/cs-xs-1295-a1-10-52t');
+    const xdWheelWithMs = evaluateBundleCompatibility([turbine30Xd, xtrMsCassette], undefined);
+    expect(xdWheelWithMs.status).toBe('mismatch');
+    expect(xdWheelWithMs.mismatches.some((m) => m.comparison.role === 'freehub')).toBe(true);
+
+    const msWheelWithXd = evaluateBundleCompatibility([turbine30Ms, x0XdCassette], undefined);
+    expect(msWheelWithXd.status).toBe('mismatch');
+    expect(msWheelWithXd.mismatches.some((m) => m.comparison.role === 'freehub')).toBe(true);
+
+    // Invalid: 6-bolt Turbine 30 rejects Center Lock rotor
+    const clRotor = getPart('openbikespec.org/part/shimano/rt-cl800-180mm');
+    for (const wheelset of [turbine30Xd, turbine30Ms]) {
+      const res = evaluateBundleCompatibility([wheelset, clRotor], undefined);
+      expect(res.status).toBe('mismatch');
+      expect(res.mismatches.some((m) => m.comparison.role === 'rotor_mount')).toBe(true);
+    }
+
+    // Invalid: Boost 15x110 / 12x148 Turbine 30 rejected by Super Boost 12x157 frame and 12x100/12x142 gravel frameset
+    const offeringMLow = getFrame('openbikespec.org/frame/evil/offering/ls/m-low');
+    const turbineOnSuperBoost = evaluateBuildCompatibility([lyrik160, turbine30Xd], {
+      frame: offeringMLow,
+    });
+    expect(turbineOnSuperBoost.status).toBe('mismatch');
+    expect(turbineOnSuperBoost.mismatches.some((m) => m.comparison.key === 'axle::rear')).toBe(
+      true,
+    );
+
+    const crux56 = getFrame('openbikespec.org/frame/specialized/s-works-crux/2026/56');
+    const cruxFork = crux56.stockForkId ? getPart(crux56.stockForkId) : undefined;
+    const turbineOnGravel = evaluateBuildCompatibility([turbine30Ms], {
+      frame: crux56,
+      stockFork: cruxFork,
+    });
+    expect(turbineOnGravel.status).toBe('mismatch');
+    expect(turbineOnGravel.mismatches.some((m) => m.comparison.key === 'axle::front')).toBe(true);
+    expect(turbineOnGravel.mismatches.some((m) => m.comparison.key === 'axle::rear')).toBe(true);
+
+    // Invalid: 29" (622) Turbine 30 rejects 27.5" (584) tire on wheel_bsd
+    const conti275 = getPart('openbikespec.org/part/continental/kryptotal-re-enduro-soft-27-5x2-40');
+    const turbineWith275 = evaluateBundleCompatibility([turbine30Xd, conti275], undefined);
+    expect(turbineWith275.status).toBe('mismatch');
+    expect(turbineWith275.mismatches.some((m) => m.comparison.role === 'wheel_bsd')).toBe(true);
+  });
 });
