@@ -21,7 +21,8 @@
       "speeds": 12,
       "maxCogTeeth": 44,
       "minLowCogTeeth": 36,
-      "minCogTeeth": 10
+      "minCogTeeth": 10,
+      "maxFrontChainrings": 1
     },
     "interfaces": [
       {

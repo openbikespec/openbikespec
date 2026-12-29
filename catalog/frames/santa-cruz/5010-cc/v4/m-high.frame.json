@@ -117,6 +117,10 @@
         "travelMm": 140
       }
     },
-    "stockShockId": "openbikespec.org/part/rockshox/rs-sdlx-ult-b2-210x50"
+    "stockShockId": "openbikespec.org/part/rockshox/rs-sdlx-ult-b2-210x50",
+    "forkTravelRangeMm": {
+      "min": 140,
+      "max": 150
+    }
   }
 }

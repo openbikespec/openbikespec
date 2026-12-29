@@ -145,6 +145,12 @@
     },
     "sourceUrl": "https://eskercycles.com/2026-hayduke-lvs-ti-frame/",
     "asOf": "2026-12-19",
-    "notes": "Seamless double-butted cold-shaped 3/2.5 Ti. 44mm ID / 50mm OD head tube (13mm lower stack). Adjustable UDH Portage dropouts (600-614mm chainstay; 180mm M12x1.0 rear axle; SRAM Transmission uses the 2 longest FAN positions). Max chainring 34T round / 32T oval (52/55mm chainline). 34.9mm seatpost clamp. Designed around 29x2.6 in; clears up to 29x3.0 in (76.2 mm). 30 total attachment points. Published weight (2569 g) includes dropouts, axle, seat collar, and cable guides."
+    "notes": "Seamless double-butted cold-shaped 3/2.5 Ti. 44mm ID / 50mm OD head tube (13mm lower stack). Adjustable UDH Portage dropouts (600-614mm chainstay; 180mm M12x1.0 rear axle; SRAM Transmission uses the 2 longest FAN positions). Max chainring 34T round / 32T oval (52/55mm chainline). 34.9mm seatpost clamp. Designed around 29x2.6 in; clears up to 29x3.0 in (76.2 mm). 30 total attachment points. Published weight (2569 g) includes dropouts, axle, seat collar, and cable guides.",
+    "drivetrain": {
+      "chainlineRangeMm": {
+        "min": 52,
+        "max": 55
+      }
+    }
   }
 }

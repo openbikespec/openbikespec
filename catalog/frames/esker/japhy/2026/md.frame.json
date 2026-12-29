@@ -55,7 +55,11 @@
       }
     ],
     "drivetrain": {
-      "maxChainring1xTeeth": 34
+      "maxChainring1xTeeth": 34,
+      "chainlineRangeMm": {
+        "min": 52,
+        "max": 55
+      }
     },
     "mounts": [
       {
@@ -136,6 +140,10 @@
     },
     "sourceUrl": "https://eskercycles.com/2026-japhy/",
     "asOf": "2026-12-28",
-    "notes": "Seamless quadruple-butted tapered DOM ED-coated 4130 chromoly steel. Designed around 120mm travel fork (495mm A2C at 30% sag, 44mm offset); approved for +/-10mm travel (110-130mm). Adjustable UDH Portage dropouts (430-444mm chainstay; 180mm M12x1.0 rear axle; 180mm native post mount per Esker UDH Adjustable Position Complete Kit; SRAM Transmission uses the 2 longest FAN positions; wheelbase 1164mm is at forward 430mm position). Max chainring 34T round / 32T oval (52mm or 55mm chainline). 34.9mm seatpost clamp. Designed around 29x2.6 in; clears up to 29x2.8 in (71.1 mm) depending on chainline, rim width, and dropout position. Rear rack requires optional M5-tapped Portage Rack Mount Bolts and a rack-mount seatpost clamp. Published weight (2855 g) includes dropouts, UDH, axle, seat collar, and cable guides; standover height is unpublished."
+    "notes": "Seamless quadruple-butted tapered DOM ED-coated 4130 chromoly steel. Designed around 120mm travel fork (495mm A2C at 30% sag, 44mm offset); approved for +/-10mm travel (110-130mm). Adjustable UDH Portage dropouts (430-444mm chainstay; 180mm M12x1.0 rear axle; 180mm native post mount per Esker UDH Adjustable Position Complete Kit; SRAM Transmission uses the 2 longest FAN positions; wheelbase 1164mm is at forward 430mm position). Max chainring 34T round / 32T oval (52mm or 55mm chainline). 34.9mm seatpost clamp. Designed around 29x2.6 in; clears up to 29x2.8 in (71.1 mm) depending on chainline, rim width, and dropout position. Rear rack requires optional M5-tapped Portage Rack Mount Bolts and a rack-mount seatpost clamp. Published weight (2855 g) includes dropouts, UDH, axle, seat collar, and cable guides; standover height is unpublished.",
+    "forkTravelRangeMm": {
+      "min": 110,
+      "max": 130
+    }
   }
 }

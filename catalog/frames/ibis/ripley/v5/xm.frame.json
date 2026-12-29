@@ -123,6 +123,10 @@
     },
     "sourceUrl": "https://www.ibiscycles.com/bikes/ripley",
     "asOf": "2026-12-20",
-    "notes": "Ibis Ripley V5 carbon dw-link frame, 130mm rear travel, optimized for 140mm fork (555mm A2C, 44mm offset; 130-150mm compatible). MX/27.5 in rear compatible via flip-chip. Max tire 29x2.5 in or 27.5x2.5 in (63.5mm, min 8mm clearance). Min round chainring 30T, max round 34T (max oval 32T). STOW downtube storage. Frame-only weight without shock unpublished; Ibis publishes 7.3 lbs (3.3 kg) for size XM with Fox Float shock."
+    "notes": "Ibis Ripley V5 carbon dw-link frame, 130mm rear travel, optimized for 140mm fork (555mm A2C, 44mm offset; 130-150mm compatible). MX/27.5 in rear compatible via flip-chip. Max tire 29x2.5 in or 27.5x2.5 in (63.5mm, min 8mm clearance). Min round chainring 30T, max round 34T (max oval 32T). STOW downtube storage. Frame-only weight without shock unpublished; Ibis publishes 7.3 lbs (3.3 kg) for size XM with Fox Float shock.",
+    "forkTravelRangeMm": {
+      "min": 130,
+      "max": 150
+    }
   }
 }

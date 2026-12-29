@@ -58,7 +58,12 @@
     ],
     "drivetrain": {
       "frontDerailleurCompatible": false,
-      "maxChainring1xTeeth": 36
+      "maxChainring1xTeeth": 36,
+      "chainlineRangeMm": {
+        "min": 55,
+        "max": 55
+      },
+      "mechanicalShiftingCompatible": false
     },
     "mounts": [
       {

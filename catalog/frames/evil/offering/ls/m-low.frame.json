@@ -54,7 +54,11 @@
     ],
     "drivetrain": {
       "frontDerailleurCompatible": false,
-      "maxChainring1xTeeth": 36
+      "maxChainring1xTeeth": 36,
+      "chainlineRangeMm": {
+        "min": 56.5,
+        "max": 56.5
+      }
     },
     "mounts": [
       {
@@ -129,6 +133,10 @@
     },
     "sourceUrl": "https://evil-bikes.com/pages/evil-offering-ls-geo",
     "asOf": "2026-12-29",
-    "notes": "Evil Offering LS carbon DELTA 29er-only frame (141mm rear travel) in flip-chip Low setting (115mm trail; see m-x-low for X-Low; Evil publishes both positions without declaring a factory default). Geometry measured with 150mm fork (561mm A2C, 42mm offset; 150-160mm recommended fork travel). Verified across evil-offering-ls-geo, offering-faq, Offering_LS_Exploded_View.pdf, offering-ls-shock-setup, and offering-ls-fit-and-sizing-1. SuperBoost 12x157mm UDH rear spacing (SRAM UDH 00.7918.089.000, 25 Nm); 1x only, 56.5mm SuperBoost chainline (3mm offset chainring on SuperBoost+ cranks; Boost cranks incompatible), 30-36T round or 32-34T oval chainring, custom ISCG-05 tabs and integrated 1x upper chain guide (CHAN20 56.5mm spacer). Max rear tire 29x2.6 in (66mm). 34.9mm seatpost clamp (JD-SC66A-5); min seatpost insertion unpublished. stockShockId omitted because the OEM RockShox Super Deluxe Ultimate RCT B2 185x55mm trunnion variant is not yet in catalog/parts/. Bare frame weight, max system weight, frameset SKUs, and manufacture country are unpublished."
+    "notes": "Evil Offering LS carbon DELTA 29er-only frame (141mm rear travel) in flip-chip Low setting (115mm trail; see m-x-low for X-Low; Evil publishes both positions without declaring a factory default). Geometry measured with 150mm fork (561mm A2C, 42mm offset; 150-160mm recommended fork travel). Verified across evil-offering-ls-geo, offering-faq, Offering_LS_Exploded_View.pdf, offering-ls-shock-setup, and offering-ls-fit-and-sizing-1. SuperBoost 12x157mm UDH rear spacing (SRAM UDH 00.7918.089.000, 25 Nm); 1x only, 56.5mm SuperBoost chainline (3mm offset chainring on SuperBoost+ cranks; Boost cranks incompatible), 30-36T round or 32-34T oval chainring, custom ISCG-05 tabs and integrated 1x upper chain guide (CHAN20 56.5mm spacer). Max rear tire 29x2.6 in (66mm). 34.9mm seatpost clamp (JD-SC66A-5); min seatpost insertion unpublished. stockShockId omitted because the OEM RockShox Super Deluxe Ultimate RCT B2 185x55mm trunnion variant is not yet in catalog/parts/. Bare frame weight, max system weight, frameset SKUs, and manufacture country are unpublished.",
+    "forkTravelRangeMm": {
+      "min": 150,
+      "max": 160
+    }
   }
 }

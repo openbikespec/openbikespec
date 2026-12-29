@@ -1295,7 +1295,7 @@ describe('catalog consumer robustness', () => {
     );
     expect(xtrSpurBuild.status).toBe('compatible');
     expect(xtrSpurBuild.mismatches).toEqual([]);
-    expect(xtrSpurBuild.warnings).toEqual([]);
+    expect(xtrSpurBuild.warnings.map((w) => w.code)).toEqual(['FRAME_CHAINLINE_RANGE']);
     expect(xtrSpurBuild.unknownParts).toBe(0);
 
     // XTR BL-M9120 (standard mineral oil) rejects Deore XT BR-M8220 (low-viscosity mineral oil)
@@ -2621,7 +2621,7 @@ describe('catalog consumer robustness', () => {
     );
     expect(spurXmcBuild.status).toBe('compatible');
     expect(spurXmcBuild.mismatches).toEqual([]);
-    expect(spurXmcBuild.warnings).toEqual([]);
+    expect(spurXmcBuild.warnings.map((w) => w.code)).toEqual(['FRAME_CHAINLINE_RANGE']);
     expect(spurXmcBuild.unknownParts).toBe(0);
 
     // Valid 29" trail build on Ibis Ripley V5 (MD) with hookless XMC 1500 XD + GX T-Type + Mezcal 29x2.35
@@ -3138,6 +3138,7 @@ describe('catalog consumer robustness', () => {
       minLowCogTeeth: 42,
       minCogTeeth: 11,
       totalCapacityTeeth: 37,
+      maxFrontChainrings: 1,
     });
     expect(swordCrank.weightGrams).toBe(795);
     expect(swordCrank.crankset).toEqual({
@@ -4819,10 +4820,9 @@ describe('catalog consumer robustness', () => {
       ),
     ).toBe(true);
 
-    // Documented Layer 3 engine blind spots (tracked in review-inbox.md Pass B):
-    // wireless-only frame routing vs mechanical XT M8100, 55mm-only frame chainline vs 52mm crank,
-    // and S1 140-150mm approved fork travel range vs 160mm fork currently evaluate compatible.
-    const sj15BlindSpots = evaluateBuildCompatibility(
+    // Enforced Layer 3 checks on Stumpjumper 15 S1 (wireless-only, 55mm chainline, 140-150mm fork travel):
+    // 160mm fork, mechanical XT M8100 shifting, and 52mm crank are all flagged.
+    const sj15LimitsCheck = evaluateBuildCompatibility(
       [
         getPart('openbikespec.org/part/rockshox/fs-lyrk-ult-d2-29-160mm-44mm'),
         getPart('openbikespec.org/part/shimano/rd-m8100-sgs'),
@@ -4831,8 +4831,12 @@ describe('catalog consumer robustness', () => {
       ],
       { frame: sj15S1, stockShock: genie210x525 },
     );
-    expect(sj15BlindSpots.status).toBe('compatible');
-    expect(sj15BlindSpots.mismatches).toEqual([]);
+    expect(sj15LimitsCheck.status).toBe('mismatch');
+    expect(sj15LimitsCheck.mismatches.map((m) => m.comparison.key)).toContain('fork::travel_range');
+    expect(sj15LimitsCheck.mismatches.map((m) => m.comparison.key)).toContain(
+      'drivetrain::mechanical_shifting',
+    );
+    expect(sj15LimitsCheck.warnings.map((w) => w.code)).toEqual(['FRAME_CHAINLINE_RANGE']);
   });
 
   it('validates Paul Component Klamper mechanical disc brake calipers across flat-mount and post-mount builds', () => {
@@ -5024,8 +5028,7 @@ describe('catalog consumer robustness', () => {
     expect(fuelExMChassisBuild.warnings).toEqual([]);
     expect(fuelExMChassisBuild.unknownParts).toBe(0);
 
-    // Valid: M (29") full wheel/fork/tire build (150mm Lyrik Ultimate 29", Boost 29" wheels, 29x2.50" tire);
-    // fork evaluates unknown (unknownParts: 1 -> no_known_conflicts) because proprietary angle-adjust headset omits SHIS/crown_race
+    // Valid: M (29") full wheel/fork/tire build (150mm Lyrik Ultimate 29" within 160mm / 578mm A2C max)
     const fuelExMFullBuild = evaluateBuildCompatibility(
       [
         getPart('openbikespec.org/part/rockshox/fs-lyrk-ult-d2-29-150mm-44mm'),
@@ -5039,10 +5042,10 @@ describe('catalog consumer robustness', () => {
       ],
       { frame: fuelExM, stockShock: floatX185 },
     );
-    expect(fuelExMFullBuild.status).toBe('no_known_conflicts');
+    expect(fuelExMFullBuild.status).toBe('compatible');
     expect(fuelExMFullBuild.mismatches).toEqual([]);
     expect(fuelExMFullBuild.warnings).toEqual([]);
-    expect(fuelExMFullBuild.unknownParts).toBe(1);
+    expect(fuelExMFullBuild.unknownParts).toBe(0);
 
     // Valid: M (29") also accepts a 27.5" rear wheel/tire (mullet setup, High Mino Link + 160mm fork per Trek FAQ)
     const fuelExMMulletRear = evaluateBuildCompatibility(
@@ -5067,7 +5070,10 @@ describe('catalog consumer robustness', () => {
     );
     expect(fuelExXsBuild.status).toBe('compatible');
     expect(fuelExXsBuild.mismatches).toEqual([]);
-    expect(fuelExXsBuild.warnings.map((w) => w.code)).toEqual(['UNCHECKED_FRONT_WITHOUT_FORK']);
+    expect(fuelExXsBuild.warnings.map((w) => w.code)).toEqual([
+      'FRAME_CHAINLINE_RANGE',
+      'UNCHECKED_FRONT_WITHOUT_FORK',
+    ]);
 
     // Warning: 34.9mm x 160mm BikeYoke Revive Max (254mm full insertion) exceeds XS 205mm max seatpost insertion
     const fuelExXsDeepDropper = evaluateBuildCompatibility(
@@ -5141,19 +5147,22 @@ describe('catalog consumer robustness', () => {
       fuelExMOversizedTire.mismatches.some((m) => m.comparison.key === 'tire_clearance'),
     ).toBe(true);
 
-    // Documented Layer 3 engine blind spots (tracked in review-inbox.md Run 43 Pass B):
-    // 1) Bare proprietary-headset frame omitting headset/crown_race leaves forks unknown (even 180mm ZEB);
-    // 2) 55mm-only frame chainline silently passes 52mm Boost MTB cranks (FC-M8100-1).
-    const fuelExMForkBlindSpot = evaluateBuildCompatibility(
+    // Enforced Layer 3 limits on Fuel EX C M (160mm / 578mm max A2C, 55mm chainline):
+    // 180mm ZEB fails fork travel & A2C limits; 52mm XT crank warns on 55mm chainline.
+    const fuelExMLimitsCheck = evaluateBuildCompatibility(
       [
         getPart('openbikespec.org/part/rockshox/fs-zeb-ult-a3-29-180mm-44mm'),
         getPart('openbikespec.org/part/shimano/fc-m8100-1-32t-170mm'),
       ],
       { frame: fuelExM, stockShock: floatX185 },
     );
-    expect(fuelExMForkBlindSpot.status).toBe('no_known_conflicts');
-    expect(fuelExMForkBlindSpot.mismatches).toEqual([]);
-    expect(fuelExMForkBlindSpot.unknownParts).toBe(1);
+    expect(fuelExMLimitsCheck.status).toBe('mismatch');
+    expect(fuelExMLimitsCheck.mismatches.map((m) => m.comparison.key)).toEqual([
+      'fork::travel_range',
+      'fork::max_axle_to_crown',
+    ]);
+    expect(fuelExMLimitsCheck.warnings.map((w) => w.code)).toEqual(['FRAME_CHAINLINE_RANGE']);
+    expect(fuelExMLimitsCheck.unknownParts).toBe(0);
   });
 
   it('validates Canyon Endurace CF R129 frames and FK0154 1-1/4" steerer stock fork', () => {
@@ -5542,6 +5551,7 @@ describe('catalog consumer robustness', () => {
       maxCogTeeth: 36,
       minLowCogTeeth: 28,
       minCogTeeth: 10,
+      maxFrontChainrings: 2,
     });
     expect(rivalCassette.cassette).toEqual({
       speeds: 12,
@@ -5743,8 +5753,7 @@ describe('catalog consumer robustness', () => {
       rivalLeversMismatches.mismatches.some((m) => m.comparison.role === 'shift_actuation'),
     ).toBe(true);
 
-    // Known Layer 3 engine blind spots documented in review-inbox.md:
-    // 1. 1x-only RD-RIV1-E-D1 is not yet blocked on 2x Rival crankset + FD (no maxFrontChainrings).
+    // 1. 1x-only RD-RIV1-E-D1 (maxFrontChainrings: 1) mismatches 2x Rival crankset and FD.
     const rival2xWith1xXplrRd = evaluateBundleCompatibility(
       [
         rivalFd,
@@ -5754,7 +5763,12 @@ describe('catalog consumer robustness', () => {
       ],
       undefined,
     );
-    expect(rival2xWith1xXplrRd.status).toBe('compatible');
+    expect(rival2xWith1xXplrRd.status).toBe('mismatch');
+    expect(
+      rival2xWith1xXplrRd.mismatches.some(
+        (m) => m.comparison.key === 'drivetrain::rd_front_chainrings',
+      ),
+    ).toBe(true);
 
     // 2. frontDerailleur.speeds (12s) mismatches 13s Force XPLR RD and cassette.
     const rival12FdWith13sXplr = evaluateBundleCompatibility(
@@ -6119,14 +6133,13 @@ describe('catalog consumer robustness', () => {
     expect(nonBoostWheelset.status).toBe('mismatch');
     expect(nonBoostWheelset.mismatches.some((m) => m.comparison.role === 'axle')).toBe(true);
 
-    // Known Layer 3 blind spots tracked in review-inbox.md (Run 55):
-    // 1. 52 mm Boost MTB crank passes on 55 mm chainline frame until frame.drivetrain.chainlineRangeMm is wired.
+    // 1. 52 mm Boost MTB crank emits conservative FRAME_CHAINLINE_RANGE warning on 55 mm Trance X.
     const narrowBoostChainline = evaluateBuildCompatibility(
       [pf92DubBb, getPart('openbikespec.org/part/sram/fc-gx-1-c1-32t-170mm')],
       { frame: tranceM },
     );
     expect(narrowBoostChainline.status).toBe('compatible');
-    expect(narrowBoostChainline.warnings).toEqual([]);
+    expect(narrowBoostChainline.warnings.map((w) => w.code)).toEqual(['FRAME_CHAINLINE_RANGE']);
 
     // 2. Straight 1-1/8" fork (crown_race 30) and aftermarket SHIS headset evaluate unknown on bare proprietary-headset frame.
     const straightForkUnknown = evaluateBuildCompatibility(
@@ -6343,7 +6356,7 @@ describe('catalog consumer robustness', () => {
     );
     expect(ripmoCaneCreekBuild.status).toBe('compatible');
     expect(ripmoCaneCreekBuild.mismatches).toEqual([]);
-    expect(ripmoCaneCreekBuild.warnings).toEqual([]);
+    expect(ripmoCaneCreekBuild.warnings.map((w) => w.code)).toEqual(['FRAME_CHAINLINE_RANGE']);
     expect(ripmoCaneCreekBuild.unknownParts).toBe(0);
 
     // Valid build 3: Helm MKII Air 29" 150mm + Kitsuma G2 Air 210x55 on Specialized Stumpjumper 15 (S4)
@@ -6868,15 +6881,19 @@ describe('catalog consumer robustness', () => {
     expect(fc70WithRoadBb.status).toBe('mismatch');
     expect(fc70WithRoadBb.mismatches.some((m) => m.comparison.role === 'crank_spindle')).toBe(true);
 
-    // Known Layer 3 single-family blind spot (review-inbox.md Run 62):
-    // Mechanical Eagle 70 Transmission passes on wireless-only Stumpjumper 15 until shift routing is modeled.
+    // Mechanical Eagle 70 Transmission mismatches wireless-only Stumpjumper 15 (mechanicalShiftingCompatible: false).
     const stumpyS4 = getFrame('openbikespec.org/frame/specialized/stumpjumper-15/2025/s4');
     const stumpyS4Shock = stumpyS4.stockShockId ? getPart(stumpyS4.stockShockId) : undefined;
     const eagle70OnWirelessOnlyFrame = evaluateBuildCompatibility(eagle70Parts, {
       frame: stumpyS4,
       stockShock: stumpyS4Shock,
     });
-    expect(eagle70OnWirelessOnlyFrame.status).toBe('compatible');
+    expect(eagle70OnWirelessOnlyFrame.status).toBe('mismatch');
+    expect(
+      eagle70OnWirelessOnlyFrame.mismatches.some(
+        (m) => m.comparison.key === 'drivetrain::mechanical_shifting',
+      ),
+    ).toBe(true);
   });
 
   it('validates Specialized Diverge 4 Carbon frames across 1x/2x gravel builds and Future Shock blind spots', () => {
@@ -6906,6 +6923,8 @@ describe('catalog consumer robustness', () => {
         frontDerailleurCompatible: true,
         maxChainring1xTeeth: 48,
         maxChainring2xTeeth: 48,
+        chainlineRangeMm: { min: 44.5, max: 49 },
+        mechanicalShiftingCompatible: true,
       });
       expect(frame.interfaces?.some((i) => i.role === 'headset')).toBe(false);
       const seatpostIface = frame.interfaces?.find((i) => i.role === 'seatpost');
@@ -7041,7 +7060,7 @@ describe('catalog consumer robustness', () => {
     expect(aftermarketForkAndHeadset.unknownParts).toBe(2);
     expect(aftermarketForkAndHeadset.mismatches).toEqual([]);
 
-    // 2. BSA-68 permits a 55mm MTB Wide crankset until frame.drivetrain.chainlineRangeMm is modeled.
+    // 2. 52mm MTB crank emits a conservative FRAME_CHAINLINE_RANGE warning on 44.5-49mm Diverge 4.
     const mtbWideCrank = evaluateBuildCompatibility(
       [
         getPart('openbikespec.org/part/sram/bb-dub-bsa-a1'),
@@ -7051,6 +7070,7 @@ describe('catalog consumer robustness', () => {
     );
     expect(mtbWideCrank.status).toBe('compatible');
     expect(mtbWideCrank.mismatches).toEqual([]);
+    expect(mtbWideCrank.warnings.map((w) => w.code)).toEqual(['FRAME_CHAINLINE_RANGE']);
 
     // 3. Brand-split SRAM 2x 48/35T passes maxChainring2xTeeth: 48 (Shimano GRX 48/31T envelope).
     const sram2x4835 = evaluateBuildCompatibility(
@@ -7208,8 +7228,7 @@ describe('catalog consumer robustness', () => {
       ),
     ).toBe(true);
 
-    // Known Layer 3 blind spot tracked in docs/GOVERNANCE.md & review-inbox.md:
-    // 180mm ZEB Ultimate passes until frame.forkTravelRangeMm (110-130mm) is modeled.
+    // Invalid: 180mm ZEB Ultimate exceeds Japhy approved 110-130mm fork travel range.
     const overForkedZeb = evaluateBuildCompatibility(
       [
         getPart('openbikespec.org/part/rockshox/fs-zeb-ult-a3-29-180mm-44mm'),
@@ -7217,8 +7236,8 @@ describe('catalog consumer robustness', () => {
       ],
       { frame: japhyMd },
     );
-    expect(overForkedZeb.status).toBe('compatible');
-    expect(overForkedZeb.mismatches).toEqual([]);
+    expect(overForkedZeb.status).toBe('mismatch');
+    expect(overForkedZeb.mismatches.map((m) => m.comparison.key)).toEqual(['fork::travel_range']);
   });
 
   it('evaluates OneUp Dropper Post V3, Remote V3, and flat pedals across gravel and MTB builds', () => {
@@ -7496,7 +7515,7 @@ describe('catalog consumer robustness', () => {
     );
     expect(flowMsBuild.status).toBe('compatible');
     expect(flowMsBuild.mismatches).toEqual([]);
-    expect(flowMsBuild.warnings).toEqual([]);
+    expect(flowMsBuild.warnings.map((w) => w.code)).toEqual(['FRAME_CHAINLINE_RANGE']);
     expect(flowMsBuild.unknownParts).toBe(0);
 
     // Valid Crest MK4 M-Pulse XDR (native XDR cassette, 0 warnings) and Micro Spline builds on Cutthroat C
@@ -8376,13 +8395,16 @@ describe('catalog consumer robustness', () => {
     expect(pmCaliperWithPmFork.mismatches).toEqual([]);
     expect(pmCaliperWithPmFork.warnings).toEqual([]);
 
-    // 3. Oversized 180mm / 596mm A2C fork (>551mm max A2C / 140mm travel) passes until fork travel/A2C bounds are modeled
+    // 3. Oversized 180mm / 596mm A2C fork mismatches Karate Monkey 0-140mm travel / 551mm max A2C limits
     const oversizedForkOnKm = evaluateBuildCompatibility(
       [getPart('openbikespec.org/part/rockshox/fs-zeb-ult-a3-29-180mm-44mm')],
       { frame: kmM, stockFork: kmFork },
     );
-    expect(oversizedForkOnKm.status).toBe('compatible');
-    expect(oversizedForkOnKm.mismatches).toEqual([]);
+    expect(oversizedForkOnKm.status).toBe('mismatch');
+    expect(oversizedForkOnKm.mismatches.map((m) => m.comparison.key)).toEqual([
+      'fork::travel_range',
+      'fork::max_axle_to_crown',
+    ]);
     expect(oversizedForkOnKm.warnings).toEqual([]);
   });
 
@@ -8413,7 +8435,12 @@ describe('catalog consumer robustness', () => {
       expect(f.maxSystemWeightKg).toBeUndefined();
       expect(f.sku).toBeUndefined();
       expect(f.provenance?.originCountries).toEqual([]);
-      expect(f.drivetrain).toEqual({ frontDerailleurCompatible: false, maxChainring1xTeeth: 36 });
+      expect(f.drivetrain).toEqual({
+        frontDerailleurCompatible: false,
+        maxChainring1xTeeth: 36,
+        chainlineRangeMm: { min: 55, max: 55 },
+        mechanicalShiftingCompatible: false,
+      });
       expect(f.clearances).toEqual([{ bsdMm: 622, position: 'rear', maxTireWidthMm: 63.5 }]);
     }
 
@@ -8572,8 +8599,7 @@ describe('catalog consumer robustness', () => {
     expect(rear142Hub.status).toBe('mismatch');
     expect(rear142Hub.mismatches.some((m) => m.comparison.key === 'axle::rear')).toBe(true);
 
-    // Documented Layer 3 blind spots:
-    // 1. Mechanical shifting passes on wireless-only Carbon CC frame (second brand alongside Stumpjumper 15)
+    // 1. Mechanical shifting rejected on wireless-only Carbon CC frame (mechanicalShiftingCompatible: false)
     const mechShiftOnCc = evaluateBuildCompatibility(
       [
         getPart('openbikespec.org/part/shimano/rd-m8100-sgs'),
@@ -8581,11 +8607,14 @@ describe('catalog consumer robustness', () => {
       ],
       { frame: mLow, stockShock },
     );
-    expect(mechShiftOnCc.status).toBe('compatible');
-    expect(mechShiftOnCc.mismatches).toEqual([]);
-    expect(mechShiftOnCc.warnings).toEqual([]);
+    expect(mechShiftOnCc.status).toBe('mismatch');
+    expect(
+      mechShiftOnCc.mismatches.some(
+        (m) => m.comparison.key === 'drivetrain::mechanical_shifting',
+      ),
+    ).toBe(true);
 
-    // 2. 52mm Boost MTB crank passes on 55mm chainline frame until Frame.drivetrain.chainlineRangeMm is modeled
+    // 2. 52mm Boost MTB crank emits conservative FRAME_CHAINLINE_RANGE warning on 55mm Hightower CC
     const crank52mmOnHightower = evaluateBuildCompatibility(
       [
         getPart('openbikespec.org/part/shimano/bb-mt801'),
@@ -8595,7 +8624,7 @@ describe('catalog consumer robustness', () => {
     );
     expect(crank52mmOnHightower.status).toBe('compatible');
     expect(crank52mmOnHightower.mismatches).toEqual([]);
-    expect(crank52mmOnHightower.warnings).toEqual([]);
+    expect(crank52mmOnHightower.warnings.map((w) => w.code)).toEqual(['FRAME_CHAINLINE_RANGE']);
 
     // 3. Schwalbe 29x2.50" Radial tire passes <=63.5mm width check despite Santa Cruz FAQ #10 diameter exclusion
     const radial25TireOnHightower = evaluateBuildCompatibility(
@@ -8784,7 +8813,7 @@ describe('catalog consumer robustness', () => {
     expect(wrongBb.status).toBe('mismatch');
     expect(wrongBb.mismatches.some((m) => m.comparison.role === 'bottom_bracket')).toBe(true);
 
-    // Documented Layer 3 blind spot: suspension fork passes on rigid-only EC44/40 frame until Frame.forkTravelRangeMm ({ min: 0, max: 0 }) is modeled
+    // Invalid: suspension fork rejected on rigid-only Stargazer (forkTravelRangeMm: { min: 0, max: 0 })
     const suspensionForkOnRigidOnly = evaluateBuildCompatibility(
       [
         getPart('openbikespec.org/part/cane-creek/40-zs44-ec44-40'),
@@ -8792,8 +8821,10 @@ describe('catalog consumer robustness', () => {
       ],
       { frame: stargazerM, stockFork },
     );
-    expect(suspensionForkOnRigidOnly.status).toBe('compatible');
-    expect(suspensionForkOnRigidOnly.mismatches).toEqual([]);
+    expect(suspensionForkOnRigidOnly.status).toBe('mismatch');
+    expect(suspensionForkOnRigidOnly.mismatches.map((m) => m.comparison.key)).toEqual([
+      'fork::travel_range',
+    ]);
     expect(suspensionForkOnRigidOnly.warnings).toEqual([]);
   });
 
@@ -9451,7 +9482,7 @@ describe('catalog consumer robustness', () => {
     );
     expect(mixedMountBike.status).toBe('compatible');
     expect(mixedMountBike.mismatches).toEqual([]);
-    expect(mixedMountBike.warnings).toEqual([]);
+    expect(mixedMountBike.warnings.map((w) => w.code)).toEqual(['FORK_TRAVEL_BELOW_MIN']);
   });
 
   it('validates Hayes Dominion A4 4-piston DOT hydraulic brake and D-Series 1.95mm 6-bolt rotors', () => {
@@ -9775,20 +9806,20 @@ describe('catalog consumer robustness', () => {
     expect(tire275OnOffering.status).toBe('compatible');
     expect(tire275OnOffering.warnings.some((w) => w.code === 'UNDECLARED_WHEEL_SIZE')).toBe(true);
 
-    // Documented Layer 3 blind spots (queued in docs/GOVERNANCE.md):
-    // 1. 52mm/55mm Boost cranks pass silently despite 56.5mm SuperBoost chainline requirement until frame.drivetrain.chainlineRangeMm lands
+    // 1. 55mm Boost crank warns on 56.5mm SuperBoost Offering LS chainline
     const boostCrank55 = getPart('openbikespec.org/part/sram/fc-x0-d1-32t-170mm');
     const boostCrankOnOffering = evaluateBuildCompatibility([dubBsa, boostCrank55], {
       frame: mLow,
     });
     expect(boostCrankOnOffering.status).toBe('compatible');
     expect(boostCrankOnOffering.mismatches).toEqual([]);
+    expect(boostCrankOnOffering.warnings.map((w) => w.code)).toEqual(['FRAME_CHAINLINE_RANGE']);
 
-    // 2. 180mm fork passes silently despite 150-160mm recommended travel until frame.forkTravelRangeMm lands
+    // 2. 180mm ZEB mismatches 150-160mm approved Offering LS fork travel range
     const zeb180 = getPart('openbikespec.org/part/rockshox/fs-zeb-ult-a3-29-180mm-44mm');
     const zebOnOffering = evaluateBuildCompatibility([zeb180], { frame: mLow });
-    expect(zebOnOffering.status).toBe('compatible');
-    expect(zebOnOffering.mismatches).toEqual([]);
+    expect(zebOnOffering.status).toBe('mismatch');
+    expect(zebOnOffering.mismatches.map((m) => m.comparison.key)).toEqual(['fork::travel_range']);
   });
 
   it('validates Race Face Turbine Stem, Era 35 Handlebar, and Turbine 30 Boost 6-bolt wheelset builds', () => {
@@ -9866,7 +9897,7 @@ describe('catalog consumer robustness', () => {
     );
     expect(validMsBuild.status).toBe('compatible');
     expect(validMsBuild.mismatches).toEqual([]);
-    expect(validMsBuild.warnings).toEqual([]);
+    expect(validMsBuild.warnings.map((w) => w.code)).toEqual(['FRAME_CHAINLINE_RANGE']);
     expect(validMsBuild.unknownParts).toBe(0);
 
     // Invalid: 35.0mm Turbine Stem rejects 31.8mm handlebar, and 31.8mm stem rejects 35.0mm Era Handlebar
@@ -10734,7 +10765,7 @@ describe('catalog consumer robustness', () => {
     );
     expect(hydra2MsWheelbuild.status).toBe('compatible');
     expect(hydra2MsWheelbuild.mismatches).toEqual([]);
-    expect(hydra2MsWheelbuild.warnings).toEqual([]);
+    expect(hydra2MsWheelbuild.warnings.map((w) => w.code)).toEqual(['FRAME_CHAINLINE_RANGE']);
     expect(hydra2MsWheelbuild.unknownParts).toBe(0);
 
     // Valid complete wheelset builds: Triad Aluminum Classic 29" Boost XD & Micro Spline
@@ -10768,7 +10799,7 @@ describe('catalog consumer robustness', () => {
     );
     expect(triadMsBuild.status).toBe('compatible');
     expect(triadMsBuild.mismatches).toEqual([]);
-    expect(triadMsBuild.warnings).toEqual([]);
+    expect(triadMsBuild.warnings.map((w) => w.code)).toEqual(['FRAME_CHAINLINE_RANGE']);
     expect(triadMsBuild.unknownParts).toBe(0);
 
     // Valid tire width boundaries on Triad Aluminum Classic: 55-622 (2.2") lower bound and 66-622 (2.6") upper bound
@@ -11549,7 +11580,7 @@ describe('catalog consumer robustness', () => {
     );
     expect(validTrailBuild.status).toBe('compatible');
     expect(validTrailBuild.mismatches).toEqual([]);
-    expect(validTrailBuild.warnings).toEqual([]);
+    expect(validTrailBuild.warnings.map((w) => w.code)).toEqual(['FRAME_CHAINLINE_RANGE']);
     expect(validTrailBuild.unknownParts).toBe(0);
 
     // Adding zero-interface Chromag Dagga or Scarab flat pedals yields no_known_conflicts and marks only the pedal unknown
@@ -11680,14 +11711,13 @@ describe('catalog consumer robustness', () => {
       ),
     ).toBe(true);
 
-    // Pinned Layer 3 blind spot: 180mm ZEB fork currently passes silently on Rootdown (150-170mm approved)
-    // until queued frame.forkTravelRangeMm lands in a dedicated schema PR
+    // Invalid: 180mm ZEB fork exceeds Rootdown approved 150-170mm fork travel range
     const zeb180OnRootdown = evaluateBuildCompatibility(
       [getPart('openbikespec.org/part/rockshox/fs-zeb-ult-a3-29-180mm-44mm')],
       { frame: rootdownL },
     );
-    expect(zeb180OnRootdown.status).toBe('compatible');
-    expect(zeb180OnRootdown.warnings).toEqual([]);
+    expect(zeb180OnRootdown.status).toBe('mismatch');
+    expect(zeb180OnRootdown.mismatches.map((m) => m.comparison.key)).toEqual(['fork::travel_range']);
   });
 
   it('validates Vittoria Terreno T30/T50 gravel and Corsa N.EXT TLR road tires across hookless, rim-width, and frame clearance checks', () => {
@@ -12103,16 +12133,19 @@ describe('catalog consumer robustness', () => {
     expect(fargoDropperBlindSpot.warnings).toEqual([]);
 
     // 2) Fargo approves up to 100mm travel / 511mm max A2C suspension forks, so a 120mm / 531mm
-    //    Boost fork currently passes silently pending queued forkTravelRangeMm / maxForkAxleToCrownMm.
-    const fargoOverForkBlindSpot = evaluateBuildCompatibility(
+    //    Boost fork mismatches both forkTravelRangeMm and maxForkAxleToCrownMm.
+    const fargoOverForkMismatch = evaluateBuildCompatibility(
       [
         getPart('openbikespec.org/part/rockshox/fs-sid-ult3-d1-29-120mm-44mm'),
         getPart('openbikespec.org/part/cane-creek/40-zs44-ec44-40'),
       ],
       { frame: fargoM },
     );
-    expect(fargoOverForkBlindSpot.status).toBe('compatible');
-    expect(fargoOverForkBlindSpot.warnings).toEqual([]);
+    expect(fargoOverForkMismatch.status).toBe('mismatch');
+    expect(fargoOverForkMismatch.mismatches.map((m) => m.comparison.key)).toEqual([
+      'fork::travel_range',
+      'fork::max_axle_to_crown',
+    ]);
   });
 
   it('validates Transition Sentinel V3 Carbon 29 and MX frames across 205x60/205x65 trunnion shocks, dropper insertion, rotor, and wheel-size limits', () => {
@@ -12157,6 +12190,7 @@ describe('catalog consumer robustness', () => {
         expect(frame.drivetrain).toEqual({
           frontDerailleurCompatible: false,
           maxChainring1xTeeth: 34,
+          chainlineRangeMm: { min: 52, max: 55 },
         });
         expect(
           frame.interfaces?.find((i) => i.role === 'seatpost')?.params?.maxInsertionMm,
@@ -12377,15 +12411,13 @@ describe('catalog consumer robustness', () => {
       ),
     ).toBe(true);
 
-    // Queued Layer 3 blind spot (logged in review-inbox.md Pass B):
-    // 180mm RockShox ZEB Ultimate exceeds Sentinel V3's 150-170mm approved fork travel range
-    // but passes silently pending queued frame.forkTravelRangeMm.
-    const overForkBlindSpot = evaluateBuildCompatibility(
+    // Invalid: 180mm RockShox ZEB Ultimate exceeds Sentinel V3's 150-170mm approved fork travel range
+    const overForkMismatch = evaluateBuildCompatibility(
       [getPart('openbikespec.org/part/rockshox/fs-zeb-ult-a3-29-180mm-44mm'), zs44Zs56],
       { frame: sentinelMd29 },
     );
-    expect(overForkBlindSpot.status).toBe('compatible');
-    expect(overForkBlindSpot.warnings).toEqual([]);
+    expect(overForkMismatch.status).toBe('mismatch');
+    expect(overForkMismatch.mismatches.map((m) => m.comparison.key)).toEqual(['fork::travel_range']);
   });
 
   it('validates Vittoria Mazza Enduro, Martello Enduro/Trail, and Syerra Trail 29x2.4 MTB tires across rim-width, hookless, wheel-size, and frame clearance checks', () => {
@@ -12603,7 +12635,7 @@ describe('catalog consumer robustness', () => {
     );
     expect(rascalXxlShimanoBuild.status).toBe('compatible');
     expect(rascalXxlShimanoBuild.mismatches).toEqual([]);
-    expect(rascalXxlShimanoBuild.warnings).toEqual([]);
+    expect(rascalXxlShimanoBuild.warnings.map((w) => w.code)).toEqual(['FRAME_CHAINLINE_RANGE']);
     expect(rascalXxlShimanoBuild.unknownParts).toBe(0);
 
     // Rejects ZS44/ZS56 and IS41/IS52 headsets
@@ -12725,25 +12757,27 @@ describe('catalog consumer robustness', () => {
       ),
     ).toBe(true);
 
-    // Queued Layer 3 blind spots (logged in review-inbox.md Pass B):
-    // 170mm ZEB Ultimate (586mm A2C) exceeds 140-150mm / 561mm max A2C, and 52mm Boost crank
-    // exceeds 55mm frame chainline; both pass silently pending queued schema/engine rules.
-    const overForkBlindSpot = evaluateBuildCompatibility(
+    // 170mm ZEB Ultimate (586mm A2C) mismatches 140-150mm / 561mm max A2C, and 52mm Boost crank
+    // emits a conservative FRAME_CHAINLINE_RANGE warning on the 55mm chainline Rascal V2.
+    const overForkMismatch = evaluateBuildCompatibility(
       [getPart('openbikespec.org/part/rockshox/fs-zeb-ult-a3-29-170mm-44mm'), dropSet2],
       { frame: rascalM },
     );
-    expect(overForkBlindSpot.status).toBe('compatible');
-    expect(overForkBlindSpot.warnings).toEqual([]);
+    expect(overForkMismatch.status).toBe('mismatch');
+    expect(overForkMismatch.mismatches.map((m) => m.comparison.key)).toEqual([
+      'fork::travel_range',
+      'fork::max_axle_to_crown',
+    ]);
 
-    const narrowChainlineBlindSpot = evaluateBuildCompatibility(
+    const narrowChainlineWarn = evaluateBuildCompatibility(
       [
         getPart('openbikespec.org/part/shimano/bb-mt801'),
         getPart('openbikespec.org/part/shimano/fc-m8100-1-32t-170mm'),
       ],
       { frame: rascalM },
     );
-    expect(narrowChainlineBlindSpot.status).toBe('compatible');
-    expect(narrowChainlineBlindSpot.warnings).toEqual([]);
+    expect(narrowChainlineWarn.status).toBe('compatible');
+    expect(narrowChainlineWarn.warnings.map((w) => w.code)).toEqual(['FRAME_CHAINLINE_RANGE']);
   });
 
   it('evaluates 2027 Cervélo Soloist (SN161) road frames with T47A-79, UDH, and electronic 2x12 builds', () => {
@@ -12766,6 +12800,7 @@ describe('catalog consumer robustness', () => {
         frontDerailleurCompatible: true,
         maxChainring1xTeeth: 68,
         maxChainring2xTeeth: 56,
+        mechanicalShiftingCompatible: false,
       });
       expect(frame.mounts?.length).toBe(2);
     }
@@ -12910,10 +12945,8 @@ describe('catalog consumer robustness', () => {
     expect(shisHeadsetUnknown.status).toBe('unknown');
     expect(shisHeadsetUnknown.unknownParts).toBe(1);
 
-    // Queued Layer 3 blind spot (Pass B Keep in review-inbox.md):
-    // 2027 Soloist (SN161) supports electronic/wireless shifting only, but mechanical 105 R7100
-    // currently passes without mismatch pending Frame.drivetrain.mechanicalShiftingCompatible.
-    const mechShiftBlindSpot = evaluateBuildCompatibility(
+    // 2027 Soloist (SN161) supports electronic/wireless shifting only, rejecting mechanical 105 R7100.
+    const mechShiftMismatch = evaluateBuildCompatibility(
       [
         t47aHtiiBb,
         ...getBundleParts('openbikespec.org/bundle/shimano/105-r7100-2x12-11-34t', {
@@ -12922,8 +12955,12 @@ describe('catalog consumer robustness', () => {
       ],
       { frame: soloist54 },
     );
-    expect(mechShiftBlindSpot.status).toBe('compatible');
-    expect(mechShiftBlindSpot.mismatches).toEqual([]);
+    expect(mechShiftMismatch.status).toBe('mismatch');
+    expect(
+      mechShiftMismatch.mismatches.some(
+        (m) => m.comparison.key === 'drivetrain::mechanical_shifting',
+      ),
+    ).toBe(true);
   });
 
   it('validates Cane Creek Invert Gravel CS/SL forks, eeSilk+ seatpost, and eeSilk Stem CS', () => {
@@ -13139,6 +13176,7 @@ describe('catalog consumer robustness', () => {
       minLowCogTeeth: 48,
       minCogTeeth: 11,
       totalCapacityTeeth: 39,
+      maxFrontChainrings: 1,
     });
     expect(rdU8000.rearDerailleur).toEqual({
       speeds: 11,
@@ -13146,6 +13184,7 @@ describe('catalog consumer robustness', () => {
       minLowCogTeeth: 50,
       minCogTeeth: 11,
       totalCapacityTeeth: 39,
+      maxFrontChainrings: 1,
     });
     expect(fcU6000_32_52.crankset).toEqual({
       armLengthMm: 170,

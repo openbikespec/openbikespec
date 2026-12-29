@@ -54,7 +54,12 @@
     ],
     "drivetrain": {
       "frontDerailleurCompatible": false,
-      "maxChainring1xTeeth": 34
+      "maxChainring1xTeeth": 34,
+      "chainlineRangeMm": {
+        "min": 55,
+        "max": 55
+      },
+      "mechanicalShiftingCompatible": false
     },
     "mounts": [
       {
@@ -128,6 +133,10 @@
     },
     "sourceUrl": "https://www.specialized.com/us/en/stumpjumper-15-pro-sram-x0-axs-fox-factory/p/4221403",
     "asOf": "2026-12-27",
-    "notes": "2025 Stumpjumper 15 Carbon (FACT 11m chassis and rear-end, 2025 Stumpjumper Carbon User Manual Rev R7 06/26). 145mm rear travel; S2-S6 geometry measured with 150mm fork (561mm A2C, 44mm offset; 150-160mm fork travel range). Geometry reflects factory High Horst flip chip and 0 deg headset cup (Low Horst flip chip adds 6mm chainstay, -7mm BB height, -0.5 deg HTA; -1/+1 deg headset cup shifts HTA to 63.5/65.5 deg and BB height by -2/+1mm). Seat tube angle 76.5 deg per User Manual effective STA at stack (product page lists 77.0 deg at 690mm saddle height). S1 and S2 are compatible with a 27.5 in rear mixed-wheel link only (2.4 in / 61mm max rear tire width per manual with 6mm CEN clearance). Wireless/electronic shifting only (no mechanical rear derailleur housing routing); 55mm chainline only; 30-34T chainring; ISCG-05 chainguide tabs. 38.6mm seatpost collar; SWAT 4.0 internal downtube storage with reversible 2-bolt bottle mount; air or coil shock compatible (16mm / 30% recommended sag). Structural weight limit 125 kg (275 lb, rider and cargo); 2.3 kg (5 lb) cargo limit. Bare frame weight unpublished."
+    "notes": "2025 Stumpjumper 15 Carbon (FACT 11m chassis and rear-end, 2025 Stumpjumper Carbon User Manual Rev R7 06/26). 145mm rear travel; S2-S6 geometry measured with 150mm fork (561mm A2C, 44mm offset; 150-160mm fork travel range). Geometry reflects factory High Horst flip chip and 0 deg headset cup (Low Horst flip chip adds 6mm chainstay, -7mm BB height, -0.5 deg HTA; -1/+1 deg headset cup shifts HTA to 63.5/65.5 deg and BB height by -2/+1mm). Seat tube angle 76.5 deg per User Manual effective STA at stack (product page lists 77.0 deg at 690mm saddle height). S1 and S2 are compatible with a 27.5 in rear mixed-wheel link only (2.4 in / 61mm max rear tire width per manual with 6mm CEN clearance). Wireless/electronic shifting only (no mechanical rear derailleur housing routing); 55mm chainline only; 30-34T chainring; ISCG-05 chainguide tabs. 38.6mm seatpost collar; SWAT 4.0 internal downtube storage with reversible 2-bolt bottle mount; air or coil shock compatible (16mm / 30% recommended sag). Structural weight limit 125 kg (275 lb, rider and cargo); 2.3 kg (5 lb) cargo limit. Bare frame weight unpublished.",
+    "forkTravelRangeMm": {
+      "min": 150,
+      "max": 160
+    }
   }
 }

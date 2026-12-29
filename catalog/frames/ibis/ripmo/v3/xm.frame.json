@@ -61,7 +61,11 @@
     ],
     "drivetrain": {
       "frontDerailleurCompatible": false,
-      "maxChainring1xTeeth": 34
+      "maxChainring1xTeeth": 34,
+      "chainlineRangeMm": {
+        "min": 55,
+        "max": 55
+      }
     },
     "mounts": [
       {
@@ -131,6 +135,10 @@
     },
     "sourceUrl": "https://www.ibiscycles.com/bikes/ripmo",
     "asOf": "2026-12-27",
-    "notes": "Ibis Ripmo V3 carbon dw-link frame, 150mm rear travel, optimized for 160mm fork (575mm A2C, 44mm offset; 150-170mm compatible). Published geometry reflects the 29 in setting (XM ships 29er; flip chip supports 29 in or 27.5 in rear with 433mm MX chainstay and must match installed wheel size; seat tube angle measured at 745mm saddle height). Max tire 29x2.5 in or 27.5x2.5 in (63.5mm, min 8mm clearance). 55mm chainline (SRAM DUB Wide or Shimano 120/125 series cranks); 30T min / 34T max round chainring (32T max oval). 230x60mm air or coil shock compatible (MY26 frame-only ships with FOX FLOAT X2 Factory 230x60mm Traction Tune). Removable ISCG-05 tab mount sold separately; STOW internal downtube storage; fits one 26oz water bottle. Bare frame weight without shock unpublished; Ibis publishes 7.6 lbs (3.5 kg) for size XM with FOX FLOAT X shock."
+    "notes": "Ibis Ripmo V3 carbon dw-link frame, 150mm rear travel, optimized for 160mm fork (575mm A2C, 44mm offset; 150-170mm compatible). Published geometry reflects the 29 in setting (XM ships 29er; flip chip supports 29 in or 27.5 in rear with 433mm MX chainstay and must match installed wheel size; seat tube angle measured at 745mm saddle height). Max tire 29x2.5 in or 27.5x2.5 in (63.5mm, min 8mm clearance). 55mm chainline (SRAM DUB Wide or Shimano 120/125 series cranks); 30T min / 34T max round chainring (32T max oval). 230x60mm air or coil shock compatible (MY26 frame-only ships with FOX FLOAT X2 Factory 230x60mm Traction Tune). Removable ISCG-05 tab mount sold separately; STOW internal downtube storage; fits one 26oz water bottle. Bare frame weight without shock unpublished; Ibis publishes 7.6 lbs (3.5 kg) for size XM with FOX FLOAT X shock.",
+    "forkTravelRangeMm": {
+      "min": 150,
+      "max": 170
+    }
   }
 }

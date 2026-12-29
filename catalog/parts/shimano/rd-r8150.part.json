@@ -22,7 +22,8 @@
       "maxCogTeeth": 34,
       "minLowCogTeeth": 30,
       "minCogTeeth": 11,
-      "totalCapacityTeeth": 39
+      "totalCapacityTeeth": 39,
+      "maxFrontChainrings": 2
     },
     "interfaces": [
       {

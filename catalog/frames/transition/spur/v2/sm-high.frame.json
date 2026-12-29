@@ -56,7 +56,11 @@
     ],
     "drivetrain": {
       "frontDerailleurCompatible": false,
-      "maxChainring1xTeeth": 36
+      "maxChainring1xTeeth": 36,
+      "chainlineRangeMm": {
+        "min": 55,
+        "max": 55
+      }
     },
     "mounts": [
       {
@@ -128,6 +132,10 @@
     },
     "sourceUrl": "https://www.transitionbikes.com/Bikes/Spur",
     "asOf": "2026-12-25",
-    "notes": "Transition Spur V2 (2026) carbon flexstay frame, 120mm rear travel, optimized for 130mm fork (541mm A2C, 44mm offset; 120-140mm travel compatible, 42-44mm SBG offset). C.H.I.P.S. flip-chip High setting; effective seat tube angle measured at 600mm saddle height. Max rear tire 29x2.4 in (61mm). 55mm chainline, ISCG-05 chainguide mount, 37mm seat clamp, B.O.O.M. Box downtube storage, FSA No.42/48/ACB headset included with frameset. Bare frame weight unpublished (5.6 lbs / 2.54 kg claimed for Size MD frameset with FOX FLOAT SL Factory shock and headset)."
+    "notes": "Transition Spur V2 (2026) carbon flexstay frame, 120mm rear travel, optimized for 130mm fork (541mm A2C, 44mm offset; 120-140mm travel compatible, 42-44mm SBG offset). C.H.I.P.S. flip-chip High setting; effective seat tube angle measured at 600mm saddle height. Max rear tire 29x2.4 in (61mm). 55mm chainline, ISCG-05 chainguide mount, 37mm seat clamp, B.O.O.M. Box downtube storage, FSA No.42/48/ACB headset included with frameset. Bare frame weight unpublished (5.6 lbs / 2.54 kg claimed for Size MD frameset with FOX FLOAT SL Factory shock and headset).",
+    "forkTravelRangeMm": {
+      "min": 120,
+      "max": 140
+    }
   }
 }

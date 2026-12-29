@@ -54,7 +54,11 @@
     ],
     "drivetrain": {
       "frontDerailleurCompatible": false,
-      "maxChainring1xTeeth": 34
+      "maxChainring1xTeeth": 34,
+      "chainlineRangeMm": {
+        "min": 52,
+        "max": 55
+      }
     },
     "mounts": [
       {
@@ -140,6 +144,10 @@
     },
     "sourceUrl": "https://www.transitionbikes.com/Bikes/Sentinel",
     "asOf": "2026-12-29",
-    "notes": "Transition Sentinel V3 Carbon frame (150mm rear travel with 205x60mm trunnion shock; 160mm compatible with 205x65mm shock) in Low 29 in flip-chip setting (see md-mx for High MX 27.5 in rear setting; size SM ships stock MX, MD/LG ship 29 in or MX, XL ships 29 in and supports MX via lower shock flip chip). Geometry measured with 160mm fork (578mm A2C including headset, 44mm offset; 150-170mm fork travel approved); effective STA measured at 660mm saddle height with 69mm seat tube offset at BB. Current Bikes/Sentinel table prints 621mm MD 29 stack (3mm below the 10mm head-tube progression from 615mm SM to 633mm LG). Verified across Bikes/Sentinel, Bikes/Closeout/Sentinel, Product-Support-By-Model-Version-Details/Sentinel-Carbon/125, Sentinel_V3_Carbon_XOAXS_02.24.25.pdf, and Sentinel_V3_Carbon_XT_Suspension_Setup_Guide_.pdf. Max rear tire 29x2.5 in (63.5mm). 1x only, 52-55mm chainline, 34T max 1x chainring, ISCG-05 chainguide mount. 37.0mm carbon seatpost clamp; minimum seatpost insertion unpublished. 1 downtube bottle mount and B.O.O.M. Box internal storage with 2 bags (no top-tube, rack, or fender mounts). Bare frame weight, frameset SKUs, ASTM rating, max rider/system weight, and manufacture country are unpublished."
+    "notes": "Transition Sentinel V3 Carbon frame (150mm rear travel with 205x60mm trunnion shock; 160mm compatible with 205x65mm shock) in Low 29 in flip-chip setting (see md-mx for High MX 27.5 in rear setting; size SM ships stock MX, MD/LG ship 29 in or MX, XL ships 29 in and supports MX via lower shock flip chip). Geometry measured with 160mm fork (578mm A2C including headset, 44mm offset; 150-170mm fork travel approved); effective STA measured at 660mm saddle height with 69mm seat tube offset at BB. Current Bikes/Sentinel table prints 621mm MD 29 stack (3mm below the 10mm head-tube progression from 615mm SM to 633mm LG). Verified across Bikes/Sentinel, Bikes/Closeout/Sentinel, Product-Support-By-Model-Version-Details/Sentinel-Carbon/125, Sentinel_V3_Carbon_XOAXS_02.24.25.pdf, and Sentinel_V3_Carbon_XT_Suspension_Setup_Guide_.pdf. Max rear tire 29x2.5 in (63.5mm). 1x only, 52-55mm chainline, 34T max 1x chainring, ISCG-05 chainguide mount. 37.0mm carbon seatpost clamp; minimum seatpost insertion unpublished. 1 downtube bottle mount and B.O.O.M. Box internal storage with 2 bags (no top-tube, rack, or fender mounts). Bare frame weight, frameset SKUs, ASTM rating, max rider/system weight, and manufacture country are unpublished.",
+    "forkTravelRangeMm": {
+      "min": 150,
+      "max": 170
+    }
   }
 }

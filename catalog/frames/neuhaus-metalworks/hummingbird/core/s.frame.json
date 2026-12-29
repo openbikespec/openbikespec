@@ -46,7 +46,11 @@
       }
     ],
     "drivetrain": {
-      "maxChainring1xTeeth": 34
+      "maxChainring1xTeeth": 34,
+      "chainlineRangeMm": {
+        "min": 52,
+        "max": 55
+      }
     },
     "mounts": [
       {
@@ -96,6 +100,10 @@
     },
     "sourceUrl": "https://neuhausmetalworks.com/products/hummingbird",
     "asOf": "2026-12-20",
-    "notes": "Core Collection quad-butted heat-treated 4130 steel hardtail. Designed around 120mm fork (130mm max); offset and A2C unpublished. Chainstay adjustable 420-435mm via sliding dropouts; wheelbase 1124mm is min (420mm). Max tire 29x2.6 in (66mm). Chainline 52-55mm. Rear brake mount type, stock slider hanger (UDH vs standard), origin country, weight, and standover are not published verbatim on product page."
+    "notes": "Core Collection quad-butted heat-treated 4130 steel hardtail. Designed around 120mm fork (130mm max); offset and A2C unpublished. Chainstay adjustable 420-435mm via sliding dropouts; wheelbase 1124mm is min (420mm). Max tire 29x2.6 in (66mm). Chainline 52-55mm. Rear brake mount type, stock slider hanger (UDH vs standard), origin country, weight, and standover are not published verbatim on product page.",
+    "forkTravelRangeMm": {
+      "min": 120,
+      "max": 130
+    }
   }
 }

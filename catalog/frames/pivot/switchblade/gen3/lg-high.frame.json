@@ -64,7 +64,11 @@
     ],
     "drivetrain": {
       "frontDerailleurCompatible": false,
-      "maxChainring1xTeeth": 36
+      "maxChainring1xTeeth": 36,
+      "chainlineRangeMm": {
+        "min": 55,
+        "max": 57
+      }
     },
     "mounts": [
       {
@@ -154,6 +158,9 @@
     },
     "sourceUrl": "https://www.pivotcycles.com/en-us/bikes/switchblade",
     "asOf": "2026-12-26",
-    "notes": "Pivot Switchblade Gen 3 (SWBV6) carbon dw-link frame, 142mm rear travel, designed for 160mm max travel fork (44mm offset). Flip-chip High setting (ships in Low; High recommended for MX 27.5 in rear or 27.5+ setups). Super Boost Plus 12x157mm UDH rear spacing (55-57mm chainline, >=168mm Q-factor cranks; 32T optimal, 36T max chainring). Max rear tire 29x2.5 in (63.5mm) or 27.5x2.8 in (71.1mm, up to 40mm inner rim width). ISCG-05 chainguide tabs; 36.4/36.5mm seatpost clamp; ASTM Condition 1-4; 305 lb (138 kg) frame max rider weight (286 lb / 130 kg complete build recommendation). Coil shocks compatible (FOX DHX2 recommended; Marzocchi Bomber CR does not clear downtube at bottom-out). Size-specific bare frame weight unpublished (Pivot lists starting frame weight at 5.7 lb / 2.59 kg without size or shock specification)."
+    "notes": "Pivot Switchblade Gen 3 (SWBV6) carbon dw-link frame, 142mm rear travel, designed for 160mm max travel fork (44mm offset). Flip-chip High setting (ships in Low; High recommended for MX 27.5 in rear or 27.5+ setups). Super Boost Plus 12x157mm UDH rear spacing (55-57mm chainline, >=168mm Q-factor cranks; 32T optimal, 36T max chainring). Max rear tire 29x2.5 in (63.5mm) or 27.5x2.8 in (71.1mm, up to 40mm inner rim width). ISCG-05 chainguide tabs; 36.4/36.5mm seatpost clamp; ASTM Condition 1-4; 305 lb (138 kg) frame max rider weight (286 lb / 130 kg complete build recommendation). Coil shocks compatible (FOX DHX2 recommended; Marzocchi Bomber CR does not clear downtube at bottom-out). Size-specific bare frame weight unpublished (Pivot lists starting frame weight at 5.7 lb / 2.59 kg without size or shock specification).",
+    "forkTravelRangeMm": {
+      "max": 160
+    }
   }
 }

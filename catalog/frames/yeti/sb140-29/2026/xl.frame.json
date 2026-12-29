@@ -56,7 +56,11 @@
     ],
     "drivetrain": {
       "frontDerailleurCompatible": false,
-      "maxChainring1xTeeth": 34
+      "maxChainring1xTeeth": 34,
+      "chainlineRangeMm": {
+        "min": 55,
+        "max": 55
+      }
     },
     "mounts": [
       {
@@ -132,6 +136,11 @@
     },
     "sourceUrl": "https://yeticycles.com/en-us/bikes/sb140",
     "asOf": "2026-12-26",
-    "notes": "Yeti SB140 29 (MY26) TURQ Series carbon frame, 140mm Switch Infinity V2 rear travel, geometry measured with 160mm fork (575mm A2C, 44mm offset; 150-160mm recommended, tested up to 180mm / 595mm max A2C). Max rear tire 29x2.6 in (66mm). 55mm Boost chainline (wide Q-factor cranks); min/max round chainring 28T/34T (30T/32T oval) with 4mm min chainstay clearance. Integrated 3-bolt ISCG-05 tabs; 36.4mm seatpost clamp; M12x1.0x172mm UDH rear thru-axle. MY26 Owner's Manual specifies 180mm post mount and 203mm max rear rotor (web FAQ lists 220mm). Air and coil 210x55mm shocks compatible (30% recommended sag). Bare frame weight without shock unpublished (7.44 lb / 3.37 kg claimed for TURQ Series frameset with FOX Factory FLOAT X shock; C/Series frame ~220g heavier)."
+    "notes": "Yeti SB140 29 (MY26) TURQ Series carbon frame, 140mm Switch Infinity V2 rear travel, geometry measured with 160mm fork (575mm A2C, 44mm offset; 150-160mm recommended, tested up to 180mm / 595mm max A2C). Max rear tire 29x2.6 in (66mm). 55mm Boost chainline (wide Q-factor cranks); min/max round chainring 28T/34T (30T/32T oval) with 4mm min chainstay clearance. Integrated 3-bolt ISCG-05 tabs; 36.4mm seatpost clamp; M12x1.0x172mm UDH rear thru-axle. MY26 Owner's Manual specifies 180mm post mount and 203mm max rear rotor (web FAQ lists 220mm). Air and coil 210x55mm shocks compatible (30% recommended sag). Bare frame weight without shock unpublished (7.44 lb / 3.37 kg claimed for TURQ Series frameset with FOX Factory FLOAT X shock; C/Series frame ~220g heavier).",
+    "forkTravelRangeMm": {
+      "min": 150,
+      "max": 180
+    },
+    "maxForkAxleToCrownMm": 595
   }
 }
