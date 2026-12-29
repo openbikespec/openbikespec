@@ -10876,4 +10876,227 @@ describe('catalog consumer robustness', () => {
     expect(nonHooklessOnTriad.status).toBe('compatible');
     expect(nonHooklessOnTriad.mismatches).toEqual([]);
   });
+
+  it('evaluates WTB Raddler, Resolute, Venture, and Ranger SG2 bikepacking tires across 700c, 650b, 29er, rim-width, and hookless builds', () => {
+    const raddler44 = getPart('openbikespec.org/part/wtb/raddler-700x44-tcs-light-fast-rolling-sg2');
+    const resolute42 = getPart(
+      'openbikespec.org/part/wtb/resolute-700x42-tcs-light-fast-rolling-sg2',
+    );
+    const venture47 = getPart('openbikespec.org/part/wtb/venture-650x47-tcs-light-fast-rolling-sg2');
+    const ranger225 = getPart(
+      'openbikespec.org/part/wtb/ranger-29x2-25-tcs-light-fast-rolling-sg2',
+    );
+
+    for (const [
+      tire,
+      expectedModel,
+      expectedSku,
+      expectedWeight,
+      expectedBsd,
+      expectedWidth,
+      expectedRecRim,
+    ] of [
+      [raddler44, 'Raddler', 'W010-0851', 547, 622, 44, { min: 19, max: 25 }],
+      [resolute42, 'Resolute', 'W010-0848', 565, 622, 42, { min: 19, max: 25 }],
+      [venture47, 'Venture', 'W010-0843', 617, 584, 44, { min: 19, max: 25 }],
+      [ranger225, 'Ranger', 'W010-0877', 832, 622, 55, { min: 25, max: 35 }],
+    ] as const) {
+      expect(tire.type).toBe('tire');
+      expect(tire.brand).toBe('WTB');
+      expect(tire.model).toBe(expectedModel);
+      expect(tire.sku).toBe(expectedSku);
+      expect(tire.weightGrams).toBe(expectedWeight);
+      expect(tire.weightSource).toBe('claimed');
+      expect(tire.provenance?.originCountries).toEqual([]);
+      expect(tire.tire?.bsdMm).toBe(expectedBsd);
+      expect(tire.tire?.widthMm).toBe(expectedWidth);
+      expect(tire.tire?.tubelessReady).toBe(true);
+      expect(tire.tire?.hooklessCompatible).toBeUndefined();
+      expect(tire.tire?.maxHooklessPressureBar).toBeUndefined();
+      expect(tire.tire?.recommendedRimWidthMm).toEqual(expectedRecRim);
+    }
+
+    const crux56 = getFrame('openbikespec.org/frame/specialized/s-works-crux/2026/56');
+    const cruxFork = crux56.stockForkId ? getPart(crux56.stockForkId) : undefined;
+    const midnight54 = getFrame('openbikespec.org/frame/surly/midnight-special/gen1/54');
+    const midnightFork = midnight54.stockForkId ? getPart(midnight54.stockForkId) : undefined;
+    const aspero56 = getFrame('openbikespec.org/frame/cervelo/aspero/mk1/56-fwd');
+    const asperoFork = aspero56.stockForkId ? getPart(aspero56.stockForkId) : undefined;
+    const sutra54 = getFrame('openbikespec.org/frame/kona/sutra-ltd/2026/54');
+    const sutraFork = sutra54.stockForkId ? getPart(sutra54.stockForkId) : undefined;
+    const cutthroat56 = getFrame('openbikespec.org/frame/salsa/cutthroat-c/2026/56');
+    const cutthroatFork = cutthroat56.stockForkId ? getPart(cutthroat56.stockForkId) : undefined;
+    const domane56 = getFrame('openbikespec.org/frame/trek/domane-sl/gen4/56');
+    const domaneFork = domane56.stockForkId ? getPart(domane56.stockForkId) : undefined;
+    const topstone56 = getFrame('openbikespec.org/frame/cannondale/topstone-carbon/gen3/56');
+    const topstoneFork = topstone56.stockForkId ? getPart(topstone56.stockForkId) : undefined;
+
+    const dtGr1600700c = getPart(
+      'openbikespec.org/part/dt-swiss/gr-1600-spline-25-700c-centerlock-xdr',
+    );
+    const dtGr1600650b = getPart(
+      'openbikespec.org/part/dt-swiss/gr-1600-spline-25-650b-centerlock-xdr',
+    );
+    const dtG1800700c = getPart(
+      'openbikespec.org/part/dt-swiss/g-1800-spline-20-700c-centerlock-xdr',
+    );
+    const dtEx170029 = getPart(
+      'openbikespec.org/part/dt-swiss/ex-1700-classic-30-29-boost-centerlock-xd',
+    );
+    const dtEx1700275 = getPart(
+      'openbikespec.org/part/dt-swiss/ex-1700-classic-30-27-5-boost-centerlock-xd',
+    );
+    const dtXm1700275 = getPart(
+      'openbikespec.org/part/dt-swiss/xm-1700-spline-30-27-5-boost-centerlock-xd',
+    );
+    const dtXmc150029 = getPart(
+      'openbikespec.org/part/dt-swiss/xmc-1500-spline-30-29-boost-centerlock-xd',
+    );
+    const reserve4249Ta = getPart(
+      'openbikespec.org/part/reserve/42-49-ta-700c-dt350-centerlock-xdr',
+    );
+    const zipp303S = getPart('openbikespec.org/part/zipp/303-s-700c-centerlock-xdr');
+    const zipp303Xplr = getPart('openbikespec.org/part/zipp/303-xplr-s-700c-centerlock-xdr');
+
+    // Valid 700c gravel builds: Raddler 700x44 & Resolute 700x42 on S-Works Crux (47mm) + 24mm GR 1600
+    for (const tire of [raddler44, resolute42]) {
+      const cruxBuild = evaluateBuildCompatibility([dtGr1600700c, tire], {
+        frame: crux56,
+        stockFork: cruxFork,
+      });
+      expect(cruxBuild.status).toBe('compatible');
+      expect(cruxBuild.mismatches).toEqual([]);
+      expect(cruxBuild.warnings).toEqual([]);
+      expect(cruxBuild.unknownParts).toBe(0);
+    }
+
+    // Valid 700c boundary build: Resolute 700x42 fits Surly Midnight Special (42mm 700c max)
+    const midnightResolute = evaluateBuildCompatibility([dtGr1600700c, resolute42], {
+      frame: midnight54,
+      stockFork: midnightFork,
+    });
+    expect(midnightResolute.status).toBe('compatible');
+    expect(midnightResolute.mismatches).toEqual([]);
+    expect(midnightResolute.warnings).toEqual([]);
+
+    // Valid 650b bikepacking/gravel builds: Venture 650x47 (44-584) on Midnight Special & Aspero + 24mm 650b GR 1600
+    for (const [frame, stockFork] of [
+      [midnight54, midnightFork],
+      [aspero56, asperoFork],
+    ] as const) {
+      const build650b = evaluateBuildCompatibility([dtGr1600650b, venture47], {
+        frame,
+        stockFork,
+      });
+      expect(build650b.status).toBe('compatible');
+      expect(build650b.mismatches).toEqual([]);
+      expect(build650b.warnings).toEqual([]);
+      expect(build650b.unknownParts).toBe(0);
+    }
+
+    // Valid 29er bikepacking builds: Ranger 29x2.25" (55-622) on Kona Sutra LTD (57.2mm) & Salsa Cutthroat C (61mm)
+    const sutraRanger = evaluateBuildCompatibility([dtG1800700c, ranger225], {
+      frame: sutra54,
+      stockFork: sutraFork,
+    });
+    expect(sutraRanger.status).toBe('compatible');
+    expect(sutraRanger.mismatches).toEqual([]);
+    expect(sutraRanger.warnings).toEqual([]);
+    expect(sutraRanger.unknownParts).toBe(0);
+
+    const cutthroatRanger = evaluateBuildCompatibility([dtEx170029, ranger225], {
+      frame: cutthroat56,
+      stockFork: cutthroatFork,
+    });
+    expect(cutthroatRanger.status).toBe('compatible');
+    expect(cutthroatRanger.mismatches).toEqual([]);
+    expect(cutthroatRanger.warnings).toEqual([]);
+    expect(cutthroatRanger.unknownParts).toBe(0);
+
+    // Invalid wheel BSD mismatches: Venture 650x47 (584) rejected on 700c wheelset; 700c/29" WTB tires rejected on 650b
+    const ventureOn700c = evaluateBundleCompatibility([dtGr1600700c, venture47], undefined);
+    expect(ventureOn700c.status).toBe('mismatch');
+    expect(ventureOn700c.mismatches.some((m) => m.comparison.role === 'wheel_bsd')).toBe(true);
+
+    for (const tire622 of [raddler44, resolute42, ranger225]) {
+      const bsd622On650b = evaluateBundleCompatibility([dtGr1600650b, tire622], undefined);
+      expect(bsd622On650b.status).toBe('mismatch');
+      expect(bsd622On650b.mismatches.some((m) => m.comparison.role === 'wheel_bsd')).toBe(true);
+    }
+
+    // Invalid frame clearances: Raddler 44mm exceeds Midnight Special 42mm 700c; Ranger 55mm exceeds Domane 38mm & Crux 47mm
+    const raddlerOnMidnight = evaluateBuildCompatibility([dtGr1600700c, raddler44], {
+      frame: midnight54,
+      stockFork: midnightFork,
+    });
+    expect(raddlerOnMidnight.status).toBe('mismatch');
+    expect(raddlerOnMidnight.mismatches.some((m) => m.comparison.role === 'tire_clearance')).toBe(
+      true,
+    );
+
+    for (const [frame, stockFork] of [
+      [domane56, domaneFork],
+      [crux56, cruxFork],
+    ] as const) {
+      const rangerTooWide = evaluateBuildCompatibility([dtG1800700c, ranger225], {
+        frame,
+        stockFork,
+      });
+      expect(rangerTooWide.status).toBe('mismatch');
+      expect(rangerTooWide.mismatches.some((m) => m.comparison.role === 'tire_clearance')).toBe(
+        true,
+      );
+    }
+
+    // Mixed front/rear clearance warning: Ranger 55mm fits Topstone Carbon 56mm fork but exceeds 52mm rear clearance
+    const rangerOnTopstone = evaluateBuildCompatibility([dtG1800700c, ranger225], {
+      frame: topstone56,
+      stockFork: topstoneFork,
+    });
+    expect(rangerOnTopstone.status).toBe('compatible');
+    expect(rangerOnTopstone.mismatches).toEqual([]);
+    expect(rangerOnTopstone.warnings.some((w) => w.code === 'TIRE_POSITION_CLEARANCE')).toBe(true);
+
+    // Invalid rim tire-width bounds: Raddler 44mm / Resolute 42mm exceed Reserve 42|49 TA 40mm max;
+    // Venture 44-584 is below DT EX 1700 27.5" 47mm min
+    for (const tire of [raddler44, resolute42]) {
+      const roadRimFail = evaluateBundleCompatibility([reserve4249Ta, tire], undefined);
+      expect(roadRimFail.status).toBe('mismatch');
+      expect(roadRimFail.mismatches.some((m) => m.comparison.key === 'wheel_bsd::tire_width')).toBe(
+        true,
+      );
+    }
+
+    const ventureOnEx1700275 = evaluateBundleCompatibility([dtEx1700275, venture47], undefined);
+    expect(ventureOnEx1700275.status).toBe('mismatch');
+    expect(
+      ventureOnEx1700275.mismatches.some((m) => m.comparison.key === 'wheel_bsd::tire_width'),
+    ).toBe(true);
+
+    // Advisory rim-width recommendation warnings (never hard mismatches):
+    // Raddler (19-25mm) on 26mm G 1800 & 32mm 303 XPLR S; Venture (19-25mm) on 30mm XM 1700; Ranger (25-35mm) on 24mm GR 1600
+    for (const [wheel, tire] of [
+      [dtG1800700c, raddler44],
+      [zipp303Xplr, raddler44],
+      [dtXm1700275, venture47],
+      [dtGr1600700c, ranger225],
+    ] as const) {
+      const rimRecWarn = evaluateBundleCompatibility([wheel, tire], undefined);
+      expect(rimRecWarn.status).toBe('compatible');
+      expect(rimRecWarn.mismatches).toEqual([]);
+      expect(rimRecWarn.warnings.map((w) => w.code)).toContain('TIRE_RIM_WIDTH_RECOMMENDATION');
+    }
+
+    // Documented Layer 3 blind spot (Runs 74 & 93): omitted tire.hooklessCompatible passes silently on hookless rims
+    for (const [hooklessWheel, tire] of [
+      [zipp303S, raddler44],
+      [dtXmc150029, ranger225],
+      [zipp303Xplr, ranger225],
+    ] as const) {
+      const hooklessSilentPass = evaluateBundleCompatibility([hooklessWheel, tire], undefined);
+      expect(hooklessSilentPass.status).toBe('compatible');
+      expect(hooklessSilentPass.mismatches).toEqual([]);
+      expect(hooklessSilentPass.warnings).toEqual([]);
+    }
+  });
 });
