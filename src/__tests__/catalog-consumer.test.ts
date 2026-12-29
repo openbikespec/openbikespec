@@ -11465,4 +11465,212 @@ describe('catalog consumer robustness', () => {
     expect(roadWide40tOnBc.status).toBe('compatible');
     expect(roadWide40tOnBc.warnings).toEqual([]);
   });
+
+  it('evaluates Chromag Rootdown Series VI frames (S-XL), OSX 35 bar, and Dagga/Scarab pedals across cockpit, UDH, dropper insertion, rotor, and clearance checks', () => {
+    const osxBar = getPart('openbikespec.org/part/chromag/osx-35-25mm-800mm');
+    const dagga = getPart('openbikespec.org/part/chromag/dagga');
+    const scarab = getPart('openbikespec.org/part/chromag/scarab');
+
+    expect(osxBar.weightGrams).toBeNull();
+    expect(osxBar.weightSource).toBeUndefined();
+    expect(osxBar.provenance?.originCountries).toEqual([]);
+    expect(osxBar.handlebar).toEqual({
+      barStyle: 'flat-bar',
+      widthMm: 800,
+      riseMm: 25,
+      backsweepDeg: 8,
+      upsweepDeg: 5,
+    });
+    expect(dagga.weightGrams).toBe(480);
+    expect(dagga.weightSource).toBe('claimed');
+    expect(dagga.provenance?.originCountries).toEqual([]);
+    expect(scarab.weightGrams).toBe(430);
+    expect(scarab.weightSource).toBe('claimed');
+    expect(scarab.provenance?.originCountries).toEqual([]);
+
+    for (const [size, expectedWeight, expectedInsertion] of [
+      ['s', null, 188],
+      ['m', null, 226],
+      ['m-l', 3234, 251],
+      ['l', null, 276],
+      ['xl', null, 314],
+    ] as const) {
+      const frame = getFrame(`openbikespec.org/frame/chromag/rootdown/series-vi/${size}`);
+      expect(frame.weightGrams).toBe(expectedWeight);
+      expect(frame.weightSource).toBe(expectedWeight === null ? undefined : 'claimed');
+      expect(frame.maxSystemWeightKg).toBeUndefined();
+      expect(frame.provenance?.originCountries).toEqual(['TW']);
+      expect(frame.geometry?.fork).toEqual({ travelMm: 160 });
+      const seatpostIface = frame.interfaces?.find((i) => i.role === 'seatpost');
+      expect(seatpostIface?.params?.maxInsertionMm).toBe(expectedInsertion);
+    }
+
+    const rootdownS = getFrame('openbikespec.org/frame/chromag/rootdown/series-vi/s');
+    const rootdownM = getFrame('openbikespec.org/frame/chromag/rootdown/series-vi/m');
+    const rootdownMl = getFrame('openbikespec.org/frame/chromag/rootdown/series-vi/m-l');
+    const rootdownL = getFrame('openbikespec.org/frame/chromag/rootdown/series-vi/l');
+
+    // Valid 160mm steel trail hardtail build on Rootdown Series VI (L): Lyrik 160mm Boost fork,
+    // Cane Creek 40 ZS44/ZS56 headset, Race Face Turbine 35mm stem + Chromag OSX 35 bar,
+    // OneUp V3 31.6x150mm dropper + Wolf Tooth ReMote Pro, GX Eagle Transmission (UDH + BSA-73),
+    // Race Face Turbine 30 29" Boost 6-bolt XD wheelset, SRAM Maven Silver + HS2 180mm 6-bolt rotors,
+    // and Maxxis Minion DHF 29x2.5" tire
+    const validTrailBuild = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/rockshox/fs-lyrk-ult-d2-29-160mm-44mm'),
+        getPart('openbikespec.org/part/cane-creek/40-zs44-zs56-40'),
+        getPart('openbikespec.org/part/race-face/turbine-stem-35mm-40mm'),
+        osxBar,
+        getPart('openbikespec.org/part/oneup/dropper-post-v3-31-6-150mm'),
+        getPart('openbikespec.org/part/wolf-tooth/remote-pro-22-2mm'),
+        ...getBundleParts('openbikespec.org/bundle/sram/gx-eagle-transmission-1x12-10-52t'),
+        getPart('openbikespec.org/part/race-face/turbine-30-29-boost-6-bolt-xd'),
+        getPart('openbikespec.org/part/sram/db-mvn-slv-a1'),
+        getPart('openbikespec.org/part/sram/rt-hs-2-a1-180mm-6-bolt'),
+        getPart('openbikespec.org/part/maxxis/minion-dhf-29x2-50-wt-3c-maxxterra-exo-tr'),
+      ],
+      { frame: rootdownL },
+    );
+    expect(validTrailBuild.status).toBe('compatible');
+    expect(validTrailBuild.mismatches).toEqual([]);
+    expect(validTrailBuild.warnings).toEqual([]);
+    expect(validTrailBuild.unknownParts).toBe(0);
+
+    // Adding zero-interface Chromag Dagga or Scarab flat pedals yields no_known_conflicts and marks only the pedal unknown
+    for (const pedal of [dagga, scarab]) {
+      const withPedal = evaluateBuildCompatibility(
+        [
+          getPart('openbikespec.org/part/rockshox/fs-lyrk-ult-d2-29-160mm-44mm'),
+          getPart('openbikespec.org/part/race-face/turbine-stem-35mm-40mm'),
+          osxBar,
+          pedal,
+        ],
+        { frame: rootdownMl },
+      );
+      expect(withPedal.status).toBe('no_known_conflicts');
+      expect(withPedal.mismatches).toEqual([]);
+      expect(withPedal.warnings).toEqual([]);
+      expect(withPedal.unknownParts).toBe(1);
+    }
+
+    // Valid 27.5+ rear clearance: 27.5x2.8" (71.1mm) clears 584 rear max while 27.5x3.0" (76.2mm) is rejected
+    const plus275Fit = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/rockshox/fs-lyrk-ult-d2-27-5-160mm-37mm'),
+        {
+          name: 'Synthetic 27.5x2.80 Tire',
+          type: 'tire',
+          tire: { bsdMm: 584, widthMm: 71.1 },
+          interfaces: [{ role: 'wheel_bsd', spec: '584' }],
+        },
+      ],
+      { frame: rootdownMl },
+    );
+    expect(plus275Fit.status).toBe('compatible');
+    expect(plus275Fit.mismatches).toEqual([]);
+
+    const plus275TooWide = evaluateBuildCompatibility(
+      [
+        {
+          name: 'Synthetic 27.5x3.00 Tire',
+          type: 'tire',
+          tire: { bsdMm: 584, widthMm: 76.2 },
+          interfaces: [{ role: 'wheel_bsd', spec: '584' }],
+        },
+      ],
+      { frame: rootdownMl },
+    );
+    expect(plus275TooWide.status).toBe('mismatch');
+    expect(plus275TooWide.mismatches.some((m) => m.comparison.role === 'tire_clearance')).toBe(
+      true,
+    );
+
+    // Invalid: 29x2.6" (66mm) exceeds Rootdown 29x2.5" (63.5mm) rear clearance
+    const tire29x26OnRootdown = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/maxxis/rekon-29x2-60-dual-exo-tr')],
+      { frame: rootdownL },
+    );
+    expect(tire29x26OnRootdown.status).toBe('mismatch');
+    expect(
+      tire29x26OnRootdown.mismatches.some((m) => m.comparison.role === 'tire_clearance'),
+    ).toBe(true);
+
+    // Cockpit clamp checks: OSX 35 bar (35.0mm) rejected by 31.8mm stem, and 23.8mm drop-bar lever rejected by 22.2mm control zone
+    const osxOn318Stem = evaluateBundleCompatibility(
+      [osxBar, getPart('openbikespec.org/part/zipp/service-course-stem-31-8mm-100mm')],
+      undefined,
+    );
+    expect(osxOn318Stem.status).toBe('mismatch');
+    expect(osxOn318Stem.mismatches.some((m) => m.comparison.role === 'handlebar_clamp')).toBe(true);
+
+    const dropLeverOnOsx = evaluateBundleCompatibility(
+      [osxBar, getPart('openbikespec.org/part/pnw/drop-bar-lever-kit-24mm')],
+      undefined,
+    );
+    expect(dropLeverOnOsx.status).toBe('mismatch');
+    expect(dropLeverOnOsx.mismatches.some((m) => m.comparison.role === 'control_clamp')).toBe(true);
+
+    // Size-specific seatpost max insertion: OneUp V3 31.6x150mm (244mm full insertion) warns on S (188mm)
+    // and M (226mm) but clears M/L (251mm) and L (276mm) with zero warnings
+    const oneUp150 = getPart('openbikespec.org/part/oneup/dropper-post-v3-31-6-150mm');
+    for (const smallFrame of [rootdownS, rootdownM]) {
+      const warnResult = evaluateBuildCompatibility([oneUp150], { frame: smallFrame });
+      expect(warnResult.status).toBe('compatible');
+      expect(warnResult.mismatches).toEqual([]);
+      expect(warnResult.warnings.map((w) => w.code)).toContain('SEATPOST_FULL_INSERTION');
+    }
+    for (const largerFrame of [rootdownMl, rootdownL]) {
+      const cleanResult = evaluateBuildCompatibility([oneUp150], { frame: largerFrame });
+      expect(cleanResult.status).toBe('compatible');
+      expect(cleanResult.mismatches).toEqual([]);
+      expect(cleanResult.warnings).toEqual([]);
+    }
+
+    // Invalid: 160mm rotor rejected on Rootdown's 180mm native post_mount rear brake mount
+    const rotor160OnRootdown = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/sram/rt-cln-a2-160mm-6-bolt')],
+      { frame: rootdownL },
+    );
+    expect(rotor160OnRootdown.status).toBe('mismatch');
+    expect(
+      rotor160OnRootdown.mismatches.some((m) => m.comparison.key === 'brake_mount::rotor_limit'),
+    ).toBe(true);
+
+    // Invalid: PF41-92 BB, IS41/IS52 headset, front derailleur, and 40T 1x crankset rejected on Rootdown
+    const invalidStandardsOnRootdown = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/sram/bb-dub-pf-a1-pf92'),
+        getPart('openbikespec.org/part/cane-creek/40-is41-is52-40'),
+        getPart('openbikespec.org/part/shimano/fd-rx820'),
+        getPart('openbikespec.org/part/sram/fc-apx-1w-d1-40t-170mm'),
+      ],
+      { frame: rootdownL },
+    );
+    expect(invalidStandardsOnRootdown.status).toBe('mismatch');
+    expect(
+      invalidStandardsOnRootdown.mismatches.some((m) => m.comparison.role === 'bottom_bracket'),
+    ).toBe(true);
+    expect(
+      invalidStandardsOnRootdown.mismatches.some((m) => m.comparison.role === 'headset'),
+    ).toBe(true);
+    expect(
+      invalidStandardsOnRootdown.mismatches.some(
+        (m) => m.comparison.key === 'drivetrain::front_derailleur',
+      ),
+    ).toBe(true);
+    expect(
+      invalidStandardsOnRootdown.mismatches.some(
+        (m) => m.comparison.key === 'drivetrain::frame_chainring_clearance',
+      ),
+    ).toBe(true);
+
+    // Pinned Layer 3 blind spot: 180mm ZEB fork currently passes silently on Rootdown (150-170mm approved)
+    // until queued frame.forkTravelRangeMm lands in a dedicated schema PR
+    const zeb180OnRootdown = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/rockshox/fs-zeb-ult-a3-29-180mm-44mm')],
+      { frame: rootdownL },
+    );
+    expect(zeb180OnRootdown.status).toBe('compatible');
+    expect(zeb180OnRootdown.warnings).toEqual([]);
+  });
 });
