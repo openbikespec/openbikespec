@@ -1,0 +1,41 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/cane-creek/eesilk-plus-alloy-27-2mm",
+    "name": "Cane Creek eeSilk+ Alloy Suspension Seatpost (27.2mm, 387mm)",
+    "type": "seatpost",
+    "tags": [
+      "gravel",
+      "bikepacking",
+      "road",
+      "alloy",
+      "suspension"
+    ],
+    "brand": "Cane Creek",
+    "model": "eeSilk+ Alloy Suspension Seatpost",
+    "sku": "SP8A272",
+    "specs": "2014-T6 forged/machined aluminum suspension seatpost, 27.2mm diameter, 387mm total length (375mm bare tube), 35mm suspension travel, 12mm offset, 80mm min extension / 287mm max extension, 7mm round and 7x9mm oval saddle rail clamp, Medium elastomer installed, 250 lb (113 kg) max rider weight",
+    "weightGrams": 373,
+    "weightSource": "claimed",
+    "seatpost": {
+      "lengthMm": 387,
+      "setbackMm": 12
+    },
+    "interfaces": [
+      {
+        "role": "seatpost",
+        "spec": "27.2",
+        "params": {
+          "diameterMm": 27.2
+        }
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.canecreek.com/products/eesilk-1",
+    "asOf": "2026-12-29",
+    "notes": "Verified from canecreek.com/products/eesilk-1 and eeSilk__Instructions_2025_08_01.pdf (SKU SP8A272). Non-dropper suspension seatpost providing 35 mm travel (seatpost.travelMm omitted because that field represents dropper drop travel). 387 mm total length (375 mm bare tube), 12 mm offset, 80 mm minimum extension, and 287 mm maximum extension (minimum and maximum insertion depths in mm are unpublished and omitted). Saddle rail clamp supports 7 mm round and 7x9 mm oval rails; ships with Medium elastomer installed. Rated to 250 lb (113 kg) maximum rider weight (maxSystemWeightKg omitted because Cane Creek publishes a rider-only limit rather than total bike-plus-rider system weight). Country of manufacture is unpublished (originCountries left empty)."
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/cane-creek/eesilk-stem-cs-90mm",
+    "name": "Cane Creek eeSilk Stem CS (31.8mm, 90mm, -6°)",
+    "type": "stem",
+    "tags": [
+      "gravel",
+      "bikepacking",
+      "road",
+      "suspension"
+    ],
+    "brand": "Cane Creek",
+    "model": "eeSilk Stem CS",
+    "sku": "BAJ0070",
+    "specs": "90mm suspension stem with Compliance Switch (soft/firm), -6 deg non-reversible angle, up to 20mm suspension travel, 49mm steerer stack height (requires 52mm steerer), 31.8mm bar clamp, 28.6mm (1-1/8 in) threadless steerer clamp, Medium elastomer installed (Soft and Medium/Firm included)",
+    "weightGrams": null,
+    "stem": {
+      "lengthMm": 90,
+      "angleDeg": -6,
+      "reversible": false,
+      "stackHeightMm": 49
+    },
+    "interfaces": [
+      {
+        "role": "steerer",
+        "spec": "28.6_threadless",
+        "note": "49mm stack height requires 52mm steerer length"
+      },
+      {
+        "role": "handlebar_clamp",
+        "spec": "31.8"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.canecreek.com/products/eesilk-stem",
+    "asOf": "2026-12-29",
+    "notes": "Verified from canecreek.com/products/eesilk-stem and eeSilk_Stem_Instructions_2025_04_01.pdf (CS 90mm SKU BAJ0070; non-switch SL 90mm is BAJ0088). Non-reversible -6 deg stem (must be installed with Compliance Switch facing up and elastomer facing down) providing up to 20 mm suspension travel; ships with Medium elastomer installed plus Soft and Medium/Firm elastomers. 49 mm steerer stack height requires 52 mm of steerer length. Weight omitted (null) because Cane Creek publishes only a 225-235 g range across lengths rather than a 90 mm-specific weight. Bar clamp width, structural material, maximum rider weight, and country of manufacture are unpublished (originCountries left empty)."
+  }
+}

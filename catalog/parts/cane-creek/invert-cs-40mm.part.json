@@ -1,0 +1,68 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/cane-creek/invert-cs-40mm",
+    "name": "Cane Creek Invert Gravel CS (40mm)",
+    "type": "fork",
+    "tags": [
+      "gravel",
+      "suspension",
+      "700c"
+    ],
+    "brand": "Cane Creek",
+    "model": "Invert Gravel CS",
+    "sku": "BBG0005",
+    "specs": "700c inverted gravel suspension fork (CS variant), 40mm travel, 435mm axle-to-crown, 45mm offset, 30mm stanchions, 250 psi (17.2 bar) max air pressure, carbon crown and 300mm 1-1/8 to 1-1/2 in tapered steerer bonded to aluminum upper tubes, integrated 36-degree SHIS 40 crown race (51.8mm OD lower bearing), 12x100mm thru-axle, flat mount (160mm native / 180mm max), 700x50mm max tire clearance",
+    "weightGrams": null,
+    "fork": {
+      "offsetMm": 45,
+      "axleToCrownMm": 435,
+      "travelMm": 40
+    },
+    "clearances": [
+      {
+        "bsdMm": 622,
+        "position": "front",
+        "maxTireWidthMm": 50
+      }
+    ],
+    "interfaces": [
+      {
+        "role": "axle",
+        "position": "front",
+        "spec": "12x100",
+        "note": "Includes 12x100mm thru-axle (17 Nm torque; overall length and thread pitch unpublished)"
+      },
+      {
+        "role": "steerer",
+        "spec": "28.6_threadless",
+        "note": "300mm uncut carbon steerer (includes Ancora expansion plug)"
+      },
+      {
+        "role": "crown_race",
+        "spec": "40",
+        "note": "Integrated 36-degree SHIS 40 crown race (51.8mm OD lower bearing; includes 52mm ZN40 bearing)"
+      },
+      {
+        "role": "brake_mount",
+        "position": "front",
+        "spec": "flat_mount",
+        "params": {
+          "nativeRotorMm": 160,
+          "maxRotorMm": 180
+        },
+        "note": "160mm direct flat mount; 180mm compatible with rear +20mm flat-mount adapter"
+      }
+    ],
+    "provenance": {
+      "originCountries": [
+        "US"
+      ],
+      "originNote": "Hand-built in Fletcher, NC, USA per canecreek.com/products/invert."
+    },
+    "sourceUrl": "https://www.canecreek.com/products/invert",
+    "asOf": "2026-12-29",
+    "notes": "Verified from canecreek.com/products/invert and Invert_Manual_2026_10_29.pdf (CS 40mm SKU BBG0005; CS 30mm is BBG0007). Weight omitted (null) because Cane Creek publishes 1113 g for Invert CS generically without distinguishing 30 mm vs. 40 mm travel or steerer cut length. Carbon crown and 300 mm uncut tapered steerer (28.6 mm to 40 mm) bonded to aluminum upper tubes with integrated 36-degree SHIS 40 crown race (51.8 mm OD lower bearing); includes Ancora expansion plug and 52 mm ZN40 bearing. Includes 12x100 mm thru-axle (17 Nm; shaft length and thread pitch unpublished). Flat mount fits 160 mm rotors directly and 180 mm rotors using a rear +20 mm flat-mount adapter. Max tire clearance 700x50 mm (50-622); 650b clearance unpublished. Max pressure 250 psi (17.2 bar); rated to 250 lb (113 kg) maximum rider weight (maxSystemWeightKg omitted because Cane Creek publishes a rider-only limit rather than total bike-plus-rider system weight); ASTM rating unpublished."
+  }
+}
