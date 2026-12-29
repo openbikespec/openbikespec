@@ -9624,4 +9624,157 @@ describe('catalog consumer robustness', () => {
     expect(standalonePassing.checkedParts).toBe(0);
     expect(standalonePassing.mismatches).toEqual([]);
   });
+
+  it('validates Evil Offering LS 29er Super Boost trail builds across Low and X-Low flip-chip settings', () => {
+    const offeringSizes = [
+      's-low',
+      'm-low',
+      'l-low',
+      'xl-low',
+      's-x-low',
+      'm-x-low',
+      'l-x-low',
+      'xl-x-low',
+    ];
+    for (const slug of offeringSizes) {
+      const f = getFrame(`openbikespec.org/frame/evil/offering/ls/${slug}`);
+      expect(f.weightGrams).toBeNull();
+      expect(f.stockShockId).toBeUndefined();
+      expect(f.provenance?.originCountries).toEqual([]);
+      expect(f.geometry?.rearTravelMm).toBe(141);
+    }
+
+    const sLow = getFrame('openbikespec.org/frame/evil/offering/ls/s-low');
+    const mLow = getFrame('openbikespec.org/frame/evil/offering/ls/m-low');
+    const mXLow = getFrame('openbikespec.org/frame/evil/offering/ls/m-x-low');
+    const xlLow = getFrame('openbikespec.org/frame/evil/offering/ls/xl-low');
+
+    expect(sLow.geometry?.reachMm).toBe(448);
+    expect(mLow.geometry?.headTubeAngleDeg).toBe(66.4);
+    expect(mLow.geometry?.bbDropMm).toBe(26);
+    expect(mLow.geometry?.chainstayLengthMm).toBe(430);
+    expect(mXLow.geometry?.headTubeAngleDeg).toBe(65.8);
+    expect(mXLow.geometry?.bbDropMm).toBe(34);
+    expect(mXLow.geometry?.chainstayLengthMm).toBe(432);
+
+    const floatX185x55 = getPart('openbikespec.org/part/fox/float-x-factory-185x55-trunnion');
+    const lyrik150 = getPart('openbikespec.org/part/rockshox/fs-lyrk-ult-d2-29-150mm-44mm');
+    const dubBsa = getPart('openbikespec.org/part/sram/bb-dub-bsa-a1');
+    const x0Rd = getPart('openbikespec.org/part/sram/rd-x0-e-b1');
+    const axsPod = getPart('openbikespec.org/part/sram/ec-axs-pod-b1');
+    const x0Cassette = getPart('openbikespec.org/part/sram/cs-xs-1295-a1-10-52t');
+    const x0Chain = getPart('openbikespec.org/part/sram/cn-ttyp-x0-a1');
+    const oneUp309 = getPart('openbikespec.org/part/oneup/dropper-post-v3-30-9-150mm');
+    const dominionA4 = getPart('openbikespec.org/part/hayes/dominion-a4');
+    const dSeries203 = getPart('openbikespec.org/part/hayes/d-series-203mm-6-bolt');
+    const rekon29x26 = getPart('openbikespec.org/part/maxxis/rekon-29x2-60-dual-exo-tr');
+    const loamBar = getPart('openbikespec.org/part/pnw/loam-carbon-handlebar-35mm-38mm');
+
+    // Valid full 29er trail build on M Low and M X-Low (185x55 trunnion, 150mm tapered fork, BSA-73,
+    // UDH Transmission, 30.9x150mm dropper within 250mm max insertion, 203mm max rear rotor, 29x2.6 tire)
+    for (const frame of [mLow, mXLow]) {
+      const validBuild = evaluateBuildCompatibility(
+        [
+          lyrik150,
+          floatX185x55,
+          dubBsa,
+          x0Rd,
+          axsPod,
+          x0Cassette,
+          x0Chain,
+          oneUp309,
+          loamBar,
+          dominionA4,
+          dSeries203,
+          rekon29x26,
+        ],
+        { frame },
+      );
+      expect(validBuild.status).toBe('compatible');
+      expect(validBuild.mismatches).toEqual([]);
+      expect(validBuild.warnings).toEqual([]);
+      expect(validBuild.unknownParts).toBe(0);
+    }
+
+    // Invalid: standard 12x148 Boost rear wheelset rejected by Super Boost 12x157 dropouts
+    const boostWheelset = getPart(
+      'openbikespec.org/part/dt-swiss/ex-1700-classic-30-29-boost-centerlock-xd',
+    );
+    const boostWheelOnOffering = evaluateBuildCompatibility([lyrik150, boostWheelset], {
+      frame: mLow,
+    });
+    expect(boostWheelOnOffering.status).toBe('mismatch');
+    expect(boostWheelOnOffering.mismatches.some((m) => m.comparison.role === 'axle')).toBe(true);
+
+    // Invalid: wrong-stroke trunnion (185x52.5) and non-trunnion (210x55) shocks rejected on rear_shock
+    for (const badShockId of [
+      'openbikespec.org/part/fox/float-x-factory-185x52-5-trunnion',
+      'openbikespec.org/part/rockshox/rs-sdlx-ult-d1-210x55',
+    ]) {
+      const res = evaluateBuildCompatibility([getPart(badShockId)], { frame: mLow });
+      expect(res.status).toBe('mismatch');
+      expect(res.mismatches.some((m) => m.comparison.role === 'rear_shock')).toBe(true);
+    }
+
+    // Invalid: standard ZS44/ZS56 headset rejected by oversize ZS62/40 lower head tube bore
+    const zs56Headset = getPart('openbikespec.org/part/cane-creek/40-zs44-zs56-40');
+    const zs56OnOffering = evaluateBuildCompatibility([zs56Headset], { frame: mLow });
+    expect(zs56OnOffering.status).toBe('mismatch');
+    expect(zs56OnOffering.mismatches.some((m) => m.comparison.role === 'headset')).toBe(true);
+
+    // Invalid: PF41-92 press-fit bottom bracket rejected by BSA-73 threaded shell
+    const pf92Bb = getPart('openbikespec.org/part/sram/bb-dub-pf-a1-pf92');
+    const pf92OnOffering = evaluateBuildCompatibility([pf92Bb], { frame: mLow });
+    expect(pf92OnOffering.status).toBe('mismatch');
+    expect(pf92OnOffering.mismatches.some((m) => m.comparison.role === 'bottom_bracket')).toBe(
+      true,
+    );
+
+    // Invalid: 31.6mm seatpost rejected by 30.9mm seat tube
+    const transfer316 = getPart('openbikespec.org/part/fox/transfer-factory-31-6-150mm');
+    const post316OnOffering = evaluateBuildCompatibility([transfer316], { frame: mLow });
+    expect(post316OnOffering.status).toBe('mismatch');
+    expect(post316OnOffering.mismatches.some((m) => m.comparison.role === 'seatpost')).toBe(true);
+
+    // Advisory seatpost insertion warnings: OneUp V3 30.9x150mm (244mm full insertion) exceeds S (210mm),
+    // and Fox Transfer 30.9x180mm (288mm full insertion) exceeds XL (285mm)
+    const oneUpOnS = evaluateBuildCompatibility([oneUp309], { frame: sLow });
+    expect(oneUpOnS.status).toBe('compatible');
+    expect(oneUpOnS.warnings.map((w) => w.code)).toEqual(['SEATPOST_FULL_INSERTION']);
+
+    const transfer309x180 = getPart('openbikespec.org/part/fox/transfer-factory-30-9-180mm');
+    const transfer180OnXl = evaluateBuildCompatibility([transfer309x180], { frame: xlLow });
+    expect(transfer180OnXl.status).toBe('compatible');
+    expect(transfer180OnXl.warnings.map((w) => w.code)).toEqual(['SEATPOST_FULL_INSERTION']);
+
+    // Invalid: 1x-only frame rejects front derailleur and 38T 1x crankset (>36T maxChainring1xTeeth)
+    const grxFd = getPart('openbikespec.org/part/shimano/fd-rx820');
+    const fdOnOffering = evaluateBuildCompatibility([grxFd], { frame: mLow });
+    expect(fdOnOffering.status).toBe('mismatch');
+
+    const crank38t = getPart('openbikespec.org/part/shimano/fc-rx610-1-38t-170mm');
+    const crank38tOnOffering = evaluateBuildCompatibility([crank38t], { frame: mLow });
+    expect(crank38tOnOffering.status).toBe('mismatch');
+
+    // Advisory warning: 27.5" tire on 29er-only Offering LS triggers UNDECLARED_WHEEL_SIZE warning
+    const rekon275 = getPart('openbikespec.org/part/maxxis/rekon-27-5x2-60-dual-exo-tr');
+    const tire275OnOffering = evaluateBuildCompatibility([lyrik150, rekon275], { frame: mLow });
+    expect(tire275OnOffering.status).toBe('compatible');
+    expect(tire275OnOffering.warnings.some((w) => w.code === 'UNDECLARED_WHEEL_SIZE')).toBe(true);
+
+    // Documented Layer 3 blind spots (queued in docs/GOVERNANCE.md):
+    // 1. 52mm/55mm Boost cranks pass silently despite 56.5mm SuperBoost chainline requirement until frame.drivetrain.chainlineRangeMm lands
+    const boostCrank55 = getPart('openbikespec.org/part/sram/fc-x0-d1-32t-170mm');
+    const boostCrankOnOffering = evaluateBuildCompatibility([dubBsa, boostCrank55], {
+      frame: mLow,
+    });
+    expect(boostCrankOnOffering.status).toBe('compatible');
+    expect(boostCrankOnOffering.mismatches).toEqual([]);
+
+    // 2. 180mm fork passes silently despite 150-160mm recommended travel until frame.forkTravelRangeMm lands
+    const zeb180 = getPart('openbikespec.org/part/rockshox/fs-zeb-ult-a3-29-180mm-44mm');
+    const zebOnOffering = evaluateBuildCompatibility([zeb180], { frame: mLow });
+    expect(zebOnOffering.status).toBe('compatible');
+    expect(zebOnOffering.mismatches).toEqual([]);
+  });
 });
