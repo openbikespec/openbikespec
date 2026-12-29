@@ -25,6 +25,16 @@ export interface GeometrySanityFinding {
   deltaMm: number;
 }
 
+export interface SeatpostAxialSanityFinding {
+  rel: string;
+  id: string;
+  lengthMm: number;
+  fullInsertionMm: number;
+  stackHeightMm: number;
+  sumMm: number;
+  deltaMm: number;
+}
+
 export interface UnknownCompatibilityPartFinding {
   rel: string;
   id: string;
@@ -57,6 +67,7 @@ export interface CatalogAuditReport {
   missingSecondaryDimensions: MissingSecondaryDimensionFinding[];
   siblingDrift: SiblingDriftFinding[];
   geometrySanity: GeometrySanityFinding[];
+  seatpostAxialSanity: SeatpostAxialSanityFinding[];
   unknownCompatibilityParts: UnknownCompatibilityPartFinding[];
 }
 
@@ -69,6 +80,7 @@ const FRAME_INVARIANT_ROLES = [
 ] as const;
 
 const GEOMETRY_WHEELBASE_TOLERANCE_MM = 15;
+const SEATPOST_AXIAL_TOLERANCE_MM = 5;
 
 function toRate(filled: number, total: number): CoverageRate {
   return {
@@ -328,7 +340,36 @@ export function runCatalogAudit(options: RunCatalogAuditOptions): CatalogAuditRe
     }
   }
 
-  // 5. Parts with zero declared interfaces (always evaluate as unknown in Layer 3)
+  // 5. Seatpost axial-sum sanity (fullInsertionMm + stackHeightMm vs lengthMm)
+  const seatpostAxialSanity: SeatpostAxialSanityFinding[] = [];
+  for (const entry of scopedParts) {
+    const p = entry.doc.part;
+    const sp = p.seatpost;
+    if (
+      p.type !== 'seatpost' ||
+      !sp ||
+      typeof sp.lengthMm !== 'number' ||
+      typeof sp.fullInsertionMm !== 'number' ||
+      typeof sp.stackHeightMm !== 'number'
+    ) {
+      continue;
+    }
+    const sumMm = sp.fullInsertionMm + sp.stackHeightMm;
+    const delta = sumMm - sp.lengthMm;
+    if (Math.abs(delta) > SEATPOST_AXIAL_TOLERANCE_MM) {
+      seatpostAxialSanity.push({
+        rel: entry.rel,
+        id: p.id ?? entry.rel,
+        lengthMm: sp.lengthMm,
+        fullInsertionMm: sp.fullInsertionMm,
+        stackHeightMm: sp.stackHeightMm,
+        sumMm: Math.round(sumMm * 10) / 10,
+        deltaMm: Math.round(delta * 10) / 10,
+      });
+    }
+  }
+
+  // 6. Parts with zero declared interfaces (always evaluate as unknown in Layer 3)
   const unknownCompatibilityParts: UnknownCompatibilityPartFinding[] = [];
   for (const entry of scopedParts) {
     const p = entry.doc.part;
@@ -353,6 +394,7 @@ export function runCatalogAudit(options: RunCatalogAuditOptions): CatalogAuditRe
     missingSecondaryDimensions,
     siblingDrift,
     geometrySanity,
+    seatpostAxialSanity,
     unknownCompatibilityParts,
   };
 }

@@ -249,6 +249,14 @@ function cmdAudit(
       );
     }
   }
+  if (report.seatpostAxialSanity.length > 0) {
+    console.log(`Seatpost axial sanity flags (${report.seatpostAxialSanity.length}):`);
+    for (const item of report.seatpostAxialSanity) {
+      console.log(
+        `  - ${item.rel}: length=${item.lengthMm}mm, fullInsertion+stack=${item.sumMm}mm (${item.fullInsertionMm}+${item.stackHeightMm}, delta=${item.deltaMm}mm)`,
+      );
+    }
+  }
   if (report.unknownCompatibilityParts.length > 0) {
     console.log(`Unknown compatibility parts (${report.unknownCompatibilityParts.length}):`);
     for (const item of report.unknownCompatibilityParts) {

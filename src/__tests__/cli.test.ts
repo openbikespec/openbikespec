@@ -72,12 +72,13 @@ describe('compat CLI helper', () => {
 });
 
 describe('catalog audit and hard validation gates', () => {
-  it('audits the live catalog cleanly with zero geometry sanity flags', () => {
+  it('audits the live catalog cleanly with zero geometry or seatpost axial sanity flags', () => {
     const report = runCatalogAudit({ rootDir: repoRoot });
     expect(report.summary.frames).toBeGreaterThan(0);
     expect(report.summary.parts).toBeGreaterThan(0);
     expect(report.summary.bundles).toBeGreaterThan(0);
     expect(report.geometrySanity).toEqual([]);
+    expect(report.seatpostAxialSanity).toEqual([]);
   });
 
   it('reports missing secondary dims, sibling drift, and geometry trig flags in runCatalogAudit', () => {
@@ -177,6 +178,31 @@ describe('catalog audit and hard validation gates', () => {
           },
         }),
       );
+      fs.writeFileSync(
+        path.join(partDir, 'bad-dropper.part.json'),
+        JSON.stringify({
+          specVersion: SPEC_VERSION,
+          kind: 'part',
+          part: {
+            id: 'openbikespec.org/part/test/bad-dropper',
+            name: 'Bad Dropper',
+            brand: 'Test',
+            model: 'Dropper',
+            type: 'seatpost',
+            seatpost: {
+              lengthMm: 450,
+              travelMm: 150,
+              minInsertionMm: 120,
+              fullInsertionMm: 270,
+              stackHeightMm: 205,
+              dropperRouting: 'internal',
+            },
+            interfaces: [{ role: 'seatpost', spec: '31.6' }],
+            sourceUrl: 'https://example.com/dropper',
+            asOf: '2026-12-20',
+          },
+        }),
+      );
 
       const report = runCatalogAudit({ rootDir: tmpDir });
       expect(report.missingSecondaryDimensions.map((m) => m.id)).toEqual([
@@ -186,6 +212,15 @@ describe('catalog audit and hard validation gates', () => {
       expect(report.missingSecondaryDimensions[0].missingFields).toContain('fork.axleToCrownMm');
       expect(report.geometrySanity).toHaveLength(1);
       expect(report.geometrySanity[0].id).toBe('openbikespec.org/frame/test/bike/gen1/m');
+      expect(report.seatpostAxialSanity).toHaveLength(1);
+      expect(report.seatpostAxialSanity[0]).toMatchObject({
+        id: 'openbikespec.org/part/test/bad-dropper',
+        lengthMm: 450,
+        fullInsertionMm: 270,
+        stackHeightMm: 205,
+        sumMm: 475,
+        deltaMm: 25,
+      });
       expect(report.siblingDrift.some((d) => d.kind === 'frame' && d.field === 'interfaces.bottom_bracket')).toBe(true);
       expect(report.siblingDrift.some((d) => d.kind === 'part' && d.field === 'weightGrams')).toBe(true);
     } finally {
