@@ -11673,4 +11673,177 @@ describe('catalog consumer robustness', () => {
     expect(zeb180OnRootdown.status).toBe('compatible');
     expect(zeb180OnRootdown.warnings).toEqual([]);
   });
+
+  it('validates Vittoria Terreno T30/T50 gravel and Corsa N.EXT TLR road tires across hookless, rim-width, and frame clearance checks', () => {
+    const t30_37 = getPart('openbikespec.org/part/vittoria/terreno-t30-gravel-endurance-700x37c');
+    const t30_45 = getPart('openbikespec.org/part/vittoria/terreno-t30-gravel-endurance-700x45c');
+    const t50_40 = getPart('openbikespec.org/part/vittoria/terreno-t50-gravel-endurance-700x40c');
+    const corsa28 = getPart('openbikespec.org/part/vittoria/corsa-n-ext-tlr-700x28c');
+    const corsa30 = getPart('openbikespec.org/part/vittoria/corsa-n-ext-tlr-700x30c');
+
+    for (const [tire, expectedSku, expectedWeight, expectedWidth, expectedRec] of [
+      [t30_37, '11A00804', 480, 37, { min: 17, max: 27 }],
+      [t30_45, '11A00808', 560, 45, { min: 17, max: 27 }],
+      [t50_40, '11A00609', 530, 40, { min: 17, max: 27 }],
+      [corsa28, '11A00400', 305, 28, { min: 15, max: 23 }],
+      [corsa30, '11A00401', 320, 30, { min: 16, max: 25 }],
+    ] as const) {
+      expect(tire.sku).toBe(expectedSku);
+      expect(tire.weightGrams).toBe(expectedWeight);
+      expect(tire.provenance?.originCountries).toEqual([]);
+      expect(tire.tire?.bsdMm).toBe(622);
+      expect(tire.tire?.widthMm).toBe(expectedWidth);
+      expect(tire.tire?.tubelessReady).toBe(true);
+      expect(tire.tire?.hooklessCompatible).toBe(true);
+      expect(tire.tire?.maxHooklessPressureBar).toBeUndefined();
+      expect(tire.tire?.recommendedRimWidthMm).toEqual(expectedRec);
+    }
+
+    const caledonia54 = getFrame('openbikespec.org/frame/cervelo/caledonia/gen2/54');
+    const caledoniaFork = caledonia54.stockForkId ? getPart(caledonia54.stockForkId) : undefined;
+    const domane56 = getFrame('openbikespec.org/frame/trek/domane-sl/gen4/56');
+    const domaneFork = domane56.stockForkId ? getPart(domane56.stockForkId) : undefined;
+    const crux56 = getFrame('openbikespec.org/frame/specialized/s-works-crux/2026/56');
+    const cruxFork = crux56.stockForkId ? getPart(crux56.stockForkId) : undefined;
+    const stigmataM = getFrame('openbikespec.org/frame/santa-cruz/stigmata-cc/v4/m');
+    const stigmataFork = stigmataM.stockForkId ? getPart(stigmataM.stockForkId) : undefined;
+    const midnightSpecial = getFrame('openbikespec.org/frame/surly/midnight-special/gen1/54');
+    const midnightFork = midnightSpecial.stockForkId
+      ? getPart(midnightSpecial.stockForkId)
+      : undefined;
+
+    const zipp303S = getPart('openbikespec.org/part/zipp/303-s-700c-centerlock-xdr');
+    const zipp303Xplr = getPart('openbikespec.org/part/zipp/303-xplr-s-700c-centerlock-xdr');
+    const erc1400 = getPart('openbikespec.org/part/dt-swiss/erc-1400-dicut-45-700c-centerlock-hg-11');
+    const gr1600_700 = getPart(
+      'openbikespec.org/part/dt-swiss/gr-1600-spline-25-700c-centerlock-hg-11',
+    );
+    const gr1600_650 = getPart(
+      'openbikespec.org/part/dt-swiss/gr-1600-spline-25-650b-centerlock-hg-11',
+    );
+    const g1800 = getPart('openbikespec.org/part/dt-swiss/g-1800-spline-20-700c-centerlock-xdr');
+    const reserve4249 = getPart(
+      'openbikespec.org/part/reserve/42-49-ta-700c-dt350-centerlock-xdr',
+    );
+    const reserve4044 = getPart(
+      'openbikespec.org/part/reserve/40-44-gr-700c-dt350-centerlock-xdr',
+    );
+
+    // Valid road builds: Corsa N.EXT TLR 28c & 30c pass cleanly on hookless Zipp 303 S (23mm inner)
+    // and hooked DT Swiss ERC 1400 DICUT 45 (22mm inner)
+    for (const roadTire of [corsa28, corsa30]) {
+      for (const roadWheel of [zipp303S, erc1400]) {
+        const roadBuild = evaluateBuildCompatibility([roadWheel, roadTire], {
+          frame: caledonia54,
+          stockFork: caledoniaFork,
+        });
+        expect(roadBuild.status).toBe('compatible');
+        expect(roadBuild.mismatches).toEqual([]);
+        expect(roadBuild.warnings).toEqual([]);
+        expect(roadBuild.unknownParts).toBe(0);
+      }
+    }
+
+    // Rim inner-width recommendation checks on Corsa N.EXT TLR:
+    // 28c (15-23mm) warns on 24mm GR 1600 and 25.4/24.8mm Reserve 42|49 TA, while 30c (16-25mm)
+    // clears 24mm GR 1600 with zero warnings and warns on 25.4mm front Reserve 42|49 TA
+    const corsa28OnReserve = evaluateBuildCompatibility([reserve4249, corsa28], {
+      frame: domane56,
+      stockFork: domaneFork,
+    });
+    expect(corsa28OnReserve.status).toBe('compatible');
+    expect(corsa28OnReserve.mismatches).toEqual([]);
+    expect(corsa28OnReserve.warnings.map((w) => w.code)).toEqual(['TIRE_RIM_WIDTH_RECOMMENDATION']);
+
+    const corsa28OnGr1600 = evaluateBundleCompatibility([gr1600_700, corsa28], undefined);
+    expect(corsa28OnGr1600.status).toBe('compatible');
+    expect(corsa28OnGr1600.mismatches).toEqual([]);
+    expect(corsa28OnGr1600.warnings.map((w) => w.code)).toEqual(['TIRE_RIM_WIDTH_RECOMMENDATION']);
+
+    const corsa30OnGr1600 = evaluateBundleCompatibility([gr1600_700, corsa30], undefined);
+    expect(corsa30OnGr1600.status).toBe('compatible');
+    expect(corsa30OnGr1600.mismatches).toEqual([]);
+    expect(corsa30OnGr1600.warnings).toEqual([]);
+
+    const corsa30OnReserve = evaluateBuildCompatibility([reserve4249, corsa30], {
+      frame: domane56,
+      stockFork: domaneFork,
+    });
+    expect(corsa30OnReserve.status).toBe('compatible');
+    expect(corsa30OnReserve.mismatches).toEqual([]);
+    expect(corsa30OnReserve.warnings.map((w) => w.code)).toEqual(['TIRE_RIM_WIDTH_RECOMMENDATION']);
+
+    // Valid gravel builds: Terreno T30 37c/45c & T50 40c on Specialized Crux + DT Swiss G 1800 (26mm)
+    // and hookless Zipp 303 S (23mm) pass cleanly with zero warnings
+    for (const gravelTire of [t30_37, t30_45, t50_40]) {
+      for (const gravelWheel of [g1800, zipp303S]) {
+        const gravelBuild = evaluateBuildCompatibility([gravelWheel, gravelTire], {
+          frame: crux56,
+          stockFork: cruxFork,
+        });
+        expect(gravelBuild.status).toBe('compatible');
+        expect(gravelBuild.mismatches).toEqual([]);
+        expect(gravelBuild.warnings).toEqual([]);
+        expect(gravelBuild.unknownParts).toBe(0);
+      }
+    }
+
+    // Hookless wide gravel rim (Zipp 303 XPLR S, 32mm inner, 40-61mm): T50 40c & T30 45c pass with
+    // TIRE_RIM_WIDTH_RECOMMENDATION (32mm > ETRTO 27mm max), while T30 37c & Corsa 28c/30c hard-mismatch
+    for (const wideGravelTire of [t50_40, t30_45]) {
+      const xplrBuild = evaluateBuildCompatibility([zipp303Xplr, wideGravelTire], {
+        frame: stigmataM,
+        stockFork: stigmataFork,
+      });
+      expect(xplrBuild.status).toBe('compatible');
+      expect(xplrBuild.mismatches).toEqual([]);
+      expect(xplrBuild.warnings.map((w) => w.code)).toEqual(['TIRE_RIM_WIDTH_RECOMMENDATION']);
+    }
+
+    for (const tooNarrowForXplr of [t30_37, corsa28, corsa30]) {
+      const xplrRejected = evaluateBundleCompatibility([zipp303Xplr, tooNarrowForXplr], undefined);
+      expect(xplrRejected.status).toBe('mismatch');
+      expect(
+        xplrRejected.mismatches.some((m) => m.comparison.key === 'wheel_bsd::tire_width'),
+      ).toBe(true);
+    }
+
+    // Staggered wide gravel rim (Reserve 40|44 GR, 27.4mm front / 27mm rear) warns on 27mm ETRTO max
+    const t50OnReserveGr = evaluateBuildCompatibility([reserve4044, t50_40], {
+      frame: stigmataM,
+      stockFork: stigmataFork,
+    });
+    expect(t50OnReserveGr.status).toBe('compatible');
+    expect(t50OnReserveGr.mismatches).toEqual([]);
+    expect(t50OnReserveGr.warnings.map((w) => w.code)).toEqual(['TIRE_RIM_WIDTH_RECOMMENDATION']);
+
+    // Invalid rim/frame clearance & wheel BSD pairings:
+    // T30 45c exceeds Reserve 42|49 TA (40mm rim max), Midnight Special (42mm 700c), and Caledonia (34mm)
+    const t30_45OnReserveTa = evaluateBundleCompatibility([reserve4249, t30_45], undefined);
+    expect(t30_45OnReserveTa.status).toBe('mismatch');
+    expect(
+      t30_45OnReserveTa.mismatches.some((m) => m.comparison.key === 'wheel_bsd::tire_width'),
+    ).toBe(true);
+
+    const t30_45OnMidnight = evaluateBuildCompatibility([gr1600_700, t30_45], {
+      frame: midnightSpecial,
+      stockFork: midnightFork,
+    });
+    expect(t30_45OnMidnight.status).toBe('mismatch');
+    expect(t30_45OnMidnight.mismatches.some((m) => m.comparison.key === 'tire_clearance')).toBe(
+      true,
+    );
+
+    const t50_40OnDomane = evaluateBuildCompatibility([erc1400, t50_40], {
+      frame: domane56,
+      stockFork: domaneFork,
+    });
+    expect(t50_40OnDomane.status).toBe('mismatch');
+    expect(t50_40OnDomane.mismatches.some((m) => m.comparison.key === 'tire_clearance')).toBe(true);
+
+    // 700c Vittoria tire rejected on 650b wheelset
+    const t50On650b = evaluateBundleCompatibility([gr1600_650, t50_40], undefined);
+    expect(t50On650b.status).toBe('mismatch');
+    expect(t50On650b.mismatches.some((m) => m.comparison.key === 'wheel_bsd')).toBe(true);
+  });
 });
