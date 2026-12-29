@@ -1,0 +1,47 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/trp/dh-r-evo",
+    "name": "TRP DH-R EVO Hydraulic Disc Brake (single wheel)",
+    "type": "brake",
+    "tags": [
+      "mtb",
+      "trail",
+      "enduro",
+      "downhill",
+      "hydraulic",
+      "4-piston",
+      "mineral-oil"
+    ],
+    "brand": "TRP",
+    "model": "DH-R EVO",
+    "specs": "4-piston post-mount hydraulic disc brake (hybrid caliper pistons, 9mm master cylinder piston, 5.0mm banjo hose with EZ-Plug, hinged 22.2mm clamp), TRP/Tektro Mineral Oil, 2.3mm recommended rotor thickness",
+    "weightGrams": 310,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "brake_mount",
+        "spec": "post_mount"
+      },
+      {
+        "role": "brake_actuation",
+        "spec": "hydraulic_mineral_trp"
+      },
+      {
+        "role": "control_clamp",
+        "spec": "22.2"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://trpcycling.com/products/dh-r-evo",
+    "asOf": "2026-12-29",
+    "notes": "Single-wheel brake unit (model code HD-M846 / HD-M845); pair requires quantity 2. Claimed 310g front without rotor or adapter on trpcycling.com (rear weight unpublished). Hand/colorway SKUs omitted on generic single-wheel record (Black RH ABHD000797 / LH ABHD000796; Silver RH ABHD000789 / LH ABHD000788; Gold RH ABHD000793 / LH ABHD000792). Uses TRP/Tektro Mineral Oil only (DOT fluid prohibited per HD-M841 Owner's Manual). Intended for 2.3mm rotors (RS01E, RC04E; 1.8mm rotors are not recommended per TRP). Hinged 22.2mm bar clamp supports optional MMX, TRP Shifter, and I-Spec EV direct-mount adapters (not compatible with SRAM Eagle Transmission pods). Ships with P-Q12RS / Q12RS Performance Resin pads (ABPD000518); optional Q20.11 Semi-Met (ABPD000522) and Q10TS / P-Q15TS Sintered (ABPD000552).",
+    "brake": {
+      "pistons": 4,
+      "recommendedRotorThicknessMm": 2.3
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/magura/mt7-pro",
+    "name": "Magura MT7 Pro Hydraulic Disc Brake (single wheel)",
+    "type": "brake",
+    "tags": [
+      "mtb",
+      "trail",
+      "enduro",
+      "downhill",
+      "hydraulic",
+      "4-piston",
+      "mineral-oil"
+    ],
+    "brand": "Magura",
+    "model": "MT7 Pro",
+    "specs": "4-piston (four 17mm pistons) one-piece forged aluminum post-mount caliper, Carbotecture SL radial master cylinder (10mm master piston), flip-flop 1-finger HC aluminum lever, tool-free reach adjust, aluminum 22.2mm clamp, Royal Blood mineral oil, 2.0mm recommended rotor thickness",
+    "weightGrams": 255,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "brake_mount",
+        "spec": "post_mount"
+      },
+      {
+        "role": "brake_actuation",
+        "spec": "hydraulic_mineral_magura"
+      },
+      {
+        "role": "control_clamp",
+        "spec": "22.2"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://magura.com/product/mt7-pro/",
+    "asOf": "2026-12-27",
+    "notes": "Single-wheel flip-flop brake unit (left or right orientation); pair requires quantity 2. Claimed 255g on magura.com MT7 Pro product page (weighing condition not specified by Magura). Ships with 2200mm MAGURA Disctube 2.2 hose and MDP 8 BLACK pads (4 individual pads). Uses MAGURA Royal Blood mineral oil per MAGURA Brake & Rotor Assembly Instructions (p. 3). Intended for 2.0mm nominal Magura rotors (Storm HC, MDR-P, MDR-C; 1.8mm minimum rotor wear limit).",
+    "brake": {
+      "pistons": 4,
+      "recommendedRotorThicknessMm": 2
+    }
+  }
+}
