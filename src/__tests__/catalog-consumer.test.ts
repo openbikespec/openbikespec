@@ -11846,4 +11846,251 @@ describe('catalog consumer robustness', () => {
     expect(t50On650b.status).toBe('mismatch');
     expect(t50On650b.mismatches.some((m) => m.comparison.key === 'wheel_bsd')).toBe(true);
   });
+
+  it('validates 2026 Salsa Fargo Steel frameset + Cutthroat Carbon Fork builds, size-specific clearances, and Alternator compatibility', () => {
+    const cutthroatFork = getPart('openbikespec.org/part/salsa/cutthroat-carbon-fork');
+    expect(cutthroatFork.sku).toBe('FK1528');
+    expect(cutthroatFork.weightGrams).toBe(730);
+    expect(cutthroatFork.fork).toEqual({ axleToCrownMm: 483, offsetMm: 51, travelMm: 0 });
+    expect(cutthroatFork.clearances?.map((c) => c.bsdMm).sort((a, b) => a - b)).toEqual([
+      559, 584, 622,
+    ]);
+    expect(
+      cutthroatFork.interfaces?.find((i) => i.role === 'axle' && i.position === 'front')?.params
+        ?.threadPitchMm,
+    ).toBe(1.5);
+    expect(
+      cutthroatFork.mounts?.some(
+        (m) => m.location === 'fork_blade' && m.kind === 'boss' && m.maxLoadKg === 3,
+      ),
+    ).toBe(true);
+    expect(
+      cutthroatFork.mounts?.some((m) => m.location === 'fork_blade' && m.kind === 'fender'),
+    ).toBe(true);
+
+    for (const [size, expectedSku, expected29MaxMm, hasSeatTubeBoss] of [
+      ['xs', 'FM2802', 66, false],
+      ['s', 'FM2803', 76.2, true],
+      ['m', 'FM2804', 76.2, true],
+      ['l', 'FM2805', 76.2, true],
+      ['xl', 'FM2806', 76.2, true],
+    ] as const) {
+      const frame = getFrame(`openbikespec.org/frame/salsa/fargo/2026/${size}`);
+      expect(frame.sku).toBe(expectedSku);
+      expect(frame.weightGrams).toBeNull();
+      expect(frame.maxSystemWeightKg).toBeUndefined();
+      expect(frame.provenance?.originCountries).toEqual([]);
+      expect(frame.stockForkId).toBe(cutthroatFork.id);
+      expect(
+        frame.clearances?.find((c) => c.bsdMm === 622 && c.position === 'rear')?.maxTireWidthMm,
+      ).toBe(expected29MaxMm);
+      expect(frame.mounts?.some((m) => m.location === 'seat_tube' && m.kind === 'boss')).toBe(
+        hasSeatTubeBoss,
+      );
+      expect(frame.mounts?.some((m) => m.location === 'top_tube')).toBe(false);
+    }
+
+    const fargoXs = getFrame('openbikespec.org/frame/salsa/fargo/2026/xs');
+    const fargoM = getFrame('openbikespec.org/frame/salsa/fargo/2026/m');
+
+    // Valid complete 2026 Salsa Fargo (M) UDH Eagle Transmission drop-bar bikepacking build
+    const validFargoM = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/cane-creek/40-zs44-ec44-40'),
+        getPart('openbikespec.org/part/sram/bb-dub-bsa-a1'),
+        getPart('openbikespec.org/part/sram/fc-gx-d1-32t-170mm'),
+        getPart('openbikespec.org/part/sram/rd-gx-e-b1'),
+        getPart('openbikespec.org/part/sram/cs-xs-1275-a1-10-52t'),
+        getPart('openbikespec.org/part/sram/cn-ttyp-gx-a1'),
+        getPart('openbikespec.org/part/sram/ed-apx-d1'),
+        getPart('openbikespec.org/part/salsa/cowchipper-31-8mm-440mm'),
+        getPart('openbikespec.org/part/ritchey/wcs-toyon-stem-31-8mm-80mm'),
+        getPart('openbikespec.org/part/thomson/elite-27-2-330mm-0mm'),
+        getPart('openbikespec.org/part/industry-nine/1-1-enduro-s-29-boost-6-bolt-xd'),
+        getPart('openbikespec.org/part/sram/rt-cln-a2-160mm-6-bolt'),
+        getPart('openbikespec.org/part/maxxis/rekon-29x2-60-dual-exo-tr'),
+      ],
+      { frame: fargoM, stockFork: cutthroatFork },
+    );
+    expect(validFargoM.status).toBe('compatible');
+    expect(validFargoM.mismatches).toEqual([]);
+    expect(validFargoM.warnings).toEqual([]);
+    expect(validFargoM.unknownParts).toBe(0);
+
+    // Valid 27.5+ build on Fargo (M) + enriched Cutthroat Carbon Fork (584 x 76.2mm clearance)
+    const validFargo275 = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/dt-swiss/ex-1700-classic-30-27-5-boost-centerlock-xd'),
+        getPart('openbikespec.org/part/maxxis/rekon-27-5x2-60-dual-exo-tr'),
+      ],
+      { frame: fargoM, stockFork: cutthroatFork },
+    );
+    expect(validFargo275.status).toBe('compatible');
+    expect(validFargo275.mismatches).toEqual([]);
+    expect(validFargo275.warnings).toEqual([]);
+    expect(validFargo275.unknownParts).toBe(0);
+
+    // Valid Alternator multi-axle rear reduction plate compatibility (15x110 front + 12x142 rear)
+    const validFargo142Rear = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/white-industries/xmr-boost-front-15x110-6-bolt-32h'),
+        getPart('openbikespec.org/part/white-industries/cld-rear-12x142-centerlock-32h-xdr'),
+      ],
+      { frame: fargoM, stockFork: cutthroatFork },
+    );
+    expect(validFargo142Rear.status).toBe('compatible');
+    expect(validFargo142Rear.mismatches).toEqual([]);
+    expect(validFargo142Rear.warnings).toEqual([]);
+    expect(validFargo142Rear.unknownParts).toBe(0);
+
+    // Non-Boost 12x100 front wheel is rejected by stock 15x110 Boost Cutthroat Carbon Fork
+    const fargoNonBoostFront = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/dt-swiss/gr-1600-spline-25-700c-centerlock-xdr')],
+      { frame: fargoM, stockFork: cutthroatFork },
+    );
+    expect(fargoNonBoostFront.status).toBe('mismatch');
+    expect(fargoNonBoostFront.mismatches.some((m) => m.comparison.key === 'axle::front')).toBe(
+      true,
+    );
+
+    // Size-specific rear 29er clearance: XS accepts 29x2.6" (66mm) but rejects 29x2.8" (71.1mm),
+    // while M accepts 29x2.8" cleanly (up to 76.2mm / 29x3.0")
+    const rekon29x26 = getPart('openbikespec.org/part/maxxis/rekon-29x2-60-dual-exo-tr');
+    const fargoXsAtLimit = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/industry-nine/1-1-enduro-s-29-boost-6-bolt-xd'),
+        rekon29x26,
+      ],
+      { frame: fargoXs, stockFork: cutthroatFork },
+    );
+    expect(fargoXsAtLimit.status).toBe('compatible');
+    expect(fargoXsAtLimit.mismatches).toEqual([]);
+
+    const rear29x28: CompatibilityPart = {
+      name: 'Synthetic 29x2.8 Rear Tire',
+      type: 'tire',
+      tire: { bsdMm: 622, widthMm: 71.1 },
+      interfaces: [{ role: 'wheel_bsd', position: 'rear', spec: '622' }],
+    };
+    const fargoXsOversized = evaluateBuildCompatibility([rear29x28], {
+      frame: fargoXs,
+      stockFork: cutthroatFork,
+    });
+    expect(fargoXsOversized.status).toBe('mismatch');
+    expect(fargoXsOversized.mismatches.some((m) => m.comparison.key === 'tire_clearance')).toBe(
+      true,
+    );
+
+    const fargoMWideTire = evaluateBuildCompatibility([rear29x28], {
+      frame: fargoM,
+      stockFork: cutthroatFork,
+    });
+    expect(fargoMWideTire.status).toBe('compatible');
+    expect(fargoMWideTire.mismatches).toEqual([]);
+
+    // Brake rotor & mount limits: front 180mm passes on fork (160-180mm), rear 180mm fails on
+    // Fargo's 140-160mm Alternator 1.0 Flat Mount rear dropout, and post-mount caliper mismatches
+    const rotor180 = getPart('openbikespec.org/part/sram/rt-cln-a2-180mm-6-bolt');
+    const front180: CompatibilityPart = {
+      ...rotor180,
+      interfaces: (rotor180.interfaces ?? []).map((iface) =>
+        iface.role === 'rotor_mount' ? { ...iface, position: 'front' } : iface,
+      ),
+    };
+    const rear180: CompatibilityPart = {
+      ...rotor180,
+      interfaces: (rotor180.interfaces ?? []).map((iface) =>
+        iface.role === 'rotor_mount' ? { ...iface, position: 'rear' } : iface,
+      ),
+    };
+    const fargoFront180 = evaluateBuildCompatibility([front180], {
+      frame: fargoM,
+      stockFork: cutthroatFork,
+    });
+    expect(fargoFront180.status).toBe('compatible');
+    expect(fargoFront180.mismatches).toEqual([]);
+
+    const fargoRear180 = evaluateBuildCompatibility([rear180], {
+      frame: fargoM,
+      stockFork: cutthroatFork,
+    });
+    expect(fargoRear180.status).toBe('mismatch');
+    expect(fargoRear180.mismatches.some((m) => m.comparison.role === 'brake_mount')).toBe(true);
+
+    const fargoPostMount = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/shimano/br-m8120')],
+      { frame: fargoM, stockFork: cutthroatFork },
+    );
+    expect(fargoPostMount.status).toBe('mismatch');
+    expect(fargoPostMount.mismatches.some((m) => m.comparison.role === 'brake_mount')).toBe(true);
+
+    // Headset, BB, seatpost, FD mount, and 1x chainring mismatches
+    const fargoWrongHeadset = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/cane-creek/40-zs44-ec44-30')],
+      { frame: fargoM, stockFork: cutthroatFork },
+    );
+    expect(fargoWrongHeadset.status).toBe('mismatch');
+    expect(fargoWrongHeadset.mismatches.some((m) => m.comparison.key === 'headset::lower')).toBe(
+      true,
+    );
+
+    const fargoWrongBb = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/sram/bb-dub-pf-a1-pf92')],
+      { frame: fargoM, stockFork: cutthroatFork },
+    );
+    expect(fargoWrongBb.status).toBe('mismatch');
+    expect(fargoWrongBb.mismatches.some((m) => m.comparison.role === 'bottom_bracket')).toBe(true);
+
+    const fargoWrongSeatpost = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/bikeyoke/revive-3-0-30-9-160mm')],
+      { frame: fargoM, stockFork: cutthroatFork },
+    );
+    expect(fargoWrongSeatpost.status).toBe('mismatch');
+    expect(fargoWrongSeatpost.mismatches.some((m) => m.comparison.role === 'seatpost')).toBe(true);
+
+    const fargoWrongFdMount = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/sram/fd-frc-e-e1')],
+      { frame: fargoM, stockFork: cutthroatFork },
+    );
+    expect(fargoWrongFdMount.status).toBe('mismatch');
+    expect(
+      fargoWrongFdMount.mismatches.some((m) => m.comparison.role === 'front_derailleur_mount'),
+    ).toBe(true);
+
+    const fargoOversized1x = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/sram/bb-dub-bsa-a1'),
+        getPart('openbikespec.org/part/sram/fc-apx-1w-d1-40t-170mm'),
+      ],
+      { frame: fargoM, stockFork: cutthroatFork },
+    );
+    expect(fargoOversized1x.status).toBe('mismatch');
+    expect(
+      fargoOversized1x.mismatches.some(
+        (m) => m.comparison.key === 'drivetrain::frame_chainring_clearance',
+      ),
+    ).toBe(true);
+
+    // Active-evidence blind spots (logged in review-inbox.md Pass B):
+    // 1) Fargo omits dropperRouting (Dropper Post Compatible: No without negative sentinel), so
+    //    internal 27.2mm droppers currently pass silently.
+    const fargoDropperBlindSpot = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/oneup/dropper-post-v3-27-2-90mm')],
+      { frame: fargoM, stockFork: cutthroatFork },
+    );
+    expect(fargoDropperBlindSpot.status).toBe('compatible');
+    expect(fargoDropperBlindSpot.warnings).toEqual([]);
+
+    // 2) Fargo approves up to 100mm travel / 511mm max A2C suspension forks, so a 120mm / 531mm
+    //    Boost fork currently passes silently pending queued forkTravelRangeMm / maxForkAxleToCrownMm.
+    const fargoOverForkBlindSpot = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/rockshox/fs-sid-ult3-d1-29-120mm-44mm'),
+        getPart('openbikespec.org/part/cane-creek/40-zs44-ec44-40'),
+      ],
+      { frame: fargoM },
+    );
+    expect(fargoOverForkBlindSpot.status).toBe('compatible');
+    expect(fargoOverForkBlindSpot.warnings).toEqual([]);
+  });
 });
