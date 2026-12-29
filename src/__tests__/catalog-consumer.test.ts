@@ -12093,4 +12093,277 @@ describe('catalog consumer robustness', () => {
     expect(fargoOverForkBlindSpot.status).toBe('compatible');
     expect(fargoOverForkBlindSpot.warnings).toEqual([]);
   });
+
+  it('validates Transition Sentinel V3 Carbon 29 and MX frames across 205x60/205x65 trunnion shocks, dropper insertion, rotor, and wheel-size limits', () => {
+    const vivid205x60 = getPart('openbikespec.org/part/rockshox/rs-vivd-ult-d1-205x60-trunnion');
+    const kitsuma205x60 = getPart(
+      'openbikespec.org/part/cane-creek/kitsuma-g2-air-205x60-trunnion',
+    );
+    const lyrik160 = getPart('openbikespec.org/part/rockshox/fs-lyrk-ult-d2-29-160mm-44mm');
+    const zs44Zs56 = getPart('openbikespec.org/part/cane-creek/40-zs44-zs56-40');
+
+    for (const [size, expectedInsertion] of [
+      ['sm', 245],
+      ['md', 275],
+      ['lg', 315],
+      ['xl', 345],
+    ] as const) {
+      const f29 = getFrame(`openbikespec.org/frame/transition/sentinel/v3/${size}-29`);
+      const fMx = getFrame(`openbikespec.org/frame/transition/sentinel/v3/${size}-mx`);
+
+      for (const [frame, expectedSetting, expectedBsd, expectedBbDrop, expectedBbHeight] of [
+        [f29, '29', 622, 25, 350],
+        [fMx, 'MX', 584, 31, 344],
+      ] as const) {
+        expect(frame.material).toBe('carbon');
+        expect(frame.weightGrams).toBeNull();
+        expect(frame.stockShockId).toBeUndefined();
+        expect(frame.maxSystemWeightKg).toBeUndefined();
+        expect(frame.sku).toBeUndefined();
+        expect(frame.provenance?.originCountries).toEqual([]);
+        expect(frame.geometry?.rearTravelMm).toBe(150);
+        expect(frame.geometry?.settingLabel).toBe(expectedSetting);
+        expect(frame.geometry?.bbDropMm).toBe(expectedBbDrop);
+        expect(frame.geometry?.bbHeightMm).toBe(expectedBbHeight);
+        expect(frame.geometry?.fork).toEqual({
+          travelMm: 160,
+          axleToCrownMm: 578,
+          offsetMm: 44,
+        });
+        expect(frame.clearances).toEqual([
+          { bsdMm: expectedBsd, position: 'rear', maxTireWidthMm: 63.5 },
+        ]);
+        expect(frame.drivetrain).toEqual({
+          frontDerailleurCompatible: false,
+          maxChainring1xTeeth: 34,
+        });
+        expect(
+          frame.interfaces?.find((i) => i.role === 'seatpost')?.params?.maxInsertionMm,
+        ).toBe(expectedInsertion);
+        expect(frame.interfaces?.find((i) => i.role === 'brake_mount')?.params).toEqual({
+          nativeRotorMm: 180,
+          maxRotorMm: 223,
+        });
+        expect(
+          frame.interfaces
+            ?.filter((i) => i.role === 'rear_shock')
+            .map((i) => i.spec)
+            .sort(),
+        ).toEqual(['205x60-trunnion', '205x65-trunnion']);
+      }
+    }
+
+    const sentinelSm29 = getFrame('openbikespec.org/frame/transition/sentinel/v3/sm-29');
+    const sentinelSmMx = getFrame('openbikespec.org/frame/transition/sentinel/v3/sm-mx');
+    const sentinelMd29 = getFrame('openbikespec.org/frame/transition/sentinel/v3/md-29');
+    const sentinelLg29 = getFrame('openbikespec.org/frame/transition/sentinel/v3/lg-29');
+    const sentinelXl29 = getFrame('openbikespec.org/frame/transition/sentinel/v3/xl-29');
+
+    // Valid complete 29" all-mountain build on MD (29): Vivid 205x60-trunnion, Lyrik 160mm,
+    // ZS44/ZS56, BSA-73 UDH X0 Eagle Transmission, Maven Silver + 200mm CL rotor, EX 1700 29" Boost,
+    // 29x2.50" (63mm <= 63.5mm) Radial tire, OneUp V3 31.6x150mm dropper
+    const validMd29Build = evaluateBuildCompatibility(
+      [
+        vivid205x60,
+        lyrik160,
+        zs44Zs56,
+        ...getBundleParts('openbikespec.org/bundle/sram/x0-eagle-transmission-1x12-10-52t'),
+        getPart('openbikespec.org/part/sram/db-mvn-slv-a1'),
+        getPart('openbikespec.org/part/sram/rt-hs-2-a1-200mm-centerlock'),
+        getPart('openbikespec.org/part/dt-swiss/ex-1700-classic-30-29-boost-centerlock-xd'),
+        getPart('openbikespec.org/part/schwalbe/magic-mary-radial-trail-pro-29x2-50'),
+        getPart('openbikespec.org/part/oneup/dropper-post-v3-31-6-150mm'),
+      ],
+      { frame: sentinelMd29 },
+    );
+    expect(validMd29Build.status).toBe('compatible');
+    expect(validMd29Build.mismatches).toEqual([]);
+    expect(validMd29Build.warnings).toEqual([]);
+    expect(validMd29Build.unknownParts).toBe(0);
+
+    // Valid MX build on SM (MX) with Cane Creek Kitsuma G2 Air 205x60-trunnion and Reserve 30|HD MX
+    const validSmMxBuild = evaluateBuildCompatibility(
+      [
+        kitsuma205x60,
+        lyrik160,
+        zs44Zs56,
+        getPart('openbikespec.org/part/reserve/30-hd-carbon-mx-boost-dt350-6-bolt-xd'),
+        getPart('openbikespec.org/part/oneup/dropper-post-v3-31-6-150mm'),
+      ],
+      { frame: sentinelSmMx },
+    );
+    expect(validSmMxBuild.status).toBe('compatible');
+    expect(validSmMxBuild.mismatches).toEqual([]);
+    expect(validSmMxBuild.warnings).toEqual([]);
+    expect(validSmMxBuild.unknownParts).toBe(0);
+
+    // Valid optional OEM-approved 205x65-trunnion shock (160mm rear travel)
+    const shock205x65: CompatibilityPart = {
+      name: 'Synthetic 205x65mm Trunnion Rear Shock',
+      type: 'rear_shock',
+      interfaces: [
+        {
+          role: 'rear_shock',
+          spec: '205x65-trunnion',
+          params: { eyeToEyeMm: 205, strokeMm: 65 },
+        },
+      ],
+    };
+    const validLongStrokeShock = evaluateBuildCompatibility([shock205x65], {
+      frame: sentinelMd29,
+    });
+    expect(validLongStrokeShock.status).toBe('compatible');
+    expect(validLongStrokeShock.mismatches).toEqual([]);
+
+    // Invalid shock rejections: 210x55 standard eyelet and 185x55-trunnion
+    for (const wrongShockId of [
+      'openbikespec.org/part/fox/float-x-factory-210x55',
+      'openbikespec.org/part/fox/float-x-factory-185x55-trunnion',
+    ]) {
+      const shockRes = evaluateBuildCompatibility([getPart(wrongShockId)], {
+        frame: sentinelMd29,
+      });
+      expect(shockRes.status).toBe('mismatch');
+      expect(shockRes.mismatches.some((m) => m.comparison.role === 'rear_shock')).toBe(true);
+    }
+
+    // Size-specific dropper insertion: Fox Transfer 31.6x180mm (288mm full insertion) warns on
+    // SM (245mm) and MD (275mm), but clears LG (315mm) and XL (345mm) cleanly
+    const transfer316_180 = getPart('openbikespec.org/part/fox/transfer-factory-31-6-180mm');
+    for (const shortSeatTubeFrame of [sentinelSm29, sentinelMd29]) {
+      const res = evaluateBuildCompatibility([transfer316_180], { frame: shortSeatTubeFrame });
+      expect(res.status).toBe('compatible');
+      expect(res.warnings.map((w) => w.code)).toContain('SEATPOST_FULL_INSERTION');
+    }
+    for (const tallSeatTubeFrame of [sentinelLg29, sentinelXl29]) {
+      const res = evaluateBuildCompatibility([transfer316_180], { frame: tallSeatTubeFrame });
+      expect(res.status).toBe('compatible');
+      expect(res.warnings).toEqual([]);
+    }
+
+    // OneUp V3 31.6x150mm (244mm full insertion) fits SM (245mm) cleanly with zero warnings
+    const smOneUp150 = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/oneup/dropper-post-v3-31-6-150mm')],
+      { frame: sentinelSm29 },
+    );
+    expect(smOneUp150.status).toBe('compatible');
+    expect(smOneUp150.warnings).toEqual([]);
+
+    // Rear post-mount rotor bounds: 180mm native minimum, 223mm maximum
+    const rotor160Mismatch = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/sram/rt-cln-a2-160mm-6-bolt')],
+      { frame: sentinelMd29 },
+    );
+    expect(rotor160Mismatch.status).toBe('mismatch');
+    expect(
+      rotor160Mismatch.mismatches.some((m) => m.comparison.key === 'brake_mount::rotor_limit'),
+    ).toBe(true);
+
+    const rearRotor223: CompatibilityPart = {
+      name: 'Synthetic 223mm Rear Rotor',
+      type: 'rotor',
+      rotor: { diameterMm: 223, thicknessMm: 2.0 },
+      interfaces: [{ role: 'rotor_mount', position: 'rear', spec: '6-bolt' }],
+    };
+    const rearRotor223Pass = evaluateBuildCompatibility([rearRotor223], { frame: sentinelMd29 });
+    expect(rearRotor223Pass.status).toBe('compatible');
+    expect(rearRotor223Pass.mismatches).toEqual([]);
+
+    const rearRotor225: CompatibilityPart = {
+      name: 'Synthetic 225mm Rear Rotor',
+      type: 'rotor',
+      rotor: { diameterMm: 225, thicknessMm: 2.0 },
+      interfaces: [{ role: 'rotor_mount', position: 'rear', spec: '6-bolt' }],
+    };
+    const rearRotor225Mismatch = evaluateBuildCompatibility([rearRotor225], {
+      frame: sentinelMd29,
+    });
+    expect(rearRotor225Mismatch.status).toBe('mismatch');
+    expect(
+      rearRotor225Mismatch.mismatches.some((m) => m.comparison.key === 'brake_mount::rotor_limit'),
+    ).toBe(true);
+
+    // Wheel-size and tire-clearance checks:
+    // 1) MX setting (584mm rear) rejects 29" full wheelset (622mm rear)
+    const mxRejects29Wheelset = evaluateBuildCompatibility(
+      [lyrik160, getPart('openbikespec.org/part/dt-swiss/ex-1700-classic-30-29-boost-centerlock-xd')],
+      { frame: sentinelSmMx },
+    );
+    expect(mxRejects29Wheelset.status).toBe('mismatch');
+    expect(
+      mxRejects29Wheelset.mismatches.some((m) => m.comparison.key === 'wheel_envelope::bsd'),
+    ).toBe(true);
+
+    // 2) 29x2.60" (66mm) exceeds 29x2.5" (63.5mm) rear tire clearance
+    const oversizeRearTire = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/maxxis/rekon-29x2-60-dual-exo-tr')],
+      { frame: sentinelMd29 },
+    );
+    expect(oversizeRearTire.status).toBe('mismatch');
+    expect(oversizeRearTire.mismatches.some((m) => m.comparison.key === 'tire_clearance')).toBe(
+      true,
+    );
+
+    // Core interface mismatches: PF92 BB, IS41/IS52 headset, 30.9mm seatpost, 12x142 axle, FD, >34T 1x ring
+    const pfBbMismatch = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/sram/bb-dub-pf-a1-pf92')],
+      { frame: sentinelMd29 },
+    );
+    expect(pfBbMismatch.status).toBe('mismatch');
+    expect(pfBbMismatch.mismatches.some((m) => m.comparison.role === 'bottom_bracket')).toBe(true);
+
+    const isHeadsetMismatch = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/cane-creek/40-is41-is52-40')],
+      { frame: sentinelMd29 },
+    );
+    expect(isHeadsetMismatch.status).toBe('mismatch');
+    expect(isHeadsetMismatch.mismatches.some((m) => m.comparison.role === 'headset')).toBe(true);
+
+    const wrongSeatpost = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/bikeyoke/revive-3-0-30-9-160mm')],
+      { frame: sentinelMd29 },
+    );
+    expect(wrongSeatpost.status).toBe('mismatch');
+    expect(wrongSeatpost.mismatches.some((m) => m.comparison.role === 'seatpost')).toBe(true);
+
+    const nonBoostAxle = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/dt-swiss/gr-1600-spline-25-700c-centerlock-xdr')],
+      { frame: sentinelMd29 },
+    );
+    expect(nonBoostAxle.status).toBe('mismatch');
+    expect(nonBoostAxle.mismatches.some((m) => m.comparison.role === 'axle')).toBe(true);
+
+    const fdMismatch = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/shimano/fd-r8150')],
+      { frame: sentinelMd29 },
+    );
+    expect(fdMismatch.status).toBe('mismatch');
+    expect(
+      fdMismatch.mismatches.some((m) => m.comparison.key === 'drivetrain::front_derailleur'),
+    ).toBe(true);
+
+    const oversizeRingMismatch = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/sram/bb-dub-bsa-a1'),
+        getPart('openbikespec.org/part/sram/fc-apx-1w-d1-40t-170mm'),
+      ],
+      { frame: sentinelMd29 },
+    );
+    expect(oversizeRingMismatch.status).toBe('mismatch');
+    expect(
+      oversizeRingMismatch.mismatches.some(
+        (m) => m.comparison.key === 'drivetrain::frame_chainring_clearance',
+      ),
+    ).toBe(true);
+
+    // Queued Layer 3 blind spot (logged in review-inbox.md Pass B):
+    // 180mm RockShox ZEB Ultimate exceeds Sentinel V3's 150-170mm approved fork travel range
+    // but passes silently pending queued frame.forkTravelRangeMm.
+    const overForkBlindSpot = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/rockshox/fs-zeb-ult-a3-29-180mm-44mm'), zs44Zs56],
+      { frame: sentinelMd29 },
+    );
+    expect(overForkBlindSpot.status).toBe('compatible');
+    expect(overForkBlindSpot.warnings).toEqual([]);
+  });
 });
