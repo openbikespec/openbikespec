@@ -1,0 +1,36 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/fox/float-x2-factory-230x60",
+    "name": "FOX FLOAT X2 Factory Rear Shock (230x60mm)",
+    "type": "rear_shock",
+    "tags": [
+      "mtb",
+      "suspension",
+      "air-shock",
+      "all-mountain",
+      "enduro"
+    ],
+    "brand": "FOX",
+    "model": "FLOAT X2 Factory",
+    "specs": "230mm eye-to-eye x 60mm stroke, standard eyelets, EVOL air spring, 2-position Open/Firm climb lever, 4-way external HSC/LSC/HSR/LSR adjustments (VVC rebound), 350 psi max air pressure, Kashima Coat",
+    "weightGrams": null,
+    "interfaces": [
+      {
+        "role": "rear_shock",
+        "spec": "230x60",
+        "params": {
+          "eyeToEyeMm": 230,
+          "strokeMm": 60
+        }
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.ibiscycles.com/downloads/RipmoV3_SetUp_Fox_Factory_2026_D3.pdf",
+    "asOf": "2026-12-27",
+    "notes": "MY26 OEM stock rear shock on the Ibis Ripmo V3 frame-only kit (ibiscycles.com/bikes/ripmo; Traction Tune with 2cc volume spacer installed, up to 16cc max volume spacer capacity). Weight omitted because neither Ibis nor FOX publishes a verified weight specific to 230x60mm."
+  }
+}

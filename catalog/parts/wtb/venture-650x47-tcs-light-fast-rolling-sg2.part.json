@@ -1,0 +1,42 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/wtb/venture-650x47-tcs-light-fast-rolling-sg2",
+    "name": "WTB Venture 650x47 (TCS Light/Fast Rolling, SG2)",
+    "type": "tire",
+    "tags": [
+      "gravel",
+      "bikepacking",
+      "650b",
+      "tubeless"
+    ],
+    "brand": "WTB",
+    "model": "Venture",
+    "sku": "W010-0843",
+    "specs": "650x47 (ETRTO 44-584, GMS 45/47), TCS Light/Fast Rolling single-ply 120 TPI casing, SG2 puncture protection, Dual DNA compound, TCS Tubeless-Specific Aramid folding bead, 25-50 psi, optimal inner rim width 19-25mm (17-32mm Fit Right compatible), black",
+    "weightGrams": 617,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "wheel_bsd",
+        "spec": "584"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.wtb.com/products/venture",
+    "asOf": "2026-12-29",
+    "notes": "Black sidewall TCS Light/Fast Rolling 120 TPI SG2 variant (SKU W010-0843). tire.widthMm uses official ETRTO section width (44mm from 44-584); GMS 45/47 denotes 45mm casing / 47mm overall knob width (nominal 650x47). Recommended inner rim width (19-25mm) per WTB Tire User Manual (WTB_Tire_User_Manual_1_3_2024.pdf); WTB Tire & Rim Fit Right Chart (wtb.com/pages/tire-rim-fit-chart) lists 17-22mm ISO Approved, 23-27mm Optimal, and 28-32mm Compatible for 42-44mm ETRTO widths. Hookless compatibility and country of manufacture are not published by WTB.",
+    "tire": {
+      "bsdMm": 584,
+      "widthMm": 44,
+      "tubelessReady": true,
+      "recommendedRimWidthMm": {
+        "min": 19,
+        "max": 25
+      }
+    }
+  }
+}

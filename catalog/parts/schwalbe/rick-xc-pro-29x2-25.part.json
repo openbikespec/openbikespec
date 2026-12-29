@@ -1,0 +1,40 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/schwalbe/rick-xc-pro-29x2-25",
+    "name": "Schwalbe Rick XC Pro 29x2.25\"",
+    "type": "tire",
+    "tags": [
+      "mtb",
+      "xc",
+      "bikepacking",
+      "29er",
+      "tubeless"
+    ],
+    "brand": "Schwalbe",
+    "model": "Rick XC Pro",
+    "sku": "11654569",
+    "specs": "29x2.25 in (ETRTO 57-622), ADDIX SpeedGrip compound, XC Pro carcass, 67 EPI, Tubeless Ready (TLR), folding bead, 3.7 bar / 54 psi max, black",
+    "weightGrams": 680,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "wheel_bsd",
+        "spec": "622"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.schwalbe.com/en/Rick-11654569",
+    "asOf": "2026-12-26",
+    "notes": "Black sidewall ADDIX SpeedGrip variant (11654569), HS635 tread.",
+    "tire": {
+      "bsdMm": 622,
+      "widthMm": 57,
+      "tubelessReady": true,
+      "hooklessCompatible": true
+    }
+  }
+}

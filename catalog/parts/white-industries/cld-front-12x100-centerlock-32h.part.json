@@ -1,0 +1,45 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/white-industries/cld-front-12x100-centerlock-32h",
+    "name": "White Industries CLD Front Hub (12x100, Center Lock, 32H)",
+    "type": "hub",
+    "tags": [
+      "road",
+      "gravel",
+      "bikepacking",
+      "touring",
+      "j-bend"
+    ],
+    "brand": "White Industries",
+    "model": "CLD Front Hub",
+    "specs": "12x100mm thru-axle front disc hub, Center Lock rotor mount, 6061-T6 aluminum shell, J-bend flange, 32H, 45mm left / 45mm right flange diameter (20.5mm left / 34.5mm right center-to-flange, 2.6mm spoke holes), 2x Enduro 17287 sealed radial carbon steel bearings, adjustable preload",
+    "weightGrams": 146,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "axle",
+        "position": "front",
+        "spec": "12x100"
+      },
+      {
+        "role": "rotor_mount",
+        "spec": "centerlock"
+      },
+      {
+        "role": "spoke_holes",
+        "spec": "32"
+      }
+    ],
+    "provenance": {
+      "originCountries": [
+        "US"
+      ],
+      "originNote": "CNC-machined and assembled in Petaluma, California, USA per whiteind.com."
+    },
+    "sourceUrl": "https://www.whiteind.com/product/cld-front/",
+    "asOf": "2026-12-28",
+    "notes": "Claimed 146 g (White Industries publishes a single weight across axle and drilling options; Enduro XD-15 ceramic bearings optional). Convertible via axle kits to 9x100 mm QR (KITFQRCLD), 15x100 mm thru-axle (KITF15THRUCLD), or 15x110 mm Boost (AXLEND17FABOOST). Not compatible with radial spoke lacing. Thru-axle and Center Lock lockring not included; 12 mm thru-axle accepts Shimano-spec internally or externally splined lockrings (Whisky No. 9 MCX fork requires an internally splined lockring). Colorway and bearing-grade SKUs omitted."
+  }
+}

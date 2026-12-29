@@ -1,0 +1,42 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/teravail/rutland-gen-2-700x40c-durable",
+    "name": "Teravail Rutland Gen 2 700x40c (Durable)",
+    "type": "tire",
+    "tags": [
+      "gravel",
+      "bikepacking",
+      "700c",
+      "tubeless"
+    ],
+    "brand": "Teravail",
+    "model": "Rutland Gen 2",
+    "sku": "TR00041",
+    "specs": "700 x 40 (700c, 622mm BSD), Durable casing, 120 TPI, Fast Compound, folding bead, Tubeless Ready, 50 psi max, ideal internal rim width 25mm (22-28mm recommended, 21-29mm compatible), black",
+    "weightGrams": 545,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "wheel_bsd",
+        "spec": "622"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.teravail.com/products/rutland-gen-2-tire",
+    "asOf": "2026-12-28",
+    "notes": "Black sidewall Durable casing variant (SKU TR00041, GTIN 708752535367); Black-Tan variant (TR00042) shares the 545g claimed weight. Product spec table lists 120 TPI for Gen 2 Durable casing (teravail.com/pages/tech retains legacy 60 TPI Durable casing copy). Recommended internal rim width range (22-28mm; 21-29mm compatible) per official Teravail Tire & Rim Compatibility Chart; general hookless compatibility and country of manufacture are not published on teravail.com.",
+    "tire": {
+      "bsdMm": 622,
+      "widthMm": 40,
+      "tubelessReady": true,
+      "recommendedRimWidthMm": {
+        "min": 22,
+        "max": 28
+      }
+    }
+  }
+}

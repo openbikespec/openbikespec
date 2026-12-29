@@ -1,0 +1,66 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/stans/crest-mk4-m-pulse-29-boost-6-bolt-micro-spline",
+    "name": "Stan's Crest MK4 29\" Wheelset (M-Pulse, Boost, 6-Bolt, Micro Spline)",
+    "type": "wheelset",
+    "tags": [
+      "mtb",
+      "xc",
+      "gravel",
+      "alloy",
+      "29",
+      "boost",
+      "tubeless"
+    ],
+    "brand": "Stan's",
+    "model": "Crest MK4 M-Pulse",
+    "specs": "29 in (ETRTO 622x25.0) asymmetric welded 6069 aluminum tubeless-ready wheelset, 25.0mm internal / 28.4mm external width, 18.0mm depth, 1.5mm offset, 601mm ERD, 32-hole front and rear, Stan's M-pulse magnetic 6-pawl hubs (1.66 deg engagement, Enduro bearings, adjustable preload), Sapim D-Light 2.0/1.65/2.0 J-bend spokes (290mm uniform length, 3-cross) with Sapim Double Square alloy nipples, 15x110mm front / 12x148mm rear Boost, 6-bolt disc, Shimano Micro Spline freehub, 109 kg (240 lb) max system weight",
+    "weightGrams": 1638,
+    "weightSource": "claimed",
+    "maxSystemWeightKg": 109,
+    "interfaces": [
+      {
+        "role": "wheel_bsd",
+        "position": "front",
+        "spec": "622",
+        "params": {
+          "internalWidthMm": 25
+        }
+      },
+      {
+        "role": "wheel_bsd",
+        "position": "rear",
+        "spec": "622",
+        "params": {
+          "internalWidthMm": 25
+        }
+      },
+      {
+        "role": "axle",
+        "position": "front",
+        "spec": "15x110"
+      },
+      {
+        "role": "axle",
+        "position": "rear",
+        "spec": "12x148"
+      },
+      {
+        "role": "rotor_mount",
+        "spec": "6-bolt"
+      },
+      {
+        "role": "freehub",
+        "spec": "Micro Spline"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://stans.com/products/crest-mk4-wheelset",
+    "asOf": "2026-12-28",
+    "notes": "Verified via stans.com/products/crest-mk4-wheelset, EIS-039 (MK4/EX3 Setup Guide), EIS-049 (M-Pulse Freehub Manual, Micro Spline kit ZH2602), and EIS-051 (M-Pulse Spoke Length Chart). Set SKU omitted because Stan's assigns separate front (DWC490001, 743 g) and rear (DWC490007, 895 g) SKUs under series code DWC4; claimed 29 in wheelset weight is 1638 g (399 g rim). BST-Asymmetric bead socket (hookless boolean omitted; tubed or tubeless use permitted per EIS-039). minTireWidthMm and maxTireWidthMm are omitted because Stan's publishes optimization guidance (40 mm to 2.3 in) rather than hard ETRTO permitted bounds. Width-dependent max pressures: 55 psi (3.79 bar) at 40 mm, 46 psi (3.17 bar) at 2.00 in, and 39 psi (2.69 bar) at 2.30 in. Ships with pre-installed 27 mm tubeless tape and Presta valves."
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/redshift/shockstop-suspension-stem-31-8mm-90mm",
+    "name": "Redshift ShockStop Suspension Stem (31.8mm, 90mm, ±6°)",
+    "type": "stem",
+    "tags": [
+      "gravel",
+      "bikepacking",
+      "road",
+      "alloy",
+      "suspension"
+    ],
+    "brand": "Redshift Sports",
+    "model": "ShockStop Suspension Stem",
+    "sku": "RS-40-01",
+    "specs": "6061-T6 aluminum suspension stem, 90mm length, +/-6 deg reversible angle, up to 20mm effective suspension travel, 40mm steerer stack height, 31.8mm bar clamp, 28.6mm (1-1/8 in) threadless steerer clamp, 135 kg (300 lb) max rider weight, ASTM F2043 Class 2",
+    "weightGrams": 266,
+    "weightSource": "claimed",
+    "stem": {
+      "lengthMm": 90,
+      "angleDeg": 6,
+      "reversible": true,
+      "stackHeightMm": 40
+    },
+    "interfaces": [
+      {
+        "role": "steerer",
+        "spec": "28.6_threadless"
+      },
+      {
+        "role": "handlebar_clamp",
+        "spec": "31.8"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://redshiftsports.com/products/shockstop-suspension-stem",
+    "asOf": "2026-12-29",
+    "notes": "Verified from redshiftsports.com/products/shockstop-suspension-stem, Instructions_-_ShockStop_Stem_90-120mm_-_Rev_11_A4.pdf, and ShockStop_Stem_Tech_Specs_1.png. Reversible +/-6 deg orientation with up to 20 mm effective suspension travel. Rated to 135 kg (300 lb) maximum rider weight under ASTM F2043 Class 2; maxSystemWeightKg omitted because Redshift Sports publishes a rider-only weight limit rather than total bike-plus-rider system weight. Faceplate bar clamp width unpublished. Redshift Sports states products are designed, tested, and hand-assembled in its Philadelphia warehouse without publishing component country of manufacture; originCountries is left empty."
+  }
+}

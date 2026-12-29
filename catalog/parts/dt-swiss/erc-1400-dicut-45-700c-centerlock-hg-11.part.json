@@ -1,0 +1,70 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/dt-swiss/erc-1400-dicut-45-700c-centerlock-hg-11",
+    "name": "DT Swiss ERC 1400 DICUT 45 700c Wheelset (Center Lock, HG-11)",
+    "type": "wheelset",
+    "tags": [
+      "road",
+      "endurance",
+      "carbon",
+      "700c",
+      "tubeless"
+    ],
+    "brand": "DT Swiss",
+    "model": "ERC 1400 DICUT 45",
+    "specs": "700c carbon hooked tubeless-ready (TC) endurance road wheelset, 22mm internal width, 28.5mm outer width, 45mm rim height, DT Swiss 240 DICUT hubs with Ratchet EXP 36, DT aero comp t-head spokes (2-cross), DT Pro Lock hidden aluminum nipples, 12x100mm front / 12x142mm rear, Center Lock, Shimano HG-11 freehub (ASL11 mounted), ASTM Category 2, 120 kg max system weight",
+    "weightGrams": 1528,
+    "weightSource": "claimed",
+    "maxSystemWeightKg": 120,
+    "interfaces": [
+      {
+        "role": "wheel_bsd",
+        "position": "front",
+        "spec": "622",
+        "params": {
+          "internalWidthMm": 22,
+          "hookless": false,
+          "minTireWidthMm": 25,
+          "maxTireWidthMm": 64
+        }
+      },
+      {
+        "role": "wheel_bsd",
+        "position": "rear",
+        "spec": "622",
+        "params": {
+          "internalWidthMm": 22,
+          "hookless": false,
+          "minTireWidthMm": 25,
+          "maxTireWidthMm": 64
+        }
+      },
+      {
+        "role": "axle",
+        "position": "front",
+        "spec": "12x100"
+      },
+      {
+        "role": "axle",
+        "position": "rear",
+        "spec": "12x142"
+      },
+      {
+        "role": "rotor_mount",
+        "spec": "centerlock"
+      },
+      {
+        "role": "freehub",
+        "spec": "HG-11"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.dtswiss.com/en/wheels/wheels-road/endurance/erc-1400-dicut",
+    "asOf": "2026-12-27",
+    "notes": "Claimed 700c set weight sums official DT Swiss front (705 g, article WERC140AIDXCA18229) and Shimano ROAD HG-11 rear (823 g, article WERC140NIDICA18230, Shim. RD. 11SP Light ASL11 mounted) weights. Set SKU omitted because DT Swiss assigns separate front and rear article numbers. Hooked / Crotchet tubeless TC rim profile; DT Swiss Wheels User Manual V2026.07 specifies 25-64 mm permitted (26-35 mm recommended) tire widths for 21-22 mm inner width and defers maximum pressure to the tire manufacturer. E-bike approved (max 32 km/h or 250 W). Includes valve guard, 25 mm tubeless tape, 36-48 mm aluminum tubeless valves, and SRAM XDR Road freehub body kit."
+  }
+}

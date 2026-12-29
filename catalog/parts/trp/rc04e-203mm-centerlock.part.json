@@ -1,0 +1,35 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/trp/rc04e-203mm-centerlock",
+    "name": "TRP RC04E 203mm Rotor (Center Lock)",
+    "type": "rotor",
+    "tags": [
+      "mtb",
+      "disc-brake",
+      "two-piece"
+    ],
+    "brand": "TRP",
+    "model": "RC04E",
+    "sku": "ABRT000198",
+    "specs": "203mm two-piece disc brake rotor, 2.3mm nominal thickness (1.8mm minimum wear thickness), Center Lock mount, lockring sold separately",
+    "weightGrams": null,
+    "interfaces": [
+      {
+        "role": "rotor_mount",
+        "spec": "centerlock"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://trpcycling.com/products/rc04e-2-3mm-180-203mm",
+    "asOf": "2026-12-29",
+    "notes": "Weight omitted because TRP does not publish claimed weight for RC04E rotors on trpcycling.com. 2.3mm nominal thickness and 1.8mm minimum wear thickness per Tektro-TRP Rotors Owner's Manual. Two-piece Center Lock rotor; lockring sold separately (40 Nm tightening torque per Tektro-TRP Rotors Owner's Manual). RC04E replaces the previous 2.3mm R1C rotor on trpcycling.com; also offered in 180mm (ABRT000199).",
+    "rotor": {
+      "diameterMm": 203,
+      "thicknessMm": 2.3
+    }
+  }
+}

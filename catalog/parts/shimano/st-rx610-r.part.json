@@ -1,0 +1,43 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/shimano/st-rx610-r",
+    "name": "GRX ST-RX610-R Dual Control Lever",
+    "type": "shift_brake_lever",
+    "tags": [
+      "gravel",
+      "bikepacking",
+      "1x12",
+      "2x12",
+      "mechanical",
+      "hydraulic"
+    ],
+    "brand": "Shimano",
+    "model": "GRX ST-RX610-R",
+    "sku": "ST-RX610-R",
+    "specs": "Right lever, 12-speed mechanical rear shift (max 2 shifts per stroke), hydraulic disc brake (Shimano mineral oil, SM-BH90-JK-SSR straight hose), reach adjust, 23.8-24.2mm clamp",
+    "weightGrams": null,
+    "interfaces": [
+      {
+        "role": "brake_actuation",
+        "spec": "hydraulic_mineral_shimano"
+      },
+      {
+        "role": "shift_actuation",
+        "position": "rear",
+        "spec": "shimano_road_12_mech"
+      },
+      {
+        "role": "control_clamp",
+        "spec": "23.8"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://productinfo.shimano.com/en/product/ST-RX610-R",
+    "asOf": "2026-12-27",
+    "notes": "Weight omitted because Shimano publishes pair weights only (610g for ST-RX610-L/R 2x pair; 543g for ST-RX610-R + BL-RX610-L 1x pair). Recommended brake calipers: BR-RX400, BR-RX410."
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/paul-component/klamper-post-mount-short-pull",
+    "name": "Klamper Post Mount Short-Pull Mechanical Disc Brake Caliper",
+    "type": "brake_caliper",
+    "tags": [
+      "bikepacking",
+      "gravel",
+      "mtb",
+      "mechanical",
+      "post-mount",
+      "short-pull"
+    ],
+    "brand": "Paul Component",
+    "model": "Post Mount/I.S. Klamper",
+    "specs": "Single-piston mechanical disc brake caliper, post mount (I.S. compatible via adapter), short-pull cable actuation, 6061 aluminum body, heat-treated 12L14 steel actuator/pad pistons, tool-free detented pad adjusters, includes Kool Stop KS-D296S sintered pads (Avid Elixir / SRAM MTB XX shape) and M6x16 mounting hardware",
+    "weightGrams": 211,
+    "weightSource": "claimed",
+    "brake": {
+      "pistons": 1
+    },
+    "interfaces": [
+      {
+        "role": "brake_mount",
+        "spec": "post_mount"
+      },
+      {
+        "role": "brake_actuation",
+        "spec": "cable_short_pull"
+      }
+    ],
+    "provenance": {
+      "originCountries": [
+        "US"
+      ],
+      "originNote": "Manufactured in-house in Chico, California, USA per paulcomp.com and PRNTBR16.pdf."
+    },
+    "sourceUrl": "https://www.paulcomp.com/shop/components/brakes/disc-brakes/i-s-klamper/",
+    "asOf": "2026-12-27",
+    "notes": "Sold per wheel (front or rear); pair requires quantity 2. Single moving outer pad piston (ball-bearing ramp with heat-treated 12L14 steel actuator-arm and pad pistons) against a stationary dial-adjustable inner pad. Claimed weight 211 g per paulcomp.com Technical Information (weighing condition not specified). Native post-mount caliper body with included M6x16 mounting screws and washers; fits I.S. mounts via separate adapter per PRNTBR16.pdf. Rotor thickness not published by Paul Component; product page notes floating rotors with large buttons may rub the caliper. Actuator arm is interchangeable with Long Pull or Campagnolo arms sold separately."
+  }
+}

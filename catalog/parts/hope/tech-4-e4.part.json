@@ -1,0 +1,47 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/hope/tech-4-e4",
+    "name": "Hope Tech 4 E4 Hydraulic Disc Brake (single wheel)",
+    "type": "brake",
+    "tags": [
+      "mtb",
+      "trail",
+      "enduro",
+      "hydraulic",
+      "4-piston",
+      "dot"
+    ],
+    "brand": "Hope",
+    "model": "Tech 4 E4",
+    "specs": "4-piston (four identical pistons) hydraulic disc brake (Tech 4 master cylinder, hose, and CNC one-piece post-mount E4 caliper for one wheel), DOT 5.1/DOT 4 brake fluid, hinged 22.2mm bar clamp, roller-bearing lever pivot, tool-free reach and bite point adjust",
+    "weightGrams": null,
+    "interfaces": [
+      {
+        "role": "brake_mount",
+        "spec": "post_mount"
+      },
+      {
+        "role": "brake_actuation",
+        "spec": "hydraulic_dot"
+      },
+      {
+        "role": "control_clamp",
+        "spec": "22.2"
+      }
+    ],
+    "provenance": {
+      "originCountries": [
+        "GB"
+      ],
+      "originNote": "Manufactured in Barnoldswick, Lancashire, UK per hopetech.com/about-us/."
+    },
+    "sourceUrl": "https://www.hopetech.com/_repository/1/documents/Tech4X2E4V4TZ-Instructions.pdf",
+    "asOf": "2026-12-26",
+    "notes": "Single-wheel brake unit; pair requires quantity 2. Weight and max rotor thickness omitted because not published in official Hope Tech 4 E4 documentation (Tech4X2E4V4TZ-Instructions.pdf and BRAKE_Tech_Book.pdf p. 13/19/24; standalone E4 product page retired following EVO launch). Uses DOT 5.1 or DOT 4 brake fluid (never DOT 5 or mineral oil). Hope 3.3mm vented rotors are V4-specific per Rotor Tech Book 2023. Supports optional Hope direct shifter mounts for Shimano I-Spec EV (HBSP431) and SRAM MatchMaker (HBSP426).",
+    "brake": {
+      "pistons": 4
+    }
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "frame",
+  "frame": {
+    "id": "openbikespec.org/frame/otso/waheela-c/gen1/s",
+    "name": "Otso Waheela C (S)",
+    "brand": "Otso",
+    "model": "Waheela C",
+    "revision": "gen1",
+    "sizeLabel": "S",
+    "discipline": "gravel",
+    "material": "carbon",
+    "tags": [
+      "gravel",
+      "bikepacking",
+      "carbon",
+      "700c",
+      "650b",
+      "adjustable-dropouts"
+    ],
+    "barStyle": "drop-bar",
+    "weightGrams": null,
+    "stockForkId": "openbikespec.org/part/lithic/hiili-420mm-triple-mounts",
+    "riderHeightMm": {
+      "min": 1575,
+      "max": 1702
+    },
+    "geometry": {
+      "stackMm": 541,
+      "reachMm": 375,
+      "headTubeAngleDeg": 71,
+      "seatTubeAngleDeg": 72.5,
+      "bbDropMm": 70,
+      "chainstayLengthMm": 430,
+      "chainstayRangeMm": {
+        "min": 420,
+        "max": 440
+      },
+      "headTubeLengthMm": 94,
+      "seatTubeLengthCtMm": 475,
+      "effectiveTopTubeMm": 546,
+      "wheelbaseMm": 1018,
+      "standoverMm": 737,
+      "fork": {
+        "offsetMm": 47,
+        "axleToCrownMm": 420,
+        "travelMm": 0
+      }
+    },
+    "clearances": [
+      {
+        "bsdMm": 622,
+        "position": "rear",
+        "maxTireWidthMm": 50
+      },
+      {
+        "bsdMm": 584,
+        "position": "rear",
+        "maxTireWidthMm": 50
+      }
+    ],
+    "drivetrain": {
+      "frontDerailleurCompatible": true,
+      "maxChainring1xTeeth": 50,
+      "maxChainring2xTeeth": 53
+    },
+    "mounts": [
+      {
+        "location": "down_tube",
+        "kind": "boss",
+        "bolts": 4,
+        "count": 1,
+        "note": "Four topside down tube bosses (six down tube bosses total including underside)"
+      },
+      {
+        "location": "down_tube_underside",
+        "kind": "boss",
+        "bolts": 2,
+        "count": 1,
+        "note": "Two underside down tube bosses"
+      },
+      {
+        "location": "seat_tube",
+        "kind": "boss",
+        "bolts": 2,
+        "count": 1
+      },
+      {
+        "location": "top_tube",
+        "kind": "boss",
+        "bolts": 2,
+        "count": 1,
+        "note": "Top tube bag bosses"
+      },
+      {
+        "location": "rear_dropout",
+        "kind": "rack",
+        "note": "Requires Otso Tuning Chip with threaded rack mounts"
+      },
+      {
+        "location": "rear_dropout",
+        "kind": "fender",
+        "note": "Threaded rear fender eyelet"
+      }
+    ],
+    "interfaces": [
+      {
+        "role": "axle",
+        "position": "rear",
+        "spec": "12x142",
+        "params": {
+          "threadPitchMm": 1.5
+        },
+        "note": "M12x1.5 thru-axle, 180mm shaft length"
+      },
+      {
+        "role": "bottom_bracket",
+        "spec": "BSA-68"
+      },
+      {
+        "role": "headset",
+        "position": "upper",
+        "spec": "ZS44/28.6"
+      },
+      {
+        "role": "headset",
+        "position": "lower",
+        "spec": "ZS56/40"
+      },
+      {
+        "role": "seatpost",
+        "spec": "30.9",
+        "params": {
+          "diameterMm": 30.9,
+          "maxInsertionMm": 250,
+          "dropperRouting": "internal"
+        }
+      },
+      {
+        "role": "brake_mount",
+        "position": "rear",
+        "spec": "flat_mount",
+        "params": {
+          "nativeRotorMm": 160
+        },
+        "note": "Flat Mount 160mm native; optional Post Mount Tuning Chip dropout available"
+      },
+      {
+        "role": "derailleur_hanger",
+        "spec": "standard",
+        "note": "Proprietary Otso Tuning Chip hanger; not UDH compatible"
+      },
+      {
+        "role": "front_derailleur_mount",
+        "spec": "braze_on",
+        "note": "Uses Otso braze-on adapter, bottom-pull routing"
+      }
+    ],
+    "provenance": {
+      "originCountries": [
+        "TW"
+      ],
+      "originNote": "Carbon frame manufactured in Taiwan; bikes inspected and assembled in Minneapolis, MN, USA per Otso Cycles."
+    },
+    "sourceUrl": "https://otsocycles.com/products/waheela-c-frameset",
+    "asOf": "2026-12-28",
+    "notes": "Discontinued first-generation Waheela C carbon gravel frame (replaced by Waheela R). Geometry recorded in nominal Middle Tuning Chip position (430mm chainstay, 70mm BB drop, midpoint wheelbase; Tuning Chip adjusts chainstay 420-440mm, BB drop 68-72mm, and head/seat tube angles +/-0.25 deg). Rear tire clearance depends on Tuning Chip position (420/430/440mm); size S clears up to 50mm for 700c and 650b in the 440mm rear position. 1x max chainring depends on chainline: 46T at 45.5-47mm, 48T at 47.5-48.5mm, 50T at 49mm (-2T for oval). 34.9mm seatpost clamp. Max rider plus gear weight 275 lbs (124.7 kg; excludes bicycle weight, so maxSystemWeightKg is omitted). Bare frame weight for size S is unpublished on the frameset page (size L listed at 1140.5 g)."
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/sram/fc-x0-d1-32t-170mm",
+    "name": "X0 Eagle Transmission Crankset (32T, 170mm)",
+    "type": "crankset",
+    "tags": [
+      "mtb",
+      "1x12",
+      "t-type"
+    ],
+    "brand": "SRAM",
+    "sku": "FC-X0-D1",
+    "specs": "1x12 T-Type / Eagle, aluminum 170mm crank arms, 32T 8-bolt direct-mount aluminum T-Type chainring (3mm offset), two removable bashguards, 55mm chainline, 174mm Q-factor, DUB MTB Wide spindle",
+    "weightGrams": 685,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "crank_spindle",
+        "spec": "DUB-28.99",
+        "params": {
+          "spindleWidth": "mtb_wide"
+        }
+      },
+      {
+        "role": "chain_profile",
+        "spec": "sram_t_type_12"
+      },
+      {
+        "role": "chain_profile",
+        "spec": "sram_eagle_12"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.sram.com/en/sram/models/fc-x0-d1",
+    "asOf": "2026-12-26",
+    "notes": "Claimed weight based on 170mm arms, 32T chainring, two bashguards, and DUB Wide spindle (SRAM 170/32T/2G/DUB wide). Q-factor (174mm) and 55mm chainline per SRAM Eagle Transmission Frame Fit Specifications.",
+    "model": "X0 Eagle Transmission",
+    "crankset": {
+      "armLengthMm": 170,
+      "chainrings": [
+        32
+      ],
+      "chainlineMm": 55,
+      "qFactorMm": 174
+    }
+  }
+}

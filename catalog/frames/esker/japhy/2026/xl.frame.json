@@ -1,0 +1,140 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "frame",
+  "frame": {
+    "id": "openbikespec.org/frame/esker/japhy/2026/xl",
+    "name": "Esker Japhy (S4/XL)",
+    "brand": "Esker",
+    "model": "Japhy",
+    "modelYear": 2026,
+    "sizeLabel": "XL",
+    "discipline": "trail",
+    "material": "steel",
+    "tags": [
+      "hardtail",
+      "mtb",
+      "trail",
+      "steel",
+      "29er",
+      "sliding-dropouts"
+    ],
+    "barStyle": "flat-bar",
+    "weightGrams": null,
+    "riderHeightMm": {
+      "min": 1829,
+      "max": 1930
+    },
+    "geometry": {
+      "stackMm": 645,
+      "reachMm": 500,
+      "headTubeAngleDeg": 66,
+      "seatTubeAngleDeg": 76,
+      "bbDropMm": 65,
+      "chainstayLengthMm": 430,
+      "chainstayRangeMm": {
+        "min": 430,
+        "max": 444
+      },
+      "headTubeLengthMm": 145,
+      "seatTubeLengthCtMm": 475,
+      "effectiveTopTubeMm": 660,
+      "wheelbaseMm": 1231,
+      "fork": {
+        "offsetMm": 44,
+        "axleToCrownMm": 495,
+        "travelMm": 120,
+        "sagPercent": 30
+      }
+    },
+    "clearances": [
+      {
+        "bsdMm": 622,
+        "position": "rear",
+        "maxTireWidthMm": 71.1
+      }
+    ],
+    "drivetrain": {
+      "maxChainring1xTeeth": 34
+    },
+    "mounts": [
+      {
+        "location": "down_tube",
+        "kind": "boss",
+        "count": 1,
+        "note": "Inside front triangle down tube bottle mount"
+      },
+      {
+        "location": "seat_tube",
+        "kind": "boss",
+        "count": 1,
+        "note": "Inside front triangle seat tube bottle mount"
+      },
+      {
+        "location": "down_tube_underside",
+        "kind": "boss",
+        "count": 1,
+        "note": "Under down tube bottle mount"
+      }
+    ],
+    "interfaces": [
+      {
+        "role": "axle",
+        "position": "rear",
+        "spec": "12x148",
+        "params": {
+          "threadPitchMm": 1
+        }
+      },
+      {
+        "role": "bottom_bracket",
+        "spec": "BSA-73"
+      },
+      {
+        "role": "headset",
+        "position": "upper",
+        "spec": "ZS44/28.6"
+      },
+      {
+        "role": "headset",
+        "position": "lower",
+        "spec": "EC44/40"
+      },
+      {
+        "role": "headset",
+        "position": "lower",
+        "spec": "EC44/30"
+      },
+      {
+        "role": "seatpost",
+        "spec": "31.6",
+        "params": {
+          "diameterMm": 31.6,
+          "maxInsertionMm": 305,
+          "dropperRouting": "internal"
+        }
+      },
+      {
+        "role": "brake_mount",
+        "position": "rear",
+        "spec": "post_mount",
+        "params": {
+          "nativeRotorMm": 180
+        }
+      },
+      {
+        "role": "derailleur_hanger",
+        "spec": "UDH"
+      },
+      {
+        "role": "derailleur_hanger",
+        "spec": "standard"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://eskercycles.com/2026-japhy/",
+    "asOf": "2026-12-28",
+    "notes": "Seamless quadruple-butted tapered DOM ED-coated 4130 chromoly steel. Designed around 120mm travel fork (495mm A2C at 30% sag, 44mm offset); approved for +/-10mm travel (110-130mm). Adjustable UDH Portage dropouts (430-444mm chainstay; 180mm M12x1.0 rear axle; 180mm native post mount per Esker UDH Adjustable Position Complete Kit; SRAM Transmission uses the 2 longest FAN positions; wheelbase 1231mm is at forward 430mm position). Max chainring 34T round / 32T oval (52mm or 55mm chainline). 34.9mm seatpost clamp. Designed around 29x2.6 in; clears up to 29x2.8 in (71.1 mm) depending on chainline, rim width, and dropout position. Rear rack requires optional M5-tapped Portage Rack Mount Bolts and a rack-mount seatpost clamp. Frame weight is published for MD only (2855 g including dropouts, UDH, axle, seat collar, and cable guides); standover height is unpublished."
+  }
+}

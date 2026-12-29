@@ -1,0 +1,43 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/hope/pro-5-front-15x110-6-bolt-32h",
+    "name": "Hope Pro 5 Front Hub (15x110 Boost, 6-Bolt, 32H)",
+    "type": "hub",
+    "tags": [
+      "mtb",
+      "boost",
+      "j-bend"
+    ],
+    "brand": "Hope",
+    "model": "Pro 5 Front Hub",
+    "specs": "15x110mm Boost front mountain hub, 6-bolt disc, forged 2014-T6 aluminum shell, J-bend flange, 32H, 58mm NDS / 52mm DS flange PCD (25mm NDS / 34mm DS flange offset, 2.6mm spoke holes), S6804 stainless steel cartridge bearings",
+    "weightGrams": 187,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "axle",
+        "position": "front",
+        "spec": "15x110"
+      },
+      {
+        "role": "rotor_mount",
+        "spec": "6-bolt"
+      },
+      {
+        "role": "spoke_holes",
+        "spec": "32"
+      }
+    ],
+    "provenance": {
+      "originCountries": [
+        "GB"
+      ],
+      "originNote": "Manufactured in Barnoldswick, Lancashire, UK per hopetech.com/about-us/."
+    },
+    "sourceUrl": "https://www.hopetech.com/products/hubs/mountain-bike/pro-5-110mm-boost-front/",
+    "asOf": "2026-12-26",
+    "notes": "Claimed 187g for 6-bolt 110mm Boost front hub. Configured with 15mm Boost end caps (HUB441); convertible via Hope spacer kits to 20x110mm Boost (HUB494), 15x110mm Torque Cap (HUB485), or 12x110mm (HUB482). Uses dedicated wider Boost shell vs. 100mm front hub. Flange dimensions per Hope Pro 5 J-Bend PCD Chart."
+  }
+}

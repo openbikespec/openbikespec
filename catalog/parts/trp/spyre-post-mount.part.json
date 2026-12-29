@@ -1,0 +1,43 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/trp/spyre-post-mount",
+    "name": "TRP Spyre Post Mount Mechanical Disc Brake Caliper",
+    "type": "brake_caliper",
+    "tags": [
+      "bikepacking",
+      "gravel",
+      "mtb",
+      "mechanical",
+      "post-mount",
+      "short-pull"
+    ],
+    "brand": "TRP",
+    "model": "Spyre",
+    "sku": "ABMD000014",
+    "specs": "Dual-piston mechanical disc brake caliper (MD-C605), post mount, short-pull cable actuation, 1.8 mm intended rotor thickness (2.3 mm for tandems), TRP SP10.11 semi-metallic pads (Shimano M525/M515 compatible)",
+    "weightGrams": 154,
+    "weightSource": "claimed",
+    "brake": {
+      "pistons": 2,
+      "recommendedRotorThicknessMm": 1.8
+    },
+    "interfaces": [
+      {
+        "role": "brake_mount",
+        "spec": "post_mount"
+      },
+      {
+        "role": "brake_actuation",
+        "spec": "cable_short_pull"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://trpcycling.com/products/spyre",
+    "asOf": "2026-12-28",
+    "notes": "Sold per wheel (front or rear); pair requires quantity 2. Model No. MD-C605 per official 2024 TRP Pad Compatibility Chart; Post Mount variant SKU ABMD000014 on trpcycling.com. Claimed weight 154 g per caliper per Specifications tab (shared across Flat Mount and Post Mount; caliper only, rotors and adapters sold separately; description prose also lists 146 g, the Spyre SLC weight). Intended rotor thickness 1.8 mm (2.3 mm for tandems). Uses TRP SP10.11 semi-metallic pads (Shimano M525/M515 compatible). Compressionless brake housing recommended."
+  }
+}

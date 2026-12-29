@@ -1,0 +1,49 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/shimano/rd-rx822-sgs",
+    "name": "GRX RD-RX822-SGS Rear Derailleur",
+    "type": "rear_derailleur",
+    "tags": [
+      "gravel",
+      "bikepacking",
+      "1x12",
+      "mechanical"
+    ],
+    "brand": "Shimano",
+    "model": "GRX RD-RX822-SGS",
+    "sku": "RD-RX822-SGS",
+    "specs": "12-speed mechanical rear derailleur, long cage (SGS), Shadow RD+, 10-51T cassette compatible, 41T total capacity, 13T pulleys, conventional and UDH hanger compatible",
+    "weightGrams": 288,
+    "weightSource": "claimed",
+    "rearDerailleur": {
+      "speeds": 12,
+      "maxCogTeeth": 51,
+      "minLowCogTeeth": 51,
+      "minCogTeeth": 10,
+      "totalCapacityTeeth": 41
+    },
+    "interfaces": [
+      {
+        "role": "derailleur_hanger",
+        "spec": "standard"
+      },
+      {
+        "role": "shift_actuation",
+        "position": "rear",
+        "spec": "shimano_road_12_mech"
+      },
+      {
+        "role": "chain_profile",
+        "spec": "shimano_hg_plus_12"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://productinfo.shimano.com/en/product/RD-RX822-SGS",
+    "asOf": "2026-12-27",
+    "notes": "Claimed average weight from Shimano product specification sheet. Designed for 1x12 drivetrains with 10-51T cassettes."
+  }
+}

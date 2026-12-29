@@ -1,0 +1,37 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/shimano/sl-m9100-r",
+    "name": "XTR SL-M9100-R 12-Speed Shifter",
+    "type": "shifter",
+    "tags": [
+      "mtb",
+      "1x12",
+      "mechanical"
+    ],
+    "brand": "Shimano",
+    "model": "XTR SL-M9100-R",
+    "sku": "SL-M9100-R",
+    "specs": "12-speed mechanical right-hand Rapidfire Plus shifter, clamp band mount, Multi/Instant/2-Way Release, polymer-coated stainless inner cable",
+    "weightGrams": 117,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "shift_actuation",
+        "position": "rear",
+        "spec": "shimano_mtb_12_mech"
+      },
+      {
+        "role": "control_clamp",
+        "spec": "22.2"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://productinfo.shimano.com/en/product/SL-M9100-R",
+    "asOf": "2026-12-25",
+    "notes": "Claimed average weight per piece with rubber grooved grip on main and release levers from Shimano product specification sheet."
+  }
+}

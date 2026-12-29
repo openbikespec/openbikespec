@@ -1,0 +1,42 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/wtb/resolute-700x42-tcs-light-fast-rolling-sg2",
+    "name": "WTB Resolute 700x42 (TCS Light/Fast Rolling, SG2)",
+    "type": "tire",
+    "tags": [
+      "gravel",
+      "bikepacking",
+      "700c",
+      "tubeless"
+    ],
+    "brand": "WTB",
+    "model": "Resolute",
+    "sku": "W010-0848",
+    "specs": "700x42 (ETRTO 42-622, GMS 42/40), TCS Light/Fast Rolling single-ply 120 TPI casing, SG2 puncture protection, Dual DNA compound, TCS Tubeless-Specific Aramid folding bead, 25-50 psi, optimal inner rim width 19-25mm (17-32mm Fit Right compatible), black",
+    "weightGrams": 565,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "wheel_bsd",
+        "spec": "622"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.wtb.com/products/resolute",
+    "asOf": "2026-12-29",
+    "notes": "Black sidewall TCS Light/Fast Rolling 120 TPI SG2 variant (SKU W010-0848); GMS 42/40 denotes 42mm casing / 40mm tread width. Recommended inner rim width (19-25mm) per WTB Tire User Manual (WTB_Tire_User_Manual_1_3_2024.pdf); WTB Tire & Rim Fit Right Chart (wtb.com/pages/tire-rim-fit-chart) lists 17-22mm ISO Approved, 23-27mm Optimal, and 28-32mm Compatible for 42-44mm ETRTO widths. Hookless compatibility and country of manufacture are not published by WTB.",
+    "tire": {
+      "bsdMm": 622,
+      "widthMm": 42,
+      "tubelessReady": true,
+      "recommendedRimWidthMm": {
+        "min": 19,
+        "max": 25
+      }
+    }
+  }
+}

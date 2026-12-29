@@ -1,0 +1,38 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/rockshox/rs-sidl-ult3-a2-190x45",
+    "name": "RockShox SIDLuxe Ultimate 3P (190x45mm)",
+    "type": "rear_shock",
+    "tags": [
+      "mtb",
+      "suspension",
+      "air-shock",
+      "xc",
+      "downcountry"
+    ],
+    "brand": "RockShox",
+    "model": "SIDLuxe Ultimate 3P",
+    "sku": "RS-SIDL-ULT3-A2",
+    "specs": "190mm eye-to-eye x 45mm stroke, standard eyelets, 3P RL/RL3/RLR damper (Open/Pedal/Lock with HSC blow-off), Solo Air spring",
+    "weightGrams": 247,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "rear_shock",
+        "spec": "190x45",
+        "params": {
+          "eyeToEyeMm": 190,
+          "strokeMm": 45
+        }
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.sram.com/en/rockshox/models/rs-sidl-ult3-a2",
+    "asOf": "2026-12-26",
+    "notes": "Claimed weight for 190x45mm remote 3-position (In or Out), Solo Air, 0 tokens. E-bike approved; also offered in lever-adjust, remote (TwistLoc Ultimate compatible), and Linear XL air can factory build options."
+  }
+}

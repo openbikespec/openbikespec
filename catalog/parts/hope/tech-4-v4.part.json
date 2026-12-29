@@ -1,0 +1,48 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/hope/tech-4-v4",
+    "name": "Hope Tech 4 V4 Hydraulic Disc Brake (single wheel)",
+    "type": "brake",
+    "tags": [
+      "mtb",
+      "enduro",
+      "downhill",
+      "hydraulic",
+      "4-piston",
+      "dot"
+    ],
+    "brand": "Hope",
+    "model": "Tech 4 V4",
+    "specs": "4-piston (staggered dual-size hybrid stainless steel/phenolic pistons) hydraulic disc brake (Tech 4 master cylinder, hose, and CNC one-piece post-mount V4 caliper for one wheel), DOT 5.1/DOT 4 brake fluid, hinged 22.2mm bar clamp, roller-bearing lever pivot, tool-free reach and bite point adjust, 3.3mm max rotor thickness",
+    "weightGrams": null,
+    "interfaces": [
+      {
+        "role": "brake_mount",
+        "spec": "post_mount"
+      },
+      {
+        "role": "brake_actuation",
+        "spec": "hydraulic_dot"
+      },
+      {
+        "role": "control_clamp",
+        "spec": "22.2"
+      }
+    ],
+    "provenance": {
+      "originCountries": [
+        "GB"
+      ],
+      "originNote": "Manufactured in Barnoldswick, Lancashire, UK per hopetech.com/about-us/."
+    },
+    "sourceUrl": "https://www.hopetech.com/products/brakes/enduro/tech-4-v4/",
+    "asOf": "2026-12-26",
+    "notes": "Single-wheel brake unit; pair requires quantity 2. Weight omitted because not published by Hope. Uses DOT 5.1 or DOT 4 brake fluid (never DOT 5 or mineral oil) per Tech 4 Instructions and Brake Tech Book p. 13. Accepts up to 3.3mm rotors including Hope Vented rotors. Per Hope, V4 caliper is not compatible with all 180mm direct post-mount forks (200mm rotor with adapter recommended) or the 2021 Commencal Supreme DH 200mm direct post-mount frame. Supports optional Hope direct shifter mounts for Shimano I-Spec EV (HBSP431) and SRAM MatchMaker (HBSP426).",
+    "brake": {
+      "pistons": 4,
+      "maxRotorThicknessMm": 3.3
+    }
+  }
+}

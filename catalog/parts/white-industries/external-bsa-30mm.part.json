@@ -1,0 +1,46 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/white-industries/external-bsa-30mm",
+    "name": "White Industries External BSA Bottom Bracket (68/73mm, 30mm)",
+    "type": "bottom_bracket",
+    "tags": [
+      "road",
+      "gravel",
+      "mtb",
+      "bikepacking",
+      "bsa",
+      "threaded",
+      "30mm"
+    ],
+    "brand": "White Industries",
+    "model": "External BSA 30mm",
+    "specs": "BSA 68/73mm English threaded external bottom bracket (1.37 in x 24 TPI, 11.5mm external cup width per side with seal, 13mm thread depth), 30mm crank spindle, Enduro S71806 LLB stainless steel angular contact bearings, 12-notch/46mm tool interface (Park Tool BBT-79 series / Abbey BSA30)",
+    "weightGrams": 83,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "bottom_bracket",
+        "spec": "BSA-68"
+      },
+      {
+        "role": "bottom_bracket",
+        "spec": "BSA-73"
+      },
+      {
+        "role": "crank_spindle",
+        "spec": "30mm"
+      }
+    ],
+    "provenance": {
+      "originCountries": [
+        "US"
+      ],
+      "originNote": "CNC-machined and assembled in Petaluma, California, USA per whiteind.com."
+    },
+    "sourceUrl": "https://www.whiteind.com/product/external-bsa-bottom-brackets/",
+    "asOf": "2026-12-28",
+    "notes": "Claimed 83 g per pair with bearings and seals (base series code BBE30BSA; colorway and Enduro XD-15 ceramic-hybrid CXD 6806 LLB bearing upgrade SKUs differ). Mounted outer bearing width is 91 mm on a 68 mm BSA shell (no spacers for G30/R30 cranks; requires two 2.5 mm cup spacers for M30/A30 cranks) and 96 mm on a 73 mm BSA shell (no spacers for M30/A30 cranks; incompatible with G30/R30 cranks) per White Industries MARG30 Crank and Bottom Bracket Compatibility Chart (V1). Includes left and right cups, installed bearings, and two external seals; cup/spindle spacers and center sleeve are not included."
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/sram/fd-frc-e-e1",
+    "name": "Force AXS Front Derailleur (E1)",
+    "type": "front_derailleur",
+    "tags": [
+      "road",
+      "2x12",
+      "wireless",
+      "axs"
+    ],
+    "brand": "SRAM",
+    "model": "Force AXS FD",
+    "sku": "FD-FRC-E-E1",
+    "specs": "2x12 wireless AXS Yaw front derailleur with auto trim, braze-on mount, 45.0mm chainline, 46/33T, 48/35T, and 50/37T chainring combinations (13T jump), 61-66 deg chainstay angle, Road Flattop D1/E1",
+    "weightGrams": null,
+    "frontDerailleur": {
+      "speeds": 12,
+      "maxChainringTeeth": 50,
+      "minTopChainringTeeth": 46,
+      "maxCapacityTeeth": 13,
+      "chainlineMm": 45
+    },
+    "interfaces": [
+      {
+        "role": "front_derailleur_mount",
+        "spec": "braze_on"
+      },
+      {
+        "role": "shift_actuation",
+        "spec": "sram_axs"
+      },
+      {
+        "role": "chain_profile",
+        "spec": "sram_flattop_road"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.sram.com/en/sram/models/fd-frc-e-e1",
+    "asOf": "2026-12-26",
+    "notes": "Native braze-on mount; SRAM clamp adapters (AC-FDCL-A1) fit 31.8mm and 34.9mm round seat tubes. Uses AXS battery (sold separately). Weight omitted because not published on sram.com."
+  }
+}

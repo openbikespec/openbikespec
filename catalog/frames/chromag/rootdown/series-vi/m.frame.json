@@ -1,0 +1,118 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "frame",
+  "frame": {
+    "id": "openbikespec.org/frame/chromag/rootdown/series-vi/m",
+    "name": "Chromag Rootdown Series VI (M)",
+    "brand": "Chromag",
+    "model": "Rootdown",
+    "modelYear": 2024,
+    "revision": "Series VI",
+    "sizeLabel": "M",
+    "discipline": "trail",
+    "material": "steel",
+    "tags": [
+      "hardtail",
+      "mtb",
+      "trail",
+      "steel",
+      "29er",
+      "udh"
+    ],
+    "barStyle": "flat-bar",
+    "weightGrams": null,
+    "geometry": {
+      "stackMm": 630,
+      "reachMm": 446,
+      "headTubeAngleDeg": 64,
+      "seatTubeAngleDeg": 76,
+      "bbDropMm": 50.8,
+      "bbHeightMm": 320,
+      "chainstayLengthMm": 425,
+      "headTubeLengthMm": 105,
+      "seatTubeLengthCtMm": 406,
+      "effectiveTopTubeMm": 603,
+      "wheelbaseMm": 1202,
+      "standoverMm": 714,
+      "fork": {
+        "travelMm": 160
+      }
+    },
+    "clearances": [
+      {
+        "bsdMm": 622,
+        "position": "rear",
+        "maxTireWidthMm": 63.5
+      },
+      {
+        "bsdMm": 584,
+        "position": "rear",
+        "maxTireWidthMm": 71.1
+      }
+    ],
+    "drivetrain": {
+      "frontDerailleurCompatible": false,
+      "maxChainring1xTeeth": 34
+    },
+    "interfaces": [
+      {
+        "role": "axle",
+        "position": "rear",
+        "spec": "12x148",
+        "params": {
+          "threadPitchMm": 1
+        }
+      },
+      {
+        "role": "bottom_bracket",
+        "spec": "BSA-73"
+      },
+      {
+        "role": "headset",
+        "position": "upper",
+        "spec": "ZS44/28.6",
+        "note": "Chromag publishes 44-56 Semi Integrated / Zero stack 44/56 (Cane Creek Forty ZS) for tapered 1-1/8 in to 1-1/2 in steerers without printing SHIS crown-race suffixes."
+      },
+      {
+        "role": "headset",
+        "position": "lower",
+        "spec": "ZS56/40",
+        "note": "Chromag publishes 44-56 Semi Integrated / Zero stack 44/56 (Cane Creek Forty ZS) for tapered 1-1/8 in to 1-1/2 in steerers without printing SHIS crown-race suffixes."
+      },
+      {
+        "role": "seatpost",
+        "spec": "31.6",
+        "params": {
+          "diameterMm": 31.6,
+          "maxInsertionMm": 226,
+          "dropperRouting": "internal"
+        }
+      },
+      {
+        "role": "brake_mount",
+        "position": "rear",
+        "spec": "post_mount",
+        "params": {
+          "nativeRotorMm": 180
+        }
+      },
+      {
+        "role": "derailleur_hanger",
+        "spec": "UDH"
+      },
+      {
+        "role": "derailleur_hanger",
+        "spec": "standard"
+      }
+    ],
+    "provenance": {
+      "originCountries": [
+        "TW"
+      ],
+      "originNote": "Published as 'Frame Origin // Taiwan' on us.chromagbikes.com/products/rootdown-2024."
+    },
+    "sourceUrl": "https://us.chromagbikes.com/products/rootdown-2024",
+    "asOf": "2026-12-29",
+    "notes": "Custom-drawn ED-coated 4130 Chromoly steel hardtail frame (Series VI, 2024). Reference geometry uses a 160mm travel fork (150-170mm approved, 160mm +/-10mm; reference axle-to-crown, offset, and reference tire size for BB height and standover are unpublished). Chromag's published geometry table lists 105mm head tube length on S, M, and M/L alongside a 630mm (S, M) to 639mm (M/L) stack step; verbatim OEM values are retained. 1x drivetrain only (52mm Boost chainline, 34T max chainring, no ISCG tabs). Rear 12x148mm Boost thru-axle is 180mm long with M12x1.00mm thread pitch and SRAM UDH dropout. 31.6mm seatpost with internal dropper routing, 35.0mm seatpost clamp, and 226mm max post insertion based on a OneUp dropper (min insertion unpublished). Rear 180mm native post-mount disc brake (max rotor diameter unpublished). Rear tire clearance up to 29x2.5 in (63.5mm) or 27.5+x2.8 in (71.1mm). Bottle mount count and placement are omitted because unpublished on the Rootdown specification table. Frame weight is published for size M/L only (7.13 lbs / 3234 g); max system weight is unpublished. Top-level sku omitted because SKUs vary across 4 colorways (Black Gradient Frame Only M: 201-313-002)."
+  }
+}

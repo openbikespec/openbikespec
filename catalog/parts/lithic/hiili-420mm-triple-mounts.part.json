@@ -1,0 +1,87 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/lithic/hiili-420mm-triple-mounts",
+    "name": "Lithic Hiili 420mm Fork with Triple Mounts",
+    "type": "fork",
+    "tags": [
+      "gravel",
+      "bikepacking",
+      "carbon",
+      "rigid",
+      "700c"
+    ],
+    "brand": "Lithic",
+    "model": "Hiili 420mm Fork with Triple Mounts",
+    "specs": "Carbon rigid gravel fork, 420mm axle-to-crown, 47mm offset, 320mm uncut tapered 1-1/8 to 1-1/2 in steerer, 12x100mm M12x1.5 thru-axle, flat mount disc (160mm native), 29x2.1 in (54-622) max tire clearance, triple fork-blade mounts, hidden fender mounts",
+    "weightGrams": 515,
+    "weightSource": "claimed",
+    "fork": {
+      "offsetMm": 47,
+      "axleToCrownMm": 420,
+      "travelMm": 0
+    },
+    "clearances": [
+      {
+        "bsdMm": 622,
+        "position": "front",
+        "maxTireWidthMm": 54
+      }
+    ],
+    "mounts": [
+      {
+        "location": "fork_blade",
+        "kind": "boss",
+        "bolts": 3,
+        "count": 2,
+        "maxLoadKg": 2.5,
+        "note": "64mm bolt spacing; 2.5 kg (5.5 lbs) max load per side"
+      },
+      {
+        "location": "fork_blade",
+        "kind": "fender",
+        "note": "Hidden fork-blade fender mounts"
+      },
+      {
+        "location": "fork_crown",
+        "kind": "fender",
+        "note": "Fork crown fender hole (explicitly labeled not for racks)"
+      }
+    ],
+    "interfaces": [
+      {
+        "role": "axle",
+        "position": "front",
+        "spec": "12x100",
+        "params": {
+          "threadPitchMm": 1.5
+        },
+        "note": "M12x1.5 thru-axle, 125mm shaft length"
+      },
+      {
+        "role": "steerer",
+        "spec": "28.6_threadless"
+      },
+      {
+        "role": "crown_race",
+        "spec": "40",
+        "note": "39.8mm tapered crown race seat per official dimension diagram"
+      },
+      {
+        "role": "brake_mount",
+        "position": "front",
+        "spec": "flat_mount",
+        "params": {
+          "nativeRotorMm": 160
+        }
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://otsocycles.com/products/lithic-hiili-420mm-fork-with-triple-mounts",
+    "asOf": "2026-12-28",
+    "notes": "OEM stock fork for Otso Waheela C frameset. Claimed weight 515 g with uncut 320mm steerer tube on standalone fork page (Waheela C frameset table lists 598 g and legacy Otso spec table lists 490 g). Max tire clearance 29x2.1 in (54-622); 650b max tire width is not separately published on the fork page (53.0mm inner leg width at crown per official dimension diagram). Max front rotor size is unpublished on the fork page (Waheela C frameset notes Post Mount compatibility via adapter). Fork crown hole is explicitly labeled not for racks. Country of manufacture is not published on the standalone fork page."
+  }
+}

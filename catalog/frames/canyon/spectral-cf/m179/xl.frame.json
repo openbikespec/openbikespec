@@ -1,0 +1,127 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "frame",
+  "frame": {
+    "id": "openbikespec.org/frame/canyon/spectral-cf/m179/xl",
+    "name": "Canyon Spectral CF M179 (XL)",
+    "brand": "Canyon",
+    "model": "Spectral CF",
+    "revision": "m179",
+    "sizeLabel": "XL",
+    "discipline": "trail",
+    "material": "carbon",
+    "tags": [
+      "full-suspension",
+      "trail",
+      "all-mountain",
+      "carbon",
+      "29er",
+      "mx-compatible",
+      "flip-chip",
+      "udh",
+      "bsa"
+    ],
+    "barStyle": "flat-bar",
+    "weightGrams": null,
+    "maxSystemWeightKg": 120,
+    "stockShockId": "openbikespec.org/part/fox/float-x-factory-210x55",
+    "riderHeightMm": {
+      "min": 1890
+    },
+    "geometry": {
+      "stackMm": 648,
+      "reachMm": 525,
+      "headTubeAngleDeg": 64,
+      "seatTubeAngleDeg": 76.5,
+      "bbDropMm": 36,
+      "chainstayLengthMm": 437,
+      "chainstayRangeMm": {
+        "min": 429,
+        "max": 437
+      },
+      "headTubeLengthMm": 140,
+      "seatTubeLengthCtMm": 455,
+      "effectiveTopTubeMm": 680,
+      "wheelbaseMm": 1309,
+      "standoverMm": 762,
+      "rearTravelMm": 140,
+      "fork": {
+        "offsetMm": 44,
+        "travelMm": 150
+      }
+    },
+    "clearances": [
+      {
+        "bsdMm": 622,
+        "position": "rear",
+        "maxTireWidthMm": 63.5
+      },
+      {
+        "bsdMm": 584,
+        "position": "rear",
+        "maxTireWidthMm": 63.5
+      }
+    ],
+    "drivetrain": {
+      "frontDerailleurCompatible": false
+    },
+    "mounts": [
+      {
+        "location": "down_tube",
+        "kind": "boss",
+        "bolts": 2,
+        "count": 1
+      }
+    ],
+    "interfaces": [
+      {
+        "role": "axle",
+        "position": "rear",
+        "spec": "12x148",
+        "params": {
+          "threadPitchMm": 1
+        }
+      },
+      {
+        "role": "bottom_bracket",
+        "spec": "BSA-73"
+      },
+      {
+        "role": "seatpost",
+        "spec": "34.9",
+        "params": {
+          "diameterMm": 34.9,
+          "dropperRouting": "internal"
+        }
+      },
+      {
+        "role": "brake_mount",
+        "position": "rear",
+        "spec": "post_mount"
+      },
+      {
+        "role": "derailleur_hanger",
+        "spec": "UDH"
+      },
+      {
+        "role": "derailleur_hanger",
+        "spec": "standard"
+      },
+      {
+        "role": "rear_shock",
+        "spec": "210x55",
+        "params": {
+          "eyeToEyeMm": 210,
+          "strokeMm": 55
+        },
+        "note": "Uses Canyon rear shock mounting kit GP7364-01 (10012733); eyelet bushing dimensions unpublished on product page."
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.canyon.com/en-us/mountain-bikes/trail-bikes/spectral/cf/spectral-cf-9/4382.html",
+    "asOf": "2026-12-27",
+    "notes": "Spectral CF platform M179-01 (MY27), 140 mm rear travel with 150 mm / 44 mm offset reference fork (fork A2C unpublished). stockShockId reflects the Spectral CF 9 reference build's factory FOX FLOAT X Factory 210x55 mm rear shock (Spectral CF 7 ships with FOX Float X Performance 210x55 mm). Geometry reflects the 29 in chainstay flip-chip setting in stock Low geometry (High setting steepens head and seat angles by 0.5 deg and raises BB by 8 mm). Chainstay flip-chip supports 27.5 in rear mixed-wheel setups (429 mm chainstay, 1301 mm wheelbase, 762 mm standover). Max rear tire clearance 2.50 in (63.5 mm) per product JSON-LD. Includes K.I.S. (Keep It Stable) top-tube steering stabilizer with GP7422-01 adjuster and blanking plate, internal downtube storage (lid GP0475-01), GP0446-01 seatpost clamp, and EP1266-01 ISCG-05 chainguide plate. Uses Canyon GP7337-01 (10014153) headset for 1-1/8 in to 1-1/2 in tapered steerers (canonical SHIS codes unpublished and omitted). UDH dropout and M12x1.0 pitch confirmed via factory SRAM X0 Eagle Transmission AXS and spare part GP0254-01 (10010452). Rear post_mount confirmed via factory SRAM Maven Silver and Shimano Deore XT M8220 calipers (200 mm stock rear rotor on CF 9 / 203 mm on CF 7 for XL; native and max rear rotor sizes and max 1x chainring teeth unpublished). Stock 34.9 mm Canyon SP0070-01 dropper (230 mm travel, 587 mm length) lists 340 mm max and 190 mm min insertion in the component table (raw frame seat-tube bore stop depth unpublished). Canyon Category 4 max permissible system weight 120 kg. Bare frame weight recorded as null because live Canyon US component tables contain conflicting entries (162 g on Spectral CF 9 vs. 1620 g on Spectral CF 7)."
+  }
+}

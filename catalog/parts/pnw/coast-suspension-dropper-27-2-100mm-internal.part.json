@@ -1,0 +1,44 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/pnw/coast-suspension-dropper-27-2-100mm-internal",
+    "name": "PNW Coast Suspension Dropper Post (27.2mm, 100mm, Internal)",
+    "type": "seatpost",
+    "tags": [
+      "gravel",
+      "bikepacking",
+      "dropper",
+      "suspension"
+    ],
+    "brand": "PNW Components",
+    "model": "Coast Suspension Dropper Post",
+    "sku": "CSDP272100IS",
+    "specs": "27.2mm diameter, 100mm drop travel with 40mm tunable air suspension (Dual-Chamber Hydraulic Air Cartridge, 200-300 psi), internal cable routing, 385mm total length, 145mm min / 215mm full insertion, 170mm stack height, 7075 alloy body, 22mm steel stanchion, clamp compatible with round and 7x9mm oval rails",
+    "weightGrams": 596,
+    "weightSource": "claimed",
+    "seatpost": {
+      "travelMm": 100,
+      "lengthMm": 385,
+      "minInsertionMm": 145,
+      "fullInsertionMm": 215,
+      "stackHeightMm": 170,
+      "dropperRouting": "internal"
+    },
+    "interfaces": [
+      {
+        "role": "seatpost",
+        "spec": "27.2",
+        "params": {
+          "diameterMm": 27.2
+        }
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.pnwcomponents.com/products/coast-suspension-dropper-post-external",
+    "asOf": "2026-12-29",
+    "notes": "Internal cable-routing 27.2mm x 100mm variant (CSDP272100IS; PNW lists both internal and external routing options on the linked product page). Dimensions and claimed weight verified from pnwcomponents.com and official manual Coast_internal_Postonly_v2.pdf (170mm stack from seat collar to saddle rail center; 215mm full insertion + 170mm stack = 385mm total length). Dual-Chamber Hydraulic Air Cartridge provides 40mm tunable air suspension (200-300 psi chart for 110-275 lb rider weight, 300 psi max). Cable-actuated mechanical release (7mm total cable pull); remote lever and cable/housing sold separately or with lever kit. Saddle clamp compatible with round and 7x9mm oval rails (8-10 Nm torque). Per official PNW Q&A, post is warrantied and tested up to 275 lb rider weight. Setback/offset and country of manufacture unpublished."
+  }
+}

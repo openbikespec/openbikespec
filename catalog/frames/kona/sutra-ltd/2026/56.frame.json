@@ -1,0 +1,155 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "frame",
+  "frame": {
+    "id": "openbikespec.org/frame/kona/sutra-ltd/2026/56",
+    "name": "Kona Sutra LTD (56cm)",
+    "brand": "Kona",
+    "model": "Sutra LTD",
+    "sku": "F36SULWHFA56",
+    "modelYear": 2026,
+    "sizeLabel": "56",
+    "discipline": "bikepacking",
+    "material": "steel",
+    "tags": [
+      "bikepacking",
+      "touring",
+      "drop-bar-mtb",
+      "steel",
+      "29er",
+      "bsa"
+    ],
+    "barStyle": "drop-bar",
+    "weightGrams": null,
+    "stockForkId": "openbikespec.org/part/kona/project-two-cromoly-disc-touring",
+    "geometry": {
+      "stackMm": 627,
+      "reachMm": 400,
+      "headTubeAngleDeg": 69.5,
+      "seatTubeAngleDeg": 73,
+      "bbDropMm": 72,
+      "bbHeightMm": 303,
+      "chainstayLengthMm": 445,
+      "frontCenterMm": 670,
+      "headTubeLengthMm": 180,
+      "seatTubeLengthCtMm": 500,
+      "effectiveTopTubeMm": 592,
+      "wheelbaseMm": 1106,
+      "standoverMm": 827,
+      "fork": {
+        "offsetMm": 55,
+        "axleToCrownMm": 430,
+        "travelMm": 0
+      }
+    },
+    "clearances": [
+      {
+        "bsdMm": 622,
+        "position": "rear",
+        "maxTireWidthMm": 57.2
+      }
+    ],
+    "mounts": [
+      {
+        "location": "top_tube",
+        "kind": "boss",
+        "bolts": 2,
+        "count": 1,
+        "note": "Upper top-tube bento box bosses"
+      },
+      {
+        "location": "top_tube",
+        "kind": "boss",
+        "bolts": 2,
+        "count": 2,
+        "note": "Two bottle cage boss pairs on top-tube underside"
+      },
+      {
+        "location": "seat_tube",
+        "kind": "boss",
+        "bolts": 2,
+        "count": 1
+      },
+      {
+        "location": "down_tube",
+        "kind": "boss",
+        "bolts": 3,
+        "count": 1,
+        "note": "Triple-boss accessory/bottle mount on upper down tube"
+      },
+      {
+        "location": "down_tube_underside",
+        "kind": "boss",
+        "bolts": 2,
+        "count": 1
+      },
+      {
+        "location": "seatstay",
+        "kind": "rack",
+        "note": "Threaded upper seatstay rack bosses"
+      },
+      {
+        "location": "rear_dropout",
+        "kind": "rack",
+        "note": "Dual rear dropout eyelets for rack and fender mounting"
+      },
+      {
+        "location": "seatstay",
+        "kind": "fender",
+        "note": "Seatstay bridge rear fender mount"
+      },
+      {
+        "location": "chainstay",
+        "kind": "fender",
+        "note": "Chainstay bridge rear fender mount"
+      },
+      {
+        "location": "rear_dropout",
+        "kind": "fender",
+        "note": "Dual rear dropout eyelets for rack and fender mounting"
+      }
+    ],
+    "interfaces": [
+      {
+        "role": "axle",
+        "position": "rear",
+        "spec": "12x142",
+        "note": "142x12mm thru-axle (thread pitch and shaft length unpublished on konaworld.com Sutra LTD pages)"
+      },
+      {
+        "role": "bottom_bracket",
+        "spec": "BSA-73"
+      },
+      {
+        "role": "seatpost",
+        "spec": "31.6",
+        "params": {
+          "diameterMm": 31.6,
+          "dropperRouting": "internal"
+        },
+        "note": "External housing along down tube entering lower seat tube grommet for internal dropper routing; short seat tube proportioned for 100mm dropper posts (min/max insertion unpublished)"
+      },
+      {
+        "role": "brake_mount",
+        "position": "rear",
+        "spec": "flat_mount",
+        "params": {
+          "nativeRotorMm": 160,
+          "maxRotorMm": 180
+        },
+        "note": "Dropouts allow 160/180mm flat-mount rotors (complete bikes ship with 180mm rear rotor)"
+      },
+      {
+        "role": "derailleur_hanger",
+        "spec": "standard",
+        "note": "Bolted replaceable non-UDH derailleur hanger"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://konaworld.com/products/sutra-ltd-frame-36fa",
+    "asOf": "2026-12-29",
+    "notes": "Kona Cromoly Butted steel drop-bar bikepacking frame; Gloss Bone frameset (frame, fork, and axles) SKU F36SULWHFA56. Geometry identical across sutra-ltd-frame-36fa, sutra-ltd, and sutra-ltd-36sh; standover measured 70mm forward of BB; trail unpublished. Stock Kona Project Two Cromoly Disc Touring rigid fork referenced via stockForkId (430mm A2C, 55mm offset). Complete bikes spec FSA No.1/No.10 headset paired with straight 1-1/8 in steerer; SHIS codes are unpublished on konaworld.com, so headset interfaces are omitted. Max rear tire clearance converted from published 29x2.25 in (57.2mm); 650b and fendered clearance are unpublished. Threaded BSA 73mm bottom bracket; complete bikes ship 1x (F/D: n/a), and 2x compatibility, max chainring teeth, and chainline are unpublished. Seatpost clamp diameter and min/max seatpost insertion depth are unpublished. Classified ASTM Condition 2 per Kona_Owners_Manual_2025-2026.pdf (p. 38); max rider/system weight, frame weight, and country of manufacture are unpublished."
+  }
+}

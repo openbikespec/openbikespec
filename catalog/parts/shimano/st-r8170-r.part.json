@@ -1,0 +1,41 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/shimano/st-r8170-r",
+    "name": "Ultegra Di2 ST-R8170-R Dual Control Lever",
+    "type": "shift_brake_lever",
+    "tags": [
+      "road",
+      "2x12",
+      "wireless",
+      "di2",
+      "hydraulic"
+    ],
+    "brand": "Shimano",
+    "model": "Ultegra Di2 ST-R8170-R",
+    "sku": "ST-R8170-R",
+    "specs": "Right lever, wireless 12-speed Di2 shift (1x CR1632, 1x EW-SD300 port, 1x SD300 satellite port), hydraulic disc brake, 23.8-24.2mm clamp",
+    "weightGrams": null,
+    "interfaces": [
+      {
+        "role": "brake_actuation",
+        "spec": "hydraulic_mineral_shimano"
+      },
+      {
+        "role": "shift_actuation",
+        "spec": "shimano_di2_12"
+      },
+      {
+        "role": "control_clamp",
+        "spec": "23.8"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://productinfo.shimano.com/en/product/ST-R8170-R",
+    "asOf": "2026-12-25",
+    "notes": "Weight omitted because Shimano publishes pair weight only (391g pair). Programmable wireless Di2 lever omits shift_actuation position."
+  }
+}

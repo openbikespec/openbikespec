@@ -1,0 +1,33 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/oneup/dropper-post-remote-v3",
+    "name": "OneUp Dropper Post Remote V3",
+    "type": "dropper_lever",
+    "tags": [
+      "mtb",
+      "bikepacking",
+      "dropper"
+    ],
+    "brand": "OneUp Components",
+    "model": "Dropper Post Remote V3",
+    "sku": "1C0838",
+    "specs": "Mechanical cable-actuated dropper remote, replaceable rubber thumb cushion, integrated cable port with cut marks, includes cable, housing, cable end, and barrel end; compatible with optional 22.2mm / 31.8mm bar clamps, SRAM MatchMaker X (MMX), Shimano I-Spec EV, and Shimano I-Spec II adapters",
+    "weightGrams": 29,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "control_clamp",
+        "spec": "22.2",
+        "note": "Bar clamps and brake-mount adapters sold separately; supports optional 22.2mm bar clamp (45g total), 31.8mm bar clamp (49g total), SRAM MMX (43g total), Shimano I-Spec EV (45g total), and Shimano I-Spec II (40g total)."
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.oneupcomponents.com/products/dropper-post-remote-v3",
+    "asOf": "2026-12-28",
+    "notes": "Claimed weight 29 g for remote body only (SKU 1C0838; includes black rubber thumb cushion, cable, housing, cable end, and barrel end; bar clamps and brake-mount adapters sold separately). Official total weights with optional mounts: 45 g with 22.2mm bar clamp, 49 g with 31.8mm bar clamp, 43 g with SRAM MatchMaker X, 45 g with Shimano I-Spec EV (12-speed XTR M9100/XT M8100/SLX M7100), and 40 g with Shimano I-Spec II (11-speed XTR M9000/XT M8000/SLX M7000). Not compatible with 2x/3x front shifters, remote lockout systems, or OneUp V1 remote clamps."
+  }
+}

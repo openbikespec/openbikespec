@@ -1,0 +1,137 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "frame",
+  "frame": {
+    "id": "openbikespec.org/frame/yeti/sb140-29/2026/xxl",
+    "name": "Yeti SB140 29 (XXL)",
+    "brand": "Yeti",
+    "model": "SB140 29",
+    "modelYear": 2026,
+    "sizeLabel": "XXL",
+    "discipline": "trail",
+    "material": "carbon",
+    "tags": [
+      "full-suspension",
+      "trail",
+      "all-mountain",
+      "switch-infinity",
+      "carbon",
+      "29er",
+      "udh"
+    ],
+    "barStyle": "flat-bar",
+    "weightGrams": null,
+    "stockShockId": "openbikespec.org/part/fox/float-x-factory-210x55",
+    "riderHeightMm": {
+      "min": 1950,
+      "max": 2100
+    },
+    "geometry": {
+      "stackMm": 655,
+      "reachMm": 520,
+      "headTubeAngleDeg": 65,
+      "seatTubeAngleDeg": 77,
+      "seatTubeAngleActualDeg": 73.3,
+      "bbHeightMm": 342,
+      "chainstayLengthMm": 444,
+      "frontCenterMm": 860,
+      "headTubeLengthMm": 134,
+      "seatTubeLengthCtMm": 485,
+      "effectiveTopTubeMm": 671,
+      "wheelbaseMm": 1304,
+      "standoverMm": 744,
+      "rearTravelMm": 140,
+      "fork": {
+        "travelMm": 160,
+        "offsetMm": 44,
+        "axleToCrownMm": 575
+      }
+    },
+    "clearances": [
+      {
+        "bsdMm": 622,
+        "position": "rear",
+        "maxTireWidthMm": 66
+      }
+    ],
+    "drivetrain": {
+      "frontDerailleurCompatible": false,
+      "maxChainring1xTeeth": 34
+    },
+    "mounts": [
+      {
+        "location": "down_tube",
+        "kind": "boss",
+        "bolts": 2,
+        "count": 1
+      }
+    ],
+    "interfaces": [
+      {
+        "role": "axle",
+        "position": "rear",
+        "spec": "12x148",
+        "params": {
+          "threadPitchMm": 1
+        }
+      },
+      {
+        "role": "bottom_bracket",
+        "spec": "BSA-73"
+      },
+      {
+        "role": "headset",
+        "position": "upper",
+        "spec": "IS41/28.6"
+      },
+      {
+        "role": "headset",
+        "position": "lower",
+        "spec": "IS52/40"
+      },
+      {
+        "role": "seatpost",
+        "spec": "31.6",
+        "params": {
+          "diameterMm": 31.6,
+          "maxInsertionMm": 331,
+          "dropperRouting": "internal"
+        },
+        "note": "Published max insertion is 331mm for wireless droppers; subtract 34mm (297mm) for cabled internal droppers per MY26 manual."
+      },
+      {
+        "role": "brake_mount",
+        "position": "rear",
+        "spec": "post_mount",
+        "params": {
+          "nativeRotorMm": 180,
+          "maxRotorMm": 203
+        }
+      },
+      {
+        "role": "derailleur_hanger",
+        "spec": "UDH"
+      },
+      {
+        "role": "derailleur_hanger",
+        "spec": "standard"
+      },
+      {
+        "role": "rear_shock",
+        "spec": "210x55",
+        "params": {
+          "eyeToEyeMm": 210,
+          "strokeMm": 55,
+          "upperHardwareMm": "36x8"
+        },
+        "note": "Front (air-can) eyelet uses M8x36mm hardware; rear (shaft) eyelet uses custom Yeti shock eyelet spacer (300030374) on 60mm shock extender."
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://yeticycles.com/en-us/bikes/sb140",
+    "asOf": "2026-12-26",
+    "notes": "Yeti SB140 29 (MY26) TURQ Series carbon frame, 140mm Switch Infinity V2 rear travel, geometry measured with 160mm fork (575mm A2C, 44mm offset; 150-160mm recommended, tested up to 180mm / 595mm max A2C). Max rear tire 29x2.6 in (66mm). 55mm Boost chainline (wide Q-factor cranks); min/max round chainring 28T/34T (30T/32T oval) with 4mm min chainstay clearance. Integrated 3-bolt ISCG-05 tabs; 36.4mm seatpost clamp; M12x1.0x172mm UDH rear thru-axle. MY26 Owner's Manual specifies 180mm post mount and 203mm max rear rotor (web FAQ lists 220mm). Air and coil 210x55mm shocks compatible (30% recommended sag). Bare frame weight without shock unpublished (7.44 lb / 3.37 kg claimed for TURQ Series frameset with FOX Factory FLOAT X shock; C/Series frame ~220g heavier)."
+  }
+}

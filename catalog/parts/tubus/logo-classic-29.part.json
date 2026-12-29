@@ -1,0 +1,26 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/tubus/logo-classic-29",
+    "name": "Tubus Logo Classic Rear Rack (29\")",
+    "type": "rack",
+    "tags": [
+      "touring",
+      "bikepacking",
+      "rear-rack"
+    ],
+    "brand": "Tubus",
+    "model": "Logo Classic",
+    "sku": "82001",
+    "specs": "Rear rack with lower pannier rail, 25CrMo4 steel, 29\" wheels, 10 mm tubes, 26 kg max load (tested to 40 kg), 60 mm max tire / 65 mm max mudguard width, 390 mm height",
+    "weightGrams": 920,
+    "weightSource": "claimed",
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.tubus.com/en/LOGO-CLASSIC-29/82001",
+    "asOf": "2026-12-27",
+    "notes": "Black 29\" variant (Art. No. 82001); Tubus lists approx. 920 g. Rated 26 kg max load per ISO 11243:2023 (tested with 40 kg; not approved for child seats). Technical drawing tz_logoclassic_2019_1.0.pdf specifies 390 mm overall height, 334 mm lower pannier rail height (220 mm rail length), 290 mm top deck length (86 mm rear / 100 mm front width), 150-180 mm permitted foot distance, 70 mm max upper strut spacing, 50 mm rear light mount hole spacing, and 60 mm tire / 65 mm mudguard orientation clearance."
+  }
+}

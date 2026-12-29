@@ -1,0 +1,90 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/kona/project-two-cromoly-disc-touring",
+    "name": "Kona Project Two Cromoly Disc Touring Fork",
+    "type": "fork",
+    "tags": [
+      "bikepacking",
+      "touring",
+      "drop-bar-mtb",
+      "steel",
+      "rigid",
+      "29er",
+      "oem-stock-fork"
+    ],
+    "brand": "Kona",
+    "model": "Project Two Cromoly Disc Touring",
+    "specs": "Cromoly steel rigid fork, 430mm axle-to-crown, 55mm offset, straight 1-1/8 in (28.6mm) x 300mm uncut steerer, 30mm crown race, 12x100mm thru-axle, flat-mount disc (160/180mm), 29x2.25 in (57.2mm) tire clearance, dual 3-pack M5 blade bosses, dual rack/fender dropout eyelets, fork crown hole",
+    "weightGrams": null,
+    "fork": {
+      "offsetMm": 55,
+      "axleToCrownMm": 430,
+      "travelMm": 0
+    },
+    "clearances": [
+      {
+        "bsdMm": 622,
+        "position": "front",
+        "maxTireWidthMm": 57.2
+      }
+    ],
+    "mounts": [
+      {
+        "location": "fork_blade",
+        "kind": "boss",
+        "bolts": 3,
+        "count": 2,
+        "note": "Three-pack M5 accessory bosses on each fork blade"
+      },
+      {
+        "location": "fork_blade",
+        "kind": "rack",
+        "note": "Dual fork dropout eyelets for rack and fender mounting"
+      },
+      {
+        "location": "fork_blade",
+        "kind": "fender",
+        "note": "Dual fork dropout eyelets for rack and fender mounting"
+      },
+      {
+        "location": "fork_crown",
+        "kind": "fender",
+        "note": "Fork crown mounting hole"
+      }
+    ],
+    "interfaces": [
+      {
+        "role": "axle",
+        "position": "front",
+        "spec": "12x100",
+        "note": "12x100mm thru-axle (thread pitch and shaft length unpublished on konaworld.com Sutra LTD and fork pages)"
+      },
+      {
+        "role": "steerer",
+        "spec": "28.6_threadless"
+      },
+      {
+        "role": "crown_race",
+        "spec": "30"
+      },
+      {
+        "role": "brake_mount",
+        "position": "front",
+        "spec": "flat_mount",
+        "params": {
+          "nativeRotorMm": 160,
+          "maxRotorMm": 180
+        },
+        "note": "Flat mount rated for 160mm and 180mm rotors (complete Sutra LTD bikes ship with 180mm front rotor)"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://konaworld.com/products/fork-sutra-ultd-cromo-430mm-ac-55mm-of-12x100-ta-fm-disc-160-180-gloss-black",
+    "asOf": "2026-12-29",
+    "notes": "OEM stock Cromoly steel rigid fork supplied color-matched with the Kona Sutra LTD frameset (konaworld.com/products/sutra-ltd-frame-36fa) and complete bikes (sutra-ltd, sutra-ltd-36sh); standalone Gloss Black aftermarket replacement fork SKU CMPFKP229FDETA01 (top-level sku omitted because frameset ships in Gloss Bone). 430mm axle-to-crown, 55mm offset, straight 1-1/8 in (28.6mm) x 300mm steerer, standard 30mm ISO crown race seat for straight 1-1/8 in steerer. Max front tire clearance converted from published 29x2.25 in (57.2mm); 650b and fendered tire clearance are unpublished. 12x100mm front thru-axle thread pitch and shaft length, fork weight, and country of manufacture are unpublished."
+  }
+}

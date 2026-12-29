@@ -1,0 +1,114 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "frame",
+  "frame": {
+    "id": "openbikespec.org/frame/canyon/endurace-cf/r129/l",
+    "name": "Canyon Endurace CF R129 (L)",
+    "brand": "Canyon",
+    "model": "Endurace CF",
+    "revision": "r129",
+    "sizeLabel": "L",
+    "discipline": "road",
+    "material": "carbon",
+    "tags": [
+      "road",
+      "endurance",
+      "carbon",
+      "700c",
+      "pf86"
+    ],
+    "barStyle": "drop-bar",
+    "weightGrams": null,
+    "maxSystemWeightKg": 120,
+    "stockForkId": "openbikespec.org/part/canyon/fk0154",
+    "riderHeightMm": {
+      "min": 1850,
+      "max": 1920
+    },
+    "geometry": {
+      "stackMm": 605,
+      "reachMm": 401,
+      "headTubeAngleDeg": 72.5,
+      "seatTubeAngleDeg": 73.5,
+      "bbDropMm": 74,
+      "chainstayLengthMm": 420,
+      "headTubeLengthMm": 180,
+      "seatTubeLengthCtMm": 552,
+      "effectiveTopTubeMm": 580,
+      "wheelbaseMm": 1030,
+      "standoverMm": 840,
+      "fork": {
+        "travelMm": 0
+      }
+    },
+    "clearances": [
+      {
+        "bsdMm": 622,
+        "position": "rear",
+        "maxTireWidthMm": 38,
+        "withFendersMm": 35
+      }
+    ],
+    "drivetrain": {
+      "frontDerailleurCompatible": true
+    },
+    "mounts": [
+      {
+        "location": "down_tube",
+        "kind": "boss",
+        "bolts": 2,
+        "count": 1
+      },
+      {
+        "location": "seat_tube",
+        "kind": "boss",
+        "bolts": 2,
+        "count": 1
+      }
+    ],
+    "interfaces": [
+      {
+        "role": "axle",
+        "position": "rear",
+        "spec": "12x142",
+        "params": {
+          "threadPitchMm": 1
+        }
+      },
+      {
+        "role": "bottom_bracket",
+        "spec": "PF41-86.5"
+      },
+      {
+        "role": "seatpost",
+        "spec": "27.2",
+        "params": {
+          "diameterMm": 27.2
+        }
+      },
+      {
+        "role": "brake_mount",
+        "position": "rear",
+        "spec": "flat_mount"
+      },
+      {
+        "role": "derailleur_hanger",
+        "spec": "UDH"
+      },
+      {
+        "role": "derailleur_hanger",
+        "spec": "standard"
+      },
+      {
+        "role": "front_derailleur_mount",
+        "spec": "braze_on"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.canyon.com/en-us/road-bikes/endurance-bikes/endurace/cf/endurace-cf-7/4627.html",
+    "asOf": "2026-12-27",
+    "notes": "Endurace CF platform R129-01 (MY27). Frame weight published only for size M (1080 g in component table; highlight copy cites 950 g). Canyon Category 1 max system weight 120 kg. Uses proprietary Acros 1-1/4 in integrated headset kit GP7172-01 (44x35x5.5 mm upper, 44x33x6 mm lower; non-standard SHIS omitted) and internal seatpost wedge GP0478-01. UDH dropout and M12x1.0 pitch confirmed via Canyon spare parts 10006305 and Thru Axle M12x142x1,0 UDH; removable braze-on FD mount confirmed via GP7291-03 (with 1x cover plate GP7360-02); rear brake_mount (flat_mount) confirmed via factory Shimano 105 R7120 and SRAM Rival AXS E1 calipers (160 mm stock rotor; max rotor size and max chainring teeth unpublished). Supports strapless Canyon LOAD Midloader Endurace frame bag and thru-axle quick-release Canyon DEFEND Fast Fenders (35 mm clearance)."
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/vittoria/terreno-t30-gravel-endurance-700x37c",
+    "name": "Vittoria Terreno T30 Fine Loose Gravel Endurance 700x37c",
+    "type": "tire",
+    "tags": [
+      "gravel",
+      "700c",
+      "tubeless",
+      "hookless-compatible"
+    ],
+    "brand": "Vittoria",
+    "model": "Terreno T30 Fine Loose Gravel Endurance",
+    "sku": "11A00804",
+    "specs": "700x37c (ETRTO 37-622), Endurance Formulation Graphene compound, Endurance Casing (reinforced nylon sidewall and anti-puncture belt), Tubeless-Ready folding clincher, hookless compatible, recommended inner rim width 17-27mm (23mm design rim), black",
+    "weightGrams": 480,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "wheel_bsd",
+        "spec": "622"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://vittoria.com/products/terreno-t30-gravel-endurance",
+    "asOf": "2026-12-29",
+    "notes": "Black sidewall Tubeless-Ready Endurance variant (SKU 11A00804); formerly Terreno Dry under Vittoria's Gravel Terrain Score lineup (vittoria.com/blogs/magazine/gravel-terrain-score-refreshed-tire-range-guides-tire-choice). Recommended inner rim width (17-27mm; 23mm design rim) per Vittoria ETRTO guide (vittoria.com/blogs/magazine/vittoria-is-member-of-etrto); hookless compatible per product compatibility table. Exact casing TPI, pressure limits, and country of manufacture are not published on the product page.",
+    "tire": {
+      "bsdMm": 622,
+      "widthMm": 37,
+      "tubelessReady": true,
+      "hooklessCompatible": true,
+      "recommendedRimWidthMm": {
+        "min": 17,
+        "max": 27
+      }
+    }
+  }
+}

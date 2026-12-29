@@ -1,0 +1,35 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/magura/mdr-p-cl-180mm",
+    "name": "Magura MDR-P CL 180mm Rotor (Center Lock)",
+    "type": "rotor",
+    "tags": [
+      "mtb",
+      "disc-brake",
+      "two-piece"
+    ],
+    "brand": "Magura",
+    "model": "MDR-P CL",
+    "specs": "180mm two-piece disc brake rotor (aluminum-magnesium-silicon alloy inner ring, martensitic chrome steel outer ring), 2.0mm nominal thickness (1.8mm wear limit), Center Lock mount",
+    "weightGrams": 211,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "rotor_mount",
+        "spec": "centerlock"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://magura.com/product/mdr-p-cl/",
+    "asOf": "2026-12-27",
+    "notes": "Claimed 211g from magura.com product page (180/203mm listed as 211/226g; weighing condition not specified by Magura). 2.0mm nominal thickness and 1.8mm minimum wear limit. Includes 1 lockring (40 Nm tightening torque per MAGURA Disc Brake Rotor Assembly Instructions 2600859-02-2025; match external-spline thru-axle or internal-spline QR lockring to hub).",
+    "rotor": {
+      "diameterMm": 180,
+      "thicknessMm": 2
+    }
+  }
+}

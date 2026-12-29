@@ -1,0 +1,39 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/schwalbe/nobby-nic-trail-pro-29x2-40",
+    "name": "Schwalbe Nobby Nic Trail Pro 29x2.40\"",
+    "type": "tire",
+    "tags": [
+      "mtb",
+      "trail",
+      "29er",
+      "tubeless"
+    ],
+    "brand": "Schwalbe",
+    "model": "Nobby Nic",
+    "sku": "11654142.02",
+    "specs": "29x2.40 in (ETRTO 62-622), MID compound, Trail Pro diagonal carcass (Schwalbe PRO line), 67 EPI, Tubeless Ready (TLR), folding bead, E-50, 3.5 bar / 50 psi max, 125 kg max load, black",
+    "weightGrams": 955,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "wheel_bsd",
+        "spec": "622"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.schwalbe.com/en/TRAIL-PRO-Nobby-Nic-11654142.02",
+    "asOf": "2026-12-26",
+    "notes": "Black sidewall Trail Pro MID diagonal variant (11654142.02, EAN 4026495969864), HS602 tread.",
+    "tire": {
+      "bsdMm": 622,
+      "widthMm": 62,
+      "tubelessReady": true,
+      "hooklessCompatible": true
+    }
+  }
+}

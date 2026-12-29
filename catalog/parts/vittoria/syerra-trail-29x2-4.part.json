@@ -1,0 +1,45 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/vittoria/syerra-trail-29x2-4",
+    "name": "Vittoria Syerra Trail 29x2.4\"",
+    "type": "tire",
+    "tags": [
+      "mtb",
+      "xc",
+      "trail",
+      "29er",
+      "tubeless",
+      "hookless-compatible"
+    ],
+    "brand": "Vittoria",
+    "model": "Syerra Trail",
+    "sku": "11A00775",
+    "specs": "29x2.4 in (ETRTO 60-622), 4C Graphene compound, Downcountry Trail nylon casing with sidewall protection and anti-puncture belt, Tubeless-Ready folding clincher, hookless compatible, recommended inner rim width 21-35mm (30mm design rim), black",
+    "weightGrams": 860,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "wheel_bsd",
+        "spec": "622"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://vittoria.com/products/syerra-trail",
+    "asOf": "2026-12-29",
+    "notes": "Black sidewall Downcountry Trail Tubeless-Ready variant (SKU 11A00775; vittoria.com/products/syerra-xc redirects to syerra-trail). Recommended inner rim width (21-35mm; 30mm design rim) per Vittoria ETRTO guide (vittoria.com/blogs/magazine/vittoria-is-member-of-etrto); hookless compatible per product compatibility table; folding bead per Vittoria tire-types FAQ (vittoria.com/pages/technical-faq-tire-types). Exact casing TPI, pressure limits, and country of manufacture are not published on the product page.",
+    "tire": {
+      "bsdMm": 622,
+      "widthMm": 60,
+      "tubelessReady": true,
+      "hooklessCompatible": true,
+      "recommendedRimWidthMm": {
+        "min": 21,
+        "max": 35
+      }
+    }
+  }
+}

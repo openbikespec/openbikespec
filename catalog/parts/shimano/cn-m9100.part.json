@@ -1,0 +1,32 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/shimano/cn-m9100",
+    "name": "CN-M9100 12-Speed Chain",
+    "type": "chain",
+    "tags": [
+      "mtb",
+      "road",
+      "12-speed"
+    ],
+    "brand": "Shimano",
+    "model": "CN-M9100",
+    "sku": "CN-M9100",
+    "specs": "12-speed Hyperglide+ chain, 114 links, hollow pins, SIL-TEC pin link plates and rollers, Quick-Link",
+    "weightGrams": 242,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "chain_profile",
+        "spec": "shimano_hg_plus_12"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://productinfo.shimano.com/en/product/CN-M9100",
+    "asOf": "2026-12-25",
+    "notes": "Claimed average weight for 114 links from Shimano product specification sheet."
+  }
+}

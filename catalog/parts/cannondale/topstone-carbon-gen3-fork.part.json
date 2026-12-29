@@ -1,0 +1,91 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/cannondale/topstone-carbon-gen3-fork",
+    "name": "Cannondale Topstone Carbon Gen 3 Fork (55mm Offset)",
+    "type": "fork",
+    "tags": [
+      "gravel",
+      "bikepacking",
+      "carbon",
+      "rigid",
+      "700c"
+    ],
+    "brand": "Cannondale",
+    "model": "Topstone Carbon Gen 3 Fork",
+    "specs": "700c full carbon rigid gravel fork, 429mm axle-to-crown, 55mm offset, 1-1/8 to 1-1/2 in tapered steerer, 12x100mm Syntace thru-axle (M12x1.0), flat-mount disc (160mm native / 180mm max), 700x56mm max tire clearance, 3-bolt fork blade mounts, front rack and fender mounts",
+    "weightGrams": null,
+    "fork": {
+      "offsetMm": 55,
+      "axleToCrownMm": 429,
+      "travelMm": 0
+    },
+    "clearances": [
+      {
+        "bsdMm": 622,
+        "position": "front",
+        "maxTireWidthMm": 56
+      }
+    ],
+    "mounts": [
+      {
+        "location": "fork_blade",
+        "kind": "boss",
+        "bolts": 3,
+        "count": 2,
+        "maxLoadKg": 2,
+        "note": "Countersunk 3-bolt cargo cage mounts on each fork blade (2 kg max per side; beveled standoff washers required)"
+      },
+      {
+        "location": "fork_blade",
+        "kind": "rack",
+        "maxLoadKg": 18,
+        "note": "Lowrider front rack compatible (Tubus Tara recommended, 18 kg max load)"
+      },
+      {
+        "location": "fork_blade",
+        "kind": "fender"
+      },
+      {
+        "location": "fork_crown",
+        "kind": "fender",
+        "note": "M6 front and rear fork crown plugs (K32155)"
+      }
+    ],
+    "interfaces": [
+      {
+        "role": "axle",
+        "position": "front",
+        "spec": "12x100",
+        "params": {
+          "threadPitchMm": 1
+        }
+      },
+      {
+        "role": "steerer",
+        "spec": "28.6_threadless"
+      },
+      {
+        "role": "crown_race",
+        "spec": "40",
+        "note": "Integrated 45 deg lower crown race seat mating to IS52/40 lower headset bearing (K35045)"
+      },
+      {
+        "role": "brake_mount",
+        "position": "front",
+        "spec": "flat_mount",
+        "params": {
+          "nativeRotorMm": 160,
+          "maxRotorMm": 180
+        }
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.cannondale.com/en-us/bikes/road/gravel/topstone-carbon/topstone-carbon-3-grx-1x",
+    "asOf": "2026-12-27",
+    "notes": "OEM stock rigid carbon fork for CY2025 (Gen 3) Cannondale Topstone Carbon framesets; specs verified from cannondale.com and Topstone Carbon (2025) Owner's Manual Supplement (195452 Rev 2, 07/25). Uses Syntace M12x1.0x118 mm front thru-axle (K8300410/K8302410). Max front tire width 56 mm (measured, with at least 4 mm clearance). Adhesive steerer protection (K34395, trimmed 60-160 mm by frame size) required on any installed fork for internal headset cable routing. Countersunk fork blade mounts require beveled standoff washers (2 Nm max). Fork weight and country of manufacture unpublished."
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/shimano/cs-m9101-12-10-51t",
+    "name": "XTR CS-M9101-12 Cassette (10-51T)",
+    "type": "cassette",
+    "tags": [
+      "mtb",
+      "1x12"
+    ],
+    "brand": "Shimano",
+    "model": "XTR CS-M9101-12",
+    "sku": "CS-M9101-12",
+    "specs": "12-speed, 10-51T (10-12-14-16-18-21-24-28-33-39-45-51), Hyperglide+, 4 steel + 5 titanium + 3 aluminum cogs, Micro Spline",
+    "weightGrams": 367,
+    "weightSource": "claimed",
+    "cassette": {
+      "speeds": 12,
+      "minTeeth": 10,
+      "maxTeeth": 51,
+      "cogs": [
+        10,
+        12,
+        14,
+        16,
+        18,
+        21,
+        24,
+        28,
+        33,
+        39,
+        45,
+        51
+      ]
+    },
+    "interfaces": [
+      {
+        "role": "freehub",
+        "spec": "Micro Spline"
+      },
+      {
+        "role": "chain_profile",
+        "spec": "shimano_hg_plus_12"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://productinfo.shimano.com/en/product/CS-M9101-12",
+    "asOf": "2026-12-25",
+    "notes": "Claimed average weight for 10-51T configuration from Shimano product specification sheet."
+  }
+}

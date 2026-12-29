@@ -1,0 +1,37 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "bundle",
+  "bundle": {
+    "id": "openbikespec.org/bundle/microshift/sword-1x10-11-48t",
+    "name": "Sword 1x10 Gravel Groupset (11-48T)",
+    "brand": "microSHIFT",
+    "tags": [
+      "groupset",
+      "gravel",
+      "1x10",
+      "mechanical"
+    ],
+    "description": "Mechanical 1x10 microSHIFT Sword drop-bar gravel groupset with SB-G7000-B levers, RD-G7005M clutched medium-cage rear derailleur, 40T 170mm 24mm-spindle crankset, and 11-48T CS-G104 HG cassette.",
+    "items": [
+      {
+        "partId": "openbikespec.org/part/microshift/sb-g7000-b",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/microshift/rd-g7005m",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/microshift/fc-g7000-40t-170mm",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/microshift/cs-g104-11-48t",
+        "quantity": 1
+      }
+    ],
+    "sourceUrl": "https://www.microshift.com/products/groups/sword/",
+    "asOf": "2026-12-26",
+    "notes": "Requires a separate 10-speed chain, 24mm road bottom bracket (BSA 68mm or PF86.5), and short-pull mechanical brake calipers."
+  }
+}

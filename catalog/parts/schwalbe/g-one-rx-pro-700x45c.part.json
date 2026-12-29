@@ -1,0 +1,39 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/schwalbe/g-one-rx-pro-700x45c",
+    "name": "Schwalbe G-One RX Pro 700x45c",
+    "type": "tire",
+    "tags": [
+      "gravel",
+      "bikepacking",
+      "700c",
+      "tubeless"
+    ],
+    "brand": "Schwalbe",
+    "model": "G-One RX Pro",
+    "sku": "11654579",
+    "specs": "700x45c (ETRTO 45-622), ADDIX Race compound, Race Pro (Super Race) carcass, V-Guard puncture protection, 67 EPI, Tubeless Ready (TLR), folding bead, E-25, 4.0 bar / 55 psi max, black",
+    "weightGrams": 570,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "wheel_bsd",
+        "spec": "622"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.schwalbe.com/en/G-One-RX-PRO-11654579",
+    "asOf": "2026-12-26",
+    "notes": "Black sidewall variant (11654579), HS637 tread.",
+    "tire": {
+      "bsdMm": 622,
+      "widthMm": 45,
+      "tubelessReady": true,
+      "hooklessCompatible": true
+    }
+  }
+}

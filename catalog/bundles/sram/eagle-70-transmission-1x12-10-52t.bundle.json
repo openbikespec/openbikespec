@@ -1,0 +1,48 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "bundle",
+  "bundle": {
+    "id": "openbikespec.org/bundle/sram/eagle-70-transmission-1x12-10-52t",
+    "name": "Eagle 70 Transmission 1x12 Drivetrain (10-52T)",
+    "brand": "SRAM",
+    "tags": [
+      "groupset",
+      "mtb",
+      "1x12",
+      "mechanical",
+      "t-type"
+    ],
+    "description": "Mechanical 1x12 SRAM Eagle 70 Transmission drivetrain with 32T 170mm DUB Wide crankset, 10-52T XS-1270 HG splined cassette, Eagle 70 T-Type Flattop chain, and UDH Full Mount rear derailleur.",
+    "items": [
+      {
+        "partId": "openbikespec.org/part/sram/sl-70-a1",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/sram/rd-70-a1",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/sram/fc-70-a1-32t-170mm",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/sram/cs-xs-1270-a1-10-52t",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/sram/cn-ttyp-70-a1",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/sram/bb-dub-bsa-a1",
+        "quantity": 1,
+        "optional": true,
+        "note": "Select DUB bottom bracket matching frame shell."
+      }
+    ],
+    "notes": "Eagle 70 Transmission components are sold individually and as OE builds (no boxed retail groupset SKU); XS-1270 cassette fits 8/9/10-speed splined HG freehub bodies.",
+    "sourceUrl": "https://www.sram.com/en/sram/mountain/series/eagle-70-transmission",
+    "asOf": "2026-12-28"
+  }
+}

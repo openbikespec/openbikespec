@@ -1,0 +1,134 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "frame",
+  "frame": {
+    "id": "openbikespec.org/frame/evil/offering/ls/l-low",
+    "name": "Evil Offering LS (L, Low)",
+    "brand": "Evil",
+    "model": "Offering",
+    "revision": "ls",
+    "sizeLabel": "L",
+    "discipline": "trail",
+    "material": "carbon",
+    "tags": [
+      "full-suspension",
+      "trail",
+      "all-mountain",
+      "delta",
+      "carbon",
+      "29er",
+      "flip-chip",
+      "super-boost",
+      "udh"
+    ],
+    "barStyle": "flat-bar",
+    "weightGrams": null,
+    "geometry": {
+      "stackMm": 632,
+      "reachMm": 491,
+      "headTubeAngleDeg": 66.4,
+      "seatTubeAngleDeg": 77,
+      "bbDropMm": 26,
+      "bbHeightMm": 347,
+      "chainstayLengthMm": 430,
+      "frontCenterMm": 801,
+      "headTubeLengthMm": 115,
+      "seatTubeLengthCtMm": 460,
+      "effectiveTopTubeMm": 639,
+      "wheelbaseMm": 1231,
+      "standoverMm": 695,
+      "rearTravelMm": 141,
+      "settingLabel": "Low",
+      "fork": {
+        "travelMm": 150,
+        "axleToCrownMm": 561,
+        "offsetMm": 42
+      }
+    },
+    "clearances": [
+      {
+        "bsdMm": 622,
+        "position": "rear",
+        "maxTireWidthMm": 66
+      }
+    ],
+    "drivetrain": {
+      "frontDerailleurCompatible": false,
+      "maxChainring1xTeeth": 36
+    },
+    "mounts": [
+      {
+        "location": "down_tube",
+        "kind": "boss",
+        "bolts": 2,
+        "count": 1,
+        "note": "In-frame downtube water bottle mount using two M5 bolts (M5XP02)."
+      }
+    ],
+    "interfaces": [
+      {
+        "role": "axle",
+        "position": "rear",
+        "spec": "12x157",
+        "note": "Evil AXLE05 Rear Axle - 157 UDH (18.6 Nm); shaft length and thread pitch unpublished."
+      },
+      {
+        "role": "bottom_bracket",
+        "spec": "BSA-73"
+      },
+      {
+        "role": "headset",
+        "position": "upper",
+        "spec": "ZS44/28.6"
+      },
+      {
+        "role": "headset",
+        "position": "lower",
+        "spec": "ZS62/40",
+        "note": "Evil Cane Creek 40 series headset (CANE11) for tapered 1-1/8 in to 1-1/2 in steerers; 165mm min steerer length on size L."
+      },
+      {
+        "role": "seatpost",
+        "spec": "30.9",
+        "params": {
+          "diameterMm": 30.9,
+          "maxInsertionMm": 260,
+          "dropperRouting": "internal"
+        }
+      },
+      {
+        "role": "brake_mount",
+        "position": "rear",
+        "spec": "post_mount",
+        "params": {
+          "nativeRotorMm": 180,
+          "maxRotorMm": 203
+        }
+      },
+      {
+        "role": "derailleur_hanger",
+        "spec": "UDH"
+      },
+      {
+        "role": "derailleur_hanger",
+        "spec": "standard"
+      },
+      {
+        "role": "rear_shock",
+        "spec": "185x55-trunnion",
+        "params": {
+          "eyeToEyeMm": 185,
+          "strokeMm": 55,
+          "lowerHardwareMm": "20x8"
+        },
+        "note": "Trunnion upper mount; lower eyelet uses 20x8mm (published as 8x20mm) hardware. Offering LS Exploded View lists RockShox Super Deluxe Ultimate RCT 185x55mm Trunnion (00.4118.295.219, tune RS SDLX ULT RCT185X55 DB0 LLC 380TS B2); Evil also approves FOX FLOAT X2 and DPX2 185x55mm trunnion shocks."
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://evil-bikes.com/pages/evil-offering-ls-geo",
+    "asOf": "2026-12-29",
+    "notes": "Evil Offering LS carbon DELTA 29er-only frame (141mm rear travel) in flip-chip Low setting (115mm trail; see l-x-low for X-Low; Evil publishes both positions without declaring a factory default). Geometry measured with 150mm fork (561mm A2C, 42mm offset; 150-160mm recommended fork travel). Verified across evil-offering-ls-geo, offering-faq, Offering_LS_Exploded_View.pdf, offering-ls-shock-setup, and offering-ls-fit-and-sizing-1. SuperBoost 12x157mm UDH rear spacing (SRAM UDH 00.7918.089.000, 25 Nm); 1x only, 56.5mm SuperBoost chainline (3mm offset chainring on SuperBoost+ cranks; Boost cranks incompatible), 30-36T round or 32-34T oval chainring, custom ISCG-05 tabs and integrated 1x upper chain guide (CHAN20 56.5mm spacer). Max rear tire 29x2.6 in (66mm). 34.9mm seatpost clamp (JD-SC66A-5); min seatpost insertion unpublished. stockShockId omitted because the OEM RockShox Super Deluxe Ultimate RCT B2 185x55mm trunnion variant is not yet in catalog/parts/. Bare frame weight, max system weight, frameset SKUs, and manufacture country are unpublished."
+  }
+}

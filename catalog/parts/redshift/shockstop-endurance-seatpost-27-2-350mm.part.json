@@ -1,0 +1,42 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/redshift/shockstop-endurance-seatpost-27-2-350mm",
+    "name": "Redshift ShockStop Endurance Suspension Seatpost (27.2mm, 350mm)",
+    "type": "seatpost",
+    "tags": [
+      "gravel",
+      "bikepacking",
+      "road",
+      "suspension"
+    ],
+    "brand": "Redshift Sports",
+    "model": "ShockStop Endurance Suspension Seatpost",
+    "sku": "RS-50-01",
+    "specs": "27.2mm diameter, 350mm total length, 35mm active suspension travel, 75mm minimum insertion, 260mm maximum insertion, 90mm stack height (275mm saddle rails to minimum insertion), Di2 battery compatible, 110 kg max rider weight, ASTM F2043 Class 2",
+    "weightGrams": 547,
+    "weightSource": "claimed",
+    "seatpost": {
+      "lengthMm": 350,
+      "minInsertionMm": 75,
+      "fullInsertionMm": 260,
+      "stackHeightMm": 90
+    },
+    "interfaces": [
+      {
+        "role": "seatpost",
+        "spec": "27.2",
+        "params": {
+          "diameterMm": 27.2
+        }
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://redshiftsports.com/products/shockstop-suspension-seatpost",
+    "asOf": "2026-12-29",
+    "notes": "Verified from redshiftsports.com/products/shockstop-suspension-seatpost, Instructions_-_ShockStop_Seatpost_-_Rev_5.pdf, 2023-09-14_Seatpost_Insertion_length_diagram.png, and 2023-09-14_Seatpost_sizes_up_to_450mm.png. Non-dropper suspension seatpost providing 35 mm active suspension travel (seatpost.travelMm omitted because that field represents dropper drop travel). Axial dimensions: 260 mm maximum insertion + 90 mm stack height = 350 mm total length; 275 mm from saddle rails to 75 mm minimum insertion mark. Di2 battery compatible. Rated to 110 kg maximum rider weight for the 27.2 mm diameter under ASTM F2043 Class 2; maxSystemWeightKg omitted because the limit is rider-only. Static setback, structural material, and saddle rail clamp compatibility are omitted because Redshift Sports' secondary Endurance specification graphic returned HTTP 404. Redshift Sports states products are designed, tested, and hand-assembled in its Philadelphia warehouse without publishing component country of manufacture; originCountries is left empty."
+  }
+}

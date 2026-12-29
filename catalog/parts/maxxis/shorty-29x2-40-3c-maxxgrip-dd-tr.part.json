@@ -1,0 +1,43 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/maxxis/shorty-29x2-40-3c-maxxgrip-dd-tr",
+    "name": "Maxxis Shorty 29x2.40\" (3C MaxxGrip, DD, TR)",
+    "type": "tire",
+    "tags": [
+      "mtb",
+      "enduro",
+      "29er",
+      "tubeless"
+    ],
+    "brand": "Maxxis",
+    "model": "Shorty",
+    "sku": "TB00312200",
+    "specs": "29x2.40 in (ETRTO 61-622), 3C MaxxGrip compound, 120x2 TPI, DoubleDown (DD) casing with butyl sidewall insert, optimized for 30-35mm internal rim width, Tubeless Ready, foldable bead, 40 psi max, black",
+    "weightGrams": 1256,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "wheel_bsd",
+        "spec": "622"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.maxxis.com/us/tire/shorty/",
+    "asOf": "2026-12-27",
+    "notes": "Gen 2 Shorty (redesigned 2021) black 3C MaxxGrip DoubleDown/TR 29x2.40 variant (TB00312200).",
+    "tire": {
+      "bsdMm": 622,
+      "widthMm": 61,
+      "tubelessReady": true,
+      "recommendedRimWidthMm": {
+        "min": 30,
+        "max": 35
+      },
+      "hooklessCompatible": true
+    }
+  }
+}

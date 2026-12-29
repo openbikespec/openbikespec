@@ -1,0 +1,42 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/industry-nine/hydra2-classic-front-15x110-6-bolt-32h",
+    "name": "Industry Nine Hydra2 Classic Front Hub (15x110 Boost, 6-Bolt, 32H)",
+    "type": "hub",
+    "tags": [
+      "mtb",
+      "boost",
+      "j-bend"
+    ],
+    "brand": "Industry Nine",
+    "model": "Hydra2 Classic Front Hub",
+    "specs": "15x110mm Boost front mountain hub, 6-bolt disc, J-bend scalloped flange, 32H, 59.5mm NDS / 46mm DS flange diameter (28mm NDS / 41mm DS center-to-flange, 2.60mm spoke holes), 2x 61903 (17x30x7mm) sealed cartridge bearings with radial lip seals",
+    "weightGrams": null,
+    "interfaces": [
+      {
+        "role": "axle",
+        "position": "front",
+        "spec": "15x110"
+      },
+      {
+        "role": "rotor_mount",
+        "spec": "6-bolt"
+      },
+      {
+        "role": "spoke_holes",
+        "spec": "32"
+      }
+    ],
+    "provenance": {
+      "originCountries": [
+        "US"
+      ],
+      "originNote": "Made in Asheville, NC, USA; Industry Nine engineers and manufactures hub shells and axles in-house per industrynine.com."
+    },
+    "sourceUrl": "https://industrynine.com/products/industry-nine-hydra-2",
+    "asOf": "2026-12-29",
+    "notes": "Current Hydra2 Classic front hub replacing the discontinued Hydra Classic front hub. Verified via industrynine.com/products/industry-nine-hydra-2, /pages/choose-your-hub, /pages/support-hydra2, hydra2_6b_front.pdf, and hydra2-service-guide.pdf. Weight omitted because Industry Nine does not publish a 15x110mm Boost 32H 6-bolt front hub weight. Top-level SKU omitted because Hydra2 Classic hubs are ordered through a custom configurator without a single static variant SKU."
+  }
+}
