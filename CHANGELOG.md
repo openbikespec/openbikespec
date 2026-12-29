@@ -4,6 +4,20 @@ All notable changes to the `openbikespec` package are documented in this file.
 
 This package follows Semantic Versioning while pre-1.0. The JSON wire format `specVersion` remains `"openbikespec/v0.1"`.
 
+## [0.4.0] - 2026-12-29
+
+### Added
+
+* **Frame fork, chainline, shifting, and 1x derailleur fields:** Added `Frame.forkTravelRangeMm`, `Frame.maxForkAxleToCrownMm`, `Frame.drivetrain.chainlineRangeMm`, `Frame.drivetrain.mechanicalShiftingCompatible`, and `RearDerailleurDimensions.maxFrontChainrings` with Layer 2 range/outlier rules and Layer 3 enforcement (`fork::travel_range`, `fork::max_axle_to_crown`, `drivetrain::mechanical_shifting`, `drivetrain::rd_front_chainrings`, `FORK_TRAVEL_BELOW_MIN`, and `FRAME_CHAINLINE_RANGE`).
+* **New registry tokens:** Added `hydraulic_mineral_magura`, `hydraulic_mineral_trp`, `shimano_linkglide_11_mech`, and `standard_11` to `spec/v0.1/registries/interfaces.json`.
+* **Seatpost axial-sum audit:** `openbikespec audit` now flags dropper and rigid seatposts where `fullInsertionMm + stackHeightMm` deviates from `lengthMm` by more than `5 mm`.
+* **Catalog expansion (204 frames, 514 parts, 27 bundles):** Added 28 new road, gravel, bikepacking, and MTB frame families, 26 new component brands, and 11 drivetrain bundles (including Shimano CUES 1x11 LINKGLIDE, Ultegra Di2, XTR, GRX 1x12, SRAM Eagle 70/X0 Transmission, Rival/Force AXS, microSHIFT Sword, Magura MT5/MT7 Pro, and TRP DH-R EVO), plus structured backfills across 129 frames and 26 rear derailleurs.
+
+### Fixed
+
+* **Brake, drivetrain, and headset fit checks:** Standalone brake-and-rotor checks now report valid pairings instead of `"unknown"`, front derailleur speed mismatches and rear derailleur `minLowCogTeeth` warnings are enforced, and frames without published `SHIS` no longer false-match headsets from a stock fork alone.
+* **Mixed-wheel, rim–tire, and dropper warnings:** Staggered-width and mixed-wheel builds preserve per-position diagnostics with `MIXED_WHEEL_TIRE_COVERAGE` and `HOOKLESS_COMPATIBILITY_UNVERIFIED`, and external-routed droppers on internal frames emit `DROPPER_EXTERNAL_ON_INTERNAL` warnings instead of hard mismatches.
+
 ## [0.3.1] - 2026-12-20
 
 ### Added
