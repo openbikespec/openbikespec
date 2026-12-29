@@ -27,14 +27,16 @@ Delete entries once resolved; `git log` holds history. Do not log Application La
 * **Fox MTB fork CAD PDFs:** `tech.ridefox.com` serves Fox 34 SL, 36, and 38 axle-to-crown and tire clearance drawings inside a client-rendered app. Verify those PDF specs before adding Fox 34 SL, 36, and 38 records.
 * **Legacy MTB wheel hookless status:** Industry Nine 1/1 Enduro S and Race Face AR Offset 30 omit official hookless classification on primary pages. Keep `hookless` unset until primary confirmation exists.
 * **Di2 electronic gear-position lockout:** Shimano `RD-RX825` publishes `40T` total capacity while officially pairing with `48-31T` and `11-36T` (`42T` mechanical wrap) via electronic small-small gear lockout.
-* **Integrated crown-race taper angle:** Santa Cruz Stigmata 4 fork uses a 36 deg integrated race, while Cane Creek 40 omits angle data. Wait for a second confirmed fork family and headset data before adding an angle parameter.
+* **Integrated crown-race taper angle:** Santa Cruz Stigmata 4 and Cane Creek Invert use 36 deg integrated races, while only Chris King headsets publish bearing angles. Wait for a second headset brand before adding an angle parameter.
 * **T47A sub-widths:** Wheels Manufacturing BB-T47A-24MM supports 77 mm, 77.5 mm, and 79 mm shells. Add `T47A-77` and `T47A-77.5` after verified Felt or Factor frames enter the `Catalog`.
-* **Seatpost clamp diameter:** Santa Cruz Stigmata 4 (31.8 mm) and Tallboy v5 (36.4 mm) publish seat-clamp diameters. Defer a clamp role until seatpost clamp parts enter the `Catalog`.
-* **Frame chainline range (`frame.drivetrain.chainlineRangeMm`):** Esker Hayduke and Neuhaus Hummingbird publish `52-55 mm` chainlines. Queue a future schema PR so Layer 3 flags `47.5 mm` road-wide cranks on MTB frames.
-* **Approved fork travel range (`frame.forkTravelRangeMm`):** Ibis Ripley V5 (`130-150 mm`), Neuhaus Hummingbird (`120-130 mm`), and Santa Cruz 5010 v4 (`140-150 mm`) publish travel ranges. Queue a future schema PR for Layer 3 fork-travel warnings.
-* **Minimum 1x chainring tooth count:** Ibis Ripley V5 publishes a `30T` minimum round 1x ring. Wait for a second independent frame family before adding `minChainring1xTeeth`.
+* **Seatpost clamp diameter:** Santa Cruz Stigmata 4 (31.8 mm), Tallboy v5 (36.4 mm), and Diverge 4 (30.8 mm) publish seat-clamp diameters. Defer a clamp role until seatpost clamp parts enter the `Catalog`.
+* **Minimum 1x chainring tooth count:** Six frame families publish minimum 1x chainring tooth counts (`28T`–`32T`). Defer `minChainring1xTeeth` until the `Catalog` holds 1x cranksets below `30T`.
 * **Hooked versus hookless tire max pressure:** Continental Terra Speed (`5.0` vs `3.5 bar`) and Rene Herse Hurricane Ridge (`5.2` vs `4.0 bar`) split pressure limits. Defer a hooked-pressure field until Layer 3 compares `maxHooklessPressureBar` against `rim.params.maxTirePressureBar`.
 * **Headset external stack height:** Cane Creek 40 publishes `8 mm` upper and `4 mm` lower stack. Wait for a second headset family and frame stack limits before structuring.
+* **Proprietary-steerer OEM `stockForkId`:** Giant TCR Advanced Pro Gen 10 and Specialized Diverge 4 Carbon omit `stockForkId` because fork `Part` records require canonical round `steerer` and `SHIS` `crown_race`.
+* **Multi-speed rear derailleur rating:** microSHIFT `RD-G7005M` (9/10-speed) and Shimano `RD-U6000` (10/11-speed) support two rear speeds. Defer multi-speed arrays until 9-speed or 10-speed LINKGLIDE cassettes enter the `Catalog`.
+* **LINKGLIDE versus HG 11-speed cassette cog pitch:** `standard_11` shares chains across Shimano HG 11-speed and LINKGLIDE, while cassette cog pitches differ. Separate cassette indexing before adding HG 11-speed cassettes.
+* **Rack mount compatibility:** Tubus touring racks omit `interfaces` until the specification defines a verified frame-to-rack mating role.
 
 ## Experimental Sections
 
