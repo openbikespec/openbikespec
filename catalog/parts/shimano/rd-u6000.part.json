@@ -1,0 +1,50 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/shimano/rd-u6000",
+    "name": "CUES RD-U6000 11-Speed Rear Derailleur",
+    "type": "rear_derailleur",
+    "tags": [
+      "mtb",
+      "touring",
+      "bikepacking",
+      "1x11",
+      "mechanical",
+      "linkglide"
+    ],
+    "brand": "Shimano",
+    "model": "CUES RD-U6000",
+    "sku": "RD-U6000",
+    "specs": "11/10-speed 1x mechanical LINKGLIDE rear derailleur, Shadow RD+, 13/13T pulleys, 11-50T (11s) / 11-48T (10s) cassette compatible, 39T total capacity, 0T max front difference, e-bike rated",
+    "weightGrams": null,
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://productinfo.shimano.com/en/product/RD-U6000",
+    "asOf": "2026-12-28",
+    "notes": "Weight is unpublished ('-') on Shimano product specification sheet. Rated for 1x setups only (Max. front difference: 0T) across both 11-speed (11-50T) and 10-speed (11-48T) LINKGLIDE drivetrains per Shimano C-433; modeled as 11-speed with minLowCogTeeth 48T.",
+    "interfaces": [
+      {
+        "role": "derailleur_hanger",
+        "spec": "standard"
+      },
+      {
+        "role": "shift_actuation",
+        "position": "rear",
+        "spec": "shimano_linkglide_11_mech"
+      },
+      {
+        "role": "chain_profile",
+        "spec": "standard_11"
+      }
+    ],
+    "rearDerailleur": {
+      "speeds": 11,
+      "maxCogTeeth": 50,
+      "minLowCogTeeth": 48,
+      "minCogTeeth": 11,
+      "totalCapacityTeeth": 39
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/shimano/cs-lg700-11-11-50t",
+    "name": "CUES CS-LG700-11 Cassette (11-50T)",
+    "type": "cassette",
+    "tags": [
+      "mtb",
+      "touring",
+      "bikepacking",
+      "1x11",
+      "linkglide"
+    ],
+    "brand": "Shimano",
+    "model": "CUES CS-LG700-11",
+    "sku": "CS-LG700-11",
+    "specs": "11-speed LINKGLIDE cassette, 11-50T (11-13-15-17-20-23-26-30-36-43-50), 1 aluminum spider arm, 11 plated steel cogs, anodized aluminum lockring, HG spline M freehub",
+    "weightGrams": 609,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "freehub",
+        "spec": "HG"
+      },
+      {
+        "role": "chain_profile",
+        "spec": "standard_11"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://productinfo.shimano.com/en/product/CS-LG700-11",
+    "asOf": "2026-12-28",
+    "notes": "Claimed 609g average weight for 11-50T configuration on Shimano product specification sheet. Fits HG spline M freehubs directly and HG-11 (HG spline L) freehubs with a 1.85mm low spacer per Shimano C-649; check spoke-to-derailleur clearance on certain older 130/135/142mm hubs per C-649 footnote *2. Also offered in 11-45T.",
+    "cassette": {
+      "speeds": 11,
+      "minTeeth": 11,
+      "maxTeeth": 50,
+      "cogs": [
+        11,
+        13,
+        15,
+        17,
+        20,
+        23,
+        26,
+        30,
+        36,
+        43,
+        50
+      ]
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/shimano/sl-u6000-11r",
+    "name": "CUES SL-U6000-11R 11-Speed Shifter",
+    "type": "shifter",
+    "tags": [
+      "mtb",
+      "touring",
+      "bikepacking",
+      "1x11",
+      "mechanical",
+      "linkglide"
+    ],
+    "brand": "Shimano",
+    "model": "CUES SL-U6000-11R",
+    "sku": "SL-U6000-11R",
+    "specs": "11-speed mechanical right-hand Rapidfire Plus LINKGLIDE shifter, clamp band mount, 2-Way Release, max 2 shifts, OPTISLICK steel cable, OT-SP41 housing",
+    "weightGrams": null,
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://productinfo.shimano.com/en/product/SL-U6000-11R",
+    "asOf": "2026-12-28",
+    "notes": "Weight is unpublished ('-') on Shimano product specification sheet. Clamp-band variant (22.2mm flat-bar clamp); offered with and without Optical Gear Display. Compatible with LINKGLIDE 11-speed rear derailleurs per Shimano C-433.",
+    "interfaces": [
+      {
+        "role": "shift_actuation",
+        "position": "rear",
+        "spec": "shimano_linkglide_11_mech"
+      },
+      {
+        "role": "control_clamp",
+        "spec": "22.2"
+      }
+    ]
+  }
+}

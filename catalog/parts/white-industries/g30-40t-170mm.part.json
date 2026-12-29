@@ -50,6 +50,10 @@
       },
       {
         "role": "chain_profile",
+        "spec": "standard_11"
+      },
+      {
+        "role": "chain_profile",
         "spec": "standard_10"
       }
     ],

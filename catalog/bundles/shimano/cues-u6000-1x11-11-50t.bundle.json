@@ -1,0 +1,48 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "bundle",
+  "bundle": {
+    "id": "openbikespec.org/bundle/shimano/cues-u6000-1x11-11-50t",
+    "name": "CUES U6000 1x11 LINKGLIDE Drivetrain (11-50T)",
+    "brand": "Shimano",
+    "tags": [
+      "groupset",
+      "mtb",
+      "bikepacking",
+      "1x11",
+      "mechanical",
+      "linkglide"
+    ],
+    "description": "Mechanical 1x11 Shimano CUES U6000 LINKGLIDE drivetrain with 32T 52mm-chainline 170mm crankset, 11-50T HG cassette, and CN-LG500 chain.",
+    "items": [
+      {
+        "partId": "openbikespec.org/part/shimano/sl-u6000-11r",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/shimano/rd-u6000",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/shimano/fc-u6000-1-32t-52mm-170mm",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/shimano/cs-lg400-11-11-50t",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/shimano/cn-lg500",
+        "quantity": 1
+      },
+      {
+        "partId": "openbikespec.org/part/shimano/bb-mt501",
+        "quantity": 1,
+        "optional": true,
+        "note": "Select bottom bracket matching frame shell."
+      }
+    ],
+    "sourceUrl": "https://productinfo.shimano.com/en/compatibility/C-433",
+    "asOf": "2026-12-28"
+  }
+}

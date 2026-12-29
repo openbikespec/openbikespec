@@ -1,0 +1,34 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/shimano/cn-lg500",
+    "name": "CN-LG500 LINKGLIDE 9/10/11-Speed Chain",
+    "type": "chain",
+    "tags": [
+      "mtb",
+      "touring",
+      "bikepacking",
+      "1x11",
+      "linkglide"
+    ],
+    "brand": "Shimano",
+    "model": "CUES CN-LG500",
+    "sku": "CN-LG500",
+    "specs": "LINKGLIDE 9/10/11-speed and HG 11-speed chain, chromized roller link pins, e-bike RD compatible, 114 links",
+    "weightGrams": 257,
+    "weightSource": "claimed",
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://productinfo.shimano.com/en/product/CN-LG500",
+    "asOf": "2026-12-28",
+    "notes": "Claimed 257g average weight for 114 links on Shimano product specification sheet. Compatible with LINKGLIDE 9/10/11-speed and HG 11-speed drivetrains per Shimano C-433.",
+    "interfaces": [
+      {
+        "role": "chain_profile",
+        "spec": "standard_11"
+      }
+    ]
+  }
+}
