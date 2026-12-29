@@ -484,7 +484,11 @@ export interface CompatibilityWarning {
     | 'FREEHUB_SPACER_REQUIRED'
     | 'FRONT_DERAILLEUR_CHAINLINE'
     | 'UNDECLARED_WHEEL_SIZE'
-    | 'UNCHECKED_FRONT_WITHOUT_FORK';
+    | 'UNCHECKED_FRONT_WITHOUT_FORK'
+    | 'DRIVETRAIN_MIN_LOW_COG'
+    | 'HOOKLESS_COMPATIBILITY_UNVERIFIED'
+    | 'DROPPER_EXTERNAL_ON_INTERNAL'
+    | 'MIXED_WHEEL_TIRE_COVERAGE';
   message: string;
 }
 
@@ -787,10 +791,110 @@ function checkFrameDrivetrain(
   return checked;
 }
 
+function collectBundleWheelPositionsByBsd(
+  bundleParts: readonly CompatibilityPart[],
+): Map<number, Set<'front' | 'rear'>> {
+  const byBsd = new Map<number, Set<'front' | 'rear'>>();
+  for (const part of bundleParts) {
+    if (part.type !== 'wheelset' && part.type !== 'rim') {
+      continue;
+    }
+    for (const iface of part.interfaces ?? []) {
+      if (
+        iface.role === 'wheel_bsd' &&
+        /^\d+$/.test(iface.spec) &&
+        (iface.position === 'front' || iface.position === 'rear')
+      ) {
+        const bsdMm = Number(iface.spec);
+        let positions = byBsd.get(bsdMm);
+        if (!positions) {
+          positions = new Set<'front' | 'rear'>();
+          byBsd.set(bsdMm, positions);
+        }
+        positions.add(iface.position);
+      }
+    }
+  }
+  return byBsd;
+}
+
+function checkMixedWheelTireCoverage(
+  bundleParts: readonly CompatibilityPart[],
+  warnings: CompatibilityWarning[],
+): void {
+  const tires = bundleParts.filter((part) => part.type === 'tire');
+  if (tires.length === 0) {
+    return;
+  }
+
+  for (const wheel of bundleParts) {
+    if (wheel.type !== 'wheelset') {
+      continue;
+    }
+    const frontSpecs = new Set<string>();
+    const rearSpecs = new Set<string>();
+    for (const iface of wheel.interfaces ?? []) {
+      if (iface.role !== 'wheel_bsd') {
+        continue;
+      }
+      if (iface.position === 'front') {
+        frontSpecs.add(iface.spec);
+      } else if (iface.position === 'rear') {
+        rearSpecs.add(iface.spec);
+      }
+    }
+    if (frontSpecs.size === 0 || rearSpecs.size === 0) {
+      continue;
+    }
+    const sameSpecs =
+      frontSpecs.size === rearSpecs.size &&
+      Array.from(frontSpecs).every((spec) => rearSpecs.has(spec));
+    if (sameSpecs) {
+      continue;
+    }
+
+    const posSpecs: Array<{ position: 'front' | 'rear'; specs: Set<string> }> = [
+      { position: 'front', specs: frontSpecs },
+      { position: 'rear', specs: rearSpecs },
+    ];
+    const covered: Array<'front' | 'rear'> = [];
+    const uncovered: Array<{ position: 'front' | 'rear'; specs: string[] }> = [];
+
+    for (const { position, specs } of posSpecs) {
+      const hasMatchingTire = tires.some((tire) => {
+        const tireBsds = (tire.interfaces ?? []).filter((i) => i.role === 'wheel_bsd');
+        if (tireBsds.length > 0) {
+          return tireBsds.some(
+            (t) => specs.has(t.spec) && (!t.position || t.position === position),
+          );
+        }
+        return typeof tire.tire?.bsdMm === 'number' && specs.has(String(tire.tire.bsdMm));
+      });
+      if (hasMatchingTire) {
+        covered.push(position);
+      } else {
+        uncovered.push({ position, specs: Array.from(specs) });
+      }
+    }
+
+    if (covered.length > 0 && uncovered.length > 0) {
+      const details = uncovered
+        .map((u) => `${u.position} (${u.specs.map((s) => `${s}mm`).join(', ')} BSD)`)
+        .join(', ');
+      warnings.push({
+        partName: wheel.name,
+        code: 'MIXED_WHEEL_TIRE_COVERAGE',
+        message: `Mixed-size wheelset has no matching tire in this build for ${details}.`,
+      });
+    }
+  }
+}
+
 function checkWheelEnvelope(
   part: CompatibilityPart,
   activeClearances: readonly Clearance[],
   hasFrontDerailleur: boolean,
+  bundleWheelPositionsByBsd: ReadonlyMap<number, ReadonlySet<'front' | 'rear'>>,
   mismatches: BundleCompatibilityResult['mismatches'],
   warnings: CompatibilityWarning[],
 ): boolean {
@@ -837,11 +941,19 @@ function checkWheelEnvelope(
   const tireWidthMm = part.type === 'tire' ? part.tire?.widthMm : undefined;
 
   for (const entry of wheelEntries) {
-    const candidatePositions: Array<'front' | 'rear'> = entry.position
-      ? clearancesByPos.has(entry.position)
-        ? [entry.position]
-        : []
-      : Array.from(clearancesByPos.keys());
+    let candidatePositions: Array<'front' | 'rear'>;
+    if (entry.position) {
+      candidatePositions = clearancesByPos.has(entry.position) ? [entry.position] : [];
+    } else if (part.type === 'tire') {
+      const wheelPositions = bundleWheelPositionsByBsd.get(entry.bsdMm);
+      if (wheelPositions && wheelPositions.size > 0) {
+        candidatePositions = Array.from(wheelPositions).filter((pos) => clearancesByPos.has(pos));
+      } else {
+        candidatePositions = Array.from(clearancesByPos.keys());
+      }
+    } else {
+      candidatePositions = Array.from(clearancesByPos.keys());
+    }
     if (candidatePositions.length === 0) {
       continue;
     }
@@ -966,7 +1078,6 @@ function checkWheelEnvelope(
     );
     const fdOnlyRejected =
       widthRejected.length > 0 && widthRejected.every((o) => o.status === 'fd_width_mismatch');
-    const passed = outcomes.filter((o) => o.status === 'pass');
     const smaller = outcomes.filter((o) => o.status === 'undeclared_smaller');
 
     if (bsdRejected.length === outcomes.length) {
@@ -1004,30 +1115,33 @@ function checkWheelEnvelope(
             : `Tire width (${tireWidthMm}mm) exceeds clearance (${limits.join(', ')}).`,
         },
       });
-    } else if (passed.length > 0 && (widthRejected.length > 0 || bsdRejected.length > 0)) {
-      const limits = [
-        ...widthRejected.map((o) =>
-          o.status === 'fd_width_mismatch'
-            ? `${o.position} max ${o.maxWidthMm}mm with front derailleur`
-            : `${o.position} max ${o.maxWidthMm}mm`,
-        ),
-        ...bsdRejected.map((o) => `${o.position} max ${o.maxBsd}mm BSD`),
-      ];
-      warnings.push({
-        partName: part.name,
-        code: 'TIRE_POSITION_CLEARANCE',
-        message:
-          widthRejected.length > 0
-            ? `Tire width (${tireWidthMm}mm) exceeds clearance at ${limits.join(', ')}.`
-            : `Wheel size (${entry.bsdMm}mm BSD) exceeds clearance at ${limits.join(', ')}.`,
-      });
-    } else if (smaller.length > 0) {
-      const details = smaller.map((o) => `${o.position} (${o.declaredBsds} BSD)`);
-      warnings.push({
-        partName: part.name,
-        code: 'UNDECLARED_WHEEL_SIZE',
-        message: `Wheel size (${entry.bsdMm}mm BSD) is smaller than declared clearance at ${details.join(', ')}; BB height and tire clearance are unverified.`,
-      });
+    } else {
+      if (widthRejected.length > 0 || bsdRejected.length > 0) {
+        const limits = [
+          ...widthRejected.map((o) =>
+            o.status === 'fd_width_mismatch'
+              ? `${o.position} max ${o.maxWidthMm}mm with front derailleur`
+              : `${o.position} max ${o.maxWidthMm}mm`,
+          ),
+          ...bsdRejected.map((o) => `${o.position} max ${o.maxBsd}mm BSD`),
+        ];
+        warnings.push({
+          partName: part.name,
+          code: 'TIRE_POSITION_CLEARANCE',
+          message:
+            widthRejected.length > 0
+              ? `Tire width (${tireWidthMm}mm) exceeds clearance at ${limits.join(', ')}.`
+              : `Wheel size (${entry.bsdMm}mm BSD) exceeds clearance at ${limits.join(', ')}.`,
+        });
+      }
+      if (smaller.length > 0) {
+        const details = smaller.map((o) => `${o.position} (${o.declaredBsds} BSD)`);
+        warnings.push({
+          partName: part.name,
+          code: 'UNDECLARED_WHEEL_SIZE',
+          message: `Wheel size (${entry.bsdMm}mm BSD) is smaller than declared clearance at ${details.join(', ')}; BB height and tire clearance are unverified.`,
+        });
+      }
     }
   }
 
@@ -1086,10 +1200,18 @@ function checkWheelTireCompatibility(
 
   let sawHooklessMismatch = false;
   let hooklessReason: string | undefined;
-  let sawWidthMismatch = false;
-  let widthReason: string | undefined;
-  let sawRimRecWarning = false;
-  let rimRecMessage: string | undefined;
+  let sawHooklessWarning = false;
+  const widthFailures: Array<{
+    position?: string;
+    rimLabel: string;
+    baseReason: string;
+    positionedReason: string;
+  }> = [];
+  const rimRecWarnings: Array<{
+    position?: string;
+    baseMessage: string;
+    positionedMessage: string;
+  }> = [];
 
   for (const rim of matchedRims) {
     const params = rim.params;
@@ -1097,15 +1219,16 @@ function checkWheelTireCompatibility(
       continue;
     }
 
-    if (
-      params.hookless === true &&
-      (tireDims.hooklessCompatible === false || tireDims.tubelessReady === false)
-    ) {
-      sawHooklessMismatch = true;
-      hooklessReason =
-        tireDims.tubelessReady === false
-          ? 'Non-tubeless tire is not compatible with hookless rim.'
-          : 'Tire is not approved for hookless rims.';
+    if (params.hookless === true) {
+      if (tireDims.hooklessCompatible === false || tireDims.tubelessReady === false) {
+        sawHooklessMismatch = true;
+        hooklessReason =
+          tireDims.tubelessReady === false
+            ? 'Non-tubeless tire is not compatible with hookless rim.'
+            : 'Tire is not approved for hookless rims.';
+      } else if (tireDims.hooklessCompatible === undefined) {
+        sawHooklessWarning = true;
+      }
     }
 
     const tireWidth = tireDims.widthMm;
@@ -1113,15 +1236,29 @@ function checkWheelTireCompatibility(
       const minW = params.minTireWidthMm;
       const maxW = params.maxTireWidthMm;
       const internalW = params.internalWidthMm;
+      const rimLabel = `${internalW ?? rim.spec}mm`;
+      const posPrefix = rim.position ? `${rim.position} ` : '';
       if (typeof minW === 'number' && tireWidth < minW) {
-        sawWidthMismatch = true;
-        widthReason = `Tire width (${tireWidth}mm) is below rim minimum (${minW}mm).`;
+        widthFailures.push({
+          position: rim.position,
+          rimLabel,
+          baseReason: `Tire width (${tireWidth}mm) is below rim minimum (${minW}mm).`,
+          positionedReason: `Tire width (${tireWidth}mm) is below ${posPrefix}rim minimum (${minW}mm).`,
+        });
       } else if (typeof maxW === 'number' && tireWidth > maxW) {
-        sawWidthMismatch = true;
-        widthReason = `Tire width (${tireWidth}mm) exceeds rim maximum (${maxW}mm).`;
+        widthFailures.push({
+          position: rim.position,
+          rimLabel,
+          baseReason: `Tire width (${tireWidth}mm) exceeds rim maximum (${maxW}mm).`,
+          positionedReason: `Tire width (${tireWidth}mm) exceeds ${posPrefix}rim maximum (${maxW}mm).`,
+        });
       } else if (typeof internalW === 'number' && tireWidth <= internalW) {
-        sawWidthMismatch = true;
-        widthReason = `Tire width (${tireWidth}mm) must exceed internal rim width (${internalW}mm).`;
+        widthFailures.push({
+          position: rim.position,
+          rimLabel,
+          baseReason: `Tire width (${tireWidth}mm) must exceed internal rim width (${internalW}mm).`,
+          positionedReason: `Tire width (${tireWidth}mm) must exceed ${posPrefix}internal rim width (${internalW}mm).`,
+        });
       }
 
       const rec = tireDims.recommendedRimWidthMm;
@@ -1129,10 +1266,17 @@ function checkWheelTireCompatibility(
         const belowMin = typeof rec.min === 'number' && internalW < rec.min;
         const aboveMax = typeof rec.max === 'number' && internalW > rec.max;
         if (belowMin || aboveMax) {
-          sawRimRecWarning = true;
           const minLabel = typeof rec.min === 'number' ? `${rec.min}` : '';
           const maxLabel = typeof rec.max === 'number' ? `${rec.max}` : '';
-          rimRecMessage = `Rim internal width (${internalW}mm) is outside tire recommended range (${minLabel}-${maxLabel}mm).`;
+          const baseMessage = `Rim internal width (${internalW}mm) is outside tire recommended range (${minLabel}-${maxLabel}mm).`;
+          const positionedMessage = rim.position
+            ? `Rim internal width (${rim.position}, ${internalW}mm) is outside tire recommended range (${minLabel}-${maxLabel}mm).`
+            : baseMessage;
+          rimRecWarnings.push({
+            position: rim.position,
+            baseMessage,
+            positionedMessage,
+          });
         }
       }
     }
@@ -1151,31 +1295,89 @@ function checkWheelTireCompatibility(
         reason: hooklessReason,
       },
     });
-  }
-  if (sawWidthMismatch && widthReason) {
-    mismatches.push({
-      partName: wheel.name,
-      peerPartName: tire.name,
-      comparison: {
-        key: 'wheel_bsd::tire_width',
-        role: 'wheel_bsd',
-        specsA: matchedRims.map((r) => `${r.params?.internalWidthMm ?? r.spec}mm`),
-        specsB: [`${tireDims.widthMm}mm`],
-        status: 'mismatch',
-        reason: widthReason,
-      },
-    });
-  }
-  if (sawRimRecWarning && rimRecMessage) {
+  } else if (sawHooklessWarning) {
     warnings.push({
       partName: tire.name,
       peerPartName: wheel.name,
-      code: 'TIRE_RIM_WIDTH_RECOMMENDATION',
-      message: rimRecMessage,
+      code: 'HOOKLESS_COMPATIBILITY_UNVERIFIED',
+      message:
+        'Tire does not declare hookless compatibility for this hookless rim; verify manufacturer approval before riding.',
     });
   }
 
-  return sawHooklessMismatch || sawWidthMismatch || sawRimRecWarning;
+  if (widthFailures.length > 0) {
+    const distinctBaseReasons = new Set(widthFailures.map((f) => f.baseReason));
+    if (widthFailures.length === matchedRims.length && distinctBaseReasons.size === 1) {
+      mismatches.push({
+        partName: wheel.name,
+        peerPartName: tire.name,
+        comparison: {
+          key: 'wheel_bsd::tire_width',
+          role: 'wheel_bsd',
+          specsA: matchedRims.map((r) => `${r.params?.internalWidthMm ?? r.spec}mm`),
+          specsB: [`${tireDims.widthMm}mm`],
+          status: 'mismatch',
+          reason: widthFailures[0].baseReason,
+        },
+      });
+    } else {
+      const seen = new Set<string>();
+      for (const failure of widthFailures) {
+        const dedupKey = `${failure.position ?? ''}::${failure.baseReason}`;
+        if (seen.has(dedupKey)) {
+          continue;
+        }
+        seen.add(dedupKey);
+        mismatches.push({
+          partName: wheel.name,
+          peerPartName: tire.name,
+          comparison: {
+            key: 'wheel_bsd::tire_width',
+            role: 'wheel_bsd',
+            ...(failure.position ? { position: failure.position } : {}),
+            specsA: [failure.rimLabel],
+            specsB: [`${tireDims.widthMm}mm`],
+            status: 'mismatch',
+            reason: failure.positionedReason,
+          },
+        });
+      }
+    }
+  }
+
+  if (rimRecWarnings.length > 0) {
+    const distinctBaseMessages = new Set(rimRecWarnings.map((w) => w.baseMessage));
+    if (rimRecWarnings.length === matchedRims.length && distinctBaseMessages.size === 1) {
+      warnings.push({
+        partName: tire.name,
+        peerPartName: wheel.name,
+        code: 'TIRE_RIM_WIDTH_RECOMMENDATION',
+        message: rimRecWarnings[0].baseMessage,
+      });
+    } else {
+      const seen = new Set<string>();
+      for (const item of rimRecWarnings) {
+        const dedupKey = `${item.position ?? ''}::${item.baseMessage}`;
+        if (seen.has(dedupKey)) {
+          continue;
+        }
+        seen.add(dedupKey);
+        warnings.push({
+          partName: tire.name,
+          peerPartName: wheel.name,
+          code: 'TIRE_RIM_WIDTH_RECOMMENDATION',
+          message: item.positionedMessage,
+        });
+      }
+    }
+  }
+
+  return (
+    sawHooklessMismatch ||
+    sawHooklessWarning ||
+    widthFailures.length > 0 ||
+    rimRecWarnings.length > 0
+  );
 }
 
 function checkBrakeRotorThickness(
@@ -1191,6 +1393,14 @@ function checkBrakeRotorThickness(
   }
 
   const { minRotorThicknessMm, maxRotorThicknessMm, recommendedRotorThicknessMm } = brakeDims;
+  const hasBound =
+    typeof minRotorThicknessMm === 'number' ||
+    typeof maxRotorThicknessMm === 'number' ||
+    typeof recommendedRotorThicknessMm === 'number';
+  if (!hasBound) {
+    return false;
+  }
+
   if (typeof minRotorThicknessMm === 'number' && thicknessMm < minRotorThicknessMm) {
     mismatches.push({
       partName: brake.name,
@@ -1234,7 +1444,7 @@ function checkBrakeRotorThickness(
     return true;
   }
 
-  return false;
+  return true;
 }
 
 function checkDrivetrainCompatibility(
@@ -1312,6 +1522,17 @@ function checkDrivetrainCompatibility(
           });
         }
       }
+      if (typeof rd.minLowCogTeeth === 'number' && typeof cas.maxTeeth === 'number') {
+        checked = true;
+        if (cas.maxTeeth < rd.minLowCogTeeth) {
+          warnings.push({
+            partName: rdEntry.part.name,
+            peerPartName: casEntry.part.name,
+            code: 'DRIVETRAIN_MIN_LOW_COG',
+            message: `Cassette large cog (${cas.maxTeeth}T) is smaller than rear derailleur minimum low cog (${rd.minLowCogTeeth}T); B-tension and shift quality may degrade.`,
+          });
+        }
+      }
       if (checked) {
         checkedFlags[rdEntry.index] = true;
         checkedFlags[casEntry.index] = true;
@@ -1351,6 +1572,50 @@ function checkDrivetrainCompatibility(
 
   for (const fdEntry of fds) {
     const fd = fdEntry.part.frontDerailleur!;
+    if (typeof fd.speeds === 'number') {
+      for (const casEntry of cassettes) {
+        const cas = casEntry.part.cassette!;
+        if (typeof cas.speeds === 'number') {
+          checkedFlags[fdEntry.index] = true;
+          checkedFlags[casEntry.index] = true;
+          if (fd.speeds !== cas.speeds) {
+            mismatches.push({
+              partName: fdEntry.part.name,
+              peerPartName: casEntry.part.name,
+              comparison: {
+                key: 'front_derailleur::speeds',
+                role: 'front_derailleur',
+                specsA: [`${fd.speeds}-speed`],
+                specsB: [`${cas.speeds}-speed`],
+                status: 'mismatch',
+                reason: `Front derailleur (${fd.speeds}-speed) does not match cassette (${cas.speeds}-speed).`,
+              },
+            });
+          }
+        }
+      }
+      for (const rdEntry of rds) {
+        const rd = rdEntry.part.rearDerailleur!;
+        if (typeof rd.speeds === 'number') {
+          checkedFlags[fdEntry.index] = true;
+          checkedFlags[rdEntry.index] = true;
+          if (fd.speeds !== rd.speeds) {
+            mismatches.push({
+              partName: fdEntry.part.name,
+              peerPartName: rdEntry.part.name,
+              comparison: {
+                key: 'front_derailleur::speeds',
+                role: 'front_derailleur',
+                specsA: [`${fd.speeds}-speed`],
+                specsB: [`${rd.speeds}-speed`],
+                status: 'mismatch',
+                reason: `Front derailleur (${fd.speeds}-speed) does not match rear derailleur (${rd.speeds}-speed).`,
+              },
+            });
+          }
+        }
+      }
+    }
     for (const crankEntry of cranksets) {
       const crank = crankEntry.part.crankset!;
       checkedFlags[fdEntry.index] = true;
@@ -1444,7 +1709,7 @@ function checkSeatpostDimensions(
   mismatches: BundleCompatibilityResult['mismatches'],
   warnings: CompatibilityWarning[],
 ): boolean {
-  if (part.type !== 'seatpost' || !part.seatpost || !frameInterfaces) {
+  if (part.type !== 'seatpost' || !frameInterfaces) {
     return false;
   }
   const frameSeatposts = frameInterfaces.filter((iface) => iface.role === 'seatpost');
@@ -1453,7 +1718,13 @@ function checkSeatpostDimensions(
   }
 
   let checked = false;
-  const { dropperRouting, minInsertionMm, fullInsertionMm } = part.seatpost;
+  const partParamRouting = (part.interfaces ?? [])
+    .filter((iface) => iface.role === 'seatpost')
+    .map((iface) => iface.params?.dropperRouting)
+    .find((value): value is string => typeof value === 'string');
+  const dropperRouting = part.seatpost?.dropperRouting ?? partParamRouting;
+  const minInsertionMm = part.seatpost?.minInsertionMm;
+  const fullInsertionMm = part.seatpost?.fullInsertionMm;
 
   const frameRoutings = frameSeatposts
     .map((iface) => iface.params?.dropperRouting)
@@ -1464,17 +1735,25 @@ function checkSeatpostDimensions(
   ) {
     checked = true;
     if (!frameRoutings.includes(dropperRouting)) {
-      mismatches.push({
-        partName: part.name,
-        comparison: {
-          key: 'seatpost::routing',
-          role: 'seatpost',
-          specsA: [dropperRouting],
-          specsB: frameRoutings,
-          status: 'mismatch',
-          reason: `Dropper routing "${dropperRouting}" is incompatible with frame routing (${frameRoutings.join(', ')}).`,
-        },
-      });
+      if (dropperRouting === 'external' && frameRoutings.includes('internal')) {
+        warnings.push({
+          partName: part.name,
+          code: 'DROPPER_EXTERNAL_ON_INTERNAL',
+          message: `External-routed dropper paired with internal-routed frame (${frameRoutings.join(', ')}); external routing requires frame guides or cable ties.`,
+        });
+      } else {
+        mismatches.push({
+          partName: part.name,
+          comparison: {
+            key: 'seatpost::routing',
+            role: 'seatpost',
+            specsA: [dropperRouting],
+            specsB: frameRoutings,
+            status: 'mismatch',
+            reason: `Dropper routing "${dropperRouting}" is incompatible with frame routing (${frameRoutings.join(', ')}).`,
+          },
+        });
+      }
     }
   }
 
@@ -1558,13 +1837,33 @@ export function evaluateBundleCompatibility(
 
   const hasFrontDerailleur = bundleParts.some((part) => part.type === 'front_derailleur');
   const frameDrivetrain = bikeTarget?.frame?.drivetrain;
+  const bundleWheelPositionsByBsd = collectBundleWheelPositionsByBsd(bundleParts);
 
   for (let i = 0; i < bundleParts.length; i += 1) {
     const part = bundleParts[i];
     const partTarget = bikeTarget && part.type === 'fork' ? frameInterfaces : nonForkTarget;
-    const res = matchInterfaces(part.interfaces, partTarget);
+    const partInterfacesForMatch =
+      bikeTarget !== null && part.type === 'seatpost' && part.interfaces
+        ? part.interfaces.map((iface) => {
+            if (iface.role === 'seatpost' && iface.params?.dropperRouting !== undefined) {
+              const { dropperRouting: _ignored, ...restParams } = iface.params;
+              return Object.keys(restParams).length > 0
+                ? { ...iface, params: restParams }
+                : { role: iface.role, spec: iface.spec, ...(iface.position ? { position: iface.position } : {}) };
+            }
+            return iface;
+          })
+        : part.interfaces;
+    const res = matchInterfaces(partInterfacesForMatch, partTarget);
     if (res.status !== 'unknown') {
-      checkedFlags[i] = true;
+      const headsetMissingFrameCheck =
+        bikeTarget?.frame !== undefined &&
+        part.type === 'headset' &&
+        res.mismatched.length === 0 &&
+        !res.matched.some((m) => m.role === 'headset');
+      if (!headsetMissingFrameCheck) {
+        checkedFlags[i] = true;
+      }
       for (const mismatch of res.mismatched) {
         mismatches.push({ partName: part.name, comparison: mismatch });
       }
@@ -1575,7 +1874,14 @@ export function evaluateBundleCompatibility(
     }
     if (
       bikeTarget &&
-      checkWheelEnvelope(part, activeClearances, hasFrontDerailleur, mismatches, warnings)
+      checkWheelEnvelope(
+        part,
+        activeClearances,
+        hasFrontDerailleur,
+        bundleWheelPositionsByBsd,
+        mismatches,
+        warnings,
+      )
     ) {
       checkedFlags[i] = true;
     }
@@ -1594,6 +1900,7 @@ export function evaluateBundleCompatibility(
   }
 
   checkDrivetrainCompatibility(bundleParts, checkedFlags, mismatches, warnings);
+  checkMixedWheelTireCoverage(bundleParts, warnings);
 
   for (let i = 0; i < bundleParts.length; i += 1) {
     const partA = bundleParts[i];

@@ -562,7 +562,7 @@ describe('interface matching and bundle compatibility', () => {
     expect(minInsertMismatch.status).toBe('mismatch');
     expect(minInsertMismatch.mismatches.some((m) => m.comparison.key === 'seatpost::insertion')).toBe(true);
 
-    const routingMismatch = evaluateBuildCompatibility(
+    const externalOnInternal = evaluateBuildCompatibility(
       [
         {
           name: 'External Dropper',
@@ -573,8 +573,37 @@ describe('interface matching and bundle compatibility', () => {
       ],
       dropperTarget,
     );
-    expect(routingMismatch.status).toBe('mismatch');
-    expect(routingMismatch.mismatches.some((m) => m.comparison.key === 'seatpost::routing')).toBe(true);
+    expect(externalOnInternal.status).toBe('compatible');
+    expect(externalOnInternal.mismatches).toEqual([]);
+    expect(externalOnInternal.warnings.map((w) => w.code)).toEqual([
+      'DROPPER_EXTERNAL_ON_INTERNAL',
+    ]);
+
+    const internalOnExternal = evaluateBuildCompatibility(
+      [
+        {
+          name: 'Internal Dropper',
+          type: 'seatpost',
+          seatpost: { dropperRouting: 'internal' },
+          interfaces: [{ role: 'seatpost', spec: '31.6' }],
+        },
+      ],
+      {
+        frame: {
+          interfaces: [
+            {
+              role: 'seatpost',
+              spec: '31.6',
+              params: { diameterMm: 31.6, dropperRouting: 'external' },
+            },
+          ],
+        },
+      },
+    );
+    expect(internalOnExternal.status).toBe('mismatch');
+    expect(internalOnExternal.mismatches.some((m) => m.comparison.key === 'seatpost::routing')).toBe(
+      true,
+    );
 
     const wirelessDropper = evaluateBuildCompatibility(
       [
@@ -1188,5 +1217,232 @@ describe('interface matching and bundle compatibility', () => {
         evaluateBuildCompatibility([mtbCrank], target).mismatches.map((m) => m.comparison.key),
       ).toEqual(['crank_spindle::shell_width']);
     }
+  });
+
+  it('enforces rotor thickness passes, RD minLowCog, FD speeds, headset frame guard, MX wheel scoping, staggered rims, and unverified hookless warnings', () => {
+    // Standalone passing brake + rotor thickness check marks both parts checked
+    const passingBrakeRotor = evaluateBundleCompatibility(
+      [
+        {
+          name: '4-Piston Brake',
+          type: 'brake',
+          brake: { pistons: 4, minRotorThicknessMm: 1.8, maxRotorThicknessMm: 2.3 },
+        },
+        {
+          name: '2.0mm Rotor',
+          type: 'rotor',
+          rotor: { diameterMm: 200, thicknessMm: 2.0 },
+        },
+      ],
+      undefined,
+    );
+    expect(passingBrakeRotor.status).toBe('compatible');
+    expect(passingBrakeRotor.checkedParts).toBe(2);
+    expect(passingBrakeRotor.mismatches).toEqual([]);
+    expect(passingBrakeRotor.warnings).toEqual([]);
+
+    // RD minLowCogTeeth warns when cassette large cog is smaller than minimum low cog
+    const lowCogWarn = evaluateBundleCompatibility(
+      [
+        {
+          name: 'XPLR RD',
+          type: 'rear_derailleur',
+          rearDerailleur: { speeds: 12, maxCogTeeth: 44, minLowCogTeeth: 36 },
+        },
+        {
+          name: '10-33T Cassette',
+          type: 'cassette',
+          cassette: { speeds: 12, minTeeth: 10, maxTeeth: 33 },
+        },
+      ],
+      undefined,
+    );
+    expect(lowCogWarn.status).toBe('compatible');
+    expect(lowCogWarn.mismatches).toEqual([]);
+    expect(lowCogWarn.warnings.map((w) => w.code)).toEqual(['DRIVETRAIN_MIN_LOW_COG']);
+
+    // FD speeds mismatches cassette.speeds and rearDerailleur.speeds
+    const fdSpeedMismatch = evaluateBundleCompatibility(
+      [
+        {
+          name: '12s FD',
+          type: 'front_derailleur',
+          frontDerailleur: { speeds: 12, maxChainringTeeth: 50 },
+        },
+        {
+          name: '13s RD',
+          type: 'rear_derailleur',
+          rearDerailleur: { speeds: 13, maxCogTeeth: 46 },
+        },
+        {
+          name: '13s Cassette',
+          type: 'cassette',
+          cassette: { speeds: 13, minTeeth: 10, maxTeeth: 46 },
+        },
+      ],
+      undefined,
+    );
+    expect(fdSpeedMismatch.status).toBe('mismatch');
+    expect(
+      fdSpeedMismatch.mismatches.filter((m) => m.comparison.key === 'front_derailleur::speeds'),
+    ).toHaveLength(2);
+
+    // Headset against frame omitting role "headset" does not false-pass off stockFork crown_race,
+    // while still catching mismatched crown_race against stockFork
+    const frameNoHeadset = {
+      interfaces: [{ role: 'bottom_bracket', spec: 'BSA-68' }],
+    };
+    const straightFork = {
+      interfaces: [{ role: 'crown_race', spec: '30' }],
+    };
+    const headsetMatchingCrownRace = evaluateBuildCompatibility(
+      [
+        {
+          name: 'ZS44/EC44-30 Headset',
+          type: 'headset',
+          interfaces: [
+            { role: 'headset', position: 'upper', spec: 'ZS44/28.6' },
+            { role: 'headset', position: 'lower', spec: 'EC44/30' },
+          ],
+        },
+      ],
+      { frame: frameNoHeadset, stockFork: straightFork },
+    );
+    expect(headsetMatchingCrownRace.status).toBe('unknown');
+    expect(headsetMatchingCrownRace.checkedParts).toBe(0);
+    expect(headsetMatchingCrownRace.mismatches).toEqual([]);
+
+    const headsetWrongCrownRace = evaluateBuildCompatibility(
+      [
+        {
+          name: 'ZS44/EC44-40 Headset',
+          type: 'headset',
+          interfaces: [
+            { role: 'headset', position: 'upper', spec: 'ZS44/28.6' },
+            { role: 'headset', position: 'lower', spec: 'EC44/40' },
+          ],
+        },
+      ],
+      { frame: frameNoHeadset, stockFork: straightFork },
+    );
+    expect(headsetWrongCrownRace.status).toBe('mismatch');
+    expect(headsetWrongCrownRace.mismatches.some((m) => m.comparison.role === 'crown_race')).toBe(
+      true,
+    );
+
+    // MX wheelset scopes unpositioned 584/622 tires to their matching rim positions,
+    // catches rear oversize as a hard mismatch, passes valid MX pairs cleanly, and warns when
+    // one mixed-wheel position has no matching tire
+    const mxFrame = {
+      clearances: [
+        { bsdMm: 622, position: 'rear' as const, maxTireWidthMm: 66 },
+        { bsdMm: 584, position: 'rear' as const, maxTireWidthMm: 63.5 },
+      ],
+    };
+    const fork29 = {
+      clearances: [{ bsdMm: 622, position: 'front' as const, maxTireWidthMm: 81 }],
+    };
+    const mxWheelset = {
+      name: 'MX Wheelset',
+      type: 'wheelset',
+      interfaces: [
+        { role: 'wheel_bsd', position: 'front' as const, spec: '622' },
+        { role: 'wheel_bsd', position: 'rear' as const, spec: '584' },
+      ],
+    };
+    const tire29x24 = {
+      name: '29x2.4 Tire',
+      type: 'tire',
+      tire: { bsdMm: 622, widthMm: 60 },
+      interfaces: [{ role: 'wheel_bsd', spec: '622' }],
+    };
+    const tire275x24 = {
+      name: '27.5x2.4 Tire',
+      type: 'tire',
+      tire: { bsdMm: 584, widthMm: 60 },
+      interfaces: [{ role: 'wheel_bsd', spec: '584' }],
+    };
+    const tire275x26 = {
+      name: '27.5x2.6 Tire',
+      type: 'tire',
+      tire: { bsdMm: 584, widthMm: 66 },
+      interfaces: [{ role: 'wheel_bsd', spec: '584' }],
+    };
+
+    const validMx = evaluateBuildCompatibility([mxWheelset, tire29x24, tire275x24], {
+      frame: mxFrame,
+      stockFork: fork29,
+    });
+    expect(validMx.status).toBe('compatible');
+    expect(validMx.mismatches).toEqual([]);
+    expect(validMx.warnings).toEqual([]);
+
+    const mxRearOversize = evaluateBuildCompatibility([mxWheelset, tire275x26], {
+      frame: mxFrame,
+      stockFork: fork29,
+    });
+    expect(mxRearOversize.status).toBe('mismatch');
+    expect(mxRearOversize.mismatches.some((m) => m.comparison.key === 'tire_clearance')).toBe(true);
+
+    const mxOneTireOnly = evaluateBuildCompatibility([mxWheelset, tire29x24], {
+      frame: mxFrame,
+      stockFork: fork29,
+    });
+    expect(mxOneTireOnly.status).toBe('compatible');
+    expect(mxOneTireOnly.warnings.map((w) => w.code)).toEqual(['MIXED_WHEEL_TIRE_COVERAGE']);
+
+    // Without a wheelset, undeclared_smaller at front does not swallow width_mismatch at rear
+    const unpositionedNoWheel = evaluateBuildCompatibility([tire275x26], {
+      frame: mxFrame,
+      stockFork: fork29,
+    });
+    expect(unpositionedNoWheel.status).toBe('compatible');
+    expect(unpositionedNoWheel.warnings.map((w) => w.code)).toEqual([
+      'TIRE_POSITION_CLEARANCE',
+      'UNDECLARED_WHEEL_SIZE',
+    ]);
+
+    // Staggered-width rims preserve both positioned warnings without overwriting front
+    const staggeredWheel = {
+      name: 'Staggered Road Wheelset',
+      type: 'wheelset',
+      interfaces: [
+        { role: 'wheel_bsd', position: 'front' as const, spec: '622', params: { internalWidthMm: 25.4 } },
+        { role: 'wheel_bsd', position: 'rear' as const, spec: '622', params: { internalWidthMm: 24.8 } },
+      ],
+    };
+    const narrowRecTire = {
+      name: '28c Road Tire',
+      type: 'tire',
+      tire: { bsdMm: 622, widthMm: 28, recommendedRimWidthMm: { min: 15, max: 23 } },
+      interfaces: [{ role: 'wheel_bsd', spec: '622' }],
+    };
+    const staggeredWarn = evaluateBundleCompatibility([staggeredWheel, narrowRecTire], undefined);
+    expect(staggeredWarn.status).toBe('compatible');
+    expect(staggeredWarn.warnings).toHaveLength(2);
+    expect(staggeredWarn.warnings[0].message).toContain('front, 25.4mm');
+    expect(staggeredWarn.warnings[1].message).toContain('rear, 24.8mm');
+
+    // Hookless rim warns when tire omits hooklessCompatible
+    const hooklessWheel = {
+      name: 'Hookless Wheelset',
+      type: 'wheelset',
+      interfaces: [
+        { role: 'wheel_bsd', position: 'front' as const, spec: '622', params: { internalWidthMm: 23, hookless: true } },
+        { role: 'wheel_bsd', position: 'rear' as const, spec: '622', params: { internalWidthMm: 23, hookless: true } },
+      ],
+    };
+    const unverifiedTire = {
+      name: 'Unverified Tubeless Tire',
+      type: 'tire',
+      tire: { bsdMm: 622, widthMm: 40, tubelessReady: true },
+      interfaces: [{ role: 'wheel_bsd', spec: '622' }],
+    };
+    const hooklessUnverified = evaluateBundleCompatibility([hooklessWheel, unverifiedTire], undefined);
+    expect(hooklessUnverified.status).toBe('compatible');
+    expect(hooklessUnverified.mismatches).toEqual([]);
+    expect(hooklessUnverified.warnings.map((w) => w.code)).toEqual([
+      'HOOKLESS_COMPATIBILITY_UNVERIFIED',
+    ]);
   });
 });

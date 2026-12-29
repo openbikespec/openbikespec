@@ -2534,8 +2534,7 @@ describe('catalog consumer robustness', () => {
       ),
     ).toBe(true);
 
-    // Known Layer 3 engine blind spots documented in review-inbox.md:
-    // 1. minLowCogTeeth (36T on RD-APX-1E-D1) is not yet checked against 10-33T cassette maxTeeth.
+    // 1. minLowCogTeeth (36T on RD-APX-1E-D1) warns against 10-33T cassette maxTeeth.
     const apexXplrRdWith33t = evaluateBundleCompatibility(
       [
         getPart('openbikespec.org/part/sram/rd-apx-1e-d1'),
@@ -2544,8 +2543,9 @@ describe('catalog consumer robustness', () => {
       undefined,
     );
     expect(apexXplrRdWith33t.status).toBe('compatible');
+    expect(apexXplrRdWith33t.warnings.map((w) => w.code)).toContain('DRIVETRAIN_MIN_LOW_COG');
 
-    // 2. frontDerailleur.speeds (12s) and 1x-only RD limits are not yet enforced against 13s XPLR RD/cassette.
+    // 2. frontDerailleur.speeds (12s) mismatches 13s XPLR RD and cassette.
     const force12FdWith13sXplr = evaluateBundleCompatibility(
       [
         getPart('openbikespec.org/part/sram/fd-frc-e-e1'),
@@ -2555,7 +2555,12 @@ describe('catalog consumer robustness', () => {
       ],
       undefined,
     );
-    expect(force12FdWith13sXplr.status).toBe('compatible');
+    expect(force12FdWith13sXplr.status).toBe('mismatch');
+    expect(
+      force12FdWith13sXplr.mismatches.some(
+        (m) => m.comparison.key === 'front_derailleur::speeds',
+      ),
+    ).toBe(true);
 
     // DT Swiss EX 1700 CLASSIC 30 (29" & 27.5", hooked TC) and XMC 1500 SPLINE 30 (29", hookless TSS)
     const ex170029Xd = getPart('openbikespec.org/part/dt-swiss/ex-1700-classic-30-29-boost-centerlock-xd');
@@ -3283,7 +3288,7 @@ describe('catalog consumer robustness', () => {
       swordRdWrapOverload.mismatches.some((m) => m.comparison.key === 'drivetrain::wrap_capacity'),
     ).toBe(true);
 
-    // Documented Layer 3 blind spot: RD-G7005M minLowCogTeeth (42T) is not yet enforced against smaller cassettes
+    // RD-G7005M minLowCogTeeth (42T) emits conservative warning against smaller cassettes
     const swordRdSmallLowCog = evaluateBundleCompatibility(
       [
         swordRd,
@@ -3301,6 +3306,7 @@ describe('catalog consumer robustness', () => {
     );
     expect(swordRdSmallLowCog.status).toBe('compatible');
     expect(swordRdSmallLowCog.mismatches).toEqual([]);
+    expect(swordRdSmallLowCog.warnings.map((w) => w.code)).toContain('DRIVETRAIN_MIN_LOW_COG');
 
     // Schwalbe Trail Pro gravity/trail MTB tires (diagonal & radial): Magic Mary 29x2.40,
     // Magic Mary Radial 29x2.50, Albert Radial 29x2.50 & 27.5x2.50, and Nobby Nic 29x2.40
@@ -4439,13 +4445,13 @@ describe('catalog consumer robustness', () => {
       'ROTOR_THICKNESS_RECOMMENDATION',
     ]);
 
-    // Active Layer 3 blind spot: RD-RX822-SGS sets minLowCogTeeth=51, but compatibility.ts does not yet
-    // enforce cassette.maxTeeth >= rearDerailleur.minLowCogTeeth against 10-45T cassettes.
+    // RD-RX822-SGS minLowCogTeeth (51T) warns when paired with a 10-45T cassette.
     const rx822SgsWith1045 = evaluateBundleCompatibility(
       [rdRx822Sgs, getPart('openbikespec.org/part/shimano/cs-m8100-12-10-45t')],
       undefined,
     );
     expect(rx822SgsWith1045.status).toBe('compatible');
+    expect(rx822SgsWith1045.warnings.map((w) => w.code)).toContain('DRIVETRAIN_MIN_LOW_COG');
   });
 
   it('validates Maxxis Forekaster, Aspen, and Shorty 29x2.40 MTB tires across XC, trail, and wet-enduro builds', () => {
@@ -5750,7 +5756,7 @@ describe('catalog consumer robustness', () => {
     );
     expect(rival2xWith1xXplrRd.status).toBe('compatible');
 
-    // 2. frontDerailleur.speeds (12s) is not yet enforced against 13s Force XPLR RD/cassette.
+    // 2. frontDerailleur.speeds (12s) mismatches 13s Force XPLR RD and cassette.
     const rival12FdWith13sXplr = evaluateBundleCompatibility(
       [
         rivalFd,
@@ -5760,7 +5766,12 @@ describe('catalog consumer robustness', () => {
       ],
       undefined,
     );
-    expect(rival12FdWith13sXplr.status).toBe('compatible');
+    expect(rival12FdWith13sXplr.status).toBe('mismatch');
+    expect(
+      rival12FdWith13sXplr.mismatches.some(
+        (m) => m.comparison.key === 'front_derailleur::speeds',
+      ),
+    ).toBe(true);
   });
 
   it('evaluates Reserve 30|HD Carbon (29" & MX) and 30|SL Carbon Boost MTB wheelsets across valid, invalid, and MX builds', () => {
@@ -5914,12 +5925,10 @@ describe('catalog consumer robustness', () => {
     expect(stumpyS2WithMxWheelset.mismatches).toEqual([]);
     expect(stumpyS2WithMxWheelset.warnings).toEqual([]);
 
-    // Known Layer 3 MX engine blind spots documented in review-inbox.md (Run 53):
+    // MX wheel-envelope & tire coverage checks on Ibis Ripmo V3 (rear 584 max 63.5 mm) + 29" fork + 30|HD MX:
     const ripmoMd = getFrame('openbikespec.org/frame/ibis/ripmo/v3/md');
 
-    // 1. Bug A: On Ibis Ripmo V3 (rear 584 max 63.5 mm) + 29" fork + 30|HD MX, a 27.5x2.60" (66 mm)
-    //    tire hits undeclared_smaller on the 29" fork and width_mismatch on the rear stay, and
-    //    checkWheelEnvelope currently drops width_mismatch behind undeclared_smaller.
+    // 1. 27.5x2.60" (66 mm) tire scopes to the MX rear 584 rim and hard-mismatches 63.5 mm rear clearance.
     const mxOversizeRearTire = evaluateBuildCompatibility(
       [
         lyrik160,
@@ -5928,12 +5937,12 @@ describe('catalog consumer robustness', () => {
       ],
       { frame: ripmoMd },
     );
-    expect(mxOversizeRearTire.status).toBe('compatible');
-    expect(mxOversizeRearTire.mismatches).toEqual([]);
-    expect(mxOversizeRearTire.warnings.some((w) => w.code === 'UNDECLARED_WHEEL_SIZE')).toBe(true);
+    expect(mxOversizeRearTire.status).toBe('mismatch');
+    expect(
+      mxOversizeRearTire.mismatches.some((m) => m.comparison.key === 'tire_clearance'),
+    ).toBe(true);
 
-    // 2. Bug B: Valid MX build with 29" front + 27.5" rear tires currently emits a spurious
-    //    UNDECLARED_WHEEL_SIZE warning when checking the unpositioned 27.5" tire against the 29" fork.
+    // 2. Valid MX build with 29" front + 27.5" rear tires passes cleanly with zero warnings.
     const validMxWithTires = evaluateBuildCompatibility(
       [
         lyrik160,
@@ -5945,10 +5954,9 @@ describe('catalog consumer robustness', () => {
     );
     expect(validMxWithTires.status).toBe('compatible');
     expect(validMxWithTires.mismatches).toEqual([]);
-    expect(validMxWithTires.warnings.some((w) => w.code === 'UNDECLARED_WHEEL_SIZE')).toBe(true);
+    expect(validMxWithTires.warnings).toEqual([]);
 
-    // 3. Bug C: 30|HD MX (622 front / 584 rear) paired with only a 29" tire (no 27.5" rear tire)
-    //    currently passes with zero warnings because unpositioned 622 intersects {622, 584}.
+    // 3. 30|HD MX (622 front / 584 rear) paired with only a 29" tire warns that rear 584 rim is uncovered.
     const mxMissing275Tire = evaluateBuildCompatibility(
       [
         lyrik160,
@@ -5958,7 +5966,7 @@ describe('catalog consumer robustness', () => {
       { frame: ripmoMd },
     );
     expect(mxMissing275Tire.status).toBe('compatible');
-    expect(mxMissing275Tire.warnings).toEqual([]);
+    expect(mxMissing275Tire.warnings.map((w) => w.code)).toEqual(['MIXED_WHEEL_TIRE_COVERAGE']);
   });
 
   it('validates Giant Trance X Advanced Gen 2 frames and stock FOX FLOAT X Factory 185x52.5mm trunnion shock', () => {
@@ -6683,9 +6691,8 @@ describe('catalog consumer robustness', () => {
     expect(boostAxleMismatch.status).toBe('mismatch');
     expect(boostAxleMismatch.mismatches.some((m) => m.comparison.role === 'axle')).toBe(true);
 
-    // Known Layer 3 diagnostic blind spot on asymmetric front/rear internalWidthMm (review-inbox.md Run 60):
-    // 42|49 TA (25.4mm front / 24.8mm rear) vs 25-30mm recommended rim range warns only for rear 24.8mm
-    // without reporting rim.position, and overwrites earlier front messages when both rims fall outside range.
+    // Staggered front/rear internalWidthMm on 42|49 TA (25.4mm front / 24.8mm rear) reports the
+    // exact rear position when only rear 24.8mm falls outside a 25-30mm recommended range.
     const asymmetricRimRangeTire: CompatibilityPart = {
       ...getPart('openbikespec.org/part/continental/grand-prix-5000-s-tr-700x32c'),
       name: 'Synthetic 700x32c Tire (25-30mm Recommended Rim)',
@@ -6703,7 +6710,7 @@ describe('catalog consumer robustness', () => {
     expect(asymmetricRimWarning.status).toBe('compatible');
     expect(asymmetricRimWarning.warnings).toHaveLength(1);
     expect(asymmetricRimWarning.warnings[0]?.code).toBe('TIRE_RIM_WIDTH_RECOMMENDATION');
-    expect(asymmetricRimWarning.warnings[0]?.message).toContain('24.8mm');
+    expect(asymmetricRimWarning.warnings[0]?.message).toContain('rear, 24.8mm');
   });
 
   it('validates SRAM Eagle 70 mechanical T-Type 1x12 drivetrain and HG splined cassette builds', () => {
@@ -7021,8 +7028,8 @@ describe('catalog consumer robustness', () => {
       crankTooLarge.mismatches.some((m) => m.comparison.key === 'drivetrain::frame_chainring_clearance'),
     ).toBe(true);
 
-    // Known Layer 3 blind spots tracked in review-inbox.md:
-    // 1. Omitted headset & stockForkId allow an incompatible 1-1/8"-1.5" fork + SHIS headset without mismatch.
+    // 1. Omitted headset & stockForkId leave an aftermarket fork + SHIS headset honest unknown
+    //    instead of falsely marking the headset checked off the fork's crown_race.
     const aftermarketForkAndHeadset = evaluateBuildCompatibility(
       [
         getPart('openbikespec.org/part/rockshox/fs-rudy-ult-a2-700c-40mm-45mm'),
@@ -7030,7 +7037,8 @@ describe('catalog consumer robustness', () => {
       ],
       { frame: diverge56 },
     );
-    expect(aftermarketForkAndHeadset.status).toBe('no_known_conflicts');
+    expect(aftermarketForkAndHeadset.status).toBe('unknown');
+    expect(aftermarketForkAndHeadset.unknownParts).toBe(2);
     expect(aftermarketForkAndHeadset.mismatches).toEqual([]);
 
     // 2. BSA-68 permits a 55mm MTB Wide crankset until frame.drivetrain.chainlineRangeMm is modeled.
@@ -8107,11 +8115,13 @@ describe('catalog consumer robustness', () => {
       true,
     );
 
-    // Documented Layer 3 blind spot: omitted tire.hooklessCompatible currently passes silently on hookless rims (Zipp 303 S)
-    const unverifiedHooklessPass = evaluateBundleCompatibility([zipp303S, cannonball45], undefined);
-    expect(unverifiedHooklessPass.status).toBe('compatible');
-    expect(unverifiedHooklessPass.mismatches).toEqual([]);
-    expect(unverifiedHooklessPass.warnings).toEqual([]);
+    // Omitted tire.hooklessCompatible emits a conservative warning on hookless rims (Zipp 303 S)
+    const unverifiedHooklessWarn = evaluateBundleCompatibility([zipp303S, cannonball45], undefined);
+    expect(unverifiedHooklessWarn.status).toBe('compatible');
+    expect(unverifiedHooklessWarn.mismatches).toEqual([]);
+    expect(unverifiedHooklessWarn.warnings.map((w) => w.code)).toEqual([
+      'HOOKLESS_COMPATIBILITY_UNVERIFIED',
+    ]);
 
     // Mixed front/rear clearance warning: 55c Cannonball fits Topstone 56mm fork but exceeds 52mm rear clearance
     const topstone55Warn = evaluateBuildCompatibility([dtG1800, cannonball55], {
@@ -9210,17 +9220,19 @@ describe('catalog consumer robustness', () => {
       pressfitAndPostMountOnWaheela.mismatches.some((m) => m.comparison.role === 'brake_mount'),
     ).toBe(true);
 
-    // Documented Layer 3 engine bug (review-inbox.md Run 83): when the rear declares 584 (53mm max)
-    // and the stock fork omits unpublished 584 clearance, an unpositioned 27.5x2.40" (60mm) tire
-    // currently gets only UNDECLARED_WHEEL_SIZE (swallowing rear width_mismatch), whereas an
-    // explicitly rear-positioned 60mm tire mismatches cleanly.
+    // When the rear declares 584 (53mm max) and the stock fork omits unpublished 584 clearance,
+    // an unpositioned 27.5x2.40" (60mm) tire emits both TIRE_POSITION_CLEARANCE and
+    // UNDECLARED_WHEEL_SIZE, while an explicitly rear-positioned 60mm tire mismatches cleanly.
     const conti275 = getPart('openbikespec.org/part/continental/kryptotal-re-enduro-soft-27-5x2-40');
     const unpositioned275OnWaheela = evaluateBuildCompatibility([conti275], {
       frame: waheelaM,
       stockFork: hiiliFork,
     });
     expect(unpositioned275OnWaheela.status).toBe('compatible');
-    expect(unpositioned275OnWaheela.warnings.map((w) => w.code)).toEqual(['UNDECLARED_WHEEL_SIZE']);
+    expect(unpositioned275OnWaheela.warnings.map((w) => w.code)).toEqual([
+      'TIRE_POSITION_CLEARANCE',
+      'UNDECLARED_WHEEL_SIZE',
+    ]);
 
     const rearPositioned275OnWaheela = evaluateBuildCompatibility(
       [
@@ -9419,15 +9431,15 @@ describe('catalog consumer robustness', () => {
     expect(spyreFmOnJaphy.status).toBe('mismatch');
     expect(spyreFmOnJaphy.mismatches.some((m) => m.comparison.role === 'brake_mount')).toBe(true);
 
-    // Documented Layer 3 engine blind spots (review-inbox.md Runs 12 & 84):
-    // 1) Standalone passing brake+rotor thickness check returns status 'unknown' (checkedParts: 0).
+    // 1) Standalone passing brake+rotor thickness check marks both parts checked and compatible.
     const standalonePassingRotor = evaluateBundleCompatibility(
       [spyreFm, getPart('openbikespec.org/part/shimano/rt-cl800-160mm')],
       undefined,
     );
-    expect(standalonePassingRotor.status).toBe('unknown');
-    expect(standalonePassingRotor.checkedParts).toBe(0);
+    expect(standalonePassingRotor.status).toBe('compatible');
+    expect(standalonePassingRotor.checkedParts).toBe(2);
     expect(standalonePassingRotor.mismatches).toEqual([]);
+    expect(standalonePassingRotor.warnings).toEqual([]);
 
     // 2) Unpositioned flat_mount caliper passes silently on a mixed-mount bike (post_mount rear + flat_mount fork).
     const mixedMountBike = evaluateBuildCompatibility(
@@ -9618,11 +9630,12 @@ describe('catalog consumer robustness', () => {
     expect(dSeries203OnSpur.status).toBe('mismatch');
     expect(dSeries203OnSpur.mismatches.some((m) => m.comparison.role === 'brake_mount')).toBe(true);
 
-    // Documented Layer 3 blind spot (Run 12): standalone passing brake+rotor thickness returns status 'unknown'
+    // Standalone passing brake+rotor thickness check marks both parts checked and compatible.
     const standalonePassing = evaluateBundleCompatibility([dominionA4, dSeries203], undefined);
-    expect(standalonePassing.status).toBe('unknown');
-    expect(standalonePassing.checkedParts).toBe(0);
+    expect(standalonePassing.status).toBe('compatible');
+    expect(standalonePassing.checkedParts).toBe(2);
     expect(standalonePassing.mismatches).toEqual([]);
+    expect(standalonePassing.warnings).toEqual([]);
   });
 
   it('validates Evil Offering LS 29er Super Boost trail builds across Low and X-Low flip-chip settings', () => {
@@ -10242,14 +10255,15 @@ describe('catalog consumer robustness', () => {
       true,
     );
 
-    // Known Layer 3 blind spot (tracked in review-inbox.md): when a frame omits unpublished SHIS
-    // headset interfaces while its stockFork declares crown_race, a headset sharing that crown_race
-    // currently evaluates compatible without checking head-tube cup fit.
+    // When a frame omits unpublished SHIS headset interfaces while its stockFork declares crown_race,
+    // a headset sharing that crown_race stays honest unknown instead of false-passing head-tube fit.
     const unverifiedHeadsetOnSutra = evaluateBuildCompatibility(
       [getPart('openbikespec.org/part/cane-creek/40-zs44-ec44-30')],
       { frame: sutra54, stockFork: sutraFork },
     );
-    expect(unverifiedHeadsetOnSutra.status).toBe('compatible');
+    expect(unverifiedHeadsetOnSutra.status).toBe('unknown');
+    expect(unverifiedHeadsetOnSutra.checkedParts).toBe(0);
+    expect(unverifiedHeadsetOnSutra.mismatches).toEqual([]);
     expect(unverifiedHeadsetOnSutra.warnings).toEqual([]);
   });
 
@@ -10429,17 +10443,16 @@ describe('catalog consumer robustness', () => {
       expect(wrongDiameter.mismatches.some((m) => m.comparison.role === 'seatpost')).toBe(true);
     }
 
-    // Known Layer 3 blind spots documented in review-inbox.md:
-    // 1. External-routed dropper currently emits a hard seatpost::routing mismatch on internal-routed
-    //    frames (queued to downgrade to a Layer 3 warning in a dedicated engine PR).
+    // 1. External-routed dropper emits a conservative warning on internal-routed frames.
     const externalOnInternalFrame = evaluateBuildCompatibility([coastExternal], {
       frame: topstone56,
       stockFork: topstoneFork,
     });
-    expect(externalOnInternalFrame.status).toBe('mismatch');
-    expect(
-      externalOnInternalFrame.mismatches.some((m) => m.comparison.key === 'seatpost::routing'),
-    ).toBe(true);
+    expect(externalOnInternalFrame.status).toBe('compatible');
+    expect(externalOnInternalFrame.mismatches).toEqual([]);
+    expect(externalOnInternalFrame.warnings.map((w) => w.code)).toContain(
+      'DROPPER_EXTERNAL_ON_INTERNAL',
+    );
 
     // 2. No dropper_lever <-> seatpost actuation rule exists yet, so pairing mechanical cable
     //    Drop Bar Lever Kit with hydraulic RockShox Reverb Stealth C1 does not flag a mismatch.
@@ -10599,11 +10612,12 @@ describe('catalog consumer robustness', () => {
       );
     }
 
-    // Documented Layer 3 blind spot (Runs 12 & 91): standalone passing brake+rotor thickness returns 'unknown'
+    // Standalone passing brake+rotor thickness check marks both parts checked and compatible.
     const standalonePassing = evaluateBundleCompatibility([hopeV4, rs01e203], undefined);
-    expect(standalonePassing.status).toBe('unknown');
-    expect(standalonePassing.checkedParts).toBe(0);
+    expect(standalonePassing.status).toBe('compatible');
+    expect(standalonePassing.checkedParts).toBe(2);
     expect(standalonePassing.mismatches).toEqual([]);
+    expect(standalonePassing.warnings).toEqual([]);
   });
 
   it('validates Industry Nine Hydra2 Classic Boost 32H hubs and Triad Aluminum Classic 29er wheelsets', () => {
@@ -11087,16 +11101,18 @@ describe('catalog consumer robustness', () => {
       expect(rimRecWarn.warnings.map((w) => w.code)).toContain('TIRE_RIM_WIDTH_RECOMMENDATION');
     }
 
-    // Documented Layer 3 blind spot (Runs 74 & 93): omitted tire.hooklessCompatible passes silently on hookless rims
+    // Omitted tire.hooklessCompatible emits a conservative warning on hookless rims
     for (const [hooklessWheel, tire] of [
       [zipp303S, raddler44],
       [dtXmc150029, ranger225],
       [zipp303Xplr, ranger225],
     ] as const) {
-      const hooklessSilentPass = evaluateBundleCompatibility([hooklessWheel, tire], undefined);
-      expect(hooklessSilentPass.status).toBe('compatible');
-      expect(hooklessSilentPass.mismatches).toEqual([]);
-      expect(hooklessSilentPass.warnings).toEqual([]);
+      const hooklessUnverifiedWarn = evaluateBundleCompatibility([hooklessWheel, tire], undefined);
+      expect(hooklessUnverifiedWarn.status).toBe('compatible');
+      expect(hooklessUnverifiedWarn.mismatches).toEqual([]);
+      expect(hooklessUnverifiedWarn.warnings.map((w) => w.code)).toEqual([
+        'HOOKLESS_COMPATIBILITY_UNVERIFIED',
+      ]);
     }
   });
 
@@ -11753,7 +11769,12 @@ describe('catalog consumer robustness', () => {
     });
     expect(corsa28OnReserve.status).toBe('compatible');
     expect(corsa28OnReserve.mismatches).toEqual([]);
-    expect(corsa28OnReserve.warnings.map((w) => w.code)).toEqual(['TIRE_RIM_WIDTH_RECOMMENDATION']);
+    expect(corsa28OnReserve.warnings.map((w) => w.code)).toEqual([
+      'TIRE_RIM_WIDTH_RECOMMENDATION',
+      'TIRE_RIM_WIDTH_RECOMMENDATION',
+    ]);
+    expect(corsa28OnReserve.warnings[0]?.message).toContain('front, 25.4mm');
+    expect(corsa28OnReserve.warnings[1]?.message).toContain('rear, 24.8mm');
 
     const corsa28OnGr1600 = evaluateBundleCompatibility([gr1600_700, corsa28], undefined);
     expect(corsa28OnGr1600.status).toBe('compatible');
@@ -12562,7 +12583,7 @@ describe('catalog consumer robustness', () => {
     const synthetic29x26Tire: CompatibilityPart = {
       name: 'Synthetic 29x2.60 Rear Tire',
       type: 'tire',
-      tire: { bsdMm: 622, widthMm: 66 },
+      tire: { bsdMm: 622, widthMm: 66, tubelessReady: true, hooklessCompatible: true },
       interfaces: [{ role: 'wheel_bsd', position: 'rear', spec: '622' }],
     };
     const rascalXxlShimanoBuild = evaluateBuildCompatibility(
