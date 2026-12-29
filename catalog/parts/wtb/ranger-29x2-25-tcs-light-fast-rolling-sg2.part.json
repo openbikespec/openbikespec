@@ -1,0 +1,43 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/wtb/ranger-29x2-25-tcs-light-fast-rolling-sg2",
+    "name": "WTB Ranger 29x2.25\" (TCS Light/Fast Rolling, SG2)",
+    "type": "tire",
+    "tags": [
+      "mtb",
+      "xc",
+      "bikepacking",
+      "29er",
+      "tubeless"
+    ],
+    "brand": "WTB",
+    "model": "Ranger",
+    "sku": "W010-0877",
+    "specs": "29x2.25 in (ETRTO 55-622, GMS 55/57), TCS Light/Fast Rolling single-ply 120 TPI casing, SG2 puncture protection, Dual DNA compound, TCS Tubeless-Specific Aramid folding bead, 20-35 psi, optimal inner rim width 25-35mm (17-38mm Fit Right compatible), black",
+    "weightGrams": 832,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "wheel_bsd",
+        "spec": "622"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.wtb.com/products/ranger",
+    "asOf": "2026-12-29",
+    "notes": "Black sidewall TCS Light/Fast Rolling 120 TPI SG2 variant (SKU W010-0877). tire.widthMm uses official ETRTO section width (55mm from 55-622); GMS 55/57 denotes 55mm casing / 57mm overall knob width (nominal 29x2.25 in). Recommended inner rim width (25-35mm) per WTB Tire User Manual (WTB_Tire_User_Manual_1_3_2024.pdf); WTB Tire & Rim Fit Right Chart (wtb.com/pages/tire-rim-fit-chart) lists 17-24mm ISO Approved, 25-30mm Optimal, and 31-38mm Compatible for 55-56mm ETRTO widths. Hookless compatibility and country of manufacture are not published by WTB.",
+    "tire": {
+      "bsdMm": 622,
+      "widthMm": 55,
+      "tubelessReady": true,
+      "recommendedRimWidthMm": {
+        "min": 25,
+        "max": 35
+      }
+    }
+  }
+}
