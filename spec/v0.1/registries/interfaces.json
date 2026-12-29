@@ -283,6 +283,8 @@
         "hydraulic_mineral_shimano",
         "hydraulic_mineral_shimano_lv",
         "hydraulic_mineral_sram",
+        "hydraulic_mineral_magura",
+        "hydraulic_mineral_trp",
         "hydraulic_dot",
         "cable_short_pull",
         "cable_long_pull"
@@ -291,11 +293,15 @@
         "hydraulic_mineral_shimano",
         "hydraulic_mineral_shimano_lv",
         "hydraulic_mineral_sram",
+        "hydraulic_mineral_magura",
+        "hydraulic_mineral_trp",
         "hydraulic_dot"
       ],
       "standards": [
         { "name": "Shimano Hydraulic Mineral Oil / Low-Viscosity Mineral Oil" },
         { "name": "SRAM Maxima Mineral Oil / DOT 5.1" },
+        { "name": "Magura Royal Blood Mineral Oil" },
+        { "name": "TRP / Tektro Hydraulic Mineral Oil" },
         { "name": "Short-pull / Long-pull mechanical brake cable actuation" }
       ]
     },
@@ -307,6 +313,7 @@
       "canonicalSpecs": [
         "shimano_mtb_12_mech",
         "shimano_road_12_mech",
+        "shimano_linkglide_11_mech",
         "shimano_di2_12",
         "sram_t_type_mech",
         "sram_axs",
@@ -315,6 +322,7 @@
       "exampleSpecs": [
         "shimano_mtb_12_mech",
         "shimano_road_12_mech",
+        "shimano_linkglide_11_mech",
         "shimano_di2_12",
         "sram_t_type_mech",
         "sram_axs",
@@ -322,6 +330,7 @@
       ],
       "standards": [
         { "name": "Shimano 12-speed MTB / Road-GRX mechanical actuation" },
+        { "name": "Shimano LINKGLIDE 11-speed mechanical actuation (CUES U6000/U8000, Deore XT M8130)" },
         { "name": "Shimano 12-speed wireless/EW-SD300 Di2 (105 R7170, Ultegra R8170, Dura-Ace R9270, GRX RX825)" },
         { "name": "SRAM T-Type mechanical / AXS wireless protocol" },
         { "name": "microSHIFT ADVENT X 10-speed actuation" }
@@ -330,12 +339,13 @@
     {
       "role": "chain_profile",
       "matingPair": "Chain <-> Cassette / Chainring / Rear derailleur",
-      "description": "Chain width, roller geometry, and tooth profile standard across drivetrain wear parts. sram_flattop_road covers both 12-speed Road and 13-speed XPLR Road Flattop chains.",
+      "description": "Chain width, roller geometry, and tooth profile standard across drivetrain wear parts. sram_flattop_road covers both 12-speed Road and 13-speed XPLR Road Flattop chains; standard_11 covers ISO 9633 11-speed chains shared by Shimano HG 11-speed and LINKGLIDE (9/10/11-speed).",
       "canonicalSpecs": [
         "shimano_hg_plus_12",
         "sram_eagle_12",
         "sram_t_type_12",
         "sram_flattop_road",
+        "standard_11",
         "standard_10"
       ],
       "exampleSpecs": [
@@ -343,12 +353,13 @@
         "sram_eagle_12",
         "sram_t_type_12",
         "sram_flattop_road",
+        "standard_11",
         "standard_10"
       ],
       "standards": [
         { "name": "Shimano 12-speed Hyperglide+" },
         { "name": "SRAM Eagle 12-speed / Eagle Transmission T-Type / Road Flattop (12/13-speed)" },
-        { "name": "ISO 9633 10-speed bicycle chain" }
+        { "name": "ISO 9633 10/11-speed bicycle chain (including Shimano HG 11-speed and LINKGLIDE)" }
       ]
     },
     {

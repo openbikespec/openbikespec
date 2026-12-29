@@ -75,13 +75,17 @@ describe('OpenBikeSpec registries, validator, and catalog hygiene', () => {
     expect(INTERFACE_ROLES.has('brake_actuation')).toBe(true);
     expect(isCanonicalInterfaceSpec('brake_actuation', 'hydraulic_mineral_shimano')).toBe(true);
     expect(isCanonicalInterfaceSpec('brake_actuation', 'hydraulic_mineral_shimano_lv')).toBe(true);
+    expect(isCanonicalInterfaceSpec('brake_actuation', 'hydraulic_mineral_magura')).toBe(true);
+    expect(isCanonicalInterfaceSpec('brake_actuation', 'hydraulic_mineral_trp')).toBe(true);
     expect(isCanonicalInterfaceSpec('brake_actuation', 'hydraulic_dot')).toBe(true);
     expect(INTERFACE_ROLES.has('shift_actuation')).toBe(true);
     expect(isCanonicalInterfaceSpec('shift_actuation', 'shimano_mtb_12_mech')).toBe(true);
+    expect(isCanonicalInterfaceSpec('shift_actuation', 'shimano_linkglide_11_mech')).toBe(true);
     expect(isCanonicalInterfaceSpec('shift_actuation', 'sram_t_type_mech')).toBe(true);
     expect(INTERFACE_ROLES.has('chain_profile')).toBe(true);
     expect(isCanonicalInterfaceSpec('chain_profile', 'sram_t_type_12')).toBe(true);
     expect(isCanonicalInterfaceSpec('chain_profile', 'shimano_hg_plus_12')).toBe(true);
+    expect(isCanonicalInterfaceSpec('chain_profile', 'standard_11')).toBe(true);
 
     expect(BAR_STYLES.has('flat-bar')).toBe(true);
     expect(BAR_STYLES.has('drop-bar')).toBe(true);
