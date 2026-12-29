@@ -12724,4 +12724,184 @@ describe('catalog consumer robustness', () => {
     expect(narrowChainlineBlindSpot.status).toBe('compatible');
     expect(narrowChainlineBlindSpot.warnings).toEqual([]);
   });
+
+  it('evaluates 2027 Cervélo Soloist (SN161) road frames with T47A-79, UDH, and electronic 2x12 builds', () => {
+    const soloist48 = getFrame('openbikespec.org/frame/cervelo/soloist/2027/48');
+    const soloist51 = getFrame('openbikespec.org/frame/cervelo/soloist/2027/51');
+    const soloist54 = getFrame('openbikespec.org/frame/cervelo/soloist/2027/54');
+    const soloist56 = getFrame('openbikespec.org/frame/cervelo/soloist/2027/56');
+    const soloist58 = getFrame('openbikespec.org/frame/cervelo/soloist/2027/58');
+    const soloist61 = getFrame('openbikespec.org/frame/cervelo/soloist/2027/61');
+
+    for (const frame of [soloist48, soloist51, soloist54, soloist56, soloist58, soloist61]) {
+      expect(frame.modelYear).toBe(2027);
+      expect(frame.weightGrams).toBeNull();
+      expect(frame.maxSystemWeightKg).toBe(100);
+      expect(frame.stockForkId).toBeUndefined();
+      expect(frame.geometry?.fork?.axleToCrownMm).toBe(373);
+      expect(frame.geometry?.chainstayLengthMm).toBe(410);
+      expect(frame.clearances).toEqual([{ bsdMm: 622, position: 'rear', maxTireWidthMm: 36 }]);
+      expect(frame.drivetrain).toEqual({
+        frontDerailleurCompatible: true,
+        maxChainring1xTeeth: 68,
+        maxChainring2xTeeth: 56,
+      });
+      expect(frame.mounts?.length).toBe(2);
+    }
+
+    // Authoritative SN161 PDF decimals and size-split fork offsets
+    expect(soloist48.geometry?.reachMm).toBe(368.7);
+    expect(soloist48.geometry?.stackMm).toBe(496.1);
+    expect(soloist48.geometry?.seatTubeAngleDeg).toBe(74.5);
+    expect(soloist48.geometry?.fork?.offsetMm).toBe(57.5);
+    expect(soloist51.geometry?.fork?.offsetMm).toBe(51.5);
+    expect(soloist54.geometry?.reachMm).toBe(383.3);
+    expect(soloist54.geometry?.stackMm).toBe(544.6);
+    expect(soloist54.geometry?.seatTubeAngleDeg).toBe(73.5);
+    expect(soloist54.geometry?.fork?.offsetMm).toBe(45.5);
+    expect(soloist61.geometry?.reachMm).toBe(408.3);
+    expect(soloist61.geometry?.stackMm).toBe(610.7);
+    expect(soloist61.geometry?.fork?.offsetMm).toBe(45.5);
+
+    const t47aHtiiBb = getPart('openbikespec.org/part/wheels-manufacturing/bb-t47a-24mm');
+    const t47aDubBb = getPart('openbikespec.org/part/sram/bb-dub-t47-a1-t47a-79');
+
+    // Valid: 2x12 Shimano Ultegra Di2 R8170 + T47A-79 HTII BB + ERC 1400 HG-11 + 160mm rotor + Corsa N.EXT 28c
+    const ultegraBuild = evaluateBuildCompatibility(
+      [
+        t47aHtiiBb,
+        ...getBundleParts('openbikespec.org/bundle/shimano/ultegra-di2-r8170-2x12-11-34t', {
+          includeOptional: false,
+        }),
+        getPart('openbikespec.org/part/dt-swiss/erc-1400-dicut-45-700c-centerlock-hg-11'),
+        getPart('openbikespec.org/part/shimano/rt-cl800-160mm'),
+        getPart('openbikespec.org/part/vittoria/corsa-n-ext-tlr-700x28c'),
+      ],
+      { frame: soloist54 },
+    );
+    expect(ultegraBuild.status).toBe('compatible');
+    expect(ultegraBuild.mismatches).toEqual([]);
+    expect(ultegraBuild.unknownParts).toBe(0);
+    expect(ultegraBuild.warnings.length).toBeGreaterThan(0);
+    expect(ultegraBuild.warnings.every((w) => w.code === 'UNCHECKED_FRONT_WITHOUT_FORK')).toBe(
+      true,
+    );
+
+    // Valid: 2x12 SRAM Force AXS E1 & Rival AXS E1 + T47A-79 DUB BB + ERC 1400 XDR + Corsa N.EXT 30c
+    for (const [frame, bundleId] of [
+      [soloist56, 'openbikespec.org/bundle/sram/force-axs-2x12-10-33t'],
+      [soloist51, 'openbikespec.org/bundle/sram/rival-axs-2x12-10-36t'],
+    ] as const) {
+      const axsBuild = evaluateBuildCompatibility(
+        [
+          t47aDubBb,
+          ...getBundleParts(bundleId, { includeOptional: false }),
+          getPart('openbikespec.org/part/dt-swiss/erc-1400-dicut-45-700c-centerlock-xdr'),
+          getPart('openbikespec.org/part/sram/rt-cln-a2-160mm-centerlock'),
+          getPart('openbikespec.org/part/vittoria/corsa-n-ext-tlr-700x30c'),
+        ],
+        { frame },
+      );
+      expect(axsBuild.status).toBe('compatible');
+      expect(axsBuild.mismatches).toEqual([]);
+      expect(axsBuild.unknownParts).toBe(0);
+      expect(axsBuild.warnings.every((w) => w.code === 'UNCHECKED_FRONT_WITHOUT_FORK')).toBe(true);
+    }
+
+    // Valid: SRAM UDH rear dropout accepts Full Mount Force XPLR AXS 1x13 rear derailleur
+    const udhXplrBuild = evaluateBuildCompatibility(
+      [
+        t47aDubBb,
+        ...getBundleParts('openbikespec.org/bundle/sram/force-xplr-axs-1x13-10-46t', {
+          includeOptional: false,
+        }),
+        getPart('openbikespec.org/part/dt-swiss/erc-1400-dicut-45-700c-centerlock-xdr'),
+        getPart('openbikespec.org/part/sram/rt-cln-a2-160mm-centerlock'),
+        getPart('openbikespec.org/part/vittoria/corsa-n-ext-tlr-700x30c'),
+      ],
+      { frame: soloist54 },
+    );
+    expect(udhXplrBuild.status).toBe('compatible');
+    expect(udhXplrBuild.mismatches).toEqual([]);
+    expect(udhXplrBuild.unknownParts).toBe(0);
+
+    // Invalid: T47A-79 shell rejects BSA-68, PF41-86.5, T47-85.5, and BBright-79 bottom brackets
+    for (const badBbId of [
+      'openbikespec.org/part/shimano/sm-bbr60-bsa',
+      'openbikespec.org/part/shimano/sm-bb72-41b',
+      'openbikespec.org/part/sram/bb-dub-t47-a1-85-5',
+      'openbikespec.org/part/sram/bb-dub-pf30-a1-bbright',
+    ]) {
+      const bbMismatch = evaluateBuildCompatibility([getPart(badBbId)], { frame: soloist54 });
+      expect(bbMismatch.status).toBe('mismatch');
+      expect(bbMismatch.mismatches.some((m) => m.comparison.role === 'bottom_bracket')).toBe(true);
+    }
+
+    // Invalid: 140-160mm rear flat mount rejects 180mm rotor and post-mount caliper
+    const rotorMismatch = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/shimano/rt-cl800-180mm')],
+      { frame: soloist54 },
+    );
+    expect(rotorMismatch.status).toBe('mismatch');
+    expect(
+      rotorMismatch.mismatches.some((m) => m.comparison.key === 'brake_mount::rotor_limit'),
+    ).toBe(true);
+
+    const postMountMismatch = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/sram/db-mvn-slv-a1')],
+      { frame: soloist54 },
+    );
+    expect(postMountMismatch.status).toBe('mismatch');
+    expect(postMountMismatch.mismatches.some((m) => m.comparison.role === 'brake_mount')).toBe(
+      true,
+    );
+
+    // Invalid: 36mm rear tire clearance rejects 40mm gravel tire; 12x142 rejects 12x148 Boost wheelset
+    const gravelTireMismatch = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/vittoria/terreno-t50-gravel-endurance-700x40c')],
+      { frame: soloist54 },
+    );
+    expect(gravelTireMismatch.status).toBe('mismatch');
+    expect(
+      gravelTireMismatch.mismatches.some((m) => m.comparison.key === 'tire_clearance'),
+    ).toBe(true);
+
+    const boostWheelMismatch = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/dt-swiss/ex-1700-classic-30-29-boost-centerlock-xd')],
+      { frame: soloist54 },
+    );
+    expect(boostWheelMismatch.status).toBe('mismatch');
+    expect(boostWheelMismatch.mismatches.some((m) => m.comparison.key === 'axle::rear')).toBe(true);
+
+    // Omitted proprietary interfaces: round 27.2mm post and standard SHIS headset return unknown
+    // rather than falsely matching SP27 D-shaped seatpost or non-SHIS HS-082 upper headset.
+    const roundPostUnknown = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/zipp/sp-sc-b2-27-2-350mm-0mm')],
+      { frame: soloist54 },
+    );
+    expect(roundPostUnknown.status).toBe('unknown');
+    expect(roundPostUnknown.unknownParts).toBe(1);
+
+    const shisHeadsetUnknown = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/chris-king/dropset-3')],
+      { frame: soloist54 },
+    );
+    expect(shisHeadsetUnknown.status).toBe('unknown');
+    expect(shisHeadsetUnknown.unknownParts).toBe(1);
+
+    // Queued Layer 3 blind spot (Pass B Keep in review-inbox.md):
+    // 2027 Soloist (SN161) supports electronic/wireless shifting only, but mechanical 105 R7100
+    // currently passes without mismatch pending Frame.drivetrain.mechanicalShiftingCompatible.
+    const mechShiftBlindSpot = evaluateBuildCompatibility(
+      [
+        t47aHtiiBb,
+        ...getBundleParts('openbikespec.org/bundle/shimano/105-r7100-2x12-11-34t', {
+          includeOptional: false,
+        }),
+      ],
+      { frame: soloist54 },
+    );
+    expect(mechShiftBlindSpot.status).toBe('compatible');
+    expect(mechShiftBlindSpot.mismatches).toEqual([]);
+  });
 });
