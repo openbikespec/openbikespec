@@ -1,0 +1,25 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/chromag/scarab",
+    "name": "Chromag Scarab Pedals",
+    "type": "pedal",
+    "tags": [
+      "mtb",
+      "flat"
+    ],
+    "brand": "Chromag",
+    "model": "Scarab",
+    "specs": "Flat extruded and CNC-machined 6061-T6 aluminum pedals, 110x108mm platform, 13.0mm center concave thickness, 60mm stance width, 10 replaceable pins per side (20 per pedal), hardened chromoly steel 9/16 in - 20 TPI G3 axle",
+    "weightGrams": 430,
+    "weightSource": "claimed",
+    "interfaces": [],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://us.chromagbikes.com/products/pedals-scarab",
+    "asOf": "2026-12-29",
+    "notes": "Claimed weight 430 g per pair. Product specifications list 110x108mm platform (Chromag Pedal Guide lists 110x107mm) and 10 pins per side / 20 per pedal per Specs and Pedal Guide (Key Features text lists 18 pins per pedal). Center concave thickness 13.0 mm; stance width 60 mm. Fits cranks with standard 9/16 in - 20 TPI pedal threads. Country of manufacture is unpublished. Top-level sku omitted because SKUs vary by colorway (Black: 180-001-001)."
+  }
+}

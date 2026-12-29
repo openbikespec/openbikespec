@@ -1,0 +1,25 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/chromag/dagga",
+    "name": "Chromag Dagga Pedals",
+    "type": "pedal",
+    "tags": [
+      "mtb",
+      "flat"
+    ],
+    "brand": "Chromag",
+    "model": "Dagga",
+    "specs": "Flat forged and CNC-machined 6061-T6 aluminum pedals, 115x116mm platform, 12 replaceable pins per side (24 per pedal), hardened chromoly steel 9/16 in - 20 TPI G3 axle",
+    "weightGrams": 480,
+    "weightSource": "claimed",
+    "interfaces": [],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://us.chromagbikes.com/products/pedals-dagga",
+    "asOf": "2026-12-29",
+    "notes": "Claimed weight 480 g per pair. Platform thickness and country of manufacture are unpublished on us.chromagbikes.com/products/pedals-dagga. Fits cranks with standard 9/16 in - 20 TPI pedal threads. Top-level sku omitted because SKUs vary by colorway (Black: 180-002-001)."
+  }
+}
