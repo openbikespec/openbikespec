@@ -12366,4 +12366,131 @@ describe('catalog consumer robustness', () => {
     expect(overForkBlindSpot.status).toBe('compatible');
     expect(overForkBlindSpot.warnings).toEqual([]);
   });
+
+  it('validates Vittoria Mazza Enduro, Martello Enduro/Trail, and Syerra Trail 29x2.4 MTB tires across rim-width, hookless, wheel-size, and frame clearance checks', () => {
+    const mazzaEnduro = getPart('openbikespec.org/part/vittoria/mazza-enduro-29x2-4');
+    const martelloEnduro = getPart('openbikespec.org/part/vittoria/martello-enduro-29x2-4');
+    const martelloTrail = getPart('openbikespec.org/part/vittoria/martello-trail-29x2-4');
+    const syerraTrail = getPart('openbikespec.org/part/vittoria/syerra-trail-29x2-4');
+
+    for (const [tire, expectedSku, expectedWeight, expectsTpi] of [
+      [mazzaEnduro, '11A00280', 1375, true],
+      [martelloEnduro, '11A00421', 1265, true],
+      [martelloTrail, '11A00785', 1100, false],
+      [syerraTrail, '11A00775', 860, false],
+    ] as const) {
+      expect(tire.sku).toBe(expectedSku);
+      expect(tire.weightGrams).toBe(expectedWeight);
+      expect(tire.weightSource).toBe('claimed');
+      expect(tire.provenance?.originCountries).toEqual([]);
+      expect(tire.tire).toEqual({
+        bsdMm: 622,
+        widthMm: 60,
+        tubelessReady: true,
+        hooklessCompatible: true,
+        recommendedRimWidthMm: { min: 21, max: 35 },
+      });
+      if (expectsTpi) {
+        expect(tire.specs).toContain('120 TPI');
+      } else {
+        expect(tire.specs).not.toMatch(/TPI/i);
+      }
+    }
+
+    const sentinelMd29 = getFrame('openbikespec.org/frame/transition/sentinel/v3/md-29');
+    const hightowerL = getFrame('openbikespec.org/frame/santa-cruz/hightower-cc/v4/l-low');
+    const spurMd = getFrame('openbikespec.org/frame/transition/spur/v2/md-low');
+    const japhyMd = getFrame('openbikespec.org/frame/esker/japhy/2026/md');
+    const stigmataM = getFrame('openbikespec.org/frame/santa-cruz/stigmata-cc/v4/m');
+    const stigmataFork = stigmataM.stockForkId ? getPart(stigmataM.stockForkId) : undefined;
+
+    const turbine30 = getPart('openbikespec.org/part/race-face/turbine-30-29-boost-6-bolt-xd');
+    const triadAl = getPart(
+      'openbikespec.org/part/industry-nine/triad-al-classic-29-boost-6-bolt-xd',
+    );
+    const hawk30Hookless = getPart('openbikespec.org/part/berd/hawk30-talon-29-boost-xd');
+    const crestMk4 = getPart(
+      'openbikespec.org/part/stans/crest-mk4-m-pulse-29-boost-6-bolt-micro-spline',
+    );
+    const xmc1500Hookless = getPart(
+      'openbikespec.org/part/dt-swiss/xmc-1500-spline-30-29-boost-centerlock-micro-spline',
+    );
+    const ex1700_275 = getPart(
+      'openbikespec.org/part/dt-swiss/ex-1700-classic-30-27-5-boost-centerlock-xd',
+    );
+    const zipp303S = getPart('openbikespec.org/part/zipp/303-s-700c-centerlock-xdr');
+    const gr1600_700 = getPart(
+      'openbikespec.org/part/dt-swiss/gr-1600-spline-25-700c-centerlock-hg-11',
+    );
+
+    const lyrik160 = getPart('openbikespec.org/part/rockshox/fs-lyrk-ult-d2-29-160mm-44mm');
+    const sid120 = getPart('openbikespec.org/part/rockshox/fs-sid-ult3-d1-29-120mm-44mm');
+
+    // Valid Enduro/Trail builds on 30mm hooked & hookless Boost 29er wheels (Sentinel V3 & Hightower v4)
+    for (const frame of [sentinelMd29, hightowerL]) {
+      for (const wheelset of [turbine30, triadAl, hawk30Hookless]) {
+        for (const tire of [mazzaEnduro, martelloEnduro, martelloTrail]) {
+          const enduroBuild = evaluateBuildCompatibility([lyrik160, wheelset, tire], { frame });
+          expect(enduroBuild.status).toBe('compatible');
+          expect(enduroBuild.mismatches).toEqual([]);
+          expect(enduroBuild.warnings).toEqual([]);
+          expect(enduroBuild.unknownParts).toBe(0);
+        }
+      }
+    }
+
+    // Valid Downcountry / XC-Trail builds with Syerra Trail 29x2.4 (60-622) on 25mm & 30mm hookless rims
+    for (const frame of [spurMd, japhyMd]) {
+      for (const wheelset of [crestMk4, xmc1500Hookless]) {
+        const dcBuild = evaluateBuildCompatibility([sid120, wheelset, syerraTrail], { frame });
+        expect(dcBuild.status).toBe('compatible');
+        expect(dcBuild.mismatches).toEqual([]);
+        expect(dcBuild.warnings).toEqual([]);
+        expect(dcBuild.unknownParts).toBe(0);
+      }
+    }
+
+    // Narrow (<21mm) and extra-wide (>35mm) 622 rims trigger TIRE_RIM_WIDTH_RECOMMENDATION warnings
+    const narrow19Rim: CompatibilityPart = {
+      name: 'Synthetic 19mm 622 Rim',
+      type: 'rim',
+      interfaces: [{ role: 'wheel_bsd', spec: '622', params: { internalWidthMm: 19 } }],
+    };
+    const wide38Rim: CompatibilityPart = {
+      name: 'Synthetic 38mm 622 Rim',
+      type: 'rim',
+      interfaces: [{ role: 'wheel_bsd', spec: '622', params: { internalWidthMm: 38 } }],
+    };
+    for (const tire of [mazzaEnduro, martelloEnduro, martelloTrail, syerraTrail]) {
+      for (const rim of [narrow19Rim, wide38Rim]) {
+        const outOfRange = evaluateBundleCompatibility([rim, tire], undefined);
+        expect(outOfRange.status).toBe('compatible');
+        expect(outOfRange.mismatches).toEqual([]);
+        expect(outOfRange.warnings.map((w) => w.code)).toEqual(['TIRE_RIM_WIDTH_RECOMMENDATION']);
+      }
+    }
+
+    // 29er (622) Vittoria MTB tires rejected on 27.5" (584) Boost wheelset
+    for (const tire of [mazzaEnduro, martelloEnduro, martelloTrail, syerraTrail]) {
+      const bsdMismatch = evaluateBundleCompatibility([ex1700_275, tire], undefined);
+      expect(bsdMismatch.status).toBe('mismatch');
+      expect(bsdMismatch.mismatches.some((m) => m.comparison.key === 'wheel_bsd')).toBe(true);
+    }
+
+    // 60mm MTB tire rejected by rim maxTireWidthMm (Zipp 303 S 50mm max) and gravel frame clearance (Stigmata 50mm max)
+    const rimMaxWidthMismatch = evaluateBundleCompatibility([zipp303S, syerraTrail], undefined);
+    expect(rimMaxWidthMismatch.status).toBe('mismatch');
+    expect(
+      rimMaxWidthMismatch.mismatches.some((m) => m.comparison.key === 'wheel_bsd::tire_width'),
+    ).toBe(true);
+
+    const frameClearanceMismatch = evaluateBuildCompatibility([gr1600_700, syerraTrail], {
+      frame: stigmataM,
+      stockFork: stigmataFork,
+    });
+    expect(frameClearanceMismatch.status).toBe('mismatch');
+    expect(
+      frameClearanceMismatch.mismatches.some((m) => m.comparison.key === 'tire_clearance'),
+    ).toBe(true);
+  });
 });
