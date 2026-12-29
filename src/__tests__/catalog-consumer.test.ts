@@ -10605,4 +10605,275 @@ describe('catalog consumer robustness', () => {
     expect(standalonePassing.checkedParts).toBe(0);
     expect(standalonePassing.mismatches).toEqual([]);
   });
+
+  it('validates Industry Nine Hydra2 Classic Boost 32H hubs and Triad Aluminum Classic 29er wheelsets', () => {
+    const hydra2Front = getPart(
+      'openbikespec.org/part/industry-nine/hydra2-classic-front-15x110-6-bolt-32h',
+    );
+    const hydra2RearXd = getPart(
+      'openbikespec.org/part/industry-nine/hydra2-classic-rear-12x148-6-bolt-32h-xd',
+    );
+    const hydra2RearMs = getPart(
+      'openbikespec.org/part/industry-nine/hydra2-classic-rear-12x148-6-bolt-32h-micro-spline',
+    );
+    const triadAlXd = getPart(
+      'openbikespec.org/part/industry-nine/triad-al-classic-29-boost-6-bolt-xd',
+    );
+    const triadAlMs = getPart(
+      'openbikespec.org/part/industry-nine/triad-al-classic-29-boost-6-bolt-micro-spline',
+    );
+
+    expect(hydra2Front.type).toBe('hub');
+    expect(hydra2Front.model).toBe('Hydra2 Classic Front Hub');
+    expect(hydra2Front.sku).toBeUndefined();
+    expect(hydra2Front.weightGrams).toBeNull();
+    expect(hydra2Front.weightSource).toBeUndefined();
+    expect(hydra2Front.provenance?.originCountries).toEqual(['US']);
+
+    for (const rearHub of [hydra2RearXd, hydra2RearMs]) {
+      expect(rearHub.type).toBe('hub');
+      expect(rearHub.model).toBe('Hydra2 Classic Rear Hub');
+      expect(rearHub.sku).toBeUndefined();
+      expect(rearHub.weightGrams).toBeNull();
+      expect(rearHub.weightSource).toBeUndefined();
+      expect(rearHub.provenance?.originCountries).toEqual(['US']);
+    }
+
+    for (const wheelset of [triadAlXd, triadAlMs]) {
+      expect(wheelset.type).toBe('wheelset');
+      expect(wheelset.model).toBe('Triad Aluminum Classic');
+      expect(wheelset.sku).toBeUndefined();
+      expect(wheelset.weightGrams).toBe(2000);
+      expect(wheelset.weightSource).toBe('claimed');
+      expect(wheelset.maxSystemWeightKg).toBeUndefined();
+      expect(wheelset.provenance?.originCountries).toEqual([]);
+      const bsdEntries = (wheelset.interfaces ?? []).filter((entry) => entry.role === 'wheel_bsd');
+      expect(bsdEntries).toHaveLength(2);
+      for (const bsd of bsdEntries) {
+        expect(bsd.spec).toBe('622');
+        expect(bsd.params).toEqual({
+          internalWidthMm: 30,
+          minTireWidthMm: 55,
+          maxTireWidthMm: 66,
+          maxTirePressureBar: 2.41,
+        });
+      }
+    }
+
+    const yetiLg = getFrame('openbikespec.org/frame/yeti/sb140-29/2026/lg');
+    const yetiShock = yetiLg.stockShockId ? getPart(yetiLg.stockShockId) : undefined;
+    const spurLgLow = getFrame('openbikespec.org/frame/transition/spur/v2/lg-low');
+    const spurShock = spurLgLow.stockShockId ? getPart(spurLgLow.stockShockId) : undefined;
+    const switchbladeMdLow = getFrame('openbikespec.org/frame/pivot/switchblade/gen3/md-low');
+    const switchbladeShock = switchbladeMdLow.stockShockId
+      ? getPart(switchbladeMdLow.stockShockId)
+      : undefined;
+    const offeringMLow = getFrame('openbikespec.org/frame/evil/offering/ls/m-low');
+    const domane56 = getFrame('openbikespec.org/frame/trek/domane-sl/gen4/56');
+    const domaneFork = domane56.stockForkId ? getPart(domane56.stockForkId) : undefined;
+
+    const lyrik160 = getPart('openbikespec.org/part/rockshox/fs-lyrk-ult-d2-29-160mm-44mm');
+    const pike130 = getPart('openbikespec.org/part/rockshox/fs-pike-ult-c2-29-130mm-44mm');
+    const flowMk4Rim32h = getPart('openbikespec.org/part/stans/flow-mk4-29-32h');
+    const hopeRotor200 = getPart('openbikespec.org/part/hope/floating-rotor-200mm-6-bolt');
+    const hopeRotor180 = getPart('openbikespec.org/part/hope/floating-rotor-180mm-6-bolt');
+    const clRotor180 = getPart('openbikespec.org/part/shimano/rt-cl800-180mm');
+    const xdCassette = getPart('openbikespec.org/part/sram/cs-xs-1295-a1-10-52t');
+    const msCassette = getPart('openbikespec.org/part/shimano/cs-m9101-12-10-51t');
+    const kryptotalF = getPart('openbikespec.org/part/continental/kryptotal-fr-enduro-soft-29x2-40');
+    const kryptotalR = getPart('openbikespec.org/part/continental/kryptotal-re-enduro-soft-29x2-40');
+    const thunderBurt = getPart('openbikespec.org/part/schwalbe/thunder-burt-super-ground-29x2-25');
+
+    // Valid custom 32H wheelbuild: Hydra2 Classic Front + Rear XD + Stan's Flow MK4 32H rim on Yeti SB140
+    const hydra2XdWheelbuild = evaluateBuildCompatibility(
+      [
+        lyrik160,
+        getPart('openbikespec.org/part/cane-creek/40-is41-is52-40'),
+        ...getBundleParts('openbikespec.org/bundle/sram/x0-eagle-transmission-1x12-10-52t'),
+        hydra2Front,
+        hydra2RearXd,
+        flowMk4Rim32h,
+        hopeRotor200,
+        kryptotalF,
+        kryptotalR,
+      ],
+      { frame: yetiLg, stockShock: yetiShock },
+    );
+    expect(hydra2XdWheelbuild.status).toBe('compatible');
+    expect(hydra2XdWheelbuild.mismatches).toEqual([]);
+    expect(hydra2XdWheelbuild.warnings).toEqual([]);
+    expect(hydra2XdWheelbuild.unknownParts).toBe(0);
+
+    // Valid custom 32H wheelbuild: Hydra2 Classic Front + Rear Micro Spline + Stan's Flow MK4 32H rim on Transition Spur V2
+    const hydra2MsWheelbuild = evaluateBuildCompatibility(
+      [
+        pike130,
+        getPart('openbikespec.org/part/cane-creek/40-is42-is52-40'),
+        ...getBundleParts('openbikespec.org/bundle/shimano/xtr-m9100-1x12-10-51t'),
+        hydra2Front,
+        hydra2RearMs,
+        flowMk4Rim32h,
+        hopeRotor180,
+        thunderBurt,
+      ],
+      { frame: spurLgLow, stockShock: spurShock },
+    );
+    expect(hydra2MsWheelbuild.status).toBe('compatible');
+    expect(hydra2MsWheelbuild.mismatches).toEqual([]);
+    expect(hydra2MsWheelbuild.warnings).toEqual([]);
+    expect(hydra2MsWheelbuild.unknownParts).toBe(0);
+
+    // Valid complete wheelset builds: Triad Aluminum Classic 29" Boost XD & Micro Spline
+    const triadXdBuild = evaluateBuildCompatibility(
+      [
+        lyrik160,
+        getPart('openbikespec.org/part/cane-creek/40-is41-is52-40'),
+        ...getBundleParts('openbikespec.org/bundle/sram/x0-eagle-transmission-1x12-10-52t'),
+        triadAlXd,
+        hopeRotor200,
+        kryptotalF,
+        kryptotalR,
+      ],
+      { frame: yetiLg, stockShock: yetiShock },
+    );
+    expect(triadXdBuild.status).toBe('compatible');
+    expect(triadXdBuild.mismatches).toEqual([]);
+    expect(triadXdBuild.warnings).toEqual([]);
+    expect(triadXdBuild.unknownParts).toBe(0);
+
+    const triadMsBuild = evaluateBuildCompatibility(
+      [
+        pike130,
+        getPart('openbikespec.org/part/cane-creek/40-is42-is52-40'),
+        ...getBundleParts('openbikespec.org/bundle/shimano/xtr-m9100-1x12-10-51t'),
+        triadAlMs,
+        hopeRotor180,
+        thunderBurt,
+      ],
+      { frame: spurLgLow, stockShock: spurShock },
+    );
+    expect(triadMsBuild.status).toBe('compatible');
+    expect(triadMsBuild.mismatches).toEqual([]);
+    expect(triadMsBuild.warnings).toEqual([]);
+    expect(triadMsBuild.unknownParts).toBe(0);
+
+    // Valid tire width boundaries on Triad Aluminum Classic: 55-622 (2.2") lower bound and 66-622 (2.6") upper bound
+    for (const tireId of [
+      'openbikespec.org/part/teravail/cannonball-gen-2-700x55c-durable',
+      'openbikespec.org/part/maxxis/rekon-29x2-60-dual-exo-tr',
+    ]) {
+      const tireFit = evaluateBundleCompatibility([triadAlXd, getPart(tireId)], undefined);
+      expect(tireFit.status).toBe('compatible');
+      expect(tireFit.mismatches).toEqual([]);
+      expect(tireFit.warnings).toEqual([]);
+    }
+
+    // Invalid spoke-hole count: 32H Hydra2 Classic front and rear hubs reject 28H rim
+    const synthetic28hRim: CompatibilityPart = {
+      ...flowMk4Rim32h,
+      name: 'Synthetic 29" 28H MTB Rim',
+      interfaces: [
+        { role: 'wheel_bsd', spec: '622', params: { internalWidthMm: 30 } },
+        { role: 'spoke_holes', spec: '28' },
+      ],
+    };
+    for (const hub of [hydra2Front, hydra2RearXd, hydra2RearMs]) {
+      const holeMismatch = evaluateBundleCompatibility([hub, synthetic28hRim], undefined);
+      expect(holeMismatch.status).toBe('mismatch');
+      expect(holeMismatch.mismatches.some((m) => m.comparison.role === 'spoke_holes')).toBe(true);
+    }
+
+    // Invalid rotor mount: 6-bolt Hydra2 hubs and Triad AL wheelsets reject Center Lock rotor
+    for (const part of [hydra2Front, hydra2RearXd, hydra2RearMs, triadAlXd, triadAlMs]) {
+      const rotorMismatch = evaluateBundleCompatibility([part, clRotor180], undefined);
+      expect(rotorMismatch.status).toBe('mismatch');
+      expect(rotorMismatch.mismatches.some((m) => m.comparison.role === 'rotor_mount')).toBe(true);
+    }
+
+    // Invalid freehub pairings: XD rejects Micro Spline cassette and Micro Spline rejects XD cassette
+    for (const xdPart of [hydra2RearXd, triadAlXd]) {
+      const res = evaluateBundleCompatibility([xdPart, msCassette], undefined);
+      expect(res.status).toBe('mismatch');
+      expect(res.mismatches.some((m) => m.comparison.role === 'freehub')).toBe(true);
+    }
+    for (const msPart of [hydra2RearMs, triadAlMs]) {
+      const res = evaluateBundleCompatibility([msPart, xdCassette], undefined);
+      expect(res.status).toBe('mismatch');
+      expect(res.mismatches.some((m) => m.comparison.role === 'freehub')).toBe(true);
+    }
+
+    // Invalid axle spacing: 12x148 Boost hubs and wheelsets rejected on 12x157 Super Boost frames
+    for (const [frame, shock] of [
+      [switchbladeMdLow, switchbladeShock],
+      [offeringMLow, undefined],
+    ] as const) {
+      for (const rearPart of [hydra2RearXd, hydra2RearMs, triadAlXd, triadAlMs]) {
+        const res = evaluateBuildCompatibility([rearPart], { frame, stockShock: shock });
+        expect(res.status).toBe('mismatch');
+        expect(res.mismatches.some((m) => m.comparison.key === 'axle::rear')).toBe(true);
+      }
+    }
+
+    // Invalid axle spacing: 15x110 / 12x148 Boost rejected on 12x100 / 12x142 road frame + fork
+    const boostHubsOnRoad = evaluateBuildCompatibility([hydra2Front, hydra2RearXd], {
+      frame: domane56,
+      stockFork: domaneFork,
+    });
+    expect(boostHubsOnRoad.status).toBe('mismatch');
+    expect(boostHubsOnRoad.mismatches.some((m) => m.comparison.key === 'axle::front')).toBe(true);
+    expect(boostHubsOnRoad.mismatches.some((m) => m.comparison.key === 'axle::rear')).toBe(true);
+
+    const triadOnRoad = evaluateBuildCompatibility([triadAlXd], {
+      frame: domane56,
+      stockFork: domaneFork,
+    });
+    expect(triadOnRoad.status).toBe('mismatch');
+    expect(triadOnRoad.mismatches.some((m) => m.comparison.key === 'axle::front')).toBe(true);
+    expect(triadOnRoad.mismatches.some((m) => m.comparison.key === 'axle::rear')).toBe(true);
+
+    // Invalid tire widths on Triad Aluminum Classic: 50-622 (< 55mm min) and 71-622 (> 66mm max) rejected
+    const narrowTire = evaluateBundleCompatibility(
+      [triadAlXd, getPart('openbikespec.org/part/teravail/rutland-gen-2-700x50c-durable')],
+      undefined,
+    );
+    expect(narrowTire.status).toBe('mismatch');
+    expect(narrowTire.mismatches.some((m) => m.comparison.key === 'wheel_bsd::tire_width')).toBe(
+      true,
+    );
+
+    const syntheticPlusTire: CompatibilityPart = {
+      ...kryptotalF,
+      name: 'Synthetic 29x2.8" Plus MTB Tire',
+      tire: {
+        bsdMm: 622,
+        widthMm: 71,
+        tubelessReady: true,
+        hooklessCompatible: true,
+      },
+    };
+    const wideTire = evaluateBundleCompatibility([triadAlMs, syntheticPlusTire], undefined);
+    expect(wideTire.status).toBe('mismatch');
+    expect(wideTire.mismatches.some((m) => m.comparison.key === 'wheel_bsd::tire_width')).toBe(
+      true,
+    );
+
+    // Omitted hookless boolean avoids false mismatches with non-hookless MTB tires, and Layer 3 does
+    // not false-mismatch maxTirePressureBar (2.41 bar / 35 psi) against higher-ceiling MTB tires.
+    const nonHooklessMtbTire: CompatibilityPart = {
+      ...kryptotalF,
+      name: 'Synthetic Non-Hookless 29x2.4" MTB Tire',
+      tire: {
+        bsdMm: 622,
+        widthMm: 60,
+        tubelessReady: false,
+        hooklessCompatible: false,
+      },
+    };
+    const nonHooklessOnTriad = evaluateBundleCompatibility(
+      [triadAlXd, nonHooklessMtbTire],
+      undefined,
+    );
+    expect(nonHooklessOnTriad.status).toBe('compatible');
+    expect(nonHooklessOnTriad.mismatches).toEqual([]);
+  });
 });
