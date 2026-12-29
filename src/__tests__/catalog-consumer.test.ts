@@ -10059,4 +10059,197 @@ describe('catalog consumer robustness', () => {
       true,
     );
   });
+
+  it('validates Kona Sutra LTD (2026) steel bikepacking frames and stock Project Two fork', () => {
+    const sutraFork = getPart('openbikespec.org/part/kona/project-two-cromoly-disc-touring');
+    expect(sutraFork.type).toBe('fork');
+    expect(sutraFork.brand).toBe('Kona');
+    expect(sutraFork.sku).toBeUndefined();
+    expect(sutraFork.weightGrams).toBeNull();
+    expect(sutraFork.provenance?.originCountries).toEqual([]);
+    expect(sutraFork.fork).toEqual({ offsetMm: 55, axleToCrownMm: 430, travelMm: 0 });
+    expect(sutraFork.clearances).toEqual([
+      { bsdMm: 622, position: 'front', maxTireWidthMm: 57.2 },
+    ]);
+
+    const expectedSizes = [
+      { size: '48', sku: 'F36SULWHFA48', reachMm: 380, stackMm: 568, bbDropMm: 74 },
+      { size: '50', sku: 'F36SULWHFA50', reachMm: 385, stackMm: 578, bbDropMm: 74 },
+      { size: '52', sku: 'F36SULWHFA52', reachMm: 390, stackMm: 592, bbDropMm: 74 },
+      { size: '54', sku: 'F36SULWHFA54', reachMm: 395, stackMm: 609, bbDropMm: 72 },
+      { size: '56', sku: 'F36SULWHFA56', reachMm: 400, stackMm: 627, bbDropMm: 72 },
+      { size: '58', sku: 'F36SULWHFA58', reachMm: 405, stackMm: 660, bbDropMm: 72 },
+    ] as const;
+
+    for (const { size, sku, reachMm, stackMm, bbDropMm } of expectedSizes) {
+      const frame = getFrame(`openbikespec.org/frame/kona/sutra-ltd/2026/${size}`);
+      expect(frame.brand).toBe('Kona');
+      expect(frame.model).toBe('Sutra LTD');
+      expect(frame.modelYear).toBe(2026);
+      expect(frame.sku).toBe(sku);
+      expect(frame.weightGrams).toBeNull();
+      expect(frame.maxSystemWeightKg).toBeUndefined();
+      expect(frame.stockForkId).toBe(sutraFork.id);
+      expect(frame.provenance?.originCountries).toEqual([]);
+      expect(frame.drivetrain).toBeUndefined();
+      expect(frame.interfaces?.some((i) => i.role === 'headset')).toBe(false);
+      expect(frame.geometry?.reachMm).toBe(reachMm);
+      expect(frame.geometry?.stackMm).toBe(stackMm);
+      expect(frame.geometry?.bbDropMm).toBe(bbDropMm);
+      expect(frame.geometry?.fork).toEqual({ offsetMm: 55, axleToCrownMm: 430, travelMm: 0 });
+      expect(frame.clearances).toEqual([{ bsdMm: 622, position: 'rear', maxTireWidthMm: 57.2 }]);
+    }
+
+    const sutra54 = getFrame('openbikespec.org/frame/kona/sutra-ltd/2026/54');
+
+    // Valid build 1: Shimano GRX 1x12 + Deore BSA-73 crank, 12x100/12x142 wheels, 180mm rotors,
+    // 29x2.25" (57mm) tires, and 31.6mm internal dropper post
+    const sutraShimanoBuild = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/shimano/bb-mt801'),
+        getPart('openbikespec.org/part/shimano/fc-m6100-1-32t-170mm'),
+        getPart('openbikespec.org/part/shimano/rd-rx822-sgs'),
+        getPart('openbikespec.org/part/shimano/cs-m8100-12-10-51t'),
+        getPart('openbikespec.org/part/shimano/cn-m8100'),
+        getPart('openbikespec.org/part/shimano/st-rx820-r'),
+        getPart('openbikespec.org/part/shimano/bl-rx820-l'),
+        getPart('openbikespec.org/part/shimano/br-rx820-f'),
+        getPart('openbikespec.org/part/shimano/br-rx820-r'),
+        getPart('openbikespec.org/part/shimano/rt-cl800-180mm'),
+        getPart('openbikespec.org/part/dt-swiss/g-1800-spline-20-700c-centerlock-micro-spline'),
+        getPart('openbikespec.org/part/schwalbe/thunder-burt-super-ground-29x2-25'),
+        getPart('openbikespec.org/part/oneup/dropper-post-v3-31-6-150mm'),
+        getPart('openbikespec.org/part/ritchey/wcs-toyon-stem-31-8mm-80mm'),
+        getPart('openbikespec.org/part/ritchey/wcs-beacon-31-8mm-440mm'),
+      ],
+      { frame: sutra54, stockFork: sutraFork },
+    );
+    expect(sutraShimanoBuild.status).toBe('compatible');
+    expect(sutraShimanoBuild.mismatches).toEqual([]);
+    expect(sutraShimanoBuild.warnings).toEqual([]);
+    expect(sutraShimanoBuild.unknownParts).toBe(0);
+
+    // Valid build 2: SRAM Rival XPLR AXS 1x12 with DUB Wide BSA-73 crank, 160mm rotors, and 29x2.25" tire
+    const sutraSramBuild = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/sram/bb-dub-bsa-a1'),
+        getPart('openbikespec.org/part/sram/fc-apx-1w-d1-40t-170mm'),
+        getPart('openbikespec.org/part/sram/rd-riv1-e-d1'),
+        getPart('openbikespec.org/part/sram/ed-riv-d1'),
+        getPart('openbikespec.org/part/sram/cs-xg-1251-d1-10-44t'),
+        getPart('openbikespec.org/part/sram/cn-riv-e1'),
+        getPart('openbikespec.org/part/sram/rt-cln-a2-160mm-centerlock'),
+        getPart('openbikespec.org/part/dt-swiss/g-1800-spline-20-700c-centerlock-xdr'),
+        getPart('openbikespec.org/part/schwalbe/rick-xc-pro-29x2-25'),
+        getPart('openbikespec.org/part/bikeyoke/revive-3-0-31-6-160mm'),
+      ],
+      { frame: sutra54, stockFork: sutraFork },
+    );
+    expect(sutraSramBuild.status).toBe('compatible');
+    expect(sutraSramBuild.mismatches).toEqual([]);
+    expect(sutraSramBuild.warnings).toEqual([]);
+    expect(sutraSramBuild.unknownParts).toBe(0);
+
+    // Invalid: BSA-68 road BB and road-spindle GRX crankset rejected on BSA-73 shell
+    const bsa68Bb = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/shimano/sm-bbr60-bsa')],
+      { frame: sutra54, stockFork: sutraFork },
+    );
+    expect(bsa68Bb.status).toBe('mismatch');
+    expect(bsa68Bb.mismatches.some((m) => m.comparison.role === 'bottom_bracket')).toBe(true);
+
+    const roadSpindleOn73 = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/shimano/bb-mt801'),
+        getPart('openbikespec.org/part/shimano/fc-rx820-1-40t-170mm'),
+      ],
+      { frame: sutra54, stockFork: sutraFork },
+    );
+    expect(roadSpindleOn73.status).toBe('mismatch');
+    expect(
+      roadSpindleOn73.mismatches.some((m) => m.comparison.key === 'crank_spindle::shell_width'),
+    ).toBe(true);
+
+    // Invalid: UDH-only SRAM Transmission rear derailleur rejected on non-UDH standard hanger
+    const transmissionOnSutra = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/sram/rd-gx-e-b1')],
+      { frame: sutra54, stockFork: sutraFork },
+    );
+    expect(transmissionOnSutra.status).toBe('mismatch');
+    expect(
+      transmissionOnSutra.mismatches.some((m) => m.comparison.role === 'derailleur_hanger'),
+    ).toBe(true);
+
+    // Invalid: Boost 15x110 / 12x148 wheelset rejected on 12x100 / 12x142 frameset
+    const boostWheelsOnSutra = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/dt-swiss/ex-1700-classic-30-29-boost-centerlock-xd')],
+      { frame: sutra54, stockFork: sutraFork },
+    );
+    expect(boostWheelsOnSutra.status).toBe('mismatch');
+    expect(boostWheelsOnSutra.mismatches.some((m) => m.comparison.key === 'axle::front')).toBe(
+      true,
+    );
+    expect(boostWheelsOnSutra.mismatches.some((m) => m.comparison.key === 'axle::rear')).toBe(true);
+
+    // Invalid: Post-mount caliper and 203mm rotor rejected on 160/180mm flat-mount frame/fork
+    const postMountOnSutra = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/shimano/br-m8120')],
+      { frame: sutra54, stockFork: sutraFork },
+    );
+    expect(postMountOnSutra.status).toBe('mismatch');
+    expect(postMountOnSutra.mismatches.some((m) => m.comparison.role === 'brake_mount')).toBe(true);
+
+    const oversizedRotorOnSutra = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/shimano/rt-cl800-203mm')],
+      { frame: sutra54, stockFork: sutraFork },
+    );
+    expect(oversizedRotorOnSutra.status).toBe('mismatch');
+    expect(
+      oversizedRotorOnSutra.mismatches.some((m) => m.comparison.key === 'brake_mount::rotor_limit'),
+    ).toBe(true);
+
+    // Invalid: 30.9mm seatpost rejected on 31.6mm seat tube
+    const wrongPostOnSutra = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/oneup/dropper-post-v3-30-9-150mm')],
+      { frame: sutra54, stockFork: sutraFork },
+    );
+    expect(wrongPostOnSutra.status).toBe('mismatch');
+    expect(wrongPostOnSutra.mismatches.some((m) => m.comparison.role === 'seatpost')).toBe(true);
+
+    // Invalid: 29x2.4" (61mm) tire exceeds 29x2.25" (57.2mm) clearance; 650b warns UNDECLARED_WHEEL_SIZE
+    const wideTireOnSutra = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/continental/kryptotal-fr-enduro-soft-29x2-40')],
+      { frame: sutra54, stockFork: sutraFork },
+    );
+    expect(wideTireOnSutra.status).toBe('mismatch');
+    expect(wideTireOnSutra.mismatches.some((m) => m.comparison.key === 'tire_clearance')).toBe(
+      true,
+    );
+
+    const tire650bOnSutra = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/maxxis/minion-dhr-ii-27-5x2-40-wt-exo-tr')],
+      { frame: sutra54, stockFork: sutraFork },
+    );
+    expect(tire650bOnSutra.warnings.map((w) => w.code)).toContain('UNDECLARED_WHEEL_SIZE');
+
+    // Tapered 40mm crown-race headset rejected against straight 30mm stock fork
+    const taperedHeadsetOnSutra = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/cane-creek/40-zs44-ec44-40')],
+      { frame: sutra54, stockFork: sutraFork },
+    );
+    expect(taperedHeadsetOnSutra.status).toBe('mismatch');
+    expect(taperedHeadsetOnSutra.mismatches.some((m) => m.comparison.role === 'crown_race')).toBe(
+      true,
+    );
+
+    // Known Layer 3 blind spot (tracked in review-inbox.md): when a frame omits unpublished SHIS
+    // headset interfaces while its stockFork declares crown_race, a headset sharing that crown_race
+    // currently evaluates compatible without checking head-tube cup fit.
+    const unverifiedHeadsetOnSutra = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/cane-creek/40-zs44-ec44-30')],
+      { frame: sutra54, stockFork: sutraFork },
+    );
+    expect(unverifiedHeadsetOnSutra.status).toBe('compatible');
+    expect(unverifiedHeadsetOnSutra.warnings).toEqual([]);
+  });
 });
