@@ -12493,4 +12493,235 @@ describe('catalog consumer robustness', () => {
       frameClearanceMismatch.mismatches.some((m) => m.comparison.key === 'tire_clearance'),
     ).toBe(true);
   });
+
+  it('validates Revel Rascal V2 Carbon 29er trail frames across IS42/IS52 headsets, BSA-73, UDH, 12x148 Boost, 210x50 shocks, 31.6mm droppers, 180-200mm rotors, and 29x2.6 clearance', () => {
+    const rascalS = getFrame('openbikespec.org/frame/revel/rascal/v2/s');
+    const rascalM = getFrame('openbikespec.org/frame/revel/rascal/v2/m');
+    const rascalL = getFrame('openbikespec.org/frame/revel/rascal/v2/l');
+    const rascalXl = getFrame('openbikespec.org/frame/revel/rascal/v2/xl');
+    const rascalXxl = getFrame('openbikespec.org/frame/revel/rascal/v2/xxl');
+
+    for (const [frame, expectedHt, expectedStack, expectedReach, expectedMounts] of [
+      [rascalS, 95, 604, 431, 2],
+      [rascalM, 101, 610, 451, 2],
+      [rascalL, 110, 618, 471, 2],
+      [rascalXl, 129, 635, 498, 2],
+      [rascalXxl, 145, 650, 528, 3],
+    ] as const) {
+      expect(frame.material).toBe('carbon');
+      expect(frame.weightGrams).toBeNull();
+      expect(frame.weightSource).toBeUndefined();
+      expect(frame.sku).toBeUndefined();
+      expect(frame.stockShockId).toBeUndefined();
+      expect(frame.provenance?.originCountries).toEqual([]);
+      expect(frame.geometry?.rearTravelMm).toBe(130);
+      expect(frame.geometry?.headTubeLengthMm).toBe(expectedHt);
+      expect(frame.geometry?.stackMm).toBe(expectedStack);
+      expect(frame.geometry?.reachMm).toBe(expectedReach);
+      expect(frame.mounts).toHaveLength(expectedMounts);
+    }
+    expect(rascalXxl.mounts?.map((m) => m.location)).toEqual([
+      'down_tube',
+      'down_tube_underside',
+      'top_tube',
+    ]);
+
+    const pike140 = getPart('openbikespec.org/part/rockshox/fs-pike-ult-c2-29-140mm-44mm');
+    const dropSet2 = getPart('openbikespec.org/part/chris-king/dropset-2');
+    const caneCreekIs42Is52 = getPart('openbikespec.org/part/cane-creek/40-is42-is52-40');
+    const sdlx210x50 = getPart('openbikespec.org/part/rockshox/rs-sdlx-ult-b2-210x50');
+    const floatX210x50 = getPart('openbikespec.org/part/fox/float-x-factory-210x50');
+
+    // Valid full 29er trail build on Rascal V2 M: IS42/IS52 Chris King DropSet 2, BSA-73 + UDH
+    // SRAM X0 Eagle Transmission, 12x148 Boost 29er wheelset, 210x50 RockShox shock, 31.6mm
+    // internal dropper (<=300mm insertion), 200mm HS2 rotors, and 29x2.50" tire (<=66mm)
+    const rascalMTransmissionBuild = evaluateBuildCompatibility(
+      [
+        pike140,
+        dropSet2,
+        sdlx210x50,
+        getPart('openbikespec.org/part/bikeyoke/revive-3-0-31-6-185mm'),
+        getPart('openbikespec.org/part/bikeyoke/triggy-alpha-long'),
+        getPart('openbikespec.org/part/pnw/loam-stem-35mm-50mm'),
+        getPart('openbikespec.org/part/pnw/loam-carbon-handlebar-35mm-38mm'),
+        ...getBundleParts('openbikespec.org/bundle/sram/x0-eagle-transmission-1x12-10-52t'),
+        getPart('openbikespec.org/part/sram/db-mvn-slv-a1'),
+        getPart('openbikespec.org/part/sram/rt-hs-2-a1-200mm-6-bolt'),
+        getPart('openbikespec.org/part/industry-nine/triad-al-classic-29-boost-6-bolt-xd'),
+        getPart('openbikespec.org/part/maxxis/minion-dhf-29x2-50-wt-3c-maxxterra-exo-tr'),
+      ],
+      { frame: rascalM },
+    );
+    expect(rascalMTransmissionBuild.status).toBe('compatible');
+    expect(rascalMTransmissionBuild.mismatches).toEqual([]);
+    expect(rascalMTransmissionBuild.warnings).toEqual([]);
+    expect(rascalMTransmissionBuild.unknownParts).toBe(0);
+
+    // Valid Shimano XT 1x12 (standard hanger) + FOX FLOAT X 210x50 + Cane Creek 40 IS42/IS52 +
+    // OneUp V3 31.6x150mm + 180mm Center Lock rotor + 29x2.6" (66mm) clearance on Rascal V2 XXL
+    const synthetic29x26Tire: CompatibilityPart = {
+      name: 'Synthetic 29x2.60 Rear Tire',
+      type: 'tire',
+      tire: { bsdMm: 622, widthMm: 66 },
+      interfaces: [{ role: 'wheel_bsd', position: 'rear', spec: '622' }],
+    };
+    const rascalXxlShimanoBuild = evaluateBuildCompatibility(
+      [
+        pike140,
+        caneCreekIs42Is52,
+        floatX210x50,
+        getPart('openbikespec.org/part/oneup/dropper-post-v3-31-6-150mm'),
+        ...getBundleParts('openbikespec.org/bundle/shimano/deore-xt-m8100-1x12-10-51t'),
+        getPart('openbikespec.org/part/shimano/rt-cl800-180mm'),
+        getPart(
+          'openbikespec.org/part/dt-swiss/xmc-1500-spline-30-29-boost-centerlock-micro-spline',
+        ),
+        synthetic29x26Tire,
+      ],
+      { frame: rascalXxl },
+    );
+    expect(rascalXxlShimanoBuild.status).toBe('compatible');
+    expect(rascalXxlShimanoBuild.mismatches).toEqual([]);
+    expect(rascalXxlShimanoBuild.warnings).toEqual([]);
+    expect(rascalXxlShimanoBuild.unknownParts).toBe(0);
+
+    // Rejects ZS44/ZS56 and IS41/IS52 headsets
+    for (const badHeadsetId of [
+      'openbikespec.org/part/cane-creek/40-zs44-zs56-40',
+      'openbikespec.org/part/chris-king/dropset-3',
+    ]) {
+      const headsetMismatch = evaluateBuildCompatibility([getPart(badHeadsetId)], {
+        frame: rascalM,
+      });
+      expect(headsetMismatch.status).toBe('mismatch');
+      expect(headsetMismatch.mismatches.some((m) => m.comparison.role === 'headset')).toBe(true);
+    }
+
+    // Rejects 12x157 Super Boost and 12x142 non-Boost rear hubs
+    const syntheticSuperBoostHub: CompatibilityPart = {
+      name: 'Synthetic 12x157 Super Boost Rear Hub',
+      type: 'hub',
+      interfaces: [
+        { role: 'axle', position: 'rear', spec: '12x157' },
+        { role: 'freehub', spec: 'XD' },
+      ],
+    };
+    for (const badRearHub of [
+      syntheticSuperBoostHub,
+      getPart('openbikespec.org/part/white-industries/cld-rear-12x142-centerlock-32h-xdr'),
+    ]) {
+      const axleMismatch = evaluateBuildCompatibility([badRearHub], { frame: rascalM });
+      expect(axleMismatch.status).toBe('mismatch');
+      expect(axleMismatch.mismatches.some((m) => m.comparison.key === 'axle::rear')).toBe(true);
+    }
+
+    // Rejects 210x55 and 205x60-trunnion rear shocks
+    for (const badShockId of [
+      'openbikespec.org/part/rockshox/rs-sdlx-ult-d1-210x55',
+      'openbikespec.org/part/fox/float-x-factory-210x55',
+      'openbikespec.org/part/rockshox/rs-vivd-ult-d1-205x60-trunnion',
+    ]) {
+      const shockMismatch = evaluateBuildCompatibility([getPart(badShockId)], { frame: rascalM });
+      expect(shockMismatch.status).toBe('mismatch');
+      expect(shockMismatch.mismatches.some((m) => m.comparison.role === 'rear_shock')).toBe(true);
+    }
+
+    // Rejects PF92 BB, non-31.6mm seatposts, and warns when 31.6mm dropper full insertion > 300mm
+    const pf92Mismatch = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/sram/bb-dub-pf-a1-pf92')],
+      { frame: rascalM },
+    );
+    expect(pf92Mismatch.status).toBe('mismatch');
+    expect(pf92Mismatch.mismatches.some((m) => m.comparison.role === 'bottom_bracket')).toBe(true);
+
+    const post349Mismatch = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/bikeyoke/revive-max-3-0-34-9-160mm')],
+      { frame: rascalM },
+    );
+    expect(post349Mismatch.status).toBe('mismatch');
+    expect(post349Mismatch.mismatches.some((m) => m.comparison.role === 'seatpost')).toBe(true);
+
+    const syntheticLongDropper: CompatibilityPart = {
+      name: 'Synthetic 31.6mm 240mm Dropper (320mm Full Insertion)',
+      type: 'seatpost',
+      seatpost: {
+        travelMm: 240,
+        lengthMm: 590,
+        minInsertionMm: 100,
+        fullInsertionMm: 320,
+        dropperRouting: 'internal',
+      },
+      interfaces: [
+        { role: 'seatpost', spec: '31.6', params: { diameterMm: 31.6, dropperRouting: 'internal' } },
+      ],
+    };
+    const deepDropperWarn = evaluateBuildCompatibility([syntheticLongDropper], { frame: rascalS });
+    expect(deepDropperWarn.status).toBe('compatible');
+    expect(deepDropperWarn.mismatches).toEqual([]);
+    expect(deepDropperWarn.warnings.map((w) => w.code)).toContain('SEATPOST_FULL_INSERTION');
+
+    // Conservative 180-200mm rear post mount rejects 160mm (below native) and 203mm (above 200mm PDF max)
+    for (const badRotorId of [
+      'openbikespec.org/part/sram/rt-cln-a2-160mm-6-bolt',
+      'openbikespec.org/part/shimano/rt-cl800-203mm',
+    ]) {
+      const rotorMismatch = evaluateBuildCompatibility([getPart(badRotorId)], { frame: rascalM });
+      expect(rotorMismatch.status).toBe('mismatch');
+      expect(
+        rotorMismatch.mismatches.some((m) => m.comparison.key === 'brake_mount::rotor_limit'),
+      ).toBe(true);
+    }
+
+    // Rejects >29x2.6" rear tire (>66mm), warns on 27.5" rear tire (29er-only), and rejects >36T 1x ring
+    const wideRearTire: CompatibilityPart = {
+      name: 'Synthetic 29x2.80 Rear Tire',
+      type: 'tire',
+      tire: { bsdMm: 622, widthMm: 71 },
+      interfaces: [{ role: 'wheel_bsd', position: 'rear', spec: '622' }],
+    };
+    const tireClearanceMismatch = evaluateBuildCompatibility([wideRearTire], { frame: rascalM });
+    expect(tireClearanceMismatch.status).toBe('mismatch');
+    expect(
+      tireClearanceMismatch.mismatches.some((m) => m.comparison.key === 'tire_clearance'),
+    ).toBe(true);
+
+    const rear275Warn = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/continental/kryptotal-re-enduro-soft-27-5x2-40')],
+      { frame: rascalM },
+    );
+    expect(rear275Warn.status).toBe('compatible');
+    expect(rear275Warn.mismatches).toEqual([]);
+    expect(rear275Warn.warnings.map((w) => w.code)).toContain('UNDECLARED_WHEEL_SIZE');
+
+    const overChainringMismatch = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/sram/fc-apx-1w-d1-40t-170mm')],
+      { frame: rascalM },
+    );
+    expect(overChainringMismatch.status).toBe('mismatch');
+    expect(
+      overChainringMismatch.mismatches.some(
+        (m) => m.comparison.key === 'drivetrain::frame_chainring_clearance',
+      ),
+    ).toBe(true);
+
+    // Queued Layer 3 blind spots (logged in review-inbox.md Pass B):
+    // 170mm ZEB Ultimate (586mm A2C) exceeds 140-150mm / 561mm max A2C, and 52mm Boost crank
+    // exceeds 55mm frame chainline; both pass silently pending queued schema/engine rules.
+    const overForkBlindSpot = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/rockshox/fs-zeb-ult-a3-29-170mm-44mm'), dropSet2],
+      { frame: rascalM },
+    );
+    expect(overForkBlindSpot.status).toBe('compatible');
+    expect(overForkBlindSpot.warnings).toEqual([]);
+
+    const narrowChainlineBlindSpot = evaluateBuildCompatibility(
+      [
+        getPart('openbikespec.org/part/shimano/bb-mt801'),
+        getPart('openbikespec.org/part/shimano/fc-m8100-1-32t-170mm'),
+      ],
+      { frame: rascalM },
+    );
+    expect(narrowChainlineBlindSpot.status).toBe('compatible');
+    expect(narrowChainlineBlindSpot.warnings).toEqual([]);
+  });
 });
