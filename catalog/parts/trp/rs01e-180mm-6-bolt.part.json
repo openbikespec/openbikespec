@@ -1,0 +1,35 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/trp/rs01e-180mm-6-bolt",
+    "name": "TRP RS01E 180mm Rotor (6-Bolt)",
+    "type": "rotor",
+    "tags": [
+      "mtb",
+      "disc-brake"
+    ],
+    "brand": "TRP",
+    "model": "RS01E",
+    "sku": "ABRT000163",
+    "specs": "180mm one-piece disc brake rotor, 2.3mm nominal thickness (1.8mm minimum wear thickness), 6-bolt mount, 6 Torx head bolts included",
+    "weightGrams": 187,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "rotor_mount",
+        "spec": "6-bolt"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://trpcycling.com/products/rs01e",
+    "asOf": "2026-12-29",
+    "notes": "Claimed 187g on trpcycling.com RS01E product page (weighing condition not specified by TRP). 2.3mm nominal thickness and 1.8mm minimum wear thickness per Tektro-TRP Rotors Owner's Manual. One-piece 6-bolt rotor; includes 6 Torx head rotor bolts. RS01E replaces the previous 2.3mm R1 rotor on trpcycling.com; also offered in 203mm (ABRT000161), 220mm (ABRT000159), and 223mm (ABRT000158).",
+    "rotor": {
+      "diameterMm": 180,
+      "thicknessMm": 2.3
+    }
+  }
+}
