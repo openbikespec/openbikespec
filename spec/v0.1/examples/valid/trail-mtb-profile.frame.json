@@ -11,6 +11,14 @@
     "discipline": "mtb",
     "material": "carbon",
     "barStyle": "flat-bar",
+    "forkTravelRangeMm": { "min": 130, "max": 150 },
+    "maxForkAxleToCrownMm": 561,
+    "drivetrain": {
+      "frontDerailleurCompatible": false,
+      "maxChainring1xTeeth": 36,
+      "chainlineRangeMm": { "min": 52, "max": 55 },
+      "mechanicalShiftingCompatible": true
+    },
     "geometry": {
       "stackMm": 625,
       "reachMm": 465,

@@ -45,6 +45,8 @@ export interface FrameDrivetrainLimits {
   frontDerailleurCompatible?: boolean;
   maxChainring1xTeeth?: number;
   maxChainring2xTeeth?: number;
+  chainlineRangeMm?: NumberRange;
+  mechanicalShiftingCompatible?: boolean;
 }
 
 export type DropperRouting = 'internal' | 'external' | 'wireless';
@@ -131,6 +133,7 @@ export interface RearDerailleurDimensions {
   minLowCogTeeth?: number;
   minCogTeeth?: number;
   totalCapacityTeeth?: number;
+  maxFrontChainrings?: number;
 }
 
 export interface FrontDerailleurDimensions {
@@ -291,6 +294,8 @@ export interface Frame {
   stockShockId?: string;
   maxSystemWeightKg?: number;
   riderHeightMm?: NumberRange;
+  forkTravelRangeMm?: NumberRange;
+  maxForkAxleToCrownMm?: number;
   geometry?: FrameGeometry;
   /** @experimental Experimental in openbikespec/v0.1. Optional 2D visual shape profile in BB-origin mm. */
   profile?: FrameProfile;

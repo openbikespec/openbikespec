@@ -3,9 +3,11 @@ import type {
   CassetteDimensions,
   Clearance,
   CranksetDimensions,
+  Fork,
   FrameDrivetrainLimits,
   FrontDerailleurDimensions,
   Interface,
+  NumberRange,
   RearDerailleurDimensions,
   RotorDimensions,
   SeatpostDimensions,
@@ -447,6 +449,8 @@ export interface BikeCompatibilityTarget {
     interfaces?: readonly Interface[];
     clearances?: readonly Clearance[];
     drivetrain?: FrameDrivetrainLimits;
+    forkTravelRangeMm?: NumberRange;
+    maxForkAxleToCrownMm?: number;
   };
   stockFork?: {
     interfaces?: readonly Interface[];
@@ -462,6 +466,7 @@ export interface CompatibilityPart {
   type?: string;
   interfaces?: readonly Interface[];
   clearances?: readonly Clearance[];
+  fork?: Fork;
   seatpost?: SeatpostDimensions;
   rotor?: RotorDimensions;
   tire?: TireDimensions;
@@ -488,7 +493,9 @@ export interface CompatibilityWarning {
     | 'DRIVETRAIN_MIN_LOW_COG'
     | 'HOOKLESS_COMPATIBILITY_UNVERIFIED'
     | 'DROPPER_EXTERNAL_ON_INTERNAL'
-    | 'MIXED_WHEEL_TIRE_COVERAGE';
+    | 'MIXED_WHEEL_TIRE_COVERAGE'
+    | 'FORK_TRAVEL_BELOW_MIN'
+    | 'FRAME_CHAINLINE_RANGE';
   message: string;
 }
 
@@ -709,14 +716,126 @@ const FORK_OWNED_FRONT_ROLES: ReadonlySet<string> = new Set([
   'wheel_bsd',
 ]);
 
+const MECHANICAL_SHIFT_ACTUATIONS: ReadonlySet<string> = new Set([
+  'shimano_mtb_12_mech',
+  'shimano_road_12_mech',
+  'shimano_linkglide_11_mech',
+  'sram_t_type_mech',
+  'microshift_advent_x',
+]);
+
+const SHIFTING_PART_TYPES: ReadonlySet<string> = new Set([
+  'shifter',
+  'shift_brake_lever',
+  'rear_derailleur',
+  'front_derailleur',
+]);
+
+const FRAME_CHAINLINE_TOLERANCE_MM = 1;
+
+function isMechanicalShiftActuation(spec: string): boolean {
+  return MECHANICAL_SHIFT_ACTUATIONS.has(spec) || spec.endsWith('_mech');
+}
+
+function checkFrameForkLimits(
+  part: CompatibilityPart,
+  frame: BikeCompatibilityTarget['frame'],
+  mismatches: BundleCompatibilityResult['mismatches'],
+  warnings: CompatibilityWarning[],
+): boolean {
+  if (part.type !== 'fork' || !part.fork || !frame) {
+    return false;
+  }
+
+  let checked = false;
+  const { travelMm, axleToCrownMm } = part.fork;
+
+  if (frame.forkTravelRangeMm && typeof travelMm === 'number') {
+    const { min, max } = frame.forkTravelRangeMm;
+    if (typeof min === 'number' || typeof max === 'number') {
+      checked = true;
+      if (typeof max === 'number' && travelMm > max) {
+        mismatches.push({
+          partName: part.name,
+          comparison: {
+            key: 'fork::travel_range',
+            role: 'fork',
+            specsA: [`${travelMm}mm`],
+            specsB: [max === 0 ? 'rigid_only (0mm)' : `max ${max}mm`],
+            status: 'mismatch',
+            reason:
+              max === 0
+                ? `Suspension fork (${travelMm}mm travel) is incompatible with rigid-only frame (0mm max fork travel).`
+                : `Fork travel (${travelMm}mm) exceeds frame approved maximum (${max}mm).`,
+          },
+        });
+      } else if (typeof min === 'number' && travelMm < min) {
+        warnings.push({
+          partName: part.name,
+          code: 'FORK_TRAVEL_BELOW_MIN',
+          message: `Fork travel (${travelMm}mm) is below frame approved minimum (${min}mm).`,
+        });
+      }
+    }
+  }
+
+  if (typeof frame.maxForkAxleToCrownMm === 'number' && typeof axleToCrownMm === 'number') {
+    checked = true;
+    if (axleToCrownMm > frame.maxForkAxleToCrownMm) {
+      mismatches.push({
+        partName: part.name,
+        comparison: {
+          key: 'fork::max_axle_to_crown',
+          role: 'fork',
+          specsA: [`${axleToCrownMm}mm`],
+          specsB: [`max ${frame.maxForkAxleToCrownMm}mm`],
+          status: 'mismatch',
+          reason: `Fork axle-to-crown (${axleToCrownMm}mm) exceeds frame maximum (${frame.maxForkAxleToCrownMm}mm).`,
+        },
+      });
+    }
+  }
+
+  return checked;
+}
+
 function checkFrameDrivetrain(
   part: CompatibilityPart,
   drivetrain: FrameDrivetrainLimits | undefined,
   mismatches: BundleCompatibilityResult['mismatches'],
+  warnings: CompatibilityWarning[],
 ): boolean {
   if (!drivetrain) {
     return false;
   }
+  let checked = false;
+
+  if (
+    drivetrain.mechanicalShiftingCompatible === false &&
+    part.type &&
+    SHIFTING_PART_TYPES.has(part.type)
+  ) {
+    const shiftSpecs = (part.interfaces ?? [])
+      .filter((iface) => iface.role === 'shift_actuation')
+      .map((iface) => iface.spec);
+    if (shiftSpecs.length > 0) {
+      checked = true;
+      if (shiftSpecs.every((spec) => isMechanicalShiftActuation(spec))) {
+        mismatches.push({
+          partName: part.name,
+          comparison: {
+            key: 'drivetrain::mechanical_shifting',
+            role: 'drivetrain',
+            specsA: shiftSpecs,
+            specsB: ['electronic_only'],
+            status: 'mismatch',
+            reason: 'Mechanical cable-actuated shifting is incompatible with electronic/wireless-only frame.',
+          },
+        });
+      }
+    }
+  }
+
   if (part.type === 'front_derailleur') {
     if (drivetrain.frontDerailleurCompatible === false) {
       mismatches.push({
@@ -732,62 +851,92 @@ function checkFrameDrivetrain(
       });
       return true;
     }
-    return false;
+    return checked;
   }
   if (part.type !== 'crankset') {
-    return false;
+    return checked;
   }
   const chainrings = part.crankset?.chainrings;
-  if (!chainrings || chainrings.length === 0) {
-    return false;
-  }
-  let checked = false;
-  if (chainrings.length >= 2 && drivetrain.frontDerailleurCompatible === false) {
-    checked = true;
-    mismatches.push({
-      partName: part.name,
-      comparison: {
-        key: 'drivetrain::front_derailleur',
-        role: 'drivetrain',
-        specsA: [`${chainrings.join('-')}T`],
-        specsB: ['1x_only'],
-        status: 'mismatch',
-        reason: 'Multi-ring crankset is incompatible with 1x-only frame.',
-      },
-    });
-  } else if (chainrings.length === 1 && typeof drivetrain.maxChainring1xTeeth === 'number') {
-    checked = true;
-    const ring = chainrings[0];
-    if (ring > drivetrain.maxChainring1xTeeth) {
+  if (chainrings && chainrings.length > 0) {
+    if (chainrings.length >= 2 && drivetrain.frontDerailleurCompatible === false) {
+      checked = true;
       mismatches.push({
         partName: part.name,
         comparison: {
-          key: 'drivetrain::frame_chainring_clearance',
+          key: 'drivetrain::front_derailleur',
           role: 'drivetrain',
-          specsA: [`${ring}T`],
-          specsB: [`max 1x ${drivetrain.maxChainring1xTeeth}T`],
+          specsA: [`${chainrings.join('-')}T`],
+          specsB: ['1x_only'],
           status: 'mismatch',
-          reason: `1x chainring (${ring}T) exceeds frame max 1x chainring (${drivetrain.maxChainring1xTeeth}T).`,
+          reason: 'Multi-ring crankset is incompatible with 1x-only frame.',
         },
       });
+    } else if (chainrings.length === 1 && typeof drivetrain.maxChainring1xTeeth === 'number') {
+      checked = true;
+      const ring = chainrings[0];
+      if (ring > drivetrain.maxChainring1xTeeth) {
+        mismatches.push({
+          partName: part.name,
+          comparison: {
+            key: 'drivetrain::frame_chainring_clearance',
+            role: 'drivetrain',
+            specsA: [`${ring}T`],
+            specsB: [`max 1x ${drivetrain.maxChainring1xTeeth}T`],
+            status: 'mismatch',
+            reason: `1x chainring (${ring}T) exceeds frame max 1x chainring (${drivetrain.maxChainring1xTeeth}T).`,
+          },
+        });
+      }
+    } else if (chainrings.length >= 2 && typeof drivetrain.maxChainring2xTeeth === 'number') {
+      checked = true;
+      const maxRing = Math.max(...chainrings);
+      if (maxRing > drivetrain.maxChainring2xTeeth) {
+        mismatches.push({
+          partName: part.name,
+          comparison: {
+            key: 'drivetrain::frame_chainring_clearance',
+            role: 'drivetrain',
+            specsA: [`${maxRing}T`],
+            specsB: [`max 2x ${drivetrain.maxChainring2xTeeth}T`],
+            status: 'mismatch',
+            reason: `Large chainring (${maxRing}T) exceeds frame max 2x chainring (${drivetrain.maxChainring2xTeeth}T).`,
+          },
+        });
+      }
     }
-  } else if (chainrings.length >= 2 && typeof drivetrain.maxChainring2xTeeth === 'number') {
+  }
+
+  const chainlineMm = part.crankset?.chainlineMm;
+  const chainlineRange = drivetrain.chainlineRangeMm;
+  if (
+    typeof chainlineMm === 'number' &&
+    chainlineRange &&
+    (typeof chainlineRange.min === 'number' || typeof chainlineRange.max === 'number')
+  ) {
     checked = true;
-    const maxRing = Math.max(...chainrings);
-    if (maxRing > drivetrain.maxChainring2xTeeth) {
-      mismatches.push({
+    const belowMin =
+      typeof chainlineRange.min === 'number' &&
+      Math.round((chainlineRange.min - chainlineMm) * 1000) > FRAME_CHAINLINE_TOLERANCE_MM * 1000;
+    const aboveMax =
+      typeof chainlineRange.max === 'number' &&
+      Math.round((chainlineMm - chainlineRange.max) * 1000) > FRAME_CHAINLINE_TOLERANCE_MM * 1000;
+    if (belowMin || aboveMax) {
+      const rangeLabel =
+        typeof chainlineRange.min === 'number' && typeof chainlineRange.max === 'number'
+          ? chainlineRange.min === chainlineRange.max
+            ? `${chainlineRange.min}mm`
+            : `${chainlineRange.min}-${chainlineRange.max}mm`
+          : typeof chainlineRange.min === 'number'
+            ? `>=${chainlineRange.min}mm`
+            : `<=${chainlineRange.max}mm`;
+      warnings.push({
         partName: part.name,
-        comparison: {
-          key: 'drivetrain::frame_chainring_clearance',
-          role: 'drivetrain',
-          specsA: [`${maxRing}T`],
-          specsB: [`max 2x ${drivetrain.maxChainring2xTeeth}T`],
-          status: 'mismatch',
-          reason: `Large chainring (${maxRing}T) exceeds frame max 2x chainring (${drivetrain.maxChainring2xTeeth}T).`,
-        },
+        code: 'FRAME_CHAINLINE_RANGE',
+        message: `Crankset chainline (${chainlineMm}mm) is outside frame approved chainline (${rangeLabel}).`,
       });
     }
   }
+
   return checked;
 }
 
@@ -1468,6 +1617,48 @@ function checkDrivetrainCompatibility(
 
   for (const rdEntry of rds) {
     const rd = rdEntry.part.rearDerailleur!;
+    if (typeof rd.maxFrontChainrings === 'number') {
+      for (const crankEntry of cranksets) {
+        const rings = crankEntry.part.crankset!.chainrings;
+        if (!rings || rings.length === 0) {
+          continue;
+        }
+        checkedFlags[rdEntry.index] = true;
+        checkedFlags[crankEntry.index] = true;
+        if (rings.length > rd.maxFrontChainrings) {
+          mismatches.push({
+            partName: rdEntry.part.name,
+            peerPartName: crankEntry.part.name,
+            comparison: {
+              key: 'drivetrain::rd_front_chainrings',
+              role: 'drivetrain',
+              specsA: [`max ${rd.maxFrontChainrings}x`],
+              specsB: [`${rings.length}x`],
+              status: 'mismatch',
+              reason: `Crankset (${rings.length}x) exceeds rear derailleur max front chainrings (${rd.maxFrontChainrings}x).`,
+            },
+          });
+        }
+      }
+      if (rd.maxFrontChainrings === 1) {
+        for (const fdEntry of fds) {
+          checkedFlags[rdEntry.index] = true;
+          checkedFlags[fdEntry.index] = true;
+          mismatches.push({
+            partName: rdEntry.part.name,
+            peerPartName: fdEntry.part.name,
+            comparison: {
+              key: 'drivetrain::rd_front_chainrings',
+              role: 'drivetrain',
+              specsA: ['1x_only'],
+              specsB: ['front_derailleur'],
+              status: 'mismatch',
+              reason: '1x-only rear derailleur is incompatible with a front derailleur.',
+            },
+          });
+        }
+      }
+    }
     for (const casEntry of cassettes) {
       const cas = casEntry.part.cassette!;
       let checked = false;
@@ -1894,7 +2085,10 @@ export function evaluateBundleCompatibility(
     if (checkCranksetShellWidth(part, frameInterfaces, mismatches)) {
       checkedFlags[i] = true;
     }
-    if (checkFrameDrivetrain(part, frameDrivetrain, mismatches)) {
+    if (checkFrameForkLimits(part, bikeTarget?.frame, mismatches, warnings)) {
+      checkedFlags[i] = true;
+    }
+    if (checkFrameDrivetrain(part, frameDrivetrain, mismatches, warnings)) {
       checkedFlags[i] = true;
     }
   }

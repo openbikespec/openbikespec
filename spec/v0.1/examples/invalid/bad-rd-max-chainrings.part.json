@@ -1,0 +1,12 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "name": "Invalid RD Max Front Chainrings",
+    "type": "rear_derailleur",
+    "rearDerailleur": {
+      "speeds": 12,
+      "maxFrontChainrings": 0
+    }
+  }
+}

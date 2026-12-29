@@ -1445,4 +1445,142 @@ describe('interface matching and bundle compatibility', () => {
       'HOOKLESS_COMPATIBILITY_UNVERIFIED',
     ]);
   });
+
+  it('enforces forkTravelRangeMm, maxForkAxleToCrownMm, chainlineRangeMm, mechanicalShiftingCompatible, and rearDerailleur.maxFrontChainrings', () => {
+    const trailFrame = {
+      interfaces: [
+        { role: 'headset', position: 'upper' as const, spec: 'IS42/28.6' },
+        { role: 'headset', position: 'lower' as const, spec: 'IS52/40' },
+        { role: 'bottom_bracket', spec: 'BSA-73' },
+      ],
+      forkTravelRangeMm: { min: 140, max: 150 },
+      maxForkAxleToCrownMm: 561,
+      drivetrain: {
+        frontDerailleurCompatible: false,
+        maxChainring1xTeeth: 36,
+        chainlineRangeMm: { min: 55, max: 55 },
+        mechanicalShiftingCompatible: false,
+      },
+    };
+
+    const fork150 = {
+      name: '150mm Fork',
+      type: 'fork',
+      fork: { travelMm: 150, axleToCrownMm: 561, offsetMm: 44 },
+      interfaces: [{ role: 'crown_race', spec: '40' }],
+    };
+    const fork120 = {
+      name: '120mm Fork',
+      type: 'fork',
+      fork: { travelMm: 120, axleToCrownMm: 531, offsetMm: 44 },
+      interfaces: [{ role: 'crown_race', spec: '40' }],
+    };
+    const fork170 = {
+      name: '170mm Fork',
+      type: 'fork',
+      fork: { travelMm: 170, axleToCrownMm: 586, offsetMm: 44 },
+      interfaces: [{ role: 'crown_race', spec: '40' }],
+    };
+
+    const okFork = evaluateBuildCompatibility([fork150], { frame: trailFrame });
+    expect(okFork.status).toBe('compatible');
+    expect(okFork.mismatches).toEqual([]);
+    expect(okFork.warnings).toEqual([]);
+
+    const shortFork = evaluateBuildCompatibility([fork120], { frame: trailFrame });
+    expect(shortFork.status).toBe('compatible');
+    expect(shortFork.mismatches).toEqual([]);
+    expect(shortFork.warnings.map((w) => w.code)).toEqual(['FORK_TRAVEL_BELOW_MIN']);
+
+    const longFork = evaluateBuildCompatibility([fork170], { frame: trailFrame });
+    expect(longFork.status).toBe('mismatch');
+    expect(longFork.mismatches.map((m) => m.comparison.key)).toEqual([
+      'fork::travel_range',
+      'fork::max_axle_to_crown',
+    ]);
+
+    // Rigid-only frame ({ min: 0, max: 0 }) accepts 0mm rigid fork and rejects suspension fork
+    const rigidFrame = {
+      interfaces: [{ role: 'headset', position: 'lower' as const, spec: 'EC44/40' }],
+      forkTravelRangeMm: { min: 0, max: 0 },
+    };
+    const rigidFork = {
+      name: 'Rigid Gravel Fork',
+      type: 'fork',
+      fork: { travelMm: 0, axleToCrownMm: 400, offsetMm: 45 },
+      interfaces: [{ role: 'crown_race', spec: '40' }],
+    };
+    const gravelSuspFork = {
+      name: '40mm Gravel Suspension Fork',
+      type: 'fork',
+      fork: { travelMm: 40, axleToCrownMm: 435, offsetMm: 45 },
+      interfaces: [{ role: 'crown_race', spec: '40' }],
+    };
+    expect(evaluateBuildCompatibility([rigidFork], { frame: rigidFrame }).status).toBe(
+      'compatible',
+    );
+    const suspOnRigid = evaluateBuildCompatibility([gravelSuspFork], { frame: rigidFrame });
+    expect(suspOnRigid.status).toBe('mismatch');
+    expect(suspOnRigid.mismatches.map((m) => m.comparison.key)).toEqual(['fork::travel_range']);
+
+    // Chainline range emits conservative warning outside >1mm tolerance and passes within tolerance
+    const crank55 = {
+      name: '55mm Boost Crank',
+      type: 'crankset',
+      crankset: { chainrings: [32], chainlineMm: 55 },
+      interfaces: [{ role: 'crank_spindle', spec: 'DUB-28.99', params: { spindleWidth: 'mtb_wide' } }],
+    };
+    const crank52 = {
+      name: '52mm Boost Crank',
+      type: 'crankset',
+      crankset: { chainrings: [32], chainlineMm: 52 },
+      interfaces: [{ role: 'crank_spindle', spec: 'HTII-24', params: { spindleWidth: 'mtb' } }],
+    };
+    expect(evaluateBuildCompatibility([crank55], { frame: trailFrame }).warnings).toEqual([]);
+    const narrowChainline = evaluateBuildCompatibility([crank52], { frame: trailFrame });
+    expect(narrowChainline.status).toBe('compatible');
+    expect(narrowChainline.warnings.map((w) => w.code)).toEqual(['FRAME_CHAINLINE_RANGE']);
+
+    // Electronic-only frame rejects mechanical shifting and accepts AXS/Di2
+    const mechShifter = {
+      name: 'Mechanical Shifter',
+      type: 'shifter',
+      interfaces: [{ role: 'shift_actuation', position: 'rear' as const, spec: 'shimano_mtb_12_mech' }],
+    };
+    const axsShifter = {
+      name: 'AXS Pod',
+      type: 'shifter',
+      interfaces: [{ role: 'shift_actuation', spec: 'sram_axs' }],
+    };
+    const mechFail = evaluateBuildCompatibility([mechShifter], { frame: trailFrame });
+    expect(mechFail.status).toBe('mismatch');
+    expect(mechFail.mismatches.map((m) => m.comparison.key)).toEqual([
+      'drivetrain::mechanical_shifting',
+    ]);
+    expect(evaluateBuildCompatibility([axsShifter], { frame: trailFrame }).status).toBe(
+      'compatible',
+    );
+
+    // rearDerailleur.maxFrontChainrings = 1 rejects 2x crankset and front derailleur
+    const rd1x = {
+      name: '1x XPLR RD',
+      type: 'rear_derailleur',
+      rearDerailleur: { speeds: 12, maxCogTeeth: 44, maxFrontChainrings: 1 },
+    };
+    const crank2x = {
+      name: '2x Road Crank',
+      type: 'crankset',
+      crankset: { chainrings: [48, 35] },
+    };
+    const fd = {
+      name: '12s FD',
+      type: 'front_derailleur',
+      frontDerailleur: { speeds: 12, maxChainringTeeth: 50 },
+    };
+    const rd1xVs2x = evaluateBundleCompatibility([rd1x, crank2x, fd], undefined);
+    expect(rd1xVs2x.status).toBe('mismatch');
+    expect(
+      rd1xVs2x.mismatches.filter((m) => m.comparison.key === 'drivetrain::rd_front_chainrings'),
+    ).toHaveLength(2);
+  });
 });

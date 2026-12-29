@@ -1145,5 +1145,64 @@ describe('OpenBikeSpec registries, validator, and catalog hygiene', () => {
     expect(codes).toContain('NON_CANONICAL_INTERFACE_PARAM');
     expect(codes).toContain('UNKNOWN_INTERFACE_PARAM');
     expect(codes).toContain('DUPLICATE_INTERFACE');
+
+    // Layer 1 & Layer 2 checks for forkTravelRangeMm, maxForkAxleToCrownMm, chainlineRangeMm,
+    // mechanicalShiftingCompatible, and rearDerailleur.maxFrontChainrings
+    const validFrameLimits = validateDocument({
+      specVersion: SPEC_VERSION,
+      kind: 'frame',
+      frame: {
+        name: 'Valid Trail Frame',
+        forkTravelRangeMm: { min: 130, max: 150 },
+        maxForkAxleToCrownMm: 561,
+        drivetrain: {
+          frontDerailleurCompatible: false,
+          maxChainring1xTeeth: 36,
+          chainlineRangeMm: { min: 52, max: 55 },
+          mechanicalShiftingCompatible: false,
+        },
+      },
+    });
+    expect(validFrameLimits.valid).toBe(true);
+    expect(validFrameLimits.warnings).toEqual([]);
+
+    const outlierFrameLimits = validateDocument({
+      specVersion: SPEC_VERSION,
+      kind: 'frame',
+      frame: {
+        name: 'Outlier Frame Limits',
+        forkTravelRangeMm: { min: 0, max: 300 },
+        maxForkAxleToCrownMm: 700,
+        drivetrain: {
+          chainlineRangeMm: { min: 25, max: 90 },
+        },
+      },
+    });
+    expect(outlierFrameLimits.valid).toBe(true);
+    expect(outlierFrameLimits.warnings.filter((w) => w.code === 'OUTLIER_GEOMETRY')).toHaveLength(
+      4,
+    );
+
+    const negativeForkTravel = validateDocument({
+      specVersion: SPEC_VERSION,
+      kind: 'frame',
+      frame: {
+        name: 'Negative Fork Travel',
+        forkTravelRangeMm: { min: -10, max: 100 },
+      },
+    });
+    expect(negativeForkTravel.valid).toBe(false);
+
+    const validRd1xOnly = validateDocument({
+      specVersion: SPEC_VERSION,
+      kind: 'part',
+      part: {
+        name: '1x Rear Derailleur',
+        type: 'rear_derailleur',
+        rearDerailleur: { speeds: 12, maxCogTeeth: 52, maxFrontChainrings: 1 },
+      },
+    });
+    expect(validRd1xOnly.valid).toBe(true);
+    expect(validRd1xOnly.warnings).toEqual([]);
   });
 });

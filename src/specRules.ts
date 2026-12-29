@@ -601,6 +601,33 @@ function validateFrameEntity(
   checkAsOf(frame, basePath, errors);
   checkProvenance(frame.provenance, `${basePath}/provenance`, errors);
   checkRange(frame.riderHeightMm, `${basePath}/riderHeightMm`, errors);
+  checkRange(frame.forkTravelRangeMm, `${basePath}/forkTravelRangeMm`, errors);
+  if (isRecord(frame.forkTravelRangeMm)) {
+    checkOutlierBound(
+      frame.forkTravelRangeMm.min,
+      0,
+      250,
+      `${basePath}/forkTravelRangeMm/min`,
+      'Min fork travel',
+      warnings,
+    );
+    checkOutlierBound(
+      frame.forkTravelRangeMm.max,
+      0,
+      250,
+      `${basePath}/forkTravelRangeMm/max`,
+      'Max fork travel',
+      warnings,
+    );
+  }
+  checkOutlierBound(
+    frame.maxForkAxleToCrownMm,
+    300,
+    650,
+    `${basePath}/maxForkAxleToCrownMm`,
+    'Max fork axle-to-crown',
+    warnings,
+  );
   checkBarStyle(frame.barStyle, `${basePath}/barStyle`, warnings);
 
   if (
@@ -698,6 +725,31 @@ function validateFrameEntity(
   }
 
   checkClearances(frame.clearances, `${basePath}/clearances`, errors);
+  if (isRecord(frame.drivetrain)) {
+    checkRange(
+      frame.drivetrain.chainlineRangeMm,
+      `${basePath}/drivetrain/chainlineRangeMm`,
+      errors,
+    );
+    if (isRecord(frame.drivetrain.chainlineRangeMm)) {
+      checkOutlierBound(
+        frame.drivetrain.chainlineRangeMm.min,
+        35,
+        80,
+        `${basePath}/drivetrain/chainlineRangeMm/min`,
+        'Min frame chainline',
+        warnings,
+      );
+      checkOutlierBound(
+        frame.drivetrain.chainlineRangeMm.max,
+        35,
+        80,
+        `${basePath}/drivetrain/chainlineRangeMm/max`,
+        'Max frame chainline',
+        warnings,
+      );
+    }
+  }
   if (isRecord(frame.drivetrain) && frame.drivetrain.frontDerailleurCompatible === false) {
     if (frame.drivetrain.maxChainring2xTeeth !== undefined) {
       errors.push({

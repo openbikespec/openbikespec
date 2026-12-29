@@ -105,7 +105,20 @@
       "properties": {
         "frontDerailleurCompatible": { "type": "boolean" },
         "maxChainring1xTeeth": { "type": "integer", "minimum": 1 },
-        "maxChainring2xTeeth": { "type": "integer", "minimum": 1 }
+        "maxChainring2xTeeth": { "type": "integer", "minimum": 1 },
+        "chainlineRangeMm": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Manufacturer-approved front chainline range in millimeters.",
+          "properties": {
+            "min": { "type": "number", "exclusiveMinimum": 0 },
+            "max": { "type": "number", "exclusiveMinimum": 0 }
+          }
+        },
+        "mechanicalShiftingCompatible": {
+          "type": "boolean",
+          "description": "Whether the frame supports cable-actuated mechanical shifting (false for electronic/wireless-only frames)."
+        }
       }
     },
     "Fork": {
@@ -230,7 +243,12 @@
         "maxCogTeeth": { "type": "integer", "minimum": 1 },
         "minLowCogTeeth": { "type": "integer", "minimum": 1 },
         "minCogTeeth": { "type": "integer", "minimum": 1 },
-        "totalCapacityTeeth": { "type": "integer", "minimum": 1 }
+        "totalCapacityTeeth": { "type": "integer", "minimum": 1 },
+        "maxFrontChainrings": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Maximum number of front chainrings supported by this rear derailleur (for example, 1 for 1x-only rear derailleurs)."
+        }
       }
     },
     "FrontDerailleurDimensions": {
@@ -526,6 +544,20 @@
         },
         "maxSystemWeightKg": { "type": "number", "exclusiveMinimum": 0 },
         "riderHeightMm": { "$ref": "#/$defs/NumberRange" },
+        "forkTravelRangeMm": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Manufacturer-approved fork travel range in millimeters (use { min: 0, max: 0 } for rigid-only frames).",
+          "properties": {
+            "min": { "type": "number", "minimum": 0 },
+            "max": { "type": "number", "minimum": 0 }
+          }
+        },
+        "maxForkAxleToCrownMm": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Maximum manufacturer-approved unsagged fork axle-to-crown length in millimeters."
+        },
         "geometry": { "$ref": "#/$defs/FrameGeometry" },
         "profile": { "$ref": "#/$defs/FrameProfile" },
         "clearances": {
