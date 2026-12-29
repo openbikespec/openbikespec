@@ -9954,4 +9954,109 @@ describe('catalog consumer robustness', () => {
     expect(turbineWith275.status).toBe('mismatch');
     expect(turbineWith275.mismatches.some((m) => m.comparison.role === 'wheel_bsd')).toBe(true);
   });
+
+  it('validates Brooks Cambium C17, C17 Carved, and B17 saddles in bikepacking and touring builds', () => {
+    const c17 = getPart('openbikespec.org/part/brooks/cambium-c17');
+    const c17Carved = getPart('openbikespec.org/part/brooks/cambium-c17-carved');
+    const b17 = getPart('openbikespec.org/part/brooks/b17');
+
+    const expectedSaddles = [
+      { part: c17, model: 'Cambium C17', weightGrams: 464, origin: ['IT'] },
+      { part: c17Carved, model: 'Cambium C17 Carved', weightGrams: 446, origin: ['IT'] },
+      { part: b17, model: 'B17', weightGrams: 520, origin: ['GB'] },
+    ];
+    for (const { part, model, weightGrams, origin } of expectedSaddles) {
+      expect(part.type).toBe('saddle');
+      expect(part.brand).toBe('Brooks England');
+      expect(part.model).toBe(model);
+      expect(part.sku).toBeUndefined();
+      expect(part.weightGrams).toBe(weightGrams);
+      expect(part.weightSource).toBe('claimed');
+      expect(part.maxSystemWeightKg).toBeUndefined();
+      expect(part.interfaces).toBeUndefined();
+      expect(part.provenance?.originCountries).toEqual(origin);
+    }
+
+    // Saddles currently omit interfaces (matching WTB Silverado and Ergon SMC; Brooks omits
+    // verbatim mm rail dimensions and no saddle_rail role or oval-rail saddle exists in catalog,
+    // tracked in review-inbox.md Run 88) and evaluate as honest unknown without false passes.
+    const thomson272 = getPart('openbikespec.org/part/thomson/elite-27-2-330mm-0mm');
+    const revive316 = getPart('openbikespec.org/part/bikeyoke/revive-3-0-31-6-160mm');
+    for (const saddle of [c17, c17Carved, b17]) {
+      const standalone = evaluateBuildCompatibility([saddle], undefined);
+      expect(standalone.status).toBe('unknown');
+      expect(standalone.checkedParts).toBe(0);
+      expect(standalone.unknownParts).toBe(1);
+      expect(standalone.mismatches).toEqual([]);
+      expect(standalone.warnings).toEqual([]);
+
+      const withPostOnly = evaluateBundleCompatibility([thomson272, saddle], undefined);
+      expect(withPostOnly.status).toBe('unknown');
+      expect(withPostOnly.checkedParts).toBe(0);
+      expect(withPostOnly.unknownParts).toBe(2);
+      expect(withPostOnly.mismatches).toEqual([]);
+    }
+
+    // Valid bikepacking build: Salsa Cutthroat C 56 (27.2mm seatpost) with Thomson Elite + each Brooks saddle
+    const cutthroat56 = getFrame('openbikespec.org/frame/salsa/cutthroat-c/2026/56');
+    const cutthroatFork = cutthroat56.stockForkId ? getPart(cutthroat56.stockForkId) : undefined;
+    for (const saddle of [c17, c17Carved, b17]) {
+      const cutthroatBuild = evaluateBuildCompatibility(
+        [
+          getPart('openbikespec.org/part/cane-creek/40-is41-is52-40'),
+          getPart('openbikespec.org/part/sram/bb-dub-pf-a1-pf92'),
+          getPart('openbikespec.org/part/sram/fc-gx-d1-32t-170mm'),
+          getPart('openbikespec.org/part/sram/rd-gx-e-b1'),
+          getPart('openbikespec.org/part/sram/cs-xs-1275-a1-10-52t'),
+          getPart('openbikespec.org/part/sram/cn-ttyp-gx-a1'),
+          getPart('openbikespec.org/part/sram/ed-riv-d1'),
+          getPart('openbikespec.org/part/ritchey/wcs-toyon-stem-31-8mm-80mm'),
+          getPart('openbikespec.org/part/ritchey/wcs-beacon-31-8mm-440mm'),
+          thomson272,
+          getPart('openbikespec.org/part/industry-nine/1-1-enduro-s-29-boost-6-bolt-xd'),
+          getPart('openbikespec.org/part/sram/rt-cln-a2-160mm-6-bolt'),
+          getPart('openbikespec.org/part/vittoria/mezcal-xc-trail-29x2-35'),
+          saddle,
+        ],
+        { frame: cutthroat56, stockFork: cutthroatFork },
+      );
+      expect(cutthroatBuild.status).toBe('no_known_conflicts');
+      expect(cutthroatBuild.mismatches).toEqual([]);
+      expect(cutthroatBuild.warnings).toEqual([]);
+      expect(cutthroatBuild.checkedParts).toBe(13);
+      expect(cutthroatBuild.unknownParts).toBe(1);
+    }
+
+    // Valid touring/dropper build: Tumbleweed Stargazer Gen 2 M (31.6mm) with BikeYoke Revive 3.0 + Brooks B17
+    const stargazerM = getFrame('openbikespec.org/frame/tumbleweed/stargazer/gen2/m');
+    const stargazerFork = stargazerM.stockForkId ? getPart(stargazerM.stockForkId) : undefined;
+    const stargazerSeating = evaluateBuildCompatibility([revive316, b17], {
+      frame: stargazerM,
+      stockFork: stargazerFork,
+    });
+    expect(stargazerSeating.status).toBe('no_known_conflicts');
+    expect(stargazerSeating.mismatches).toEqual([]);
+    expect(stargazerSeating.warnings).toEqual([]);
+    expect(stargazerSeating.checkedParts).toBe(1);
+    expect(stargazerSeating.unknownParts).toBe(1);
+
+    // Invalid seatpost diameter mismatches are still caught when paired with Brooks saddles
+    const wrongPostOnCutthroat = evaluateBuildCompatibility([revive316, c17], {
+      frame: cutthroat56,
+      stockFork: cutthroatFork,
+    });
+    expect(wrongPostOnCutthroat.status).toBe('mismatch');
+    expect(wrongPostOnCutthroat.mismatches.some((m) => m.comparison.role === 'seatpost')).toBe(
+      true,
+    );
+
+    const wrongPostOnStargazer = evaluateBuildCompatibility([thomson272, c17Carved], {
+      frame: stargazerM,
+      stockFork: stargazerFork,
+    });
+    expect(wrongPostOnStargazer.status).toBe('mismatch');
+    expect(wrongPostOnStargazer.mismatches.some((m) => m.comparison.role === 'seatpost')).toBe(
+      true,
+    );
+  });
 });
