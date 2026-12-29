@@ -13114,4 +13114,286 @@ describe('catalog consumer robustness', () => {
     expect(crownRaceAngleBlindSpot.status).toBe('compatible');
     expect(crownRaceAngleBlindSpot.mismatches).toEqual([]);
   });
+
+  it('validates Shimano CUES U6000/U8000 1x11 LINKGLIDE parts and bundles across bikepacking and MTB builds', () => {
+    const slU6000 = getPart('openbikespec.org/part/shimano/sl-u6000-11r');
+    const slU8000 = getPart('openbikespec.org/part/shimano/sl-u8000-11r');
+    const rdU6000 = getPart('openbikespec.org/part/shimano/rd-u6000');
+    const rdU8000 = getPart('openbikespec.org/part/shimano/rd-u8000');
+    const csLg400 = getPart('openbikespec.org/part/shimano/cs-lg400-11-11-50t');
+    const csLg700 = getPart('openbikespec.org/part/shimano/cs-lg700-11-11-50t');
+    const cnLg500 = getPart('openbikespec.org/part/shimano/cn-lg500');
+    const fcU6000_32_52 = getPart('openbikespec.org/part/shimano/fc-u6000-1-32t-52mm-170mm');
+    const fcU6000_32_55 = getPart('openbikespec.org/part/shimano/fc-u6000-1-32t-55mm-170mm');
+    const fcU6000_40_50 = getPart('openbikespec.org/part/shimano/fc-u6000-1-40t-50mm-170mm');
+    const fcU8000_40_50 = getPart('openbikespec.org/part/shimano/fc-u8000-1-40t-50mm-170mm');
+
+    expect(slU6000.weightGrams).toBeNull();
+    expect(slU8000.weightGrams).toBe(120);
+    expect(csLg400.weightGrams).toBeNull();
+    expect(csLg700.weightGrams).toBe(609);
+    expect(cnLg500.weightGrams).toBe(257);
+    expect(rdU6000.rearDerailleur).toEqual({
+      speeds: 11,
+      maxCogTeeth: 50,
+      minLowCogTeeth: 48,
+      minCogTeeth: 11,
+      totalCapacityTeeth: 39,
+    });
+    expect(rdU8000.rearDerailleur).toEqual({
+      speeds: 11,
+      maxCogTeeth: 50,
+      minLowCogTeeth: 50,
+      minCogTeeth: 11,
+      totalCapacityTeeth: 39,
+    });
+    expect(fcU6000_32_52.crankset).toEqual({
+      armLengthMm: 170,
+      chainrings: [32],
+      chainlineMm: 52,
+      qFactorMm: 180,
+    });
+    expect(fcU6000_32_55.crankset?.chainlineMm).toBe(55);
+    expect(fcU6000_40_50.crankset).toEqual({
+      armLengthMm: 170,
+      chainrings: [40],
+      chainlineMm: 50,
+      qFactorMm: 180,
+    });
+    expect(fcU8000_40_50.crankset).toEqual({
+      armLengthMm: 170,
+      chainrings: [40],
+      chainlineMm: 50,
+      qFactorMm: 180,
+    });
+
+    // Valid: CUES U6000 1x11 bundle on Surly Bridge Club (BSA-73, standard hanger) with flat bar
+    const bridgeClubM = getFrame('openbikespec.org/frame/surly/bridge-club/gen1/m');
+    const bridgeClubFork = bridgeClubM.stockForkId ? getPart(bridgeClubM.stockForkId) : undefined;
+    const cuesU6000BridgeBuild = evaluateBuildCompatibility(
+      [
+        ...getBundleParts('openbikespec.org/bundle/shimano/cues-u6000-1x11-11-50t'),
+        getPart('openbikespec.org/part/race-face/era-handlebar-35mm-20mm-800mm'),
+      ],
+      { frame: bridgeClubM, stockFork: bridgeClubFork },
+    );
+    expect(cuesU6000BridgeBuild.status).toBe('compatible');
+    expect(cuesU6000BridgeBuild.mismatches).toEqual([]);
+    expect(cuesU6000BridgeBuild.warnings).toEqual([]);
+    expect(cuesU6000BridgeBuild.unknownParts).toBe(0);
+
+    // Valid: CUES U8000 1x11 bundle on Kona Sutra LTD (BSA-73, 12x142) + HG-11 wheelset emits 1.85mm spacer warning
+    const sutra54 = getFrame('openbikespec.org/frame/kona/sutra-ltd/2026/54');
+    const sutraFork = sutra54.stockForkId ? getPart(sutra54.stockForkId) : undefined;
+    const cuesU8000SutraBuild = evaluateBuildCompatibility(
+      [
+        ...getBundleParts('openbikespec.org/bundle/shimano/cues-u8000-1x11-11-50t'),
+        getPart('openbikespec.org/part/dt-swiss/gr-1600-spline-25-700c-centerlock-hg-11'),
+      ],
+      { frame: sutra54, stockFork: sutraFork },
+    );
+    expect(cuesU8000SutraBuild.status).toBe('compatible');
+    expect(cuesU8000SutraBuild.mismatches).toEqual([]);
+    expect(cuesU8000SutraBuild.warnings.map((w) => w.code)).toEqual(['FREEHUB_SPACER_REQUIRED']);
+    expect(cuesU8000SutraBuild.unknownParts).toBe(0);
+
+    // Valid: 55mm wide-chainline FC-U6000-1 + RD-U6000 passes on UDH BSA-73 Esker Hayduke LVS Ti
+    const hayduke = getFrame('openbikespec.org/frame/esker/hayduke-lvs-ti/2026/lg');
+    const cuesHaydukeBuild = evaluateBuildCompatibility(
+      [
+        slU6000,
+        rdU6000,
+        csLg400,
+        cnLg500,
+        fcU6000_32_55,
+        getPart('openbikespec.org/part/shimano/bb-mt501'),
+      ],
+      { frame: hayduke },
+    );
+    expect(cuesHaydukeBuild.status).toBe('compatible');
+    expect(cuesHaydukeBuild.mismatches).toEqual([]);
+    expect(cuesHaydukeBuild.unknownParts).toBe(0);
+
+    // Valid: White Industries G30 MR30 TSR ring (9-12s) pairs cleanly with 11-speed CN-LG500 chain
+    const g30WithCnLg500 = evaluateBundleCompatibility(
+      [getPart('openbikespec.org/part/white-industries/g30-40t-170mm'), cnLg500],
+      undefined,
+    );
+    expect(g30WithCnLg500.status).toBe('compatible');
+    expect(g30WithCnLg500.mismatches).toEqual([]);
+
+    // Conservative warning: RD-U8000 (minLowCogTeeth: 50) warns on an 11-45T 11-speed LINKGLIDE cassette
+    const rdU8000SmallCassette = evaluateBundleCompatibility(
+      [
+        rdU8000,
+        {
+          name: 'Synthetic CS-LG700-11 11-45T Cassette',
+          type: 'cassette',
+          cassette: { speeds: 11, minTeeth: 11, maxTeeth: 45 },
+          interfaces: [
+            { role: 'freehub', spec: 'HG' },
+            { role: 'chain_profile', spec: 'standard_11' },
+          ],
+        },
+      ],
+      undefined,
+    );
+    expect(rdU8000SmallCassette.status).toBe('compatible');
+    expect(rdU8000SmallCassette.warnings.map((w) => w.code)).toEqual(['DRIVETRAIN_MIN_LOW_COG']);
+
+    // Invalid: LINKGLIDE 11s shifter mismatches 12s MTB RD on shift_actuation
+    const linkglideVs12sRd = evaluateBundleCompatibility(
+      [slU6000, getPart('openbikespec.org/part/shimano/rd-m8100-sgs')],
+      undefined,
+    );
+    expect(linkglideVs12sRd.status).toBe('mismatch');
+    expect(linkglideVs12sRd.mismatches.some((m) => m.comparison.role === 'shift_actuation')).toBe(
+      true,
+    );
+
+    // Invalid: CN-LG500 (standard_11) mismatches 12s HG+ cassette on chain_profile
+    const cnLg500VsHgPlus = evaluateBundleCompatibility(
+      [cnLg500, getPart('openbikespec.org/part/shimano/cs-m8100-12-10-51t')],
+      undefined,
+    );
+    expect(cnLg500VsHgPlus.status).toBe('mismatch');
+    expect(cnLg500VsHgPlus.mismatches.some((m) => m.comparison.role === 'chain_profile')).toBe(true);
+
+    // Invalid: CS-LG700-11 (HG) rejected by Micro Spline and XD wheelsets
+    for (const badWheelId of [
+      'openbikespec.org/part/dt-swiss/ex-1700-classic-30-29-boost-centerlock-micro-spline',
+      'openbikespec.org/part/dt-swiss/ex-1700-classic-30-29-boost-centerlock-xd',
+    ]) {
+      const freehubFail = evaluateBundleCompatibility([csLg700, getPart(badWheelId)], undefined);
+      expect(freehubFail.status).toBe('mismatch');
+      expect(freehubFail.mismatches.some((m) => m.comparison.role === 'freehub')).toBe(true);
+    }
+
+    // Invalid: 22.2mm CUES shifter mismatches 23.8mm drop bar; MTB HTII crank mismatches road T47A-79 shell
+    const dropBarMismatch = evaluateBundleCompatibility(
+      [slU8000, getPart('openbikespec.org/part/salsa/cowchipper-31-8mm-440mm')],
+      undefined,
+    );
+    expect(dropBarMismatch.status).toBe('mismatch');
+    expect(dropBarMismatch.mismatches.some((m) => m.comparison.role === 'control_clamp')).toBe(
+      true,
+    );
+
+    const roadShellMismatch = evaluateBuildCompatibility([fcU8000_40_50], {
+      frame: getFrame('openbikespec.org/frame/cervelo/soloist/2027/54'),
+    });
+    expect(roadShellMismatch.status).toBe('mismatch');
+    expect(
+      roadShellMismatch.mismatches.some((m) => m.comparison.key === 'crank_spindle::shell_width'),
+    ).toBe(true);
+
+    // Invalid: RD-U6000 (39T total capacity) + 11-50T cassette rejects 2x crankset on wrap capacity
+    const cues2xWrapFail = evaluateBundleCompatibility(
+      [rdU6000, csLg400, getPart('openbikespec.org/part/shimano/fc-rx820-2-48-31t-170mm')],
+      undefined,
+    );
+    expect(cues2xWrapFail.status).toBe('mismatch');
+    expect(
+      cues2xWrapFail.mismatches.some((m) => m.comparison.key === 'drivetrain::wrap_capacity'),
+    ).toBe(true);
+  });
+
+  it('validates Magura MT7 Pro, Magura MT5, and TRP DH-R EVO mineral-oil 4-piston disc brakes', () => {
+    const mt7Pro = getPart('openbikespec.org/part/magura/mt7-pro');
+    const mt5 = getPart('openbikespec.org/part/magura/mt5');
+    const dhREvo = getPart('openbikespec.org/part/trp/dh-r-evo');
+    const mdrP203 = getPart('openbikespec.org/part/magura/mdr-p-203mm-6-bolt');
+    const stormHc180 = getPart('openbikespec.org/part/magura/storm-hc-180mm-6-bolt');
+    const rs01e203 = getPart('openbikespec.org/part/trp/rs01e-203mm-6-bolt');
+    const rtCl800_180 = getPart('openbikespec.org/part/shimano/rt-cl800-180mm');
+
+    expect(mt7Pro.weightGrams).toBe(255);
+    expect(mt7Pro.weightSource).toBe('claimed');
+    expect(mt7Pro.sku).toBeUndefined();
+    expect(mt7Pro.brake).toEqual({ pistons: 4, recommendedRotorThicknessMm: 2 });
+
+    expect(mt5.weightGrams).toBe(255);
+    expect(mt5.weightSource).toBe('claimed');
+    expect(mt5.sku).toBeUndefined();
+    expect(mt5.brake).toEqual({ pistons: 4, recommendedRotorThicknessMm: 2 });
+
+    expect(dhREvo.weightGrams).toBe(310);
+    expect(dhREvo.weightSource).toBe('claimed');
+    expect(dhREvo.sku).toBeUndefined();
+    expect(dhREvo.brake).toEqual({ pistons: 4, recommendedRotorThicknessMm: 2.3 });
+
+    // Standalone passing brake + rotor thickness pairs evaluate compatible with both parts checked
+    for (const [brake, rotor] of [
+      [mt7Pro, mdrP203],
+      [mt5, stormHc180],
+      [dhREvo, rs01e203],
+    ] as const) {
+      const pair = evaluateBundleCompatibility([brake, rotor], undefined);
+      expect(pair.status).toBe('compatible');
+      expect(pair.checkedParts).toBe(2);
+      expect(pair.mismatches).toEqual([]);
+      expect(pair.warnings).toEqual([]);
+    }
+
+    // Valid full trail/enduro builds: MT7 Pro + 2.0mm MDR-P and DH-R EVO + 2.3mm RS01E
+    const sentinelMd29 = getFrame('openbikespec.org/frame/transition/sentinel/v3/md-29');
+    const lyrik160 = getPart('openbikespec.org/part/rockshox/fs-lyrk-ult-d2-29-160mm-44mm');
+    const eraBar = getPart('openbikespec.org/part/race-face/era-handlebar-35mm-20mm-800mm');
+
+    const maguraBuild = evaluateBuildCompatibility([lyrik160, eraBar, mt7Pro, mdrP203], {
+      frame: sentinelMd29,
+    });
+    expect(maguraBuild.status).toBe('compatible');
+    expect(maguraBuild.mismatches).toEqual([]);
+    expect(maguraBuild.warnings).toEqual([]);
+    expect(maguraBuild.unknownParts).toBe(0);
+
+    const trpBuild = evaluateBuildCompatibility([lyrik160, eraBar, dhREvo, rs01e203], {
+      frame: sentinelMd29,
+    });
+    expect(trpBuild.status).toBe('compatible');
+    expect(trpBuild.mismatches).toEqual([]);
+    expect(trpBuild.warnings).toEqual([]);
+    expect(trpBuild.unknownParts).toBe(0);
+
+    // Rotor thickness recommendation warnings on thinner non-recommended rotors
+    for (const [brake, rotor] of [
+      [mt7Pro, rtCl800_180],
+      [dhREvo, mdrP203],
+      [dhREvo, rtCl800_180],
+    ] as const) {
+      const warn = evaluateBundleCompatibility([brake, rotor], undefined);
+      expect(warn.status).toBe('compatible');
+      expect(warn.mismatches).toEqual([]);
+      expect(warn.warnings.map((w) => w.code)).toEqual(['ROTOR_THICKNESS_RECOMMENDATION']);
+    }
+
+    // Invalid: brand-isolated mineral oil tokens mismatch Shimano mineral and SRAM DOT levers
+    for (const brake of [mt7Pro, mt5, dhREvo]) {
+      for (const leverId of [
+        'openbikespec.org/part/shimano/st-rx820-r',
+        'openbikespec.org/part/sram/ed-riv-d1',
+      ]) {
+        const fluidMismatch = evaluateBundleCompatibility([brake, getPart(leverId)], undefined);
+        expect(fluidMismatch.status).toBe('mismatch');
+        expect(
+          fluidMismatch.mismatches.some((m) => m.comparison.role === 'brake_actuation'),
+        ).toBe(true);
+      }
+
+      // Invalid: post-mount brakes rejected on flat-mount gravel frame; 22.2mm clamp rejected on 23.8mm drop bar
+      const flatMountFail = evaluateBuildCompatibility([brake], {
+        frame: getFrame('openbikespec.org/frame/santa-cruz/stigmata-cc/v4/m'),
+      });
+      expect(flatMountFail.status).toBe('mismatch');
+      expect(flatMountFail.mismatches.some((m) => m.comparison.role === 'brake_mount')).toBe(true);
+
+      const dropBarFail = evaluateBundleCompatibility(
+        [brake, getPart('openbikespec.org/part/salsa/cowchipper-31-8mm-440mm')],
+        undefined,
+      );
+      expect(dropBarFail.status).toBe('mismatch');
+      expect(dropBarFail.mismatches.some((m) => m.comparison.role === 'control_clamp')).toBe(true);
+    }
+  });
 });
