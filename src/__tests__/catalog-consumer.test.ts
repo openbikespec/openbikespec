@@ -11252,4 +11252,217 @@ describe('catalog consumer robustness', () => {
     expect(postOn316Frame.status).toBe('mismatch');
     expect(postOn316Frame.mismatches.some((m) => m.comparison.role === 'seatpost')).toBe(true);
   });
+
+  it('evaluates Surly Bridge Club Gen 1 frames (XS-XL) and 420mm Cocktail Fork across QR, EC34, IS, clearance, and blind-spot checks', () => {
+    const cocktailFork = getPart('openbikespec.org/part/surly/cocktail-fork-420mm');
+    expect(cocktailFork.sku).toBe('FK1181');
+    expect(cocktailFork.weightGrams).toBeNull();
+    expect(cocktailFork.provenance?.originCountries).toEqual([]);
+    expect(cocktailFork.fork).toEqual({ offsetMm: 45, axleToCrownMm: 420, travelMm: 0 });
+    expect(
+      cocktailFork.mounts?.some(
+        (m) => m.location === 'fork_blade' && m.kind === 'boss' && m.bolts === 4 && m.count === 2,
+      ),
+    ).toBe(true);
+
+    for (const [size, expectedSku, hasSeatTubeBoss] of [
+      ['xs', 'FM3796', false],
+      ['s', 'FM3797', true],
+      ['m', 'FM3798', true],
+      ['l', 'FM3799', true],
+      ['xl', 'FM3728', true],
+    ] as const) {
+      const frame = getFrame(`openbikespec.org/frame/surly/bridge-club/gen1/${size}`);
+      expect(frame.sku).toBe(expectedSku);
+      expect(frame.weightGrams).toBeNull();
+      expect(frame.maxSystemWeightKg).toBeUndefined();
+      expect(frame.provenance?.originCountries).toEqual([]);
+      expect(frame.stockForkId).toBe(cocktailFork.id);
+      expect(frame.geometry?.fork).toEqual(cocktailFork.fork);
+      expect(frame.mounts?.some((m) => m.location === 'seat_tube' && m.kind === 'boss')).toBe(
+        hasSeatTubeBoss,
+      );
+    }
+
+    const bcM = getFrame('openbikespec.org/frame/surly/bridge-club/gen1/m');
+
+    const ec34Headset = {
+      name: 'Synthetic EC34/28.6 EC34/30 Headset',
+      type: 'headset',
+      interfaces: [
+        { role: 'headset', position: 'upper' as const, spec: 'EC34/28.6' },
+        { role: 'headset', position: 'lower' as const, spec: 'EC34/30' },
+        { role: 'crown_race', spec: '30' },
+      ],
+    };
+    const qr275Wheelset = {
+      name: 'Synthetic 27.5 QR-100/QR-135 Wheelset',
+      type: 'wheelset',
+      interfaces: [
+        { role: 'axle', position: 'front' as const, spec: 'QR-100' },
+        { role: 'axle', position: 'rear' as const, spec: 'QR-135' },
+        { role: 'wheel_bsd', spec: '584' },
+        { role: 'rotor_mount', spec: 'centerlock' },
+        { role: 'freehub', spec: 'Micro Spline' },
+      ],
+    };
+    const qr700Wheelset = {
+      name: 'Synthetic 700c QR-100/QR-135 Wheelset',
+      type: 'wheelset',
+      interfaces: [
+        { role: 'axle', position: 'front' as const, spec: 'QR-100' },
+        { role: 'axle', position: 'rear' as const, spec: 'QR-135' },
+        { role: 'wheel_bsd', spec: '622' },
+        { role: 'rotor_mount', spec: 'centerlock' },
+        { role: 'freehub', spec: 'Micro Spline' },
+      ],
+    };
+
+    // Valid 27.5+ rigid touring build: EC34/28.6+EC34/30 headset, QR-100/QR-135 wheels, BSA-73, 1x12, 27.2mm seatpost, 180mm rotor, 27.5x2.8" max tire
+    const rigid275Build = evaluateBuildCompatibility(
+      [
+        ec34Headset,
+        qr275Wheelset,
+        getPart('openbikespec.org/part/shimano/bb-mt801'),
+        getPart('openbikespec.org/part/shimano/fc-m8100-1-32t-170mm'),
+        getPart('openbikespec.org/part/shimano/rd-m8100-sgs'),
+        getPart('openbikespec.org/part/shimano/sl-m8100-r'),
+        getPart('openbikespec.org/part/shimano/cs-m8100-12-10-51t'),
+        getPart('openbikespec.org/part/shimano/cn-m8100'),
+        getPart('openbikespec.org/part/thomson/elite-27-2-330mm-0mm'),
+        getPart('openbikespec.org/part/shimano/rt-cl800-180mm'),
+        {
+          name: 'Synthetic 27.5x2.80 Tire',
+          type: 'tire',
+          tire: { bsdMm: 584, widthMm: 71.1 },
+          interfaces: [{ role: 'wheel_bsd', spec: '584' }],
+        },
+      ],
+      { frame: bcM, stockFork: cocktailFork },
+    );
+    expect(rigid275Build.status).toBe('compatible');
+    expect(rigid275Build.mismatches).toEqual([]);
+    expect(rigid275Build.warnings).toEqual([]);
+    expect(rigid275Build.unknownParts).toBe(0);
+
+    // Valid 700c touring build with 27.2mm suspension seatpost and 700x47mm max tire
+    const touring700Build = evaluateBuildCompatibility(
+      [
+        ec34Headset,
+        qr700Wheelset,
+        getPart('openbikespec.org/part/redshift/shockstop-endurance-seatpost-27-2-350mm'),
+        {
+          name: 'Synthetic 700x47mm Tire',
+          type: 'tire',
+          tire: { bsdMm: 622, widthMm: 47 },
+          interfaces: [{ role: 'wheel_bsd', spec: '622' }],
+        },
+      ],
+      { frame: bcM, stockFork: cocktailFork },
+    );
+    expect(touring700Build.status).toBe('compatible');
+    expect(touring700Build.mismatches).toEqual([]);
+    expect(touring700Build.warnings).toEqual([]);
+    expect(touring700Build.unknownParts).toBe(0);
+
+    // Invalid: tapered 40mm crown-race fork rejected on EC34/30 straight 1-1/8" head tube
+    const taperedForkOnBc = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/enve/adventure-fork-49mm')],
+      { frame: bcM, stockFork: cocktailFork },
+    );
+    expect(taperedForkOnBc.status).toBe('mismatch');
+    expect(taperedForkOnBc.mismatches.some((m) => m.comparison.role === 'crown_race')).toBe(true);
+
+    // Invalid: 15x110 / 12x148 Boost thru-axle wheelset rejected on QR-100 / QR-135 dropouts
+    const boostTaWheelsOnBc = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/dt-swiss/ex-1700-classic-30-27-5-boost-centerlock-xd')],
+      { frame: bcM, stockFork: cocktailFork },
+    );
+    expect(boostTaWheelsOnBc.status).toBe('mismatch');
+    expect(boostTaWheelsOnBc.mismatches.some((m) => m.comparison.key === 'axle::front')).toBe(
+      true,
+    );
+    expect(boostTaWheelsOnBc.mismatches.some((m) => m.comparison.key === 'axle::rear')).toBe(true);
+
+    // Invalid: 30.9mm seatpost rejected on 27.2mm seat tube
+    const post309OnBc = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/bikeyoke/revive-3-0-30-9-160mm')],
+      { frame: bcM, stockFork: cocktailFork },
+    );
+    expect(post309OnBc.status).toBe('mismatch');
+    expect(post309OnBc.mismatches.some((m) => m.comparison.role === 'seatpost')).toBe(true);
+
+    // Invalid: 700x50mm tire exceeds 700x47mm max clearance
+    const tire700x50OnBc = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/teravail/rutland-gen-2-700x50c-durable')],
+      { frame: bcM, stockFork: cocktailFork },
+    );
+    expect(tire700x50OnBc.status).toBe('mismatch');
+    expect(tire700x50OnBc.mismatches.some((m) => m.comparison.role === 'tire_clearance')).toBe(
+      true,
+    );
+
+    // Warning: 203mm unpositioned rotor exceeds 180mm rear max (while fitting 203mm front max on Cocktail Fork)
+    const rotor203OnBc = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/trp/rs01e-203mm-6-bolt')],
+      { frame: bcM, stockFork: cocktailFork },
+    );
+    expect(rotor203OnBc.status).toBe('compatible');
+    expect(rotor203OnBc.warnings.some((w) => w.code === 'ROTOR_POSITION_LIMIT')).toBe(true);
+
+    // Invalid: SRAM UDH Full Mount Transmission derailleur rejected on integrated standard hanger
+    const udhRdOnBc = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/sram/rd-gx-e-b1')],
+      { frame: bcM, stockFork: cocktailFork },
+    );
+    expect(udhRdOnBc.status).toBe('mismatch');
+    expect(udhRdOnBc.mismatches.some((m) => m.comparison.role === 'derailleur_hanger')).toBe(true);
+
+    // Invalid: 42T 1x crankset exceeds 40T 1x Boost chainring clearance
+    const crank42tOnBc = evaluateBuildCompatibility(
+      [
+        {
+          name: 'Synthetic 42T 1x Crankset',
+          type: 'crankset',
+          crankset: { armLengthMm: 170, chainrings: [42], chainlineMm: 52 },
+          interfaces: [
+            { role: 'crank_spindle', spec: 'HTII-24', params: { spindleWidth: 'mtb' } },
+          ],
+        },
+      ],
+      { frame: bcM, stockFork: cocktailFork },
+    );
+    expect(crank42tOnBc.status).toBe('mismatch');
+    expect(
+      crank42tOnBc.mismatches.some(
+        (m) => m.comparison.key === 'drivetrain::frame_chainring_clearance',
+      ),
+    ).toBe(true);
+
+    // Pinned Layer 3 blind spot #1: 27.2mm internal dropper currently passes silently when frame omits dropperRouting
+    // (despite Surly stating Dropper Post Compatible: No).
+    const internalDropperOnBc = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/oneup/dropper-post-v3-27-2-90mm')],
+      { frame: bcM, stockFork: cocktailFork },
+    );
+    expect(internalDropperOnBc.status).toBe('compatible');
+    expect(internalDropperOnBc.warnings).toEqual([]);
+
+    // Pinned Layer 3 blind spot #2: post_mount calipers currently hard-mismatch IS mounts without an adapter warning.
+    const spykeOnBc = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/trp/spyke-post-mount')],
+      { frame: bcM, stockFork: cocktailFork },
+    );
+    expect(spykeOnBc.status).toBe('mismatch');
+    expect(spykeOnBc.mismatches.some((m) => m.comparison.role === 'brake_mount')).toBe(true);
+
+    // Pinned Layer 3 blind spot #3: 47.5mm road_wide 40T crank currently passes on BSA-73 without a chainline warning
+    // (40T 1x on Bridge Club requires Boost chainline; non-Boost Mtn max is 34T).
+    const roadWide40tOnBc = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/sram/fc-apx-1w-d1-40t-170mm')],
+      { frame: bcM, stockFork: cocktailFork },
+    );
+    expect(roadWide40tOnBc.status).toBe('compatible');
+    expect(roadWide40tOnBc.warnings).toEqual([]);
+  });
 });
