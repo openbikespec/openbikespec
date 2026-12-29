@@ -9441,4 +9441,187 @@ describe('catalog consumer robustness', () => {
     expect(mixedMountBike.mismatches).toEqual([]);
     expect(mixedMountBike.warnings).toEqual([]);
   });
+
+  it('validates Hayes Dominion A4 4-piston DOT hydraulic brake and D-Series 1.95mm 6-bolt rotors', () => {
+    const dominionA4 = getPart('openbikespec.org/part/hayes/dominion-a4');
+    const dSeries180 = getPart('openbikespec.org/part/hayes/d-series-180mm-6-bolt');
+    const dSeries203 = getPart('openbikespec.org/part/hayes/d-series-203mm-6-bolt');
+
+    expect(dominionA4.type).toBe('brake');
+    expect(dominionA4.model).toBe('Dominion A4');
+    expect(dominionA4.sku).toBeUndefined();
+    expect(dominionA4.weightGrams).toBe(310);
+    expect(dominionA4.weightSource).toBe('claimed');
+    expect(dominionA4.brake).toEqual({ pistons: 4, recommendedRotorThicknessMm: 1.95 });
+    expect(dominionA4.provenance?.originCountries).toEqual([]);
+
+    expect(dSeries180.type).toBe('rotor');
+    expect(dSeries180.model).toBe('D-Series');
+    expect(dSeries180.sku).toBe('98-36153-K002');
+    expect(dSeries180.weightGrams).toBeNull();
+    expect(dSeries180.weightSource).toBeUndefined();
+    expect(dSeries180.rotor).toEqual({ diameterMm: 180, thicknessMm: 1.95 });
+    expect(dSeries180.provenance?.originCountries).toEqual([]);
+
+    expect(dSeries203.type).toBe('rotor');
+    expect(dSeries203.model).toBe('D-Series');
+    expect(dSeries203.sku).toBe('98-36153-K001');
+    expect(dSeries203.weightGrams).toBeNull();
+    expect(dSeries203.weightSource).toBeUndefined();
+    expect(dSeries203.rotor).toEqual({ diameterMm: 203, thicknessMm: 1.95 });
+    expect(dSeries203.provenance?.originCountries).toEqual([]);
+
+    const yetiLg = getFrame('openbikespec.org/frame/yeti/sb140-29/2026/lg');
+    const yetiShock = yetiLg.stockShockId ? getPart(yetiLg.stockShockId) : undefined;
+    const spurLgLow = getFrame('openbikespec.org/frame/transition/spur/v2/lg-low');
+    const spurShock = spurLgLow.stockShockId ? getPart(spurLgLow.stockShockId) : undefined;
+    const lyrik160 = getPart('openbikespec.org/part/rockshox/fs-lyrk-ult-d2-29-160mm-44mm');
+    const pike130 = getPart('openbikespec.org/part/rockshox/fs-pike-ult-c2-29-130mm-44mm');
+    const reserve30HdXd = getPart('openbikespec.org/part/reserve/30-hd-carbon-29-boost-dt350-6-bolt-xd');
+    const loamBar = getPart('openbikespec.org/part/pnw/loam-carbon-handlebar-35mm-38mm');
+
+    // Valid enduro build: Yeti SB140 (2026, LG) + Lyrik 160 + Reserve 30|HD 6-bolt + Dominion A4 + D-Series 203mm
+    const yetiHayesBuild = evaluateBuildCompatibility(
+      [
+        lyrik160,
+        getPart('openbikespec.org/part/cane-creek/40-is41-is52-40'),
+        loamBar,
+        reserve30HdXd,
+        dominionA4,
+        dSeries203,
+      ],
+      { frame: yetiLg, stockShock: yetiShock },
+    );
+    expect(yetiHayesBuild.status).toBe('compatible');
+    expect(yetiHayesBuild.mismatches).toEqual([]);
+    expect(yetiHayesBuild.warnings).toEqual([]);
+    expect(yetiHayesBuild.unknownParts).toBe(0);
+
+    // Valid downcountry build: Transition Spur V2 (LG, Low; 200mm max rear rotor) + Dominion A4 + D-Series 180mm
+    const spurHayes180Build = evaluateBuildCompatibility(
+      [
+        pike130,
+        getPart('openbikespec.org/part/cane-creek/40-is42-is52-40'),
+        loamBar,
+        reserve30HdXd,
+        dominionA4,
+        dSeries180,
+      ],
+      { frame: spurLgLow, stockShock: spurShock },
+    );
+    expect(spurHayes180Build.status).toBe('compatible');
+    expect(spurHayes180Build.mismatches).toEqual([]);
+    expect(spurHayes180Build.warnings).toEqual([]);
+    expect(spurHayes180Build.unknownParts).toBe(0);
+
+    // Valid cross-brand rotor thickness compatibility (diff < 0.15mm):
+    // Dominion A4 (1.95mm rec) + Magura Storm HC 203mm (2.0mm) & SRAM CenterLine 180mm (1.85mm)
+    for (const rotorId of [
+      'openbikespec.org/part/magura/storm-hc-203mm-6-bolt',
+      'openbikespec.org/part/sram/rt-cln-a2-180mm-6-bolt',
+    ]) {
+      const res = evaluateBuildCompatibility(
+        [lyrik160, loamBar, reserve30HdXd, dominionA4, getPart(rotorId)],
+        { frame: yetiLg, stockShock: yetiShock },
+      );
+      expect(res.status).toBe('compatible');
+      expect(res.mismatches).toEqual([]);
+      expect(res.warnings).toEqual([]);
+    }
+
+    // Valid cross-brand brake compatibility with 1.95mm D-Series rotor: SRAM Maven (1.85-2.0mm) & Hope Tech 4 V4 (max 3.3mm)
+    for (const brakeId of [
+      'openbikespec.org/part/sram/db-mvn-slv-a1',
+      'openbikespec.org/part/hope/tech-4-v4',
+    ]) {
+      const res = evaluateBuildCompatibility(
+        [lyrik160, loamBar, reserve30HdXd, getPart(brakeId), dSeries203],
+        { frame: yetiLg, stockShock: yetiShock },
+      );
+      expect(res.status).toBe('compatible');
+      expect(res.mismatches).toEqual([]);
+      expect(res.warnings).toEqual([]);
+    }
+
+    // Advisory rotor-thickness warnings (diff >= 0.15mm):
+    // Dominion A4 (1.95mm rec) + Hope Floating 180mm (1.80mm) or Shimano SM-RT86 180mm (1.75mm)
+    for (const thinRotorId of [
+      'openbikespec.org/part/hope/floating-rotor-180mm-6-bolt',
+      'openbikespec.org/part/shimano/sm-rt86-180mm',
+    ]) {
+      const res = evaluateBundleCompatibility([dominionA4, getPart(thinRotorId)], undefined);
+      expect(res.status).toBe('compatible');
+      expect(res.mismatches).toEqual([]);
+      expect(res.warnings.map((w) => w.code)).toEqual(['ROTOR_THICKNESS_RECOMMENDATION']);
+    }
+
+    // Advisory rotor-thickness warning: D-Series 180mm (1.95mm) + Shimano BR-M8120 (1.80mm rec)
+    const dSeriesWithBrM8120 = evaluateBundleCompatibility(
+      [getPart('openbikespec.org/part/shimano/br-m8120'), dSeries180],
+      undefined,
+    );
+    expect(dSeriesWithBrM8120.status).toBe('compatible');
+    expect(dSeriesWithBrM8120.mismatches).toEqual([]);
+    expect(dSeriesWithBrM8120.warnings.map((w) => w.code)).toEqual([
+      'ROTOR_THICKNESS_RECOMMENDATION',
+    ]);
+
+    // Invalid: DOT 5.1 Dominion A4 rejects Shimano mineral-oil, Shimano LV mineral-oil, and mechanical short-pull levers
+    for (const leverId of [
+      'openbikespec.org/part/shimano/bl-m9120',
+      'openbikespec.org/part/shimano/bl-m8200',
+      'openbikespec.org/part/microshift/sb-g7000-b',
+    ]) {
+      const res = evaluateBundleCompatibility([dominionA4, getPart(leverId)], undefined);
+      expect(res.status).toBe('mismatch');
+      expect(res.mismatches.some((m) => m.comparison.role === 'brake_actuation')).toBe(true);
+    }
+
+    // Invalid: 22.2mm MTB bar clamp rejects 23.8mm drop bar
+    const dominionOnDropBar = evaluateBundleCompatibility(
+      [dominionA4, getPart('openbikespec.org/part/ritchey/wcs-beacon-31-8mm-440mm')],
+      undefined,
+    );
+    expect(dominionOnDropBar.status).toBe('mismatch');
+    expect(dominionOnDropBar.mismatches.some((m) => m.comparison.role === 'control_clamp')).toBe(
+      true,
+    );
+
+    // Invalid: post-mount Dominion A4 rejects flat-mount gravel frames/forks
+    const waheelaL = getFrame('openbikespec.org/frame/otso/waheela-c/gen1/l');
+    const waheelaFork = waheelaL.stockForkId ? getPart(waheelaL.stockForkId) : undefined;
+    const dominionOnFlatMount = evaluateBuildCompatibility([dominionA4], {
+      frame: waheelaL,
+      stockFork: waheelaFork,
+    });
+    expect(dominionOnFlatMount.status).toBe('mismatch');
+    expect(dominionOnFlatMount.mismatches.some((m) => m.comparison.role === 'brake_mount')).toBe(
+      true,
+    );
+
+    // Invalid: 6-bolt D-Series 180mm and 203mm rotors reject Center Lock wheelset
+    const ex1700Cl = getPart('openbikespec.org/part/dt-swiss/ex-1700-classic-30-29-boost-centerlock-xd');
+    for (const rotor of [dSeries180, dSeries203]) {
+      const res = evaluateBundleCompatibility([ex1700Cl, rotor], undefined);
+      expect(res.status).toBe('mismatch');
+      expect(res.mismatches.some((m) => m.comparison.role === 'rotor_mount')).toBe(true);
+    }
+
+    // Invalid: 203mm D-Series rotor exceeds 200mm max rotor limits on Transition Spur V2 + SID SL Ultimate
+    const dSeries203OnSpur = evaluateBuildCompatibility(
+      [getPart('openbikespec.org/part/rockshox/fs-sids-ult3-d1-29-110mm-44mm'), dSeries203],
+      {
+        frame: spurLgLow,
+        stockShock: spurShock,
+      },
+    );
+    expect(dSeries203OnSpur.status).toBe('mismatch');
+    expect(dSeries203OnSpur.mismatches.some((m) => m.comparison.role === 'brake_mount')).toBe(true);
+
+    // Documented Layer 3 blind spot (Run 12): standalone passing brake+rotor thickness returns status 'unknown'
+    const standalonePassing = evaluateBundleCompatibility([dominionA4, dSeries203], undefined);
+    expect(standalonePassing.status).toBe('unknown');
+    expect(standalonePassing.checkedParts).toBe(0);
+    expect(standalonePassing.mismatches).toEqual([]);
+  });
 });
