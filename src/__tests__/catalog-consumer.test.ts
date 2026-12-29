@@ -11099,4 +11099,157 @@ describe('catalog consumer robustness', () => {
       expect(hooklessSilentPass.warnings).toEqual([]);
     }
   });
+
+  it('validates Redshift ShockStop Suspension Stem, Endurance Seatpost, and Kitchen Sink Handlebars', () => {
+    const shockstopStem = getPart(
+      'openbikespec.org/part/redshift/shockstop-suspension-stem-31-8mm-90mm',
+    );
+    const shockstopPost = getPart(
+      'openbikespec.org/part/redshift/shockstop-endurance-seatpost-27-2-350mm',
+    );
+    const kitchenSink = getPart(
+      'openbikespec.org/part/redshift/kitchen-sink-handlebar-31-8mm-440mm',
+    );
+    const kitchenSinkLoop = getPart(
+      'openbikespec.org/part/redshift/kitchen-sink-handlebar-loop-31-8mm-440mm',
+    );
+
+    expect(shockstopStem.sku).toBe('RS-40-01');
+    expect(shockstopStem.weightGrams).toBe(266);
+    expect(shockstopStem.weightSource).toBe('claimed');
+    expect(shockstopStem.maxSystemWeightKg).toBeUndefined();
+    expect(shockstopStem.provenance?.originCountries).toEqual([]);
+    expect(shockstopStem.stem).toEqual({
+      lengthMm: 90,
+      angleDeg: 6,
+      reversible: true,
+      stackHeightMm: 40,
+    });
+
+    expect(shockstopPost.sku).toBe('RS-50-01');
+    expect(shockstopPost.weightGrams).toBe(547);
+    expect(shockstopPost.weightSource).toBe('claimed');
+    expect(shockstopPost.maxSystemWeightKg).toBeUndefined();
+    expect(shockstopPost.provenance?.originCountries).toEqual([]);
+    expect(shockstopPost.seatpost).toEqual({
+      lengthMm: 350,
+      minInsertionMm: 75,
+      fullInsertionMm: 260,
+      stackHeightMm: 90,
+    });
+    expect(shockstopPost.seatpost?.travelMm).toBeUndefined();
+    expect(
+      (shockstopPost.seatpost?.fullInsertionMm ?? 0) + (shockstopPost.seatpost?.stackHeightMm ?? 0),
+    ).toBe(shockstopPost.seatpost?.lengthMm);
+
+    expect(kitchenSink.sku).toBe('RS-60-01');
+    expect(kitchenSink.weightGrams).toBe(362);
+    expect(kitchenSinkLoop.sku).toBe('RS-60-04');
+    expect(kitchenSinkLoop.weightGrams).toBe(472);
+    expect((kitchenSinkLoop.weightGrams ?? 0) - (kitchenSink.weightGrams ?? 0)).toBe(110);
+    for (const bar of [kitchenSink, kitchenSinkLoop]) {
+      expect(bar.model).toBe('Kitchen Sink Handlebar');
+      expect(bar.weightSource).toBe('claimed');
+      expect(bar.provenance?.originCountries).toEqual([]);
+      expect(bar.handlebar).toEqual({
+        barStyle: 'drop-bar',
+        widthMm: 440,
+        widthMeasuredAt: 'hoods',
+        riseMm: 20,
+        backsweepDeg: 7,
+        reachMm: 70,
+        dropMm: 110,
+        flareDeg: 25,
+      });
+    }
+
+    const grxRight = getPart('openbikespec.org/part/shimano/st-rx820-r');
+    const grxLeft = getPart('openbikespec.org/part/shimano/bl-rx820-l');
+
+    // Valid full Redshift cockpit builds on Salsa Cutthroat C 56cm (27.2mm seat tube, 28.6_threadless stock fork)
+    const cutthroat56 = getFrame('openbikespec.org/frame/salsa/cutthroat-c/2026/56');
+    const cutthroatFork = cutthroat56.stockForkId ? getPart(cutthroat56.stockForkId) : undefined;
+    for (const bar of [kitchenSink, kitchenSinkLoop]) {
+      const cutthroatBuild = evaluateBuildCompatibility(
+        [shockstopStem, shockstopPost, bar, grxRight, grxLeft],
+        { frame: cutthroat56, stockFork: cutthroatFork },
+      );
+      expect(cutthroatBuild.status).toBe('compatible');
+      expect(cutthroatBuild.mismatches).toEqual([]);
+      expect(cutthroatBuild.warnings).toEqual([]);
+      expect(cutthroatBuild.unknownParts).toBe(0);
+    }
+
+    // Valid with SEATPOST_FULL_INSERTION warning on Cannondale Topstone Carbon Gen 3 56cm (170mm max insertion)
+    // and Specialized S-Works Crux 56cm (200mm max insertion): 75mm min fits, 260mm full cannot slam completely.
+    const topstone56 = getFrame('openbikespec.org/frame/cannondale/topstone-carbon/gen3/56');
+    const topstoneFork = topstone56.stockForkId ? getPart(topstone56.stockForkId) : undefined;
+    const crux56 = getFrame('openbikespec.org/frame/specialized/s-works-crux/2026/56');
+    const cruxFork = crux56.stockForkId ? getPart(crux56.stockForkId) : undefined;
+    for (const [frame, stockFork] of [
+      [topstone56, topstoneFork],
+      [crux56, cruxFork],
+    ] as const) {
+      const gravelBuild = evaluateBuildCompatibility(
+        [shockstopStem, shockstopPost, kitchenSink, grxRight, grxLeft],
+        { frame, stockFork },
+      );
+      expect(gravelBuild.status).toBe('compatible');
+      expect(gravelBuild.mismatches).toEqual([]);
+      expect(gravelBuild.warnings.map((w) => w.code)).toEqual(['SEATPOST_FULL_INSERTION']);
+      expect(gravelBuild.unknownParts).toBe(0);
+    }
+
+    // Invalid steerer clamp: 28.6_threadless ShockStop Stem rejected on 31.8_threadless Canyon Endurace CF fork
+    // (while 27.2mm ShockStop Endurance Seatpost fits Endurace CF cleanly).
+    const enduraceM = getFrame('openbikespec.org/frame/canyon/endurace-cf/r129/m');
+    const enduraceFork = enduraceM.stockForkId ? getPart(enduraceM.stockForkId) : undefined;
+    const stemOnEndurace = evaluateBuildCompatibility([shockstopStem, kitchenSink], {
+      frame: enduraceM,
+      stockFork: enduraceFork,
+    });
+    expect(stemOnEndurace.status).toBe('mismatch');
+    expect(stemOnEndurace.mismatches.some((m) => m.comparison.role === 'steerer')).toBe(true);
+
+    const postOnEndurace = evaluateBuildCompatibility([shockstopPost], {
+      frame: enduraceM,
+      stockFork: enduraceFork,
+    });
+    expect(postOnEndurace.status).toBe('compatible');
+    expect(postOnEndurace.mismatches).toEqual([]);
+    expect(postOnEndurace.warnings).toEqual([]);
+
+    // Invalid handlebar clamp: 31.8mm ShockStop Stem rejected with 35.0mm Race Face Era bar,
+    // and 31.8mm Kitchen Sink bars rejected with 35.0mm Race Face Turbine stem.
+    const shockstopWith35Bar = evaluateBundleCompatibility(
+      [shockstopStem, getPart('openbikespec.org/part/race-face/era-handlebar-35mm-20mm-800mm')],
+      undefined,
+    );
+    expect(shockstopWith35Bar.status).toBe('mismatch');
+    expect(
+      shockstopWith35Bar.mismatches.some((m) => m.comparison.role === 'handlebar_clamp'),
+    ).toBe(true);
+
+    const turbineStem35 = getPart('openbikespec.org/part/race-face/turbine-stem-35mm-50mm');
+    const mtbShifter = getPart('openbikespec.org/part/shimano/sl-m8100-r');
+    for (const bar of [kitchenSink, kitchenSinkLoop]) {
+      const stem35Mismatch = evaluateBundleCompatibility([turbineStem35, bar], undefined);
+      expect(stem35Mismatch.status).toBe('mismatch');
+      expect(
+        stem35Mismatch.mismatches.some((m) => m.comparison.role === 'handlebar_clamp'),
+      ).toBe(true);
+
+      const mtbControlMismatch = evaluateBundleCompatibility([bar, mtbShifter], undefined);
+      expect(mtbControlMismatch.status).toBe('mismatch');
+      expect(
+        mtbControlMismatch.mismatches.some((m) => m.comparison.role === 'control_clamp'),
+      ).toBe(true);
+    }
+
+    // Invalid seatpost diameter: 27.2mm ShockStop Endurance Seatpost rejected on 31.6mm Kona Sutra LTD frame
+    const sutra54 = getFrame('openbikespec.org/frame/kona/sutra-ltd/2026/54');
+    const postOn316Frame = evaluateBuildCompatibility([shockstopPost], { frame: sutra54 });
+    expect(postOn316Frame.status).toBe('mismatch');
+    expect(postOn316Frame.mismatches.some((m) => m.comparison.role === 'seatpost')).toBe(true);
+  });
 });
