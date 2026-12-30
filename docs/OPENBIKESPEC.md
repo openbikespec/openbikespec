@@ -131,7 +131,7 @@ All `FrameGeometry` values use the BB-origin coordinate system (`+X` forward, `+
 | `seatTubeLengthCcMm` | Seat tube length from BB center to top-tube centerline intersection (center-to-center) |
 | `effectiveTopTubeMm` | Horizontal distance from top-center of head tube to seat-tube centerline |
 | `wheelbaseMm` | Horizontal distance from front axle center to rear axle center |
-| `standoverMm` | Manufacturer-published vertical height from ground to top tube midpoint; omit if unpublished (record reference tire in `notes` when stated) |
+| `standoverMm` | Manufacturer-published vertical height from ground to top tube (measurement point varies by brand). Omit if unpublished, and record any stated reference tire in `notes`. |
 | `rearTravelMm` | Manufacturer-published vertical rear wheel travel (0 or omitted for hardtails/rigid) |
 | `fork` | Reference fork metrics (`offsetMm`, `axleToCrownMm`, `travelMm`, `sagPercent`) used to publish the geometry chart |
 
