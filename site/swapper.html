@@ -171,6 +171,17 @@
           gap: 0.85rem 1.25rem;
         }
 
+        .demo-overview {
+          display: grid;
+          grid-template-columns: 1fr;
+        }
+
+        @media (min-width: 760px) {
+          .demo-overview {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+          }
+        }
+
         .workbench {
           display: grid;
           grid-template-columns: 1fr;
@@ -238,6 +249,45 @@
             color: var(--ink);
             text-decoration-color: var(--ink);
           }
+        }
+
+        .overview-col {
+          padding: 0.85rem 1.15rem;
+          display: flex;
+          flex-direction: column;
+          gap: 0.45rem;
+          min-inline-size: 0;
+        }
+
+        .overview-col:not(:first-child) {
+          border-block-start: 1px solid var(--rule-hairline);
+        }
+
+        @media (min-width: 760px) {
+          .overview-col:not(:first-child) {
+            border-block-start: 0;
+            border-inline-start: 1px solid var(--rule-hairline);
+          }
+        }
+
+        .overview-list {
+          list-style: square;
+          padding-inline-start: 1.15rem;
+          display: flex;
+          flex-direction: column;
+          gap: 0.35rem;
+          font-size: var(--text-body);
+          color: var(--ink-muted);
+        }
+
+        .overview-list strong {
+          color: var(--ink);
+          font-weight: 600;
+        }
+
+        .overview-list code {
+          font-size: var(--text-sm);
+          color: var(--ink);
         }
 
         .page-title {
@@ -1039,6 +1089,26 @@
             <button type="button" class="btn" data-scenario="clean" disabled>Clean build</button>
             <button type="button" class="btn" data-scenario="warning" disabled>Spacer warning</button>
             <button type="button" class="btn" data-scenario="conflict" disabled>Conflicts</button>
+          </div>
+        </div>
+
+        <div class="sheet demo-overview">
+          <div class="overview-col">
+            <h2 class="section-heading">What this demo uses</h2>
+            <ul class="overview-list">
+              <li><strong>Catalog geometry:</strong> Renders each frame, fork, wheel, and stay width directly from published dimensions in <code>catalog-v0.1.json</code>.</li>
+              <li><strong>Mechanical fit checks:</strong> Runs <code>evaluateBuildCompatibility()</code> in the browser to separate hard mismatches from spacer or clearance warnings.</li>
+              <li><strong>Inspectable records:</strong> Exposes every active frame, groupset, and part record alongside the raw JSON output.</li>
+            </ul>
+          </div>
+          <div class="overview-col">
+            <h2 class="section-heading">Other things to potentially build</h2>
+            <ul class="overview-list">
+              <li><strong>Geometry comparisons:</strong> Overlay frames at the bottom bracket to compare stack, reach, and wheelbase.</li>
+              <li><strong>Weight and build sheets:</strong> Sum component weights and attach measured grams, prices, or store SKUs via <code>extensions</code>.</li>
+              <li><strong>Marketplace fit checks:</strong> Match classified listings or shop carts against a rider's frame ID to catch incompatible parts.</li>
+              <li><strong>Service and wear logs:</strong> Track chain mileage, service intervals, and torque specs keyed to canonical part IDs.</li>
+            </ul>
           </div>
         </div>
 
