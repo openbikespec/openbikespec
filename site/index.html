@@ -2,63 +2,1187 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light dark" />
-    <title>OpenBikeSpec (v0.1)</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light" />
+    <title>OpenBikeSpec: A Base Layer for Bike Builders</title>
     <style>
-      body {
-        font-family: system-ui, -apple-system, sans-serif;
-        line-height: 1.6;
-        max-width: 44rem;
-        margin: 2.5rem auto;
-        padding: 0 1.25rem;
+      @layer base, layout, components;
+
+      @layer base {
+        :root {
+          --bg-vellum: #f5f0e4;
+          --surface: #faf7f0;
+          --surface-recessed: #ede6d6;
+          --surface-foundation: #f2ece0;
+          --surface-engine: #f6f1e6;
+          --surface-tint: #f7e6e1;
+          --ink: #181a1d;
+          --ink-muted: #4f565e;
+          --rule-hairline: #c7bda7;
+          --accent: #b83e26;
+          --accent-hover: #99311d;
+          --status-ok: #1e5c4a;
+          --status-warn: #8f5a12;
+          --status-err: #b83e26;
+
+          --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+          --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+          --text-h1: clamp(2rem, 1.35rem + 2.2vw, 2.85rem);
+          --text-subhead: 1.0625rem;
+          --text-body: 0.9375rem;
+          --text-sm: 0.8125rem;
+        }
+
+        html {
+          box-sizing: border-box;
+        }
+
+        body {
+          margin: 0;
+          min-block-size: 100%;
+          background-color: var(--bg-vellum);
+          background-image:
+            linear-gradient(to right, rgba(24, 26, 29, 0.05) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(24, 26, 29, 0.05) 1px, transparent 1px),
+            linear-gradient(to right, rgba(24, 26, 29, 0.095) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(24, 26, 29, 0.095) 1px, transparent 1px);
+          background-size: 24px 24px, 24px 24px, 96px 96px, 96px 96px;
+          color: var(--ink);
+          font-family: var(--font-sans);
+          font-size: var(--text-body);
+          line-height: 1.5;
+          text-align: start;
+          -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3 {
+          margin: 0;
+          text-wrap: balance;
+          color: var(--ink);
+        }
+
+        p {
+          margin: 0;
+          text-wrap: pretty;
+        }
+
+        a {
+          color: inherit;
+        }
+
+        code, pre {
+          font-family: var(--font-mono);
+          font-variant-numeric: tabular-nums;
+        }
+
+        pre {
+          margin: 0;
+          overflow-x: auto;
+        }
+
+        ul {
+          margin: 0;
+          padding: 0;
+          list-style: none;
+        }
+
+        :where(a:any-link, button, pre[tabindex="0"], [data-layer-hit][tabindex="0"]):focus-visible {
+          outline: 2.5px solid var(--accent);
+          outline-offset: 3px;
+        }
+
+        .visually-hidden:where(:not(:focus-within, :active)) {
+          position: absolute !important;
+          clip-path: inset(50%) !important;
+          overflow: hidden !important;
+          inline-size: 1px !important;
+          block-size: 1px !important;
+          margin: -1px !important;
+          padding: 0 !important;
+          border: 0 !important;
+          white-space: nowrap !important;
+        }
+
+        .skip-link:where(:focus-visible, :active) {
+          position: fixed;
+          inset-block-start: 0.75rem;
+          inset-inline-start: 0.75rem;
+          z-index: 50;
+          padding-block: 0.5rem;
+          padding-inline: 0.875rem;
+          background-color: var(--ink);
+          color: var(--surface);
+          font-family: var(--font-mono);
+          font-size: var(--text-sm);
+          text-decoration: none;
+          border: 1.5px solid var(--ink);
+        }
       }
-      code {
-        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-        font-size: 0.92em;
+
+      @layer layout {
+        .page-shell {
+          max-inline-size: 64rem;
+          margin-inline: auto;
+          padding-block: 1.5rem 2.5rem;
+          padding-inline: 1rem;
+          display: flex;
+          flex-direction: column;
+          gap: 1.5rem;
+        }
+
+        @media (min-width: 640px) {
+          .page-shell {
+            padding-block: 2rem 3rem;
+            padding-inline: 1.5rem;
+            gap: 1.75rem;
+          }
+        }
+
+        .site-header {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: baseline;
+          justify-content: space-between;
+          gap: 0.75rem 1.5rem;
+          padding-block-end: 0.875rem;
+          border-block-end: 1.5px solid var(--ink);
+        }
+
+        .primary-nav ul {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: 0.5rem 1.25rem;
+        }
+
+        main {
+          display: flex;
+          flex-direction: column;
+          gap: 1.5rem;
+        }
+
+        .hero {
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: 1.25rem;
+          align-items: end;
+          padding-block: 0.25rem;
+        }
+
+        @media (min-width: 860px) {
+          .hero {
+            grid-template-columns: minmax(0, 1fr) minmax(17.5rem, 22rem);
+            gap: 2rem;
+          }
+        }
+
+        .architecture-section {
+          display: flex;
+          flex-direction: column;
+          gap: 0.75rem;
+        }
+
+        .inspector {
+          display: grid;
+          grid-template-columns: 1fr;
+        }
+
+        @media (min-width: 768px) {
+          .inspector {
+            grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+          }
+        }
+
+        .values-grid {
+          display: grid;
+          grid-template-columns: 1fr;
+        }
+
+        @media (min-width: 640px) {
+          .values-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+          }
+        }
+
+        .quickstart-section {
+          display: flex;
+          flex-direction: column;
+          gap: 0.625rem;
+        }
+
+        .quickstart-grid {
+          display: grid;
+          grid-template-columns: 1fr;
+        }
+
+        @media (min-width: 860px) {
+          .quickstart-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+          }
+        }
+
+        .endpoints-grid {
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: 1.25rem;
+        }
+
+        @media (min-width: 640px) {
+          .endpoints-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.5rem;
+          }
+        }
       }
-      h2 {
-        margin-top: 2rem;
+
+      @layer components {
+        .wordmark-group {
+          display: flex;
+          align-items: baseline;
+          gap: 0.625rem;
+        }
+
+        .wordmark {
+          font-size: 1.1875rem;
+          font-weight: 700;
+          letter-spacing: -0.02em;
+          color: var(--ink);
+          text-decoration: none;
+        }
+
+        .version-text {
+          font-family: var(--font-mono);
+          font-size: var(--text-sm);
+          color: var(--ink-muted);
+          font-variant-numeric: tabular-nums;
+        }
+
+        .nav-link {
+          display: inline-flex;
+          align-items: center;
+          min-block-size: 1.5rem;
+          font-family: var(--font-mono);
+          font-size: var(--text-sm);
+          color: var(--ink-muted);
+          text-decoration-color: var(--rule-hairline);
+          text-underline-offset: 0.25em;
+          transition: color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+            text-decoration-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .nav-link:hover {
+          color: var(--ink);
+          text-decoration-color: var(--ink);
+        }
+
+        .hero-copy {
+          display: flex;
+          flex-direction: column;
+          gap: 0.625rem;
+        }
+
+        .hero-title {
+          font-size: var(--text-h1);
+          font-weight: 650;
+          line-height: 1.08;
+          letter-spacing: -0.03em;
+        }
+
+        .hero-lead {
+          max-inline-size: 56ch;
+          font-size: var(--text-subhead);
+          line-height: 1.5;
+          color: var(--ink-muted);
+        }
+
+        .hero-actions {
+          display: flex;
+          flex-direction: column;
+          gap: 0.625rem;
+        }
+
+        .sheet {
+          background-color: var(--surface);
+          border: 1.5px solid var(--ink);
+          box-shadow: 0 1px 0 rgba(24, 26, 29, 0.08), 0 8px 24px rgba(24, 26, 29, 0.05);
+        }
+
+        .install-box {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 0.5rem;
+          padding-block: 0.45rem;
+          padding-inline: 0.75rem 0.45rem;
+          background-color: var(--surface);
+          border: 1.5px solid var(--ink);
+          box-shadow: 0 1px 0 rgba(24, 26, 29, 0.08);
+        }
+
+        .install-cmd {
+          min-inline-size: 0;
+          font-size: var(--text-sm);
+          color: var(--ink);
+          overflow-wrap: break-word;
+        }
+
+        .install-prompt {
+          color: var(--ink-muted);
+          user-select: none;
+        }
+
+        .copy-wrap {
+          position: relative;
+          flex: none;
+        }
+
+        .copy-button {
+          min-inline-size: 3.5rem;
+          min-block-size: 1.75rem;
+          padding-block: 0.25rem;
+          padding-inline: 0.625rem;
+          background-color: var(--surface-recessed);
+          color: var(--ink);
+          border: 1px solid var(--ink);
+          font-family: var(--font-mono);
+          font-size: var(--text-sm);
+          font-weight: 600;
+          line-height: 1.2;
+          cursor: pointer;
+          transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+            color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+            border-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .copy-button:hover {
+          background-color: var(--ink);
+          color: var(--surface);
+        }
+
+        .copy-button[data-copied] {
+          background-color: var(--status-ok);
+          border-color: var(--status-ok);
+          color: var(--surface);
+        }
+
+        .copy-button[data-failed] {
+          background-color: var(--status-err);
+          border-color: var(--status-err);
+          color: var(--surface);
+        }
+
+        .copy-status {
+          position: absolute;
+          inset-block-end: calc(100% + 0.375rem);
+          inset-inline-end: 0;
+          padding-block: 0.2rem;
+          padding-inline: 0.5rem;
+          background-color: var(--ink);
+          color: var(--surface);
+          font-family: var(--font-mono);
+          font-size: var(--text-sm);
+          white-space: nowrap;
+          pointer-events: none;
+          opacity: 0;
+          transform: translateY(2px);
+          transition: opacity 150ms cubic-bezier(0.22, 1, 0.36, 1),
+            transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .copy-button:is([data-copied], [data-failed]) + .copy-status {
+          opacity: 1;
+          transform: translateY(0);
+        }
+
+        .hero-links {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: 0.5rem 1rem;
+          font-family: var(--font-mono);
+          font-size: var(--text-sm);
+        }
+
+        .hero-link {
+          display: inline-flex;
+          align-items: center;
+          min-block-size: 1.5rem;
+          color: var(--ink);
+          text-decoration-color: var(--accent);
+          text-underline-offset: 0.25em;
+          transition: color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .hero-link:hover {
+          color: var(--accent);
+        }
+
+        .diagram-scroll {
+          overflow-x: auto;
+        }
+
+        .diagram-frame {
+          min-inline-size: 42.5rem;
+        }
+
+        .diagram-svg {
+          display: block;
+          inline-size: 100%;
+          block-size: auto;
+        }
+
+        .svg-layer {
+          transition: opacity 160ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .layer-hit {
+          cursor: pointer;
+          transition: stroke 160ms cubic-bezier(0.22, 1, 0.36, 1),
+            fill 160ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .layer-hit:focus-visible {
+          outline: none;
+          stroke: var(--accent);
+          stroke-width: 3;
+        }
+
+        .svg-layer:hover .layer-highlight-target {
+          stroke: var(--accent);
+          stroke-width: 2.2;
+        }
+
+        .svg-layer.is-active .layer-highlight-target {
+          stroke: var(--accent);
+          stroke-width: 2.5;
+        }
+
+        .svg-layer.is-active .layer-tint-target {
+          fill: var(--surface-tint);
+        }
+
+        .svg-layer.is-dimmed {
+          opacity: 0.72;
+        }
+
+        .svg-layer.is-active {
+          opacity: 1;
+        }
+
+        .diagram-svg text {
+          cursor: text;
+          user-select: text;
+        }
+
+        .inspector-meta {
+          padding: 1rem 1.25rem;
+          display: flex;
+          flex-direction: column;
+          gap: 0.5rem;
+          border-block-end: 1px solid var(--rule-hairline);
+        }
+
+        @media (min-width: 768px) {
+          .inspector-meta {
+            border-block-end: 0;
+            border-inline-end: 1px solid var(--rule-hairline);
+          }
+        }
+
+        .inspector-kicker {
+          font-family: var(--font-mono);
+          font-size: var(--text-sm);
+          font-weight: 600;
+          color: var(--accent);
+        }
+
+        .inspector-title {
+          font-size: var(--text-subhead);
+          font-weight: 650;
+          line-height: 1.3;
+        }
+
+        .inspector-desc {
+          max-inline-size: 60ch;
+          font-size: var(--text-body);
+          color: var(--ink-muted);
+          line-height: 1.5;
+        }
+
+        .code-panel {
+          padding: 1rem 1.25rem;
+          background-color: var(--surface-recessed);
+          display: flex;
+          flex-direction: column;
+          gap: 0.5rem;
+          min-inline-size: 0;
+        }
+
+        .code-label {
+          font-family: var(--font-mono);
+          font-size: var(--text-sm);
+          font-weight: 600;
+          color: var(--ink-muted);
+        }
+
+        .code-block {
+          font-size: var(--text-sm);
+          line-height: 1.55;
+          color: var(--ink);
+          padding-block-end: 0.125rem;
+        }
+
+        .values-grid > .value-cell {
+          padding: 1rem 1.25rem;
+          display: flex;
+          flex-direction: column;
+          gap: 0.375rem;
+        }
+
+        @media (max-width: 639px) {
+          .values-grid > .value-cell:not(:last-child) {
+            border-block-end: 1px solid var(--rule-hairline);
+          }
+        }
+
+        @media (min-width: 640px) {
+          .values-grid > .value-cell:not(:last-child) {
+            border-inline-end: 1px solid var(--rule-hairline);
+          }
+        }
+
+        .value-title {
+          font-size: var(--text-body);
+          font-weight: 650;
+          line-height: 1.3;
+        }
+
+        .value-desc {
+          font-size: var(--text-sm);
+          line-height: 1.5;
+          color: var(--ink-muted);
+        }
+
+        .section-heading {
+          font-size: var(--text-subhead);
+          font-weight: 650;
+          letter-spacing: -0.01em;
+        }
+
+        @media (max-width: 859px) {
+          .quickstart-grid > .code-panel:not(:last-child) {
+            border-block-end: 1px solid var(--rule-hairline);
+          }
+        }
+
+        @media (min-width: 860px) {
+          .quickstart-grid > .code-panel:not(:last-child) {
+            border-inline-end: 1px solid var(--rule-hairline);
+          }
+        }
+
+        .site-footer {
+          padding: 1.125rem 1.25rem;
+          display: flex;
+          flex-direction: column;
+          gap: 1rem;
+        }
+
+        .footer-header {
+          padding-block-end: 0.625rem;
+          border-block-end: 1px solid var(--rule-hairline);
+        }
+
+        .endpoint-group {
+          display: flex;
+          flex-direction: column;
+          gap: 0.5rem;
+        }
+
+        .endpoint-heading {
+          font-family: var(--font-mono);
+          font-size: var(--text-sm);
+          font-weight: 600;
+          color: var(--ink-muted);
+        }
+
+        .endpoint-heading--spaced {
+          margin-block-start: 0.75rem;
+        }
+
+        .endpoint-list {
+          display: flex;
+          flex-direction: column;
+          gap: 0.35rem;
+        }
+
+        .endpoint-link {
+          display: inline-block;
+          font-family: var(--font-mono);
+          font-size: var(--text-sm);
+          color: var(--ink);
+          text-decoration-color: var(--rule-hairline);
+          text-underline-offset: 0.2em;
+          overflow-wrap: break-word;
+          transition: color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+            text-decoration-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .endpoint-link:hover {
+          color: var(--accent);
+          text-decoration-color: var(--accent);
+        }
+
+        @media (pointer: coarse) {
+          .copy-button,
+          .nav-link,
+          .hero-link {
+            min-block-size: 44px;
+            min-inline-size: 44px;
+          }
+
+          .endpoint-link {
+            padding-block: 0.25rem;
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .nav-link,
+          .copy-button,
+          .copy-status,
+          .hero-link,
+          .svg-layer,
+          .layer-hit,
+          .endpoint-link {
+            transition-duration: 0.01ms !important;
+          }
+
+          .copy-status {
+            transform: none;
+          }
+        }
       }
     </style>
   </head>
   <body>
-    <main>
-      <h1>OpenBikeSpec (<code>openbikespec/v0.1</code>)</h1>
-      <p>
-        An open JSON wire format (MIT) for bicycle frames, individual parts, groupset bundles, and
-        experimental builds, paired with a CC0-1.0 factual catalog.
-      </p>
+    <a href="#page-title" class="skip-link visually-hidden">Skip to main content</a>
 
-      <h2>JSON Schemas (Draft 2020-12)</h2>
-      <ul>
-        <li><a href="./v0.1/common.schema.json"><code>/v0.1/common.schema.json</code></a></li>
-        <li><a href="./v0.1/frame.schema.json"><code>/v0.1/frame.schema.json</code></a></li>
-        <li><a href="./v0.1/part.schema.json"><code>/v0.1/part.schema.json</code></a></li>
-        <li><a href="./v0.1/bundle.schema.json"><code>/v0.1/bundle.schema.json</code></a></li>
-        <li><a href="./v0.1/build.schema.json"><code>/v0.1/build.schema.json</code></a></li>
-        <li><a href="./v0.1/catalog-index.schema.json"><code>/v0.1/catalog-index.schema.json</code></a></li>
-      </ul>
+    <div class="page-shell">
+      <header class="site-header">
+        <div class="wordmark-group">
+          <a href="./" class="wordmark">OpenBikeSpec</a>
+          <span class="version-text">v0.1</span>
+        </div>
+        <nav class="primary-nav" aria-label="Primary">
+          <ul>
+            <li><a href="#quickstart" class="nav-link">Quickstart</a></li>
+            <li><a href="#endpoints" class="nav-link">Endpoints</a></li>
+            <li><a href="https://www.npmjs.com/package/openbikespec" class="nav-link">npm</a></li>
+            <li><a href="https://github.com/openbikespec/openbikespec" class="nav-link">GitHub</a></li>
+          </ul>
+        </nav>
+      </header>
 
-      <h2>Registries &amp; Conformance</h2>
-      <ul>
-        <li><a href="./v0.1/registries/interfaces.json"><code>/v0.1/registries/interfaces.json</code></a></li>
-        <li><a href="./v0.1/registries/mounts.json"><code>/v0.1/registries/mounts.json</code></a></li>
-        <li><a href="./v0.1/registries/part-types.json"><code>/v0.1/registries/part-types.json</code></a></li>
-        <li><a href="./v0.1/registries/bar-styles.json"><code>/v0.1/registries/bar-styles.json</code></a></li>
-        <li><a href="./v0.1/conformance/slug-vectors.json"><code>/v0.1/conformance/slug-vectors.json</code></a></li>
-      </ul>
+      <main id="main-content">
+        <section class="hero" aria-labelledby="page-title">
+          <div class="hero-copy">
+            <h1 id="page-title" class="hero-title" tabindex="-1">A Base Layer for Bike Builders</h1>
+            <p class="hero-lead">
+              A public-domain catalog of normalized OEM bike specs plus validation and compatibility tooling.
+            </p>
+          </div>
+          <div class="hero-actions">
+            <div class="install-box">
+              <code id="install-cmd" class="install-cmd"><span class="install-prompt" aria-hidden="true">$ </span>npm install openbikespec</code>
+              <span class="copy-wrap">
+                <button
+                  type="button"
+                  class="copy-button"
+                  command="--copy"
+                  commandfor="install-cmd"
+                  aria-label="Copy npm install command"
+                >Copy</button>
+                <span class="copy-status" role="status"></span>
+              </span>
+            </div>
+            <div class="hero-links">
+              <a href="./catalog-v0.1.json" class="hero-link">catalog-v0.1.json</a>
+              <a href="https://github.com/openbikespec/openbikespec" class="hero-link">GitHub repository</a>
+            </div>
+          </div>
+        </section>
 
-      <h2>Catalog Index (CC0-1.0)</h2>
-      <ul>
-        <li><a href="./catalog-v0.1.json"><code>/catalog-v0.1.json</code></a></li>
-      </ul>
+        <section id="architecture" class="architecture-section" aria-labelledby="arch-heading">
+          <h2 id="arch-heading" class="visually-hidden">Architecture</h2>
 
-      <h2>Links</h2>
-      <ul>
-        <li><a href="https://github.com/openbikespec/openbikespec">GitHub repository &amp; documentation</a></li>
-        <li><a href="https://www.npmjs.com/package/openbikespec">npm package (<code>openbikespec</code>)</a></li>
-      </ul>
-    </main>
+          <div class="sheet diagram-scroll">
+            <div class="diagram-frame">
+              <svg viewBox="0 0 960 516" class="diagram-svg" role="group" aria-label="OpenBikeSpec architecture layers">
+                <defs>
+                  <pattern id="grid-pattern" width="24" height="24" patternUnits="userSpaceOnUse">
+                    <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#181a1d" stroke-opacity="0.055" stroke-width="0.7" />
+                  </pattern>
+                  <pattern id="hatch-pattern" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                    <line x1="0" y1="0" x2="0" y2="8" stroke="#181a1d" stroke-opacity="0.22" stroke-width="1.2" />
+                  </pattern>
+                  <marker id="arrow-ink" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M 0 1 L 7 4 L 0 7 Z" fill="#181a1d" />
+                  </marker>
+                  <marker id="arrow-accent" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M 0 1 L 7 4 L 0 7 Z" fill="#b83e26" />
+                  </marker>
+                </defs>
+
+                <!-- Drafting sheet frame -->
+                <rect x="0" y="0" width="960" height="516" fill="#faf7f0" />
+                <rect x="16" y="16" width="928" height="484" fill="url(#grid-pattern)" />
+                <rect x="10" y="10" width="940" height="496" fill="none" stroke="#181a1d" stroke-width="1.6" />
+                <rect x="16" y="16" width="928" height="484" fill="none" stroke="#181a1d" stroke-width="0.8" />
+
+                <!-- Left margin dimension brackets -->
+                <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#4f565e">
+                  <line x1="138" y1="38" x2="152" y2="38" stroke="#b83e26" stroke-width="1.1" />
+                  <line x1="138" y1="106" x2="152" y2="106" stroke="#b83e26" stroke-width="1.1" />
+                  <line x1="143" y1="38" x2="143" y2="106" stroke="#b83e26" stroke-width="1.1" />
+                  <text x="130" y="68" text-anchor="end" font-weight="700" fill="#b83e26">For builders</text>
+                  <text x="130" y="84" text-anchor="end">Extensible</text>
+
+                  <line x1="138" y1="156" x2="152" y2="156" stroke="#181a1d" stroke-width="1.1" />
+                  <line x1="138" y1="232" x2="152" y2="232" stroke="#181a1d" stroke-width="1.1" />
+                  <line x1="143" y1="156" x2="143" y2="232" stroke="#181a1d" stroke-width="1.1" />
+                  <text x="130" y="190" text-anchor="end" font-weight="700" fill="#181a1d">Layer 3</text>
+                  <text x="130" y="206" text-anchor="end">Informative</text>
+
+                  <line x1="138" y1="254" x2="152" y2="254" stroke="#181a1d" stroke-width="1.1" />
+                  <line x1="138" y1="428" x2="152" y2="428" stroke="#181a1d" stroke-width="1.1" />
+                  <line x1="143" y1="254" x2="143" y2="428" stroke="#181a1d" stroke-width="1.1" />
+                  <text x="130" y="336" text-anchor="end" font-weight="700" fill="#181a1d">Layers 1–2</text>
+                  <text x="130" y="352" text-anchor="end">Normative</text>
+                </g>
+
+                <!-- OpenBikeSpec IDs boundary line -->
+                <line x1="158" y1="133" x2="930" y2="133" stroke="#b83e26" stroke-width="1.6" stroke-dasharray="8 4" />
+                <polygon points="170,133 162,123 178,123" fill="#b83e26" />
+                <rect x="184" y="122" width="498" height="22" fill="#faf7f0" />
+                <text x="194" y="137" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#b83e26">OpenBikeSpec IDs · openbikespec.org/frame/surly/karate-monkey/gen3/m</text>
+
+                <!-- For Builders stratum -->
+                <g class="svg-layer is-dimmed" data-layer="app">
+                  <g stroke="#b83e26" stroke-width="1.3" stroke-dasharray="3 2">
+                    <line x1="272" y1="106" x2="272" y2="152" marker-end="url(#arrow-accent)" />
+                    <line x1="503" y1="106" x2="503" y2="152" marker-end="url(#arrow-accent)" />
+                    <line x1="702" y1="106" x2="702" y2="250" marker-end="url(#arrow-accent)" />
+                    <line x1="856" y1="106" x2="856" y2="250" marker-end="url(#arrow-accent)" />
+                  </g>
+
+                  <rect
+                    data-layer-hit="app"
+                    tabindex="0"
+                    role="button"
+                    aria-pressed="false"
+                    aria-controls="layer-inspector"
+                    aria-label="Inspect For builders layer"
+                    x="162" y="38" width="221" height="68"
+                    fill="#faf7f0" stroke="#181a1d" stroke-width="1.4"
+                    class="layer-hit layer-highlight-target layer-tint-target"
+                  />
+                  <text x="272" y="68" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#181a1d">Bike Builder</text>
+                  <text x="272" y="88" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#4f565e">build sheets · fit</text>
+
+                  <rect data-layer-hit="app" x="393" y="38" width="221" height="68" fill="#faf7f0" stroke="#181a1d" stroke-width="1.4" class="layer-hit layer-highlight-target layer-tint-target" />
+                  <text x="503" y="68" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#181a1d">Part Swapper</text>
+                  <text x="503" y="88" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#4f565e">upgrade checks</text>
+
+                  <rect data-layer-hit="app" x="630" y="38" width="144" height="68" fill="#faf7f0" stroke="#181a1d" stroke-width="1.4" class="layer-hit layer-highlight-target layer-tint-target" />
+                  <text x="702" y="68" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#181a1d">Geometry Viz</text>
+                  <text x="702" y="88" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#4f565e">stack · reach</text>
+
+                  <rect data-layer-hit="app" x="784" y="38" width="144" height="68" fill="#faf7f0" stroke="#181a1d" stroke-width="1.4" class="layer-hit layer-highlight-target layer-tint-target" />
+                  <text x="856" y="68" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#181a1d">Weight Sheet</text>
+                  <text x="856" y="88" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#4f565e">build grams</text>
+                </g>
+
+                <!-- Layer 3 stratum -->
+                <g class="svg-layer is-dimmed" data-layer="l3">
+                  <rect
+                    data-layer-hit="l3"
+                    tabindex="0"
+                    role="button"
+                    aria-pressed="false"
+                    aria-controls="layer-inspector"
+                    aria-label="Inspect Layer 3: Multi-part compatibility"
+                    x="162" y="156" width="452" height="76"
+                    fill="#f6f1e6" stroke="#181a1d" stroke-width="1.5"
+                    class="layer-hit layer-highlight-target layer-tint-target"
+                  />
+                  <text x="176" y="176" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#181a1d">LAYER 3 · MULTI-PART COMPATIBILITY</text>
+
+                  <rect data-layer-hit="l3" x="176" y="186" width="104" height="34" fill="#faf7f0" stroke="#181a1d" stroke-width="1" class="layer-hit" />
+                  <text x="228" y="207" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#181a1d">Interfaces</text>
+                  <line x1="282" y1="203" x2="295" y2="203" stroke="#181a1d" stroke-width="1.2" marker-end="url(#arrow-ink)" />
+
+                  <rect data-layer-hit="l3" x="298" y="186" width="104" height="34" fill="#faf7f0" stroke="#181a1d" stroke-width="1" class="layer-hit" />
+                  <text x="350" y="207" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#181a1d">Clearances</text>
+                  <line x1="404" y1="203" x2="417" y2="203" stroke="#181a1d" stroke-width="1.2" marker-end="url(#arrow-ink)" />
+
+                  <rect data-layer-hit="l3" x="420" y="186" width="180" height="34" fill="#faf7f0" stroke="#181a1d" stroke-width="1" class="layer-hit" />
+                  <text x="510" y="207" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="600"><tspan fill="#1e5c4a">Fits</tspan><tspan fill="#4f565e"> · </tspan><tspan fill="#8f5a12">Warn</tspan><tspan fill="#4f565e"> · </tspan><tspan fill="#b83e26">Mismatch</tspan></text>
+                </g>
+
+                <!-- Flow connector L2 -> L3 -->
+                <line x1="388" y1="254" x2="388" y2="236" stroke="#181a1d" stroke-width="1.2" marker-end="url(#arrow-ink)" />
+
+                <!-- Layer 2 stratum -->
+                <g class="svg-layer is-dimmed" data-layer="l2">
+                  <rect
+                    data-layer-hit="l2"
+                    tabindex="0"
+                    role="button"
+                    aria-pressed="false"
+                    aria-controls="layer-inspector"
+                    aria-label="Inspect Layer 2: Canonicalization"
+                    x="162" y="254" width="766" height="76"
+                    fill="#faf7f0" stroke="#181a1d" stroke-width="1.5"
+                    class="layer-hit layer-highlight-target layer-tint-target"
+                  />
+                  <text x="176" y="274" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#181a1d">LAYER 2 · CANONICALIZATION</text>
+
+                  <rect data-layer-hit="l2" x="176" y="284" width="174" height="34" fill="#ede6d6" stroke="#181a1d" stroke-width="1" class="layer-hit" />
+                  <text x="263" y="305" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#181a1d">Interfaces</text>
+
+                  <rect data-layer-hit="l2" x="364" y="284" width="174" height="34" fill="#ede6d6" stroke="#181a1d" stroke-width="1" class="layer-hit" />
+                  <text x="451" y="305" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#181a1d">Mounts</text>
+
+                  <rect data-layer-hit="l2" x="552" y="284" width="174" height="34" fill="#ede6d6" stroke="#181a1d" stroke-width="1" class="layer-hit" />
+                  <text x="639" y="305" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#181a1d">Part Types</text>
+
+                  <rect data-layer-hit="l2" x="740" y="284" width="174" height="34" fill="#ede6d6" stroke="#181a1d" stroke-width="1" class="layer-hit" />
+                  <text x="827" y="305" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#181a1d">Bar Styles</text>
+                </g>
+
+                <!-- Flow connector L1 -> L2 -->
+                <line x1="545" y1="352" x2="545" y2="334" stroke="#181a1d" stroke-width="1.2" marker-end="url(#arrow-ink)" />
+
+                <!-- Layer 1 stratum -->
+                <g class="svg-layer is-active" data-layer="l1">
+                  <rect
+                    data-layer-hit="l1"
+                    tabindex="0"
+                    role="button"
+                    aria-pressed="true"
+                    aria-controls="layer-inspector"
+                    aria-label="Inspect Layer 1: OEM data"
+                    x="162" y="352" width="766" height="76"
+                    fill="#f2ece0" stroke="#181a1d" stroke-width="1.7"
+                    class="layer-hit layer-highlight-target layer-tint-target"
+                  />
+                  <rect x="162" y="420" width="766" height="8" fill="url(#hatch-pattern)" stroke="#181a1d" stroke-width="0.9" />
+                  <text x="176" y="372" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#181a1d">LAYER 1 · OEM DATA</text>
+
+                  <rect data-layer-hit="l1" x="176" y="381" width="174" height="31" fill="#faf7f0" stroke="#181a1d" stroke-width="1" class="layer-hit" />
+                  <text x="263" y="401" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#181a1d">Frames</text>
+
+                  <rect data-layer-hit="l1" x="364" y="381" width="174" height="31" fill="#faf7f0" stroke="#181a1d" stroke-width="1" class="layer-hit" />
+                  <text x="451" y="401" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#181a1d">Parts</text>
+
+                  <rect data-layer-hit="l1" x="552" y="381" width="174" height="31" fill="#faf7f0" stroke="#181a1d" stroke-width="1" class="layer-hit" />
+                  <text x="639" y="401" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#181a1d">Bundles</text>
+
+                  <rect data-layer-hit="l1" x="740" y="381" width="174" height="31" fill="#faf7f0" stroke="#181a1d" stroke-width="1" class="layer-hit" />
+                  <text x="827" y="401" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#181a1d">Builds</text>
+                </g>
+
+                <!-- Bottom CAD title strip -->
+                <g transform="translate(16, 444)">
+                  <rect x="0" y="0" width="928" height="52" fill="#ede6d6" stroke="#181a1d" stroke-width="1.3" />
+                  <line x1="464" y1="0" x2="464" y2="52" stroke="#181a1d" stroke-width="1" />
+                  <line x1="660" y1="0" x2="660" y2="52" stroke="#181a1d" stroke-width="1" />
+                  <text x="16" y="31" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#181a1d">OPENBIKESPEC ARCHITECTURE</text>
+                  <text x="480" y="31" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#4f565e">REV: <tspan font-weight="700" fill="#181a1d">v0.1</tspan></text>
+                  <text x="676" y="31" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#4f565e">LICENSE: <tspan font-weight="700" fill="#181a1d">MIT + CC0-1.0</tspan></text>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <div id="layer-inspector" class="sheet inspector">
+            <div class="inspector-meta">
+              <div id="insp-label" class="inspector-kicker">Layer 1</div>
+              <h3 id="insp-title" class="inspector-title">OEM data and JSON format</h3>
+              <p id="insp-desc" class="inspector-desc">
+                Frames, parts, and groupset bundles from official manufacturer sheets.
+              </p>
+            </div>
+            <div class="code-panel">
+              <div id="insp-snippet-label" class="code-label">Frame record</div>
+              <pre role="region" aria-labelledby="insp-snippet-label" tabindex="0" class="code-block"><code id="insp-code">{
+  "id": "openbikespec.org/frame/surly/karate-monkey/gen3/m",
+  "geometry": { "stackMm": 597, "reachMm": 427, "bbDropMm": 55 },
+  "clearances": [
+    { "bsdMm": 584, "position": "rear", "maxTireWidthMm": 76.2 },
+    { "bsdMm": 622, "position": "rear", "maxTireWidthMm": 63.5 }
+  ],
+  "interfaces": [
+    { "role": "axle", "position": "rear", "spec": "12x148" },
+    { "role": "bottom_bracket", "spec": "BSA-73" },
+    { "role": "headset", "position": "upper", "spec": "ZS44/28.6" }
+  ]
+}</code></pre>
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="highlights-heading">
+          <h2 id="highlights-heading" class="visually-hidden">Highlights</h2>
+          <div class="sheet values-grid">
+            <div class="value-cell">
+              <h3 class="value-title">Public-domain catalog (CC0-1.0)</h3>
+              <p class="value-desc">Official manufacturer specs free to copy, bundle, and ship in commercial or open-source software.</p>
+            </div>
+            <div class="value-cell">
+              <h3 class="value-title">MIT-licensed library</h3>
+              <p class="value-desc">Run validation and compatibility checks locally with no API keys, accounts, or rate limits.</p>
+            </div>
+            <div class="value-cell">
+              <h3 class="value-title">Built to extend</h3>
+              <p class="value-desc">Attach prices, wear logs, or custom rules to OpenBikeSpec IDs without forking the catalog.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="quickstart" class="quickstart-section" aria-labelledby="quickstart-heading">
+          <h2 id="quickstart-heading" class="section-heading">Quickstart</h2>
+          <div class="sheet quickstart-grid">
+            <div class="code-panel">
+              <div id="qs-ts-label" class="code-label">TypeScript</div>
+              <pre role="region" aria-labelledby="qs-ts-label" tabindex="0" class="code-block"><code>import { evaluateBuildCompatibility } from 'openbikespec';
+import catalog from './catalog-v0.1.json' with { type: 'json' };
+
+const frame = catalog.frames.find((f) =&gt; f.id === frameId);
+const stockFork = catalog.parts.find((p) =&gt; p.id === frame.stockForkId);
+const parts = catalog.parts.filter((p) =&gt; selectedIds.includes(p.id));
+const verdict = evaluateBuildCompatibility(parts, { frame, stockFork });</code></pre>
+            </div>
+            <div class="code-panel">
+              <div id="qs-cli-label" class="code-label">CLI</div>
+              <pre role="region" aria-labelledby="qs-cli-label" tabindex="0" class="code-block"><code># Check compatibility (exits 1 on mismatch)
+openbikespec compat --frame path/to/frame.json path/to/bundle.json
+
+# Validate a standalone file
+openbikespec validate path/to/part.part.json</code></pre>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer id="endpoints" class="sheet site-footer">
+        <div class="footer-header">
+          <h2 class="section-heading">Published endpoints</h2>
+        </div>
+        <div class="endpoints-grid">
+          <div class="endpoint-group">
+            <h3 class="endpoint-heading">JSON Schemas (MIT)</h3>
+            <ul role="list" class="endpoint-list">
+              <li><a href="./v0.1/common.schema.json" class="endpoint-link">/v0.1/common.schema.json</a></li>
+              <li><a href="./v0.1/frame.schema.json" class="endpoint-link">/v0.1/frame.schema.json</a></li>
+              <li><a href="./v0.1/part.schema.json" class="endpoint-link">/v0.1/part.schema.json</a></li>
+              <li><a href="./v0.1/bundle.schema.json" class="endpoint-link">/v0.1/bundle.schema.json</a></li>
+              <li><a href="./v0.1/build.schema.json" class="endpoint-link">/v0.1/build.schema.json</a></li>
+              <li><a href="./v0.1/catalog-index.schema.json" class="endpoint-link">/v0.1/catalog-index.schema.json</a></li>
+            </ul>
+          </div>
+          <div class="endpoint-group">
+            <h3 class="endpoint-heading">Registries and conformance</h3>
+            <ul role="list" class="endpoint-list">
+              <li><a href="./v0.1/registries/interfaces.json" class="endpoint-link">/v0.1/registries/interfaces.json</a></li>
+              <li><a href="./v0.1/registries/mounts.json" class="endpoint-link">/v0.1/registries/mounts.json</a></li>
+              <li><a href="./v0.1/registries/part-types.json" class="endpoint-link">/v0.1/registries/part-types.json</a></li>
+              <li><a href="./v0.1/registries/bar-styles.json" class="endpoint-link">/v0.1/registries/bar-styles.json</a></li>
+              <li><a href="./v0.1/conformance/slug-vectors.json" class="endpoint-link">/v0.1/conformance/slug-vectors.json</a></li>
+            </ul>
+          </div>
+          <div class="endpoint-group">
+            <h3 class="endpoint-heading">Catalog index (CC0-1.0)</h3>
+            <ul role="list" class="endpoint-list">
+              <li><a href="./catalog-v0.1.json" class="endpoint-link">/catalog-v0.1.json</a></li>
+            </ul>
+            <h3 class="endpoint-heading endpoint-heading--spaced">Links</h3>
+            <ul role="list" class="endpoint-list">
+              <li><a href="https://github.com/openbikespec/openbikespec" class="endpoint-link">github.com/openbikespec/openbikespec</a></li>
+              <li><a href="https://www.npmjs.com/package/openbikespec" class="endpoint-link">npmjs.com/package/openbikespec</a></li>
+            </ul>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      const LAYER_DATA = {
+        l1: {
+          label: 'Layer 1',
+          title: 'OEM data and JSON format',
+          desc: 'Frames, parts, and groupset bundles from official manufacturer sheets.',
+          snippetLabel: 'Frame record',
+          code: `{
+  "id": "openbikespec.org/frame/surly/karate-monkey/gen3/m",
+  "geometry": { "stackMm": 597, "reachMm": 427, "bbDropMm": 55 },
+  "clearances": [
+    { "bsdMm": 584, "position": "rear", "maxTireWidthMm": 76.2 },
+    { "bsdMm": 622, "position": "rear", "maxTireWidthMm": 63.5 }
+  ],
+  "interfaces": [
+    { "role": "axle", "position": "rear", "spec": "12x148" },
+    { "role": "bottom_bracket", "spec": "BSA-73" },
+    { "role": "headset", "position": "upper", "spec": "ZS44/28.6" }
+  ]
+}`
+        },
+        l2: {
+          label: 'Layer 2',
+          title: 'Canonicalization and single-record validation',
+          desc: 'Defines mechanical interfaces under one canonical name across brands, and checks each record on its own for internal contradictions.',
+          snippetLabel: 'Interface definition',
+          code: `{
+  "role": "brake_mount",
+  "matingPair": "Frame or fork <-> Disc brake caliper",
+  "positions": ["front", "rear"],
+  "canonicalSpecs": ["flat_mount", "post_mount", "IS"],
+  "optionalParams": ["nativeRotorMm", "maxRotorMm"]
+}`
+        },
+        l3: {
+          label: 'Layer 3',
+          title: 'Multi-part compatibility tooling',
+          desc: 'Reference library and CLI for checking frame-to-part and part-to-part fit across components. Separates hard mechanical conflicts from warnings.',
+          snippetLabel: 'Compatibility check',
+          code: `const result = evaluateBuildCompatibility(parts, { frame, stockFork });
+// status: "compatible" | "no_known_conflicts" | "mismatch" | "unknown"
+// warnings: [
+//   { code: "FREEHUB_SPACER_REQUIRED", message: "XDR hub -> XD cassette" }
+// ]`
+        },
+        app: {
+          label: 'For builders',
+          title: 'Your apps and extensions',
+          desc: 'Build apps directly on top of the catalog, or extend records using OpenBikeSpec IDs and extensions hooks.',
+          snippetLabel: 'Extensions example',
+          code: `{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/shimano/cs-m8100-12-10-51t",
+    "name": "Deore XT CS-M8100-12 Cassette (10-51T)",
+    "extensions": {
+      "weightSheet": { "measuredGrams": 468 },
+      "partSwapper": { "msrpUsd": 175, "mpn": "ICSM8100051" }
+    }
+  }
+}`
+        }
+      };
+
+      function selectLayer(layer) {
+        const data = LAYER_DATA[layer];
+        if (!data) return;
+        document.getElementById('insp-label').textContent = data.label;
+        document.getElementById('insp-title').textContent = data.title;
+        document.getElementById('insp-desc').textContent = data.desc;
+        document.getElementById('insp-snippet-label').textContent = data.snippetLabel;
+        document.getElementById('insp-code').textContent = data.code;
+
+        document.querySelectorAll('.svg-layer').forEach((group) => {
+          const isMatch = group.dataset.layer === layer;
+          group.classList.toggle('is-active', isMatch);
+          group.classList.toggle('is-dimmed', !isMatch);
+        });
+
+        document.querySelectorAll('[data-layer-hit][aria-pressed]').forEach((rect) => {
+          rect.setAttribute('aria-pressed', String(rect.dataset.layerHit === layer));
+        });
+      }
+
+      document.querySelectorAll('[data-layer-hit]').forEach((rect) => {
+        rect.addEventListener('click', () => {
+          const selection = window.getSelection();
+          if (selection && selection.toString().trim().length > 0) return;
+          selectLayer(rect.dataset.layerHit);
+        });
+
+        if (rect.hasAttribute('tabindex')) {
+          rect.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter') {
+              selectLayer(rect.dataset.layerHit);
+            } else if (event.key === ' ') {
+              event.preventDefault();
+            }
+          });
+          rect.addEventListener('keyup', (event) => {
+            if (event.key === ' ') {
+              selectLayer(rect.dataset.layerHit);
+            }
+          });
+        }
+      });
+
+      const copyTimers = new WeakMap();
+      let lastMessage = '';
+
+      function reportCopy(button, ok) {
+        const tip = button.nextElementSibling;
+        if (!tip) return;
+        clearTimeout(copyTimers.get(button));
+        button.removeAttribute('data-copied');
+        button.removeAttribute('data-failed');
+        let message = ok ? 'Copied' : 'Copy failed';
+        if (message === lastMessage) message += '\u00A0';
+        lastMessage = message;
+        tip.textContent = '';
+        void button.offsetWidth;
+        button.setAttribute(ok ? 'data-copied' : 'data-failed', '');
+        requestAnimationFrame(() => {
+          tip.textContent = message;
+        });
+        copyTimers.set(
+          button,
+          setTimeout(() => {
+            button.removeAttribute('data-copied');
+            button.removeAttribute('data-failed');
+            tip.textContent = '';
+          }, 2000)
+        );
+      }
+
+      async function copyTargetText(button, target) {
+        const text = target.innerText.replace(/^\$\s*/, '').trim();
+        if (!text) return;
+        try {
+          await navigator.clipboard.writeText(text);
+          reportCopy(button, true);
+        } catch {
+          reportCopy(button, false);
+        }
+      }
+
+      if ('CommandEvent' in window) {
+        document.addEventListener(
+          'command',
+          (event) => {
+            if (event.command === '--copy') {
+              copyTargetText(event.source, event.target);
+            }
+          },
+          true
+        );
+      } else {
+        document.addEventListener('click', (event) => {
+          if (event.defaultPrevented) return;
+          const button = event.target.closest('button[command="--copy"]');
+          if (!button) return;
+          const target = document.getElementById(button.getAttribute('commandfor'));
+          if (target) copyTargetText(button, target);
+        });
+      }
+    </script>
   </body>
 </html>
