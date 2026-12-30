@@ -1049,6 +1049,7 @@
     </div>
 
     <script type="module">
+      import { createCatalogLookup } from './v0.1/catalogIndex.js';
       import { evaluateBuildCompatibility } from './v0.1/compatibility.js';
 
       const STATUS_COLOR = { ok: '#14532d', warn: '#854d0e', err: '#b91c1c' };
@@ -2678,13 +2679,17 @@
       async function init() {
         const loadBanner = document.getElementById('load-status');
         try {
-          const res = await fetch('./catalog-v0.1.json', { signal: AbortSignal.timeout(15_000) });
+          let res = await fetch('./catalog-families-v0.1.json', { signal: AbortSignal.timeout(15_000) });
+          if (res.status === 404) {
+            res = await fetch('./catalog-v0.1.json', { signal: AbortSignal.timeout(15_000) });
+          }
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           const catalog = await res.json();
+          const lookup = createCatalogLookup(catalog);
 
-          state.frames = (catalog.frames ?? []).map((d) => d.frame).filter(Boolean);
-          state.parts = (catalog.parts ?? []).map((d) => d.part).filter(Boolean);
-          state.bundles = (catalog.bundles ?? []).map((d) => d.bundle).filter(Boolean);
+          state.frames = [...lookup.frames];
+          state.parts = [...lookup.parts];
+          state.bundles = [...lookup.bundles];
           state.frameMap = new Map(state.frames.map((f) => [f.id, f]));
           state.partMap = new Map(state.parts.map((p) => [p.id, p]));
           state.bundleMap = new Map(state.bundles.map((b) => [b.id, b]));
