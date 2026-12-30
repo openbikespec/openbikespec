@@ -762,7 +762,7 @@
           background-color: var(--surface-recessed);
         }
 
-        .disclosure summary {
+        .disclosure > summary {
           list-style: none;
           display: flex;
           align-items: center;
@@ -775,7 +775,7 @@
           cursor: pointer;
         }
 
-        .disclosure summary::before {
+        .disclosure > summary::before {
           content: "";
           inline-size: 0.95em;
           block-size: 0.95em;
@@ -801,7 +801,7 @@
         }
 
         @media (prefers-reduced-motion: no-preference) {
-          .disclosure summary::before {
+          .disclosure > summary::before {
             transition: rotate 180ms cubic-bezier(0.22, 1, 0.36, 1);
           }
 
@@ -826,15 +826,106 @@
           border-block-start: 1px solid var(--rule-hairline);
         }
 
-        .parts-id-row {
+        .inline-record {
+          border-block-end: 1px solid var(--rule-hairline);
+        }
+
+        .inline-record > summary {
+          list-style: none;
           display: flex;
           flex-wrap: wrap;
+          align-items: baseline;
           justify-content: space-between;
           gap: 0.2rem 0.75rem;
-          padding-block: 0.45rem;
+          padding-block: 0.5rem;
+          padding-inline: 0.15rem;
           font-size: var(--text-sm);
+          cursor: pointer;
+        }
+
+        .inline-summary-left {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.55ch;
+          font-family: var(--font-mono);
+          font-size: var(--text-sm);
+          color: var(--ink-muted);
+        }
+
+        .inline-summary-left::before {
+          content: "";
+          inline-size: 0.9em;
+          block-size: 0.9em;
+          flex-shrink: 0;
+          background-color: currentColor;
+          forced-color-adjust: none;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 5.5 8 10l4.5-4.5' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='square'/%3E%3C/svg%3E") no-repeat center / contain;
+          rotate: -90deg;
+        }
+
+        .inline-record[open] > summary .inline-summary-left::before {
+          rotate: 0deg;
+        }
+
+        .inline-record-id {
+          font-family: var(--font-mono);
+          font-size: var(--text-sm);
+          color: var(--accent);
           overflow-wrap: anywhere;
-          border-block-end: 1px solid var(--rule-hairline);
+        }
+
+        .inline-record-body {
+          padding-block: 0.25rem 0.85rem;
+          display: flex;
+          flex-direction: column;
+          gap: 0.55rem;
+        }
+
+        .inline-record::details-content {
+          interpolate-size: allow-keywords;
+          overflow: clip;
+          contain: layout;
+        }
+
+        .inline-record:not([open])::details-content {
+          block-size: 0;
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+          .inline-summary-left::before {
+            transition: rotate 180ms cubic-bezier(0.22, 1, 0.36, 1);
+          }
+
+          .inline-record::details-content {
+            transition: block-size, content-visibility, display;
+            transition-duration: 200ms;
+            transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+            transition-behavior: allow-discrete;
+          }
+        }
+
+        .record-toolbar {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          justify-content: space-between;
+          gap: 0.5rem 1rem;
+        }
+
+        .source-link {
+          display: inline-flex;
+          align-items: center;
+          font-family: var(--font-mono);
+          font-size: var(--text-sm);
+          color: var(--ink);
+          text-decoration-color: var(--accent);
+          text-underline-offset: 0.22em;
+        }
+
+        @media (hover: hover) {
+          .source-link:hover {
+            color: var(--accent);
+          }
         }
 
         .parts-id-key {
@@ -1308,15 +1399,16 @@
         if (tire) selectedParts.push(tire);
         if (brakeOverride) selectedParts.push(brakeOverride);
 
-        const activePartsList = [];
-        if (activeFork) activePartsList.push({ role: 'Fork', part: activeFork });
-        else if (stockFork) activePartsList.push({ role: 'Stock fork', part: stockFork });
+        const activeRecords = [{ role: 'Frame', record: frame }];
+        if (activeFork) activeRecords.push({ role: 'Fork', record: activeFork });
+        else if (stockFork) activeRecords.push({ role: 'Stock fork', record: stockFork });
         if (bundle) {
-          for (const p of filteredBundleParts) activePartsList.push({ role: `Bundle · ${p.type}`, part: p });
+          activeRecords.push({ role: 'Groupset', record: bundle });
+          for (const p of filteredBundleParts) activeRecords.push({ role: `Groupset · ${p.type}`, record: p });
         }
-        if (wheelset) activePartsList.push({ role: 'Wheelset', part: wheelset });
-        if (tire) activePartsList.push({ role: 'Tire', part: tire });
-        if (brakeOverride) activePartsList.push({ role: 'Rear caliper', part: brakeOverride });
+        if (wheelset) activeRecords.push({ role: 'Wheelset', record: wheelset });
+        if (tire) activeRecords.push({ role: 'Tire', record: tire });
+        if (brakeOverride) activeRecords.push({ role: 'Rear caliper', record: brakeOverride });
 
         return {
           frame,
@@ -1328,7 +1420,7 @@
           tire,
           brakeOverride,
           selectedParts,
-          activePartsList,
+          activeRecords,
         };
       }
 
@@ -2212,7 +2304,7 @@
         if (!state.loaded) return;
         const build = getActiveBuild();
         if (!build) return;
-        const { frame, activeFork, stockFork, wheelset, tire, activePartsList } = build;
+        const { frame, activeFork, stockFork, wheelset, tire, activeRecords } = build;
         const evalData = evaluateAndMap(build);
         const { result, joints, other } = evalData;
         const ws = getWheelsetSpecs(wheelset, tire, frame);
@@ -2342,21 +2434,77 @@
         }
 
         const partsList = document.getElementById('active-parts-list');
-        const makeRow = (k, v) => {
-          const row = document.createElement('div');
-          row.className = 'parts-id-row';
-          const keyEl = document.createElement('span');
-          keyEl.className = 'parts-id-key';
-          keyEl.textContent = k;
-          const valEl = document.createElement('code');
-          valEl.textContent = v;
-          row.append(keyEl, valEl);
-          return row;
+        const safeHttpUrl = (value) => {
+          if (typeof value !== 'string') return null;
+          try {
+            const parsed = new URL(value);
+            return parsed.protocol === 'https:' || parsed.protocol === 'http:' ? parsed.href : null;
+          } catch {
+            return null;
+          }
         };
-        partsList.replaceChildren(
-          makeRow('Frame', frame.id),
-          ...activePartsList.map((entry) => makeRow(entry.role, entry.part.id))
-        );
+        const recordNodes = activeRecords.map((entry, idx) => {
+          const rec = entry.record;
+          const details = document.createElement('details');
+          details.className = 'inline-record';
+
+          const summary = document.createElement('summary');
+          const left = document.createElement('span');
+          left.className = 'inline-summary-left';
+          left.textContent = entry.role;
+          const right = document.createElement('code');
+          right.className = 'inline-record-id';
+          right.textContent = rec.id;
+          summary.append(left, right);
+
+          const body = document.createElement('div');
+          body.className = 'inline-record-body';
+
+          const toolbar = document.createElement('div');
+          toolbar.className = 'record-toolbar';
+          const sourceHref = safeHttpUrl(rec.sourceUrl);
+          if (sourceHref) {
+            const src = document.createElement('a');
+            src.className = 'source-link';
+            src.href = sourceHref;
+            src.target = '_blank';
+            src.rel = 'noopener noreferrer';
+            src.textContent = 'Official source';
+            toolbar.append(src);
+          } else {
+            toolbar.append(document.createElement('span'));
+          }
+
+          const codeId = `record-json-${idx}`;
+          const copyWrap = document.createElement('span');
+          copyWrap.className = 'copy-wrap';
+          const copyBtn = document.createElement('button');
+          copyBtn.type = 'button';
+          copyBtn.className = 'btn btn-sm';
+          copyBtn.setAttribute('command', '--copy');
+          copyBtn.setAttribute('commandfor', codeId);
+          copyBtn.textContent = 'Copy JSON';
+          const tip = document.createElement('span');
+          tip.className = 'copy-tip';
+          tip.setAttribute('role', 'status');
+          copyWrap.append(copyBtn, tip);
+          toolbar.append(copyWrap);
+
+          const pre = document.createElement('pre');
+          pre.className = 'code-block';
+          pre.setAttribute('role', 'region');
+          pre.setAttribute('aria-label', `${rec.name ?? rec.id} JSON`);
+          pre.setAttribute('tabindex', '0');
+          const code = document.createElement('code');
+          code.id = codeId;
+          code.textContent = JSON.stringify(rec, null, 2);
+          pre.append(code);
+
+          body.append(toolbar, pre);
+          details.append(summary, body);
+          return details;
+        });
+        partsList.replaceChildren(...recordNodes);
 
         document.getElementById('raw-json').textContent = JSON.stringify(result, null, 2);
         syncQueryParams();
