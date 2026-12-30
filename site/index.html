@@ -959,9 +959,9 @@
               <pre role="region" aria-labelledby="qs-ts-label" tabindex="0" class="code-block"><code>import { evaluateBuildCompatibility } from 'openbikespec';
 import catalog from './catalog-v0.1.json' with { type: 'json' };
 
-const frame = catalog.frames.find((f) =&gt; f.id === frameId);
-const stockFork = catalog.parts.find((p) =&gt; p.id === frame.stockForkId);
-const parts = catalog.parts.filter((p) =&gt; selectedIds.includes(p.id));
+const frame = catalog.frames.find((d) =&gt; d.frame.id === frameId)?.frame;
+const stockFork = catalog.parts.find((d) =&gt; d.part.id === frame?.stockForkId)?.part;
+const parts = catalog.parts.map((d) =&gt; d.part).filter((p) =&gt; selectedIds.includes(p.id));
 const verdict = evaluateBuildCompatibility(parts, { frame, stockFork });</code></pre>
             </div>
             <div class="code-panel">
