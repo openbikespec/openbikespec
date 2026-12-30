@@ -1,0 +1,147 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part_family",
+  "partFamily": {
+    "base": {
+      "type": "rotor",
+      "brand": "SRAM",
+      "model": "CenterLine",
+      "sku": "RT-CLN-A2",
+      "weightGrams": null,
+      "rotor": {
+        "thicknessMm": 1.85
+      },
+      "provenance": {
+        "originCountries": []
+      },
+      "sourceUrl": "https://www.sram.com/en/sram/models/rt-cln-a2",
+      "notes": "Weight omitted because not published by SRAM."
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/part/sram/rt-cln-a2-160mm-6-bolt",
+        "name": "SRAM CenterLine 160mm Rotor (6-Bolt)",
+        "tags": [
+          "mtb",
+          "gravel",
+          "road",
+          "disc-brake"
+        ],
+        "specs": "160mm one-piece stainless steel disc brake rotor, 1.85mm nominal thickness, 6-bolt mount, rounded edges",
+        "rotor": {
+          "diameterMm": 160
+        },
+        "interfaces": [
+          {
+            "role": "rotor_mount",
+            "spec": "6-bolt"
+          }
+        ],
+        "asOf": "2026-12-20",
+        "variantNote": "Nominal 1.85mm thickness (1.55mm min wear) per SRAM disc brake documentation."
+      },
+      {
+        "id": "openbikespec.org/part/sram/rt-cln-a2-160mm-centerlock",
+        "name": "SRAM CenterLine 160mm Rotor (Center Lock)",
+        "tags": [
+          "mtb",
+          "gravel",
+          "road",
+          "disc-brake"
+        ],
+        "specs": "160mm one-piece stainless steel disc brake rotor, 1.85mm nominal thickness, Center Lock mount, rounded edges",
+        "rotor": {
+          "diameterMm": 160
+        },
+        "interfaces": [
+          {
+            "role": "rotor_mount",
+            "spec": "centerlock"
+          }
+        ],
+        "asOf": "2026-12-20",
+        "variantNote": "Nominal 1.85mm thickness (1.55mm min wear) per SRAM disc brake documentation."
+      },
+      {
+        "id": "openbikespec.org/part/sram/rt-cln-a2-180mm-6-bolt",
+        "name": "SRAM CenterLine 180mm Rotor (6-Bolt)",
+        "tags": [
+          "mtb",
+          "disc-brake"
+        ],
+        "specs": "180mm one-piece stainless steel disc brake rotor, 1.85mm nominal thickness, 6-bolt mount, rounded edges",
+        "rotor": {
+          "diameterMm": 180
+        },
+        "interfaces": [
+          {
+            "role": "rotor_mount",
+            "spec": "6-bolt"
+          }
+        ],
+        "asOf": "2026-12-19",
+        "variantNote": "Nominal 1.85mm thickness (1.55mm min wear) per SRAM disc brake documentation."
+      },
+      {
+        "id": "openbikespec.org/part/sram/rt-cln-a2-180mm-centerlock",
+        "name": "SRAM CenterLine 180mm Rotor (Center Lock)",
+        "tags": [
+          "mtb",
+          "disc-brake"
+        ],
+        "specs": "180mm disc brake rotor, 1.85mm nominal thickness, Center Lock mount, rounded edges",
+        "rotor": {
+          "diameterMm": 180
+        },
+        "interfaces": [
+          {
+            "role": "rotor_mount",
+            "spec": "centerlock"
+          }
+        ],
+        "asOf": "2026-12-19",
+        "variantNote": "Matches Center Lock wheelsets such as Berd HAWK30."
+      },
+      {
+        "id": "openbikespec.org/part/sram/rt-cln-a2-200mm-6-bolt",
+        "name": "SRAM CenterLine 200mm Rotor (6-Bolt)",
+        "tags": [
+          "mtb",
+          "disc-brake"
+        ],
+        "specs": "200mm one-piece stainless steel disc brake rotor, 1.85mm nominal thickness, 6-bolt mount, rounded edges",
+        "rotor": {
+          "diameterMm": 200
+        },
+        "interfaces": [
+          {
+            "role": "rotor_mount",
+            "spec": "6-bolt"
+          }
+        ],
+        "asOf": "2026-12-20",
+        "variantNote": "Nominal 1.85mm thickness (1.55mm min wear) per SRAM disc brake documentation."
+      },
+      {
+        "id": "openbikespec.org/part/sram/rt-cln-a2-200mm-centerlock",
+        "name": "SRAM CenterLine 200mm Rotor (Center Lock)",
+        "tags": [
+          "mtb",
+          "disc-brake"
+        ],
+        "specs": "200mm one-piece stainless steel disc brake rotor, 1.85mm nominal thickness, Center Lock mount, rounded edges",
+        "rotor": {
+          "diameterMm": 200
+        },
+        "interfaces": [
+          {
+            "role": "rotor_mount",
+            "spec": "centerlock"
+          }
+        ],
+        "asOf": "2026-12-20",
+        "variantNote": "Nominal 1.85mm thickness (1.55mm min wear) per SRAM disc brake documentation."
+      }
+    ]
+  }
+}

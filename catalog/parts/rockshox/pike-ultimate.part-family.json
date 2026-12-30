@@ -1,0 +1,151 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part_family",
+  "partFamily": {
+    "base": {
+      "type": "fork",
+      "brand": "RockShox",
+      "model": "Pike Ultimate",
+      "sku": "FS-PIKE-ULT-C2",
+      "weightGrams": null,
+      "mounts": [
+        {
+          "location": "fork_crown",
+          "kind": "fender",
+          "note": "Bolt-on short fender compatible"
+        }
+      ],
+      "interfaces": [
+        {
+          "role": "axle",
+          "position": "front",
+          "spec": "15x110"
+        },
+        {
+          "role": "steerer",
+          "spec": "28.6_threadless"
+        },
+        {
+          "role": "crown_race",
+          "spec": "40"
+        },
+        {
+          "role": "brake_mount",
+          "position": "front",
+          "spec": "post_mount",
+          "params": {
+            "nativeRotorMm": 180,
+            "maxRotorMm": 220
+          }
+        }
+      ],
+      "provenance": {
+        "originCountries": []
+      },
+      "sourceUrl": "https://www.sram.com/en/rockshox/models/fs-pike-ult-c2"
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/part/rockshox/fs-pike-ult-c2-27-5-140mm-37mm",
+        "name": "RockShox Pike Ultimate 27.5\" (140mm, 37mm Offset)",
+        "tags": [
+          "mtb",
+          "suspension",
+          "trail",
+          "27.5"
+        ],
+        "specs": "27.5 in, 140mm travel, 532mm A-C, 37mm offset, 35mm tapered-wall aluminum stanchions, Charger 3.1 RC2 w/ ButterCups, DebonAir+ w/ ButterCups, 1.5 in tapered steerer, 15x110mm Boost, post mount (180-220mm)",
+        "fork": {
+          "offsetMm": 37,
+          "axleToCrownMm": 532,
+          "travelMm": 140
+        },
+        "clearances": [
+          {
+            "bsdMm": 584,
+            "position": "front",
+            "maxTireWidthMm": 81
+          }
+        ],
+        "asOf": "2026-12-19",
+        "notes": "Axle-to-crown (532 mm) and max tire width (81 mm, 732 mm max diameter) from SRAM 2027 Front Suspension Specifications PDF. Weight set to null because SRAM publishes claimed weight (1887 g) only for the 29 in 44mm offset variant."
+      },
+      {
+        "id": "openbikespec.org/part/rockshox/fs-pike-ult-c2-29-120mm-44mm",
+        "name": "RockShox Pike Ultimate 29\" (120mm, 44mm Offset)",
+        "tags": [
+          "mtb",
+          "suspension",
+          "29er"
+        ],
+        "specs": "29 in, 120mm travel, 531mm A-C, 44mm offset, 35mm tapered-wall aluminum stanchions, Charger 3.1 RC2 w/ ButterCups, DebonAir+ w/ ButterCups, 1.5 in tapered steerer, 15x110mm Boost, post mount (180-220mm)",
+        "fork": {
+          "offsetMm": 44,
+          "axleToCrownMm": 531,
+          "travelMm": 120
+        },
+        "clearances": [
+          {
+            "bsdMm": 622,
+            "position": "front",
+            "maxTireWidthMm": 81
+          }
+        ],
+        "asOf": "2026-12-19",
+        "notes": "Axle-to-crown (531 mm) and max tire width (81 mm) from SRAM 2027 Front Suspension Specifications PDF. Weight set to null because SRAM publishes claimed weight (1887 g) only for the 140mm travel variant."
+      },
+      {
+        "id": "openbikespec.org/part/rockshox/fs-pike-ult-c2-29-130mm-44mm",
+        "name": "RockShox Pike Ultimate 29\" (130mm, 44mm Offset)",
+        "tags": [
+          "mtb",
+          "suspension",
+          "trail",
+          "29er"
+        ],
+        "specs": "29 in, 130mm travel, 541mm A-C, 44mm offset, 35mm tapered-wall aluminum stanchions, Charger 3.1 RC2 w/ ButterCups, DebonAir+ w/ ButterCups, 1.5 in tapered steerer, 15x110mm Boost, post mount (180-220mm)",
+        "fork": {
+          "offsetMm": 44,
+          "axleToCrownMm": 541,
+          "travelMm": 130
+        },
+        "clearances": [
+          {
+            "bsdMm": 622,
+            "position": "front",
+            "maxTireWidthMm": 81
+          }
+        ],
+        "asOf": "2026-12-20",
+        "notes": "Axle-to-crown (541 mm) and max tire width (81 mm) from SRAM Front Suspension Specifications PDF. Weight set to null because SRAM publishes claimed weight (1887 g) only for the 29 in 140mm travel, 44mm offset variant."
+      },
+      {
+        "id": "openbikespec.org/part/rockshox/fs-pike-ult-c2-29-140mm-44mm",
+        "name": "RockShox Pike Ultimate 29\" (140mm, 44mm Offset)",
+        "tags": [
+          "mtb",
+          "suspension",
+          "trail",
+          "29er"
+        ],
+        "specs": "29 in, 140mm travel, 551mm A-C, 44mm offset, 35mm tapered-wall aluminum stanchions, Charger 3.1 RC2 w/ ButterCups, DebonAir+ w/ ButterCups, 1.5 in tapered steerer, 15x110mm Boost, post mount (180-220mm)",
+        "weightGrams": 1887,
+        "weightSource": "claimed",
+        "fork": {
+          "offsetMm": 44,
+          "axleToCrownMm": 551,
+          "travelMm": 140
+        },
+        "clearances": [
+          {
+            "bsdMm": 622,
+            "position": "front",
+            "maxTireWidthMm": 81
+          }
+        ],
+        "asOf": "2026-12-20",
+        "notes": "Claimed weight based on 29 in, 140mm travel, 1.5 in tapered steerer, Maxle Stealth, and ButterCups. Axle-to-crown (551 mm) and max tire width (81 mm) from SRAM Front Suspension Specifications PDF."
+      }
+    ]
+  }
+}

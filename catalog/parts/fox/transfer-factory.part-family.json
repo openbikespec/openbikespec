@@ -1,0 +1,160 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part_family",
+  "partFamily": {
+    "base": {
+      "type": "seatpost",
+      "tags": [
+        "mtb",
+        "dropper"
+      ],
+      "brand": "FOX",
+      "model": "Transfer Factory",
+      "weightGrams": null,
+      "seatpost": {
+        "minInsertionMm": 100,
+        "dropperRouting": "internal"
+      },
+      "provenance": {
+        "originCountries": []
+      },
+      "sourceUrl": "https://tech.ridefox.com/bike/spec-sheets/2975/2025-2027-transfer-seatpost-user-specification-drawings",
+      "asOf": "2026-12-27",
+      "notes": "MY25-MY26 FOX Transfer Factory (Kashima Coat, unchanged for MY26 per tech.ridefox.com/bike/parts-drawings/3059)."
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/part/fox/transfer-factory-30-9-150mm",
+        "name": "FOX Transfer Factory Dropper Post (30.9mm, 150mm)",
+        "specs": "30.9mm diameter, 150mm travel (adjustable up to -25mm in 5mm increments down to 125mm), internal cable routing, 439mm overall length (411mm rail-to-lower-tube + 28mm bottom actuator), 100mm min / 253mm full insertion, 186mm stack height, 2-bolt clamp for 7mm round and 7x9mm/7x10mm oval rails, Kashima Coat",
+        "seatpost": {
+          "travelMm": 150,
+          "minTravelMm": 125,
+          "lengthMm": 439,
+          "fullInsertionMm": 253,
+          "stackHeightMm": 186
+        },
+        "interfaces": [
+          {
+            "role": "seatpost",
+            "spec": "30.9",
+            "params": {
+              "diameterMm": 30.9
+            }
+          }
+        ],
+        "variantNote": "Dimensions verified from FOX User Spec Sheet 1 of 4 and Fitment Guide 2987: 186mm minimum collar-to-rail stack, 439mm A+D overall length (411mm rail-to-lower-tube CAD plus 28mm bottom cable actuator), and 253mm full insertion (439mm minus 186mm; CAD prints 224mm lower tube plus 28mm actuator with 1mm rounding delta against 411mm). Adjustable air pressure 275-325 psi (19-22 bar) via Schrader valve under saddle clamp; max seatpost collar torque 45 in-lb (5.1 N-m); not compatible with 8mm round saddle rails. Remote lever and cable kit sold separately. Weight and variant SKU omitted because FOX does not publish them on tech.ridefox.com specification documents."
+      },
+      {
+        "id": "openbikespec.org/part/fox/transfer-factory-30-9-180mm",
+        "name": "FOX Transfer Factory Dropper Post (30.9mm, 180mm)",
+        "specs": "30.9mm diameter, 180mm travel (adjustable up to -25mm in 5mm increments down to 155mm), internal cable routing, 504mm overall length (476mm rail-to-lower-tube + 28mm bottom actuator), 100mm min / 288mm full insertion, 216mm stack height, 2-bolt clamp for 7mm round and 7x9mm/7x10mm oval rails, Kashima Coat",
+        "seatpost": {
+          "travelMm": 180,
+          "minTravelMm": 155,
+          "lengthMm": 504,
+          "fullInsertionMm": 288,
+          "stackHeightMm": 216
+        },
+        "interfaces": [
+          {
+            "role": "seatpost",
+            "spec": "30.9",
+            "params": {
+              "diameterMm": 30.9
+            }
+          }
+        ],
+        "variantNote": "Dimensions verified from FOX User Spec Sheet 1 of 4 and Fitment Guide 2987: 216mm minimum collar-to-rail stack, 504mm A+D overall length (476mm rail-to-lower-tube CAD plus 28mm bottom cable actuator), and 288mm full insertion (260mm lower tube plus 28mm actuator). Adjustable air pressure 275-325 psi (19-22 bar) via Schrader valve under saddle clamp; max seatpost collar torque 45 in-lb (5.1 N-m); not compatible with 8mm round saddle rails. Remote lever and cable kit sold separately. Weight and variant SKU omitted because FOX does not publish them on tech.ridefox.com specification documents."
+      },
+      {
+        "id": "openbikespec.org/part/fox/transfer-factory-31-6-150mm",
+        "name": "FOX Transfer Factory Dropper Post (31.6mm, 150mm)",
+        "specs": "31.6mm diameter, 150mm travel (adjustable up to -25mm in 5mm increments down to 125mm), internal cable routing, 439mm overall length (411mm rail-to-lower-tube + 28mm bottom actuator), 100mm min / 253mm full insertion, 186mm stack height, 2-bolt clamp for 7mm round and 7x9mm/7x10mm oval rails, Kashima Coat",
+        "seatpost": {
+          "travelMm": 150,
+          "minTravelMm": 125,
+          "lengthMm": 439,
+          "fullInsertionMm": 253,
+          "stackHeightMm": 186
+        },
+        "interfaces": [
+          {
+            "role": "seatpost",
+            "spec": "31.6",
+            "params": {
+              "diameterMm": 31.6
+            }
+          }
+        ],
+        "variantNote": "Dimensions verified from FOX User Spec Sheet 1 of 4 and Fitment Guide 2987: 186mm minimum collar-to-rail stack, 439mm A+D overall length (411mm rail-to-lower-tube CAD plus 28mm bottom cable actuator), and 253mm full insertion (439mm minus 186mm; CAD prints 224mm lower tube plus 28mm actuator with 1mm rounding delta against 411mm). Adjustable air pressure 275-325 psi (19-22 bar) via Schrader valve under saddle clamp; max seatpost collar torque 45 in-lb (5.1 N-m); not compatible with 8mm round saddle rails. Remote lever and cable kit sold separately. Weight and variant SKU omitted because FOX does not publish them on tech.ridefox.com specification documents."
+      },
+      {
+        "id": "openbikespec.org/part/fox/transfer-factory-31-6-180mm",
+        "name": "FOX Transfer Factory Dropper Post (31.6mm, 180mm)",
+        "specs": "31.6mm diameter, 180mm travel (adjustable up to -25mm in 5mm increments down to 155mm), internal cable routing, 504mm overall length (476mm rail-to-lower-tube + 28mm bottom actuator), 100mm min / 288mm full insertion, 216mm stack height, 2-bolt clamp for 7mm round and 7x9mm/7x10mm oval rails, Kashima Coat",
+        "seatpost": {
+          "travelMm": 180,
+          "minTravelMm": 155,
+          "lengthMm": 504,
+          "fullInsertionMm": 288,
+          "stackHeightMm": 216
+        },
+        "interfaces": [
+          {
+            "role": "seatpost",
+            "spec": "31.6",
+            "params": {
+              "diameterMm": 31.6
+            }
+          }
+        ],
+        "variantNote": "Dimensions verified from FOX User Spec Sheet 1 of 4 and Fitment Guide 2987: 216mm minimum collar-to-rail stack, 504mm A+D overall length (476mm rail-to-lower-tube CAD plus 28mm bottom cable actuator), and 288mm full insertion (260mm lower tube plus 28mm actuator). Adjustable air pressure 275-325 psi (19-22 bar) via Schrader valve under saddle clamp; max seatpost collar torque 45 in-lb (5.1 N-m); not compatible with 8mm round saddle rails. Remote lever and cable kit sold separately. Weight and variant SKU omitted because FOX does not publish them on tech.ridefox.com specification documents."
+      },
+      {
+        "id": "openbikespec.org/part/fox/transfer-factory-34-9-150mm",
+        "name": "FOX Transfer Factory Dropper Post (34.9mm, 150mm)",
+        "specs": "34.9mm diameter, 150mm travel (adjustable up to -25mm in 5mm increments down to 125mm), internal cable routing, 437mm overall length (409mm rail-to-lower-tube + 28mm bottom actuator), 100mm min / 251mm full insertion, 186mm stack height, 2-bolt clamp for 7mm round and 7x9mm/7x10mm oval rails, Kashima Coat",
+        "seatpost": {
+          "travelMm": 150,
+          "minTravelMm": 125,
+          "lengthMm": 437,
+          "fullInsertionMm": 251,
+          "stackHeightMm": 186
+        },
+        "interfaces": [
+          {
+            "role": "seatpost",
+            "spec": "34.9",
+            "params": {
+              "diameterMm": 34.9
+            }
+          }
+        ],
+        "variantNote": "Dimensions verified from FOX User Spec Sheet 3 of 4 and Fitment Guide 2987: 186mm minimum collar-to-rail stack, 437mm A+D overall length (409mm rail-to-lower-tube CAD plus 28mm bottom cable actuator), and 251mm full insertion (437mm minus 186mm; CAD prints 222mm lower tube plus 28mm actuator with 1mm rounding delta against 409mm). Adjustable air pressure 275-325 psi (19-22 bar) via Schrader valve under saddle clamp; max seatpost collar torque 45 in-lb (5.1 N-m); not compatible with 8mm round saddle rails. Remote lever and cable kit sold separately. Weight and variant SKU omitted because FOX does not publish them on tech.ridefox.com specification documents."
+      },
+      {
+        "id": "openbikespec.org/part/fox/transfer-factory-34-9-180mm",
+        "name": "FOX Transfer Factory Dropper Post (34.9mm, 180mm)",
+        "specs": "34.9mm diameter, 180mm travel (adjustable up to -25mm in 5mm increments down to 155mm), internal cable routing, 502mm overall length (474mm rail-to-lower-tube + 28mm bottom actuator), 100mm min / 286mm full insertion, 216mm stack height, 2-bolt clamp for 7mm round and 7x9mm/7x10mm oval rails, Kashima Coat",
+        "seatpost": {
+          "travelMm": 180,
+          "minTravelMm": 155,
+          "lengthMm": 502,
+          "fullInsertionMm": 286,
+          "stackHeightMm": 216
+        },
+        "interfaces": [
+          {
+            "role": "seatpost",
+            "spec": "34.9",
+            "params": {
+              "diameterMm": 34.9
+            }
+          }
+        ],
+        "variantNote": "Dimensions verified from FOX User Spec Sheet 3 of 4 and Fitment Guide 2987: 216mm minimum collar-to-rail stack, 502mm A+D overall length (474mm rail-to-lower-tube CAD plus 28mm bottom cable actuator), and 286mm full insertion (258mm lower tube plus 28mm actuator). Adjustable air pressure 275-325 psi (19-22 bar) via Schrader valve under saddle clamp; max seatpost collar torque 45 in-lb (5.1 N-m); not compatible with 8mm round saddle rails. Remote lever and cable kit sold separately. Weight and variant SKU omitted because FOX does not publish them on tech.ridefox.com specification documents."
+      }
+    ]
+  }
+}

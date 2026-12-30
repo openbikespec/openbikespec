@@ -1,0 +1,154 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part_family",
+  "partFamily": {
+    "base": {
+      "type": "seatpost",
+      "tags": [
+        "mtb",
+        "dropper"
+      ],
+      "brand": "PNW Components",
+      "model": "Loam Dropper Post Gen 2",
+      "seatpost": {
+        "minInsertionMm": 120,
+        "dropperRouting": "internal"
+      },
+      "provenance": {
+        "originCountries": []
+      },
+      "sourceUrl": "https://www.pnwcomponents.com/products/loam-dropper-post"
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/part/pnw-components/loam-dropper-gen2-30-9-150mm",
+        "name": "PNW Loam Dropper Post Gen 2 (30.9mm, 150mm)",
+        "specs": "30.9mm diameter, 150mm travel (tool-less 25mm adjust down to 125mm in 5mm steps), internal routing, 435mm total length, 120mm min / 254mm full insertion, 181mm stack",
+        "weightGrams": 490,
+        "weightSource": "claimed",
+        "seatpost": {
+          "travelMm": 150,
+          "minTravelMm": 125,
+          "lengthMm": 435,
+          "fullInsertionMm": 254,
+          "stackHeightMm": 181
+        },
+        "interfaces": [
+          {
+            "role": "seatpost",
+            "spec": "30.9",
+            "params": {
+              "diameterMm": 30.9
+            }
+          }
+        ],
+        "asOf": "2026-12-20",
+        "notes": "Variant SKU omitted."
+      },
+      {
+        "id": "openbikespec.org/part/pnw-components/loam-dropper-gen2-31-6-150mm",
+        "name": "PNW Loam Dropper Post Gen 2 (31.6mm, 150mm)",
+        "specs": "31.6mm diameter, 150mm travel (tool-less 25mm adjust down to 125mm in 5mm steps), internal routing, 435mm total length, 120mm min / 254mm full insertion, 181mm stack",
+        "weightGrams": 510,
+        "weightSource": "claimed",
+        "seatpost": {
+          "travelMm": 150,
+          "minTravelMm": 125,
+          "lengthMm": 435,
+          "fullInsertionMm": 254,
+          "stackHeightMm": 181
+        },
+        "interfaces": [
+          {
+            "role": "seatpost",
+            "spec": "31.6",
+            "params": {
+              "diameterMm": 31.6
+            }
+          }
+        ],
+        "asOf": "2026-12-19",
+        "notes": "Spec'd on Esker Hayduke LVS Ti size SM (adjustable 150mm to 125mm). Variant SKU omitted."
+      },
+      {
+        "id": "openbikespec.org/part/pnw-components/loam-dropper-gen2-31-6-175mm",
+        "name": "PNW Loam Dropper Post Gen 2 (31.6mm, 175mm)",
+        "specs": "31.6mm diameter, 175mm travel (tool-less 25mm adjust down to 150mm in 5mm steps), internal routing, 485mm total length, 120mm min / 279mm full insertion, 206mm stack",
+        "weightGrams": 544,
+        "weightSource": "claimed",
+        "seatpost": {
+          "travelMm": 175,
+          "minTravelMm": 150,
+          "lengthMm": 485,
+          "fullInsertionMm": 279,
+          "stackHeightMm": 206
+        },
+        "interfaces": [
+          {
+            "role": "seatpost",
+            "spec": "31.6",
+            "params": {
+              "diameterMm": 31.6
+            }
+          }
+        ],
+        "asOf": "2026-12-19",
+        "notes": "Spec'd on Esker Hayduke LVS Ti sizes MD, LG, and XL (adjustable 175mm to 150mm). Variant SKU omitted."
+      },
+      {
+        "id": "openbikespec.org/part/pnw-components/loam-dropper-gen2-34-9-150mm",
+        "name": "PNW Loam Dropper Post Gen 2 (34.9mm, 150mm)",
+        "sku": "DP-LM2-349-150-BK",
+        "specs": "34.9mm diameter, 150mm travel (tool-less 25mm adjust down to 125mm in 5mm steps), internal routing, 435mm total length, 120mm min / 254mm full insertion, 181mm stack, 0mm offset",
+        "weightGrams": 556,
+        "weightSource": "claimed",
+        "seatpost": {
+          "travelMm": 150,
+          "minTravelMm": 125,
+          "lengthMm": 435,
+          "fullInsertionMm": 254,
+          "stackHeightMm": 181,
+          "setbackMm": 0
+        },
+        "interfaces": [
+          {
+            "role": "seatpost",
+            "spec": "34.9",
+            "params": {
+              "diameterMm": 34.9
+            }
+          }
+        ],
+        "asOf": "2026-12-20",
+        "notes": "BLACK / 34.9mm / 150mm variant (DP-LM2-349-150-BK)."
+      },
+      {
+        "id": "openbikespec.org/part/pnw-components/loam-dropper-gen2-34-9-175mm",
+        "name": "PNW Loam Dropper Post Gen 2 (34.9mm, 175mm)",
+        "sku": "DP-LM2-349-175-BK",
+        "specs": "34.9mm diameter, 175mm travel (tool-less 25mm adjust down to 150mm in 5mm steps), internal routing, 485mm total length, 120mm min / 279mm full insertion, 206mm stack, 0mm offset",
+        "weightGrams": 596,
+        "weightSource": "claimed",
+        "seatpost": {
+          "travelMm": 175,
+          "minTravelMm": 150,
+          "lengthMm": 485,
+          "fullInsertionMm": 279,
+          "stackHeightMm": 206,
+          "setbackMm": 0
+        },
+        "interfaces": [
+          {
+            "role": "seatpost",
+            "spec": "34.9",
+            "params": {
+              "diameterMm": 34.9
+            }
+          }
+        ],
+        "asOf": "2026-12-20",
+        "notes": "BLACK / 34.9mm / 175mm variant (DP-LM2-349-175-BK)."
+      }
+    ]
+  }
+}

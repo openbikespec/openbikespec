@@ -1,0 +1,147 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part_family",
+  "partFamily": {
+    "base": {
+      "type": "seatpost",
+      "brand": "OneUp Components",
+      "model": "Dropper Post V3",
+      "seatpost": {
+        "dropperRouting": "internal"
+      },
+      "provenance": {
+        "originCountries": []
+      },
+      "sourceUrl": "https://www.oneupcomponents.com/products/dropper-post-v3",
+      "asOf": "2026-12-28"
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/part/oneup-components/dropper-post-v3-27-2-120mm",
+        "name": "OneUp Dropper Post V3 (27.2mm, 120mm)",
+        "tags": [
+          "gravel",
+          "bikepacking",
+          "xc",
+          "dropper"
+        ],
+        "sku": "1C0969",
+        "specs": "27.2mm diameter, 120mm travel (reducible by 10mm or 20mm to 100mm with included shims), internal cable routing, 366mm overall length, 85mm min / 216mm full insertion, 150mm extended stack height (30mm compressed), sealed cartridge (no air pressure adjustment), igus bushings, SKF wiper seal, clamp compatible with round and 7x9mm/7x10mm oval carbon rails",
+        "weightGrams": 354,
+        "weightSource": "claimed",
+        "seatpost": {
+          "travelMm": 120,
+          "minTravelMm": 100,
+          "lengthMm": 366,
+          "minInsertionMm": 85,
+          "fullInsertionMm": 216,
+          "stackHeightMm": 150
+        },
+        "interfaces": [
+          {
+            "role": "seatpost",
+            "spec": "27.2",
+            "params": {
+              "diameterMm": 27.2
+            }
+          }
+        ],
+        "notes": "Dimensions verified from official OneUp V3 Dropper Post dimensions chart (356mm base plus 10mm for 27.2mm = 366mm total length, 150mm extended stack height, 85mm minimum insertion) and official OneUp Dropper Post Length Selector (216mm full insertion; 216mm + 150mm = 366mm). Includes 2 sets of 10mm travel-reducing shims (120/110/100mm), cable barrel end, and light suspension grease packet; remote lever and cable/housing sold separately. Compatible with cable-clamping dropper remotes; requires minimum 50 lb rider weight to fully compress; max seat collar torque 5 Nm."
+      },
+      {
+        "id": "openbikespec.org/part/oneup-components/dropper-post-v3-27-2-90mm",
+        "name": "OneUp Dropper Post V3 (27.2mm, 90mm)",
+        "tags": [
+          "gravel",
+          "bikepacking",
+          "xc",
+          "dropper"
+        ],
+        "sku": "1C0967",
+        "specs": "27.2mm diameter, 90mm travel (reducible by 10mm or 20mm to 70mm with included shims), internal cable routing, 301mm overall length, 70mm min / 181mm full insertion, 120mm extended stack height (30mm compressed), sealed cartridge (no air pressure adjustment), igus bushings, SKF wiper seal, clamp compatible with round and 7x9mm/7x10mm oval carbon rails",
+        "weightGrams": 315,
+        "weightSource": "claimed",
+        "seatpost": {
+          "travelMm": 90,
+          "minTravelMm": 70,
+          "lengthMm": 301,
+          "minInsertionMm": 70,
+          "fullInsertionMm": 181,
+          "stackHeightMm": 120
+        },
+        "interfaces": [
+          {
+            "role": "seatpost",
+            "spec": "27.2",
+            "params": {
+              "diameterMm": 27.2
+            }
+          }
+        ],
+        "notes": "Dimensions verified from official OneUp V3 Dropper Post dimensions chart (291mm base plus 10mm for 27.2mm = 301mm total length, 120mm extended stack height, 70mm minimum insertion) and official OneUp Dropper Post Length Selector (181mm full insertion; 181mm + 120mm = 301mm). Includes 2 sets of 10mm travel-reducing shims (90/80/70mm), cable barrel end, and light suspension grease packet; remote lever and cable/housing sold separately. Compatible with cable-clamping dropper remotes; requires minimum 50 lb rider weight to fully compress; max seat collar torque 5 Nm."
+      },
+      {
+        "id": "openbikespec.org/part/oneup-components/dropper-post-v3-30-9-150mm",
+        "name": "OneUp Dropper Post V3 (30.9mm, 150mm)",
+        "tags": [
+          "mtb",
+          "bikepacking",
+          "dropper"
+        ],
+        "sku": "1C0976",
+        "specs": "30.9mm diameter, 150mm travel (reducible by 10mm or 20mm to 130mm with included shims), internal cable routing, 424mm overall length, 100mm min / 244mm full insertion, 180mm extended stack height (30mm compressed), sealed cartridge (no air pressure adjustment), igus bushings, SKF wiper seal, clamp compatible with round and 7x9mm/7x10mm oval carbon rails",
+        "weightGrams": 430,
+        "weightSource": "claimed",
+        "seatpost": {
+          "travelMm": 150,
+          "minTravelMm": 130,
+          "lengthMm": 424,
+          "minInsertionMm": 100,
+          "fullInsertionMm": 244,
+          "stackHeightMm": 180
+        },
+        "interfaces": [
+          {
+            "role": "seatpost",
+            "spec": "30.9",
+            "params": {
+              "diameterMm": 30.9
+            }
+          }
+        ],
+        "notes": "Dimensions verified from official OneUp V3 Dropper Post dimensions chart (424mm total length, 180mm extended stack height, 100mm minimum insertion) and official OneUp Dropper Post Length Selector (244mm full insertion; 244mm + 180mm = 424mm). Includes 2 sets of 10mm travel-reducing shims (150/140/130mm), cable barrel end, and light suspension grease packet; remote lever and cable/housing sold separately. Compatible with cable-clamping dropper remotes; requires minimum 50 lb rider weight to fully compress; max seat collar torque 5 Nm."
+      },
+      {
+        "id": "openbikespec.org/part/oneup-components/dropper-post-v3-31-6-150mm",
+        "name": "OneUp Dropper Post V3 (31.6mm, 150mm)",
+        "tags": [
+          "mtb",
+          "bikepacking",
+          "dropper"
+        ],
+        "sku": "1C0977",
+        "specs": "31.6mm diameter, 150mm travel (reducible by 10mm or 20mm to 130mm with included shims), internal cable routing, 424mm overall length, 100mm min / 244mm full insertion, 180mm extended stack height (30mm compressed), sealed cartridge (no air pressure adjustment), igus bushings, SKF wiper seal, clamp compatible with round and 7x9mm/7x10mm oval carbon rails",
+        "weightGrams": 446,
+        "weightSource": "claimed",
+        "seatpost": {
+          "travelMm": 150,
+          "minTravelMm": 130,
+          "lengthMm": 424,
+          "minInsertionMm": 100,
+          "fullInsertionMm": 244,
+          "stackHeightMm": 180
+        },
+        "interfaces": [
+          {
+            "role": "seatpost",
+            "spec": "31.6",
+            "params": {
+              "diameterMm": 31.6
+            }
+          }
+        ],
+        "notes": "Dimensions verified from official OneUp V3 Dropper Post dimensions chart (424mm total length, 180mm extended stack height, 100mm minimum insertion) and official OneUp Dropper Post Length Selector (244mm full insertion; 244mm + 180mm = 424mm). Includes 2 sets of 10mm travel-reducing shims (150/140/130mm), cable barrel end, and light suspension grease packet; remote lever and cable/housing sold separately. Compatible with cable-clamping dropper remotes; requires minimum 50 lb rider weight to fully compress; max seat collar torque 5 Nm."
+      }
+    ]
+  }
+}

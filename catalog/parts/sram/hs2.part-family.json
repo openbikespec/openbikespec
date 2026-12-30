@@ -1,0 +1,84 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part_family",
+  "partFamily": {
+    "base": {
+      "type": "rotor",
+      "tags": [
+        "mtb",
+        "disc-brake"
+      ],
+      "brand": "SRAM",
+      "model": "HS2",
+      "sku": "RT-HS-2-A1",
+      "weightGrams": null,
+      "rotor": {
+        "thicknessMm": 2
+      },
+      "provenance": {
+        "originCountries": []
+      },
+      "sourceUrl": "https://www.sram.com/en/sram/models/rt-hs-2-a1",
+      "asOf": "2026-12-20",
+      "notes": "Weight omitted because not published by SRAM. 2.00mm nominal thickness."
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/part/sram/rt-hs-2-a1-180mm-6-bolt",
+        "name": "SRAM HS2 180mm Rotor (6-Bolt)",
+        "specs": "180mm one-piece stainless steel disc brake rotor, 2.00mm nominal thickness, 6-bolt mount, thermal-dissipating spoke paint, rounded edges",
+        "rotor": {
+          "diameterMm": 180
+        },
+        "interfaces": [
+          {
+            "role": "rotor_mount",
+            "spec": "6-bolt"
+          }
+        ]
+      },
+      {
+        "id": "openbikespec.org/part/sram/rt-hs-2-a1-180mm-centerlock",
+        "name": "SRAM HS2 180mm Rotor (Center Lock)",
+        "specs": "180mm one-piece stainless steel disc brake rotor, 2.00mm nominal thickness, Center Lock mount, thermal-dissipating spoke paint, rounded edges",
+        "rotor": {
+          "diameterMm": 180
+        },
+        "interfaces": [
+          {
+            "role": "rotor_mount",
+            "spec": "centerlock"
+          }
+        ]
+      },
+      {
+        "id": "openbikespec.org/part/sram/rt-hs-2-a1-200mm-6-bolt",
+        "name": "SRAM HS2 200mm Rotor (6-Bolt)",
+        "specs": "200mm one-piece stainless steel disc brake rotor, 2.00mm nominal thickness, 6-bolt mount, thermal-dissipating spoke paint, rounded edges",
+        "rotor": {
+          "diameterMm": 200
+        },
+        "interfaces": [
+          {
+            "role": "rotor_mount",
+            "spec": "6-bolt"
+          }
+        ]
+      },
+      {
+        "id": "openbikespec.org/part/sram/rt-hs-2-a1-200mm-centerlock",
+        "name": "SRAM HS2 200mm Rotor (Center Lock)",
+        "specs": "200mm one-piece stainless steel disc brake rotor, 2.00mm nominal thickness, Center Lock mount, thermal-dissipating spoke paint, rounded edges",
+        "rotor": {
+          "diameterMm": 200
+        },
+        "interfaces": [
+          {
+            "role": "rotor_mount",
+            "spec": "centerlock"
+          }
+        ]
+      }
+    ]
+  }
+}

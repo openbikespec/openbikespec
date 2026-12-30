@@ -1,0 +1,129 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part_family",
+  "partFamily": {
+    "base": {
+      "type": "hub",
+      "tags": [
+        "mtb",
+        "boost",
+        "j-bend"
+      ],
+      "brand": "Industry Nine",
+      "model": "1/1 Rear Hub",
+      "weightGrams": null,
+      "interfaces": [
+        {
+          "role": "axle",
+          "position": "rear",
+          "spec": "12x148"
+        },
+        {
+          "role": "rotor_mount",
+          "spec": "6-bolt"
+        }
+      ],
+      "provenance": {
+        "originCountries": [
+          "US"
+        ],
+        "originNote": "Made in Asheville, NC, USA."
+      },
+      "sourceUrl": "https://industrynine.com/products/industry-nine-1-1",
+      "asOf": "2026-12-19",
+      "notes": "Weight omitted because not published by Industry Nine."
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/part/industry-nine/1-1-rear-12x148-6-bolt-28h-hg",
+        "name": "Industry Nine 1/1 Rear Hub (12x148 Boost, 6-Bolt, 28H, HG)",
+        "specs": "12x148mm Boost rear mountain hub, 6-bolt disc, 90 POE (4 deg dual-phase 6-pawl), J-bend flange, 28H, HG freehub",
+        "interfaces": [
+          {
+            "role": "freehub",
+            "spec": "HG"
+          },
+          {
+            "role": "spoke_holes",
+            "spec": "28"
+          }
+        ]
+      },
+      {
+        "id": "openbikespec.org/part/industry-nine/1-1-rear-12x148-6-bolt-28h-micro-spline",
+        "name": "Industry Nine 1/1 Rear Hub (12x148 Boost, 6-Bolt, 28H, Micro Spline)",
+        "specs": "12x148mm Boost rear mountain hub, 6-bolt disc, 90 POE (4 deg dual-phase 6-pawl), J-bend flange, 28H, Micro Spline freehub",
+        "interfaces": [
+          {
+            "role": "freehub",
+            "spec": "Micro Spline"
+          },
+          {
+            "role": "spoke_holes",
+            "spec": "28"
+          }
+        ]
+      },
+      {
+        "id": "openbikespec.org/part/industry-nine/1-1-rear-12x148-6-bolt-28h-xd",
+        "name": "Industry Nine 1/1 Rear Hub (12x148 Boost, 6-Bolt, 28H, XD)",
+        "specs": "12x148mm Boost rear mountain hub, 6-bolt disc, 90 POE (4 deg dual-phase 6-pawl), J-bend flange, 28H, XD freehub",
+        "interfaces": [
+          {
+            "role": "freehub",
+            "spec": "XD"
+          },
+          {
+            "role": "spoke_holes",
+            "spec": "28"
+          }
+        ]
+      },
+      {
+        "id": "openbikespec.org/part/industry-nine/1-1-rear-12x148-6-bolt-32h-hg",
+        "name": "Industry Nine 1/1 Rear Hub (12x148 Boost, 6-Bolt, 32H, HG)",
+        "specs": "12x148mm Boost rear mountain hub, 6-bolt disc, 90 POE (4 deg dual-phase 6-pawl), J-bend flange, 32H, HG freehub",
+        "interfaces": [
+          {
+            "role": "freehub",
+            "spec": "HG"
+          },
+          {
+            "role": "spoke_holes",
+            "spec": "32"
+          }
+        ]
+      },
+      {
+        "id": "openbikespec.org/part/industry-nine/1-1-rear-12x148-6-bolt-32h-micro-spline",
+        "name": "Industry Nine 1/1 Rear Hub (12x148 Boost, 6-Bolt, 32H, Micro Spline)",
+        "specs": "12x148mm Boost rear mountain hub, 6-bolt disc, 90 POE (4 deg dual-phase 6-pawl), J-bend flange, 32H, Micro Spline freehub",
+        "interfaces": [
+          {
+            "role": "freehub",
+            "spec": "Micro Spline"
+          },
+          {
+            "role": "spoke_holes",
+            "spec": "32"
+          }
+        ]
+      },
+      {
+        "id": "openbikespec.org/part/industry-nine/1-1-rear-12x148-6-bolt-32h-xd",
+        "name": "Industry Nine 1/1 Rear Hub (12x148 Boost, 6-Bolt, 32H, XD)",
+        "specs": "12x148mm Boost rear mountain hub, 6-bolt disc, 90 POE (4 deg dual-phase 6-pawl), J-bend flange, 32H, XD freehub",
+        "interfaces": [
+          {
+            "role": "freehub",
+            "spec": "XD"
+          },
+          {
+            "role": "spoke_holes",
+            "spec": "32"
+          }
+        ]
+      }
+    ]
+  }
+}

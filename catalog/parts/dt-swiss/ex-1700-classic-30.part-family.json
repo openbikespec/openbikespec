@@ -1,0 +1,211 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part_family",
+  "partFamily": {
+    "base": {
+      "type": "wheelset",
+      "brand": "DT Swiss",
+      "model": "EX 1700 CLASSIC 30",
+      "maxSystemWeightKg": 130,
+      "interfaces": [
+        {
+          "role": "axle",
+          "position": "front",
+          "spec": "15x110"
+        },
+        {
+          "role": "axle",
+          "position": "rear",
+          "spec": "12x148"
+        },
+        {
+          "role": "rotor_mount",
+          "spec": "centerlock"
+        }
+      ],
+      "provenance": {
+        "originCountries": []
+      },
+      "sourceUrl": "https://www.dtswiss.com/en/wheels/wheels-mtb/enduro/ex-1700-classic",
+      "asOf": "2026-12-26"
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/part/dt-swiss/ex-1700-classic-30-27-5-boost-centerlock-micro-spline",
+        "name": "DT Swiss EX 1700 CLASSIC 30 27.5\" Wheelset (Boost, Center Lock, Micro Spline)",
+        "tags": [
+          "mtb",
+          "enduro",
+          "alloy",
+          "27.5",
+          "boost",
+          "tubeless"
+        ],
+        "specs": "27.5 in asymmetric welded aluminum hooked tubeless-ready (TC) wheelset, 30mm internal width (front 34.7mm outer / 21mm height / 28-hole, rear 35mm outer / 22mm height / 32-hole), DT Swiss 350 CLASSIC hubs with Ratchet DEG 72 and DF 0/10/20 deg anti-pedal kickback system, DT competition race spokes (3-cross), 15x110mm front / 12x148mm rear Boost, Center Lock, Shimano Micro Spline freehub, ASTM Category 5, 130 kg max system weight",
+        "weightGrams": 1924,
+        "weightSource": "claimed",
+        "interfaces": [
+          {
+            "role": "wheel_bsd",
+            "position": "front",
+            "spec": "584",
+            "params": {
+              "internalWidthMm": 30,
+              "hookless": false,
+              "minTireWidthMm": 47,
+              "maxTireWidthMm": 71
+            }
+          },
+          {
+            "role": "wheel_bsd",
+            "position": "rear",
+            "spec": "584",
+            "params": {
+              "internalWidthMm": 30,
+              "hookless": false,
+              "minTireWidthMm": 47,
+              "maxTireWidthMm": 71
+            }
+          },
+          {
+            "role": "freehub",
+            "spec": "Micro Spline"
+          }
+        ],
+        "notes": "Claimed 27.5 in set weight sums official DT Swiss front (849 g, article WEX1700BGIXSA27991) and Shimano Micro Spline rear (1075 g, article WEX1700TGD2SA27993) weights. Set SKU omitted because DT Swiss assigns separate front and rear article numbers. Hooked / Crotchet tubeless TC rim profile; DT Swiss Wheels User Manual V2026.07 specifies 47-71 mm permitted (53-69 mm recommended) tire widths for 28-30 mm inner width and defers maximum pressure to the tire manufacturer. E-bike approved (max 32 km/h or 250 W). Includes 32 mm tubeless tape and asymmetric aluminum tubeless valves."
+      },
+      {
+        "id": "openbikespec.org/part/dt-swiss/ex-1700-classic-30-27-5-boost-centerlock-xd",
+        "name": "DT Swiss EX 1700 CLASSIC 30 27.5\" Wheelset (Boost, Center Lock, XD)",
+        "tags": [
+          "mtb",
+          "enduro",
+          "alloy",
+          "27.5",
+          "boost",
+          "tubeless"
+        ],
+        "specs": "27.5 in asymmetric welded aluminum hooked tubeless-ready (TC) wheelset, 30mm internal width (front 34.7mm outer / 21mm height / 28-hole, rear 35mm outer / 22mm height / 32-hole), DT Swiss 350 CLASSIC hubs with Ratchet DEG 72 and DF 0/10/20 deg anti-pedal kickback system, DT competition race spokes (3-cross), 15x110mm front / 12x148mm rear Boost, Center Lock, SRAM XD freehub, ASTM Category 5, 130 kg max system weight",
+        "weightGrams": 1919,
+        "weightSource": "claimed",
+        "interfaces": [
+          {
+            "role": "wheel_bsd",
+            "position": "front",
+            "spec": "584",
+            "params": {
+              "internalWidthMm": 30,
+              "hookless": false,
+              "minTireWidthMm": 47,
+              "maxTireWidthMm": 71
+            }
+          },
+          {
+            "role": "wheel_bsd",
+            "position": "rear",
+            "spec": "584",
+            "params": {
+              "internalWidthMm": 30,
+              "hookless": false,
+              "minTireWidthMm": 47,
+              "maxTireWidthMm": 71
+            }
+          },
+          {
+            "role": "freehub",
+            "spec": "XD"
+          }
+        ],
+        "notes": "Claimed 27.5 in set weight sums official DT Swiss front (849 g, article WEX1700BGIXSA27991) and SRAM XD rear (1070 g, article WEX1700TGDRSA27992) weights. Set SKU omitted because DT Swiss assigns separate front and rear article numbers. Hooked / Crotchet tubeless TC rim profile; DT Swiss Wheels User Manual V2026.07 specifies 47-71 mm permitted (53-69 mm recommended) tire widths for 28-30 mm inner width and defers maximum pressure to the tire manufacturer. E-bike approved (max 32 km/h or 250 W). Includes 32 mm tubeless tape and asymmetric aluminum tubeless valves."
+      },
+      {
+        "id": "openbikespec.org/part/dt-swiss/ex-1700-classic-30-29-boost-centerlock-micro-spline",
+        "name": "DT Swiss EX 1700 CLASSIC 30 29\" Wheelset (Boost, Center Lock, Micro Spline)",
+        "tags": [
+          "mtb",
+          "enduro",
+          "alloy",
+          "29",
+          "boost",
+          "tubeless"
+        ],
+        "specs": "29 in asymmetric welded aluminum hooked tubeless-ready (TC) wheelset, 30mm internal width (front 34.7mm outer / 21mm height / 28-hole, rear 35mm outer / 22mm height / 32-hole), DT Swiss 350 CLASSIC hubs with Ratchet DEG 72 and DF 0/10/20 deg anti-pedal kickback system, DT competition race spokes (3-cross), 15x110mm front / 12x148mm rear Boost, Center Lock, Shimano Micro Spline freehub, ASTM Category 5, 130 kg max system weight",
+        "weightGrams": 2015,
+        "weightSource": "claimed",
+        "interfaces": [
+          {
+            "role": "wheel_bsd",
+            "position": "front",
+            "spec": "622",
+            "params": {
+              "internalWidthMm": 30,
+              "hookless": false,
+              "minTireWidthMm": 47,
+              "maxTireWidthMm": 71
+            }
+          },
+          {
+            "role": "wheel_bsd",
+            "position": "rear",
+            "spec": "622",
+            "params": {
+              "internalWidthMm": 30,
+              "hookless": false,
+              "minTireWidthMm": 47,
+              "maxTireWidthMm": 71
+            }
+          },
+          {
+            "role": "freehub",
+            "spec": "Micro Spline"
+          }
+        ],
+        "notes": "Claimed 29 in set weight sums official DT Swiss front (893 g, article WEX1700BEIXSA27977) and Shimano Micro Spline rear (1122 g, article WEX1700TED2SA27979) weights. Set SKU omitted because DT Swiss assigns separate front and rear article numbers. Hooked / Crotchet tubeless TC rim profile; DT Swiss Wheels User Manual V2026.07 specifies 47-71 mm permitted (53-69 mm recommended) tire widths for 28-30 mm inner width and defers maximum pressure to the tire manufacturer. E-bike approved (max 32 km/h or 250 W). Includes 32 mm tubeless tape and asymmetric aluminum tubeless valves."
+      },
+      {
+        "id": "openbikespec.org/part/dt-swiss/ex-1700-classic-30-29-boost-centerlock-xd",
+        "name": "DT Swiss EX 1700 CLASSIC 30 29\" Wheelset (Boost, Center Lock, XD)",
+        "tags": [
+          "mtb",
+          "enduro",
+          "alloy",
+          "29",
+          "boost",
+          "tubeless"
+        ],
+        "specs": "29 in asymmetric welded aluminum hooked tubeless-ready (TC) wheelset, 30mm internal width (front 34.7mm outer / 21mm height / 28-hole, rear 35mm outer / 22mm height / 32-hole), DT Swiss 350 CLASSIC hubs with Ratchet DEG 72 and DF 0/10/20 deg anti-pedal kickback system, DT competition race spokes (3-cross), 15x110mm front / 12x148mm rear Boost, Center Lock, SRAM XD freehub, ASTM Category 5, 130 kg max system weight",
+        "weightGrams": 2010,
+        "weightSource": "claimed",
+        "interfaces": [
+          {
+            "role": "wheel_bsd",
+            "position": "front",
+            "spec": "622",
+            "params": {
+              "internalWidthMm": 30,
+              "hookless": false,
+              "minTireWidthMm": 47,
+              "maxTireWidthMm": 71
+            }
+          },
+          {
+            "role": "wheel_bsd",
+            "position": "rear",
+            "spec": "622",
+            "params": {
+              "internalWidthMm": 30,
+              "hookless": false,
+              "minTireWidthMm": 47,
+              "maxTireWidthMm": 71
+            }
+          },
+          {
+            "role": "freehub",
+            "spec": "XD"
+          }
+        ],
+        "notes": "Claimed 29 in set weight sums official DT Swiss front (893 g, article WEX1700BEIXSA27977) and SRAM XD rear (1117 g, article WEX1700TEDRSA27978) weights. Set SKU omitted because DT Swiss assigns separate front and rear article numbers. Hooked / Crotchet tubeless TC rim profile; DT Swiss Wheels User Manual V2026.07 specifies 47-71 mm permitted (53-69 mm recommended) tire widths for 28-30 mm inner width and defers maximum pressure to the tire manufacturer. E-bike approved (max 32 km/h or 250 W). Includes 32 mm tubeless tape and asymmetric aluminum tubeless valves."
+      }
+    ]
+  }
+}
