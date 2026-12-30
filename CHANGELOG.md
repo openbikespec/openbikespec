@@ -4,6 +4,22 @@ All notable changes to the `openbikespec` package are documented in this file.
 
 This package follows Semantic Versioning while pre-1.0. The JSON wire format `specVersion` remains `"openbikespec/v0.1"`.
 
+## [0.5.0] - 2026-12-30
+
+### Breaking (Pre-1.0)
+
+* **Canonical brand-slug enforcement (`CATALOG_ID_NAMESPACE`):** `Part`, `PartFamily`, and `Bundle` IDs with a `brand` must now use `slugify(brand)` as their namespace segment; `slugify()` strips ASCII and curly apostrophes (`Stan's` -> `stans`); renamed 5 shortened brand directories and IDs (`brooks` -> `brooks-england`, `oneup` -> `oneup-components`, `pnw` -> `pnw-components`, `redshift` -> `redshift-sports`, `wolf-tooth` -> `wolf-tooth-components`).
+
+### Added
+
+* **Family document schemas and conformance vectors:** Added `frame_family` (`spec/v0.1/frame-family.schema.json`) and `part_family` (`spec/v0.1/part-family.schema.json`) with deterministic 1-tier `base` + `variants[]` expansion and language-agnostic conformance vectors (`spec/v0.1/conformance/family-expansion-vectors.json`).
+* **Dual compiled indexes and zero-dep SDK subpaths:** `openbikespec build-index` now emits both flat `dist/catalog-v0.1.json` and compact `dist/catalog-families-v0.1.json`, alongside Ajv-free `openbikespec/family` and `openbikespec/catalog` ESM exports (`expandFrameFamily`, `expandPartFamily`, `expandCatalogIndex`, `createCatalogLookup`).
+* **Catalog expansion and lossless family migrations (214 frames in 40 families, 518 parts including 15 families, 27 bundles):** Added Fairlight Secan 3.0 frameset, Cempa 3.0 fork, and SON 28 32H front dynamo hub variants; migrated all 40 multi-size frames and 15 high-count part groups to family documents (shrinking the compact catalog index by 26.6% vs. the flat index).
+
+### Changed
+
+* **Hosted demo site:** Updated `site/swapper.html` to load `catalog-families-v0.1.json` via the zero-dep `catalogIndex` SDK and moved Quickstart ahead of Demo Playground in site navigation.
+
 ## [0.4.0] - 2026-12-29
 
 ### Added
