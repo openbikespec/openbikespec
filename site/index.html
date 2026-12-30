@@ -70,36 +70,6 @@
             grid-template-columns: repeat(3, minmax(0, 1fr));
           }
         }
-
-        .quickstart-section {
-          display: flex;
-          flex-direction: column;
-          gap: 0.625rem;
-        }
-
-        .quickstart-grid {
-          display: grid;
-          grid-template-columns: 1fr;
-        }
-
-        @media (min-width: 860px) {
-          .quickstart-grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-          }
-        }
-
-        .endpoints-grid {
-          display: grid;
-          grid-template-columns: 1fr;
-          gap: 1.25rem;
-        }
-
-        @media (min-width: 640px) {
-          .endpoints-grid {
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 1.5rem;
-          }
-        }
       }
 
       @layer components {
@@ -362,84 +332,10 @@
           color: var(--ink-muted);
         }
 
-        .section-heading {
-          font-size: var(--text-subhead);
-          font-weight: 650;
-          letter-spacing: -0.01em;
-        }
-
-        @media (max-width: 859px) {
-          .quickstart-grid > .code-panel:not(:last-child) {
-            border-block-end: 1px solid var(--rule-hairline);
-          }
-        }
-
-        @media (min-width: 860px) {
-          .quickstart-grid > .code-panel:not(:last-child) {
-            border-inline-end: 1px solid var(--rule-hairline);
-          }
-        }
-
-        .site-footer {
-          padding: 1.125rem 1.25rem;
-          display: flex;
-          flex-direction: column;
-          gap: 1rem;
-        }
-
-        .footer-header {
-          padding-block-end: 0.625rem;
-          border-block-end: 1px solid var(--rule-hairline);
-        }
-
-        .endpoint-group {
-          display: flex;
-          flex-direction: column;
-          gap: 0.5rem;
-        }
-
-        .endpoint-heading {
-          font-family: var(--font-mono);
-          font-size: var(--text-sm);
-          font-weight: 600;
-          color: var(--ink-muted);
-        }
-
-        .endpoint-heading--spaced {
-          margin-block-start: 0.75rem;
-        }
-
-        .endpoint-list {
-          display: flex;
-          flex-direction: column;
-          gap: 0.35rem;
-        }
-
-        .endpoint-link {
-          display: inline-block;
-          font-family: var(--font-mono);
-          font-size: var(--text-sm);
-          color: var(--ink);
-          text-decoration-color: var(--rule-hairline);
-          text-underline-offset: 0.2em;
-          overflow-wrap: break-word;
-          transition: color 160ms cubic-bezier(0.22, 1, 0.36, 1),
-            text-decoration-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        .endpoint-link:hover {
-          color: var(--accent);
-          text-decoration-color: var(--accent);
-        }
-
         @media (pointer: coarse) {
           .copy-button {
             min-block-size: 44px;
             min-inline-size: 44px;
-          }
-
-          .endpoint-link {
-            padding-block: 0.25rem;
           }
         }
 
@@ -447,8 +343,7 @@
           .copy-button,
           .copy-status,
           .svg-layer,
-          .layer-hit,
-          .endpoint-link {
+          .layer-hit {
             transition-duration: 0.01ms !important;
           }
 
@@ -472,8 +367,7 @@
           <ul>
             <li><a href="./" class="nav-link" aria-current="page">Home</a></li>
             <li><a href="./swapper.html" class="nav-link">Demo Playground</a></li>
-            <li><a href="./#quickstart" class="nav-link">Quickstart</a></li>
-            <li><a href="./#endpoints" class="nav-link">Endpoints</a></li>
+            <li><a href="./quickstart.html" class="nav-link">Quickstart</a></li>
           </ul>
         </nav>
       </header>
@@ -739,70 +633,14 @@
             </div>
           </div>
         </section>
-
-        <section id="quickstart" class="quickstart-section" aria-labelledby="quickstart-heading">
-          <h2 id="quickstart-heading" class="section-heading">Quickstart</h2>
-          <div class="sheet quickstart-grid">
-            <div class="code-panel">
-              <div id="qs-ts-label" class="code-label">TypeScript</div>
-              <pre role="region" aria-labelledby="qs-ts-label" tabindex="0" class="code-block"><code>import { evaluateBuildCompatibility } from 'openbikespec';
-import catalog from './catalog-v0.1.json' with { type: 'json' };
-
-const frame = catalog.frames.find((d) =&gt; d.frame.id === frameId)?.frame;
-const stockFork = catalog.parts.find((d) =&gt; d.part.id === frame?.stockForkId)?.part;
-const parts = catalog.parts.map((d) =&gt; d.part).filter((p) =&gt; selectedIds.includes(p.id));
-const verdict = evaluateBuildCompatibility(parts, { frame, stockFork });</code></pre>
-            </div>
-            <div class="code-panel">
-              <div id="qs-cli-label" class="code-label">CLI</div>
-              <pre role="region" aria-labelledby="qs-cli-label" tabindex="0" class="code-block"><code># Check compatibility (exits 1 on mismatch)
-openbikespec compat --frame path/to/frame.json path/to/bundle.json
-
-# Validate a standalone file
-openbikespec validate path/to/part.part.json</code></pre>
-            </div>
-          </div>
-        </section>
       </main>
 
-      <footer id="endpoints" class="sheet site-footer">
-        <div class="footer-header">
-          <h2 class="section-heading">Published endpoints</h2>
-        </div>
-        <div class="endpoints-grid">
-          <div class="endpoint-group">
-            <h3 class="endpoint-heading">JSON Schemas (MIT)</h3>
-            <ul role="list" class="endpoint-list">
-              <li><a href="./v0.1/common.schema.json" class="endpoint-link">/v0.1/common.schema.json</a></li>
-              <li><a href="./v0.1/frame.schema.json" class="endpoint-link">/v0.1/frame.schema.json</a></li>
-              <li><a href="./v0.1/part.schema.json" class="endpoint-link">/v0.1/part.schema.json</a></li>
-              <li><a href="./v0.1/bundle.schema.json" class="endpoint-link">/v0.1/bundle.schema.json</a></li>
-              <li><a href="./v0.1/build.schema.json" class="endpoint-link">/v0.1/build.schema.json</a></li>
-              <li><a href="./v0.1/catalog-index.schema.json" class="endpoint-link">/v0.1/catalog-index.schema.json</a></li>
-            </ul>
-          </div>
-          <div class="endpoint-group">
-            <h3 class="endpoint-heading">Registries and conformance</h3>
-            <ul role="list" class="endpoint-list">
-              <li><a href="./v0.1/registries/interfaces.json" class="endpoint-link">/v0.1/registries/interfaces.json</a></li>
-              <li><a href="./v0.1/registries/mounts.json" class="endpoint-link">/v0.1/registries/mounts.json</a></li>
-              <li><a href="./v0.1/registries/part-types.json" class="endpoint-link">/v0.1/registries/part-types.json</a></li>
-              <li><a href="./v0.1/registries/bar-styles.json" class="endpoint-link">/v0.1/registries/bar-styles.json</a></li>
-              <li><a href="./v0.1/conformance/slug-vectors.json" class="endpoint-link">/v0.1/conformance/slug-vectors.json</a></li>
-            </ul>
-          </div>
-          <div class="endpoint-group">
-            <h3 class="endpoint-heading">Catalog index (CC0-1.0)</h3>
-            <ul role="list" class="endpoint-list">
-              <li><a href="./catalog-v0.1.json" class="endpoint-link">/catalog-v0.1.json</a></li>
-            </ul>
-            <h3 class="endpoint-heading endpoint-heading--spaced">Links</h3>
-            <ul role="list" class="endpoint-list">
-              <li><a href="https://github.com/openbikespec/openbikespec" class="endpoint-link">github.com/openbikespec/openbikespec</a></li>
-              <li><a href="https://www.npmjs.com/package/openbikespec" class="endpoint-link">npmjs.com/package/openbikespec</a></li>
-            </ul>
-          </div>
-        </div>
+      <footer class="site-footer">
+        <span>Catalog: CC0-1.0 · Code: MIT</span>
+        <span class="footer-links">
+          <a href="https://github.com/openbikespec/openbikespec" class="footer-link">GitHub</a>
+          <a href="https://www.npmjs.com/package/openbikespec" class="footer-link">npm</a>
+        </span>
       </footer>
     </div>
 

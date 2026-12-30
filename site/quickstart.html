@@ -1,0 +1,811 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light" />
+    <title>Quickstart: OpenBikeSpec</title>
+    <link rel="stylesheet" href="./shared.css" />
+    <style>
+      @layer base {
+        :root {
+          --text-h1: clamp(1.65rem, 1.25rem + 1.4vw, 2.2rem);
+          --text-h2: 1.1875rem;
+        }
+      }
+
+      @layer layout {
+        .main-stack {
+          display: flex;
+          flex-direction: column;
+          gap: 1.75rem;
+        }
+
+        .intro-block {
+          display: flex;
+          flex-direction: column;
+          gap: 0.75rem;
+        }
+
+        .jump-nav ul {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 0.4rem 1.25rem;
+        }
+
+        .recipe-section {
+          display: flex;
+          flex-direction: column;
+          gap: 0.75rem;
+          scroll-margin-block-start: 1.5rem;
+        }
+
+        .recipe-header {
+          display: flex;
+          flex-direction: column;
+          gap: 0.3rem;
+        }
+
+        .recipe-split {
+          display: grid;
+          grid-template-columns: 1fr;
+        }
+
+        @media (min-width: 860px) {
+          .recipe-split {
+            grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+          }
+        }
+
+        .status-grid {
+          display: grid;
+          grid-template-columns: 1fr;
+          border-block-start: 1px solid var(--rule-hairline);
+        }
+
+        @media (min-width: 640px) {
+          .status-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+          }
+        }
+
+        @media (min-width: 960px) {
+          .status-grid {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+          }
+        }
+
+        .endpoints-grid {
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: 1.25rem;
+          padding: 1.125rem 1.25rem;
+        }
+
+        @media (min-width: 640px) {
+          .endpoints-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.5rem;
+          }
+        }
+      }
+
+      @layer components {
+        .page-title {
+          font-size: var(--text-h1);
+          font-weight: 650;
+          letter-spacing: -0.03em;
+          line-height: 1.08;
+        }
+
+        .page-lead {
+          color: var(--ink-muted);
+          max-inline-size: 62ch;
+        }
+
+        .jump-nav {
+          padding-block: 0.5rem;
+          border-block: 1px solid var(--rule-hairline);
+        }
+
+        .jump-link {
+          display: inline-flex;
+          align-items: center;
+          font-family: var(--font-mono);
+          font-size: var(--text-sm);
+          color: var(--ink-muted);
+          text-decoration-color: var(--rule-hairline);
+          text-underline-offset: 0.22em;
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+          .jump-link {
+            transition: color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+              text-decoration-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+          }
+        }
+
+        @media (hover: hover) {
+          .jump-link:hover {
+            color: var(--accent);
+            text-decoration-color: var(--accent);
+          }
+        }
+
+        @media (pointer: coarse) {
+          .jump-link {
+            min-block-size: 44px;
+            padding-inline: 0.15rem;
+          }
+        }
+
+        .recipe-title {
+          font-size: var(--text-h2);
+          font-weight: 650;
+          letter-spacing: -0.015em;
+          line-height: 1.25;
+        }
+
+        .recipe-desc {
+          max-inline-size: 68ch;
+          color: var(--ink-muted);
+        }
+
+        .recipe-desc code,
+        .recipe-note code,
+        .status-cell dd code {
+          font-size: var(--text-sm);
+          color: var(--ink);
+        }
+
+        .code-panel {
+          padding: 0.9rem 1.15rem 1.05rem;
+          background-color: var(--surface-recessed);
+          display: flex;
+          flex-direction: column;
+          gap: 0.65rem;
+          min-inline-size: 0;
+        }
+
+        @media (max-width: 859px) {
+          .recipe-split > .code-panel:not(:last-child) {
+            border-block-end: 1px solid var(--rule-hairline);
+          }
+        }
+
+        @media (min-width: 860px) {
+          .recipe-split > .code-panel:not(:last-child) {
+            border-inline-end: 1px solid var(--rule-hairline);
+          }
+        }
+
+        .code-header {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 0.75rem;
+        }
+
+        .code-label {
+          font-family: var(--font-mono);
+          font-size: var(--text-sm);
+          font-weight: 600;
+          color: var(--ink-muted);
+        }
+
+        .code-block {
+          padding: 0.75rem 0.9rem;
+          background-color: var(--surface);
+          border: 1px solid var(--ink);
+          font-size: var(--text-sm);
+          line-height: 1.55;
+          color: var(--ink);
+        }
+
+        .copy-wrap {
+          position: relative;
+          flex: none;
+        }
+
+        .copy-button {
+          min-inline-size: 3.5rem;
+          min-block-size: 1.75rem;
+          padding-block: 0.25rem;
+          padding-inline: 0.625rem;
+          background-color: var(--surface);
+          color: var(--ink);
+          border: 1px solid var(--ink);
+          font-family: var(--font-mono);
+          font-size: var(--text-sm);
+          font-weight: 600;
+          line-height: 1.2;
+          cursor: pointer;
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+          .copy-button {
+            transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+              color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+          }
+        }
+
+        @media (hover: hover) {
+          .copy-button:hover {
+            background-color: var(--ink);
+            color: var(--surface);
+          }
+        }
+
+        .copy-button[data-copied] {
+          background-color: var(--status-ok);
+          border-color: var(--status-ok);
+          color: var(--surface);
+        }
+
+        .copy-button[data-failed] {
+          background-color: var(--status-err);
+          border-color: var(--status-err);
+          color: var(--surface);
+        }
+
+        .copy-status {
+          position: absolute;
+          inset-block-end: calc(100% + 0.375rem);
+          inset-inline-end: 0;
+          padding-block: 0.2rem;
+          padding-inline: 0.5rem;
+          background-color: var(--ink);
+          color: var(--surface);
+          font-family: var(--font-mono);
+          font-size: var(--text-sm);
+          white-space: nowrap;
+          pointer-events: none;
+          opacity: 0;
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+          .copy-status {
+            transform: translateY(2px);
+            transition: opacity 150ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+          }
+
+          .copy-button:is([data-copied], [data-failed]) + .copy-status {
+            transform: translateY(0);
+          }
+        }
+
+        .copy-button:is([data-copied], [data-failed]) + .copy-status {
+          opacity: 1;
+        }
+
+        @media (pointer: coarse) {
+          .copy-button {
+            min-block-size: 44px;
+            min-inline-size: 44px;
+          }
+        }
+
+        .status-cell {
+          padding: 0.75rem 1rem;
+          background-color: var(--surface);
+          display: flex;
+          flex-direction: column;
+          gap: 0.25rem;
+        }
+
+        .status-cell dt {
+          font-family: var(--font-mono);
+          font-size: var(--text-sm);
+          font-weight: 600;
+          color: var(--ink);
+        }
+
+        .status-cell dd {
+          margin: 0;
+          font-size: var(--text-sm);
+          color: var(--ink-muted);
+          line-height: 1.45;
+        }
+
+        @media (max-width: 639px) {
+          .status-cell:not(:last-child) {
+            border-block-end: 1px solid var(--rule-hairline);
+          }
+        }
+
+        @media (min-width: 640px) and (max-width: 959px) {
+          .status-cell:nth-child(-n+2) {
+            border-block-end: 1px solid var(--rule-hairline);
+          }
+
+          .status-cell:nth-child(odd) {
+            border-inline-end: 1px solid var(--rule-hairline);
+          }
+        }
+
+        @media (min-width: 960px) {
+          .status-cell:not(:last-child) {
+            border-inline-end: 1px solid var(--rule-hairline);
+          }
+        }
+
+        .status-key--ok {
+          color: var(--status-ok);
+        }
+
+        .status-key--warn {
+          color: var(--status-warn);
+        }
+
+        .status-key--err {
+          color: var(--status-err);
+        }
+
+        .recipe-note {
+          padding: 0.75rem 1.15rem;
+          background-color: var(--surface);
+          border-block-start: 1px solid var(--rule-hairline);
+          font-size: var(--text-sm);
+          color: var(--ink-muted);
+          max-inline-size: none;
+        }
+
+        .endpoint-group {
+          display: flex;
+          flex-direction: column;
+          gap: 0.5rem;
+        }
+
+        .endpoint-heading {
+          font-family: var(--font-mono);
+          font-size: var(--text-sm);
+          font-weight: 600;
+          color: var(--ink-muted);
+        }
+
+        .endpoint-heading--spaced {
+          margin-block-start: 0.75rem;
+        }
+
+        .endpoint-list {
+          display: flex;
+          flex-direction: column;
+          gap: 0.35rem;
+        }
+
+        .endpoint-link {
+          display: inline-flex;
+          align-items: center;
+          font-family: var(--font-mono);
+          font-size: var(--text-sm);
+          color: var(--ink);
+          text-decoration-color: var(--rule-hairline);
+          text-underline-offset: 0.2em;
+          overflow-wrap: break-word;
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+          .endpoint-link {
+            transition: color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+              text-decoration-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+          }
+        }
+
+        @media (hover: hover) {
+          .endpoint-link:hover {
+            color: var(--accent);
+            text-decoration-color: var(--accent);
+          }
+        }
+
+        @media (pointer: coarse) {
+          .endpoint-link {
+            min-block-size: 44px;
+            padding-block: 0.15rem;
+          }
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a href="#page-title" class="skip-link visually-hidden">Skip to main content</a>
+
+    <div class="page-shell">
+      <header class="site-header">
+        <div class="wordmark-group">
+          <a href="./" class="wordmark">OpenBikeSpec</a>
+          <span class="version-text">v0.1</span>
+        </div>
+        <nav class="primary-nav" aria-label="Primary">
+          <ul>
+            <li><a href="./" class="nav-link">Home</a></li>
+            <li><a href="./swapper.html" class="nav-link">Demo Playground</a></li>
+            <li><a href="./quickstart.html" class="nav-link" aria-current="page">Quickstart</a></li>
+          </ul>
+        </nav>
+      </header>
+
+      <main id="main-content" class="main-stack">
+        <div class="intro-block">
+          <h1 id="page-title" class="page-title" tabindex="-1">Quickstart</h1>
+          <p class="page-lead">
+            Install the package, load the catalog index, and run compatibility or validation checks in Node, the browser, or the CLI.
+          </p>
+          <nav class="jump-nav" aria-label="On this page">
+            <ul>
+              <li><a href="#install" class="jump-link">Install &amp; load</a></li>
+              <li><a href="#compatibility" class="jump-link">Compatibility</a></li>
+              <li><a href="#weights" class="jump-link">Weights</a></li>
+              <li><a href="#browser" class="jump-link">Browser</a></li>
+              <li><a href="#validation" class="jump-link">Validation &amp; extensions</a></li>
+              <li><a href="#cli" class="jump-link">CLI</a></li>
+              <li><a href="#endpoints" class="jump-link">Endpoints</a></li>
+            </ul>
+          </nav>
+        </div>
+
+        <section id="install" class="recipe-section" aria-labelledby="install-heading">
+          <div class="recipe-header">
+            <h2 id="install-heading" class="recipe-title">Install and load the catalog</h2>
+            <p class="recipe-desc">
+              <code>catalog-v0.1.json</code> wraps each record inside <code>{ frame }</code>, <code>{ part }</code>, or <code>{ bundle }</code> alongside <code>specVersion</code>, <code>generatedAt</code>, and <code>contentHash</code>. Unwrap each array into a <code>Map</code> keyed by canonical ID.
+            </p>
+          </div>
+          <div class="sheet recipe-split">
+            <div class="code-panel">
+              <div class="code-header">
+                <span id="install-sh-label" class="code-label">Shell</span>
+                <span class="copy-wrap">
+                  <button type="button" class="copy-button" command="--copy" commandfor="install-sh-code" aria-label="Copy install commands">Copy</button>
+                  <span class="copy-status" role="status"></span>
+                </span>
+              </div>
+              <pre role="region" aria-labelledby="install-sh-label" tabindex="0" class="code-block"><code id="install-sh-code">npm install openbikespec
+curl -LO https://openbikespec.org/catalog-v0.1.json</code></pre>
+            </div>
+            <div class="code-panel">
+              <div class="code-header">
+                <span id="install-ts-label" class="code-label">TypeScript</span>
+                <span class="copy-wrap">
+                  <button type="button" class="copy-button" command="--copy" commandfor="install-ts-code" aria-label="Copy catalog indexing code">Copy</button>
+                  <span class="copy-status" role="status"></span>
+                </span>
+              </div>
+              <pre role="region" aria-labelledby="install-ts-label" tabindex="0" class="code-block"><code id="install-ts-code">import catalog from './catalog-v0.1.json' with { type: 'json' };
+
+const frames = new Map(catalog.frames.map((doc) =&gt; [doc.frame.id, doc.frame]));
+const parts = new Map(catalog.parts.map((doc) =&gt; [doc.part.id, doc.part]));
+const bundles = new Map(catalog.bundles.map((doc) =&gt; [doc.bundle.id, doc.bundle]));</code></pre>
+            </div>
+          </div>
+        </section>
+
+        <section id="compatibility" class="recipe-section" aria-labelledby="compat-heading">
+          <div class="recipe-header">
+            <h2 id="compat-heading" class="recipe-title">Expand a bundle and check compatibility</h2>
+            <p class="recipe-desc">
+              Skip optional bundle items unless selected, then pass <code>{ frame, stockFork }</code> to <code>evaluateBuildCompatibility()</code>. Including a replacement <code>type: "fork"</code> checks the fork against <code>frame.interfaces</code> and supersedes <code>stockFork</code> for front-end parts.
+            </p>
+          </div>
+          <div class="sheet">
+            <div class="code-panel">
+              <div class="code-header">
+                <span id="compat-ts-label" class="code-label">TypeScript</span>
+                <span class="copy-wrap">
+                  <button type="button" class="copy-button" command="--copy" commandfor="compat-ts-code" aria-label="Copy compatibility check code">Copy</button>
+                  <span class="copy-status" role="status"></span>
+                </span>
+              </div>
+              <pre role="region" aria-labelledby="compat-ts-label" tabindex="0" class="code-block"><code id="compat-ts-code">import { evaluateBuildCompatibility } from 'openbikespec';
+import catalog from './catalog-v0.1.json' with { type: 'json' };
+
+const frames = new Map(catalog.frames.map((doc) =&gt; [doc.frame.id, doc.frame]));
+const parts = new Map(catalog.parts.map((doc) =&gt; [doc.part.id, doc.part]));
+const bundles = new Map(catalog.bundles.map((doc) =&gt; [doc.bundle.id, doc.bundle]));
+
+const frame = frames.get('openbikespec.org/frame/surly/karate-monkey/gen3/m')!;
+const stockFork = frame.stockForkId ? parts.get(frame.stockForkId) : undefined;
+const groupset = bundles.get('openbikespec.org/bundle/shimano/deore-xt-m8100-1x12-10-51t')!;
+
+const buildParts = groupset.items
+  .filter((item) =&gt; !item.optional)
+  .map((item) =&gt; parts.get(item.partId))
+  .filter((part) =&gt; part !== undefined);
+
+buildParts.push(
+  parts.get('openbikespec.org/part/dt-swiss/ex-1700-classic-30-29-boost-centerlock-micro-spline')!,
+  parts.get('openbikespec.org/part/maxxis/aspen-29x2-40-maxxspeed-120tpi-exo-tr')!,
+);
+
+const verdict = evaluateBuildCompatibility(buildParts, { frame, stockFork });
+// verdict.status: "compatible" | "no_known_conflicts" | "mismatch" | "unknown"
+// verdict.mismatches: hard mechanical conflicts
+// verdict.warnings: spacers, tolerances, and partial checks (e.g. FREEHUB_SPACER_REQUIRED)</code></pre>
+            </div>
+            <dl class="status-grid">
+              <div class="status-cell">
+                <dt class="status-key--ok">compatible</dt>
+                <dd>Every checked interface matched with no hard conflicts or missing part specs.</dd>
+              </div>
+              <div class="status-cell">
+                <dt class="status-key--warn">no_known_conflicts</dt>
+                <dd>No hard mismatches found, but warnings or unchecked specs remain.</dd>
+              </div>
+              <div class="status-cell">
+                <dt class="status-key--err">mismatch</dt>
+                <dd>One or more interfaces have a hard mechanical conflict in <code>mismatches</code>.</dd>
+              </div>
+              <div class="status-cell">
+                <dt>unknown</dt>
+                <dd>Not enough published interface data to evaluate the build.</dd>
+              </div>
+            </dl>
+          </div>
+        </section>
+
+        <section id="weights" class="recipe-section" aria-labelledby="weights-heading">
+          <div class="recipe-header">
+            <h2 id="weights-heading" class="recipe-title">Sum build weights without hiding missing specs</h2>
+            <p class="recipe-desc">
+              Official sheets omit weights on some frames and parts, so catalog records store <code>null</code> instead of guessing. Multiply by <code>item.quantity ?? 1</code> and track unweighed items separately.
+            </p>
+          </div>
+          <div class="sheet">
+            <div class="code-panel">
+              <div class="code-header">
+                <span id="weights-ts-label" class="code-label">TypeScript</span>
+                <span class="copy-wrap">
+                  <button type="button" class="copy-button" command="--copy" commandfor="weights-ts-code" aria-label="Copy weight calculation code">Copy</button>
+                  <span class="copy-status" role="status"></span>
+                </span>
+              </div>
+              <pre role="region" aria-labelledby="weights-ts-label" tabindex="0" class="code-block"><code id="weights-ts-code">const items = [
+  ...(stockFork ? [{ part: stockFork, qty: 1 }] : []),
+  ...groupset.items
+    .filter((item) =&gt; !item.optional)
+    .map((item) =&gt; ({ part: parts.get(item.partId), qty: item.quantity ?? 1 })),
+  { part: parts.get('openbikespec.org/part/dt-swiss/ex-1700-classic-30-29-boost-centerlock-micro-spline'), qty: 1 },
+  { part: parts.get('openbikespec.org/part/maxxis/aspen-29x2-40-maxxspeed-120tpi-exo-tr'), qty: 2 },
+];
+
+let knownGrams = frame.weightGrams ?? 0;
+let unweighed = frame.weightGrams === null ? 1 : 0;
+
+for (const { part, qty } of items) {
+  if (!part) continue;
+  if (typeof part.weightGrams === 'number') {
+    knownGrams += part.weightGrams * qty;
+  } else {
+    unweighed += qty;
+  }
+}</code></pre>
+            </div>
+          </div>
+        </section>
+
+        <section id="browser" class="recipe-section" aria-labelledby="browser-heading">
+          <div class="recipe-header">
+            <h2 id="browser-heading" class="recipe-title">Use directly in the browser</h2>
+            <p class="recipe-desc">
+              The compatibility engine has zero runtime dependencies and is published as a static ES module alongside the catalog index.
+            </p>
+          </div>
+          <div class="sheet">
+            <div class="code-panel">
+              <div class="code-header">
+                <span id="browser-js-label" class="code-label">JavaScript</span>
+                <span class="copy-wrap">
+                  <button type="button" class="copy-button" command="--copy" commandfor="browser-js-code" aria-label="Copy browser module code">Copy</button>
+                  <span class="copy-status" role="status"></span>
+                </span>
+              </div>
+              <pre role="region" aria-labelledby="browser-js-label" tabindex="0" class="code-block"><code id="browser-js-code">import { evaluateBuildCompatibility } from 'https://openbikespec.org/v0.1/compatibility.js';
+
+const res = await fetch('https://openbikespec.org/catalog-v0.1.json');
+const catalog = await res.json();
+
+const frame = catalog.frames.find(
+  (doc) =&gt; doc.frame.id === 'openbikespec.org/frame/surly/karate-monkey/gen3/m',
+)?.frame;
+const parts = new Map(catalog.parts.map((doc) =&gt; [doc.part.id, doc.part]));
+const stockFork = frame?.stockForkId ? parts.get(frame.stockForkId) : undefined;
+const wheelset = parts.get(
+  'openbikespec.org/part/dt-swiss/ex-1700-classic-30-29-boost-centerlock-micro-spline',
+);
+
+const verdict = evaluateBuildCompatibility([wheelset], { frame, stockFork });</code></pre>
+            </div>
+          </div>
+        </section>
+
+        <section id="validation" class="recipe-section" aria-labelledby="validation-heading">
+          <div class="recipe-header">
+            <h2 id="validation-heading" class="recipe-title">Validate records and attach app data</h2>
+            <p class="recipe-desc">
+              <code>validateDocument()</code> runs Layer 1 JSON Schema checks and Layer 2 canonicalization rules. Place app-owned fields such as prices, SKUs, or measured weights inside <code>extensions</code> so records stay valid.
+            </p>
+          </div>
+          <div class="sheet">
+            <div class="code-panel">
+              <div class="code-header">
+                <span id="validate-ts-label" class="code-label">TypeScript</span>
+                <span class="copy-wrap">
+                  <button type="button" class="copy-button" command="--copy" commandfor="validate-ts-code" aria-label="Copy validation and extensions code">Copy</button>
+                  <span class="copy-status" role="status"></span>
+                </span>
+              </div>
+              <pre role="region" aria-labelledby="validate-ts-label" tabindex="0" class="code-block"><code id="validate-ts-code">import { validateDocument, validateCatalogIndex } from 'openbikespec';
+import catalog from './catalog-v0.1.json' with { type: 'json' };
+
+const cassetteDoc = structuredClone(
+  catalog.parts.find((doc) =&gt; doc.part.id === 'openbikespec.org/part/shimano/cs-m8100-12-10-51t')!,
+);
+
+cassetteDoc.part.extensions = {
+  weightSheet: { measuredGrams: 468 },
+  partSwapper: { msrpUsd: 175, mpn: 'ICSM8100051' },
+};
+
+const result = validateDocument(cassetteDoc);
+// result.valid === true, result.errors === [], result.warnings === []
+
+const indexCheck = validateCatalogIndex(catalog);</code></pre>
+            </div>
+            <p class="recipe-note">
+              <code>validateDocument()</code> compiles Ajv schemas at runtime. Strict-CSP environments such as Chrome extensions (MV3) require Ajv standalone compilation, while <code>compatibility.js</code> runs without Ajv.
+            </p>
+          </div>
+        </section>
+
+        <section id="cli" class="recipe-section" aria-labelledby="cli-heading">
+          <div class="recipe-header">
+            <h2 id="cli-heading" class="recipe-title">CLI workflows</h2>
+            <p class="recipe-desc">
+              Run compatibility checks against local files or canonical catalog IDs in the terminal or CI. <code>openbikespec compat</code> exits with code <code>1</code> on <code>mismatch</code>.
+            </p>
+          </div>
+          <div class="sheet">
+            <div class="code-panel">
+              <div class="code-header">
+                <span id="cli-sh-label" class="code-label">Shell</span>
+                <span class="copy-wrap">
+                  <button type="button" class="copy-button" command="--copy" commandfor="cli-sh-code" aria-label="Copy CLI commands">Copy</button>
+                  <span class="copy-status" role="status"></span>
+                </span>
+              </div>
+              <pre role="region" aria-labelledby="cli-sh-label" tabindex="0" class="code-block"><code id="cli-sh-code"># Check compatibility using catalog IDs against a downloaded index
+openbikespec compat \
+  --index ./catalog-v0.1.json \
+  --frame openbikespec.org/frame/surly/karate-monkey/gen3/m \
+  openbikespec.org/bundle/shimano/deore-xt-m8100-1x12-10-51t \
+  openbikespec.org/part/dt-swiss/ex-1700-classic-30-29-boost-centerlock-micro-spline
+
+# Machine-readable JSON output for scripts and CI
+openbikespec compat --index ./catalog-v0.1.json --json \
+  --frame openbikespec.org/frame/surly/karate-monkey/gen3/m \
+  openbikespec.org/part/dt-swiss/ex-1700-classic-30-29-boost-centerlock-micro-spline
+
+# Validate standalone JSON files (Layer 1 schema + Layer 2 rules)
+openbikespec validate path/to/part.part.json</code></pre>
+            </div>
+          </div>
+        </section>
+
+        <section id="endpoints" class="recipe-section" aria-labelledby="endpoints-heading">
+          <div class="recipe-header">
+            <h2 id="endpoints-heading" class="recipe-title">Published endpoints</h2>
+            <p class="recipe-desc">
+              Static schemas, registries, conformance vectors, the compiled catalog index, and the browser compatibility module served from <code>openbikespec.org</code>.
+            </p>
+          </div>
+          <div class="sheet endpoints-grid">
+            <div class="endpoint-group">
+              <h3 class="endpoint-heading">JSON Schemas (MIT)</h3>
+              <ul role="list" class="endpoint-list">
+                <li><a href="./v0.1/common.schema.json" class="endpoint-link">/v0.1/common.schema.json</a></li>
+                <li><a href="./v0.1/frame.schema.json" class="endpoint-link">/v0.1/frame.schema.json</a></li>
+                <li><a href="./v0.1/part.schema.json" class="endpoint-link">/v0.1/part.schema.json</a></li>
+                <li><a href="./v0.1/bundle.schema.json" class="endpoint-link">/v0.1/bundle.schema.json</a></li>
+                <li><a href="./v0.1/build.schema.json" class="endpoint-link">/v0.1/build.schema.json</a></li>
+                <li><a href="./v0.1/catalog-index.schema.json" class="endpoint-link">/v0.1/catalog-index.schema.json</a></li>
+              </ul>
+            </div>
+            <div class="endpoint-group">
+              <h3 class="endpoint-heading">Registries and conformance</h3>
+              <ul role="list" class="endpoint-list">
+                <li><a href="./v0.1/registries/interfaces.json" class="endpoint-link">/v0.1/registries/interfaces.json</a></li>
+                <li><a href="./v0.1/registries/mounts.json" class="endpoint-link">/v0.1/registries/mounts.json</a></li>
+                <li><a href="./v0.1/registries/part-types.json" class="endpoint-link">/v0.1/registries/part-types.json</a></li>
+                <li><a href="./v0.1/registries/bar-styles.json" class="endpoint-link">/v0.1/registries/bar-styles.json</a></li>
+                <li><a href="./v0.1/conformance/slug-vectors.json" class="endpoint-link">/v0.1/conformance/slug-vectors.json</a></li>
+              </ul>
+            </div>
+            <div class="endpoint-group">
+              <h3 class="endpoint-heading">Catalog and browser module</h3>
+              <ul role="list" class="endpoint-list">
+                <li><a href="./catalog-v0.1.json" class="endpoint-link">/catalog-v0.1.json (CC0-1.0)</a></li>
+                <li><a href="./v0.1/compatibility.js" class="endpoint-link">/v0.1/compatibility.js (MIT)</a></li>
+              </ul>
+              <h3 class="endpoint-heading endpoint-heading--spaced">Package and source</h3>
+              <ul role="list" class="endpoint-list">
+                <li><a href="https://github.com/openbikespec/openbikespec" class="endpoint-link">github.com/openbikespec/openbikespec</a></li>
+                <li><a href="https://www.npmjs.com/package/openbikespec" class="endpoint-link">npmjs.com/package/openbikespec</a></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <span>Catalog: CC0-1.0 · Code: MIT</span>
+        <span class="footer-links">
+          <a href="https://github.com/openbikespec/openbikespec" class="footer-link">GitHub</a>
+          <a href="https://www.npmjs.com/package/openbikespec" class="footer-link">npm</a>
+        </span>
+      </footer>
+    </div>
+
+    <script>
+      const copyTimers = new WeakMap();
+      let lastMessage = '';
+
+      function reportCopy(button, ok) {
+        const tip = button.nextElementSibling;
+        if (!tip) return;
+        clearTimeout(copyTimers.get(button));
+        button.removeAttribute('data-copied');
+        button.removeAttribute('data-failed');
+        let message = ok ? 'Copied' : 'Copy failed';
+        if (message === lastMessage) message += '\u00A0';
+        lastMessage = message;
+        tip.textContent = '';
+        void button.offsetWidth;
+        button.setAttribute(ok ? 'data-copied' : 'data-failed', '');
+        requestAnimationFrame(() => {
+          tip.textContent = message;
+        });
+        copyTimers.set(
+          button,
+          setTimeout(() => {
+            button.removeAttribute('data-copied');
+            button.removeAttribute('data-failed');
+            tip.textContent = '';
+          }, 2000),
+        );
+      }
+
+      async function copyTargetText(button, target) {
+        const text = target.innerText.trim();
+        if (!text) return;
+        try {
+          await navigator.clipboard.writeText(text);
+          reportCopy(button, true);
+        } catch {
+          reportCopy(button, false);
+        }
+      }
+
+      if ('CommandEvent' in window) {
+        document.addEventListener(
+          'command',
+          (event) => {
+            if (event.command === '--copy') {
+              copyTargetText(event.source, event.target);
+            }
+          },
+          true,
+        );
+      } else {
+        document.addEventListener('click', (event) => {
+          if (event.defaultPrevented) return;
+          const button = event.target.closest('button[command="--copy"]');
+          if (!button) return;
+          const target = document.getElementById(button.getAttribute('commandfor'));
+          if (target) copyTargetText(button, target);
+        });
+      }
+    </script>
+  </body>
+</html>
