@@ -79,6 +79,7 @@ describe('catalog audit and hard validation gates', () => {
     expect(report.summary.bundles).toBeGreaterThan(0);
     expect(report.geometrySanity).toEqual([]);
     expect(report.seatpostAxialSanity).toEqual([]);
+    expect(report.blockedSourceHosts).toEqual([]);
   });
 
   it('reports missing secondary dims, sibling drift, and geometry trig flags in runCatalogAudit', () => {
@@ -108,7 +109,9 @@ describe('catalog audit and hard validation gates', () => {
               bbDropMm: 60,
             },
             interfaces: [{ role: 'bottom_bracket', spec: 'BSA-68' }],
-            sourceUrl: 'https://example.com/bike',
+            drivetrain: { mechanicalShiftingCompatible: false },
+            stockForkId: 'openbikespec.org/part/test/fork-a',
+            sourceUrl: 'https://99spokes.com/bikes/test-bike',
             asOf: '2026-12-20',
           },
         }),
@@ -126,7 +129,8 @@ describe('catalog audit and hard validation gates', () => {
             revision: 'gen1',
             sizeLabel: 'L',
             interfaces: [{ role: 'bottom_bracket', spec: 'BSA-73' }],
-            sourceUrl: 'https://example.com/bike',
+            drivetrain: { mechanicalShiftingCompatible: true },
+            sourceUrl: 'https://www.bikeinsights.com/bikes/test-bike',
             asOf: '2026-12-20',
           },
         }),
@@ -222,7 +226,19 @@ describe('catalog audit and hard validation gates', () => {
         deltaMm: 25,
       });
       expect(report.siblingDrift.some((d) => d.kind === 'frame' && d.field === 'interfaces.bottom_bracket')).toBe(true);
+      expect(
+        report.siblingDrift.some(
+          (d) => d.kind === 'frame' && d.field === 'drivetrain.mechanicalShiftingCompatible',
+        ),
+      ).toBe(true);
+      expect(report.siblingDrift.some((d) => d.kind === 'frame' && d.field === 'stockForkId')).toBe(
+        true,
+      );
       expect(report.siblingDrift.some((d) => d.kind === 'part' && d.field === 'weightGrams')).toBe(true);
+      expect(report.blockedSourceHosts.map((b) => ({ id: b.id, host: b.host }))).toEqual([
+        { id: 'openbikespec.org/frame/test/bike/gen1/l', host: 'www.bikeinsights.com' },
+        { id: 'openbikespec.org/frame/test/bike/gen1/m', host: '99spokes.com' },
+      ]);
     } finally {
       fs.rmSync(tmpDir, { recursive: true, force: true });
     }

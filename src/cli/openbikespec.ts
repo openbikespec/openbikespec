@@ -263,6 +263,12 @@ function cmdAudit(
       console.log(`  - ${item.rel} (${item.partType}): ${item.reason}`);
     }
   }
+  if (report.blockedSourceHosts.length > 0) {
+    console.log(`Blocked source hosts (${report.blockedSourceHosts.length}):`);
+    for (const item of report.blockedSourceHosts) {
+      console.log(`  - ${item.rel} (${item.kind}): ${item.host} (${item.sourceUrl})`);
+    }
+  }
 }
 
 function printHelp(): void {

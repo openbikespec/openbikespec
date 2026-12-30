@@ -42,6 +42,14 @@ export interface UnknownCompatibilityPartFinding {
   reason: string;
 }
 
+export interface BlockedSourceHostFinding {
+  rel: string;
+  id: string;
+  kind: 'frame' | 'part' | 'bundle';
+  host: string;
+  sourceUrl: string;
+}
+
 export interface CoverageRate {
   filled: number;
   total: number;
@@ -69,6 +77,32 @@ export interface CatalogAuditReport {
   geometrySanity: GeometrySanityFinding[];
   seatpostAxialSanity: SeatpostAxialSanityFinding[];
   unknownCompatibilityParts: UnknownCompatibilityPartFinding[];
+  blockedSourceHosts: BlockedSourceHostFinding[];
+}
+
+const BLOCKED_AGGREGATOR_HOSTS = [
+  '99spokes.com',
+  'bikeinsights.com',
+  'geometrygeeks.bike',
+  'bicyclebluebook.com',
+] as const;
+
+function getBlockedSourceHost(sourceUrl: string | undefined): string | null {
+  if (!sourceUrl) {
+    return null;
+  }
+  let hostname: string;
+  try {
+    hostname = new URL(sourceUrl).hostname.toLowerCase();
+  } catch {
+    return null;
+  }
+  for (const blocked of BLOCKED_AGGREGATOR_HOSTS) {
+    if (hostname === blocked || hostname.endsWith(`.${blocked}`)) {
+      return hostname;
+    }
+  }
+  return null;
 }
 
 const FRAME_INVARIANT_ROLES = [
@@ -159,6 +193,7 @@ export function runCatalogAudit(options: RunCatalogAuditOptions): CatalogAuditRe
 
   const scopedFrames = scopeRels ? frames.filter((f) => scopeRels.has(f.rel)) : frames;
   const scopedParts = scopeRels ? parts.filter((p) => scopeRels.has(p.rel)) : parts;
+  const scopedBundles = scopeRels ? bundles.filter((b) => scopeRels.has(b.rel)) : bundles;
 
   // 1. Missing secondary numeric dimensions on parts
   const missingSecondaryDimensions: MissingSecondaryDimensionFinding[] = [];
@@ -257,6 +292,48 @@ export function runCatalogAudit(options: RunCatalogAuditOptions): CatalogAuditRe
           kind: 'frame',
           groupKey,
           field: `interfaces.${role}`,
+          values,
+        });
+      }
+    }
+
+    const frameInvariantChecks: Array<{ field: string; value: (frame: Frame) => string }> = [
+      {
+        field: 'drivetrain.frontDerailleurCompatible',
+        value: (frame) => String(frame.drivetrain?.frontDerailleurCompatible ?? '<unset>'),
+      },
+      {
+        field: 'drivetrain.mechanicalShiftingCompatible',
+        value: (frame) => String(frame.drivetrain?.mechanicalShiftingCompatible ?? '<unset>'),
+      },
+      {
+        field: 'stockForkId',
+        value: (frame) => formatPartPresence(Boolean(frame.stockForkId)),
+      },
+      {
+        field: 'stockShockId',
+        value: (frame) => formatPartPresence(Boolean(frame.stockShockId)),
+      },
+    ];
+    for (const check of frameInvariantChecks) {
+      const values: Record<string, string[]> = {};
+      for (const item of group) {
+        const bucket = check.value(item.frame);
+        const label = item.frame.sizeLabel
+          ? item.frame.geometry?.settingLabel
+            ? `${item.frame.sizeLabel}-${item.frame.geometry.settingLabel}`
+            : item.frame.sizeLabel
+          : item.rel;
+        if (!values[bucket]) {
+          values[bucket] = [];
+        }
+        values[bucket].push(label);
+      }
+      if (Object.keys(values).length > 1) {
+        siblingDrift.push({
+          kind: 'frame',
+          groupKey,
+          field: check.field,
           values,
         });
       }
@@ -383,6 +460,49 @@ export function runCatalogAudit(options: RunCatalogAuditOptions): CatalogAuditRe
     }
   }
 
+  // 7. Blocked third-party aggregator hosts in sourceUrl
+  const blockedSourceHosts: BlockedSourceHostFinding[] = [];
+  for (const entry of scopedFrames) {
+    const sourceUrl = entry.doc.frame.sourceUrl;
+    const host = getBlockedSourceHost(sourceUrl);
+    if (host && sourceUrl) {
+      blockedSourceHosts.push({
+        rel: entry.rel,
+        id: entry.doc.frame.id ?? entry.rel,
+        kind: 'frame',
+        host,
+        sourceUrl,
+      });
+    }
+  }
+  for (const entry of scopedParts) {
+    const sourceUrl = entry.doc.part.sourceUrl;
+    const host = getBlockedSourceHost(sourceUrl);
+    if (host && sourceUrl) {
+      blockedSourceHosts.push({
+        rel: entry.rel,
+        id: entry.doc.part.id ?? entry.rel,
+        kind: 'part',
+        host,
+        sourceUrl,
+      });
+    }
+  }
+  for (const entry of scopedBundles) {
+    const sourceUrl = entry.doc.bundle.sourceUrl;
+    const host = getBlockedSourceHost(sourceUrl);
+    if (host && sourceUrl) {
+      blockedSourceHosts.push({
+        rel: entry.rel,
+        id: entry.doc.bundle.id,
+        kind: 'bundle',
+        host,
+        sourceUrl,
+      });
+    }
+  }
+  blockedSourceHosts.sort((a, b) => compareAscii(a.rel, b.rel));
+
   return {
     summary: {
       frames: frames.length,
@@ -396,5 +516,6 @@ export function runCatalogAudit(options: RunCatalogAuditOptions): CatalogAuditRe
     geometrySanity,
     seatpostAxialSanity,
     unknownCompatibilityParts,
+    blockedSourceHosts,
   };
 }
