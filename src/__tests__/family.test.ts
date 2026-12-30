@@ -1,0 +1,309 @@
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { afterEach, describe, expect, it } from 'vitest';
+import {
+  createCatalogLookup,
+  expandCatalogIndex,
+  expandFrameFamily,
+  expandPartFamily,
+  isCatalogFamiliesIndex,
+} from '../index.js';
+import { runCatalogAudit } from '../node/audit.js';
+import { buildCatalogIndex, validateCatalog } from '../node/catalog.js';
+import { runCompatCheck } from '../node/compatCli.js';
+import type {
+  OpenBikeSpecFrameFamilyDoc,
+  OpenBikeSpecPartFamilyDoc,
+} from '../types.js';
+
+const ROOT_DIR = path.resolve(import.meta.dirname, '..', '..');
+const VECTORS_PATH = path.join(ROOT_DIR, 'spec', 'v0.1', 'conformance', 'family-expansion-vectors.json');
+
+interface VectorFile {
+  vectors: Array<{
+    name: string;
+    kind: 'frame_family' | 'part_family';
+    input: OpenBikeSpecFrameFamilyDoc | OpenBikeSpecPartFamilyDoc;
+    expected: unknown[];
+  }>;
+}
+
+const tempDirs: string[] = [];
+
+function makeTempRoot(): string {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'openbikespec-family-'));
+  tempDirs.push(dir);
+  return dir;
+}
+
+function writeJson(root: string, rel: string, data: unknown): void {
+  const full = path.join(root, rel);
+  fs.mkdirSync(path.dirname(full), { recursive: true });
+  fs.writeFileSync(full, `${JSON.stringify(data, null, 2)}\n`, 'utf8');
+}
+
+afterEach(() => {
+  while (tempDirs.length > 0) {
+    fs.rmSync(tempDirs.pop()!, { recursive: true, force: true });
+  }
+});
+
+describe('family expansion conformance vectors', () => {
+  const file = JSON.parse(fs.readFileSync(VECTORS_PATH, 'utf8')) as VectorFile;
+
+  for (const vector of file.vectors) {
+    it(vector.name, () => {
+      const actual =
+        vector.kind === 'frame_family'
+          ? expandFrameFamily(vector.input as OpenBikeSpecFrameFamilyDoc)
+          : expandPartFamily(vector.input as OpenBikeSpecPartFamilyDoc);
+      expect(actual).toEqual(vector.expected);
+    });
+  }
+});
+
+describe('catalog families validation, dual index round-trip, audit, and compat', () => {
+  function seedValidMiniCatalog(root: string): void {
+    writeJson(root, 'catalog/parts/acme/fork-1.part.json', {
+      specVersion: 'openbikespec/v0.1',
+      kind: 'part',
+      part: {
+        id: 'openbikespec.org/part/acme/fork-1',
+        name: 'Acme Rigid Fork',
+        brand: 'Acme',
+        model: 'Rigid Fork',
+        type: 'fork',
+        weightGrams: 500,
+        weightSource: 'claimed',
+        fork: { offsetMm: 45, axleToCrownMm: 400, travelMm: 0 },
+        interfaces: [
+          { role: 'steerer', spec: '28.6_threadless' },
+          { role: 'crown_race', spec: '40' },
+          { role: 'axle', position: 'front', spec: '12x100' },
+          { role: 'brake_mount', position: 'front', spec: 'flat_mount' },
+        ],
+        provenance: { originCountries: [] },
+        sourceUrl: 'https://example.com/acme-fork',
+        asOf: '2026-12-30',
+      },
+    });
+
+    writeJson(root, 'catalog/parts/acme/front-hub.part-family.json', {
+      specVersion: 'openbikespec/v0.1',
+      kind: 'part_family',
+      partFamily: {
+        base: {
+          brand: 'Acme',
+          model: 'Tour Hub',
+          type: 'hub',
+          specs: 'Sealed bearings',
+          interfaces: [{ role: 'spoke_holes', position: 'front', spec: '32' }],
+          provenance: { originCountries: [] },
+          sourceUrl: 'https://example.com/acme-hub',
+          asOf: '2026-12-30',
+        },
+        variants: [
+          {
+            id: 'openbikespec.org/part/acme/tour-hub-12x100-cl-32h',
+            name: 'Acme Tour Hub (12x100 CL 32H)',
+            variantSpecs: '12x100 Center Lock',
+            weightGrams: 150,
+            weightSource: 'claimed',
+            interfaces: [
+              { role: 'axle', position: 'front', spec: '12x100' },
+              { role: 'rotor_mount', position: 'front', spec: 'centerlock' },
+            ],
+          },
+          {
+            id: 'openbikespec.org/part/acme/tour-hub-15x100-6b-32h',
+            name: 'Acme Tour Hub (15x100 6-bolt 32H)',
+            variantSpecs: '15x100 6-bolt',
+            weightGrams: null,
+            interfaces: [
+              { role: 'axle', position: 'front', spec: '15x100' },
+              { role: 'rotor_mount', position: 'front', spec: '6-bolt' },
+            ],
+          },
+        ],
+      },
+    });
+
+    writeJson(root, 'catalog/frames/acme/allroad/v1.frame-family.json', {
+      specVersion: 'openbikespec/v0.1',
+      kind: 'frame_family',
+      frameFamily: {
+        base: {
+          brand: 'Acme',
+          model: 'Allroad',
+          revision: 'v1',
+          discipline: 'gravel',
+          material: 'steel',
+          stockForkId: 'openbikespec.org/part/acme/fork-1',
+          geometry: {
+            headTubeAngleDeg: 71,
+            chainstayLengthMm: 425,
+            fork: { offsetMm: 45, axleToCrownMm: 400, travelMm: 0 },
+          },
+          interfaces: [
+            { role: 'axle', position: 'rear', spec: '12x142' },
+            { role: 'bottom_bracket', spec: 'BSA-68' },
+            { role: 'headset', position: 'upper', spec: 'ZS44/28.6' },
+            { role: 'headset', position: 'lower', spec: 'EC44/40' },
+            { role: 'seatpost', spec: '27.2', params: { diameterMm: 27.2, maxInsertionMm: 200 } },
+          ],
+          provenance: { originCountries: [] },
+          sourceUrl: 'https://example.com/acme-allroad',
+          asOf: '2026-12-30',
+        },
+        variants: [
+          {
+            id: 'openbikespec.org/frame/acme/allroad/v1/s',
+            name: 'Acme Allroad v1 (S)',
+            sizeLabel: 'S',
+            geometry: { stackMm: 550, reachMm: 375 },
+            interfaces: [
+              { role: 'seatpost', spec: '27.2', params: { diameterMm: 27.2, maxInsertionMm: 170 } },
+            ],
+          },
+          {
+            id: 'openbikespec.org/frame/acme/allroad/v1/m',
+            name: 'Acme Allroad v1 (M)',
+            sizeLabel: 'M',
+            weightGrams: 2100,
+            weightSource: 'claimed',
+            geometry: { stackMm: 575, reachMm: 390 },
+          },
+        ],
+      },
+    });
+
+    writeJson(root, 'catalog/parts/acme/rim-1.part.json', {
+      specVersion: 'openbikespec/v0.1',
+      kind: 'part',
+      part: {
+        id: 'openbikespec.org/part/acme/rim-1',
+        name: 'Acme Gravel Rim 700c 32H',
+        brand: 'Acme',
+        model: 'Gravel Rim',
+        type: 'rim',
+        weightGrams: 460,
+        weightSource: 'claimed',
+        interfaces: [
+          { role: 'spoke_holes', spec: '32' },
+          { role: 'wheel_bsd', spec: '622', params: { internalWidthMm: 24, hookless: false } },
+        ],
+        provenance: { originCountries: [] },
+        sourceUrl: 'https://example.com/acme-rim',
+        asOf: '2026-12-30',
+      },
+    });
+
+    writeJson(root, 'catalog/bundles/acme/hub-set.bundle.json', {
+      specVersion: 'openbikespec/v0.1',
+      kind: 'bundle',
+      bundle: {
+        id: 'openbikespec.org/bundle/acme/hub-set',
+        name: 'Acme Front Wheel Build Bundle',
+        brand: 'Acme',
+        items: [
+          { partId: 'openbikespec.org/part/acme/rim-1' },
+          { partId: 'openbikespec.org/part/acme/tour-hub-12x100-cl-32h' },
+        ],
+        sourceUrl: 'https://example.com/acme-bundle',
+        asOf: '2026-12-30',
+      },
+    });
+  }
+
+  it('validates families, builds dual indexes, and round-trips identically', () => {
+    const root = makeTempRoot();
+    seedValidMiniCatalog(root);
+
+    const { catalog, index, familiesIndex } = buildCatalogIndex(root);
+    expect(catalog.valid).toBe(true);
+    expect(catalog.records.frameFamily).toHaveLength(1);
+    expect(catalog.records.frame).toHaveLength(2);
+    expect(catalog.records.partFamily).toHaveLength(1);
+    expect(catalog.records.part).toHaveLength(4);
+    expect(index).not.toBeNull();
+    expect(familiesIndex).not.toBeNull();
+    expect(isCatalogFamiliesIndex(familiesIndex!)).toBe(true);
+    expect(isCatalogFamiliesIndex(index!)).toBe(false);
+
+    const reexpanded = expandCatalogIndex(familiesIndex!);
+    expect(reexpanded.frames).toEqual(index!.frames);
+    expect(reexpanded.parts).toEqual(index!.parts);
+    expect(reexpanded.bundles).toEqual(index!.bundles);
+
+    const lookup = createCatalogLookup(familiesIndex!);
+    expect(lookup.getFrame('openbikespec.org/frame/acme/allroad/v1/s')?.interfaces).toContainEqual({
+      role: 'seatpost',
+      spec: '27.2',
+      params: { diameterMm: 27.2, maxInsertionMm: 170 },
+    });
+    expect(lookup.getPart('openbikespec.org/part/acme/tour-hub-15x100-6b-32h')?.weightGrams).toBeNull();
+    expect(lookup.getPart('openbikespec.org/part/acme/tour-hub-15x100-6b-32h')?.weightSource).toBeUndefined();
+    expect(lookup.getFrameFamilyForId('openbikespec.org/frame/acme/allroad/v1/m')).toBeDefined();
+    expect(lookup.getPartFamilyForId('openbikespec.org/part/acme/tour-hub-12x100-cl-32h')).toBeDefined();
+    expect(lookup.expandBundle('openbikespec.org/bundle/acme/hub-set')).toHaveLength(2);
+
+    // compatCli resolves variants from both families and rejects bare family file paths
+    fs.mkdirSync(path.join(root, 'dist'), { recursive: true });
+    fs.writeFileSync(path.join(root, 'dist', 'catalog-families-v0.1.json'), `${JSON.stringify(familiesIndex, null, 2)}\n`);
+    const report = runCompatCheck({
+      rootDir: root,
+      frameRef: 'openbikespec.org/frame/acme/allroad/v1/m',
+      itemRefs: ['openbikespec.org/part/acme/tour-hub-12x100-cl-32h'],
+    });
+    expect(report.result.status).toBe('compatible');
+    expect(() =>
+      runCompatCheck({
+        rootDir: root,
+        frameRef: path.join(root, 'catalog/frames/acme/allroad/v1.frame-family.json'),
+        itemRefs: ['openbikespec.org/part/acme/tour-hub-12x100-cl-32h'],
+      }),
+    ).toThrow(/multiple variants/i);
+  });
+
+  it('catches duplicate IDs across standalone and family files and audits blocked family base sourceUrl', () => {
+    const root = makeTempRoot();
+    seedValidMiniCatalog(root);
+
+    // Add duplicate standalone part colliding with a part inside front-hub.part-family.json
+    writeJson(root, 'catalog/parts/acme/tour-hub-12x100-cl-32h.part.json', {
+      specVersion: 'openbikespec/v0.1',
+      kind: 'part',
+      part: {
+        id: 'openbikespec.org/part/acme/tour-hub-12x100-cl-32h',
+        name: 'Duplicate',
+        brand: 'Acme',
+        model: 'Tour Hub',
+        type: 'hub',
+        interfaces: [
+          { role: 'axle', position: 'front', spec: '12x100' },
+          { role: 'rotor_mount', position: 'front', spec: 'centerlock' },
+          { role: 'spoke_holes', position: 'front', spec: '32' },
+        ],
+        sourceUrl: 'https://example.com/dup',
+        asOf: '2026-12-30',
+      },
+    });
+
+    const dupResult = validateCatalog(root);
+    expect(dupResult.valid).toBe(false);
+    expect(dupResult.fileResults.some((r) => r.errors.some((e) => e.code === 'CATALOG_DUPLICATE_ID'))).toBe(true);
+
+    // Remove duplicate and set blocked aggregator host on family base sourceUrl
+    fs.rmSync(path.join(root, 'catalog/parts/acme/tour-hub-12x100-cl-32h.part.json'));
+    const ffPath = path.join(root, 'catalog/frames/acme/allroad/v1.frame-family.json');
+    const ff = JSON.parse(fs.readFileSync(ffPath, 'utf8'));
+    ff.frameFamily.base.sourceUrl = 'https://99spokes.com/bikes/acme-allroad';
+    fs.writeFileSync(ffPath, `${JSON.stringify(ff, null, 2)}\n`);
+
+    const audit = runCatalogAudit({ rootDir: root });
+    expect(audit.summary.frameFamilies).toBe(1);
+    expect(audit.summary.partFamilies).toBe(1);
+    expect(audit.blockedSourceHosts.some((f) => f.kind === 'frame_family' && f.host === '99spokes.com')).toBe(true);
+  });
+});

@@ -1,10 +1,13 @@
 import Ajv2020Module, { type ErrorObject, type ValidateFunction } from 'ajv/dist/2020.js';
 import commonSchema from '../spec/v0.1/common.schema.json' with { type: 'json' };
 import frameSchema from '../spec/v0.1/frame.schema.json' with { type: 'json' };
+import frameFamilySchema from '../spec/v0.1/frame-family.schema.json' with { type: 'json' };
 import partSchema from '../spec/v0.1/part.schema.json' with { type: 'json' };
+import partFamilySchema from '../spec/v0.1/part-family.schema.json' with { type: 'json' };
 import bundleSchema from '../spec/v0.1/bundle.schema.json' with { type: 'json' };
 import buildSchema from '../spec/v0.1/build.schema.json' with { type: 'json' };
 import catalogIndexSchema from '../spec/v0.1/catalog-index.schema.json' with { type: 'json' };
+import catalogFamiliesIndexSchema from '../spec/v0.1/catalog-families-index.schema.json' with { type: 'json' };
 import {
   runLayer2Validation,
   validateCatalogHygiene,
@@ -18,10 +21,13 @@ export type { ValidationIssue, ValidationResult } from './specRules.js';
 export interface OpenBikeSpecSchemas {
   common: Record<string, unknown>;
   frame: Record<string, unknown>;
+  frameFamily?: Record<string, unknown>;
   part: Record<string, unknown>;
+  partFamily?: Record<string, unknown>;
   bundle: Record<string, unknown>;
   build: Record<string, unknown>;
   catalogIndex?: Record<string, unknown>;
+  catalogFamiliesIndex?: Record<string, unknown>;
 }
 
 const Ajv2020Ctor =
@@ -35,7 +41,14 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 function isSpecKind(value: unknown): value is SpecKind {
-  return value === 'frame' || value === 'part' || value === 'bundle' || value === 'build';
+  return (
+    value === 'frame' ||
+    value === 'frame_family' ||
+    value === 'part' ||
+    value === 'part_family' ||
+    value === 'bundle' ||
+    value === 'build'
+  );
 }
 
 function mapAjvErrors(
@@ -94,10 +107,13 @@ function getDefaultSchemas(): OpenBikeSpecSchemas {
   return {
     common: commonSchema as unknown as Record<string, unknown>,
     frame: frameSchema as unknown as Record<string, unknown>,
+    frameFamily: frameFamilySchema as unknown as Record<string, unknown>,
     part: partSchema as unknown as Record<string, unknown>,
+    partFamily: partFamilySchema as unknown as Record<string, unknown>,
     bundle: bundleSchema as unknown as Record<string, unknown>,
     build: buildSchema as unknown as Record<string, unknown>,
     catalogIndex: catalogIndexSchema as unknown as Record<string, unknown>,
+    catalogFamiliesIndex: catalogFamiliesIndexSchema as unknown as Record<string, unknown>,
   };
 }
 
@@ -112,7 +128,9 @@ export function createSpecValidator(
   ajv.addSchema(schemas.common);
   const validators: Record<SpecKind, ValidateFunction> = {
     frame: ajv.compile(schemas.frame),
+    frame_family: ajv.compile(schemas.frameFamily ?? (frameFamilySchema as unknown as Record<string, unknown>)),
     part: ajv.compile(schemas.part),
+    part_family: ajv.compile(schemas.partFamily ?? (partFamilySchema as unknown as Record<string, unknown>)),
     bundle: ajv.compile(schemas.bundle),
     build: ajv.compile(schemas.build),
   };
@@ -143,7 +161,7 @@ export function createSpecValidator(
           {
             layer: 1,
             path: '/kind',
-            message: 'Document kind must be "frame", "part", "bundle", or "build".',
+            message: 'Document kind must be "frame", "frame_family", "part", "part_family", "bundle", or "build".',
             code: 'ENUM',
           },
         ],
@@ -169,6 +187,7 @@ export function createSpecValidator(
 let cachedDefaultValidator: ((doc: unknown) => ValidationResult) | null = null;
 let cachedCatalogValidators: Record<CatalogKind, ValidateFunction> | null = null;
 let cachedIndexValidator: ValidateFunction | null = null;
+let cachedFamiliesIndexValidator: ValidateFunction | null = null;
 
 function getCatalogValidators(): Record<CatalogKind, ValidateFunction> {
   if (!cachedCatalogValidators) {
@@ -180,7 +199,9 @@ function getCatalogValidators(): Record<CatalogKind, ValidateFunction> {
     ajv.addSchema(makeStrictSchema(schemas.common) as Record<string, unknown>);
     cachedCatalogValidators = {
       frame: ajv.compile(makeStrictSchema(schemas.frame) as Record<string, unknown>),
+      frame_family: ajv.compile(makeStrictSchema(schemas.frameFamily!) as Record<string, unknown>),
       part: ajv.compile(makeStrictSchema(schemas.part) as Record<string, unknown>),
+      part_family: ajv.compile(makeStrictSchema(schemas.partFamily!) as Record<string, unknown>),
       bundle: ajv.compile(makeStrictSchema(schemas.bundle) as Record<string, unknown>),
     };
   }
@@ -246,6 +267,34 @@ export function validateCatalogIndex(doc: unknown): ValidationResult {
   }
   const ok = cachedIndexValidator(doc);
   const errors = ok ? [] : mapAjvErrors(cachedIndexValidator.errors);
+  return {
+    valid: errors.length === 0,
+    kind: null,
+    errors,
+    warnings: [],
+  };
+}
+
+/**
+ * Validates a compiled dist/catalog-families-v0.1.json index against catalog-families-index.schema.json.
+ */
+export function validateCatalogFamiliesIndex(doc: unknown): ValidationResult {
+  if (!cachedFamiliesIndexValidator) {
+    const schemas = getDefaultSchemas();
+    const ajv = new Ajv2020Ctor({
+      allErrors: true,
+      allowUnionTypes: true,
+    });
+    ajv.addSchema(schemas.common);
+    ajv.addSchema(schemas.frame);
+    ajv.addSchema(schemas.frameFamily!);
+    ajv.addSchema(schemas.part);
+    ajv.addSchema(schemas.partFamily!);
+    ajv.addSchema(schemas.bundle);
+    cachedFamiliesIndexValidator = ajv.compile(schemas.catalogFamiliesIndex!);
+  }
+  const ok = cachedFamiliesIndexValidator(doc);
+  const errors = ok ? [] : mapAjvErrors(cachedFamiliesIndexValidator.errors);
   return {
     valid: errors.length === 0,
     kind: null,

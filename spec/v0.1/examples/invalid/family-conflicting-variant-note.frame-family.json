@@ -1,0 +1,21 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "frame_family",
+  "frameFamily": {
+    "base": {
+      "brand": "Example",
+      "model": "Allroad",
+      "revision": "v1",
+      "notes": "Base note."
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/frame/example/allroad/v1/m",
+        "name": "Example Allroad (M)",
+        "sizeLabel": "M",
+        "notes": "Override note.",
+        "variantNote": "Appended note."
+      }
+    ]
+  }
+}

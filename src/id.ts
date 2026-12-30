@@ -1,4 +1,4 @@
-import type { CatalogKind } from './types.js';
+import type { CatalogEntityKind } from './types.js';
 
 export const DEFAULT_AUTHORITY = 'openbikespec.org';
 
@@ -107,7 +107,7 @@ export function mintFrameId(opts: {
 /**
  * Verifies a catalog ID follows the openbikespec.org/<kind>/... ASCII path grammar.
  */
-export function isValidCatalogId(id: string, kind: CatalogKind): boolean {
+export function isValidCatalogId(id: string, kind: CatalogEntityKind): boolean {
   const prefix = `${DEFAULT_AUTHORITY}/${kind}/`;
   if (!id.startsWith(prefix)) {
     return false;
@@ -126,7 +126,7 @@ export function isValidCatalogId(id: string, kind: CatalogKind): boolean {
  * Derives the exact repo-relative catalog file path from a valid openbikespec.org/<kind>/... ID.
  * Returns null if the ID does not match the catalog ID grammar.
  */
-export function expectedCatalogRelPath(id: string, kind: CatalogKind): string | null {
+export function expectedCatalogRelPath(id: string, kind: CatalogEntityKind): string | null {
   if (!isValidCatalogId(id, kind)) {
     return null;
   }
@@ -138,4 +138,43 @@ export function expectedCatalogRelPath(id: string, kind: CatalogKind): string | 
     return null;
   }
   return ['catalog', dirKind, ...segments, `${last}.${kind}.json`].join('/');
+}
+
+/**
+ * Derives the exact repo-relative catalog file path for a multi-size FrameFamily document.
+ */
+export function expectedFrameFamilyRelPath(opts: {
+  brand?: string;
+  model: string;
+  modelYear?: number;
+  revision?: string;
+}): string {
+  const brandSlug = requireSlug(opts.brand || 'generic', 'brand');
+  const modelSlug = requireSlug(opts.model, 'model');
+  const revOrYear = opts.revision
+    ? requireSlug(opts.revision, 'revision')
+    : opts.modelYear !== undefined
+      ? String(opts.modelYear)
+      : '';
+  if (revOrYear) {
+    return `catalog/frames/${brandSlug}/${modelSlug}/${revOrYear}.frame-family.json`;
+  }
+  return `catalog/frames/${brandSlug}/${modelSlug}.frame-family.json`;
+}
+
+/**
+ * Verifies a PartFamily repo-relative path matches catalog/parts/<brandSlug>/<slug>.part-family.json.
+ */
+export function isValidPartFamilyRelPath(rel: string, brand: string): boolean {
+  const brandSlug = slugify(brand);
+  if (!brandSlug) {
+    return false;
+  }
+  const prefix = `catalog/parts/${brandSlug}/`;
+  const suffix = '.part-family.json';
+  if (!rel.startsWith(prefix) || !rel.endsWith(suffix)) {
+    return false;
+  }
+  const slug = rel.slice(prefix.length, -suffix.length);
+  return ASCII_SLUG_RE.test(slug);
 }

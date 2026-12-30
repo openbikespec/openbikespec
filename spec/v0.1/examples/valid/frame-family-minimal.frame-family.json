@@ -1,0 +1,66 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "frame_family",
+  "frameFamily": {
+    "base": {
+      "brand": "Example",
+      "model": "Allroad",
+      "revision": "v1",
+      "discipline": "gravel",
+      "material": "steel",
+      "geometry": {
+        "headTubeAngleDeg": 71,
+        "chainstayLengthMm": 425,
+        "bbDropMm": 72,
+        "fork": {
+          "offsetMm": 45,
+          "axleToCrownMm": 400,
+          "travelMm": 0
+        }
+      },
+      "interfaces": [
+        { "role": "bottom_bracket", "spec": "BSA-68" },
+        { "role": "axle", "position": "rear", "spec": "12x142" },
+        {
+          "role": "seatpost",
+          "spec": "27.2",
+          "params": { "diameterMm": 27.2, "maxInsertionMm": 200 }
+        }
+      ],
+      "provenance": { "originCountries": [] },
+      "sourceUrl": "https://example.com/allroad-v1",
+      "asOf": "2026-12-30",
+      "notes": "Double-butted steel gravel frameset."
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/frame/example/allroad/v1/s",
+        "name": "Example Allroad v1 (S)",
+        "sizeLabel": "S",
+        "geometry": {
+          "stackMm": 550,
+          "reachMm": 375
+        },
+        "interfaces": [
+          {
+            "role": "seatpost",
+            "spec": "27.2",
+            "params": { "diameterMm": 27.2, "maxInsertionMm": 170 }
+          }
+        ]
+      },
+      {
+        "id": "openbikespec.org/frame/example/allroad/v1/m",
+        "name": "Example Allroad v1 (M)",
+        "sizeLabel": "M",
+        "weightGrams": 2100,
+        "weightSource": "claimed",
+        "geometry": {
+          "stackMm": 575,
+          "reachMm": 390
+        },
+        "variantNote": "Published weight for size M."
+      }
+    ]
+  }
+}

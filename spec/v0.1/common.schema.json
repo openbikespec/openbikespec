@@ -692,6 +692,248 @@
         "notes": { "type": "string" },
         "extensions": { "$ref": "#/$defs/Extensions" }
       }
+    },
+    "FrameFamilyBase": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Shared Frame properties inherited by every variant in a FrameFamily.",
+      "properties": {
+        "brand": { "type": "string" },
+        "model": { "type": "string" },
+        "sku": { "type": "string" },
+        "modelYear": { "type": "integer", "minimum": 1800 },
+        "revision": { "type": "string" },
+        "discipline": { "type": "string" },
+        "material": { "type": "string" },
+        "tags": { "$ref": "#/$defs/Tags" },
+        "barStyle": { "type": "string" },
+        "weightGrams": { "type": ["number", "null"], "minimum": 0 },
+        "weightSource": { "type": "string", "enum": ["claimed", "measured"] },
+        "stockForkId": { "type": "string", "minLength": 1 },
+        "stockShockId": { "type": "string", "minLength": 1 },
+        "maxSystemWeightKg": { "type": "number", "exclusiveMinimum": 0 },
+        "riderHeightMm": { "$ref": "#/$defs/NumberRange" },
+        "forkTravelRangeMm": {
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {
+            "min": { "type": "number", "minimum": 0 },
+            "max": { "type": "number", "minimum": 0 }
+          }
+        },
+        "maxForkAxleToCrownMm": { "type": "number", "exclusiveMinimum": 0 },
+        "geometry": { "$ref": "#/$defs/FrameGeometry" },
+        "profile": { "$ref": "#/$defs/FrameProfile" },
+        "clearances": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Clearance" }
+        },
+        "drivetrain": { "$ref": "#/$defs/FrameDrivetrainLimits" },
+        "mounts": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Mount" }
+        },
+        "interfaces": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Interface" }
+        },
+        "provenance": { "$ref": "#/$defs/Provenance" },
+        "sourceUrl": { "$ref": "#/$defs/HttpUrl" },
+        "asOf": { "$ref": "#/$defs/IsoDate" },
+        "notes": { "type": "string" },
+        "extensions": { "$ref": "#/$defs/Extensions" }
+      }
+    },
+    "FrameVariant": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "One concrete frame size (and optional setting) overriding FrameFamilyBase.",
+      "required": ["id", "name", "sizeLabel"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "brand": { "type": "string" },
+        "model": { "type": "string" },
+        "sku": { "type": "string" },
+        "modelYear": { "type": "integer", "minimum": 1800 },
+        "revision": { "type": "string" },
+        "supersedes": { "type": "string" },
+        "sizeLabel": { "type": "string" },
+        "discipline": { "type": "string" },
+        "material": { "type": "string" },
+        "tags": { "$ref": "#/$defs/Tags" },
+        "barStyle": { "type": "string" },
+        "weightGrams": { "type": ["number", "null"], "minimum": 0 },
+        "weightSource": { "type": "string", "enum": ["claimed", "measured"] },
+        "stockForkId": { "type": "string", "minLength": 1 },
+        "stockShockId": { "type": "string", "minLength": 1 },
+        "maxSystemWeightKg": { "type": "number", "exclusiveMinimum": 0 },
+        "riderHeightMm": { "$ref": "#/$defs/NumberRange" },
+        "forkTravelRangeMm": {
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {
+            "min": { "type": "number", "minimum": 0 },
+            "max": { "type": "number", "minimum": 0 }
+          }
+        },
+        "maxForkAxleToCrownMm": { "type": "number", "exclusiveMinimum": 0 },
+        "geometry": { "$ref": "#/$defs/FrameGeometry" },
+        "profile": { "$ref": "#/$defs/FrameProfile" },
+        "clearances": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Clearance" }
+        },
+        "drivetrain": { "$ref": "#/$defs/FrameDrivetrainLimits" },
+        "mounts": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Mount" }
+        },
+        "interfaces": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Interface" }
+        },
+        "provenance": { "$ref": "#/$defs/Provenance" },
+        "sourceUrl": { "$ref": "#/$defs/HttpUrl" },
+        "asOf": { "$ref": "#/$defs/IsoDate" },
+        "notes": { "type": "string" },
+        "variantNote": {
+          "type": "string",
+          "description": "Per-variant note appended to base.notes with a single space. Do not combine with variant.notes."
+        },
+        "extensions": { "$ref": "#/$defs/Extensions" }
+      }
+    },
+    "FrameFamily": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["base", "variants"],
+      "properties": {
+        "base": { "$ref": "#/$defs/FrameFamilyBase" },
+        "variants": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/FrameVariant" },
+          "minItems": 1
+        }
+      }
+    },
+    "PartFamilyBase": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Shared Part properties inherited by every variant in a PartFamily.",
+      "properties": {
+        "type": { "type": "string" },
+        "tags": { "$ref": "#/$defs/Tags" },
+        "brand": { "type": "string" },
+        "model": { "type": "string" },
+        "sku": { "type": "string" },
+        "modelYear": { "type": "integer", "minimum": 1800 },
+        "revision": { "type": "string" },
+        "specs": { "type": "string" },
+        "weightGrams": { "type": ["number", "null"], "minimum": 0 },
+        "weightSource": { "type": "string", "enum": ["claimed", "measured"] },
+        "maxSystemWeightKg": { "type": "number", "exclusiveMinimum": 0 },
+        "fork": { "$ref": "#/$defs/Fork" },
+        "stem": { "$ref": "#/$defs/StemDimensions" },
+        "handlebar": { "$ref": "#/$defs/HandlebarDimensions" },
+        "tire": { "$ref": "#/$defs/TireDimensions" },
+        "crankset": { "$ref": "#/$defs/CranksetDimensions" },
+        "cassette": { "$ref": "#/$defs/CassetteDimensions" },
+        "seatpost": { "$ref": "#/$defs/SeatpostDimensions" },
+        "rotor": { "$ref": "#/$defs/RotorDimensions" },
+        "brake": { "$ref": "#/$defs/BrakeDimensions" },
+        "rearDerailleur": { "$ref": "#/$defs/RearDerailleurDimensions" },
+        "frontDerailleur": { "$ref": "#/$defs/FrontDerailleurDimensions" },
+        "clearances": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Clearance" }
+        },
+        "mounts": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Mount" }
+        },
+        "interfaces": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Interface" }
+        },
+        "provenance": { "$ref": "#/$defs/Provenance" },
+        "sourceUrl": { "$ref": "#/$defs/HttpUrl" },
+        "asOf": { "$ref": "#/$defs/IsoDate" },
+        "notes": { "type": "string" },
+        "extensions": { "$ref": "#/$defs/Extensions" }
+      }
+    },
+    "PartVariant": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "One concrete purchasable part variant overriding PartFamilyBase.",
+      "required": ["id", "name"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "type": { "type": "string" },
+        "tags": { "$ref": "#/$defs/Tags" },
+        "brand": { "type": "string" },
+        "model": { "type": "string" },
+        "sku": { "type": "string" },
+        "modelYear": { "type": "integer", "minimum": 1800 },
+        "revision": { "type": "string" },
+        "supersedes": { "type": "string" },
+        "specs": { "type": "string" },
+        "variantSpecs": {
+          "type": "string",
+          "description": "Per-variant spec summary appended to base.specs with '; '. Do not combine with variant.specs."
+        },
+        "quantity": { "type": "integer", "minimum": 1 },
+        "weightGrams": { "type": ["number", "null"], "minimum": 0 },
+        "weightSource": { "type": "string", "enum": ["claimed", "measured"] },
+        "maxSystemWeightKg": { "type": "number", "exclusiveMinimum": 0 },
+        "fork": { "$ref": "#/$defs/Fork" },
+        "stem": { "$ref": "#/$defs/StemDimensions" },
+        "handlebar": { "$ref": "#/$defs/HandlebarDimensions" },
+        "tire": { "$ref": "#/$defs/TireDimensions" },
+        "crankset": { "$ref": "#/$defs/CranksetDimensions" },
+        "cassette": { "$ref": "#/$defs/CassetteDimensions" },
+        "seatpost": { "$ref": "#/$defs/SeatpostDimensions" },
+        "rotor": { "$ref": "#/$defs/RotorDimensions" },
+        "brake": { "$ref": "#/$defs/BrakeDimensions" },
+        "rearDerailleur": { "$ref": "#/$defs/RearDerailleurDimensions" },
+        "frontDerailleur": { "$ref": "#/$defs/FrontDerailleurDimensions" },
+        "clearances": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Clearance" }
+        },
+        "mounts": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Mount" }
+        },
+        "interfaces": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Interface" }
+        },
+        "provenance": { "$ref": "#/$defs/Provenance" },
+        "sourceUrl": { "$ref": "#/$defs/HttpUrl" },
+        "asOf": { "$ref": "#/$defs/IsoDate" },
+        "notes": { "type": "string" },
+        "variantNote": {
+          "type": "string",
+          "description": "Per-variant note appended to base.notes with a single space. Do not combine with variant.notes."
+        },
+        "extensions": { "$ref": "#/$defs/Extensions" }
+      }
+    },
+    "PartFamily": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["base", "variants"],
+      "properties": {
+        "base": { "$ref": "#/$defs/PartFamilyBase" },
+        "variants": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/PartVariant" },
+          "minItems": 1
+        }
+      }
     }
   }
 }

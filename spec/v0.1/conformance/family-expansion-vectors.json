@@ -1,0 +1,351 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "description": "Deterministic 1-tier base -> variant expansion conformance vectors for frame_family and part_family documents.",
+  "vectors": [
+    {
+      "name": "frame_family: geometry shallow merge + 2-level geometry.fork merge",
+      "kind": "frame_family",
+      "input": {
+        "specVersion": "openbikespec/v0.1",
+        "kind": "frame_family",
+        "frameFamily": {
+          "base": {
+            "brand": "Example",
+            "model": "Gravel Pro",
+            "revision": "v1",
+            "discipline": "gravel",
+            "material": "carbon",
+            "geometry": {
+              "headTubeAngleDeg": 70,
+              "chainstayLengthMm": 425,
+              "fork": {
+                "offsetMm": 45,
+                "axleToCrownMm": 400,
+                "travelMm": 0
+              }
+            }
+          },
+          "variants": [
+            {
+              "id": "openbikespec.org/frame/example/gravel-pro/v1/54",
+              "name": "Example Gravel Pro (54)",
+              "sizeLabel": "54",
+              "geometry": {
+                "stackMm": 560,
+                "reachMm": 390,
+                "fork": {
+                  "offsetMm": 50
+                }
+              }
+            }
+          ]
+        }
+      },
+      "expected": [
+        {
+          "specVersion": "openbikespec/v0.1",
+          "kind": "frame",
+          "frame": {
+            "id": "openbikespec.org/frame/example/gravel-pro/v1/54",
+            "name": "Example Gravel Pro (54)",
+            "brand": "Example",
+            "model": "Gravel Pro",
+            "revision": "v1",
+            "sizeLabel": "54",
+            "discipline": "gravel",
+            "material": "carbon",
+            "geometry": {
+              "headTubeAngleDeg": 70,
+              "chainstayLengthMm": 425,
+              "stackMm": 560,
+              "reachMm": 390,
+              "fork": {
+                "offsetMm": 50,
+                "axleToCrownMm": 400,
+                "travelMm": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "frame_family: weightGrams null clears inherited weightSource",
+      "kind": "frame_family",
+      "input": {
+        "specVersion": "openbikespec/v0.1",
+        "kind": "frame_family",
+        "frameFamily": {
+          "base": {
+            "brand": "Example",
+            "model": "Trail",
+            "revision": "v2",
+            "weightGrams": 2400,
+            "weightSource": "claimed"
+          },
+          "variants": [
+            {
+              "id": "openbikespec.org/frame/example/trail/v2/m",
+              "name": "Example Trail (M)",
+              "sizeLabel": "M"
+            },
+            {
+              "id": "openbikespec.org/frame/example/trail/v2/l",
+              "name": "Example Trail (L)",
+              "sizeLabel": "L",
+              "weightGrams": null
+            }
+          ]
+        }
+      },
+      "expected": [
+        {
+          "specVersion": "openbikespec/v0.1",
+          "kind": "frame",
+          "frame": {
+            "id": "openbikespec.org/frame/example/trail/v2/m",
+            "name": "Example Trail (M)",
+            "brand": "Example",
+            "model": "Trail",
+            "revision": "v2",
+            "sizeLabel": "M",
+            "weightGrams": 2400,
+            "weightSource": "claimed"
+          }
+        },
+        {
+          "specVersion": "openbikespec/v0.1",
+          "kind": "frame",
+          "frame": {
+            "id": "openbikespec.org/frame/example/trail/v2/l",
+            "name": "Example Trail (L)",
+            "brand": "Example",
+            "model": "Trail",
+            "revision": "v2",
+            "sizeLabel": "L",
+            "weightGrams": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "frame_family: per-role interface replacement + flip-chip settingLabel",
+      "kind": "frame_family",
+      "input": {
+        "specVersion": "openbikespec/v0.1",
+        "kind": "frame_family",
+        "frameFamily": {
+          "base": {
+            "brand": "Example",
+            "model": "Enduro",
+            "revision": "v3",
+            "interfaces": [
+              { "role": "bottom_bracket", "spec": "BSA-73" },
+              {
+                "role": "seatpost",
+                "spec": "31.6",
+                "params": { "diameterMm": 31.6, "maxInsertionMm": 220 }
+              }
+            ]
+          },
+          "variants": [
+            {
+              "id": "openbikespec.org/frame/example/enduro/v3/md-low",
+              "name": "Example Enduro (MD, Low)",
+              "sizeLabel": "MD",
+              "geometry": { "settingLabel": "Low", "headTubeAngleDeg": 64.5 },
+              "interfaces": [
+                {
+                  "role": "seatpost",
+                  "spec": "31.6",
+                  "params": { "diameterMm": 31.6, "maxInsertionMm": 250 }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "expected": [
+        {
+          "specVersion": "openbikespec/v0.1",
+          "kind": "frame",
+          "frame": {
+            "id": "openbikespec.org/frame/example/enduro/v3/md-low",
+            "name": "Example Enduro (MD, Low)",
+            "brand": "Example",
+            "model": "Enduro",
+            "revision": "v3",
+            "sizeLabel": "MD",
+            "geometry": { "settingLabel": "Low", "headTubeAngleDeg": 64.5 },
+            "interfaces": [
+              { "role": "bottom_bracket", "spec": "BSA-73" },
+              {
+                "role": "seatpost",
+                "spec": "31.6",
+                "params": { "diameterMm": 31.6, "maxInsertionMm": 250 }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "frame_family: variantNote appends to base.notes while notes replaces base.notes",
+      "kind": "frame_family",
+      "input": {
+        "specVersion": "openbikespec/v0.1",
+        "kind": "frame_family",
+        "frameFamily": {
+          "base": {
+            "brand": "Example",
+            "model": "Tour",
+            "revision": "gen1",
+            "notes": "4130 steel frame."
+          },
+          "variants": [
+            {
+              "id": "openbikespec.org/frame/example/tour/gen1/s",
+              "name": "Example Tour (S)",
+              "sizeLabel": "S",
+              "variantNote": "1 bottle mount on down tube."
+            },
+            {
+              "id": "openbikespec.org/frame/example/tour/gen1/l",
+              "name": "Example Tour (L)",
+              "sizeLabel": "L",
+              "notes": "Custom large tube set."
+            }
+          ]
+        }
+      },
+      "expected": [
+        {
+          "specVersion": "openbikespec/v0.1",
+          "kind": "frame",
+          "frame": {
+            "id": "openbikespec.org/frame/example/tour/gen1/s",
+            "name": "Example Tour (S)",
+            "brand": "Example",
+            "model": "Tour",
+            "revision": "gen1",
+            "sizeLabel": "S",
+            "notes": "4130 steel frame. 1 bottle mount on down tube."
+          }
+        },
+        {
+          "specVersion": "openbikespec/v0.1",
+          "kind": "frame",
+          "frame": {
+            "id": "openbikespec.org/frame/example/tour/gen1/l",
+            "name": "Example Tour (L)",
+            "brand": "Example",
+            "model": "Tour",
+            "revision": "gen1",
+            "sizeLabel": "L",
+            "notes": "Custom large tube set."
+          }
+        }
+      ]
+    },
+    {
+      "name": "part_family: per-role interface replacement, variantSpecs join, weightGrams null, shallow crankset merge",
+      "kind": "part_family",
+      "input": {
+        "specVersion": "openbikespec/v0.1",
+        "kind": "part_family",
+        "partFamily": {
+          "base": {
+            "brand": "Example",
+            "model": "Crank X",
+            "type": "crankset",
+            "specs": "DUB spindle",
+            "weightGrams": 620,
+            "weightSource": "claimed",
+            "crankset": {
+              "armLengthMm": 170,
+              "chainlineMm": 47.5
+            },
+            "interfaces": [
+              { "role": "crank_spindle", "spec": "DUB" },
+              { "role": "chain_profile", "spec": "sram_flattop_road" }
+            ],
+            "notes": "Direct-mount chainring."
+          },
+          "variants": [
+            {
+              "id": "openbikespec.org/part/example/crank-x-40t-170mm",
+              "name": "Example Crank X (40T, 170mm)",
+              "variantSpecs": "40T 1x",
+              "crankset": {
+                "chainrings": [40]
+              },
+              "variantNote": "Includes 40T ring."
+            },
+            {
+              "id": "openbikespec.org/part/example/crank-x-46-33t-170mm",
+              "name": "Example Crank X (46/33T, 170mm)",
+              "variantSpecs": "46/33T 2x",
+              "weightGrams": null,
+              "crankset": {
+                "chainrings": [46, 33],
+                "chainlineMm": 45
+              },
+              "interfaces": [
+                { "role": "chain_profile", "spec": "sram_flattop_road" }
+              ]
+            }
+          ]
+        }
+      },
+      "expected": [
+        {
+          "specVersion": "openbikespec/v0.1",
+          "kind": "part",
+          "part": {
+            "id": "openbikespec.org/part/example/crank-x-40t-170mm",
+            "name": "Example Crank X (40T, 170mm)",
+            "brand": "Example",
+            "model": "Crank X",
+            "type": "crankset",
+            "specs": "DUB spindle; 40T 1x",
+            "weightGrams": 620,
+            "weightSource": "claimed",
+            "crankset": {
+              "armLengthMm": 170,
+              "chainlineMm": 47.5,
+              "chainrings": [40]
+            },
+            "interfaces": [
+              { "role": "crank_spindle", "spec": "DUB" },
+              { "role": "chain_profile", "spec": "sram_flattop_road" }
+            ],
+            "notes": "Direct-mount chainring. Includes 40T ring."
+          }
+        },
+        {
+          "specVersion": "openbikespec/v0.1",
+          "kind": "part",
+          "part": {
+            "id": "openbikespec.org/part/example/crank-x-46-33t-170mm",
+            "name": "Example Crank X (46/33T, 170mm)",
+            "brand": "Example",
+            "model": "Crank X",
+            "type": "crankset",
+            "specs": "DUB spindle; 46/33T 2x",
+            "weightGrams": null,
+            "crankset": {
+              "armLengthMm": 170,
+              "chainlineMm": 45,
+              "chainrings": [46, 33]
+            },
+            "interfaces": [
+              { "role": "crank_spindle", "spec": "DUB" },
+              { "role": "chain_profile", "spec": "sram_flattop_road" }
+            ],
+            "notes": "Direct-mount chainring."
+          }
+        }
+      ]
+    }
+  ]
+}

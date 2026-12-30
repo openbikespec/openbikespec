@@ -45,7 +45,7 @@ export interface UnknownCompatibilityPartFinding {
 export interface BlockedSourceHostFinding {
   rel: string;
   id: string;
-  kind: 'frame' | 'part' | 'bundle';
+  kind: 'frame' | 'part' | 'bundle' | 'frame_family' | 'part_family';
   host: string;
   sourceUrl: string;
 }
@@ -59,7 +59,9 @@ export interface CoverageRate {
 export interface CatalogAuditReport {
   summary: {
     frames: number;
+    frameFamilies: number;
     parts: number;
+    partFamilies: number;
     bundles: number;
     scopedFiles: number | null;
   };
@@ -501,12 +503,46 @@ export function runCatalogAudit(options: RunCatalogAuditOptions): CatalogAuditRe
       });
     }
   }
+  for (const entry of catalog.records.frameFamily) {
+    if (scopeRels && !scopeRels.has(entry.rel)) {
+      continue;
+    }
+    const sourceUrl = entry.doc.frameFamily.base.sourceUrl;
+    const host = getBlockedSourceHost(sourceUrl);
+    if (host && sourceUrl) {
+      blockedSourceHosts.push({
+        rel: entry.rel,
+        id: entry.rel,
+        kind: 'frame_family',
+        host,
+        sourceUrl,
+      });
+    }
+  }
+  for (const entry of catalog.records.partFamily) {
+    if (scopeRels && !scopeRels.has(entry.rel)) {
+      continue;
+    }
+    const sourceUrl = entry.doc.partFamily.base.sourceUrl;
+    const host = getBlockedSourceHost(sourceUrl);
+    if (host && sourceUrl) {
+      blockedSourceHosts.push({
+        rel: entry.rel,
+        id: entry.rel,
+        kind: 'part_family',
+        host,
+        sourceUrl,
+      });
+    }
+  }
   blockedSourceHosts.sort((a, b) => compareAscii(a.rel, b.rel));
 
   return {
     summary: {
       frames: frames.length,
+      frameFamilies: catalog.records.frameFamily.length,
       parts: parts.length,
+      partFamilies: catalog.records.partFamily.length,
       bundles: bundles.length,
       scopedFiles: scopeRels ? scopeRels.size : null,
     },

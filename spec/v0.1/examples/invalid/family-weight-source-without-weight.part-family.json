@@ -1,0 +1,19 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part_family",
+  "partFamily": {
+    "base": {
+      "brand": "Example",
+      "model": "Stem",
+      "type": "stem",
+      "weightGrams": null,
+      "weightSource": "claimed"
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/part/example/stem-90mm",
+        "name": "Example Stem 90mm"
+      }
+    ]
+  }
+}

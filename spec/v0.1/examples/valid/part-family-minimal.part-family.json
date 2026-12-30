@@ -1,0 +1,42 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part_family",
+  "partFamily": {
+    "base": {
+      "brand": "Example",
+      "model": "Tour Hub Front",
+      "type": "hub",
+      "specs": "J-bend front hub",
+      "interfaces": [
+        { "role": "spoke_holes", "position": "front", "spec": "32" }
+      ],
+      "provenance": { "originCountries": [] },
+      "sourceUrl": "https://example.com/tour-hub",
+      "asOf": "2026-12-30",
+      "notes": "Sealed cartridge bearings."
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/part/example/tour-hub-front-12x100-centerlock-32h",
+        "name": "Example Tour Hub Front (12x100, Center Lock, 32H)",
+        "variantSpecs": "12x100 Center Lock",
+        "weightGrams": 150,
+        "weightSource": "claimed",
+        "interfaces": [
+          { "role": "axle", "position": "front", "spec": "12x100" },
+          { "role": "rotor_mount", "position": "front", "spec": "centerlock" }
+        ]
+      },
+      {
+        "id": "openbikespec.org/part/example/tour-hub-front-15x100-6-bolt-32h",
+        "name": "Example Tour Hub Front (15x100, 6-bolt, 32H)",
+        "variantSpecs": "15x100 6-bolt",
+        "weightGrams": null,
+        "interfaces": [
+          { "role": "axle", "position": "front", "spec": "15x100" },
+          { "role": "rotor_mount", "position": "front", "spec": "6-bolt" }
+        ]
+      }
+    ]
+  }
+}

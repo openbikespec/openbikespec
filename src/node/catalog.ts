@@ -2,17 +2,30 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { evaluateBundleCompatibility, matchInterfaces, type CompatibilityPart } from '../compatibility.js';
-import { expectedCatalogRelPath } from '../id.js';
+import { expandFrameFamily, expandPartFamily } from '../family.js';
+import {
+  expectedCatalogRelPath,
+  expectedFrameFamilyRelPath,
+  isValidPartFamilyRelPath,
+} from '../id.js';
 import { REQUIRED_PART_INTERFACE_ROLES, type ValidationIssue } from '../specRules.js';
 import {
   SPEC_VERSION,
+  type CatalogFamiliesIndex,
   type CatalogIndex,
   type CatalogKind,
   type OpenBikeSpecBundleDoc,
   type OpenBikeSpecFrameDoc,
+  type OpenBikeSpecFrameFamilyDoc,
   type OpenBikeSpecPartDoc,
+  type OpenBikeSpecPartFamilyDoc,
 } from '../types.js';
-import { validateCatalogIndex, validateCatalogRecord, validateDocument } from '../validator.js';
+import {
+  validateCatalogFamiliesIndex,
+  validateCatalogIndex,
+  validateCatalogRecord,
+  validateDocument,
+} from '../validator.js';
 
 export interface FixtureResult {
   rel: string;
@@ -50,7 +63,11 @@ export interface CatalogValidationResult {
   fileResults: CatalogFileResult[];
   records: {
     frame: CatalogRecordEntry<OpenBikeSpecFrameDoc>[];
+    standaloneFrame: CatalogRecordEntry<OpenBikeSpecFrameDoc>[];
+    frameFamily: CatalogRecordEntry<OpenBikeSpecFrameFamilyDoc>[];
     part: CatalogRecordEntry<OpenBikeSpecPartDoc>[];
+    standalonePart: CatalogRecordEntry<OpenBikeSpecPartDoc>[];
+    partFamily: CatalogRecordEntry<OpenBikeSpecPartFamilyDoc>[];
     bundle: CatalogRecordEntry<OpenBikeSpecBundleDoc>[];
   };
 }
@@ -219,17 +236,79 @@ export function validateFixtures(rootDir: string): FixtureValidationSummary {
   };
 }
 
+function checkRequiredPartInterfaces(entity: Record<string, unknown>, basePath: string): ValidationIssue[] {
+  const errors: ValidationIssue[] = [];
+  const partType = typeof entity.type === 'string' ? entity.type : '';
+  const requiredRoles = REQUIRED_PART_INTERFACE_ROLES[partType];
+  if (!requiredRoles) {
+    return errors;
+  }
+  const roles = new Set(
+    Array.isArray(entity.interfaces)
+      ? entity.interfaces
+          .filter((i): i is Record<string, unknown> => isRecord(i) && typeof i.role === 'string')
+          .map((i) => String(i.role))
+      : [],
+  );
+  for (const role of requiredRoles) {
+    if (!roles.has(role)) {
+      errors.push({
+        layer: 2,
+        path: `${basePath}/interfaces`,
+        message: `Catalog part of type "${partType}" must declare required interface role "${role}".`,
+        code: 'CATALOG_MISSING_REQUIRED_INTERFACE',
+      });
+    }
+  }
+  if (
+    partType === 'hub' &&
+    Array.isArray(entity.interfaces) &&
+    entity.interfaces.some((i) => isRecord(i) && i.role === 'axle' && i.position === 'rear') &&
+    !roles.has('freehub')
+  ) {
+    errors.push({
+      layer: 2,
+      path: `${basePath}/interfaces`,
+      message: 'Catalog rear hub must declare required interface role "freehub".',
+      code: 'CATALOG_MISSING_REQUIRED_INTERFACE',
+    });
+  }
+  return errors;
+}
+
 export function validateCatalog(rootDir: string): CatalogValidationResult {
   const catalogDir = path.join(rootDir, 'catalog');
-  const groups: ReadonlyArray<{ kind: CatalogKind; dir: string; suffix: string }> = [
-    { kind: 'frame', dir: path.join(catalogDir, 'frames'), suffix: '.frame.json' },
-    { kind: 'part', dir: path.join(catalogDir, 'parts'), suffix: '.part.json' },
-    { kind: 'bundle', dir: path.join(catalogDir, 'bundles'), suffix: '.bundle.json' },
+  const groups: ReadonlyArray<{
+    dir: string;
+    suffixes: ReadonlyArray<{ suffix: string; kind: CatalogKind }>;
+  }> = [
+    {
+      dir: path.join(catalogDir, 'frames'),
+      suffixes: [
+        { suffix: '.frame.json', kind: 'frame' },
+        { suffix: '.frame-family.json', kind: 'frame_family' },
+      ],
+    },
+    {
+      dir: path.join(catalogDir, 'parts'),
+      suffixes: [
+        { suffix: '.part.json', kind: 'part' },
+        { suffix: '.part-family.json', kind: 'part_family' },
+      ],
+    },
+    {
+      dir: path.join(catalogDir, 'bundles'),
+      suffixes: [{ suffix: '.bundle.json', kind: 'bundle' }],
+    },
   ];
 
   const records: CatalogValidationResult['records'] = {
     frame: [],
+    standaloneFrame: [],
+    frameFamily: [],
     part: [],
+    standalonePart: [],
+    partFamily: [],
     bundle: [],
   };
   const allIds = new Map<string, string>();
@@ -246,12 +325,14 @@ export function validateCatalog(rootDir: string): CatalogValidationResult {
       const errors: ValidationIssue[] = [];
       let warnings: ValidationIssue[] = [];
       let doc: Record<string, unknown> | null = null;
+      const matched = group.suffixes.find((entry) => filePath.endsWith(entry.suffix));
+      const kind: CatalogKind = matched ? matched.kind : group.suffixes[0].kind;
 
-      if (!filePath.endsWith(group.suffix)) {
+      if (!matched) {
         errors.push({
           layer: 2,
           path: '/',
-          message: `Catalog file in ${path.relative(rootDir, group.dir)} must end with "${group.suffix}".`,
+          message: `Catalog file in ${path.relative(rootDir, group.dir)} must end with ${group.suffixes.map((s) => `"${s.suffix}"`).join(' or ')}.`,
           code: 'CATALOG_FILENAME_SUFFIX',
         });
       }
@@ -278,19 +359,19 @@ export function validateCatalog(rootDir: string): CatalogValidationResult {
         });
       }
 
-      if (doc) {
-        const res = validateCatalogRecord(doc, group.kind);
+      if (doc && (kind === 'frame' || kind === 'part' || kind === 'bundle')) {
+        const res = validateCatalogRecord(doc, kind);
         errors.push(...res.errors);
         warnings = res.warnings;
 
-        const entity = doc[group.kind];
+        const entity = doc[kind];
         const entityId = isRecord(entity) ? entity.id : undefined;
         if (typeof entityId === 'string' && entityId.length > 0) {
-          const expectedRel = expectedCatalogRelPath(entityId, group.kind);
+          const expectedRel = expectedCatalogRelPath(entityId, kind);
           if (expectedRel && rel !== expectedRel) {
             errors.push({
               layer: 2,
-              path: `/${group.kind}/id`,
+              path: `/${kind}/id`,
               message: `Catalog path "${rel}" must match ID-derived path "${expectedRel}".`,
               code: 'CATALOG_PATH_ID_MISMATCH',
             });
@@ -300,74 +381,149 @@ export function validateCatalog(rootDir: string): CatalogValidationResult {
           if (existing) {
             errors.push({
               layer: 2,
-              path: `/${group.kind}/id`,
+              path: `/${kind}/id`,
               message: `Duplicate catalog ID "${entityId}" (also in ${existing}).`,
               code: 'CATALOG_DUPLICATE_ID',
             });
           } else {
             allIds.set(entityId, rel);
-            if (group.kind === 'part' && isRecord(entity)) {
+            if (kind === 'part' && isRecord(entity)) {
               partsById.set(entityId, entity);
-            } else if (group.kind === 'frame') {
+            } else if (kind === 'frame') {
               frameIds.add(entityId);
             }
           }
         }
-      }
 
-      if (doc && errors.length === 0 && warnings.length === 0) {
-        if (group.kind === 'frame') {
-          records.frame.push({ filePath, rel, doc: doc as unknown as OpenBikeSpecFrameDoc });
-        } else if (group.kind === 'part') {
-          const entity = doc.part as Record<string, unknown>;
-          const partType = typeof entity.type === 'string' ? entity.type : '';
-          const requiredRoles = REQUIRED_PART_INTERFACE_ROLES[partType];
-          if (requiredRoles) {
-            const roles = new Set(
-              Array.isArray(entity.interfaces)
-                ? entity.interfaces
-                    .filter((i): i is Record<string, unknown> => isRecord(i) && typeof i.role === 'string')
-                    .map((i) => String(i.role))
-                : [],
-            );
-            for (const role of requiredRoles) {
-              if (!roles.has(role)) {
-                errors.push({
-                  layer: 2,
-                  path: '/part/interfaces',
-                  message: `Catalog part of type "${partType}" must declare required interface role "${role}".`,
-                  code: 'CATALOG_MISSING_REQUIRED_INTERFACE',
+        if (errors.length === 0 && warnings.length === 0) {
+          if (kind === 'frame') {
+            const entry = { filePath, rel, doc: doc as unknown as OpenBikeSpecFrameDoc };
+            records.frame.push(entry);
+            records.standaloneFrame.push(entry);
+          } else if (kind === 'part') {
+            const entityObj = doc.part as Record<string, unknown>;
+            errors.push(...checkRequiredPartInterfaces(entityObj, '/part'));
+            if (errors.length === 0) {
+              const entry = { filePath, rel, doc: doc as unknown as OpenBikeSpecPartDoc };
+              records.part.push(entry);
+              records.standalonePart.push(entry);
+            }
+          } else {
+            records.bundle.push({ filePath, rel, doc: doc as unknown as OpenBikeSpecBundleDoc });
+          }
+        }
+      } else if (doc && kind === 'frame_family') {
+        const res = validateCatalogRecord(doc, 'frame_family');
+        errors.push(...res.errors);
+        warnings = res.warnings;
+
+        if (isRecord(doc.frameFamily) && Array.isArray(doc.frameFamily.variants) && isRecord(doc.frameFamily.base)) {
+          const expandedDocs = expandFrameFamily(doc as unknown as OpenBikeSpecFrameFamilyDoc);
+          if (expandedDocs.length > 0) {
+            const first = expandedDocs[0].frame;
+            if (first.brand && first.model) {
+              try {
+                const expectedRel = expectedFrameFamilyRelPath({
+                  brand: first.brand,
+                  model: first.model,
+                  modelYear: first.modelYear,
+                  revision: first.revision,
                 });
+                if (rel !== expectedRel) {
+                  errors.push({
+                    layer: 2,
+                    path: '/frameFamily/base',
+                    message: `Catalog path "${rel}" must match family path "${expectedRel}".`,
+                    code: 'CATALOG_PATH_ID_MISMATCH',
+                  });
+                }
+              } catch {
+                // Reported by inner frame hygiene validation.
               }
             }
-            if (
-              partType === 'hub' &&
-              Array.isArray(entity.interfaces) &&
-              entity.interfaces.some(
-                (i) => isRecord(i) && i.role === 'axle' && i.position === 'rear',
-              ) &&
-              !roles.has('freehub')
-            ) {
+          }
+          expandedDocs.forEach((expandedDoc, idx) => {
+            const entityId = expandedDoc.frame.id;
+            if (typeof entityId === 'string' && entityId.length > 0) {
+              const existing = allIds.get(entityId);
+              if (existing) {
+                errors.push({
+                  layer: 2,
+                  path: `/frameFamily/variants/${idx}/id`,
+                  message: `Duplicate catalog ID "${entityId}" (also in ${existing}).`,
+                  code: 'CATALOG_DUPLICATE_ID',
+                });
+              } else {
+                allIds.set(entityId, rel);
+                frameIds.add(entityId);
+              }
+            }
+          });
+          if (errors.length === 0 && warnings.length === 0) {
+            records.frameFamily.push({
+              filePath,
+              rel,
+              doc: doc as unknown as OpenBikeSpecFrameFamilyDoc,
+            });
+            for (const expandedDoc of expandedDocs) {
+              records.frame.push({ filePath, rel, doc: expandedDoc });
+            }
+          }
+        }
+      } else if (doc && kind === 'part_family') {
+        const res = validateCatalogRecord(doc, 'part_family');
+        errors.push(...res.errors);
+        warnings = res.warnings;
+
+        if (isRecord(doc.partFamily) && Array.isArray(doc.partFamily.variants) && isRecord(doc.partFamily.base)) {
+          const expandedDocs = expandPartFamily(doc as unknown as OpenBikeSpecPartFamilyDoc);
+          if (expandedDocs.length > 0) {
+            const brand = expandedDocs[0].part.brand ?? '';
+            if (brand && !isValidPartFamilyRelPath(rel, brand)) {
               errors.push({
                 layer: 2,
-                path: '/part/interfaces',
-                message: 'Catalog rear hub must declare required interface role "freehub".',
-                code: 'CATALOG_MISSING_REQUIRED_INTERFACE',
+                path: '/partFamily/base/brand',
+                message: `Catalog path "${rel}" must match "catalog/parts/<brand-slug>/<slug>.part-family.json".`,
+                code: 'CATALOG_PATH_ID_MISMATCH',
               });
             }
           }
-          if (errors.length === 0) {
-            records.part.push({ filePath, rel, doc: doc as unknown as OpenBikeSpecPartDoc });
+          expandedDocs.forEach((expandedDoc, idx) => {
+            const entityObj = expandedDoc.part as unknown as Record<string, unknown>;
+            errors.push(...checkRequiredPartInterfaces(entityObj, `/partFamily/variants/${idx}`));
+            const entityId = expandedDoc.part.id;
+            if (typeof entityId === 'string' && entityId.length > 0) {
+              const existing = allIds.get(entityId);
+              if (existing) {
+                errors.push({
+                  layer: 2,
+                  path: `/partFamily/variants/${idx}/id`,
+                  message: `Duplicate catalog ID "${entityId}" (also in ${existing}).`,
+                  code: 'CATALOG_DUPLICATE_ID',
+                });
+              } else {
+                allIds.set(entityId, rel);
+                partsById.set(entityId, entityObj);
+              }
+            }
+          });
+          if (errors.length === 0 && warnings.length === 0) {
+            records.partFamily.push({
+              filePath,
+              rel,
+              doc: doc as unknown as OpenBikeSpecPartFamilyDoc,
+            });
+            for (const expandedDoc of expandedDocs) {
+              records.part.push({ filePath, rel, doc: expandedDoc });
+            }
           }
-        } else {
-          records.bundle.push({ filePath, rel, doc: doc as unknown as OpenBikeSpecBundleDoc });
         }
       }
 
       if (errors.length > 0 || warnings.length > 0) {
         failures += 1;
       }
-      fileResults.push({ rel, kind: group.kind, errors, warnings, doc });
+      fileResults.push({ rel, kind, errors, warnings, doc });
     }
   }
 
@@ -648,10 +804,11 @@ export function checkCatalogFormatting(rootDir: string): FormatCheckResult {
 export function buildCatalogIndex(rootDir: string): {
   catalog: CatalogValidationResult;
   index: CatalogIndex | null;
+  familiesIndex: CatalogFamiliesIndex | null;
 } {
   const catalog = validateCatalog(rootDir);
   if (!catalog.valid) {
-    return { catalog, index: null };
+    return { catalog, index: null, familiesIndex: null };
   }
 
   const allDates = [
@@ -698,21 +855,73 @@ export function buildCatalogIndex(rootDir: string): {
     );
   }
 
-  return { catalog, index };
+  const standaloneFrames = catalog.records.standaloneFrame
+    .map(({ doc }) => doc)
+    .sort((a, b) => compareAscii(a.frame.id ?? '', b.frame.id ?? ''));
+  const frameFamilies = catalog.records.frameFamily
+    .slice()
+    .sort((a, b) => compareAscii(a.rel, b.rel))
+    .map(({ doc }) => doc);
+  const standaloneParts = catalog.records.standalonePart
+    .map(({ doc }) => doc)
+    .sort((a, b) => compareAscii(a.part.id ?? '', b.part.id ?? ''));
+  const partFamilies = catalog.records.partFamily
+    .slice()
+    .sort((a, b) => compareAscii(a.rel, b.rel))
+    .map(({ doc }) => doc);
+
+  const familiesContentHash = crypto
+    .createHash('sha256')
+    .update(
+      canonicalJsonStringify({
+        frames: standaloneFrames,
+        frameFamilies,
+        parts: standaloneParts,
+        partFamilies,
+        bundles,
+      }),
+    )
+    .digest('hex');
+
+  const familiesIndex: CatalogFamiliesIndex = {
+    specVersion: SPEC_VERSION,
+    indexVersion: 1,
+    source: 'openbikespec.org',
+    generatedAt,
+    contentHash: familiesContentHash,
+    frames: standaloneFrames,
+    frameFamilies,
+    parts: standaloneParts,
+    partFamilies,
+    bundles,
+  };
+
+  const familiesCheck = validateCatalogFamiliesIndex(familiesIndex);
+  if (!familiesCheck.valid) {
+    throw new Error(
+      `Generated catalog families index failed schema validation: ${familiesCheck.errors.map((e) => `${e.path} ${e.message}`).join('; ')}`,
+    );
+  }
+
+  return { catalog, index, familiesIndex };
 }
 
 export function writeCatalogIndex(rootDir: string): {
   catalog: CatalogValidationResult;
   outPath: string | null;
+  familiesOutPath: string | null;
   index: CatalogIndex | null;
+  familiesIndex: CatalogFamiliesIndex | null;
 } {
-  const { catalog, index } = buildCatalogIndex(rootDir);
-  if (!index) {
-    return { catalog, outPath: null, index: null };
+  const { catalog, index, familiesIndex } = buildCatalogIndex(rootDir);
+  if (!index || !familiesIndex) {
+    return { catalog, outPath: null, familiesOutPath: null, index: null, familiesIndex: null };
   }
   const distDir = path.join(rootDir, 'dist');
   fs.mkdirSync(distDir, { recursive: true });
   const outPath = path.join(distDir, 'catalog-v0.1.json');
+  const familiesOutPath = path.join(distDir, 'catalog-families-v0.1.json');
   fs.writeFileSync(outPath, `${JSON.stringify(index, null, 2)}\n`, 'utf8');
-  return { catalog, outPath, index };
+  fs.writeFileSync(familiesOutPath, `${JSON.stringify(familiesIndex, null, 2)}\n`, 'utf8');
+  return { catalog, outPath, familiesOutPath, index, familiesIndex };
 }

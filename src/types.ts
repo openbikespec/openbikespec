@@ -1,7 +1,8 @@
 export const SPEC_VERSION = 'openbikespec/v0.1' as const;
 
-export type SpecKind = 'frame' | 'part' | 'bundle' | 'build';
-export type CatalogKind = 'frame' | 'part' | 'bundle';
+export type SpecKind = 'frame' | 'part' | 'bundle' | 'build' | 'frame_family' | 'part_family';
+export type CatalogKind = 'frame' | 'part' | 'bundle' | 'frame_family' | 'part_family';
+export type CatalogEntityKind = 'frame' | 'part' | 'bundle';
 export type WeightSource = 'claimed' | 'measured';
 export type InterfacePosition = 'front' | 'rear' | 'upper' | 'lower' | 'left' | 'right';
 
@@ -383,6 +384,34 @@ export interface Build {
   extensions?: Record<string, unknown>;
 }
 
+export type FrameFamilyBase = Omit<Frame, 'id' | 'name' | 'sizeLabel' | 'supersedes'>;
+
+export interface FrameVariant extends Frame {
+  id: string;
+  name: string;
+  sizeLabel: string;
+  variantNote?: string;
+}
+
+export interface FrameFamily {
+  base: FrameFamilyBase;
+  variants: FrameVariant[];
+}
+
+export type PartFamilyBase = Omit<Part, 'id' | 'name' | 'supersedes' | 'quantity'>;
+
+export interface PartVariant extends Part {
+  id: string;
+  name: string;
+  variantNote?: string;
+  variantSpecs?: string;
+}
+
+export interface PartFamily {
+  base: PartFamilyBase;
+  variants: PartVariant[];
+}
+
 export interface OpenBikeSpecFrameDoc {
   specVersion: typeof SPEC_VERSION;
   kind: 'frame';
@@ -390,10 +419,24 @@ export interface OpenBikeSpecFrameDoc {
   extensions?: Record<string, unknown>;
 }
 
+export interface OpenBikeSpecFrameFamilyDoc {
+  specVersion: typeof SPEC_VERSION;
+  kind: 'frame_family';
+  frameFamily: FrameFamily;
+  extensions?: Record<string, unknown>;
+}
+
 export interface OpenBikeSpecPartDoc {
   specVersion: typeof SPEC_VERSION;
   kind: 'part';
   part: Part;
+  extensions?: Record<string, unknown>;
+}
+
+export interface OpenBikeSpecPartFamilyDoc {
+  specVersion: typeof SPEC_VERSION;
+  kind: 'part_family';
+  partFamily: PartFamily;
   extensions?: Record<string, unknown>;
 }
 
@@ -414,7 +457,9 @@ export interface OpenBikeSpecBuildDoc {
 
 export type OpenBikeSpecDocument =
   | OpenBikeSpecFrameDoc
+  | OpenBikeSpecFrameFamilyDoc
   | OpenBikeSpecPartDoc
+  | OpenBikeSpecPartFamilyDoc
   | OpenBikeSpecBundleDoc
   | OpenBikeSpecBuildDoc;
 
@@ -465,5 +510,18 @@ export interface CatalogIndex {
   contentHash: string;
   frames: OpenBikeSpecFrameDoc[];
   parts: OpenBikeSpecPartDoc[];
+  bundles: OpenBikeSpecBundleDoc[];
+}
+
+export interface CatalogFamiliesIndex {
+  specVersion: typeof SPEC_VERSION;
+  indexVersion: 1;
+  source: string;
+  generatedAt: string;
+  contentHash: string;
+  frames: OpenBikeSpecFrameDoc[];
+  frameFamilies: OpenBikeSpecFrameFamilyDoc[];
+  parts: OpenBikeSpecPartDoc[];
+  partFamilies: OpenBikeSpecPartFamilyDoc[];
   bundles: OpenBikeSpecBundleDoc[];
 }

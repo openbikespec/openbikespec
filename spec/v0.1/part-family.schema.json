@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openbikespec.org/v0.1/part-family.schema.json",
+  "title": "OpenBikeSpec v0.1 Part Family Document",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["specVersion", "kind", "partFamily"],
+  "properties": {
+    "specVersion": { "$ref": "./common.schema.json#/$defs/SpecVersion" },
+    "kind": { "const": "part_family" },
+    "partFamily": { "$ref": "./common.schema.json#/$defs/PartFamily" },
+    "extensions": { "$ref": "./common.schema.json#/$defs/Extensions" }
+  }
+}

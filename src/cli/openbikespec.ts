@@ -112,7 +112,7 @@ function cmdValidateCatalog(rootDir: string): void {
   }
 
   console.log(
-    `\nValidation summary: ${fixtures.validCount} valid fixtures, ${fixtures.invalidCount} invalid fixtures, ${catalog.records.frame.length} frames, ${catalog.records.part.length} parts, ${catalog.records.bundle.length} bundles, ${failures} failures.`,
+    `\nValidation summary: ${fixtures.validCount} valid fixtures, ${fixtures.invalidCount} invalid fixtures, ${catalog.records.frame.length} frames (${catalog.records.frameFamily.length} families), ${catalog.records.part.length} parts (${catalog.records.partFamily.length} families), ${catalog.records.bundle.length} bundles, ${failures} failures.`,
   );
 
   if (failures > 0) {
@@ -133,8 +133,8 @@ function cmdFormatCheck(rootDir: string): void {
 }
 
 function cmdBuildIndex(rootDir: string): void {
-  const { catalog, outPath, index } = writeCatalogIndex(rootDir);
-  if (!index || !outPath) {
+  const { catalog, outPath, familiesOutPath, index, familiesIndex } = writeCatalogIndex(rootDir);
+  if (!index || !outPath || !familiesIndex || !familiesOutPath) {
     console.error(`Refusing to build catalog index: ${catalog.failures} validation failure(s).`);
     for (const item of catalog.fileResults) {
       for (const err of item.errors) {
@@ -148,6 +148,9 @@ function cmdBuildIndex(rootDir: string): void {
   }
   console.log(
     `Built ${path.relative(rootDir, outPath).split(path.sep).join('/')}: ${index.frames.length} frame(s), ${index.parts.length} part(s), ${index.bundles.length} bundle(s) (asOf ${index.generatedAt}, sha256:${index.contentHash.slice(0, 12)}).`,
+  );
+  console.log(
+    `Built ${path.relative(rootDir, familiesOutPath).split(path.sep).join('/')}: ${familiesIndex.frames.length} standalone frame(s), ${familiesIndex.frameFamilies.length} frame famil(ies), ${familiesIndex.parts.length} standalone part(s), ${familiesIndex.partFamilies.length} part famil(ies), ${familiesIndex.bundles.length} bundle(s) (asOf ${familiesIndex.generatedAt}, sha256:${familiesIndex.contentHash.slice(0, 12)}).`,
   );
 }
 
@@ -221,7 +224,7 @@ function cmdAudit(
   const scopeNote =
     report.summary.scopedFiles !== null ? ` (scoped to ${report.summary.scopedFiles} file(s))` : '';
   console.log(
-    `Catalog audit: ${report.summary.frames} frames, ${report.summary.parts} parts, ${report.summary.bundles} bundles${scopeNote}`,
+    `Catalog audit: ${report.summary.frames} frames (${report.summary.frameFamilies} families), ${report.summary.parts} parts (${report.summary.partFamilies} families), ${report.summary.bundles} bundles${scopeNote}`,
   );
   console.log(
     `Coverage: frameWeight=${report.coverage.frameWeightGrams.percent}% (${report.coverage.frameWeightGrams.filled}/${report.coverage.frameWeightGrams.total}), frameOrigin=${report.coverage.frameOriginCountries.percent}%, frameDrivetrain=${report.coverage.frameDrivetrain.percent}%, partWeight=${report.coverage.partWeightGrams.percent}%, partOrigin=${report.coverage.partOriginCountries.percent}%, rimWheelHookless=${report.coverage.rimWheelHookless.percent}%, tireHookless=${report.coverage.tireHooklessCompatible.percent}%`,
@@ -282,7 +285,7 @@ function printHelp(): void {
       '  openbikespec audit [--catalog | <file...>] [--root <dir>] [--json]  Audit coverage, drift, and geometry sanity',
       '  openbikespec compat [--frame <id|file>] [--index <file>] [--root <dir>] [--json] <part|bundle...>',
       '  openbikespec format-check [--root <dir>]         Check canonical JSON formatting in catalog/',
-      '  openbikespec build-index [--root <dir>]          Compile and verify dist/catalog-v0.1.json',
+      '  openbikespec build-index [--root <dir>]          Compile and verify dist/catalog-v0.1.json and dist/catalog-families-v0.1.json',
     ].join('\n'),
   );
 }

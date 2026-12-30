@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openbikespec.org/v0.1/catalog-families-index.schema.json",
+  "title": "OpenBikeSpec v0.1 Compact Catalog Families Index",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "specVersion",
+    "indexVersion",
+    "source",
+    "generatedAt",
+    "contentHash",
+    "frames",
+    "frameFamilies",
+    "parts",
+    "partFamilies",
+    "bundles"
+  ],
+  "properties": {
+    "specVersion": { "$ref": "./common.schema.json#/$defs/SpecVersion" },
+    "indexVersion": { "const": 1 },
+    "source": { "type": "string", "minLength": 1 },
+    "generatedAt": { "$ref": "./common.schema.json#/$defs/IsoDate" },
+    "contentHash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "description": "SHA-256 hex digest of canonical JSON over { frames, frameFamilies, parts, partFamilies, bundles }."
+    },
+    "frames": {
+      "type": "array",
+      "items": { "$ref": "./frame.schema.json" }
+    },
+    "frameFamilies": {
+      "type": "array",
+      "items": { "$ref": "./frame-family.schema.json" }
+    },
+    "parts": {
+      "type": "array",
+      "items": { "$ref": "./part.schema.json" }
+    },
+    "partFamilies": {
+      "type": "array",
+      "items": { "$ref": "./part-family.schema.json" }
+    },
+    "bundles": {
+      "type": "array",
+      "items": { "$ref": "./bundle.schema.json" }
+    }
+  }
+}

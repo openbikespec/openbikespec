@@ -1,6 +1,13 @@
-import { isValidCatalogId, mintFrameId } from './id.js';
+import { expandFrameFamily, expandPartFamily } from './family.js';
+import { isValidCatalogId, mintFrameId, mintFrameModelId, slugify } from './id.js';
 import { isValidIsoCountryCode } from './isoCountries.js';
-import type { CatalogKind, SpecKind } from './types.js';
+import type {
+  CatalogEntityKind,
+  CatalogKind,
+  OpenBikeSpecFrameFamilyDoc,
+  OpenBikeSpecPartFamilyDoc,
+  SpecKind,
+} from './types.js';
 import {
   BAR_STYLES,
   INTERFACE_ROLES,
@@ -1151,6 +1158,33 @@ function validateBuildEntity(
   }
 }
 
+function prefixIssuePaths(issues: ValidationIssue[], prefix: string): ValidationIssue[] {
+  return issues.map((issue) => ({
+    ...issue,
+    path: issue.path === '/' ? prefix : `${prefix}${issue.path}`,
+  }));
+}
+
+function validateFamilyBaseCommon(
+  base: Record<string, unknown>,
+  basePath: string,
+  errors: ValidationIssue[],
+): void {
+  checkAsOf(base, basePath, errors);
+  checkProvenance(base.provenance, `${basePath}/provenance`, errors);
+  if (
+    base.weightSource !== undefined &&
+    (base.weightGrams === undefined || base.weightGrams === null)
+  ) {
+    errors.push({
+      layer: 2,
+      path: `${basePath}/weightSource`,
+      message: 'weightSource must be omitted on family base when weightGrams is null or omitted.',
+      code: 'FAMILY_WEIGHT_SOURCE_WITHOUT_WEIGHT',
+    });
+  }
+}
+
 export function runLayer2Validation(
   doc: Record<string, unknown>,
   kind: SpecKind,
@@ -1184,6 +1218,114 @@ export function runLayer2Validation(
         });
       }
     }
+  } else if (kind === 'frame_family' && isRecord(doc.frameFamily)) {
+    const ff = doc.frameFamily;
+    if (isRecord(ff.base)) {
+      validateFamilyBaseCommon(ff.base, '/frameFamily/base', errors);
+    }
+    if (Array.isArray(ff.variants)) {
+      const seenIds = new Set<string>();
+      ff.variants.forEach((variant, index) => {
+        if (!isRecord(variant)) {
+          return;
+        }
+        const vPath = `/frameFamily/variants/${index}`;
+        if (variant.notes !== undefined && variant.variantNote !== undefined) {
+          errors.push({
+            layer: 2,
+            path: `${vPath}/variantNote`,
+            message: 'Do not set both variant.notes and variant.variantNote on the same variant.',
+            code: 'FAMILY_CONFLICTING_VARIANT_NOTE',
+          });
+        }
+        if (typeof variant.id === 'string' && variant.id.length > 0) {
+          if (seenIds.has(variant.id)) {
+            errors.push({
+              layer: 2,
+              path: `${vPath}/id`,
+              message: `Duplicate variant ID "${variant.id}" inside frameFamily.variants.`,
+              code: 'FAMILY_DUPLICATE_VARIANT_ID',
+            });
+          } else {
+            seenIds.add(variant.id);
+          }
+        }
+      });
+      if (isRecord(ff.base)) {
+        const expandedDocs = expandFrameFamily(doc as unknown as OpenBikeSpecFrameFamilyDoc);
+        expandedDocs.forEach((expandedDoc, index) => {
+          const vErrors: ValidationIssue[] = [];
+          const vWarnings: ValidationIssue[] = [];
+          validateFrameEntity(
+            expandedDoc.frame as unknown as Record<string, unknown>,
+            '',
+            vErrors,
+            vWarnings,
+          );
+          const vPath = `/frameFamily/variants/${index}`;
+          errors.push(...prefixIssuePaths(vErrors, vPath));
+          warnings.push(...prefixIssuePaths(vWarnings, vPath));
+        });
+      }
+    }
+  } else if (kind === 'part_family' && isRecord(doc.partFamily)) {
+    const pf = doc.partFamily;
+    if (isRecord(pf.base)) {
+      validateFamilyBaseCommon(pf.base, '/partFamily/base', errors);
+    }
+    if (Array.isArray(pf.variants)) {
+      const seenIds = new Set<string>();
+      pf.variants.forEach((variant, index) => {
+        if (!isRecord(variant)) {
+          return;
+        }
+        const vPath = `/partFamily/variants/${index}`;
+        if (variant.notes !== undefined && variant.variantNote !== undefined) {
+          errors.push({
+            layer: 2,
+            path: `${vPath}/variantNote`,
+            message: 'Do not set both variant.notes and variant.variantNote on the same variant.',
+            code: 'FAMILY_CONFLICTING_VARIANT_NOTE',
+          });
+        }
+        if (variant.specs !== undefined && variant.variantSpecs !== undefined) {
+          errors.push({
+            layer: 2,
+            path: `${vPath}/variantSpecs`,
+            message: 'Do not set both variant.specs and variant.variantSpecs on the same variant.',
+            code: 'FAMILY_CONFLICTING_VARIANT_SPECS',
+          });
+        }
+        if (typeof variant.id === 'string' && variant.id.length > 0) {
+          if (seenIds.has(variant.id)) {
+            errors.push({
+              layer: 2,
+              path: `${vPath}/id`,
+              message: `Duplicate variant ID "${variant.id}" inside partFamily.variants.`,
+              code: 'FAMILY_DUPLICATE_VARIANT_ID',
+            });
+          } else {
+            seenIds.add(variant.id);
+          }
+        }
+      });
+      if (isRecord(pf.base)) {
+        const expandedDocs = expandPartFamily(doc as unknown as OpenBikeSpecPartFamilyDoc);
+        expandedDocs.forEach((expandedDoc, index) => {
+          const vErrors: ValidationIssue[] = [];
+          const vWarnings: ValidationIssue[] = [];
+          validatePartEntity(
+            expandedDoc.part as unknown as Record<string, unknown>,
+            '',
+            vErrors,
+            vWarnings,
+          );
+          const vPath = `/partFamily/variants/${index}`;
+          errors.push(...prefixIssuePaths(vErrors, vPath));
+          warnings.push(...prefixIssuePaths(vWarnings, vPath));
+        });
+      }
+    }
   }
 
   return { errors, warnings };
@@ -1208,17 +1350,114 @@ export function validateCatalogHygiene(
     return errors;
   }
 
-  const entity = doc[expectedKind];
+  if (expectedKind === 'frame_family') {
+    if (!isRecord(doc.frameFamily) || !isRecord(doc.frameFamily.base) || !Array.isArray(doc.frameFamily.variants)) {
+      return errors;
+    }
+    const expandedDocs = expandFrameFamily(doc as unknown as OpenBikeSpecFrameFamilyDoc);
+    let expectedModelId: string | null = null;
+    expandedDocs.forEach((expandedDoc, index) => {
+      const vPath = `/frameFamily/variants/${index}`;
+      const childErrors = validateCatalogHygiene(
+        expandedDoc as unknown as Record<string, unknown>,
+        'frame',
+      );
+      errors.push(
+        ...childErrors.map((err) => ({
+          ...err,
+          path: err.path.startsWith('/frame') ? `${vPath}${err.path.slice('/frame'.length)}` : `${vPath}${err.path}`,
+        })),
+      );
+      const frame = expandedDoc.frame;
+      if (frame.brand && frame.model) {
+        try {
+          const modelId = mintFrameModelId({
+            brand: frame.brand,
+            model: frame.model,
+            modelYear: frame.modelYear,
+            revision: frame.revision,
+          });
+          if (expectedModelId === null) {
+            expectedModelId = modelId;
+          } else if (modelId !== expectedModelId) {
+            errors.push({
+              layer: 2,
+              path: `${vPath}/model`,
+              message: `FrameFamily variant resolves to model ID "${modelId}", expected "${expectedModelId}".`,
+              code: 'CATALOG_FAMILY_MODEL_MISMATCH',
+            });
+          }
+        } catch {
+          // Reported by inner frame hygiene validation.
+        }
+      }
+    });
+    return errors;
+  }
+
+  if (expectedKind === 'part_family') {
+    if (!isRecord(doc.partFamily) || !isRecord(doc.partFamily.base) || !Array.isArray(doc.partFamily.variants)) {
+      return errors;
+    }
+    const expandedDocs = expandPartFamily(doc as unknown as OpenBikeSpecPartFamilyDoc);
+    let expectedBrandNorm: string | null = null;
+    let expectedType: string | null = null;
+    expandedDocs.forEach((expandedDoc, index) => {
+      const vPath = `/partFamily/variants/${index}`;
+      const childErrors = validateCatalogHygiene(
+        expandedDoc as unknown as Record<string, unknown>,
+        'part',
+      );
+      errors.push(
+        ...childErrors.map((err) => ({
+          ...err,
+          path: err.path.startsWith('/part') ? `${vPath}${err.path.slice('/part'.length)}` : `${vPath}${err.path}`,
+        })),
+      );
+      const part = expandedDoc.part;
+      const brand = typeof part.brand === 'string' ? part.brand.trim() : '';
+      const partType = typeof part.type === 'string' ? part.type.trim() : '';
+      const brandNorm = brand.toLowerCase();
+      if (brandNorm && partType) {
+        if (expectedBrandNorm === null) {
+          expectedBrandNorm = brandNorm;
+          expectedType = partType;
+        } else if (brandNorm !== expectedBrandNorm || partType !== expectedType) {
+          errors.push({
+            layer: 2,
+            path: vPath,
+            message: `PartFamily variant (${brand}, ${partType}) must share brand and type with sibling variants.`,
+            code: 'CATALOG_FAMILY_BRAND_TYPE_MISMATCH',
+          });
+        }
+      }
+      if (brand && typeof part.id === 'string') {
+        const brandSlug = slugify(brand);
+        if (brandSlug && !part.id.startsWith(`openbikespec.org/part/${brandSlug}/`)) {
+          errors.push({
+            layer: 2,
+            path: `${vPath}/id`,
+            message: `PartFamily variant ID "${part.id}" must match brand prefix "openbikespec.org/part/${brandSlug}/".`,
+            code: 'CATALOG_ID_NAMESPACE',
+          });
+        }
+      }
+    });
+    return errors;
+  }
+
+  const entityKind: CatalogEntityKind = expectedKind;
+  const entity = doc[entityKind];
   if (!isRecord(entity)) {
     return errors;
   }
 
   const id = entity.id;
-  if (typeof id !== 'string' || !isValidCatalogId(id, expectedKind)) {
+  if (typeof id !== 'string' || !isValidCatalogId(id, entityKind)) {
     errors.push({
       layer: 2,
-      path: `/${expectedKind}/id`,
-      message: `Catalog ID must match the ASCII openbikespec.org/${expectedKind}/... template. Got "${typeof id === 'string' ? id : ''}".`,
+      path: `/${entityKind}/id`,
+      message: `Catalog ID must match the ASCII openbikespec.org/${entityKind}/... template. Got "${typeof id === 'string' ? id : ''}".`,
       code: 'CATALOG_ID_NAMESPACE',
     });
   }
