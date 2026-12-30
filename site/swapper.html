@@ -1,0 +1,2678 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light" />
+    <title>Part Swapper: OpenBikeSpec</title>
+    <style>
+      @layer base, layout, components;
+
+      @layer base {
+        :root {
+          --bg-vellum: #f5f0e4;
+          --surface: #faf7f0;
+          --surface-recessed: #ede6d6;
+          --surface-ok: #e5efe9;
+          --surface-warn: #f4ebd8;
+          --surface-err: #f7e6e1;
+          --ink: #181a1d;
+          --ink-muted: #4f565e;
+          --rule-hairline: #c7bda7;
+          --accent: #b83e26;
+          --status-ok: #1e5c4a;
+          --status-warn: #8f5a12;
+          --status-err: #b83e26;
+
+          --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+          --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+          --text-h1: clamp(1.65rem, 1.25rem + 1.4vw, 2.2rem);
+          --text-subhead: 1.0625rem;
+          --text-body: 0.9375rem;
+          --text-sm: 0.8125rem;
+        }
+
+        html {
+          box-sizing: border-box;
+        }
+
+        body {
+          margin: 0;
+          min-block-size: 100%;
+          background-color: var(--bg-vellum);
+          background-image:
+            linear-gradient(to right, rgba(24, 26, 29, 0.05) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(24, 26, 29, 0.05) 1px, transparent 1px),
+            linear-gradient(to right, rgba(24, 26, 29, 0.095) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(24, 26, 29, 0.095) 1px, transparent 1px);
+          background-size: 24px 24px, 24px 24px, 96px 96px, 96px 96px;
+          color: var(--ink);
+          font-family: var(--font-sans);
+          font-size: var(--text-body);
+          line-height: 1.5;
+          text-align: start;
+          -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, p, ul {
+          margin: 0;
+        }
+
+        h1, h2, h3 {
+          text-wrap: balance;
+        }
+
+        p {
+          text-wrap: pretty;
+        }
+
+        ul {
+          padding: 0;
+          list-style: none;
+        }
+
+        a {
+          color: inherit;
+        }
+
+        code, pre {
+          font-family: var(--font-mono);
+          font-variant-numeric: tabular-nums;
+        }
+
+        pre {
+          margin: 0;
+          overflow-x: auto;
+        }
+
+        :where(a:any-link, button, select, input, summary, canvas, pre[tabindex="0"]):focus-visible {
+          outline: 2.5px solid var(--accent);
+          outline-offset: 2px;
+        }
+
+        .visually-hidden:where(:not(:focus-within, :active)) {
+          position: absolute !important;
+          clip-path: inset(50%) !important;
+          overflow: hidden !important;
+          inline-size: 1px !important;
+          block-size: 1px !important;
+          margin: -1px !important;
+          padding: 0 !important;
+          border: 0 !important;
+          white-space: nowrap !important;
+        }
+
+        .skip-link:where(:focus-visible, :active) {
+          position: fixed;
+          inset-block-start: 0.75rem;
+          inset-inline-start: 0.75rem;
+          z-index: 50;
+          padding-block: 0.5rem;
+          padding-inline: 0.875rem;
+          background-color: var(--ink);
+          color: var(--surface);
+          font-family: var(--font-mono);
+          font-size: var(--text-sm);
+          text-decoration: none;
+          border: 1.5px solid var(--ink);
+        }
+      }
+
+      @layer layout {
+        .page-shell {
+          box-sizing: border-box;
+          max-inline-size: 72rem;
+          margin-inline: auto;
+          padding: 1.25rem 1rem 2.5rem;
+          display: flex;
+          flex-direction: column;
+          gap: 1.15rem;
+        }
+
+        .main-stack {
+          display: flex;
+          flex-direction: column;
+          gap: 1.15rem;
+        }
+
+        @media (min-width: 640px) {
+          .page-shell {
+            padding: 1.5rem 1.5rem 3rem;
+            gap: 1.35rem;
+          }
+
+          .main-stack {
+            gap: 1.35rem;
+          }
+        }
+
+        .site-header {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: baseline;
+          justify-content: space-between;
+          gap: 0.75rem 1.5rem;
+          padding-block-end: 0.75rem;
+          border-block-end: 1.5px solid var(--ink);
+        }
+
+        .primary-nav ul {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 0.5rem 1.15rem;
+        }
+
+        .intro-row {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: flex-end;
+          justify-content: space-between;
+          gap: 0.85rem 1.25rem;
+        }
+
+        .workbench {
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: 1.15rem;
+          align-items: start;
+        }
+
+        @media (min-width: 860px) {
+          .workbench {
+            grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+            gap: 1.35rem;
+          }
+        }
+      }
+
+      @layer components {
+        .wordmark-group {
+          display: flex;
+          align-items: baseline;
+          gap: 0.625rem;
+        }
+
+        .wordmark {
+          font-size: 1.1875rem;
+          font-weight: 700;
+          letter-spacing: -0.02em;
+          color: var(--ink);
+          text-decoration: none;
+        }
+
+        .version-text {
+          font-family: var(--font-mono);
+          font-size: var(--text-sm);
+          color: var(--ink-muted);
+          font-variant-numeric: tabular-nums;
+        }
+
+        .nav-link {
+          display: inline-flex;
+          align-items: center;
+          min-block-size: 1.5rem;
+          font-family: var(--font-mono);
+          font-size: var(--text-sm);
+          color: var(--ink-muted);
+          text-decoration-color: var(--rule-hairline);
+          text-underline-offset: 0.25em;
+        }
+
+        .nav-link[aria-current="page"] {
+          color: var(--ink);
+          font-weight: 700;
+          text-decoration-color: var(--ink);
+          text-decoration-thickness: 2px;
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+          .nav-link {
+            transition: color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+              text-decoration-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+          }
+        }
+
+        @media (hover: hover) {
+          .nav-link:hover {
+            color: var(--ink);
+            text-decoration-color: var(--ink);
+          }
+        }
+
+        .page-title {
+          font-size: var(--text-h1);
+          font-weight: 650;
+          letter-spacing: -0.03em;
+          line-height: 1.08;
+        }
+
+        .page-lead {
+          color: var(--ink-muted);
+          margin-block-start: 0.3rem;
+          max-inline-size: 58ch;
+        }
+
+        .segmented-group {
+          display: inline-flex;
+          flex-wrap: wrap;
+          border: 1px solid var(--ink);
+          background-color: var(--surface);
+        }
+
+        .segmented-group .btn {
+          border: 0;
+          border-inline-start: 1px solid var(--ink);
+        }
+
+        .segmented-group .btn:first-child {
+          border-inline-start: 0;
+        }
+
+        .btn {
+          box-sizing: border-box;
+          min-block-size: 2.25rem;
+          min-inline-size: 2rem;
+          padding: 0.35rem 0.72rem;
+          background-color: var(--surface);
+          color: var(--ink);
+          border: 1px solid var(--ink);
+          font-family: var(--font-mono);
+          font-size: var(--text-sm);
+          font-weight: 600;
+          line-height: 1.1;
+          cursor: pointer;
+          white-space: nowrap;
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+          .btn {
+            transition:
+              background-color 140ms cubic-bezier(0.22, 1, 0.36, 1),
+              color 140ms cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 140ms cubic-bezier(0.22, 1, 0.36, 1);
+          }
+        }
+
+        .btn[aria-pressed="true"] {
+          background-color: var(--ink);
+          color: var(--surface);
+        }
+
+        @media (hover: hover) {
+          .btn:hover:not(:disabled) {
+            background-color: var(--ink);
+            color: var(--surface);
+          }
+        }
+
+        .btn:disabled {
+          opacity: 0.5;
+          cursor: not-allowed;
+        }
+
+        .btn-sm {
+          min-block-size: 2rem;
+          padding: 0.28rem 0.58rem;
+          font-size: var(--text-sm);
+        }
+
+        .btn-icon {
+          min-inline-size: 2rem;
+          padding-inline: 0.45rem;
+        }
+
+        @media (pointer: coarse) {
+          .btn,
+          .btn-sm,
+          .btn-icon {
+            min-block-size: 2.75rem;
+            min-inline-size: 2.75rem;
+          }
+        }
+
+        .sheet {
+          box-sizing: border-box;
+          background-color: var(--surface);
+          border: 1.5px solid var(--ink);
+          box-shadow: 0 1px 0 rgba(24, 26, 29, 0.08), 0 8px 24px rgba(24, 26, 29, 0.05);
+          min-inline-size: 0;
+        }
+
+        .status-banner {
+          padding: 0.9rem 1.15rem;
+          background-color: var(--surface-recessed);
+          border: 1.5px solid var(--ink);
+          font-family: var(--font-mono);
+          font-size: var(--text-sm);
+          color: var(--ink);
+        }
+
+        .status-banner--err {
+          background-color: var(--surface-err);
+          border-color: var(--status-err);
+          color: var(--status-err);
+        }
+
+        .viewport-toolbar {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          justify-content: space-between;
+          gap: 0.65rem 0.85rem;
+          padding: 0.65rem 0.85rem;
+          background-color: var(--surface-recessed);
+          border-block-end: 1.5px solid var(--ink);
+        }
+
+        .toolbar-group {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: 0.45rem;
+          min-inline-size: 0;
+        }
+
+        .toolbar-sep {
+          inline-size: 0;
+          block-size: 1.4rem;
+          border-inline-start: 1px solid var(--rule-hairline);
+        }
+
+        .toolbar-control {
+          display: flex;
+          align-items: center;
+          gap: 0.45rem;
+          font-family: var(--font-mono);
+          font-size: var(--text-sm);
+          font-weight: 600;
+          color: var(--ink-muted);
+          min-inline-size: 0;
+        }
+
+        .toolbar-control output {
+          min-inline-size: 3.6ch;
+          text-align: end;
+          color: var(--ink);
+          font-variant-numeric: tabular-nums;
+        }
+
+        .toolbar-range {
+          inline-size: 6.5rem;
+          accent-color: var(--accent);
+          cursor: pointer;
+        }
+
+        @supports not (accent-color: #b83e26) {
+          .toolbar-range {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+          }
+
+          .toolbar-range::-webkit-slider-runnable-track {
+            inline-size: 100%;
+            block-size: 0.375rem;
+            background-color: var(--rule-hairline);
+            border: 1px solid var(--ink);
+          }
+
+          .toolbar-range::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            inline-size: 1rem;
+            block-size: 1rem;
+            margin-block-start: -0.35rem;
+            background-color: var(--accent);
+            border: 1px solid var(--ink);
+          }
+
+          .toolbar-range::-moz-range-track {
+            inline-size: 100%;
+            block-size: 0.375rem;
+            background-color: var(--rule-hairline);
+            border: 1px solid var(--ink);
+          }
+
+          .toolbar-range::-moz-range-thumb {
+            inline-size: 1rem;
+            block-size: 1rem;
+            background-color: var(--accent);
+            border: 1px solid var(--ink);
+            border-radius: 0;
+          }
+        }
+
+        .canvas-stage {
+          box-sizing: border-box;
+          position: relative;
+          background-color: var(--surface);
+          inline-size: 100%;
+          block-size: clamp(22rem, 50vw, 33rem);
+          touch-action: none;
+          user-select: none;
+        }
+
+        .cad-canvas {
+          display: block;
+          inline-size: 100%;
+          block-size: 100%;
+          cursor: grab;
+        }
+
+        .cad-canvas.is-dragging {
+          cursor: grabbing;
+        }
+
+        .cad-canvas.is-hovering-joint {
+          cursor: pointer;
+        }
+
+        .title-strip {
+          display: grid;
+          grid-template-columns: 1fr;
+          background-color: var(--surface-recessed);
+          border-block-start: 1.5px solid var(--ink);
+          font-family: var(--font-mono);
+          font-size: var(--text-sm);
+          font-variant-numeric: tabular-nums;
+        }
+
+        @media (min-width: 760px) {
+          .title-strip {
+            grid-template-columns: minmax(0, 2.4fr) minmax(0, 1.2fr) minmax(0, 0.9fr);
+          }
+        }
+
+        .strip-cell {
+          padding: 0.55rem 0.85rem;
+          color: var(--ink-muted);
+          overflow-wrap: anywhere;
+        }
+
+        .strip-cell:first-child {
+          color: var(--ink);
+          font-weight: 700;
+        }
+
+        .strip-cell:not(:first-child) {
+          border-block-start: 1px solid var(--rule-hairline);
+        }
+
+        @media (min-width: 760px) {
+          .strip-cell:not(:first-child) {
+            border-block-start: 0;
+            border-inline-start: 1px solid var(--ink);
+          }
+        }
+
+        .strip-verdict {
+          font-weight: 700;
+        }
+
+        .strip-verdict[data-status="ok"] { color: var(--status-ok); }
+        .strip-verdict[data-status="warn"] { color: var(--status-warn); }
+        .strip-verdict[data-status="err"] { color: var(--status-err); }
+        .strip-verdict[data-status="neutral"] { color: var(--ink); }
+
+        .panel-section {
+          padding: 1rem 1.15rem;
+          display: flex;
+          flex-direction: column;
+          gap: 0.8rem;
+          min-inline-size: 0;
+        }
+
+        .panel-section + .panel-section {
+          border-block-start: 1px solid var(--rule-hairline);
+        }
+
+        .section-heading {
+          font-size: var(--text-subhead);
+          font-weight: 650;
+          letter-spacing: -0.01em;
+        }
+
+        .field {
+          display: flex;
+          flex-direction: column;
+          gap: 0.25rem;
+          min-inline-size: 0;
+        }
+
+        .field-label {
+          font-family: var(--font-mono);
+          font-size: var(--text-sm);
+          font-weight: 600;
+          color: var(--ink-muted);
+        }
+
+        .control {
+          box-sizing: border-box;
+          inline-size: 100%;
+          min-inline-size: 0;
+          min-block-size: 2.5rem;
+          padding: 0.4rem 0.6rem;
+          background-color: var(--surface);
+          color: var(--ink);
+          border: 1px solid var(--ink);
+          font-family: inherit;
+          font-size: var(--text-body);
+        }
+
+        .control:disabled {
+          opacity: 0.55;
+          cursor: not-allowed;
+        }
+
+        .spec-note {
+          font-family: var(--font-mono);
+          font-size: var(--text-sm);
+          color: var(--ink-muted);
+          border-block-start: 1px solid var(--rule-hairline);
+          padding-block-start: 0.65rem;
+          font-variant-numeric: tabular-nums;
+          overflow-wrap: anywhere;
+        }
+
+        .verdict-bar {
+          padding: 0.9rem 1.15rem;
+          display: flex;
+          flex-wrap: wrap;
+          align-items: baseline;
+          justify-content: space-between;
+          gap: 0.4rem 1rem;
+          border-block-end: 1.5px solid var(--ink);
+        }
+
+        .verdict-bar[data-status="compatible"] { background-color: var(--surface-ok); }
+        .verdict-bar[data-status="warning"] { background-color: var(--surface-warn); }
+        .verdict-bar[data-status="mismatch"] { background-color: var(--surface-err); }
+        .verdict-bar[data-status="no_known_conflicts"],
+        .verdict-bar[data-status="unknown"] { background-color: var(--surface-recessed); }
+
+        .verdict-label {
+          font-size: var(--text-subhead);
+          font-weight: 700;
+          letter-spacing: -0.01em;
+        }
+
+        .verdict-bar[data-status="compatible"] .verdict-label { color: var(--status-ok); }
+        .verdict-bar[data-status="warning"] .verdict-label { color: var(--status-warn); }
+        .verdict-bar[data-status="mismatch"] .verdict-label { color: var(--status-err); }
+        .verdict-bar[data-status="no_known_conflicts"] .verdict-label,
+        .verdict-bar[data-status="unknown"] .verdict-label { color: var(--ink); }
+
+        .verdict-summary {
+          font-family: var(--font-mono);
+          font-size: var(--text-sm);
+          color: var(--ink-muted);
+          font-variant-numeric: tabular-nums;
+        }
+
+        .joint-focus {
+          padding: 0.9rem 1.15rem;
+          background-color: var(--surface-recessed);
+          display: flex;
+          flex-direction: column;
+          gap: 0.45rem;
+          border-block-end: 1px solid var(--rule-hairline);
+        }
+
+        .joint-focus-head {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: baseline;
+          justify-content: space-between;
+          gap: 0.35rem 0.75rem;
+        }
+
+        .joint-focus-status {
+          font-family: var(--font-mono);
+          font-size: var(--text-sm);
+          font-weight: 700;
+        }
+
+        .joint-focus-status[data-status="ok"] { color: var(--status-ok); }
+        .joint-focus-status[data-status="warn"] { color: var(--status-warn); }
+        .joint-focus-status[data-status="err"] { color: var(--status-err); }
+
+        .joint-focus-list {
+          display: flex;
+          flex-direction: column;
+          gap: 0.35rem;
+        }
+
+        .joint-focus-item {
+          font-size: var(--text-body);
+          color: var(--ink);
+          padding-inline-start: 0.65rem;
+          border-inline-start: 2px solid var(--rule-hairline);
+          overflow-wrap: anywhere;
+        }
+
+        .joint-focus-item--err { border-inline-start-color: var(--status-err); }
+        .joint-focus-item--warn { border-inline-start-color: var(--status-warn); }
+        .joint-focus-item--ok { border-inline-start-color: var(--status-ok); }
+
+        .findings-list {
+          display: flex;
+          flex-direction: column;
+          gap: 0.45rem;
+        }
+
+        .finding-btn {
+          box-sizing: border-box;
+          inline-size: 100%;
+          text-align: start;
+          padding: 0.58rem 0.72rem;
+          border: 0;
+          border-inline-start: 3px solid var(--rule-hairline);
+          background-color: var(--surface-recessed);
+          color: var(--ink);
+          cursor: pointer;
+          display: flex;
+          flex-direction: column;
+          gap: 0.14rem;
+          font-family: inherit;
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+          .finding-btn {
+            transition:
+              background-color 140ms cubic-bezier(0.22, 1, 0.36, 1),
+              border-inline-start-color 140ms cubic-bezier(0.22, 1, 0.36, 1);
+          }
+        }
+
+        @media (hover: hover) {
+          .finding-btn:hover {
+            filter: brightness(0.96);
+          }
+        }
+
+        .finding-btn[aria-pressed="true"] {
+          outline: 1.5px solid var(--ink);
+          outline-offset: -1.5px;
+        }
+
+        .finding-btn--err {
+          border-inline-start-color: var(--status-err);
+          background-color: var(--surface-err);
+        }
+
+        .finding-btn--warn {
+          border-inline-start-color: var(--status-warn);
+          background-color: var(--surface-warn);
+        }
+
+        .finding-btn--ok {
+          border-inline-start-color: var(--status-ok);
+          background-color: var(--surface-ok);
+        }
+
+        .finding-head {
+          display: flex;
+          justify-content: space-between;
+          gap: 0.5rem;
+          font-weight: 600;
+          font-size: var(--text-body);
+        }
+
+        .finding-code {
+          font-family: var(--font-mono);
+          font-size: var(--text-sm);
+          color: var(--ink-muted);
+          overflow-wrap: anywhere;
+        }
+
+        .finding-detail {
+          font-size: var(--text-sm);
+          color: var(--ink);
+          overflow-wrap: anywhere;
+        }
+
+        .other-findings {
+          display: flex;
+          flex-direction: column;
+          gap: 0.4rem;
+          padding-block-start: 0.35rem;
+        }
+
+        .other-item {
+          padding: 0.5rem 0.65rem;
+          border-inline-start: 3px solid var(--rule-hairline);
+          background-color: var(--surface-recessed);
+          font-size: var(--text-sm);
+          overflow-wrap: anywhere;
+        }
+
+        .other-item--err {
+          border-inline-start-color: var(--status-err);
+          background-color: var(--surface-err);
+        }
+
+        .other-item--warn {
+          border-inline-start-color: var(--status-warn);
+          background-color: var(--surface-warn);
+        }
+
+        .disclosure {
+          border-block-start: 1px solid var(--rule-hairline);
+          background-color: var(--surface-recessed);
+        }
+
+        .disclosure summary {
+          list-style: none;
+          display: flex;
+          align-items: center;
+          gap: 0.6ch;
+          padding: 0.8rem 1.15rem;
+          font-family: var(--font-mono);
+          font-size: var(--text-sm);
+          font-weight: 600;
+          color: var(--ink);
+          cursor: pointer;
+        }
+
+        .disclosure summary::before {
+          content: "";
+          inline-size: 0.95em;
+          block-size: 0.95em;
+          flex-shrink: 0;
+          background-color: currentColor;
+          forced-color-adjust: none;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 5.5 8 10l4.5-4.5' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='square'/%3E%3C/svg%3E") no-repeat center / contain;
+          rotate: -90deg;
+        }
+
+        .disclosure[open] > summary::before {
+          rotate: 0deg;
+        }
+
+        .disclosure::details-content {
+          interpolate-size: allow-keywords;
+          overflow: clip;
+          contain: layout;
+        }
+
+        .disclosure:not([open])::details-content {
+          block-size: 0;
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+          .disclosure summary::before {
+            transition: rotate 180ms cubic-bezier(0.22, 1, 0.36, 1);
+          }
+
+          .disclosure::details-content {
+            transition: block-size, content-visibility, display;
+            transition-duration: 220ms;
+            transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+            transition-behavior: allow-discrete;
+          }
+        }
+
+        .disclosure-body {
+          padding: 0 1.15rem 1rem;
+          display: flex;
+          flex-direction: column;
+          gap: 0.7rem;
+        }
+
+        .parts-id-list {
+          display: flex;
+          flex-direction: column;
+          border-block-start: 1px solid var(--rule-hairline);
+        }
+
+        .parts-id-row {
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: space-between;
+          gap: 0.2rem 0.75rem;
+          padding-block: 0.45rem;
+          font-size: var(--text-sm);
+          overflow-wrap: anywhere;
+          border-block-end: 1px solid var(--rule-hairline);
+        }
+
+        .parts-id-key {
+          font-family: var(--font-mono);
+          font-size: var(--text-sm);
+          color: var(--ink-muted);
+        }
+
+        .code-toolbar {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          justify-content: space-between;
+          gap: 0.5rem;
+        }
+
+        .copy-wrap {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.5rem;
+        }
+
+        .copy-tip {
+          font-family: var(--font-mono);
+          font-size: var(--text-sm);
+          color: var(--status-ok);
+          opacity: 0;
+        }
+
+        .copy-wrap:has([data-copied]) .copy-tip {
+          opacity: 1;
+          color: var(--status-ok);
+        }
+
+        .copy-wrap:has([data-failed]) .copy-tip {
+          opacity: 1;
+          color: var(--status-err);
+        }
+
+        .code-block {
+          box-sizing: border-box;
+          max-block-size: 18rem;
+          overflow: auto;
+          padding: 0.75rem 0.85rem;
+          background-color: var(--surface);
+          border: 1px solid var(--ink);
+          font-size: var(--text-sm);
+          line-height: 1.45;
+          color: var(--ink);
+        }
+
+        .site-footer {
+          padding-block-start: 0.75rem;
+          border-block-start: 1px solid var(--rule-hairline);
+          font-family: var(--font-mono);
+          font-size: var(--text-sm);
+          color: var(--ink-muted);
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: space-between;
+          gap: 0.4rem 1.25rem;
+        }
+
+        @media (forced-colors: active) {
+          .btn[aria-pressed="true"] {
+            background-color: Highlight;
+            color: HighlightText;
+          }
+
+          .nav-link[aria-current="page"] {
+            outline: 1px solid Highlight;
+            outline-offset: 2px;
+          }
+
+          .toolbar-sep {
+            border-inline-start-color: ButtonText;
+          }
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a href="#page-title" class="skip-link visually-hidden">Skip to main content</a>
+
+    <div class="page-shell">
+      <header class="site-header">
+        <div class="wordmark-group">
+          <a href="./" class="wordmark">OpenBikeSpec</a>
+          <span class="version-text">v0.1</span>
+        </div>
+        <nav class="primary-nav" aria-label="Primary">
+          <ul>
+            <li><a href="./" class="nav-link">Home</a></li>
+            <li><a href="./swapper.html" class="nav-link" aria-current="page">Part Swapper</a></li>
+            <li><a href="./catalog-v0.1.json" class="nav-link">Catalog JSON</a></li>
+            <li><a href="https://www.npmjs.com/package/openbikespec" class="nav-link">npm</a></li>
+            <li><a href="https://github.com/openbikespec/openbikespec" class="nav-link">GitHub</a></li>
+          </ul>
+        </nav>
+      </header>
+
+      <main id="main-content" class="main-stack">
+        <div class="intro-row">
+          <div>
+            <h1 id="page-title" class="page-title" tabindex="-1">Part Swapper</h1>
+            <p class="page-lead">
+              Check mechanical compatibility across catalog frames and components.
+            </p>
+          </div>
+          <div class="segmented-group" role="group" aria-label="Quick scenarios">
+            <button type="button" class="btn" data-scenario="clean" disabled>Clean build</button>
+            <button type="button" class="btn" data-scenario="warning" disabled>Spacer warning</button>
+            <button type="button" class="btn" data-scenario="conflict" disabled>Conflicts</button>
+          </div>
+        </div>
+
+        <div id="load-status" class="status-banner" role="status">
+          Loading catalog...
+        </div>
+
+        <div class="sheet">
+          <div id="viewport-toolbar" class="viewport-toolbar" role="toolbar" aria-label="Viewport controls" aria-controls="cad-canvas" focusgroup="toolbar wrap">
+            <div class="segmented-group" role="group" aria-label="Camera views">
+              <button type="button" class="btn btn-sm" data-view="iso" aria-pressed="true">3/4 Iso</button>
+              <button type="button" class="btn btn-sm" data-view="side" aria-pressed="false">Side</button>
+              <button type="button" class="btn btn-sm" data-view="rear" aria-pressed="false">Rear stays</button>
+              <button type="button" class="btn btn-sm" data-view="cockpit" aria-pressed="false">Cockpit</button>
+              <button type="button" class="btn btn-sm" data-view="brake" aria-pressed="false">Brake side</button>
+            </div>
+
+            <span class="toolbar-sep" role="separator" aria-orientation="vertical"></span>
+
+            <div class="toolbar-group" role="group" aria-label="Exploded view">
+              <label class="toolbar-control" for="explode-range">
+                <span>Explode</span>
+                <input id="explode-range" class="toolbar-range" type="range" min="0" max="100" value="0" />
+                <output id="explode-out" for="explode-range">0%</output>
+              </label>
+            </div>
+
+            <span class="toolbar-sep" role="separator" aria-orientation="vertical"></span>
+
+            <div class="toolbar-group" role="group" aria-label="Zoom and reset">
+              <button type="button" class="btn btn-sm btn-icon" id="zoom-out" aria-label="Zoom out" title="Zoom out">&minus;</button>
+              <button type="button" class="btn btn-sm btn-icon" id="zoom-in" aria-label="Zoom in" title="Zoom in">+</button>
+              <button type="button" class="btn btn-sm" id="view-reset">Reset</button>
+            </div>
+          </div>
+
+          <div class="canvas-stage" id="canvas-stage">
+            <canvas
+              id="cad-canvas"
+              class="cad-canvas"
+              tabindex="0"
+              role="img"
+              aria-label="3D bicycle frame and component blueprint"
+              aria-describedby="viewport-instructions"
+            ></canvas>
+          </div>
+
+          <div class="title-strip">
+            <div class="strip-cell" id="strip-frame-id">Waiting for catalog</div>
+            <div class="strip-cell" id="strip-camera">Yaw 29° · Pitch 13° · 1.0×</div>
+            <div class="strip-cell strip-verdict" id="strip-verdict" data-status="neutral">Verdict: Loading</div>
+          </div>
+        </div>
+
+        <div class="workbench">
+          <section class="sheet" aria-labelledby="swap-heading">
+            <div class="panel-section">
+              <h2 id="swap-heading" class="section-heading">Components</h2>
+
+              <div class="field">
+                <label for="frame-select" class="field-label">Frame</label>
+                <select id="frame-select" class="control" disabled></select>
+              </div>
+
+              <div class="field">
+                <label for="fork-select" class="field-label">Fork</label>
+                <select id="fork-select" class="control" disabled></select>
+              </div>
+
+              <div class="field">
+                <label for="bundle-select" class="field-label">Groupset</label>
+                <select id="bundle-select" class="control" disabled></select>
+              </div>
+
+              <div class="field">
+                <label for="wheelset-select" class="field-label">Wheelset</label>
+                <select id="wheelset-select" class="control" disabled></select>
+              </div>
+
+              <div class="field">
+                <label for="tire-select" class="field-label">Tire</label>
+                <select id="tire-select" class="control" disabled></select>
+              </div>
+
+              <div class="field">
+                <label for="brake-select" class="field-label">Rear brake caliper</label>
+                <select id="brake-select" class="control" disabled></select>
+              </div>
+
+              <p class="spec-note" id="frame-dims">Loading frame dimensions.</p>
+              <p class="visually-hidden" id="viewport-instructions">Drag to orbit, Shift-drag to pan, scroll to zoom. Arrow keys rotate, plus and minus zoom, R resets.</p>
+            </div>
+          </section>
+
+          <section class="sheet" aria-labelledby="inspector-heading">
+            <div id="verdict-bar" class="verdict-bar" data-status="unknown">
+              <h2 id="inspector-heading" class="verdict-label" role="status">Loading</h2>
+              <div id="verdict-summary" class="verdict-summary">Waiting for catalog data</div>
+            </div>
+
+            <div id="joint-focus" class="joint-focus">
+              <div class="joint-focus-head">
+                <h3 id="jf-title" class="section-heading">Head tube / fork</h3>
+                <span id="jf-status" class="joint-focus-status" data-status="ok">Fits</span>
+              </div>
+              <ul id="jf-list" class="joint-focus-list" role="list"></ul>
+            </div>
+
+            <div class="panel-section">
+              <h3 class="section-heading">Joint status</h3>
+              <ul id="findings-list" class="findings-list" role="list"></ul>
+              <div id="other-findings-wrap" class="other-findings" hidden>
+                <h3 class="section-heading">Other</h3>
+                <ul id="other-findings-list" class="findings-list" role="list"></ul>
+              </div>
+            </div>
+
+            <details class="disclosure">
+              <summary>Parts and JSON output</summary>
+              <div class="disclosure-body">
+                <div class="parts-id-list" id="active-parts-list"></div>
+                <div class="code-toolbar">
+                  <span id="json-label" class="parts-id-key">evaluateBuildCompatibility()</span>
+                  <span class="copy-wrap">
+                    <button type="button" class="btn btn-sm" command="--copy" commandfor="raw-json">Copy JSON</button>
+                    <span class="copy-tip" role="status"></span>
+                  </span>
+                </div>
+                <pre role="region" aria-labelledby="json-label" tabindex="0" class="code-block"><code id="raw-json"></code></pre>
+              </div>
+            </details>
+          </section>
+        </div>
+      </main>
+
+      <footer class="site-footer">
+        <span>Catalog: CC0-1.0 · Code: MIT</span>
+        <span>Checked with ./v0.1/compatibility.js</span>
+      </footer>
+    </div>
+
+    <script type="module">
+      import { evaluateBuildCompatibility } from './v0.1/compatibility.js';
+
+      const STATUS_COLOR = { ok: '#1e5c4a', warn: '#8f5a12', err: '#b83e26' };
+      const STATUS_TEXT = { ok: 'Fits', warn: 'Warn', err: 'Mismatch' };
+
+      const JOINT_META = {
+        headtube: { name: 'Head tube / fork', clean: 'No conflicts.' },
+        bb: { name: 'Bottom bracket / crank', clean: 'No conflicts.' },
+        clearance: { name: 'Rear tire clearance', clean: 'No conflicts.' },
+        hub: { name: 'Rear hub / drivetrain', clean: 'No conflicts.' },
+        brake: { name: 'Rear brake mount', clean: 'No conflicts.' },
+      };
+
+      const JOINT_ORDER = ['headtube', 'bb', 'clearance', 'hub', 'brake'];
+
+      const CAMERA_PRESETS = {
+        iso: { yaw: 0.50, pitch: 0.23, zoom: 1.0, tx: 110, ty: 245, tz: 0 },
+        side: { yaw: 0.0, pitch: 0.0, zoom: 1.02, tx: 110, ty: 245, tz: 0 },
+        rear: { yaw: -1.34, pitch: 0.24, zoom: 1.85, tx: -360, ty: 155, tz: 0 },
+        cockpit: { yaw: 0.72, pitch: 0.62, zoom: 1.48, tx: 420, ty: 540, tz: 0 },
+        brake: { yaw: 2.72, pitch: 0.18, zoom: 1.38, tx: -250, ty: 145, tz: -45 },
+      };
+
+      const SCENARIOS = {
+        clean: {
+          frame: 'openbikespec.org/frame/surly/karate-monkey/gen3/m',
+          fork: '',
+          bundle: 'openbikespec.org/bundle/shimano/deore-xt-m8100-1x12-10-51t',
+          wheelset: 'openbikespec.org/part/dt-swiss/ex-1700-classic-30-29-boost-centerlock-micro-spline',
+          tire: 'openbikespec.org/part/maxxis/aspen-29x2-40-maxxspeed-120tpi-exo-tr',
+          brake: '',
+          focus: 'headtube',
+          view: 'iso',
+        },
+        warning: {
+          frame: 'openbikespec.org/frame/santa-cruz/stigmata-cc/v4/m',
+          fork: 'openbikespec.org/part/fox/32-tc-factory-700c-40mm-45mm',
+          bundle: 'openbikespec.org/bundle/sram/gx-eagle-axs-1x12-10-52t',
+          wheelset: 'openbikespec.org/part/dt-swiss/gr-1600-spline-25-700c-centerlock-xdr',
+          tire: 'openbikespec.org/part/continental/terra-speed-protection-700x40c',
+          brake: '',
+          focus: 'hub',
+          fly: 'hub',
+        },
+        conflict: {
+          frame: 'openbikespec.org/frame/ibis/ripley/v5/lg',
+          fork: 'openbikespec.org/part/rockshox/fs-lyrk-ult-d2-29-160mm-44mm',
+          bundle: 'openbikespec.org/bundle/shimano/grx-rx820-2x12-11-36t',
+          wheelset: 'openbikespec.org/part/dt-swiss/gr-1600-spline-25-700c-centerlock-xdr',
+          tire: 'openbikespec.org/part/maxxis/rekon-29x2-60-dual-exo-tr',
+          brake: '',
+          focus: 'clearance',
+          fly: 'clearance',
+        },
+      };
+
+      const state = {
+        loaded: false,
+        frames: [],
+        parts: [],
+        bundles: [],
+        frameMap: new Map(),
+        partMap: new Map(),
+        bundleMap: new Map(),
+        frame: '',
+        fork: '',
+        bundle: '',
+        wheelset: '',
+        tire: '',
+        brake: '',
+        focusedJoint: 'headtube',
+        activePreset: 'iso',
+        explodeTarget: 0,
+        explode: 0,
+        lastEval: null,
+      };
+
+      const cam = { ...CAMERA_PRESETS.iso };
+      const camTarget = { ...cam };
+      const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      const canvas = document.getElementById('cad-canvas');
+      const ctx = canvas.getContext('2d');
+      const stage = document.getElementById('canvas-stage');
+
+      let viewportW = 900;
+      let viewportH = 480;
+      let dpr = 1;
+      let rafId = 0;
+      let hitMarkers = [];
+      let hoveredJointId = null;
+
+      function clamp(val, min, max) {
+        return Math.max(min, Math.min(max, val));
+      }
+
+      function parseWidthMm(spec, fallback) {
+        if (typeof spec !== 'string') return fallback;
+        const m = spec.match(/(\d+(?:\.\d+)?)\s*$/);
+        if (m) {
+          const n = Number(m[1]);
+          if (Number.isFinite(n) && n > 0) return n;
+        }
+        const mx = spec.match(/x(\d+(?:\.\d+)?)/i);
+        if (mx) {
+          const n = Number(mx[1]);
+          if (Number.isFinite(n) && n > 0) return n;
+        }
+        return fallback;
+      }
+
+      function getInterface(record, role, position) {
+        if (!record?.interfaces) return null;
+        if (position) {
+          const exact = record.interfaces.find((i) => i.role === role && i.position === position);
+          if (exact) return exact;
+        }
+        return record.interfaces.find((i) => i.role === role) ?? null;
+      }
+
+      function getFrameBbSpec(frame) {
+        return getInterface(frame, 'bottom_bracket')?.spec ?? 'BSA-68';
+      }
+
+      function getFrameBbWidthMm(frame) {
+        const spec = getFrameBbSpec(frame);
+        const fallback = frame.discipline === 'mtb' ? 73 : 68;
+        return clamp(parseWidthMm(spec, fallback), 60, 120);
+      }
+
+      function getFrameRearAxleSpec(frame) {
+        return getInterface(frame, 'axle', 'rear')?.spec ?? '12x142';
+      }
+
+      function getFrameRearAxleMm(frame) {
+        return clamp(parseWidthMm(getFrameRearAxleSpec(frame), 142), 120, 170);
+      }
+
+      function getFrontAxleMm(activeFork, stockFork, frame) {
+        const spec =
+          getInterface(activeFork, 'axle', 'front')?.spec ??
+          getInterface(activeFork, 'axle')?.spec ??
+          getInterface(stockFork, 'axle', 'front')?.spec ??
+          getInterface(stockFork, 'axle')?.spec ??
+          null;
+        if (spec) return clamp(parseWidthMm(spec, 100), 90, 150);
+        return getFrameRearAxleMm(frame) >= 148 ? 110 : 100;
+      }
+
+      function getMaxRearClearance(frame, bsdMm) {
+        const rear = (frame.clearances ?? []).filter((c) => !c.position || c.position === 'rear');
+        const exact = rear.find((c) => c.bsdMm === bsdMm);
+        if (exact?.maxTireWidthMm) return exact.maxTireWidthMm;
+        const largest = rear.reduce((best, c) => (c.maxTireWidthMm && c.maxTireWidthMm > best ? c.maxTireWidthMm : best), 0);
+        return largest > 0 ? largest : 50;
+      }
+
+      function getWheelsetSpecs(wheelset, tire, frame) {
+        const rearBsdSpec = getInterface(wheelset, 'wheel_bsd', 'rear')?.spec ?? getInterface(wheelset, 'wheel_bsd')?.spec;
+        const frontBsdSpec = getInterface(wheelset, 'wheel_bsd', 'front')?.spec ?? rearBsdSpec;
+        const rearBsdParsed = Number(rearBsdSpec);
+        const frontBsdParsed = Number(frontBsdSpec);
+        const frameFallbackBsd = frame.clearances?.[0]?.bsdMm ?? 622;
+        const bsdMm = Number.isFinite(rearBsdParsed) && rearBsdParsed > 300
+          ? rearBsdParsed
+          : (tire?.tire?.bsdMm ?? frameFallbackBsd);
+        const frontBsdMm = Number.isFinite(frontBsdParsed) && frontBsdParsed > 300 ? frontBsdParsed : bsdMm;
+
+        const rearAxleSpec = getInterface(wheelset, 'axle', 'rear')?.spec;
+        const frontAxleSpec = getInterface(wheelset, 'axle', 'front')?.spec;
+        const rearHubWidthMm = clamp(parseWidthMm(rearAxleSpec, getFrameRearAxleMm(frame)), 120, 170);
+        const frontHubWidthMm = clamp(parseWidthMm(frontAxleSpec, getFrontAxleMm(null, null, frame)), 90, 150);
+
+        const maxRearCl = getMaxRearClearance(frame, bsdMm);
+        const tireMm = clamp(tire?.tire?.widthMm ?? Math.min(48, Math.max(28, maxRearCl - 8)), 20, 120);
+        return { bsdMm, frontBsdMm, rearHubWidthMm, frontHubWidthMm, tireMm, maxRearCl };
+      }
+
+      function getDrivetrainSpecs(bundleParts, frame) {
+        const crank = bundleParts.find((p) => p.type === 'crankset');
+        const cassette = bundleParts.find((p) => p.type === 'cassette');
+        const hasDropLever = bundleParts.some((p) => p.type === 'shift_brake_lever');
+        const isDrop = frame.barStyle === 'drop-bar' || hasDropLever;
+        const rings = crank?.crankset?.chainrings ?? [];
+        const is2x = rings.length > 1;
+        const maxRing = rings.length ? Math.max(...rings) : (isDrop ? 42 : 32);
+        const chainlineMm = clamp(crank?.crankset?.chainlineMm ?? (isDrop ? 45 : 52), 40, 62);
+        const ringRadiusMm = clamp(maxRing * 2.05, 56, 106);
+        const maxCog = cassette?.cassette?.maxTeeth ?? (isDrop ? 36 : 51);
+        const cogMaxMm = clamp(maxCog * 2.05, 62, 112);
+        return { isDrop, is2x, chainlineMm, ringRadiusMm, cogMaxMm };
+      }
+
+      function getActiveBuild() {
+        const frame = state.frameMap.get(state.frame) ?? state.frames[0];
+        if (!frame) return null;
+        const stockFork = frame.stockForkId ? (state.partMap.get(frame.stockForkId) ?? null) : null;
+        const activeFork = state.fork ? (state.partMap.get(state.fork) ?? null) : null;
+        const bundle = state.bundle ? (state.bundleMap.get(state.bundle) ?? null) : null;
+        const wheelset = state.wheelset ? (state.partMap.get(state.wheelset) ?? null) : null;
+        const tire = state.tire ? (state.partMap.get(state.tire) ?? null) : null;
+        const brakeOverride = state.brake ? (state.partMap.get(state.brake) ?? null) : null;
+
+        const bundleParts = bundle
+          ? bundle.items.map((item) => state.partMap.get(item.partId)).filter(Boolean)
+          : [];
+
+        const filteredBundleParts = brakeOverride
+          ? bundleParts.filter((p) => !(p.type === 'brake_caliper' || p.type === 'brake') || /front/i.test(p.name))
+          : bundleParts;
+
+        const selectedParts = [];
+        if (activeFork) selectedParts.push(activeFork);
+        selectedParts.push(...filteredBundleParts);
+        if (wheelset) selectedParts.push(wheelset);
+        if (tire) selectedParts.push(tire);
+        if (brakeOverride) selectedParts.push(brakeOverride);
+
+        const activePartsList = [];
+        if (activeFork) activePartsList.push({ role: 'Fork', part: activeFork });
+        else if (stockFork) activePartsList.push({ role: 'Stock fork', part: stockFork });
+        if (bundle) {
+          for (const p of filteredBundleParts) activePartsList.push({ role: `Bundle · ${p.type}`, part: p });
+        }
+        if (wheelset) activePartsList.push({ role: 'Wheelset', part: wheelset });
+        if (tire) activePartsList.push({ role: 'Tire', part: tire });
+        if (brakeOverride) activePartsList.push({ role: 'Rear caliper', part: brakeOverride });
+
+        return {
+          frame,
+          stockFork,
+          activeFork,
+          bundle,
+          bundleParts: filteredBundleParts,
+          wheelset,
+          tire,
+          brakeOverride,
+          selectedParts,
+          activePartsList,
+        };
+      }
+
+      function computeFrame3D(frame, activeFork, stockFork, bsdMm = 622) {
+        const geo = frame.geometry ?? {};
+        const htaDeg = Number.isFinite(geo.headTubeAngleDeg) ? geo.headTubeAngleDeg : 70;
+        const staDeg = Number.isFinite(geo.seatTubeAngleDeg) ? geo.seatTubeAngleDeg : 74;
+        const bbDropMm = Number.isFinite(geo.bbDropMm)
+          ? geo.bbDropMm
+          : (Number.isFinite(geo.bbHeightMm) ? clamp(355 - geo.bbHeightMm, 15, 90) : 65);
+        const csMm = Number.isFinite(geo.chainstayLengthMm) ? geo.chainstayLengthMm : 430;
+        const htLenMm = Number.isFinite(geo.headTubeLengthMm) ? geo.headTubeLengthMm : 115;
+        const stLenMm = Number.isFinite(geo.seatTubeLengthCtMm) ? geo.seatTubeLengthCtMm : 460;
+        const reachMm = Number.isFinite(geo.reachMm) ? geo.reachMm : 420;
+        const stackMm = Number.isFinite(geo.stackMm) ? geo.stackMm : 580;
+
+        const htaRad = (htaDeg * Math.PI) / 180;
+        const staRad = (staDeg * Math.PI) / 180;
+        const steerDir = { x: Math.cos(htaRad), y: -Math.sin(htaRad), z: 0 };
+        const seatDir = { x: -Math.cos(staRad), y: Math.sin(staRad), z: 0 };
+
+        const rearDx = -Math.sqrt(Math.max(1, csMm * csMm - bbDropMm * bbDropMm));
+        const rearAxle = { x: rearDx, y: bbDropMm, z: 0 };
+        const bb = { x: 0, y: 0, z: 0 };
+
+        const stTop = { x: seatDir.x * stLenMm, y: seatDir.y * stLenMm, z: 0 };
+        const stTt = { x: seatDir.x * Math.max(80, stLenMm - 34), y: seatDir.y * Math.max(80, stLenMm - 34), z: 0 };
+        const htTop = { x: reachMm, y: stackMm, z: 0 };
+        const htBot = { x: htTop.x + steerDir.x * htLenMm, y: htTop.y + steerDir.y * htLenMm, z: 0 };
+
+        const wbMm = Number.isFinite(geo.wheelbaseMm)
+          ? geo.wheelbaseMm
+          : (Number.isFinite(geo.frontCenterMm)
+            ? Math.sqrt(Math.max(1, geo.frontCenterMm * geo.frontCenterMm - bbDropMm * bbDropMm)) - rearDx
+            : reachMm + 320 - rearDx);
+        const stockFrontAxle = { x: wbMm + rearDx, y: bbDropMm, z: 0 };
+
+        const geomStockA2c = Math.hypot(stockFrontAxle.x - htBot.x, stockFrontAxle.y - htBot.y);
+        const stockA2c = geo.fork?.axleToCrownMm ?? stockFork?.fork?.axleToCrownMm ?? geomStockA2c;
+        const effA2c = activeFork?.fork?.axleToCrownMm ?? stockA2c;
+        const a2cRatio = stockA2c > 1 ? clamp(effA2c / stockA2c, 0.65, 1.55) : 1;
+
+        const crown = { x: htBot.x + steerDir.x * 18, y: htBot.y + steerDir.y * 18, z: 0 };
+        const activeFrontAxle = {
+          x: htBot.x + (stockFrontAxle.x - htBot.x) * a2cRatio,
+          y: htBot.y + (stockFrontAxle.y - htBot.y) * a2cRatio,
+          z: 0,
+        };
+
+        const rearAxleMm = getFrameRearAxleMm(frame);
+        const bbWidthMm = getFrameBbWidthMm(frame);
+        const frontAxleMm = getFrontAxleMm(activeFork, stockFork, frame);
+        const rearTravelMm = Number.isFinite(geo.rearTravelMm) ? geo.rearTravelMm : 0;
+        const forkTravelMm = activeFork?.fork?.travelMm ?? geo.fork?.travelMm ?? stockFork?.fork?.travelMm ?? 0;
+
+        const brakePt = {
+          x: rearAxle.x + (stTt.x - rearAxle.x) * 0.24,
+          y: rearAxle.y + (stTt.y - rearAxle.y) * 0.24,
+          z: -rearAxleMm * 0.5 + 12,
+        };
+
+        return {
+          bb,
+          rearAxle,
+          stTop,
+          stTt,
+          htTop,
+          htBot,
+          crown,
+          stockFrontAxle,
+          activeFrontAxle,
+          brakePt,
+          steerDir,
+          seatDir,
+          stockA2c,
+          effA2c,
+          rearAxleMm,
+          bbWidthMm,
+          frontAxleMm,
+          rearTravelMm,
+          forkTravelMm,
+          maxRearCl: getMaxRearClearance(frame, bsdMm),
+        };
+      }
+
+      function classifyFinding(item) {
+        const cmp = item.comparison ?? {};
+        const role = cmp.role ?? '';
+        const pos = cmp.position ?? '';
+        const code = String(item.code ?? cmp.key ?? '').toUpperCase();
+        const text = String(item.message ?? cmp.reason ?? item.partName ?? '').toUpperCase();
+
+        if (role === 'tire_clearance' || code.includes('CLEARANCE') || code.includes('TIRE_') || code.includes('HOOKLESS') || code.includes('RIM_WIDTH')) {
+          return 'clearance';
+        }
+        if (pos === 'front' && (role === 'axle' || role === 'wheel_bsd' || role === 'brake_mount')) {
+          return 'headtube';
+        }
+        if (role === 'headset' || role === 'steerer' || role === 'fork' || role === 'handlebar_clamp' || role === 'stem' || code.startsWith('FORK_') || code.startsWith('HEADSET_') || code.startsWith('UNCHECKED_FRONT')) {
+          return 'headtube';
+        }
+        if (role === 'bottom_bracket' || role === 'crank_spindle' || role === 'drivetrain' || role === 'front_derailleur_mount' || role === 'chain_profile' || code.includes('BB_') || code.includes('CRANK') || code.includes('CHAINRING') || code.includes('CHAINLINE')) {
+          return 'bb';
+        }
+        if ((role === 'axle' || role === 'wheel_bsd') && (pos === 'rear' || !pos)) {
+          return 'hub';
+        }
+        if (role === 'freehub' || role === 'derailleur_hanger' || role === 'cassette' || role === 'shifter_pull' || code.includes('FREEHUB') || code.includes('HUB') || code.includes('AXLE')) {
+          return 'hub';
+        }
+        if (role === 'brake_mount' || role === 'rotor_mount' || role === 'brake_actuation' || role === 'rotor_diameter' || code.includes('BRAKE') || code.includes('ROTOR')) {
+          return 'brake';
+        }
+        if (text.includes('TIRE')) return 'clearance';
+        return null;
+      }
+
+      function evaluateAndMap(build) {
+        const result = evaluateBuildCompatibility(build.selectedParts, {
+          frame: build.frame,
+          ...(build.stockFork ? { stockFork: build.stockFork } : {}),
+        });
+        state.lastEval = result;
+
+        const buckets = Object.fromEntries(JOINT_ORDER.map((id) => [id, { id, name: JOINT_META[id].name, mismatches: [], warnings: [] }]));
+        const other = [];
+
+        for (const m of result.mismatches) {
+          const cmp = m.comparison ?? {};
+          const detail = cmp.reason ?? `${(cmp.specsA ?? []).join(', ')} vs ${(cmp.specsB ?? []).join(', ')}`;
+          const entry = {
+            severity: 'err',
+            code: cmp.key ?? cmp.role ?? 'MISMATCH',
+            partName: m.partName ?? 'Part',
+            detail,
+          };
+          const target = classifyFinding(m);
+          if (target) buckets[target].mismatches.push(entry);
+          else other.push(entry);
+        }
+
+        for (const w of result.warnings) {
+          const entry = {
+            severity: 'warn',
+            code: w.code ?? 'WARNING',
+            partName: w.partName ?? 'Part',
+            detail: w.message ?? 'Check compatibility note.',
+          };
+          const target = classifyFinding(w);
+          if (target) buckets[target].warnings.push(entry);
+          else other.push(entry);
+        }
+
+        const joints = JOINT_ORDER.map((id) => {
+          const b = buckets[id];
+          const status = b.mismatches.length > 0 ? 'err' : b.warnings.length > 0 ? 'warn' : 'ok';
+          const items = [...b.mismatches, ...b.warnings];
+          const primaryCode = items[0]?.code ?? '';
+          const primaryText = items[0] ? `${items[0].partName}: ${items[0].detail}` : JOINT_META[id].clean;
+          return { id, name: b.name, status, mismatches: b.mismatches, warnings: b.warnings, items, primaryCode, primaryText };
+        });
+
+        const tireVisualErr = buckets.clearance.mismatches.length > 0
+          || buckets.clearance.warnings.some((w) => String(w.code).toUpperCase().includes('TIRE_POSITION_CLEARANCE'));
+
+        return { result, joints, other, tireVisualErr };
+      }
+
+      function add3(a, b) {
+        return { x: a.x + b.x, y: a.y + b.y, z: a.z + b.z };
+      }
+
+      function scale3(v, s) {
+        return { x: v.x * s, y: v.y * s, z: v.z * s };
+      }
+
+      function lerp3(a, b, t) {
+        return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, z: a.z + (b.z - a.z) * t };
+      }
+
+      function makeProjector() {
+        const cy = Math.cos(cam.yaw);
+        const sy = Math.sin(cam.yaw);
+        const cp = Math.cos(cam.pitch);
+        const sp = Math.sin(cam.pitch);
+        const focal = 4000;
+        const camDist = 3600 / clamp(cam.zoom, 0.45, 3.5);
+        const fitPx = Math.min(viewportW * 0.44, viewportH * 0.72);
+        const baseScale = fitPx / 1280;
+        const ox = viewportW * 0.5;
+        const oy = viewportH * 0.52;
+
+        function rotateVec(dx, dy, dz) {
+          const rx = dx * cy - dz * sy;
+          const rz1 = dx * sy + dz * cy;
+          const ry = dy * cp - rz1 * sp;
+          const rz = dy * sp + rz1 * cp;
+          return { rx, ry, rz };
+        }
+
+        function project(pt) {
+          const r = rotateVec(pt.x - cam.tx, pt.y - cam.ty, pt.z - cam.tz);
+          const denom = Math.max(180, camDist - r.rz);
+          const scale = (focal / denom) * baseScale;
+          return { x: ox + r.rx * scale, y: oy - r.ry * scale, depth: r.rz, scale };
+        }
+
+        function dirToScreen(dx, dy, dz) {
+          const r = rotateVec(dx, dy, dz);
+          return { x: r.rx, y: -r.ry, z: r.rz };
+        }
+
+        return { project, dirToScreen };
+      }
+
+      function shadePaper(normalBias) {
+        if (normalBias > 0.35) return '#faf7f0';
+        if (normalBias > -0.1) return '#f1eadb';
+        return '#e3dac5';
+      }
+
+      function buildScenePrimitives(proj, build, evalData) {
+        const { frame, activeFork, stockFork, wheelset, tire, bundleParts, brakeOverride } = build;
+        const jMap = Object.fromEntries(evalData.joints.map((j) => [j.id, j]));
+        const ws = getWheelsetSpecs(wheelset, tire, frame);
+        const dt = getDrivetrainSpecs(bundleParts, frame);
+        const g = computeFrame3D(frame, activeFork, stockFork, ws.bsdMm);
+        const e = state.explode;
+        const prims = [];
+
+        function pushLine(a, b, opts = {}) {
+          const sa = proj.project(a);
+          const sb = proj.project(b);
+          const depth = (sa.depth + sb.depth) * 0.5 + (opts.bias ?? 0);
+          prims.push({ kind: 'line', depth, sa, sb, stroke: opts.stroke ?? '#181a1d', width: opts.width ?? 1, dash: opts.dash ?? null, alpha: opts.alpha ?? 1 });
+        }
+
+        function pushPoly(pts, opts = {}) {
+          const sp = pts.map((p) => proj.project(p));
+          let depth = 0;
+          for (const p of sp) depth += p.depth;
+          depth = depth / sp.length + (opts.bias ?? 0);
+          prims.push({ kind: 'poly', depth, pts: sp, fill: opts.fill ?? null, stroke: opts.stroke ?? null, width: opts.width ?? 1, dash: opts.dash ?? null, alpha: opts.alpha ?? 1, close: opts.close !== false });
+        }
+
+        function pushTubeSeg(a, b, rA, rB, opts = {}) {
+          const sa = proj.project(a);
+          const sb = proj.project(b);
+          const dx = sb.x - sa.x;
+          const dy = sb.y - sa.y;
+          const len = Math.hypot(dx, dy);
+          const srA = Math.max(1.1, rA * sa.scale);
+          const srB = Math.max(1.1, rB * sb.scale);
+          const depth = (sa.depth + sb.depth) * 0.5 + (opts.bias ?? 0);
+          const light = opts.fill ? opts.fill : shadePaper(len > 0.01 ? (-dy * 0.7 - dx * 0.35) / len : 0.2);
+          prims.push({ kind: 'tube', depth, sa, sb, srA, srB, fill: light, stroke: opts.stroke ?? '#181a1d', strokeWidth: opts.strokeWidth ?? 1.25, alpha: opts.alpha ?? 1, dashed: opts.dashed ?? false });
+        }
+
+        function pushTube(a, b, rA, rB, segs = 4, opts = {}) {
+          for (let i = 0; i < segs; i++) {
+            const t0 = i / segs;
+            const t1 = (i + 1) / segs;
+            pushTubeSeg(lerp3(a, b, t0), lerp3(a, b, t1), rA + (rB - rA) * t0, rA + (rB - rA) * t1, opts);
+          }
+        }
+
+        function pushCircleZ(center, zOff, radius, segs, opts = {}) {
+          const pts = [];
+          for (let i = 0; i < segs; i++) {
+            const th = (i / segs) * Math.PI * 2;
+            pts.push({ x: center.x + Math.cos(th) * radius, y: center.y + Math.sin(th) * radius, z: center.z + zOff });
+          }
+          for (let i = 0; i < segs; i++) pushLine(pts[i], pts[(i + 1) % segs], opts);
+        }
+
+        function pushDiscZ(center, zOff, radius, segs, opts = {}) {
+          const pts = [];
+          for (let i = 0; i < segs; i++) {
+            const th = (i / segs) * Math.PI * 2;
+            pts.push({ x: center.x + Math.cos(th) * radius, y: center.y + Math.sin(th) * radius, z: center.z + zOff });
+          }
+          pushPoly(pts, opts);
+        }
+
+        function pushTireBand(center, rimR, tireW, segs, opts = {}) {
+          const halfW = tireW * 0.5;
+          const outerR = rimR + tireW;
+          const ringL = [];
+          const ringR = [];
+          const rimL = [];
+          const rimRpts = [];
+          for (let i = 0; i < segs; i++) {
+            const th = (i / segs) * Math.PI * 2;
+            const c = Math.cos(th);
+            const s = Math.sin(th);
+            ringL.push({ x: center.x + c * outerR, y: center.y + s * outerR, z: center.z - halfW });
+            ringR.push({ x: center.x + c * outerR, y: center.y + s * outerR, z: center.z + halfW });
+            rimL.push({ x: center.x + c * rimR, y: center.y + s * rimR, z: center.z - halfW * 0.72 });
+            rimRpts.push({ x: center.x + c * rimR, y: center.y + s * rimR, z: center.z + halfW * 0.72 });
+          }
+          for (let i = 0; i < segs; i++) {
+            const j = (i + 1) % segs;
+            pushPoly([ringL[i], ringL[j], ringR[j], ringR[i]], {
+              fill: opts.fill ?? '#e8e0cf', stroke: opts.stroke ?? '#181a1d', width: opts.width ?? 1.0, alpha: opts.alpha ?? 0.92,
+            });
+            pushPoly([rimL[i], rimL[j], ringL[j], ringL[i]], {
+              fill: opts.sideFill ?? '#efe9da', stroke: opts.stroke ?? '#181a1d', width: i % 4 === 0 ? (opts.ribWidth ?? 0.85) : 0.45, alpha: opts.alpha ?? 0.72,
+            });
+            pushPoly([rimRpts[i], rimRpts[j], ringR[j], ringR[i]], {
+              fill: opts.sideFill ?? '#efe9da', stroke: opts.stroke ?? '#181a1d', width: i % 4 === 0 ? (opts.ribWidth ?? 0.85) : 0.45, alpha: opts.alpha ?? 0.72,
+            });
+          }
+        }
+
+        function pushWheelAssembly(center, bsdMm, tireMm, hubWidthMm, isRear) {
+          const rimR = bsdMm / 2;
+          const rimInnerR = rimR - 18;
+          const clearanceErr = isRear && evalData.tireVisualErr;
+          const hubErr = isRear && jMap.hub.status === 'err';
+
+          pushCircleZ(center, -14, rimInnerR, 32, { stroke: '#4f565e', width: 0.9 });
+          pushCircleZ(center, 14, rimInnerR, 32, { stroke: '#4f565e', width: 0.9 });
+
+          for (let i = 0; i < 16; i++) {
+            const th = (i / 16) * Math.PI * 2;
+            const side = i % 2 === 0 ? -1 : 1;
+            pushLine(
+              { x: center.x + Math.cos(th + side * 0.25) * 24, y: center.y + Math.sin(th + side * 0.25) * 24, z: center.z + side * 28 },
+              { x: center.x + Math.cos(th) * rimInnerR, y: center.y + Math.sin(th) * rimInnerR, z: center.z + side * 4 },
+              { stroke: '#7b7568', width: 0.75 }
+            );
+          }
+
+          const hubCol = hubErr ? '#b83e26' : '#181a1d';
+          const hubFill = hubErr ? '#f7e6e1' : '#e3dac5';
+          pushTube(
+            { x: center.x, y: center.y, z: center.z - hubWidthMm * 0.5 },
+            { x: center.x, y: center.y, z: center.z + hubWidthMm * 0.5 },
+            16, 16, 2,
+            { fill: hubFill, stroke: hubCol, strokeWidth: hubErr ? 1.8 : 1.2 }
+          );
+          pushDiscZ(center, -28, 25, 16, { fill: hubFill, stroke: hubCol, width: 1.1 });
+          pushDiscZ(center, 28, 25, 16, { fill: hubFill, stroke: hubCol, width: 1.1 });
+
+          pushTireBand(center, rimR, tireMm, 32, {
+            fill: clearanceErr ? '#f0c9bf' : '#e8e0cf',
+            sideFill: clearanceErr ? '#f7e6e1' : '#f2ece0',
+            stroke: clearanceErr ? '#b83e26' : '#181a1d',
+            width: clearanceErr ? 1.5 : 1.0,
+            ribWidth: clearanceErr ? 1.15 : 0.7,
+            alpha: clearanceErr ? 0.86 : 0.78,
+          });
+        }
+
+        // Ground drafting grid
+        const groundY = g.rearAxle.y - ws.bsdMm / 2 - ws.tireMm;
+        for (let gx = -900; gx <= 1200; gx += 150) {
+          pushLine({ x: gx, y: groundY, z: -360 }, { x: gx, y: groundY, z: 360 }, { stroke: '#d8cfbc', width: 0.75, bias: -900 });
+        }
+        for (let gz = -360; gz <= 360; gz += 120) {
+          pushLine({ x: -900, y: groundY, z: gz }, { x: 1200, y: groundY, z: gz }, { stroke: '#d8cfbc', width: 0.75, bias: -900 });
+        }
+        pushLine({ x: -900, y: groundY, z: 0 }, { x: 1200, y: groundY, z: 0 }, { stroke: '#b9ae98', width: 1.0, dash: [8, 5, 2, 5], bias: -899 });
+
+        // Exploded offsets
+        const forkShift = scale3(g.steerDir, e * 125);
+        const frontWheelShift = scale3(g.steerDir, e * 225);
+        const cockpitShift = scale3(g.steerDir, -e * 95);
+        const rearWheelShift = { x: -e * 170, y: -e * 48, z: 0 };
+        const cassetteShiftZ = e * 96;
+        const rotorShiftZ = -e * 90;
+        const driveCrankShiftZ = e * 125;
+        const ndsCrankShiftZ = -e * 105;
+        const seatShift = scale3(g.seatDir, e * 115);
+        const brakeShift = { x: -e * 20, y: e * 38, z: -e * 62 };
+
+        if (e > 0.02) {
+          const axisOpts = { stroke: '#b83e26', width: 1.0, dash: [5, 4], alpha: 0.8 };
+          pushLine(g.rearAxle, add3(g.rearAxle, rearWheelShift), axisOpts);
+          pushLine(
+            { x: g.rearAxle.x + rearWheelShift.x, y: g.rearAxle.y + rearWheelShift.y, z: ws.rearHubWidthMm * 0.5 },
+            { x: g.rearAxle.x + rearWheelShift.x, y: g.rearAxle.y + rearWheelShift.y, z: ws.rearHubWidthMm * 0.5 + cassetteShiftZ + 20 },
+            axisOpts
+          );
+          pushLine(
+            { x: g.rearAxle.x + rearWheelShift.x, y: g.rearAxle.y + rearWheelShift.y, z: -ws.rearHubWidthMm * 0.5 },
+            { x: g.rearAxle.x + rearWheelShift.x, y: g.rearAxle.y + rearWheelShift.y, z: -ws.rearHubWidthMm * 0.5 + rotorShiftZ - 14 },
+            axisOpts
+          );
+          pushLine(g.htBot, add3(g.activeFrontAxle, frontWheelShift), axisOpts);
+          pushLine(g.htTop, add3(g.htTop, cockpitShift), axisOpts);
+          pushLine({ x: 0, y: 0, z: -g.bbWidthMm * 0.5 + ndsCrankShiftZ }, { x: 0, y: 0, z: g.bbWidthMm * 0.5 + driveCrankShiftZ }, axisOpts);
+          pushLine(g.stTop, add3(g.stTop, seatShift), axisOpts);
+          pushLine(g.brakePt, add3(g.brakePt, brakeShift), axisOpts);
+        }
+
+        // Rear max-clearance envelope
+        const maxEnvR = ws.bsdMm / 2 + ws.maxRearCl;
+        pushCircleZ(g.rearAxle, -ws.maxRearCl * 0.5, maxEnvR, 36, { stroke: '#8f8674', width: 0.9, dash: [5, 4] });
+        pushCircleZ(g.rearAxle, ws.maxRearCl * 0.5, maxEnvR, 36, { stroke: '#8f8674', width: 0.9, dash: [5, 4] });
+
+        // BB shell & datum crosshair
+        pushTube({ x: 0, y: 0, z: -g.bbWidthMm * 0.5 }, { x: 0, y: 0, z: g.bbWidthMm * 0.5 }, 24, 24, 2, { fill: '#ede6d6' });
+        pushDiscZ(g.bb, -g.bbWidthMm * 0.5, 24, 20, { fill: '#faf7f0', stroke: '#181a1d', width: 1.3 });
+        pushDiscZ(g.bb, g.bbWidthMm * 0.5, 24, 20, { fill: '#faf7f0', stroke: '#181a1d', width: 1.3 });
+        pushLine({ x: -34, y: 0, z: 0 }, { x: 34, y: 0, z: 0 }, { stroke: '#4f565e', width: 0.9 });
+        pushLine({ x: 0, y: -34, z: 0 }, { x: 0, y: 34, z: 0 }, { stroke: '#4f565e', width: 0.9 });
+
+        // Main triangle tubes
+        pushTube(g.bb, g.stTop, 17, 15.5, 4);
+        pushTube(g.bb, g.htBot, 21, 19, 5);
+        pushTube(g.stTt, add3(g.htTop, { x: 2, y: -22, z: 0 }), 15, 14, 4);
+        pushTube(g.htTop, g.htBot, 23, 25, 2, { fill: '#ede6d6' });
+
+        // Rear suspension shock & linkage
+        if (g.rearTravelMm > 0) {
+          const shockStart = { x: Math.min(180, g.htBot.x * 0.42), y: Math.min(190, g.htBot.y * 0.4), z: 0 };
+          const shockEnd = { x: g.stTt.x + 36, y: g.stTt.y - 84, z: 0 };
+          pushTube(shockStart, shockEnd, 14, 14, 2, { fill: '#d6ccb6', stroke: '#181a1d' });
+          for (const side of [-1, 1]) {
+            pushTube({ x: g.stTt.x + 2, y: g.stTt.y - 95, z: side * 22 }, { x: shockEnd.x, y: shockEnd.y, z: side * 20 }, 6, 6, 1, { fill: '#ede6d6' });
+          }
+        }
+
+        // Rear stays flaring around max tire clearance yoke to rearAxleMm dropouts
+        const stayR = 8.5;
+        const yokeZ = g.maxRearCl * 0.5 + stayR + 1.5;
+        const rearDropZ = g.rearAxleMm * 0.5;
+        pushTube({ x: g.rearAxle.x * 0.28, y: g.rearAxle.y * 0.28, z: -yokeZ }, { x: g.rearAxle.x * 0.28, y: g.rearAxle.y * 0.28, z: yokeZ }, 8, 8, 1, { fill: '#ede6d6' });
+        const ssYokePt = lerp3(g.stTt, g.rearAxle, 0.34);
+        pushTube({ x: ssYokePt.x, y: ssYokePt.y, z: -yokeZ }, { x: ssYokePt.x, y: ssYokePt.y, z: yokeZ }, 7, 7, 1, { fill: '#ede6d6' });
+
+        for (const side of [-1, 1]) {
+          const drop = { x: g.rearAxle.x, y: g.rearAxle.y, z: side * rearDropZ };
+          const csYoke = { x: g.rearAxle.x * 0.28, y: g.rearAxle.y * 0.28, z: side * yokeZ };
+          pushTube({ x: 0, y: 0, z: side * (g.bbWidthMm * 0.5 - 8) }, csYoke, 11, 9.5, 2);
+          pushTube(csYoke, drop, 9.5, 8.5, 3);
+          const ssYoke = { x: ssYokePt.x, y: ssYokePt.y, z: side * yokeZ };
+          pushTube({ x: g.stTt.x, y: g.stTt.y - 8, z: side * 14 }, ssYoke, 8, 7.5, 2);
+          pushTube(ssYoke, drop, 7.5, 7, 3);
+          pushDiscZ(g.rearAxle, side * rearDropZ, 13, 14, { fill: '#ede6d6', stroke: '#181a1d', width: 1.25 });
+        }
+
+        // Hub dropout width mismatch bracket
+        if (Math.abs(g.rearAxleMm - ws.rearHubWidthMm) > 0.5 && e < 0.05) {
+          for (const side of [-1, 1]) {
+            pushLine(
+              { x: g.rearAxle.x, y: g.rearAxle.y, z: side * ws.rearHubWidthMm * 0.5 },
+              { x: g.rearAxle.x, y: g.rearAxle.y, z: side * g.rearAxleMm * 0.5 },
+              { stroke: '#b83e26', width: 4.5, bias: 30 }
+            );
+          }
+        }
+
+        // Fork
+        const forkStatus = jMap.headtube.status;
+        const forkStroke = forkStatus === 'ok' ? '#181a1d' : STATUS_COLOR[forkStatus];
+        const forkFill = forkStatus === 'ok' ? '#faf7f0' : (forkStatus === 'err' ? '#f7e6e1' : '#f4ebd8');
+        const fCrown = add3(g.crown, forkShift);
+        const fAxle = add3(g.activeFrontAxle, forkShift);
+        const fHalfW = g.frontAxleMm * 0.5;
+        const forkTopW = 62;
+
+        if (activeFork?.fork?.axleToCrownMm && Math.abs(activeFork.fork.axleToCrownMm - g.stockA2c) > 1) {
+          for (const side of [-1, 1]) {
+            pushLine(
+              { x: g.crown.x, y: g.crown.y, z: side * forkTopW },
+              { x: g.stockFrontAxle.x, y: g.stockFrontAxle.y, z: side * fHalfW },
+              { stroke: '#8f8674', width: 1.5, dash: [5, 4] }
+            );
+          }
+        }
+
+        pushTube(g.htTop, fCrown, 13, 13, 1, { fill: '#ede6d6', stroke: forkStroke, strokeWidth: 1.0 });
+        pushTube({ x: fCrown.x, y: fCrown.y, z: -forkTopW }, { x: fCrown.x, y: fCrown.y, z: forkTopW }, 14, 14, 2, { fill: forkFill, stroke: forkStroke, strokeWidth: 1.4 });
+
+        for (const side of [-1, 1]) {
+          const topLeg = { x: fCrown.x, y: fCrown.y, z: side * forkTopW };
+          const midLeg = lerp3(topLeg, { x: fAxle.x, y: fAxle.y, z: side * fHalfW }, 0.34);
+          const botLeg = { x: fAxle.x, y: fAxle.y, z: side * fHalfW };
+          if (g.forkTravelMm > 0) {
+            pushTube(topLeg, midLeg, 13, 13, 2, { fill: '#e8e0cf', stroke: forkStroke, strokeWidth: 1.25 });
+            pushTube(midLeg, botLeg, 18, 15, 3, { fill: forkFill, stroke: forkStroke, strokeWidth: 1.45 });
+          } else {
+            pushTube(topLeg, botLeg, 13, 10, 4, { fill: forkFill, stroke: forkStroke, strokeWidth: 1.35 });
+          }
+        }
+        if (g.forkTravelMm > 0) {
+          const archL = lerp3({ x: fCrown.x, y: fCrown.y, z: -forkTopW }, { x: fAxle.x, y: fAxle.y, z: -fHalfW }, 0.36);
+          const archR = lerp3({ x: fCrown.x, y: fCrown.y, z: forkTopW }, { x: fAxle.x, y: fAxle.y, z: fHalfW }, 0.36);
+          const archMid = { x: (archL.x + archR.x) * 0.5 + 16, y: (archL.y + archR.y) * 0.5 + 18, z: 0 };
+          pushTube(archL, archMid, 9, 9, 1, { fill: forkFill, stroke: forkStroke });
+          pushTube(archMid, archR, 9, 9, 1, { fill: forkFill, stroke: forkStroke });
+        }
+
+        // Seatpost & saddle
+        const spBase = add3(g.stTop, seatShift);
+        const spTop = add3(spBase, scale3(g.seatDir, 155));
+        pushTube(spBase, spTop, 13, 13, 2, { fill: '#ede6d6' });
+        const saddleNose = add3(spTop, { x: 118, y: 18, z: 0 });
+        const saddleTail = add3(spTop, { x: -125, y: 24, z: 0 });
+        pushPoly([
+          add3(saddleNose, { x: 0, y: 0, z: -18 }),
+          add3(saddleNose, { x: 0, y: 0, z: 18 }),
+          add3(saddleTail, { x: 0, y: 0, z: 66 }),
+          add3(saddleTail, { x: 0, y: 0, z: -66 }),
+        ], { fill: '#e8e0cf', stroke: '#181a1d', width: 1.4 });
+
+        // Cockpit
+        const stemBase = add3(add3(g.htTop, scale3(g.steerDir, -24)), cockpitShift);
+        const stemTip = add3(stemBase, { x: dt.isDrop ? 88 : 48, y: 12, z: 0 });
+        pushTube(add3(g.htTop, cockpitShift), stemBase, 14, 14, 1, { fill: '#ede6d6' });
+        pushTube(stemBase, stemTip, 13, 12, 1, { fill: '#ede6d6' });
+
+        if (dt.isDrop) {
+          for (const side of [-1, 1]) {
+            const topEnd = { x: stemTip.x, y: stemTip.y, z: side * 210 };
+            const hood = { x: stemTip.x + 88, y: stemTip.y - 4, z: side * 210 };
+            const dropBot = { x: stemTip.x + 76, y: stemTip.y - 120, z: side * 240 };
+            const dropEnd = { x: stemTip.x - 18, y: stemTip.y - 124, z: side * 240 };
+            pushTube(stemTip, topEnd, 11, 11, 2, { fill: '#faf7f0' });
+            pushTube(topEnd, hood, 11, 11, 1, { fill: '#faf7f0' });
+            pushTube(hood, dropBot, 10.5, 10.5, 2, { fill: '#e8e0cf' });
+            pushTube(dropBot, dropEnd, 10.5, 10.5, 1, { fill: '#e8e0cf' });
+            pushTube(hood, { x: hood.x + 12, y: hood.y + 42, z: hood.z }, 10, 8, 1, { fill: '#d6ccb6' });
+          }
+        } else {
+          for (const side of [-1, 1]) {
+            const rise = { x: stemTip.x - 12, y: stemTip.y + 24, z: side * 145 };
+            const grip = { x: stemTip.x - 42, y: stemTip.y + 28, z: side * 385 };
+            pushTube(stemTip, rise, 12, 11, 1, { fill: '#faf7f0' });
+            pushTube(rise, grip, 11, 10.5, 3, { fill: '#faf7f0' });
+            pushTube(lerp3(rise, grip, 0.56), grip, 13.5, 13.5, 1, { fill: '#d6ccb6' });
+          }
+        }
+
+        // Wheels
+        const rearAxleActive = add3(g.rearAxle, rearWheelShift);
+        const frontAxleActive = add3(g.activeFrontAxle, frontWheelShift);
+        pushWheelAssembly(rearAxleActive, ws.bsdMm, ws.tireMm, ws.rearHubWidthMm, true);
+        pushWheelAssembly(frontAxleActive, ws.frontBsdMm, Math.min(61, ws.tireMm), ws.frontHubWidthMm, false);
+
+        // Cassette & crankset
+        const cassZ = ws.rearHubWidthMm * 0.5 - 24 + cassetteShiftZ;
+        const hubStatus = jMap.hub.status;
+        const cassStroke = hubStatus === 'err' ? '#b83e26' : hubStatus === 'warn' ? '#8f5a12' : '#181a1d';
+        const cassFill = hubStatus === 'err' ? '#f7e6e1' : hubStatus === 'warn' ? '#f4ebd8' : '#e8e0cf';
+        const cogRadii = [dt.cogMaxMm, dt.cogMaxMm * 0.78, dt.cogMaxMm * 0.58, dt.cogMaxMm * 0.40];
+        cogRadii.forEach((cr, idx) => {
+          pushDiscZ(rearAxleActive, cassZ + idx * 7.5, cr, 20, { fill: cassFill, stroke: cassStroke, width: 1.05 });
+        });
+
+        const bbDriveZ = g.bbWidthMm * 0.5 + 10 + driveCrankShiftZ;
+        const ringZ = dt.chainlineMm + driveCrankShiftZ;
+        const bbStatus = jMap.bb.status;
+        const crankStroke = bbStatus === 'err' ? '#b83e26' : bbStatus === 'warn' ? '#8f5a12' : '#181a1d';
+        const crankFill = bbStatus === 'err' ? '#f7e6e1' : '#faf7f0';
+
+        pushDiscZ(g.bb, ringZ, dt.ringRadiusMm, 24, { fill: crankFill, stroke: crankStroke, width: 1.3 });
+        if (dt.is2x) pushDiscZ(g.bb, ringZ - 7, dt.ringRadiusMm * 0.65, 20, { fill: crankFill, stroke: crankStroke, width: 1.1 });
+        pushTube({ x: 0, y: 0, z: bbDriveZ }, { x: 168, y: -24, z: bbDriveZ + 12 }, 10, 8, 2, { fill: crankFill, stroke: crankStroke });
+        const bbNdsZ = -g.bbWidthMm * 0.5 - 10 + ndsCrankShiftZ;
+        pushTube({ x: 0, y: 0, z: bbNdsZ }, { x: -168, y: 24, z: bbNdsZ - 12 }, 10, 8, 2, { fill: '#faf7f0', stroke: '#181a1d' });
+
+        if (e < 0.25) {
+          const chZ = dt.chainlineMm + driveCrankShiftZ * 0.4;
+          const chainOpts = { stroke: '#4f565e', width: 1.4, dash: [4, 2] };
+          pushLine({ x: 0, y: dt.ringRadiusMm, z: chZ }, { x: rearAxleActive.x, y: rearAxleActive.y + cogRadii[1], z: cassZ + 8 }, chainOpts);
+          pushLine({ x: 0, y: -dt.ringRadiusMm, z: chZ }, { x: rearAxleActive.x, y: rearAxleActive.y - cogRadii[2], z: cassZ + 12 }, chainOpts);
+        }
+
+        // Disc rotors & rear brake caliper
+        const rearRotorMm = getInterface(frame, 'brake_mount', 'rear')?.params?.nativeRotorMm ?? (dt.isDrop ? 160 : 180);
+        const rearRotorZ = -ws.rearHubWidthMm * 0.5 + 14 + rotorShiftZ;
+        const brakeStatus = jMap.brake.status;
+        const brakeErr = brakeStatus === 'err';
+        pushDiscZ(rearAxleActive, rearRotorZ, rearRotorMm * 0.5, 22, {
+          fill: brakeErr ? '#f7e6e1' : '#e3dac5', stroke: brakeErr ? '#b83e26' : '#181a1d', width: brakeErr ? 1.5 : 1.0, alpha: 0.85,
+        });
+        pushDiscZ(frontAxleActive, -g.frontAxleMm * 0.5 + 14, 90, 20, { fill: '#e3dac5', stroke: '#4f565e', width: 0.9, alpha: 0.72 });
+
+        const calPos = add3(g.brakePt, brakeShift);
+        const calColor = brakeOverride && brakeErr ? '#f0c9bf' : (brakeErr ? '#f0c9bf' : '#d6ccb6');
+        pushTube(
+          { x: calPos.x - 16, y: calPos.y - 6, z: calPos.z - 8 },
+          { x: calPos.x + 16, y: calPos.y + 8, z: calPos.z + 8 },
+          13, 11, 1,
+          { fill: calColor, stroke: brakeErr ? '#b83e26' : '#181a1d', strokeWidth: brakeErr ? 1.8 : 1.3 }
+        );
+
+        prims.sort((a, b) => a.depth - b.depth);
+
+        const markers = [
+          { id: 'headtube', pt: g.htBot, joint: jMap.headtube },
+          { id: 'bb', pt: { x: 0, y: 0, z: g.bbWidthMm * 0.5 + driveCrankShiftZ * 0.35 }, joint: jMap.bb },
+          { id: 'clearance', pt: { x: g.rearAxle.x + 215, y: g.rearAxle.y + 220, z: 0 }, joint: jMap.clearance },
+          { id: 'hub', pt: { x: g.rearAxle.x, y: g.rearAxle.y, z: rearDropZ + 12 }, joint: jMap.hub },
+          { id: 'brake', pt: calPos, joint: jMap.brake },
+        ].map((m) => ({ ...m, screen: proj.project(m.pt) }));
+
+        return { prims, markers, g, ws, dt };
+      }
+
+      function drawTriad(proj) {
+        const cx = 48;
+        const cy = viewportH - 46;
+        const len = 28;
+        const axes = [
+          { label: 'X', vec: proj.dirToScreen(1, 0, 0), col: '#b83e26' },
+          { label: 'Y', vec: proj.dirToScreen(0, 1, 0), col: '#1e5c4a' },
+          { label: 'Z', vec: proj.dirToScreen(0, 0, 1), col: '#181a1d' },
+        ];
+        axes.sort((a, b) => a.vec.z - b.vec.z);
+
+        ctx.save();
+        ctx.font = '700 12px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        for (const a of axes) {
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.lineTo(cx + a.vec.x * len, cy + a.vec.y * len);
+          ctx.strokeStyle = a.col;
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          ctx.fillStyle = a.col;
+          ctx.fillText(a.label, cx + a.vec.x * (len + 12), cy + a.vec.y * (len + 12));
+        }
+        ctx.beginPath();
+        ctx.arc(cx, cy, 3, 0, Math.PI * 2);
+        ctx.fillStyle = '#181a1d';
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawFrame(nowMs = performance.now()) {
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, viewportW, viewportH);
+        ctx.fillStyle = '#faf7f0';
+        ctx.fillRect(0, 0, viewportW, viewportH);
+        ctx.strokeStyle = '#c7bda7';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(10.5, 10.5, viewportW - 21, viewportH - 21);
+
+        if (!state.loaded) {
+          return false;
+        }
+        const build = getActiveBuild();
+        if (!build) return false;
+        const evalData = evaluateAndMap(build);
+        const proj = makeProjector();
+        const scene = buildScenePrimitives(proj, build, evalData);
+
+        for (const p of scene.prims) {
+          ctx.save();
+          ctx.globalAlpha = p.alpha;
+          if (p.kind === 'line') {
+            ctx.beginPath();
+            ctx.setLineDash(p.dash || []);
+            ctx.moveTo(p.sa.x, p.sa.y);
+            ctx.lineTo(p.sb.x, p.sb.y);
+            ctx.strokeStyle = p.stroke;
+            ctx.lineWidth = p.width;
+            ctx.lineCap = 'round';
+            ctx.stroke();
+          } else if (p.kind === 'poly') {
+            ctx.beginPath();
+            ctx.setLineDash(p.dash || []);
+            ctx.moveTo(p.pts[0].x, p.pts[0].y);
+            for (let i = 1; i < p.pts.length; i++) ctx.lineTo(p.pts[i].x, p.pts[i].y);
+            if (p.close) ctx.closePath();
+            if (p.fill) { ctx.fillStyle = p.fill; ctx.fill(); }
+            if (p.stroke) { ctx.strokeStyle = p.stroke; ctx.lineWidth = p.width; ctx.lineJoin = 'round'; ctx.stroke(); }
+          } else if (p.kind === 'tube') {
+            const dx = p.sb.x - p.sa.x;
+            const dy = p.sb.y - p.sa.y;
+            const len = Math.hypot(dx, dy);
+            if (len < 0.8) {
+              ctx.beginPath();
+              ctx.arc(p.sa.x, p.sa.y, Math.max(p.srA, p.srB), 0, Math.PI * 2);
+              ctx.fillStyle = p.fill;
+              ctx.fill();
+              ctx.strokeStyle = p.stroke;
+              ctx.lineWidth = p.strokeWidth;
+              ctx.stroke();
+            } else {
+              const nx = -dy / len;
+              const ny = dx / len;
+              ctx.beginPath();
+              ctx.moveTo(p.sa.x + nx * p.srA, p.sa.y + ny * p.srA);
+              ctx.lineTo(p.sb.x + nx * p.srB, p.sb.y + ny * p.srB);
+              ctx.lineTo(p.sb.x - nx * p.srB, p.sb.y - ny * p.srB);
+              ctx.lineTo(p.sa.x - nx * p.srA, p.sa.y - ny * p.srA);
+              ctx.closePath();
+              ctx.fillStyle = p.fill;
+              ctx.fill();
+
+              ctx.beginPath();
+              ctx.setLineDash(p.dashed ? [5, 3] : []);
+              ctx.moveTo(p.sa.x + nx * p.srA, p.sa.y + ny * p.srA);
+              ctx.lineTo(p.sb.x + nx * p.srB, p.sb.y + ny * p.srB);
+              ctx.moveTo(p.sa.x - nx * p.srA, p.sa.y - ny * p.srA);
+              ctx.lineTo(p.sb.x - nx * p.srB, p.sb.y - ny * p.srB);
+              ctx.strokeStyle = p.stroke;
+              ctx.lineWidth = p.strokeWidth;
+              ctx.lineCap = 'round';
+              ctx.stroke();
+            }
+          }
+          ctx.restore();
+        }
+
+        hitMarkers = scene.markers;
+        const pulse = reducedMotionQuery.matches ? 0 : (Math.sin(nowMs * 0.005) + 1) * 0.5;
+        for (const m of scene.markers) {
+          const isFocused = state.focusedJoint === m.id;
+          const isHover = hoveredJointId === m.id;
+          const col = STATUS_COLOR[m.joint.status];
+          const baseR = isFocused ? 9 : isHover ? 8.5 : 6.5;
+
+          ctx.save();
+          if (m.joint.status === 'err') {
+            ctx.beginPath();
+            ctx.arc(m.screen.x, m.screen.y, baseR + 5 + pulse * 5, 0, Math.PI * 2);
+            ctx.strokeStyle = col;
+            ctx.globalAlpha = 0.25 + pulse * 0.35;
+            ctx.lineWidth = 1.6;
+            ctx.stroke();
+          }
+          ctx.globalAlpha = 1;
+          ctx.beginPath();
+          ctx.arc(m.screen.x, m.screen.y, baseR, 0, Math.PI * 2);
+          ctx.fillStyle = m.joint.status === 'ok' ? '#faf7f0' : col;
+          ctx.fill();
+          ctx.lineWidth = isFocused ? 2.6 : 1.8;
+          ctx.strokeStyle = m.joint.status === 'ok' ? col : '#181a1d';
+          ctx.stroke();
+
+          if (isFocused || isHover) {
+            const label = `${m.joint.name} · ${STATUS_TEXT[m.joint.status]}`;
+            ctx.font = '700 13px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace';
+            const padX = 8;
+            const tw = ctx.measureText(label).width;
+            const bx = clamp(m.screen.x + 14, 14, Math.max(14, viewportW - tw - padX * 2 - 14));
+            const by = clamp(m.screen.y - 30, 18, Math.max(18, viewportH - 38));
+            ctx.fillStyle = '#faf7f0';
+            ctx.fillRect(bx, by, tw + padX * 2, 24);
+            ctx.strokeStyle = col;
+            ctx.lineWidth = 1.5;
+            ctx.strokeRect(bx, by, tw + padX * 2, 24);
+            ctx.fillStyle = col;
+            ctx.textBaseline = 'middle';
+            ctx.fillText(label, bx + padX, by + 12.5);
+          }
+          ctx.restore();
+        }
+
+        drawTriad(proj);
+
+        const yawDeg = Math.round((cam.yaw * 180) / Math.PI);
+        const pitchDeg = Math.round((cam.pitch * 180) / Math.PI);
+        document.getElementById('strip-camera').textContent = `Yaw ${yawDeg}° · Pitch ${pitchDeg}° · ${cam.zoom.toFixed(1)}×`;
+
+        return evalData.joints.some((j) => j.status === 'err');
+      }
+
+      function needsAnimation() {
+        const eps = 0.002;
+        return (
+          Math.abs(cam.yaw - camTarget.yaw) > eps ||
+          Math.abs(cam.pitch - camTarget.pitch) > eps ||
+          Math.abs(cam.zoom - camTarget.zoom) > eps ||
+          Math.abs(cam.tx - camTarget.tx) > 0.5 ||
+          Math.abs(cam.ty - camTarget.ty) > 0.5 ||
+          Math.abs(cam.tz - camTarget.tz) > 0.5 ||
+          Math.abs(state.explode - state.explodeTarget) > eps
+        );
+      }
+
+      function tick(now) {
+        const k = reducedMotionQuery.matches ? 1 : 0.19;
+        cam.yaw += (camTarget.yaw - cam.yaw) * k;
+        cam.pitch += (camTarget.pitch - cam.pitch) * k;
+        cam.zoom += (camTarget.zoom - cam.zoom) * k;
+        cam.tx += (camTarget.tx - cam.tx) * k;
+        cam.ty += (camTarget.ty - cam.ty) * k;
+        cam.tz += (camTarget.tz - cam.tz) * k;
+        state.explode += (state.explodeTarget - state.explode) * k;
+
+        const hasErr = drawFrame(now);
+        if (needsAnimation() || (hasErr && !reducedMotionQuery.matches)) {
+          rafId = requestAnimationFrame(tick);
+        } else {
+          Object.assign(cam, camTarget);
+          state.explode = state.explodeTarget;
+          drawFrame(now);
+          rafId = 0;
+        }
+      }
+
+      function scheduleRender() {
+        if (!rafId) rafId = requestAnimationFrame(tick);
+      }
+
+      function setCameraPreset(presetName) {
+        const p = CAMERA_PRESETS[presetName];
+        if (!p) return;
+        state.activePreset = presetName;
+        Object.assign(camTarget, p);
+        document.querySelectorAll('[data-view]').forEach((b) => {
+          b.setAttribute('aria-pressed', b.dataset.view === presetName ? 'true' : 'false');
+        });
+        scheduleRender();
+      }
+
+      function flyToJoint(jointId) {
+        const build = getActiveBuild();
+        if (!build) return;
+        const ws = getWheelsetSpecs(build.wheelset, build.tire, build.frame);
+        const g = computeFrame3D(build.frame, build.activeFork, build.stockFork, ws.bsdMm);
+        state.focusedJoint = jointId;
+        state.activePreset = '';
+        document.querySelectorAll('[data-view]').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+
+        if (jointId === 'headtube') Object.assign(camTarget, { yaw: 0.62, pitch: 0.18, zoom: 1.55, tx: g.htBot.x, ty: g.htBot.y, tz: 0 });
+        else if (jointId === 'bb') Object.assign(camTarget, { yaw: 0.42, pitch: 0.22, zoom: 1.65, tx: 0, ty: 0, tz: 20 });
+        else if (jointId === 'clearance') Object.assign(camTarget, { yaw: -1.34, pitch: 0.24, zoom: 1.95, tx: g.rearAxle.x + 120, ty: g.rearAxle.y + 150, tz: 0 });
+        else if (jointId === 'hub') Object.assign(camTarget, { yaw: -1.12, pitch: 0.18, zoom: 1.9, tx: g.rearAxle.x, ty: g.rearAxle.y, tz: 30 });
+        else if (jointId === 'brake') Object.assign(camTarget, { yaw: 2.68, pitch: 0.18, zoom: 1.85, tx: g.brakePt.x, ty: g.brakePt.y, tz: -g.rearAxleMm * 0.4 });
+        renderUI();
+        scheduleRender();
+      }
+
+      function syncQueryParams() {
+        const params = new URLSearchParams();
+        if (state.frame) params.set('frame', state.frame);
+        if (state.fork) params.set('fork', state.fork);
+        if (state.bundle) params.set('bundle', state.bundle);
+        if (state.wheelset) params.set('wheelset', state.wheelset);
+        if (state.tire) params.set('tire', state.tire);
+        if (state.brake) params.set('brake', state.brake);
+        const query = params.toString();
+        const url = query ? `${window.location.pathname}?${query}` : window.location.pathname;
+        window.history.replaceState(null, '', url);
+      }
+
+      function renderUI() {
+        if (!state.loaded) return;
+        const build = getActiveBuild();
+        if (!build) return;
+        const { frame, activeFork, stockFork, wheelset, tire, activePartsList } = build;
+        const evalData = evaluateAndMap(build);
+        const { result, joints, other } = evalData;
+        const ws = getWheelsetSpecs(wheelset, tire, frame);
+        const g = computeFrame3D(frame, activeFork, stockFork, ws.bsdMm);
+
+        document.getElementById('frame-select').value = state.frame;
+        document.getElementById('fork-select').value = state.fork;
+        document.getElementById('bundle-select').value = state.bundle;
+        document.getElementById('wheelset-select').value = state.wheelset;
+        document.getElementById('tire-select').value = state.tire;
+        document.getElementById('brake-select').value = state.brake;
+
+        document.getElementById('strip-frame-id').textContent = frame.id;
+        document.getElementById('frame-dims').textContent =
+          `Stack ${frame.geometry?.stackMm ?? '?'}mm · Reach ${frame.geometry?.reachMm ?? '?'}mm · BB ${getFrameBbSpec(frame)} · Rear ${getFrameRearAxleSpec(frame)} · Front ${g.frontAxleMm}mm · Max rear tire ${ws.maxRearCl}mm`;
+
+        const errCount = result.mismatches.length;
+        const warnCount = result.warnings.length;
+        const hasWarn = warnCount > 0;
+        let barStatus = result.status;
+        let verdictLabel = 'Unknown';
+        let stripStatus = 'neutral';
+        let stripText = 'Unknown';
+
+        if (result.status === 'mismatch') {
+          barStatus = 'mismatch';
+          verdictLabel = 'Mismatch';
+          stripStatus = 'err';
+          stripText = 'Mismatch';
+        } else if (result.status === 'compatible' && hasWarn) {
+          barStatus = 'warning';
+          verdictLabel = 'Fits with warnings';
+          stripStatus = 'warn';
+          stripText = 'Warn';
+        } else if (result.status === 'compatible') {
+          barStatus = 'compatible';
+          verdictLabel = 'Compatible';
+          stripStatus = 'ok';
+          stripText = 'Fits';
+        } else if (result.status === 'no_known_conflicts') {
+          barStatus = 'no_known_conflicts';
+          verdictLabel = 'No known conflicts';
+          stripStatus = hasWarn ? 'warn' : 'neutral';
+          stripText = hasWarn ? 'Warn' : 'No conflicts';
+        }
+
+        const stripVerdict = document.getElementById('strip-verdict');
+        stripVerdict.dataset.status = stripStatus;
+        stripVerdict.textContent = `Verdict: ${stripText}`;
+
+        const bar = document.getElementById('verdict-bar');
+        bar.dataset.status = barStatus;
+        document.getElementById('inspector-heading').textContent = verdictLabel;
+        document.getElementById('verdict-summary').textContent =
+          `${result.checkedParts} checked · ${errCount} mismatch${errCount === 1 ? '' : 'es'} · ${warnCount} warning${warnCount === 1 ? '' : 's'}`;
+
+        const focused = joints.find((j) => j.id === state.focusedJoint) ?? joints[0];
+        const jfStatus = document.getElementById('jf-status');
+        jfStatus.dataset.status = focused.status;
+        jfStatus.textContent = STATUS_TEXT[focused.status];
+        document.getElementById('jf-title').textContent = focused.name;
+
+        const jfList = document.getElementById('jf-list');
+        const jfNodes = focused.items.length === 0
+          ? [(() => {
+              const li = document.createElement('li');
+              li.className = 'joint-focus-item joint-focus-item--ok';
+              li.textContent = JOINT_META[focused.id].clean;
+              return li;
+            })()]
+          : focused.items.map((item) => {
+              const li = document.createElement('li');
+              li.className = `joint-focus-item joint-focus-item--${item.severity}`;
+              const codeEl = document.createElement('code');
+              codeEl.textContent = item.code;
+              li.append(document.createTextNode(`${item.partName} (`), codeEl, document.createTextNode(`): ${item.detail}`));
+              return li;
+            });
+        jfList.replaceChildren(...jfNodes);
+
+        const list = document.getElementById('findings-list');
+        const jointNodes = joints.map((j) => {
+          const li = document.createElement('li');
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `finding-btn finding-btn--${j.status}`;
+          btn.setAttribute('aria-pressed', j.id === state.focusedJoint ? 'true' : 'false');
+
+          const head = document.createElement('span');
+          head.className = 'finding-head';
+          const titleSpan = document.createElement('span');
+          titleSpan.textContent = j.name;
+          const statusSpan = document.createElement('span');
+          const countLabel = j.items.length > 0 ? `${j.items.length} · ${STATUS_TEXT[j.status]}` : STATUS_TEXT[j.status];
+          statusSpan.textContent = countLabel;
+          head.append(titleSpan, statusSpan);
+
+          const code = document.createElement('span');
+          code.className = 'finding-code';
+          code.textContent = j.primaryCode || 'No issues';
+
+          const detail = document.createElement('span');
+          detail.className = 'finding-detail';
+          detail.textContent = j.primaryText;
+
+          btn.append(head, code, detail);
+          btn.addEventListener('click', () => flyToJoint(j.id));
+          li.append(btn);
+          return li;
+        });
+        list.replaceChildren(...jointNodes);
+
+        const otherWrap = document.getElementById('other-findings-wrap');
+        const otherList = document.getElementById('other-findings-list');
+        if (other.length > 0) {
+          otherWrap.hidden = false;
+          const otherNodes = other.map((item) => {
+            const li = document.createElement('li');
+            li.className = `other-item other-item--${item.severity}`;
+            li.textContent = `${item.partName} (${item.code}): ${item.detail}`;
+            return li;
+          });
+          otherList.replaceChildren(...otherNodes);
+        } else {
+          otherWrap.hidden = true;
+          otherList.replaceChildren();
+        }
+
+        const partsList = document.getElementById('active-parts-list');
+        const makeRow = (k, v) => {
+          const row = document.createElement('div');
+          row.className = 'parts-id-row';
+          const keyEl = document.createElement('span');
+          keyEl.className = 'parts-id-key';
+          keyEl.textContent = k;
+          const valEl = document.createElement('code');
+          valEl.textContent = v;
+          row.append(keyEl, valEl);
+          return row;
+        };
+        partsList.replaceChildren(
+          makeRow('Frame', frame.id),
+          ...activePartsList.map((entry) => makeRow(entry.role, entry.part.id))
+        );
+
+        document.getElementById('raw-json').textContent = JSON.stringify(result, null, 2);
+        syncQueryParams();
+      }
+
+      function populateGroupedFrames(selectEl, frames) {
+        const nodes = [];
+        const byBrand = Map.groupBy(frames, (f) => f.brand ?? 'Other');
+        const brands = Array.from(byBrand.keys()).toSorted((a, b) => a.localeCompare(b));
+        for (const brand of brands) {
+          const group = document.createElement('optgroup');
+          group.label = brand;
+          const items = byBrand.get(brand).toSorted((a, b) => (a.name ?? a.id).localeCompare(b.name ?? b.id));
+          const opts = items.map((f) => {
+            const opt = document.createElement('option');
+            opt.value = f.id;
+            opt.textContent = f.name ?? `${f.brand} ${f.model} ${f.sizeLabel ?? ''}`.trim();
+            return opt;
+          });
+          group.replaceChildren(...opts);
+          nodes.push(group);
+        }
+        selectEl.replaceChildren(...nodes);
+      }
+
+      function populatePartsSelect(selectEl, items, noneLabel) {
+        const nodes = [];
+        if (noneLabel !== null) {
+          const opt = document.createElement('option');
+          opt.value = '';
+          opt.textContent = noneLabel;
+          nodes.push(opt);
+        }
+        const sorted = items.toSorted((a, b) => (a.name ?? a.id).localeCompare(b.name ?? b.id));
+        for (const p of sorted) {
+          const opt = document.createElement('option');
+          opt.value = p.id;
+          opt.textContent = p.name ?? p.id;
+          nodes.push(opt);
+        }
+        selectEl.replaceChildren(...nodes);
+      }
+
+      function applyScenario(key) {
+        const s = SCENARIOS[key];
+        if (!s || !state.frameMap.has(s.frame)) return;
+        state.frame = s.frame;
+        state.fork = s.fork && state.partMap.has(s.fork) ? s.fork : '';
+        state.bundle = s.bundle && state.bundleMap.has(s.bundle) ? s.bundle : '';
+        state.wheelset = s.wheelset && state.partMap.has(s.wheelset) ? s.wheelset : '';
+        state.tire = s.tire && state.partMap.has(s.tire) ? s.tire : '';
+        state.brake = s.brake && state.partMap.has(s.brake) ? s.brake : '';
+        state.focusedJoint = s.focus ?? 'headtube';
+        renderUI();
+        if (s.fly) flyToJoint(s.fly);
+        else setCameraPreset(s.view ?? 'iso');
+      }
+
+      function hydrateFromUrl() {
+        const params = new URLSearchParams(window.location.search);
+        const f = params.get('frame');
+        if (!f || !state.frameMap.has(f)) return false;
+        state.frame = f;
+        const fork = params.get('fork');
+        state.fork = fork && state.partMap.has(fork) ? fork : '';
+        const bundle = params.get('bundle');
+        state.bundle = bundle && state.bundleMap.has(bundle) ? bundle : '';
+        const ws = params.get('wheelset');
+        state.wheelset = ws && state.partMap.has(ws) ? ws : '';
+        const tire = params.get('tire');
+        state.tire = tire && state.partMap.has(tire) ? tire : '';
+        const brake = params.get('brake');
+        state.brake = brake && state.partMap.has(brake) ? brake : '';
+        return true;
+      }
+
+      let dragState = null;
+
+      function findHitJoint(clientX, clientY) {
+        const rect = canvas.getBoundingClientRect();
+        const x = clientX - rect.left;
+        const y = clientY - rect.top;
+        let best = null;
+        let bestD = 18;
+        for (const m of hitMarkers) {
+          const d = Math.hypot(x - m.screen.x, y - m.screen.y);
+          if (d < bestD) { bestD = d; best = m; }
+        }
+        return best;
+      }
+
+      canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+
+      canvas.addEventListener('pointerdown', (e) => {
+        if (!state.loaded) return;
+        canvas.setPointerCapture(e.pointerId);
+        dragState = {
+          id: e.pointerId,
+          lastX: e.clientX,
+          lastY: e.clientY,
+          pan: e.shiftKey || e.button === 2,
+          moved: 0,
+        };
+        canvas.classList.add('is-dragging');
+      });
+
+      canvas.addEventListener('pointermove', (e) => {
+        if (!state.loaded) return;
+        if (!dragState || dragState.id !== e.pointerId) {
+          const hit = findHitJoint(e.clientX, e.clientY);
+          const nextHover = hit ? hit.id : null;
+          if (nextHover !== hoveredJointId) {
+            hoveredJointId = nextHover;
+            canvas.classList.toggle('is-hovering-joint', Boolean(hoveredJointId));
+            scheduleRender();
+          }
+          return;
+        }
+        const dx = e.clientX - dragState.lastX;
+        const dy = e.clientY - dragState.lastY;
+        dragState.lastX = e.clientX;
+        dragState.lastY = e.clientY;
+        dragState.moved += Math.hypot(dx, dy);
+
+        state.activePreset = '';
+        document.querySelectorAll('[data-view]').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+
+        if (dragState.pan) {
+          const panScale = 2.6 / Math.max(0.5, cam.zoom);
+          const cy = Math.cos(cam.yaw);
+          const sy = Math.sin(cam.yaw);
+          camTarget.tx -= dx * cy * panScale;
+          camTarget.tz += dx * sy * panScale;
+          camTarget.ty += dy * panScale;
+        } else {
+          camTarget.yaw += dx * 0.0085;
+          camTarget.pitch = clamp(camTarget.pitch + dy * 0.0075, -1.15, 1.25);
+        }
+        cam.yaw = camTarget.yaw;
+        cam.pitch = camTarget.pitch;
+        cam.tx = camTarget.tx;
+        cam.ty = camTarget.ty;
+        cam.tz = camTarget.tz;
+        scheduleRender();
+      });
+
+      function endDrag(e) {
+        if (!dragState || dragState.id !== e.pointerId) return;
+        const wasClick = dragState.moved < 6;
+        dragState = null;
+        canvas.classList.remove('is-dragging');
+        if (wasClick) {
+          const hit = findHitJoint(e.clientX, e.clientY);
+          if (hit) flyToJoint(hit.id);
+        }
+      }
+
+      canvas.addEventListener('pointerup', endDrag);
+      canvas.addEventListener('pointercancel', endDrag);
+
+      canvas.addEventListener('wheel', (e) => {
+        if (!state.loaded) return;
+        e.preventDefault();
+        camTarget.zoom = clamp(camTarget.zoom * (e.deltaY < 0 ? 1.1 : 0.91), 0.55, 3.0);
+        scheduleRender();
+      }, { passive: false });
+
+      canvas.addEventListener('keydown', (e) => {
+        if (!state.loaded) return;
+        if (e.key === 'ArrowLeft') { e.preventDefault(); camTarget.yaw -= 0.14; scheduleRender(); }
+        else if (e.key === 'ArrowRight') { e.preventDefault(); camTarget.yaw += 0.14; scheduleRender(); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); camTarget.pitch = clamp(camTarget.pitch + 0.12, -1.15, 1.25); scheduleRender(); }
+        else if (e.key === 'ArrowDown') { e.preventDefault(); camTarget.pitch = clamp(camTarget.pitch - 0.12, -1.15, 1.25); scheduleRender(); }
+        else if (e.key === '+' || e.key === '=') { e.preventDefault(); camTarget.zoom = clamp(camTarget.zoom * 1.15, 0.55, 3.0); scheduleRender(); }
+        else if (e.key === '-') { e.preventDefault(); camTarget.zoom = clamp(camTarget.zoom * 0.87, 0.55, 3.0); scheduleRender(); }
+        else if (e.key === 'r' || e.key === 'R') { e.preventDefault(); setCameraPreset('iso'); }
+      });
+
+      document.getElementById('frame-select').addEventListener('change', (e) => { state.frame = e.target.value; renderUI(); scheduleRender(); });
+      document.getElementById('fork-select').addEventListener('change', (e) => { state.fork = e.target.value; renderUI(); scheduleRender(); });
+      document.getElementById('bundle-select').addEventListener('change', (e) => { state.bundle = e.target.value; renderUI(); scheduleRender(); });
+      document.getElementById('wheelset-select').addEventListener('change', (e) => { state.wheelset = e.target.value; renderUI(); scheduleRender(); });
+      document.getElementById('tire-select').addEventListener('change', (e) => { state.tire = e.target.value; renderUI(); scheduleRender(); });
+      document.getElementById('brake-select').addEventListener('change', (e) => { state.brake = e.target.value; renderUI(); scheduleRender(); });
+
+      document.getElementById('explode-range').addEventListener('input', (e) => {
+        const val = Number(e.target.value);
+        state.explodeTarget = val / 100;
+        document.getElementById('explode-out').textContent = `${val}%`;
+        scheduleRender();
+      });
+
+      document.querySelectorAll('[data-view]').forEach((btn) => {
+        btn.addEventListener('click', () => setCameraPreset(btn.dataset.view));
+      });
+
+      document.getElementById('zoom-in').addEventListener('click', () => {
+        camTarget.zoom = clamp(camTarget.zoom * 1.18, 0.55, 3.0);
+        scheduleRender();
+      });
+      document.getElementById('zoom-out').addEventListener('click', () => {
+        camTarget.zoom = clamp(camTarget.zoom * 0.84, 0.55, 3.0);
+        scheduleRender();
+      });
+      document.getElementById('view-reset').addEventListener('click', () => {
+        state.explodeTarget = 0;
+        document.getElementById('explode-range').value = '0';
+        document.getElementById('explode-out').textContent = '0%';
+        setCameraPreset('iso');
+      });
+
+      document.querySelectorAll('[data-scenario]').forEach((btn) => {
+        btn.addEventListener('click', () => applyScenario(btn.dataset.scenario));
+      });
+
+      const copyTimers = new WeakMap();
+      let lastCopyMessage = '';
+
+      function reportCopy(button, ok) {
+        const tip = button.nextElementSibling;
+        if (!tip) return;
+        clearTimeout(copyTimers.get(button));
+        button.removeAttribute('data-copied');
+        button.removeAttribute('data-failed');
+        let message = ok ? 'Copied' : 'Copy failed';
+        if (message === lastCopyMessage) message += '\u00A0';
+        lastCopyMessage = message;
+        tip.textContent = '';
+        button.setAttribute(ok ? 'data-copied' : 'data-failed', '');
+        requestAnimationFrame(() => { tip.textContent = message; });
+        copyTimers.set(button, setTimeout(() => {
+          button.removeAttribute('data-copied');
+          button.removeAttribute('data-failed');
+          tip.textContent = '';
+        }, 2000));
+      }
+
+      async function copyTarget(button, target) {
+        const text = target.innerText?.trim() || target.textContent?.trim() || '';
+        if (!text) return;
+        try {
+          await navigator.clipboard.writeText(text);
+          reportCopy(button, true);
+        } catch {
+          reportCopy(button, false);
+        }
+      }
+
+      if ('CommandEvent' in window) {
+        document.addEventListener('command', (event) => {
+          if (event.command === '--copy') copyTarget(event.source, event.target);
+        }, true);
+      } else {
+        document.addEventListener('click', (event) => {
+          if (event.defaultPrevented) return;
+          const button = event.target.closest('button[command="--copy"]');
+          if (!button) return;
+          const target = document.getElementById(button.getAttribute('commandfor'));
+          if (target) copyTarget(button, target);
+        });
+      }
+
+      // Roving-tabindex fallback for browsers without native focusgroup support
+      const toolbar = document.getElementById('viewport-toolbar');
+      if (toolbar && !('focusGroup' in HTMLElement.prototype)) {
+        const items = Array.from(toolbar.querySelectorAll('button'));
+        items.forEach((b, i) => { b.tabIndex = i === 0 ? 0 : -1; });
+        toolbar.addEventListener('focusin', ({ target }) => {
+          if (items.includes(target)) {
+            items.forEach((b) => { b.tabIndex = b === target ? 0 : -1; });
+          }
+        });
+        toolbar.addEventListener('keydown', (e) => {
+          if (!items.includes(e.target)) return;
+          const idx = items.indexOf(e.target);
+          const rtl = getComputedStyle(toolbar).direction === 'rtl';
+          const step = e.key === 'ArrowRight' ? (rtl ? -1 : 1) : e.key === 'ArrowLeft' ? (rtl ? 1 : -1) : 0;
+          let nextIdx = -1;
+          if (step !== 0) nextIdx = (idx + step + items.length) % items.length;
+          else if (e.key === 'Home') nextIdx = 0;
+          else if (e.key === 'End') nextIdx = items.length - 1;
+          if (nextIdx >= 0) {
+            e.preventDefault();
+            items[nextIdx].focus();
+          }
+        });
+      }
+
+      function resizeCanvas() {
+        const rect = stage.getBoundingClientRect();
+        viewportW = Math.max(300, Math.round(rect.width));
+        viewportH = Math.max(260, Math.round(rect.height));
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(viewportW * dpr);
+        canvas.height = Math.round(viewportH * dpr);
+        drawFrame();
+      }
+
+      const ro = new ResizeObserver(resizeCanvas);
+      ro.observe(stage);
+      resizeCanvas();
+
+      async function init() {
+        const loadBanner = document.getElementById('load-status');
+        try {
+          const res = await fetch('./catalog-v0.1.json', { signal: AbortSignal.timeout(15_000) });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const catalog = await res.json();
+
+          state.frames = (catalog.frames ?? []).map((d) => d.frame).filter(Boolean);
+          state.parts = (catalog.parts ?? []).map((d) => d.part).filter(Boolean);
+          state.bundles = (catalog.bundles ?? []).map((d) => d.bundle).filter(Boolean);
+          state.frameMap = new Map(state.frames.map((f) => [f.id, f]));
+          state.partMap = new Map(state.parts.map((p) => [p.id, p]));
+          state.bundleMap = new Map(state.bundles.map((b) => [b.id, b]));
+
+          populateGroupedFrames(document.getElementById('frame-select'), state.frames);
+          populatePartsSelect(document.getElementById('fork-select'), state.parts.filter((p) => p.type === 'fork'), 'Stock fork');
+          populatePartsSelect(document.getElementById('bundle-select'), state.bundles, 'None');
+          populatePartsSelect(document.getElementById('wheelset-select'), state.parts.filter((p) => p.type === 'wheelset'), 'None');
+          populatePartsSelect(document.getElementById('tire-select'), state.parts.filter((p) => p.type === 'tire'), 'None');
+          populatePartsSelect(document.getElementById('brake-select'), state.parts.filter((p) => p.type === 'brake_caliper' || p.type === 'brake'), 'From groupset');
+
+          for (const el of document.querySelectorAll('select:disabled, [data-scenario]:disabled')) {
+            el.disabled = false;
+          }
+
+          state.loaded = true;
+          loadBanner.hidden = true;
+
+          if (!hydrateFromUrl()) {
+            applyScenario('clean');
+          } else {
+            renderUI();
+            scheduleRender();
+          }
+        } catch (err) {
+          const isTimeout = err instanceof DOMException && err.name === 'TimeoutError';
+          loadBanner.classList.add('status-banner--err');
+          loadBanner.textContent = isTimeout
+            ? 'Loading ./catalog-v0.1.json timed out after 15 seconds. Refresh to retry.'
+            : `Could not load ./catalog-v0.1.json (${err.message}). Serve _site/ over HTTP (for example: npx serve _site or python3 -m http.server -d _site).`;
+          document.getElementById('strip-verdict').textContent = 'Verdict: Error';
+          document.getElementById('strip-verdict').dataset.status = 'err';
+          document.getElementById('inspector-heading').textContent = 'Catalog unavailable';
+        }
+      }
+
+      init();
+    </script>
+  </body>
+</html>
