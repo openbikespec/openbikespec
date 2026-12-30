@@ -1,6 +1,6 @@
 # Catalog Standards
 
-These rules govern every record under `catalog/`. `npm run validate` and `npm run format-check` enforce checks before `npm run build-index` compiles `dist/catalog-v0.1.json`.
+These rules govern every record under `catalog/`. `npm run validate` and `npm run format-check` enforce checks before `npm run build-index` compiles `dist/catalog-v0.1.json` and `dist/catalog-families-v0.1.json`.
 
 ## Identifier and Path Rules
 
@@ -57,7 +57,7 @@ These rules govern every record under `catalog/`. `npm run validate` and `npm ru
 
 ## Individual Components, Stock Forks, and Bundles
 
-* **Store hardware once:** Record each physical component as one `.part.json` file with a `type` from [part-types.json](../spec/v0.1/registries/part-types.json).
+* **Store hardware once:** Record each physical component as one `.part.json` file or as one variant inside a `.part-family.json` file with a `type` from [part-types.json](../spec/v0.1/registries/part-types.json).
 * **Separate OEM stock forks:** Store front axle, front brake mount, front clearance, steerer, and fork mounts on a `type: "fork"` `Part`. Reference the fork from `Frame.stockForkId`. Reuse the frameset `sourceUrl` when no standalone fork page exists. Omit `stockForkId` for bare frames or unpublished forks.
 * **Compose groupsets as bundles:** Group drivetrain or wheel sets in `.bundle.json` files using `partId` references and descriptive `tags`.
 * **Prevent duplicates:** Each `partId` must appear at most once in `bundle.items`. Use `quantity` for multiples.
@@ -104,8 +104,8 @@ Follow these rules:
 - Use only the provided official manufacturer source; never invent values or use aggregators (99spokes.com, bikeinsights.com, geometrygeeks.bike, bicyclebluebook.com).
 - Omit marketing prose, prices, and catalog `part.quantity`. Leave unpublished weights as `null` (omit `weightSource`) and unverified origins as `[]`.
 - Omit `sku` unless the official source confirms the exact SKU for that specific size or variant (never copy default-variant e-commerce JSON-LD SKUs).
-- Apply every rule in `docs/CATALOG_STANDARDS.md` (IDs, paths, bare frame vs. fork part, entity-only `sourceUrl`/`asOf`, formatting).
+- Apply every rule in `docs/CATALOG_STANDARDS.md` (IDs, `slugify(brand)` namespace, paths, `.frame-family.json` for multi-size frames, `.part-family.json` for multi-variant part families, bare frame vs. fork part, entity-only `sourceUrl`/`asOf`, formatting).
 - Follow measurement definitions in `docs/OPENBIKESPEC.md` (Frame Geometry Measurement Glossary), including `seatTubeLengthCtMm` vs. `seatTubeLengthCcMm` and omitting unpublished `standoverMm` or `bbHeightMm`.
-- Use canonical tokens from `spec/v0.1/registries/interfaces.json`, `mounts.json`, and `part-types.json`.
+- Use canonical tokens from `spec/v0.1/registries/interfaces.json`, `mounts.json`, `part-types.json`, and `bar-styles.json`.
 - Output each JSON file with its exact `catalog/...` target path and verify with `npm run check` (`openbikespec validate --catalog` reports exact expected IDs, paths, and warnings).
 ```

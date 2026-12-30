@@ -50,6 +50,8 @@ Use the zero-dependency SDK helpers to expand or query either index shape withou
 
 * **`openbikespec/family`:** Exports `expandFrameFamily`, `expandPartFamily`, and `mergeInterfacesByRole`.
 * **`openbikespec/catalog`:** Exports `isCatalogFamiliesIndex`, `expandCatalogIndex`, and `createCatalogLookup` (`getFrame`, `getPart`, `getBundle`, `getFrameFamilyForId`, `getPartFamilyForId`, `resolveStockFork`, `resolveStockShock`, `expandBundle`).
+* **`openbikespec/compatibility`:** Exports `matchInterfaces`, `resolveBikeInterfaces`, `evaluateBundleCompatibility`, and `evaluateBuildCompatibility`.
+* **Index validation:** Import `validateCatalogIndex` (for flat `catalog-v0.1.json`) or `validateCatalogFamiliesIndex` (for compact `catalog-families-v0.1.json`) from `openbikespec`.
 * **Static browser modules:** `npm run build-site` copies `dist/src/compatibility.js`, `dist/src/family.js`, and `dist/src/catalogIndex.js` to `_site/v0.1/`.
 
 ## Expanding Bundles
@@ -65,16 +67,16 @@ Report unweighed counts when any expanded `Part` has `weightGrams: null`. Do not
 
 ## Matching Interfaces and Bundles (Layer 3 — Informative Reference Engine)
 
-`src/compatibility.ts` implements the informative Layer 3 baseline engine. Import `matchInterfaces`, `resolveBikeInterfaces`, `evaluateBundleCompatibility`, and `evaluateBuildCompatibility` from the `openbikespec` package. Consumer apps can override or extend Layer 3 rules in the Application Layer using raw `Part` and `Frame` fields.
+`src/compatibility.ts` implements the informative Layer 3 baseline engine. Import `matchInterfaces`, `resolveBikeInterfaces`, `evaluateBundleCompatibility`, and `evaluateBuildCompatibility` from `openbikespec/compatibility` (zero dependencies) or `openbikespec`. Consumer apps can override or extend Layer 3 rules in the Application Layer using raw `Part` and `Frame` fields.
 
 * **`resolveBikeInterfaces(frame, fork)`:** Merges bare-frame interfaces with the active fork interfaces to check mounted parts. Never check a replacement fork against `resolveBikeInterfaces(frame, stockFork)` because stock fork interfaces reject a compatible swap. Check a replacement fork against `frame.interfaces` alone, or pass `{ frame, stockFork }` to `evaluateBundleCompatibility`.
 * **`matchInterfaces(a, b)`:** Matches entries by `role` using exact canonical token intersection. Explicit positions compare only against the same position plus unpositioned entries. An unpositioned entry matches when any position overlaps and mismatches when none overlap. Multi-value entries match when any token overlaps. Matching checks compatible `params` for `handlebar_clamp` (`clampWidthMm <= maxClampWidthMm`), `seatpost` (`minInsertionMm <= maxInsertionMm`, `dropperRouting`), `axle` (`threadPitchMm`), `crank_spindle` (`spindleWidth`), and `wheel_bsd` (`hookless`, `internalWidthMm`, `minTireWidthMm`, `maxTireWidthMm`). When one side declares `crown_race` and the other declares lower `headset` `SHIS` codes, matching derives crown-race diameters from the `SHIS` suffix.
-* **`evaluateBundleCompatibility(parts, target)` / `evaluateBuildCompatibility(parts, target)`:** Pass `{ frame, stockFork, stockShock }` so a `type: "fork"` part checks against `frame.interfaces` alone and supersedes `stockFork` for other parts. Explicit part-to-part mating rules check drivetrain, brake actuation, cockpit (`control_clamp`), `front_derailleur_mount`, and wheel pairings. Unified wheel-envelope checks evaluate `wheelset`, `rim`, and `tire` against `Frame.clearances` and `Fork.clearances` (hard `mismatch` for oversized `bsdMm`, `withFrontDerailleurMm` rear limit when a `front_derailleur` is present, and warning for smaller unlisted `bsdMm`). Structured checks validate `Frame.drivetrain` (`frontDerailleurCompatible: false`, `maxChainring1xTeeth`, `maxChainring2xTeeth`), rotor diameters and thickness, derailleur speeds and capacity, front derailleur pairing, bottom bracket shell widths (including `BBright-79` and `T47A-79`), seatpost insertion and routing, and declarative OEM freehub spacers (`XDR` to `XD`, `HG-11` to `HG`):
+* **`evaluateBundleCompatibility(parts, target)` / `evaluateBuildCompatibility(parts, target)`:** Pass `{ frame, stockFork, stockShock }` so a `type: "fork"` part checks against `frame.interfaces` alone and supersedes `stockFork` for other parts. Explicit part-to-part mating rules check drivetrain, brake actuation, cockpit (`control_clamp`), `front_derailleur_mount`, and wheel pairings. Unified wheel-envelope checks evaluate `wheelset`, `rim`, and `tire` against `Frame.clearances` and `Fork.clearances` (hard `mismatch` for oversized `bsdMm`, `withFrontDerailleurMm` rear limit when a `front_derailleur` is present, and warning for smaller unlisted `bsdMm`). Structured checks validate `Frame.drivetrain` (`frontDerailleurCompatible: false`, `maxChainring1xTeeth`, `maxChainring2xTeeth`, `chainlineRangeMm`, `mechanicalShiftingCompatible`), `Frame.forkTravelRangeMm`, `Frame.maxForkAxleToCrownMm`, rotor diameters and thickness, derailleur speeds, `RearDerailleurDimensions.maxFrontChainrings`, and capacity, front derailleur pairing, bottom bracket shell widths (including `BBright-79` and `T47A-79`), seatpost insertion and routing, and declarative OEM freehub spacers (`XDR` to `XD`, `HG-11` to `HG`):
   * `mismatch` when any overlapping interface, mating pair, or hard dimensional limit conflicts.
   * `compatible` when every part has at least one matching check and zero mismatches.
   * `no_known_conflicts` when at least one part matches, zero conflict, and other parts lack overlapping checks.
   * `unknown` when zero checks apply.
-  * `warnings` reports non-fatal limits and tolerances: `ROTOR_POSITION_LIMIT`, `SEATPOST_FULL_INSERTION`, `TIRE_POSITION_CLEARANCE`, `TIRE_RIM_WIDTH_RECOMMENDATION`, `ROTOR_THICKNESS_RECOMMENDATION`, `FREEHUB_SPACER_REQUIRED`, `FRONT_DERAILLEUR_CHAINLINE`, `UNDECLARED_WHEEL_SIZE`, and `UNCHECKED_FRONT_WITHOUT_FORK`.
+  * `warnings` reports non-fatal limits and tolerances: `DRIVETRAIN_MIN_LOW_COG`, `DROPPER_EXTERNAL_ON_INTERNAL`, `FORK_TRAVEL_BELOW_MIN`, `FRAME_CHAINLINE_RANGE`, `FREEHUB_SPACER_REQUIRED`, `FRONT_DERAILLEUR_CHAINLINE`, `HOOKLESS_COMPATIBILITY_UNVERIFIED`, `MIXED_WHEEL_TIRE_COVERAGE`, `ROTOR_POSITION_LIMIT`, `ROTOR_THICKNESS_RECOMMENDATION`, `SEATPOST_FULL_INSERTION`, `TIRE_POSITION_CLEARANCE`, `TIRE_RIM_WIDTH_RECOMMENDATION`, `UNCHECKED_FRONT_WITHOUT_FORK`, and `UNDECLARED_WHEEL_SIZE`.
 
 Use [interfaces.json](../spec/v0.1/registries/interfaces.json) to display standard names and links.
 
@@ -90,7 +92,7 @@ openbikespec compat --frame <id|file> [--index <file>] [--json] <part|bundle...>
 
 ## Offline-First Consumption
 
-Consumers can bundle a snapshot of `dist/catalog-v0.1.json` and optionally overlay a newer remote index checked via `contentHash` and `indexVersion`. Fall back to the local snapshot when fetch fails or fails schema validation.
+Consumers can bundle a snapshot of `dist/catalog-families-v0.1.json` (with `openbikespec/catalog`) or flat `dist/catalog-v0.1.json`. Overlay a newer remote index checked via `contentHash` and `indexVersion`. Validate overlays with `validateCatalogFamiliesIndex` or `validateCatalogIndex`. Fall back to the local snapshot when fetch or validation fails.
 
 ## Runtime Notes
 

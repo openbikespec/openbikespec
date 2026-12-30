@@ -4,7 +4,7 @@ Thank you for helping build an open, reliable bicycle specification format and c
 
 ## Who Can Contribute
 
-* **Framebuilders:** Publish canonical single-size geometry, mounts, clearances, and interface specs for your frames.
+* **Framebuilders:** Publish canonical single-size `.frame.json` or multi-size `.frame-family.json` geometry, mounts, clearances, and interface specs for your frames.
 * **Catalog contributors:** Add individual factual specs verified against official manufacturer pages or technical PDFs (editable in GitHub's web UI or via local PR — CI validates formatting, schemas, and hygiene on every PR).
 * **Tool authors:** Propose schema refinements, registry entries, conformance vectors, or validator improvements.
 
@@ -21,7 +21,7 @@ See [docs/CATALOG_STANDARDS.md](docs/CATALOG_STANDARDS.md) for ID/path, formatti
 
 1. **Read a primary source:** Open an official manufacturer product page or specification PDF in a browser. Do not bypass HTTP 403 blocks or CAPTCHAs.
 2. **Draft factual JSON:** Use the prompt in [docs/CATALOG_STANDARDS.md](docs/CATALOG_STANDARDS.md#llm-extraction-prompt) (or draft JSON directly), placing `sourceUrl` and `asOf` on the entity and omitting prices and catalog `part.quantity`.
-3. **Save under `catalog/`** at the exact path derived from each record's `id`.
+3. **Save under `catalog/`** at the exact path derived from each record's `id`. Use `.frame-family.json` for multi-size frames and `.part-family.json` for multi-variant parts. `Part`, `PartFamily`, and `Bundle` IDs with a `brand` must use `slugify(brand)` as their namespace segment.
 4. **Run checks:**
    ```bash
    npm run check

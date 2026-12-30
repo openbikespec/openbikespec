@@ -4,6 +4,17 @@ All notable changes to the `openbikespec` package are documented in this file.
 
 This package follows Semantic Versioning while pre-1.0. The JSON wire format `specVersion` remains `"openbikespec/v0.1"`.
 
+## [Unreleased]
+
+### Added
+
+* **Interactive Catalog Browser (`site/catalog.html`):** Browse frames, parts, and bundles from `catalog-families-v0.1.json` with size-geometry matrices, frame-fit filtering via `compatibility.js`, concrete/family JSON inspection, and cross-links to the Playground and Glossary.
+* **Pre-1.0 status notice (`site/index.html`):** Summarizes experimental sections (`Build`, `Frame.profile`) and deferred modeling decisions with a link to `docs/GOVERNANCE.md`.
+
+### Changed
+
+* **Documentation and site sync:** Updated `site/quickstart.html`, `site/glossary.html`, `site/swapper.html`, `site/index.html`, `README.md`, `CONTRIBUTING.md`, `.agents/skills/catalog-import/SKILL.md`, and `docs/` to align with v0.4.0–v0.5.0 family documents, dual indexes, zero-dependency SDK subpaths, compatibility warning codes, and canonical brand-slug rules.
+
 ## [0.5.0] - 2026-12-30
 
 ### Breaking (Pre-1.0)

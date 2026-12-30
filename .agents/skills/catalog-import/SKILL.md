@@ -29,7 +29,9 @@ changes separate from catalog data commits.
 ## Phase 2 — Authoring and Deterministic Gates
 
 1. Author formatted 2-space JSON records matching `spec/v0.1/registries/*.json` and the ID/path
-   rules in `docs/CATALOG_STANDARDS.md`.
+   rules in `docs/CATALOG_STANDARDS.md`. Use `.frame-family.json` for multi-size frames,
+   `.part-family.json` for multi-variant part families, and `slugify(brand)` namespaces
+   (`CATALOG_ID_NAMESPACE`).
 2. Run full verification:
    ```sh
    npm run check && npm run audit
