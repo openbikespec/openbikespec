@@ -44,8 +44,8 @@ Add deferred candidates only with verified catalog evidence via [GOVERNANCE.md](
 
 * **Encoding:** Serialize every `OpenBikeSpec` document as UTF-8 JSON.
 * **Version tag:** Set `specVersion` to `"openbikespec/v0.1"` on every root document.
-* **Document kind:** Set `kind` to `"frame"`, `"part"`, `"bundle"`, or `"build"`.
-* **File extensions:** Name standalone files `.frame.json`, `.part.json`, `.bundle.json`, or `.build.json`.
+* **Document kind:** Set `kind` to `"frame"`, `"frame_family"`, `"part"`, `"part_family"`, `"bundle"`, or `"build"`.
+* **File extensions:** Name standalone files `.frame.json`, `.frame-family.json`, `.part.json`, `.part-family.json`, `.bundle.json`, or `.build.json`.
 * **Canonical units:** Store lengths in `mm`, angles in `deg`, mass in `grams`, and dates as `YYYY-MM-DD`.
 * **No prices in spec:** `OpenBikeSpec` models physical hardware only. Store regional prices inside `extensions.<appName>`.
 * **Line-item quantities:** Store `quantity` on `BundleItem` or embedded `Build.parts` line items. Catalog `.part.json` records describe one physical unit and omit `quantity`.
@@ -90,8 +90,22 @@ The official `openbikespec.org/` catalog requires ASCII-only `[a-z0-9-]` segment
 Templates for `openbikespec.org/` catalog IDs (derived file paths must match):
 
 * `Part`: `openbikespec.org/part/<brand>/<sku-or-name>[-<variants>]` -> `catalog/parts/<brand>/<slug>.part.json`
+* `PartFamily`: variants carry `openbikespec.org/part/<brand>/...` IDs -> `catalog/parts/<brand>/<slug>.part-family.json`
 * `Bundle`: `openbikespec.org/bundle/<brand>/<name>[-<variants>]` -> `catalog/bundles/<brand>/<slug>.bundle.json`
 * `Frame`: `openbikespec.org/frame/<brand>/<model>/<rev-or-year>/<size>[-<setting>]` -> `catalog/frames/<brand>/<model>/<rev-or-year>/<size>[-<setting>].frame.json` (`revision` takes precedence over `modelYear` when both are present)
+* `FrameFamily`: variants carry canonical `Frame` IDs -> `catalog/frames/<brand>/<model>/<rev-or-year>.frame-family.json`
+
+## Family Documents and Expansion Rules
+
+`FrameFamily` (`kind: "frame_family"`) and `PartFamily` (`kind: "part_family"`) reduce duplication across sizes and fit-distinct variants. Each family uses one-tier inheritance: `{ base, variants[] }`.
+
+* **Top-level fields:** A variant field replaces the matching `base` field.
+* **Weight rule:** Setting `variant.weightGrams` to `null` clears an inherited `base.weightSource`. Never set `weightSource` on `base` without a numeric `weightGrams`.
+* **Interfaces rule:** Merge `interfaces` by `role`. If a variant includes any entry for a `role`, those entries replace all `base` entries for that `role`. All other `base` roles inherit unchanged.
+* **Shallow object merge:** Merge `geometry` (plus nested `geometry.fork`), `drivetrain`, and typed `Part` dimension objects one level deep.
+* **Notes and specs:** `variantNote` appends to `base.notes` with one space. `variantSpecs` appends to `base.specs` with `"; "`. Do not set both `variantNote` and `notes` on one variant. Do not set both `variantSpecs` and `specs` on one variant.
+* **Explicit identity:** Require `id` and `name` on every variant (plus `sizeLabel` on `FrameVariant`). Keep `supersedes` on variants only.
+* **Conformance:** Implementers must match [family-expansion-vectors.json](../spec/v0.1/conformance/family-expansion-vectors.json).
 
 ## Bundles and Presets
 
@@ -173,8 +187,8 @@ Strings in `Interface.role`, `Mount`, and `Part.type` remain open in Layer 1 so 
 ## Schemas, Conformance, and Fixtures
 
 * [Common definitions](../spec/v0.1/common.schema.json)
-* [Frame schema](../spec/v0.1/frame.schema.json), [Part schema](../spec/v0.1/part.schema.json), [Bundle schema](../spec/v0.1/bundle.schema.json), [Build schema](../spec/v0.1/build.schema.json)
-* [Catalog index schema](../spec/v0.1/catalog-index.schema.json)
-* [Slug conformance vectors](../spec/v0.1/conformance/slug-vectors.json)
+* [Frame schema](../spec/v0.1/frame.schema.json), [Frame family schema](../spec/v0.1/frame-family.schema.json), [Part schema](../spec/v0.1/part.schema.json), [Part family schema](../spec/v0.1/part-family.schema.json), [Bundle schema](../spec/v0.1/bundle.schema.json), [Build schema](../spec/v0.1/build.schema.json)
+* [Catalog index schema](../spec/v0.1/catalog-index.schema.json), [Catalog families index schema](../spec/v0.1/catalog-families-index.schema.json)
+* [Slug conformance vectors](../spec/v0.1/conformance/slug-vectors.json), [Family expansion vectors](../spec/v0.1/conformance/family-expansion-vectors.json)
 * Valid fixtures: `spec/v0.1/examples/valid/`
 * Invalid fixtures and expected error codes: `spec/v0.1/examples/invalid/` (`expected.json`)

@@ -8,7 +8,9 @@ Apply these rules to `AGENTS.md` and all files in `docs/` (excluding historical 
 * **Use active voice:** Name the actor directly. Use imperatives for instructions.
 * **Use one word for one meaning:**
   * `Frame` for frame geometry, clearances, mounts, `Standards`, and frame `Provenance`.
+  * `FrameFamily` for a multi-size frame document (`.frame-family.json`) with shared `base` and explicit `variants[]`.
   * `Part` for an individual component record in a `.part.json` file.
+  * `PartFamily` for a multi-variant part document (`.part-family.json`) with shared `base` and explicit `variants[]`.
   * `Bundle` for a preset that references individual `Part` IDs in a `.bundle.json` file.
   * `Build` for one build configuration that references a `Frame`.
   * `Catalog` for the curated records under `catalog/` and the compiled index.
@@ -30,8 +32,8 @@ Apply these rules to `AGENTS.md` and all files in `docs/` (excluding historical 
 
 ## Schema Sync and Verification
 
-* **Keep layers aligned:** Update `spec/v0.1/*.schema.json`, `spec/v0.1/registries/*.json`, `src/vocab.ts`, `src/specRules.ts`, and `spec/v0.1/examples/` together for every schema change.
-* **Keep core runtime-agnostic:** Files in `src/` outside `src/node/` and `src/cli/` must not import `node:*` modules. Strict-CSP environments require Ajv standalone compilation.
+* **Keep layers aligned:** Update `spec/v0.1/*.schema.json` (including `frame-family.schema.json`, `part-family.schema.json`, and `catalog-families-index.schema.json`), `spec/v0.1/registries/*.json`, `src/vocab.ts`, `src/family.ts`, `src/catalogIndex.ts`, `src/specRules.ts`, and `spec/v0.1/examples/` together for every schema change.
+* **Keep core runtime-agnostic:** Files in `src/` outside `src/node/` and `src/cli/` must not import `node:*` modules. Keep `src/family.ts`, `src/catalogIndex.ts`, and `src/compatibility.ts` free of `ajv`. Strict-CSP environments require Ajv standalone compilation.
 * **Use canonical units:** Store `mm`, `deg`, `grams`, `ETRTO` bead seat diameter, `SHIS`, and `ISO 3166-1 alpha-2`.
 * **Verify every change:** Run `npm run check` and `node dist/src/cli/openbikespec.js validate --catalog` before finishing edits.
 

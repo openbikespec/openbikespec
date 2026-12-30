@@ -7,8 +7,10 @@ These rules govern every record under `catalog/`. `npm run validate` and `npm ru
 * **Use catalog namespace:** Start every `Frame`, `Part`, and `Bundle` ID with `openbikespec.org/` using ASCII `[a-z0-9-]` segments.
 * **Match path to ID:** Place each file at the exact path derived from its `id`:
   * `openbikespec.org/part/<brand>/<slug>` -> `catalog/parts/<brand>/<slug>.part.json`
+  * `openbikespec.org/part/<brand>/...` variants -> `catalog/parts/<brand>/<slug>.part-family.json`
   * `openbikespec.org/bundle/<brand>/<slug>` -> `catalog/bundles/<brand>/<slug>.bundle.json`
   * `openbikespec.org/frame/<brand>/<model>/<rev-or-year>/<size>` -> `catalog/frames/<brand>/<model>/<rev-or-year>/<size>.frame.json`
+  * `openbikespec.org/frame/<brand>/<model>/<rev-or-year>` sizes -> `catalog/frames/<brand>/<model>/<rev-or-year>.frame-family.json`
 * **Disambiguate variants:** Include key variant specs in `Part` IDs (for example, chainring teeth, cassette range, or crank arm length such as `-40t-170mm`).
 * **Prefer revision over year:** `mintFrameModelId` uses `revision` before `modelYear` when both are set. Use the manufacturer revision token, or `gen1`, `gen2`, and so on when the manufacturer defines none.
 * **Use slug helper:** Generate slugs with `src/id.ts` and romanize non-Latin names.
@@ -31,7 +33,9 @@ These rules govern every record under `catalog/`. `npm run validate` and `npm ru
 * **Cross-model SKU uniqueness:** Reject duplicate `(brand, sku)` across distinct `Part.model` records (`CATALOG_DUPLICATE_SKU`). Fit-distinct variants sharing one `Part.model` can share a manufacturer series code.
 * **Valid stock fork references:** `Frame.stockForkId`, when set, must match an existing `Part` ID with `type: "fork"`. Shared metrics in `Frame.geometry.fork` (`offsetMm`, `axleToCrownMm`, `travelMm`) must equal `Part.fork`. Frame interfaces must not conflict with stock fork interfaces.
 * **Valid stock shock references:** `Frame.stockShockId`, when set, must match an existing `Part` ID with `type: "rear_shock"`. Frame interfaces must not conflict with stock shock interfaces.
-* **Fit-distinct part variants:** Split purchase-time exclusive options (`freehub` on hubs and wheelsets, `spoke_holes`, `rotor_mount`) into separate `.part.json` records grouped by `Part.model`. Keep physically multi-compatible single hardware (such as `BSA-68`/`BSA-73` bottom brackets, `HG-11`/`HG-L2` cassettes, or `UDH`/`standard` frames) on one record.
+* **Fit-distinct part variants:** Split purchase-time exclusive options (`freehub` on hubs and wheelsets, `spoke_holes`, `rotor_mount`) into separate concrete `Part` records grouped by `Part.model`, or into variants inside one `.part-family.json` file. Keep physically multi-compatible single hardware (such as `BSA-68`/`BSA-73` bottom brackets, `HG-11`/`HG-L2` cassettes, or `UDH`/`standard` frames) on one record.
+* **Coexist singletons and families:** Keep single-record frames and parts as `.frame.json` or `.part.json`. Use `.frame-family.json` for multi-size frames and `.part-family.json` for families with two or more fit-distinct variants.
+* **Validate expanded family records:** Every variant inside a family must pass all Layer 1, Layer 2, and Catalog Hygiene checks, plus unique IDs across standalone and family files (`CATALOG_DUPLICATE_ID`). All `FrameFamily` variants must share one model ID (`CATALOG_FAMILY_MODEL_MISMATCH`). All `PartFamily` variants must share one `brand` and `type` (`CATALOG_FAMILY_BRAND_TYPE_MISMATCH`).
 
 ## Formatting
 

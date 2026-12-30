@@ -1,8 +1,13 @@
 # Consuming the Catalog
 
-`npm run build-index` compiles all validated files under `catalog/` into a single static JSON index at `dist/catalog-v0.1.json`, validated against [catalog-index.schema.json](../spec/v0.1/catalog-index.schema.json).
+`npm run build-index` compiles validated files under `catalog/` into two deterministic JSON indexes:
 
-## Index Shape
+* **`dist/catalog-v0.1.json`** (flat, [catalog-index.schema.json](../spec/v0.1/catalog-index.schema.json)): Pre-expands all families into flat `frames[]` and `parts[]`. Use this file for `jq`, DuckDB, one-off scripts, LLMs, and consumers that expect zero expansion code.
+* **`dist/catalog-families-v0.1.json`** (compact, [catalog-families-index.schema.json](../spec/v0.1/catalog-families-index.schema.json)): Ships standalone `frames[]` and `parts[]` alongside native `frameFamilies[]` and `partFamilies[]`. Use this file with the zero-dependency SDK helpers for interactive apps and smaller uncompressed payloads.
+
+Each artifact computes its own `contentHash` over its serialized payload. Do not compare `contentHash` across the two files.
+
+## Flat Index Shape (`catalog-v0.1.json`)
 
 ```json
 {
@@ -23,6 +28,29 @@
 * **`frames`:** Full single-size bare `OpenBikeSpecFrameDoc` records sorted deterministically by ID. Resolve `frame.stockForkId` and `frame.stockShockId` in the `parts` map to inspect OEM stock suspension specs. Apps can group frames by `(brand, model, revision/modelYear)` without losing per-size clearances, weights, or SKUs.
 * **`parts`:** Full `OpenBikeSpecPartDoc` records sorted deterministically by ID. Every catalog part sets `model` so apps can group fit-distinct variants by `(brand, model)`. Read structured fields from `part.fork`, `part.stem`, `part.handlebar`, `part.tire`, `part.crankset`, `part.cassette`, `part.seatpost`, `part.rotor`, `part.brake`, `part.rearDerailleur`, `part.frontDerailleur`, and `part.maxSystemWeightKg`.
 * **`bundles`:** Full `OpenBikeSpecBundleDoc` records sorted deterministically by ID.
+
+## Compact Families Index Shape (`catalog-families-v0.1.json`)
+
+```json
+{
+  "specVersion": "openbikespec/v0.1",
+  "indexVersion": 1,
+  "source": "openbikespec.org",
+  "generatedAt": "2026-12-30",
+  "contentHash": "<64-char sha256 hex>",
+  "frames": [],
+  "frameFamilies": [],
+  "parts": [],
+  "partFamilies": [],
+  "bundles": []
+}
+```
+
+Use the zero-dependency SDK helpers to expand or query either index shape without pulling in `ajv`:
+
+* **`openbikespec/family`:** Exports `expandFrameFamily`, `expandPartFamily`, and `mergeInterfacesByRole`.
+* **`openbikespec/catalog`:** Exports `isCatalogFamiliesIndex`, `expandCatalogIndex`, and `createCatalogLookup` (`getFrame`, `getPart`, `getBundle`, `getFrameFamilyForId`, `getPartFamilyForId`, `resolveStockFork`, `resolveStockShock`, `expandBundle`).
+* **Static browser modules:** `npm run build-site` copies `dist/src/compatibility.js`, `dist/src/family.js`, and `dist/src/catalogIndex.js` to `_site/v0.1/`.
 
 ## Expanding Bundles
 
@@ -58,7 +86,7 @@ Run the deterministic Layer 3 checker from the CLI:
 openbikespec compat --frame <id|file> [--index <file>] [--json] <part|bundle...>
 ```
 
-`openbikespec compat` expands bundle IDs, resolves `Frame.stockForkId` and `Frame.stockShockId` from the catalog index, validates standalone JSON files, and exits with code `1` on `mismatch`.
+`openbikespec compat` accepts either `catalog-v0.1.json` or `catalog-families-v0.1.json`, expands bundle IDs, resolves `Frame.stockForkId` and `Frame.stockShockId`, validates standalone JSON files, and exits with code `1` on `mismatch`. Pass a concrete variant ID (not a bare `.frame-family.json` or `.part-family.json` file).
 
 ## Offline-First Consumption
 
