@@ -25,6 +25,7 @@ These rules govern every record under `catalog/`. `npm run validate` and `npm ru
 * **Single metadata home:** Place `sourceUrl` (`https://`) and `asOf` (`YYYY-MM-DD`) on the entity object only, not the root document.
 * **No `quantity` on parts:** Omit `quantity` on catalog `.part.json` records; put counts on `BundleItem.quantity`.
 * **Path matches ID:** File path must match `expectedCatalogRelPath(id, kind)`.
+* **Brand namespace matches slug:** `Part`, `PartFamily`, and `Bundle` IDs with a `brand` must start with `openbikespec.org/<kind>/<slugify(brand)>/` (`CATALOG_ID_NAMESPACE`).
 * **Frame ID matches helper:** `Frame.id` must equal `mintFrameId(frame)` (`CATALOG_FRAME_ID_MISMATCH`).
 * **Zero warnings:** `openbikespec validate --catalog` fails on any Layer 2 warning in `catalog/` files or valid fixtures.
 * **Valid bundle references:** Every `partId` inside `bundle.items` must match an existing `Part` ID in `catalog/parts/`. Bundles must pass internal compatibility with zero mismatches and zero unknown parts (`CATALOG_BUNDLE_INCOMPATIBLE`).
