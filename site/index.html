@@ -70,6 +70,18 @@
             grid-template-columns: repeat(3, minmax(0, 1fr));
           }
         }
+
+        .status-grid {
+          display: grid;
+          grid-template-columns: 1fr;
+          border-block-start: 1px solid var(--rule-hairline);
+        }
+
+        @media (min-width: 640px) {
+          .status-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+          }
+        }
       }
 
       @layer components {
@@ -337,6 +349,62 @@
           font-size: var(--text-sm);
           line-height: 1.5;
           color: var(--ink-muted);
+        }
+
+        .status-intro {
+          padding: 0.9rem 1.25rem;
+          font-size: var(--text-sm);
+          line-height: 1.55;
+          color: var(--ink-muted);
+          max-inline-size: 74ch;
+        }
+
+        .status-intro code,
+        .status-cell code,
+        .status-note code {
+          font-size: var(--text-sm);
+          color: var(--ink);
+        }
+
+        .status-cell {
+          padding: 0.95rem 1.25rem;
+          display: flex;
+          flex-direction: column;
+          gap: 0.375rem;
+        }
+
+        @media (max-width: 639px) {
+          .status-cell:not(:last-child) {
+            border-block-end: 1px solid var(--rule-hairline);
+          }
+        }
+
+        @media (min-width: 640px) {
+          .status-cell:not(:last-child) {
+            border-inline-end: 1px solid var(--rule-hairline);
+          }
+        }
+
+        .status-note {
+          padding: 0.7rem 1.25rem;
+          background-color: var(--surface-recessed);
+          border-block-start: 1px solid var(--rule-hairline);
+          font-size: var(--text-sm);
+          color: var(--ink-muted);
+        }
+
+        .status-link {
+          color: var(--accent);
+          font-weight: 600;
+          text-decoration-color: var(--accent-border);
+          text-underline-offset: 0.2em;
+        }
+
+        @media (hover: hover) {
+          .status-link:hover {
+            color: var(--accent-hover);
+            text-decoration-color: var(--accent-hover);
+          }
         }
 
         @media (pointer: coarse) {
@@ -646,6 +714,32 @@
             </div>
           </div>
         </section>
+
+        <section id="status" aria-labelledby="status-heading">
+          <h2 id="status-heading" class="visually-hidden">Pre-1.0 status and deferred decisions</h2>
+          <div class="sheet">
+            <div class="diagram-bar">
+              <span><strong>PRE-1.0 STATUS</strong> · EVOLVING &amp; DEFERRED</span>
+              <span>SPEC: openbikespec/v0.1</span>
+            </div>
+            <p class="status-intro">
+              <code>openbikespec/v0.1</code> is pre-1.0. Core <code>Frame</code>, <code>Part</code>, <code>Bundle</code>, and family shapes are stabilizing, while breaking refinements can still ship before <code>v1.0</code> when real hardware exposes gaps (such as <code>v0.5.0</code> brand-slug canonicalization).
+            </p>
+            <div class="status-grid">
+              <div class="status-cell">
+                <h3 class="value-title">Experimental today (may change before v0.2)</h3>
+                <p class="value-desc"><code>Build</code> documents (<code>kind: "build"</code> including <code>setup</code> and <code>feel</code>) and <code>Frame.profile</code> tube geometry.</p>
+              </div>
+              <div class="status-cell">
+                <h3 class="value-title">Deferred modeling decisions</h3>
+                <p class="value-desc">Direct-mount cockpit clamps (<code>I-Spec EV</code>, <code>MMX</code>) and integrated bar-stems; electronic ecosystems (Di2/e-bike wiring, gear lockouts); wheelbuilding geometry (<code>ERD</code>, hub flange offsets) and suspension kinematics; plus active catalog edge cases (proprietary-steerer OEM forks, LINKGLIDE vs. HG 11-speed cog pitch separation, rack-mount interfaces, and remaining small part-family migrations).</p>
+              </div>
+            </div>
+            <p class="status-note">
+              Track open gaps and the First-Principles Schema Gate in <a href="https://github.com/openbikespec/openbikespec/blob/main/docs/GOVERNANCE.md" class="status-link">docs/GOVERNANCE.md</a>.
+            </p>
+          </div>
+        </section>
       </main>
 
       <footer class="site-footer">
@@ -662,7 +756,7 @@
         l1: {
           label: 'Layer 1',
           title: 'OEM data and JSON format',
-          desc: 'Frames, parts, and groupset bundles from official manufacturer sheets.',
+          desc: 'Frames, frame families, parts, part families, and groupset bundles from official manufacturer sheets.',
           snippetLabel: 'Frame record',
           code: `{
   "id": "openbikespec.org/frame/surly/karate-monkey/gen3/m",

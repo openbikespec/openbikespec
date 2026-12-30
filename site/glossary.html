@@ -1285,7 +1285,7 @@
           <div class="sheet terms-grid">
             <div class="term-cell">
               <h3 class="term-title">Spec layers</h3>
-              <p class="term-body"><strong>Layer 1 (OEM data):</strong> JSON wire format, types, and numeric bounds for frames, parts, bundles, and builds from official manufacturer sheets.</p>
+              <p class="term-body"><strong>Layer 1 (OEM data):</strong> JSON wire format, types, and numeric bounds for frames, frame families, parts, part families, bundles, and builds from official manufacturer sheets.</p>
               <p class="term-body"><strong>Layer 2 (Canonicalization):</strong> Shared canonical names for mechanical interfaces across brands, plus single-record validation that catches internal contradictions.</p>
               <p class="term-body"><strong>Layer 3 (Compatibility):</strong> Reference library and CLI that checks frame-to-part and part-to-part fit, separating hard conflicts from warnings.</p>
               <p class="term-body"><strong>App layer (For builders):</strong> Consumer apps built directly on the catalog, or custom fields like prices and wear logs stored in <code>extensions</code>.</p>
@@ -1298,7 +1298,9 @@
             <div class="term-cell">
               <h3 class="term-title">Record kinds</h3>
               <p class="term-body"><code>Frame</code>: One bare frame size, including geometry, clearances, mounts, and mechanical interfaces.</p>
+              <p class="term-body"><code>FrameFamily</code> (<code>frame_family</code>): Shared <code>base</code> plus per-size <code>variants[]</code> that expand deterministically to concrete <code>Frame</code> records.</p>
               <p class="term-body"><code>Part</code>: One physical component record such as a fork, wheelset, crankset, derailleur, or tire.</p>
+              <p class="term-body"><code>PartFamily</code> (<code>part_family</code>): Shared <code>base</code> plus fit-distinct <code>variants[]</code> that expand deterministically to concrete <code>Part</code> records.</p>
               <p class="term-body"><code>Bundle</code>: A named preset referencing individual <code>partId</code> records, such as a groupset.</p>
               <p class="term-body"><code>Build</code> (experimental): One build configuration pairing a frame with selected parts and setup overrides.</p>
             </div>
@@ -1323,7 +1325,7 @@
             </div>
             <div class="term-cell">
               <h3 class="term-title">IDs and extensions</h3>
-              <p class="term-body">Public records use immutable <code>openbikespec.org/...</code> IDs. Store app-owned metadata such as prices, SKUs, or wear logs inside <code>extensions.&lt;appName&gt;</code>; validators leave that namespace untouched.</p>
+              <p class="term-body">Public records use immutable <code>openbikespec.org/...</code> IDs. Store app-owned metadata such as prices, store SKUs, or wear logs inside <code>extensions.&lt;appName&gt;</code>; validators leave that namespace untouched.</p>
             </div>
           </div>
         </section>

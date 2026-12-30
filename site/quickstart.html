@@ -494,7 +494,7 @@ const stockFork = lookup.resolveStockFork(frame);</code></pre>
           <div class="recipe-header">
             <h2 id="compat-heading" class="recipe-title">Expand a bundle and check compatibility</h2>
             <p class="recipe-desc">
-              Skip optional bundle items unless selected, then pass <code>{ frame, stockFork }</code> to <code>evaluateBuildCompatibility()</code>. Including a replacement <code>type: "fork"</code> checks the fork against <code>frame.interfaces</code> and supersedes <code>stockFork</code> for front-end parts.
+              Use <code>lookup.expandBundle(..., { includeOptional: false })</code> to skip optional bundle items unless selected, then pass <code>{ frame, stockFork }</code> to <code>evaluateBuildCompatibility()</code>. Including a replacement <code>type: "fork"</code> checks the fork against <code>frame.interfaces</code> and supersedes <code>stockFork</code> for front-end parts.
             </p>
           </div>
           <div class="sheet">
@@ -506,26 +506,21 @@ const stockFork = lookup.resolveStockFork(frame);</code></pre>
                   <span class="copy-status" role="status"></span>
                 </span>
               </div>
-              <pre role="region" aria-labelledby="compat-ts-label" tabindex="0" class="code-block"><code id="compat-ts-code">import { evaluateBuildCompatibility } from 'openbikespec';
-import catalog from './catalog-v0.1.json' with { type: 'json' };
+              <pre role="region" aria-labelledby="compat-ts-label" tabindex="0" class="code-block"><code id="compat-ts-code">import { createCatalogLookup } from 'openbikespec/catalog';
+import { evaluateBuildCompatibility } from 'openbikespec/compatibility';
+import catalog from './catalog-families-v0.1.json' with { type: 'json' };
 
-const frames = new Map(catalog.frames.map((doc) =&gt; [doc.frame.id, doc.frame]));
-const parts = new Map(catalog.parts.map((doc) =&gt; [doc.part.id, doc.part]));
-const bundles = new Map(catalog.bundles.map((doc) =&gt; [doc.bundle.id, doc.bundle]));
+const lookup = createCatalogLookup(catalog);
+const frame = lookup.getFrame('openbikespec.org/frame/surly/karate-monkey/gen3/m')!;
+const stockFork = lookup.resolveStockFork(frame);
 
-const frame = frames.get('openbikespec.org/frame/surly/karate-monkey/gen3/m')!;
-const stockFork = frame.stockForkId ? parts.get(frame.stockForkId) : undefined;
-const groupset = bundles.get('openbikespec.org/bundle/shimano/deore-xt-m8100-1x12-10-51t')!;
-
-const buildParts = groupset.items
-  .filter((item) =&gt; !item.optional)
-  .map((item) =&gt; parts.get(item.partId))
-  .filter((part) =&gt; part !== undefined);
-
-buildParts.push(
-  parts.get('openbikespec.org/part/dt-swiss/ex-1700-classic-30-29-boost-centerlock-micro-spline')!,
-  parts.get('openbikespec.org/part/maxxis/aspen-29x2-40-maxxspeed-120tpi-exo-tr')!,
-);
+const buildParts = [
+  ...lookup.expandBundle('openbikespec.org/bundle/shimano/deore-xt-m8100-1x12-10-51t', {
+    includeOptional: false,
+  }),
+  lookup.getPart('openbikespec.org/part/dt-swiss/ex-1700-classic-30-29-boost-centerlock-micro-spline')!,
+  lookup.getPart('openbikespec.org/part/maxxis/aspen-29x2-40-maxxspeed-120tpi-exo-tr')!,
+];
 
 const verdict = evaluateBuildCompatibility(buildParts, { frame, stockFork });
 // verdict.status: "compatible" | "no_known_conflicts" | "mismatch" | "unknown"
@@ -569,13 +564,15 @@ const verdict = evaluateBuildCompatibility(buildParts, { frame, stockFork });
                   <span class="copy-status" role="status"></span>
                 </span>
               </div>
-              <pre role="region" aria-labelledby="weights-ts-label" tabindex="0" class="code-block"><code id="weights-ts-code">const items = [
+              <pre role="region" aria-labelledby="weights-ts-label" tabindex="0" class="code-block"><code id="weights-ts-code">const groupset = lookup.getBundle('openbikespec.org/bundle/shimano/deore-xt-m8100-1x12-10-51t')!;
+
+const items = [
   ...(stockFork ? [{ part: stockFork, qty: 1 }] : []),
   ...groupset.items
     .filter((item) =&gt; !item.optional)
-    .map((item) =&gt; ({ part: parts.get(item.partId), qty: item.quantity ?? 1 })),
-  { part: parts.get('openbikespec.org/part/dt-swiss/ex-1700-classic-30-29-boost-centerlock-micro-spline'), qty: 1 },
-  { part: parts.get('openbikespec.org/part/maxxis/aspen-29x2-40-maxxspeed-120tpi-exo-tr'), qty: 2 },
+    .map((item) =&gt; ({ part: lookup.getPart(item.partId), qty: item.quantity ?? 1 })),
+  { part: lookup.getPart('openbikespec.org/part/dt-swiss/ex-1700-classic-30-29-boost-centerlock-micro-spline'), qty: 1 },
+  { part: lookup.getPart('openbikespec.org/part/maxxis/aspen-29x2-40-maxxspeed-120tpi-exo-tr'), qty: 2 },
 ];
 
 let knownGrams = frame.weightGrams ?? 0;
@@ -630,7 +627,7 @@ const verdict = evaluateBuildCompatibility([wheelset], { frame, stockFork });</c
           <div class="recipe-header">
             <h2 id="validation-heading" class="recipe-title">Validate records and attach app data</h2>
             <p class="recipe-desc">
-              <code>validateDocument()</code> runs Layer 1 JSON Schema checks and Layer 2 canonicalization rules. Place app-owned fields such as prices, SKUs, or measured weights inside <code>extensions</code> so records stay valid.
+              <code>validateDocument()</code> runs Layer 1 JSON Schema checks and Layer 2 canonicalization rules. Place app-owned fields such as prices, store SKUs, or measured weights inside <code>extensions</code> so records stay valid.
             </p>
           </div>
           <div class="sheet">
@@ -642,25 +639,32 @@ const verdict = evaluateBuildCompatibility([wheelset], { frame, stockFork });</c
                   <span class="copy-status" role="status"></span>
                 </span>
               </div>
-              <pre role="region" aria-labelledby="validate-ts-label" tabindex="0" class="code-block"><code id="validate-ts-code">import { validateDocument, validateCatalogIndex } from 'openbikespec';
-import catalog from './catalog-v0.1.json' with { type: 'json' };
+              <pre role="region" aria-labelledby="validate-ts-label" tabindex="0" class="code-block"><code id="validate-ts-code">import { validateDocument, validateCatalogFamiliesIndex } from 'openbikespec';
+import { createCatalogLookup } from 'openbikespec/catalog';
+import catalog from './catalog-families-v0.1.json' with { type: 'json' };
 
-const cassetteDoc = structuredClone(
-  catalog.parts.find((doc) =&gt; doc.part.id === 'openbikespec.org/part/shimano/cs-m8100-12-10-51t')!,
+const lookup = createCatalogLookup(catalog);
+const part = structuredClone(
+  lookup.getPart('openbikespec.org/part/shimano/cs-m8100-12-10-51t')!,
 );
 
-cassetteDoc.part.extensions = {
+part.extensions = {
   weightSheet: { measuredGrams: 468 },
-  partSwapper: { msrpUsd: 175, mpn: 'ICSM8100051' },
+  partSwapper: { msrpUsd: 175, storeSku: 'CS-M8100-51' },
 };
 
-const result = validateDocument(cassetteDoc);
+const result = validateDocument({
+  specVersion: 'openbikespec/v0.1',
+  kind: 'part',
+  part,
+});
 // result.valid === true, result.errors === [], result.warnings === []
 
-const indexCheck = validateCatalogIndex(catalog);</code></pre>
+// Use validateCatalogIndex(flatCatalog) for flat catalog-v0.1.json
+const indexCheck = validateCatalogFamiliesIndex(catalog);</code></pre>
             </div>
             <p class="recipe-note">
-              <code>validateDocument()</code> compiles Ajv schemas at runtime. Strict-CSP environments such as Chrome extensions (MV3) require Ajv standalone compilation, while <code>compatibility.js</code> runs without Ajv.
+              <code>validateDocument()</code> compiles Ajv schemas at runtime. Strict-CSP environments such as Chrome extensions (MV3) require Ajv standalone compilation, while <code>catalogIndex.js</code>, <code>family.js</code>, and <code>compatibility.js</code> run without Ajv.
             </p>
           </div>
         </section>
@@ -681,20 +685,20 @@ const indexCheck = validateCatalogIndex(catalog);</code></pre>
                   <span class="copy-status" role="status"></span>
                 </span>
               </div>
-              <pre role="region" aria-labelledby="cli-sh-label" tabindex="0" class="code-block"><code id="cli-sh-code"># Check compatibility using catalog IDs against a downloaded index
+              <pre role="region" aria-labelledby="cli-sh-label" tabindex="0" class="code-block"><code id="cli-sh-code"># Check compatibility against catalog-families-v0.1.json (flat catalog-v0.1.json also works)
 openbikespec compat \
-  --index ./catalog-v0.1.json \
+  --index ./catalog-families-v0.1.json \
   --frame openbikespec.org/frame/surly/karate-monkey/gen3/m \
   openbikespec.org/bundle/shimano/deore-xt-m8100-1x12-10-51t \
   openbikespec.org/part/dt-swiss/ex-1700-classic-30-29-boost-centerlock-micro-spline
 
 # Machine-readable JSON output for scripts and CI
-openbikespec compat --index ./catalog-v0.1.json --json \
+openbikespec compat --index ./catalog-families-v0.1.json --json \
   --frame openbikespec.org/frame/surly/karate-monkey/gen3/m \
   openbikespec.org/part/dt-swiss/ex-1700-classic-30-29-boost-centerlock-micro-spline
 
-# Validate standalone JSON files (Layer 1 schema + Layer 2 rules)
-openbikespec validate path/to/part.part.json</code></pre>
+# Validate standalone or family JSON files (Layer 1 schema + Layer 2 rules)
+openbikespec validate path/to/part.part.json path/to/model.frame-family.json</code></pre>
             </div>
           </div>
         </section>
@@ -703,7 +707,7 @@ openbikespec validate path/to/part.part.json</code></pre>
           <div class="recipe-header">
             <h2 id="endpoints-heading" class="recipe-title">Published endpoints</h2>
             <p class="recipe-desc">
-              Static schemas, registries, conformance vectors, the compiled catalog index, and the browser compatibility module served from <code>openbikespec.org</code>.
+              Static schemas, registries, conformance vectors, compiled catalog indexes, and zero-dependency browser modules served from <code>openbikespec.org</code>.
             </p>
           </div>
           <div class="sheet endpoints-grid">

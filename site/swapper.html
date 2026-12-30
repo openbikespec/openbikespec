@@ -892,7 +892,7 @@
           <div class="overview-col">
             <h2 class="section-heading">What this demo uses</h2>
             <ul class="overview-list">
-              <li><strong>Catalog geometry:</strong> Renders each frame, fork, wheel, and stay width directly from published dimensions in <code>catalog-v0.1.json</code>.</li>
+              <li><strong>Catalog geometry:</strong> Renders each frame, fork, wheel, and stay width directly from published dimensions in <code>catalog-families-v0.1.json</code> (expanded via <code>catalogIndex.js</code>).</li>
               <li><strong>Mechanical fit checks:</strong> Runs <code>evaluateBuildCompatibility()</code> in the browser to separate hard mismatches from spacer or clearance warnings.</li>
               <li><strong>Inspectable records:</strong> Exposes every active frame, groupset, and part record alongside the raw JSON output.</li>
             </ul>
@@ -2742,8 +2742,8 @@
           const isTimeout = err instanceof DOMException && err.name === 'TimeoutError';
           loadBanner.classList.add('status-banner--err');
           loadBanner.textContent = isTimeout
-            ? 'Loading ./catalog-v0.1.json timed out after 15 seconds. Refresh to retry.'
-            : `Could not load ./catalog-v0.1.json (${err.message}). Serve _site/ over HTTP (for example: npx serve _site or python3 -m http.server -d _site).`;
+            ? 'Loading the catalog index timed out after 15 seconds. Refresh to retry.'
+            : `Could not load the catalog index (${err.message}). Serve _site/ over HTTP (for example: npx serve _site or python3 -m http.server -d _site).`;
           document.getElementById('strip-verdict').textContent = 'Verdict: Error';
           document.getElementById('strip-verdict').dataset.status = 'err';
           document.getElementById('inspector-heading').textContent = 'Catalog unavailable';

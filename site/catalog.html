@@ -1389,6 +1389,35 @@
         return Array.isArray(countries) && countries.length > 0 ? countries.join(', ') : 'Unpublished';
       }
 
+      function fmtRangeMm(range) {
+        if (!range || typeof range !== 'object') return undefined;
+        const hasMin = typeof range.min === 'number';
+        const hasMax = typeof range.max === 'number';
+        if (hasMin && hasMax) {
+          if (range.min === 0 && range.max === 0) return '0 mm (rigid only)';
+          return range.min === range.max ? `${range.min} mm` : `${range.min}–${range.max} mm`;
+        }
+        if (hasMin) return `min ${range.min} mm`;
+        if (hasMax) return `max ${range.max} mm`;
+        return undefined;
+      }
+
+      function makeSupersedesNode(supersedesId, kind) {
+        const wrap = el('p', 'prose-note', 'Supersedes: ');
+        const exists = kind === 'frames'
+          ? Boolean(state.lookup.getFrame(supersedesId))
+          : Boolean(state.lookup.getPart(supersedesId));
+        if (exists) {
+          const btn = el('button', 'inline-link', supersedesId);
+          btn.type = 'button';
+          btn.addEventListener('click', () => selectRecord(supersedesId, kind));
+          wrap.append(btn);
+        } else {
+          wrap.append(el('code', '', supersedesId));
+        }
+        return wrap;
+      }
+
       function fmtValue(val) {
         if (val === null || val === undefined) return '—';
         if (typeof val === 'boolean') return val ? 'Yes' : 'No';
@@ -2701,6 +2730,7 @@
         );
         const frameMetaParts = [frame.discipline, frame.material, frame.barStyle].filter(Boolean);
         if (frameMetaParts.length > 0) metaLine.append(` · ${frameMetaParts.join(' · ')}`);
+        if (frame.sku) metaLine.append(` · SKU ${frame.sku}`);
         const idEl = el('div', 'detail-id', frame.id);
         idEl.id = 'active-record-id';
         main.append(el('h2', 'detail-title', frame.name), metaLine, idEl);
@@ -2719,26 +2749,26 @@
         addMetaCell(dl, 'Weight', fmtWeight(frame.weightGrams) + (frame.weightSource ? ` (${frame.weightSource})` : ''), { unpublished: typeof frame.weightGrams !== 'number' });
         addMetaCell(dl, 'Origin', fmtOrigin(frame.provenance), { unpublished: !frame.provenance?.originCountries?.length });
         const stockFork = state.lookup.resolveStockFork(frame);
+        const stockShock = state.lookup.resolveStockShock(frame);
         if (stockFork) {
           const btn = el('button', 'inline-link', `${stockFork.model || stockFork.name} →`);
           btn.type = 'button';
           btn.addEventListener('click', () => selectRecord(stockFork.id, 'parts'));
           addMetaCell(dl, 'Stock Fork', btn);
-        } else if (frame.stockShockId) {
-          const stockShock = state.lookup.resolveStockShock(frame);
-          if (stockShock) {
-            const btn = el('button', 'inline-link', `${stockShock.model || stockShock.name} →`);
-            btn.type = 'button';
-            btn.addEventListener('click', () => selectRecord(stockShock.id, 'parts'));
-            addMetaCell(dl, 'Stock Shock', btn);
-          } else {
-            addMetaCell(dl, 'Max System', frame.maxSystemWeightKg ? `${frame.maxSystemWeightKg} kg` : 'Unpublished', { unpublished: !frame.maxSystemWeightKg });
-          }
+        } else if (stockShock) {
+          const btn = el('button', 'inline-link', `${stockShock.model || stockShock.name} →`);
+          btn.type = 'button';
+          btn.addEventListener('click', () => selectRecord(stockShock.id, 'parts'));
+          addMetaCell(dl, 'Stock Shock', btn);
         } else {
           addMetaCell(dl, 'Max System', frame.maxSystemWeightKg ? `${frame.maxSystemWeightKg} kg` : 'Unpublished', { unpublished: !frame.maxSystemWeightKg });
         }
         addMetaCell(dl, 'Verified', makeSourceNode(frame.sourceUrl, frame.asOf));
         container.append(dl);
+
+        if (frame.supersedes) {
+          container.append(makeSupersedesNode(frame.supersedes, 'frames'));
+        }
 
         if (activeVar?.raw?.variantNote) {
           const callout = el('div', 'callout callout--warn');
@@ -2809,9 +2839,33 @@
           const dtTable = buildKeyValueTable('Drivetrain Limits', 'tbl-dt-cap', Object.entries(frame.drivetrain));
           if (dtTable) rightStack.append(dtTable);
         }
+        const limitEntries = [
+          ['forkTravelRangeMm', fmtRangeMm(frame.forkTravelRangeMm)],
+          ['maxForkAxleToCrownMm', frame.maxForkAxleToCrownMm !== undefined ? `${frame.maxForkAxleToCrownMm} mm` : undefined],
+          ['maxSystemWeightKg', frame.maxSystemWeightKg !== undefined ? `${frame.maxSystemWeightKg} kg` : undefined],
+          ['riderHeightMm', fmtRangeMm(frame.riderHeightMm)],
+          ['chainstayRangeMm', fmtRangeMm(frame.geometry?.chainstayRangeMm)],
+          ['settingLabel', frame.geometry?.settingLabel],
+        ];
+        const limitsTable = buildKeyValueTable('Frame Limits & Geometry Details', 'tbl-frame-limits-cap', limitEntries);
+        if (limitsTable) rightStack.append(limitsTable);
         if (frame.geometry?.fork) {
           const fkTable = buildKeyValueTable('Geometry Fork Spec', 'tbl-geo-fork-cap', Object.entries(frame.geometry.fork));
           if (fkTable) rightStack.append(fkTable);
+        }
+        if (stockFork && stockShock) {
+          const rSec = el('div', 'section-block');
+          rSec.append(el('h3', 'section-title', 'Stock Shock'));
+          const refList = el('ul', 'ref-list');
+          refList.setAttribute('role', 'list');
+          const li = el('li', 'ref-item');
+          const btn = el('button', 'inline-link', `${stockShock.model || stockShock.name} →`);
+          btn.type = 'button';
+          btn.addEventListener('click', () => selectRecord(stockShock.id, 'parts'));
+          li.append(btn, el('span', 'ref-kind', stockShock.id));
+          refList.append(li);
+          rSec.append(refList);
+          rightStack.append(rSec);
         }
         if (rightStack.children.length > 0) cols.append(rightStack);
         container.append(cols);
@@ -2857,6 +2911,7 @@
         const kindText = group.sourceKind === 'part_family' ? 'part_family' : group.sourceKind === 'model_group' ? `model group (${group.variants.length})` : 'part';
         metaLine.append(el('span', group.sourceKind === 'part_family' ? 'detail-meta-kind' : '', kindText));
         if (part.type) metaLine.append(` · ${part.type}`);
+        if (part.sku) metaLine.append(` · SKU ${part.sku}`);
         if (fitDisp) metaLine.append(' ', makeBadge(fitDisp.label, fitDisp.variant));
         const idEl = el('div', 'detail-id', part.id);
         idEl.id = 'active-record-id';
@@ -2886,6 +2941,10 @@
         addMetaCell(dl, 'Origin', fmtOrigin(part.provenance), { unpublished: !part.provenance?.originCountries?.length });
         addMetaCell(dl, 'Verified', makeSourceNode(part.sourceUrl, part.asOf));
         container.append(dl);
+
+        if (part.supersedes) {
+          container.append(makeSupersedesNode(part.supersedes, 'parts'));
+        }
 
         if (part.specs) {
           container.append(el('p', 'prose-note', part.specs));
