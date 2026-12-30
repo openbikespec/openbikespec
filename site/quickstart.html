@@ -456,7 +456,7 @@
           <div class="recipe-header">
             <h2 id="install-heading" class="recipe-title">Install and load the catalog</h2>
             <p class="recipe-desc">
-              <code>catalog-v0.1.json</code> wraps each record inside <code>{ frame }</code>, <code>{ part }</code>, or <code>{ bundle }</code> alongside <code>specVersion</code>, <code>generatedAt</code>, and <code>contentHash</code>. Unwrap each array into a <code>Map</code> keyed by canonical ID.
+              Fetch the compact <code>catalog-families-v0.1.json</code> index (native families plus standalone records) and pass it to <code>createCatalogLookup()</code> from <code>openbikespec/catalog</code>. Flat <code>catalog-v0.1.json</code> remains published for zero-expansion scripts like <code>jq</code> or DuckDB.
             </p>
           </div>
           <div class="sheet recipe-split">
@@ -469,7 +469,7 @@
                 </span>
               </div>
               <pre role="region" aria-labelledby="install-sh-label" tabindex="0" class="code-block"><code id="install-sh-code">npm install openbikespec
-curl -LO https://openbikespec.org/catalog-v0.1.json</code></pre>
+curl -LO https://openbikespec.org/catalog-families-v0.1.json</code></pre>
             </div>
             <div class="code-panel">
               <div class="code-header">
@@ -479,11 +479,12 @@ curl -LO https://openbikespec.org/catalog-v0.1.json</code></pre>
                   <span class="copy-status" role="status"></span>
                 </span>
               </div>
-              <pre role="region" aria-labelledby="install-ts-label" tabindex="0" class="code-block"><code id="install-ts-code">import catalog from './catalog-v0.1.json' with { type: 'json' };
+              <pre role="region" aria-labelledby="install-ts-label" tabindex="0" class="code-block"><code id="install-ts-code">import { createCatalogLookup } from 'openbikespec/catalog';
+import catalog from './catalog-families-v0.1.json' with { type: 'json' };
 
-const frames = new Map(catalog.frames.map((doc) =&gt; [doc.frame.id, doc.frame]));
-const parts = new Map(catalog.parts.map((doc) =&gt; [doc.part.id, doc.part]));
-const bundles = new Map(catalog.bundles.map((doc) =&gt; [doc.bundle.id, doc.bundle]));</code></pre>
+const lookup = createCatalogLookup(catalog);
+const frame = lookup.getFrame('openbikespec.org/frame/surly/karate-monkey/gen3/m')!;
+const stockFork = lookup.resolveStockFork(frame);</code></pre>
             </div>
           </div>
         </section>
@@ -595,7 +596,7 @@ for (const { part, qty } of items) {
           <div class="recipe-header">
             <h2 id="browser-heading" class="recipe-title">Use directly in the browser</h2>
             <p class="recipe-desc">
-              The compatibility engine has zero runtime dependencies and is published as a static ES module alongside the catalog index.
+              The catalog lookup, family expansion, and compatibility modules have zero runtime dependencies and are published as static ES modules alongside both catalog indexes.
             </p>
           </div>
           <div class="sheet">
@@ -607,17 +608,15 @@ for (const { part, qty } of items) {
                   <span class="copy-status" role="status"></span>
                 </span>
               </div>
-              <pre role="region" aria-labelledby="browser-js-label" tabindex="0" class="code-block"><code id="browser-js-code">import { evaluateBuildCompatibility } from 'https://openbikespec.org/v0.1/compatibility.js';
+              <pre role="region" aria-labelledby="browser-js-label" tabindex="0" class="code-block"><code id="browser-js-code">import { createCatalogLookup } from 'https://openbikespec.org/v0.1/catalogIndex.js';
+import { evaluateBuildCompatibility } from 'https://openbikespec.org/v0.1/compatibility.js';
 
-const res = await fetch('https://openbikespec.org/catalog-v0.1.json');
-const catalog = await res.json();
+const res = await fetch('https://openbikespec.org/catalog-families-v0.1.json');
+const lookup = createCatalogLookup(await res.json());
 
-const frame = catalog.frames.find(
-  (doc) =&gt; doc.frame.id === 'openbikespec.org/frame/surly/karate-monkey/gen3/m',
-)?.frame;
-const parts = new Map(catalog.parts.map((doc) =&gt; [doc.part.id, doc.part]));
-const stockFork = frame?.stockForkId ? parts.get(frame.stockForkId) : undefined;
-const wheelset = parts.get(
+const frame = lookup.getFrame('openbikespec.org/frame/surly/karate-monkey/gen3/m');
+const stockFork = frame ? lookup.resolveStockFork(frame) : undefined;
+const wheelset = lookup.getPart(
   'openbikespec.org/part/dt-swiss/ex-1700-classic-30-29-boost-centerlock-micro-spline',
 );
 
@@ -712,10 +711,13 @@ openbikespec validate path/to/part.part.json</code></pre>
               <ul role="list" class="endpoint-list">
                 <li><a href="./v0.1/common.schema.json" class="endpoint-link">/v0.1/common.schema.json</a></li>
                 <li><a href="./v0.1/frame.schema.json" class="endpoint-link">/v0.1/frame.schema.json</a></li>
+                <li><a href="./v0.1/frame-family.schema.json" class="endpoint-link">/v0.1/frame-family.schema.json</a></li>
                 <li><a href="./v0.1/part.schema.json" class="endpoint-link">/v0.1/part.schema.json</a></li>
+                <li><a href="./v0.1/part-family.schema.json" class="endpoint-link">/v0.1/part-family.schema.json</a></li>
                 <li><a href="./v0.1/bundle.schema.json" class="endpoint-link">/v0.1/bundle.schema.json</a></li>
                 <li><a href="./v0.1/build.schema.json" class="endpoint-link">/v0.1/build.schema.json</a></li>
                 <li><a href="./v0.1/catalog-index.schema.json" class="endpoint-link">/v0.1/catalog-index.schema.json</a></li>
+                <li><a href="./v0.1/catalog-families-index.schema.json" class="endpoint-link">/v0.1/catalog-families-index.schema.json</a></li>
               </ul>
             </div>
             <div class="endpoint-group">
@@ -726,12 +728,16 @@ openbikespec validate path/to/part.part.json</code></pre>
                 <li><a href="./v0.1/registries/part-types.json" class="endpoint-link">/v0.1/registries/part-types.json</a></li>
                 <li><a href="./v0.1/registries/bar-styles.json" class="endpoint-link">/v0.1/registries/bar-styles.json</a></li>
                 <li><a href="./v0.1/conformance/slug-vectors.json" class="endpoint-link">/v0.1/conformance/slug-vectors.json</a></li>
+                <li><a href="./v0.1/conformance/family-expansion-vectors.json" class="endpoint-link">/v0.1/conformance/family-expansion-vectors.json</a></li>
               </ul>
             </div>
             <div class="endpoint-group">
-              <h3 class="endpoint-heading">Catalog and browser module</h3>
+              <h3 class="endpoint-heading">Catalog and browser modules</h3>
               <ul role="list" class="endpoint-list">
-                <li><a href="./catalog-v0.1.json" class="endpoint-link">/catalog-v0.1.json (CC0-1.0)</a></li>
+                <li><a href="./catalog-families-v0.1.json" class="endpoint-link">/catalog-families-v0.1.json (CC0-1.0)</a></li>
+                <li><a href="./catalog-v0.1.json" class="endpoint-link">/catalog-v0.1.json (CC0-1.0, flat)</a></li>
+                <li><a href="./v0.1/catalogIndex.js" class="endpoint-link">/v0.1/catalogIndex.js (MIT)</a></li>
+                <li><a href="./v0.1/family.js" class="endpoint-link">/v0.1/family.js (MIT)</a></li>
                 <li><a href="./v0.1/compatibility.js" class="endpoint-link">/v0.1/compatibility.js (MIT)</a></li>
               </ul>
               <h3 class="endpoint-heading endpoint-heading--spaced">Package and source</h3>
