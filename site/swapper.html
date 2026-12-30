@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light" />
-    <title>Part Swapper: OpenBikeSpec</title>
+    <title>Part Swapper Demo: OpenBikeSpec</title>
     <style>
       @layer base, layout, components;
 
@@ -928,7 +928,7 @@
         <nav class="primary-nav" aria-label="Primary">
           <ul>
             <li><a href="./" class="nav-link">Home</a></li>
-            <li><a href="./swapper.html" class="nav-link" aria-current="page">Part Swapper</a></li>
+            <li><a href="./swapper.html" class="nav-link" aria-current="page">Demo Playground</a></li>
             <li><a href="./catalog-v0.1.json" class="nav-link">Catalog JSON</a></li>
             <li><a href="https://www.npmjs.com/package/openbikespec" class="nav-link">npm</a></li>
             <li><a href="https://github.com/openbikespec/openbikespec" class="nav-link">GitHub</a></li>
@@ -939,7 +939,7 @@
       <main id="main-content" class="main-stack">
         <div class="intro-row">
           <div>
-            <h1 id="page-title" class="page-title" tabindex="-1">Part Swapper</h1>
+            <h1 id="page-title" class="page-title" tabindex="-1">Part Swapper Demo</h1>
             <p class="page-lead">
               Check mechanical compatibility across catalog frames and components.
             </p>
@@ -1414,15 +1414,27 @@
         };
       }
 
+      function getFindingPosition(item) {
+        const cmp = item.comparison ?? {};
+        const pos = String(cmp.position ?? '').toLowerCase();
+        if (pos === 'front' || pos === 'rear') return pos;
+        const text = String(item.message ?? cmp.reason ?? '');
+        const hasFront = /\bfront\b/i.test(text);
+        const hasRear = /\brear\b/i.test(text);
+        if (hasFront && !hasRear) return 'front';
+        if (hasRear && !hasFront) return 'rear';
+        return '';
+      }
+
       function classifyFinding(item) {
         const cmp = item.comparison ?? {};
         const role = cmp.role ?? '';
-        const pos = cmp.position ?? '';
+        const pos = getFindingPosition(item);
         const code = String(item.code ?? cmp.key ?? '').toUpperCase();
         const text = String(item.message ?? cmp.reason ?? item.partName ?? '').toUpperCase();
 
         if (role === 'tire_clearance' || code.includes('CLEARANCE') || code.includes('TIRE_') || code.includes('HOOKLESS') || code.includes('RIM_WIDTH')) {
-          return 'clearance';
+          return pos === 'front' ? 'headtube' : 'clearance';
         }
         if (pos === 'front' && (role === 'axle' || role === 'wheel_bsd' || role === 'brake_mount')) {
           return 'headtube';
@@ -1442,8 +1454,14 @@
         if (role === 'brake_mount' || role === 'rotor_mount' || role === 'brake_actuation' || role === 'rotor_diameter' || code.includes('BRAKE') || code.includes('ROTOR')) {
           return 'brake';
         }
-        if (text.includes('TIRE')) return 'clearance';
+        if (text.includes('TIRE')) return pos === 'front' ? 'headtube' : 'clearance';
         return null;
+      }
+
+      function isTireClearanceFinding(item) {
+        const role = item.comparison?.role ?? '';
+        const code = String(item.code ?? item.comparison?.key ?? '').toUpperCase();
+        return role === 'tire_clearance' || code.includes('CLEARANCE') || code.includes('TIRE_POSITION_CLEARANCE');
       }
 
       function evaluateAndMap(build) {
@@ -1455,6 +1473,9 @@
 
         const buckets = Object.fromEntries(JOINT_ORDER.map((id) => [id, { id, name: JOINT_META[id].name, mismatches: [], warnings: [] }]));
         const other = [];
+        let frontTireVisualErr = false;
+        let rearTireVisualErr = false;
+        let frontHubErr = false;
 
         for (const m of result.mismatches) {
           const cmp = m.comparison ?? {};
@@ -1465,6 +1486,13 @@
             partName: m.partName ?? 'Part',
             detail,
           };
+          if (cmp.role === 'axle' && cmp.position === 'front') frontHubErr = true;
+          if (isTireClearanceFinding(m)) {
+            const pos = getFindingPosition(m);
+            if (pos === 'front') frontTireVisualErr = true;
+            else if (pos === 'rear') rearTireVisualErr = true;
+            else { frontTireVisualErr = true; rearTireVisualErr = true; }
+          }
           const target = classifyFinding(m);
           if (target) buckets[target].mismatches.push(entry);
           else other.push(entry);
@@ -1477,10 +1505,18 @@
             partName: w.partName ?? 'Part',
             detail: w.message ?? 'Check compatibility note.',
           };
+          if (isTireClearanceFinding(w)) {
+            const pos = getFindingPosition(w);
+            if (pos === 'front') frontTireVisualErr = true;
+            else if (pos === 'rear') rearTireVisualErr = true;
+            else { frontTireVisualErr = true; rearTireVisualErr = true; }
+          }
           const target = classifyFinding(w);
           if (target) buckets[target].warnings.push(entry);
           else other.push(entry);
         }
+
+        const rearHubErr = buckets.hub.mismatches.length > 0;
 
         const joints = JOINT_ORDER.map((id) => {
           const b = buckets[id];
@@ -1491,10 +1527,7 @@
           return { id, name: b.name, status, mismatches: b.mismatches, warnings: b.warnings, items, primaryCode, primaryText };
         });
 
-        const tireVisualErr = buckets.clearance.mismatches.length > 0
-          || buckets.clearance.warnings.some((w) => String(w.code).toUpperCase().includes('TIRE_POSITION_CLEARANCE'));
-
-        return { result, joints, other, tireVisualErr };
+        return { result, joints, other, frontTireVisualErr, rearTireVisualErr, frontHubErr, rearHubErr };
       }
 
       function add3(a, b) {
@@ -1646,8 +1679,8 @@
         function pushWheelAssembly(center, bsdMm, tireMm, hubWidthMm, isRear) {
           const rimR = bsdMm / 2;
           const rimInnerR = rimR - 18;
-          const clearanceErr = isRear && evalData.tireVisualErr;
-          const hubErr = isRear && jMap.hub.status === 'err';
+          const clearanceErr = isRear ? evalData.rearTireVisualErr : evalData.frontTireVisualErr;
+          const hubErr = isRear ? evalData.rearHubErr : evalData.frontHubErr;
 
           pushCircleZ(center, -14, rimInnerR, 32, { stroke: '#4f565e', width: 0.9 });
           pushCircleZ(center, 14, rimInnerR, 32, { stroke: '#4f565e', width: 0.9 });
