@@ -1,0 +1,220 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "frame_family",
+  "frameFamily": {
+    "base": {
+      "brand": "Neuhaus Metalworks",
+      "model": "Hummingbird",
+      "revision": "core",
+      "discipline": "trail",
+      "material": "steel",
+      "tags": [
+        "hardtail",
+        "mtb",
+        "steel",
+        "29er",
+        "sliding-dropouts"
+      ],
+      "barStyle": "flat-bar",
+      "weightGrams": null,
+      "forkTravelRangeMm": {
+        "min": 120,
+        "max": 130
+      },
+      "geometry": {
+        "headTubeAngleDeg": 66,
+        "bbDropMm": 56,
+        "chainstayLengthMm": 420,
+        "chainstayRangeMm": {
+          "min": 420,
+          "max": 435
+        },
+        "fork": {
+          "travelMm": 120
+        }
+      },
+      "clearances": [
+        {
+          "bsdMm": 622,
+          "position": "rear",
+          "maxTireWidthMm": 66
+        }
+      ],
+      "drivetrain": {
+        "maxChainring1xTeeth": 34,
+        "chainlineRangeMm": {
+          "min": 52,
+          "max": 55
+        }
+      },
+      "mounts": [
+        {
+          "location": "down_tube",
+          "kind": "boss",
+          "bolts": 2,
+          "count": 1
+        },
+        {
+          "location": "seat_tube",
+          "kind": "boss",
+          "bolts": 2,
+          "count": 1
+        }
+      ],
+      "interfaces": [
+        {
+          "role": "axle",
+          "position": "rear",
+          "spec": "12x148"
+        },
+        {
+          "role": "bottom_bracket",
+          "spec": "BSA-73"
+        },
+        {
+          "role": "headset",
+          "position": "upper",
+          "spec": "IS42/28.6"
+        },
+        {
+          "role": "headset",
+          "position": "lower",
+          "spec": "IS52/40"
+        }
+      ],
+      "provenance": {
+        "originCountries": []
+      },
+      "sourceUrl": "https://neuhausmetalworks.com/products/hummingbird",
+      "asOf": "2026-12-20",
+      "notes": "Core Collection quad-butted heat-treated 4130 steel hardtail. Designed around 120mm fork (130mm max); offset and A2C unpublished."
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/frame/neuhaus-metalworks/hummingbird/core/s",
+        "name": "Neuhaus Metalworks Hummingbird Core (S)",
+        "sizeLabel": "S",
+        "geometry": {
+          "stackMm": 606,
+          "reachMm": 415,
+          "seatTubeAngleDeg": 74,
+          "headTubeLengthMm": 90,
+          "seatTubeLengthCtMm": 370,
+          "effectiveTopTubeMm": 589,
+          "wheelbaseMm": 1124
+        },
+        "interfaces": [
+          {
+            "role": "seatpost",
+            "spec": "31.6",
+            "params": {
+              "diameterMm": 31.6,
+              "maxInsertionMm": 250
+            }
+          }
+        ],
+        "variantNote": "Chainstay adjustable 420-435mm via sliding dropouts; wheelbase 1124mm is min (420mm). Max tire 29x2.6 in (66mm). Chainline 52-55mm. Rear brake mount type, stock slider hanger (UDH vs standard), origin country, weight, and standover are not published verbatim on product page."
+      },
+      {
+        "id": "openbikespec.org/frame/neuhaus-metalworks/hummingbird/core/m",
+        "name": "Neuhaus Metalworks Hummingbird Core (M)",
+        "sizeLabel": "M",
+        "geometry": {
+          "stackMm": 615,
+          "reachMm": 435,
+          "seatTubeAngleDeg": 74,
+          "headTubeLengthMm": 100,
+          "seatTubeLengthCtMm": 390,
+          "effectiveTopTubeMm": 611,
+          "wheelbaseMm": 1149
+        },
+        "interfaces": [
+          {
+            "role": "seatpost",
+            "spec": "31.6",
+            "params": {
+              "diameterMm": 31.6,
+              "maxInsertionMm": 270
+            }
+          }
+        ],
+        "variantNote": "Chainstay adjustable 420-435mm via sliding dropouts; wheelbase 1149mm is min (420mm). Max tire 29x2.6 in (66mm). Chainline 52-55mm. Rear brake mount type, stock slider hanger (UDH vs standard), origin country, weight, and standover are not published verbatim on product page."
+      },
+      {
+        "id": "openbikespec.org/frame/neuhaus-metalworks/hummingbird/core/ml",
+        "name": "Neuhaus Metalworks Hummingbird Core (ML)",
+        "sizeLabel": "ML",
+        "geometry": {
+          "stackMm": 634,
+          "reachMm": 455,
+          "seatTubeAngleDeg": 74.5,
+          "headTubeLengthMm": 120,
+          "seatTubeLengthCtMm": 420,
+          "effectiveTopTubeMm": 631,
+          "wheelbaseMm": 1177
+        },
+        "interfaces": [
+          {
+            "role": "seatpost",
+            "spec": "31.6",
+            "params": {
+              "diameterMm": 31.6,
+              "maxInsertionMm": 300
+            }
+          }
+        ],
+        "variantNote": "Chainstay adjustable 420-435mm via sliding dropouts; wheelbase 1177mm is min (420mm). Max tire 29x2.6 in (66mm). Chainline 52-55mm. Rear brake mount type, stock slider hanger (UDH vs standard), origin country, weight, and standover are not published verbatim on product page."
+      },
+      {
+        "id": "openbikespec.org/frame/neuhaus-metalworks/hummingbird/core/l",
+        "name": "Neuhaus Metalworks Hummingbird Core (L)",
+        "sizeLabel": "L",
+        "geometry": {
+          "stackMm": 652,
+          "reachMm": 470,
+          "seatTubeAngleDeg": 74.5,
+          "headTubeLengthMm": 140,
+          "seatTubeLengthCtMm": 440,
+          "effectiveTopTubeMm": 651,
+          "wheelbaseMm": 1200
+        },
+        "interfaces": [
+          {
+            "role": "seatpost",
+            "spec": "31.6",
+            "params": {
+              "diameterMm": 31.6,
+              "maxInsertionMm": 320
+            }
+          }
+        ],
+        "variantNote": "Chainstay adjustable 420-435mm via sliding dropouts; wheelbase 1200mm is min (420mm). Max tire 29x2.6 in (66mm). Chainline 52-55mm. Rear brake mount type, stock slider hanger (UDH vs standard), origin country, weight, and standover are not published verbatim on product page."
+      },
+      {
+        "id": "openbikespec.org/frame/neuhaus-metalworks/hummingbird/core/xl",
+        "name": "Neuhaus Metalworks Hummingbird Core (XL)",
+        "sizeLabel": "XL",
+        "geometry": {
+          "stackMm": 661,
+          "reachMm": 485,
+          "seatTubeAngleDeg": 74.5,
+          "headTubeLengthMm": 150,
+          "seatTubeLengthCtMm": 460,
+          "effectiveTopTubeMm": 668,
+          "wheelbaseMm": 1219
+        },
+        "interfaces": [
+          {
+            "role": "seatpost",
+            "spec": "31.6",
+            "params": {
+              "diameterMm": 31.6,
+              "maxInsertionMm": 340
+            }
+          }
+        ],
+        "variantNote": "Chainstay adjustable 420-435mm via sliding dropouts; wheelbase 1219mm is min (420mm). Max tire 29x2.6 in (66mm). Chainline 52-55mm. Rear brake mount type, stock slider hanger (UDH vs standard), origin country, weight, and standover are not published verbatim on product page."
+      }
+    ]
+  }
+}

@@ -1,0 +1,559 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "frame_family",
+  "frameFamily": {
+    "base": {
+      "brand": "Specialized",
+      "model": "Stumpjumper 15",
+      "modelYear": 2025,
+      "discipline": "trail",
+      "material": "carbon",
+      "barStyle": "flat-bar",
+      "weightGrams": null,
+      "maxSystemWeightKg": 125,
+      "geometry": {
+        "headTubeAngleDeg": 64.5,
+        "rearTravelMm": 145,
+        "fork": {
+          "offsetMm": 44
+        }
+      },
+      "drivetrain": {
+        "frontDerailleurCompatible": false,
+        "maxChainring1xTeeth": 34,
+        "chainlineRangeMm": {
+          "min": 55,
+          "max": 55
+        },
+        "mechanicalShiftingCompatible": false
+      },
+      "mounts": [
+        {
+          "location": "down_tube",
+          "kind": "boss",
+          "bolts": 2,
+          "count": 1
+        }
+      ],
+      "interfaces": [
+        {
+          "role": "axle",
+          "position": "rear",
+          "spec": "12x148"
+        },
+        {
+          "role": "bottom_bracket",
+          "spec": "BSA-73"
+        },
+        {
+          "role": "headset",
+          "position": "upper",
+          "spec": "IS42/28.6",
+          "note": "41.8x30.5x7mm 45x45 deg bearing seated in Specialized drop-in 0 deg or +/-1 deg upper headset cup"
+        },
+        {
+          "role": "headset",
+          "position": "lower",
+          "spec": "IS52/40",
+          "note": "52x40x7mm 45x45 deg bearing seated in Specialized spherical lower headset cup"
+        },
+        {
+          "role": "derailleur_hanger",
+          "spec": "UDH"
+        },
+        {
+          "role": "derailleur_hanger",
+          "spec": "standard"
+        }
+      ],
+      "provenance": {
+        "originCountries": []
+      },
+      "sourceUrl": "https://www.specialized.com/us/en/stumpjumper-15-pro-sram-x0-axs-fox-factory/p/4221403",
+      "asOf": "2026-12-27",
+      "notes": "2025 Stumpjumper 15 Carbon (FACT 11m chassis and rear-end, 2025 Stumpjumper Carbon User Manual Rev R7 06/26)."
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/frame/specialized/stumpjumper-15/2025/s1",
+        "name": "Specialized Stumpjumper 15 (S1)",
+        "sizeLabel": "S1",
+        "tags": [
+          "full-suspension",
+          "trail",
+          "all-mountain",
+          "carbon",
+          "mixed-wheel",
+          "flip-chip",
+          "udh",
+          "bsa"
+        ],
+        "stockShockId": "openbikespec.org/part/fox/float-factory-genie-210x52-5",
+        "forkTravelRangeMm": {
+          "min": 140,
+          "max": 150
+        },
+        "geometry": {
+          "stackMm": 608,
+          "reachMm": 400,
+          "seatTubeAngleDeg": 77,
+          "bbDropMm": 41,
+          "bbHeightMm": 334,
+          "chainstayLengthMm": 430,
+          "frontCenterMm": 720,
+          "headTubeLengthMm": 95,
+          "seatTubeLengthCtMm": 385,
+          "effectiveTopTubeMm": 541,
+          "wheelbaseMm": 1149,
+          "standoverMm": 738,
+          "fork": {
+            "axleToCrownMm": 551,
+            "travelMm": 140
+          }
+        },
+        "clearances": [
+          {
+            "bsdMm": 584,
+            "position": "rear",
+            "maxTireWidthMm": 61
+          }
+        ],
+        "interfaces": [
+          {
+            "role": "seatpost",
+            "spec": "34.9",
+            "params": {
+              "diameterMm": 34.9,
+              "minInsertionMm": 80,
+              "maxInsertionMm": 245,
+              "dropperRouting": "internal"
+            }
+          },
+          {
+            "role": "brake_mount",
+            "position": "rear",
+            "spec": "post_mount",
+            "params": {
+              "nativeRotorMm": 180,
+              "maxRotorMm": 220
+            }
+          },
+          {
+            "role": "rear_shock",
+            "spec": "210x52.5",
+            "params": {
+              "eyeToEyeMm": 210,
+              "strokeMm": 52.5
+            },
+            "note": "Forward eyelet uses 8x31.2mm axle with M5x0.8 bolt; rear eyelet mounts to Specialized shock extension via M8x1.25x27mm bolt and two 0.6mm washers"
+          }
+        ],
+        "variantNote": "145mm rear travel; S1 ships with 140mm fork (551mm A2C, 44mm offset; 140-150mm fork travel range, incompatible with 160mm forks). Geometry reflects factory High Horst flip chip and 0 deg headset cup (Low Horst flip chip adds 6mm chainstay, -7mm BB height, -0.5 deg HTA; -1/+1 deg headset cup shifts HTA to 63.5/65.5 deg and BB height by -2/+1mm). Seat tube angle 77.0 deg per User Manual effective STA at stack (product page lists 78.0 deg at 645mm saddle height). S1 and S2 are compatible with a 27.5 in rear mixed-wheel link only (2.4 in / 61mm max rear tire width per manual with 6mm CEN clearance). Wireless/electronic shifting only (no mechanical rear derailleur housing routing); 55mm chainline only; 30-34T chainring; ISCG-05 chainguide tabs. 38.6mm seatpost collar; SWAT 4.0 internal downtube storage with reversible 2-bolt bottle mount; air or coil shock compatible (16mm / 30% recommended sag). Structural weight limit 125 kg (275 lb, rider and cargo); 2.3 kg (5 lb) cargo limit. Bare frame weight unpublished."
+      },
+      {
+        "id": "openbikespec.org/frame/specialized/stumpjumper-15/2025/s2",
+        "name": "Specialized Stumpjumper 15 (S2)",
+        "sizeLabel": "S2",
+        "tags": [
+          "full-suspension",
+          "trail",
+          "all-mountain",
+          "carbon",
+          "mixed-wheel",
+          "flip-chip",
+          "udh",
+          "bsa"
+        ],
+        "stockShockId": "openbikespec.org/part/fox/float-factory-genie-210x55",
+        "forkTravelRangeMm": {
+          "min": 150,
+          "max": 160
+        },
+        "geometry": {
+          "stackMm": 618,
+          "reachMm": 425,
+          "seatTubeAngleDeg": 76.5,
+          "bbDropMm": 38,
+          "bbHeightMm": 337,
+          "chainstayLengthMm": 432,
+          "frontCenterMm": 751,
+          "headTubeLengthMm": 100,
+          "seatTubeLengthCtMm": 385,
+          "effectiveTopTubeMm": 573,
+          "wheelbaseMm": 1181,
+          "standoverMm": 751,
+          "fork": {
+            "axleToCrownMm": 561,
+            "travelMm": 150
+          }
+        },
+        "clearances": [
+          {
+            "bsdMm": 584,
+            "position": "rear",
+            "maxTireWidthMm": 61
+          }
+        ],
+        "interfaces": [
+          {
+            "role": "seatpost",
+            "spec": "34.9",
+            "params": {
+              "diameterMm": 34.9,
+              "minInsertionMm": 80,
+              "maxInsertionMm": 245,
+              "dropperRouting": "internal"
+            }
+          },
+          {
+            "role": "brake_mount",
+            "position": "rear",
+            "spec": "post_mount",
+            "params": {
+              "nativeRotorMm": 180,
+              "maxRotorMm": 220
+            }
+          },
+          {
+            "role": "rear_shock",
+            "spec": "210x55",
+            "params": {
+              "eyeToEyeMm": 210,
+              "strokeMm": 55
+            },
+            "note": "Forward eyelet uses 8x31.2mm axle with M5x0.8 bolt; rear eyelet mounts to Specialized shock extension via M8x1.25x27mm bolt and two 0.6mm washers"
+          }
+        ],
+        "variantNote": "145mm rear travel; S2-S6 geometry measured with 150mm fork (561mm A2C, 44mm offset; 150-160mm fork travel range). Geometry reflects factory High Horst flip chip and 0 deg headset cup (Low Horst flip chip adds 6mm chainstay, -7mm BB height, -0.5 deg HTA; -1/+1 deg headset cup shifts HTA to 63.5/65.5 deg and BB height by -2/+1mm). Seat tube angle 76.5 deg per User Manual effective STA at stack (product page lists 77.0 deg at 690mm saddle height). S1 and S2 are compatible with a 27.5 in rear mixed-wheel link only (2.4 in / 61mm max rear tire width per manual with 6mm CEN clearance). Wireless/electronic shifting only (no mechanical rear derailleur housing routing); 55mm chainline only; 30-34T chainring; ISCG-05 chainguide tabs. 38.6mm seatpost collar; SWAT 4.0 internal downtube storage with reversible 2-bolt bottle mount; air or coil shock compatible (16mm / 30% recommended sag). Structural weight limit 125 kg (275 lb, rider and cargo); 2.3 kg (5 lb) cargo limit. Bare frame weight unpublished."
+      },
+      {
+        "id": "openbikespec.org/frame/specialized/stumpjumper-15/2025/s3",
+        "name": "Specialized Stumpjumper 15 (S3)",
+        "sizeLabel": "S3",
+        "tags": [
+          "full-suspension",
+          "trail",
+          "all-mountain",
+          "carbon",
+          "29er",
+          "mx-compatible",
+          "flip-chip",
+          "udh",
+          "bsa"
+        ],
+        "stockShockId": "openbikespec.org/part/fox/float-factory-genie-210x55",
+        "forkTravelRangeMm": {
+          "min": 150,
+          "max": 160
+        },
+        "geometry": {
+          "stackMm": 627,
+          "reachMm": 450,
+          "seatTubeAngleDeg": 77,
+          "bbDropMm": 38,
+          "bbHeightMm": 337,
+          "chainstayLengthMm": 435,
+          "frontCenterMm": 780,
+          "headTubeLengthMm": 110,
+          "seatTubeLengthCtMm": 405,
+          "effectiveTopTubeMm": 595,
+          "wheelbaseMm": 1213,
+          "standoverMm": 745,
+          "fork": {
+            "axleToCrownMm": 561,
+            "travelMm": 150
+          }
+        },
+        "clearances": [
+          {
+            "bsdMm": 622,
+            "position": "rear",
+            "maxTireWidthMm": 61
+          },
+          {
+            "bsdMm": 584,
+            "position": "rear",
+            "maxTireWidthMm": 61
+          }
+        ],
+        "interfaces": [
+          {
+            "role": "seatpost",
+            "spec": "34.9",
+            "params": {
+              "diameterMm": 34.9,
+              "minInsertionMm": 80,
+              "maxInsertionMm": 255,
+              "dropperRouting": "internal"
+            }
+          },
+          {
+            "role": "brake_mount",
+            "position": "rear",
+            "spec": "post_mount",
+            "params": {
+              "nativeRotorMm": 200,
+              "maxRotorMm": 220
+            }
+          },
+          {
+            "role": "rear_shock",
+            "spec": "210x55",
+            "params": {
+              "eyeToEyeMm": 210,
+              "strokeMm": 55
+            },
+            "note": "Forward eyelet uses 8x31.2mm axle with M5x0.8 bolt; rear eyelet mounts to Specialized shock extension via M8x1.25x27mm bolt and two 0.6mm washers"
+          }
+        ],
+        "variantNote": "145mm rear travel; S2-S6 geometry measured with 150mm fork (561mm A2C, 44mm offset; 150-160mm fork travel range). Geometry reflects factory High Horst flip chip and 0 deg headset cup (Low Horst flip chip adds 6mm chainstay, -7mm BB height, -0.5 deg HTA; -1/+1 deg headset cup shifts HTA to 63.5/65.5 deg and BB height by -2/+1mm). Seat tube angle 77.0 deg per User Manual effective STA at stack (product page also lists 77.0 deg at 735mm saddle height). S3-S6 ship with 29 in rear link and accept 29 in or 27.5 in mixed-wheel rear setups using the matching Specialized shock link (2.4 in / 61mm max rear tire width per manual with 6mm CEN clearance). Wireless/electronic shifting only (no mechanical rear derailleur housing routing); 55mm chainline only; 30-34T chainring; ISCG-05 chainguide tabs. 38.6mm seatpost collar; SWAT 4.0 internal downtube storage with reversible 2-bolt bottle mount; air or coil shock compatible (16mm / 30% recommended sag). Structural weight limit 125 kg (275 lb, rider and cargo); 2.3 kg (5 lb) cargo limit. Bare frame weight unpublished."
+      },
+      {
+        "id": "openbikespec.org/frame/specialized/stumpjumper-15/2025/s4",
+        "name": "Specialized Stumpjumper 15 (S4)",
+        "sizeLabel": "S4",
+        "tags": [
+          "full-suspension",
+          "trail",
+          "all-mountain",
+          "carbon",
+          "29er",
+          "mx-compatible",
+          "flip-chip",
+          "udh",
+          "bsa"
+        ],
+        "stockShockId": "openbikespec.org/part/fox/float-factory-genie-210x55",
+        "forkTravelRangeMm": {
+          "min": 150,
+          "max": 160
+        },
+        "geometry": {
+          "stackMm": 640,
+          "reachMm": 475,
+          "seatTubeAngleDeg": 76.9,
+          "bbDropMm": 38,
+          "bbHeightMm": 337,
+          "chainstayLengthMm": 435,
+          "frontCenterMm": 812,
+          "headTubeLengthMm": 125,
+          "seatTubeLengthCtMm": 425,
+          "effectiveTopTubeMm": 624,
+          "wheelbaseMm": 1244,
+          "standoverMm": 745,
+          "fork": {
+            "axleToCrownMm": 561,
+            "travelMm": 150
+          }
+        },
+        "clearances": [
+          {
+            "bsdMm": 622,
+            "position": "rear",
+            "maxTireWidthMm": 61
+          },
+          {
+            "bsdMm": 584,
+            "position": "rear",
+            "maxTireWidthMm": 61
+          }
+        ],
+        "interfaces": [
+          {
+            "role": "seatpost",
+            "spec": "34.9",
+            "params": {
+              "diameterMm": 34.9,
+              "minInsertionMm": 80,
+              "maxInsertionMm": 255,
+              "dropperRouting": "internal"
+            }
+          },
+          {
+            "role": "brake_mount",
+            "position": "rear",
+            "spec": "post_mount",
+            "params": {
+              "nativeRotorMm": 200,
+              "maxRotorMm": 220
+            }
+          },
+          {
+            "role": "rear_shock",
+            "spec": "210x55",
+            "params": {
+              "eyeToEyeMm": 210,
+              "strokeMm": 55
+            },
+            "note": "Forward eyelet uses 8x31.2mm axle with M5x0.8 bolt; rear eyelet mounts to Specialized shock extension via M8x1.25x27mm bolt and two 0.6mm washers"
+          }
+        ],
+        "variantNote": "145mm rear travel; S2-S6 geometry measured with 150mm fork (561mm A2C, 44mm offset; 150-160mm fork travel range). Geometry reflects factory High Horst flip chip and 0 deg headset cup (Low Horst flip chip adds 6mm chainstay, -7mm BB height, -0.5 deg HTA; -1/+1 deg headset cup shifts HTA to 63.5/65.5 deg and BB height by -2/+1mm). Seat tube angle 76.9 deg per User Manual effective STA at stack (product page lists 76.5 deg at 780mm saddle height). S3-S6 ship with 29 in rear link and accept 29 in or 27.5 in mixed-wheel rear setups using the matching Specialized shock link (2.4 in / 61mm max rear tire width per manual with 6mm CEN clearance). Wireless/electronic shifting only (no mechanical rear derailleur housing routing); 55mm chainline only; 30-34T chainring; ISCG-05 chainguide tabs. 38.6mm seatpost collar; SWAT 4.0 internal downtube storage with reversible 2-bolt bottle mount; air or coil shock compatible (16mm / 30% recommended sag). Structural weight limit 125 kg (275 lb, rider and cargo); 2.3 kg (5 lb) cargo limit. Bare frame weight unpublished."
+      },
+      {
+        "id": "openbikespec.org/frame/specialized/stumpjumper-15/2025/s5",
+        "name": "Specialized Stumpjumper 15 (S5)",
+        "sizeLabel": "S5",
+        "tags": [
+          "full-suspension",
+          "trail",
+          "all-mountain",
+          "carbon",
+          "29er",
+          "mx-compatible",
+          "flip-chip",
+          "udh",
+          "bsa"
+        ],
+        "stockShockId": "openbikespec.org/part/fox/float-factory-genie-210x55",
+        "forkTravelRangeMm": {
+          "min": 150,
+          "max": 160
+        },
+        "geometry": {
+          "stackMm": 654,
+          "reachMm": 500,
+          "seatTubeAngleDeg": 77.3,
+          "bbDropMm": 38,
+          "bbHeightMm": 337,
+          "chainstayLengthMm": 445,
+          "frontCenterMm": 843,
+          "headTubeLengthMm": 140,
+          "seatTubeLengthCtMm": 445,
+          "effectiveTopTubeMm": 647,
+          "wheelbaseMm": 1285,
+          "standoverMm": 745,
+          "fork": {
+            "axleToCrownMm": 561,
+            "travelMm": 150
+          }
+        },
+        "clearances": [
+          {
+            "bsdMm": 622,
+            "position": "rear",
+            "maxTireWidthMm": 61
+          },
+          {
+            "bsdMm": 584,
+            "position": "rear",
+            "maxTireWidthMm": 61
+          }
+        ],
+        "interfaces": [
+          {
+            "role": "seatpost",
+            "spec": "34.9",
+            "params": {
+              "diameterMm": 34.9,
+              "minInsertionMm": 80,
+              "maxInsertionMm": 285,
+              "dropperRouting": "internal"
+            }
+          },
+          {
+            "role": "brake_mount",
+            "position": "rear",
+            "spec": "post_mount",
+            "params": {
+              "nativeRotorMm": 200,
+              "maxRotorMm": 220
+            }
+          },
+          {
+            "role": "rear_shock",
+            "spec": "210x55",
+            "params": {
+              "eyeToEyeMm": 210,
+              "strokeMm": 55
+            },
+            "note": "Forward eyelet uses 8x31.2mm axle with M5x0.8 bolt; rear eyelet mounts to Specialized shock extension via M8x1.25x27mm bolt and two 0.6mm washers"
+          }
+        ],
+        "variantNote": "145mm rear travel; S2-S6 geometry measured with 150mm fork (561mm A2C, 44mm offset; 150-160mm fork travel range). Geometry reflects factory High Horst flip chip and 0 deg headset cup (Low Horst flip chip adds 6mm chainstay, -7mm BB height, -0.5 deg HTA; -1/+1 deg headset cup shifts HTA to 63.5/65.5 deg and BB height by -2/+1mm). Seat tube angle 77.3 deg per User Manual effective STA at stack (product page lists 76.5 deg at 825mm saddle height). S3-S6 ship with 29 in rear link and accept 29 in or 27.5 in mixed-wheel rear setups using the matching Specialized shock link (2.4 in / 61mm max rear tire width per manual with 6mm CEN clearance). Wireless/electronic shifting only (no mechanical rear derailleur housing routing); 55mm chainline only; 30-34T chainring; ISCG-05 chainguide tabs. 38.6mm seatpost collar; SWAT 4.0 internal downtube storage with reversible 2-bolt bottle mount; air or coil shock compatible (16mm / 30% recommended sag). Structural weight limit 125 kg (275 lb, rider and cargo); 2.3 kg (5 lb) cargo limit. Bare frame weight unpublished."
+      },
+      {
+        "id": "openbikespec.org/frame/specialized/stumpjumper-15/2025/s6",
+        "name": "Specialized Stumpjumper 15 (S6)",
+        "sizeLabel": "S6",
+        "tags": [
+          "full-suspension",
+          "trail",
+          "all-mountain",
+          "carbon",
+          "29er",
+          "mx-compatible",
+          "flip-chip",
+          "udh",
+          "bsa"
+        ],
+        "stockShockId": "openbikespec.org/part/fox/float-factory-genie-210x55",
+        "forkTravelRangeMm": {
+          "min": 150,
+          "max": 160
+        },
+        "geometry": {
+          "stackMm": 667,
+          "reachMm": 530,
+          "seatTubeAngleDeg": 77.6,
+          "bbDropMm": 38,
+          "bbHeightMm": 337,
+          "chainstayLengthMm": 445,
+          "frontCenterMm": 879,
+          "headTubeLengthMm": 155,
+          "seatTubeLengthCtMm": 465,
+          "effectiveTopTubeMm": 677,
+          "wheelbaseMm": 1322,
+          "standoverMm": 751,
+          "fork": {
+            "axleToCrownMm": 561,
+            "travelMm": 150
+          }
+        },
+        "clearances": [
+          {
+            "bsdMm": 622,
+            "position": "rear",
+            "maxTireWidthMm": 61
+          },
+          {
+            "bsdMm": 584,
+            "position": "rear",
+            "maxTireWidthMm": 61
+          }
+        ],
+        "interfaces": [
+          {
+            "role": "seatpost",
+            "spec": "34.9",
+            "params": {
+              "diameterMm": 34.9,
+              "minInsertionMm": 80,
+              "maxInsertionMm": 285,
+              "dropperRouting": "internal"
+            }
+          },
+          {
+            "role": "brake_mount",
+            "position": "rear",
+            "spec": "post_mount",
+            "params": {
+              "nativeRotorMm": 200,
+              "maxRotorMm": 220
+            }
+          },
+          {
+            "role": "rear_shock",
+            "spec": "210x55",
+            "params": {
+              "eyeToEyeMm": 210,
+              "strokeMm": 55
+            },
+            "note": "Forward eyelet uses 8x31.2mm axle with M5x0.8 bolt; rear eyelet mounts to Specialized shock extension via M8x1.25x27mm bolt and two 0.6mm washers"
+          }
+        ],
+        "variantNote": "145mm rear travel; S2-S6 geometry measured with 150mm fork (561mm A2C, 44mm offset; 150-160mm fork travel range). Geometry reflects factory High Horst flip chip and 0 deg headset cup (Low Horst flip chip adds 6mm chainstay, -7mm BB height, -0.5 deg HTA; -1/+1 deg headset cup shifts HTA to 63.5/65.5 deg and BB height by -2/+1mm). Seat tube angle 77.6 deg per User Manual effective STA at stack (product page lists 76.5 deg at 870mm saddle height). S3-S6 ship with 29 in rear link and accept 29 in or 27.5 in mixed-wheel rear setups using the matching Specialized shock link (2.4 in / 61mm max rear tire width per manual with 6mm CEN clearance). Wireless/electronic shifting only (no mechanical rear derailleur housing routing); 55mm chainline only; 30-34T chainring; ISCG-05 chainguide tabs. 38.6mm seatpost collar; SWAT 4.0 internal downtube storage with reversible 2-bolt bottle mount; air or coil shock compatible (16mm / 30% recommended sag). Structural weight limit 125 kg (275 lb, rider and cargo); 2.3 kg (5 lb) cargo limit. Bare frame weight unpublished."
+      }
+    ]
+  }
+}

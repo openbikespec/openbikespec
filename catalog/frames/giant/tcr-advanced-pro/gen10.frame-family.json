@@ -1,0 +1,218 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "frame_family",
+  "frameFamily": {
+    "base": {
+      "brand": "Giant",
+      "model": "TCR Advanced Pro",
+      "revision": "gen10",
+      "discipline": "road",
+      "material": "carbon",
+      "tags": [
+        "road",
+        "race",
+        "carbon",
+        "700c",
+        "pf86"
+      ],
+      "barStyle": "drop-bar",
+      "weightGrams": null,
+      "geometry": {
+        "chainstayLengthMm": 405,
+        "fork": {
+          "offsetMm": 45,
+          "travelMm": 0
+        }
+      },
+      "clearances": [
+        {
+          "bsdMm": 622,
+          "position": "rear",
+          "maxTireWidthMm": 33
+        }
+      ],
+      "drivetrain": {
+        "frontDerailleurCompatible": true
+      },
+      "mounts": [
+        {
+          "location": "down_tube",
+          "kind": "boss",
+          "bolts": 2,
+          "count": 1
+        },
+        {
+          "location": "seat_tube",
+          "kind": "boss",
+          "bolts": 2,
+          "count": 1
+        }
+      ],
+      "interfaces": [
+        {
+          "role": "axle",
+          "position": "rear",
+          "spec": "12x142"
+        },
+        {
+          "role": "bottom_bracket",
+          "spec": "PF41-86.5"
+        },
+        {
+          "role": "brake_mount",
+          "position": "rear",
+          "spec": "flat_mount"
+        },
+        {
+          "role": "derailleur_hanger",
+          "spec": "standard"
+        },
+        {
+          "role": "front_derailleur_mount",
+          "spec": "braze_on"
+        }
+      ],
+      "provenance": {
+        "originCountries": []
+      },
+      "sourceUrl": "https://www.giant-bicycles.com/us/tcr-advanced-pro-frameset",
+      "asOf": "2026-12-26"
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/frame/giant/tcr-advanced-pro/gen10/xs",
+        "name": "Giant TCR Advanced Pro Gen 10 (XS)",
+        "sizeLabel": "XS",
+        "riderHeightMm": {
+          "min": 1570,
+          "max": 1690
+        },
+        "geometry": {
+          "stackMm": 517,
+          "reachMm": 376,
+          "headTubeAngleDeg": 71,
+          "seatTubeAngleDeg": 74.5,
+          "bbDropMm": 72,
+          "headTubeLengthMm": 120,
+          "seatTubeLengthCtMm": 425,
+          "effectiveTopTubeMm": 520,
+          "wheelbaseMm": 976,
+          "standoverMm": 719
+        },
+        "notes": "10th-generation Giant TCR Advanced Pro (MY26 Advanced-grade composite frame; size XS weight unpublished, size M bare frame claimed 800 g unpainted per giant-bicycles.com/global/tcr-testing). PowerCore 86 mm press-fit BB shell (PF41-86.5). Proprietary Giant Variant composite aero seatpost (-5/+15 mm offset; incompatible with round seatposts). Proprietary OverDrive Aero integrated headset with unpublished SHIS. Included Advanced SL-grade carbon fork (12x100 mm thru-axle, flat-mount disc, 45 mm rake, 33 mm max tire clearance, 330 g unpainted size M) uses a proprietary D-shaped OverDrive Aero steerer and unpublished lower crown-race seat, so stockForkId is omitted. Flat-mount disc, conventional rear derailleur hanger (13.4 g), and bolted braze-on FD hanger (14.5 g) verified across TCR Testing Results, TCR Advanced showcase, and MY26 TCR Advanced Pro 0 (AXS) (160 mm F / 140 mm R stock rotors); max rotor and chainring limits unpublished."
+      },
+      {
+        "id": "openbikespec.org/frame/giant/tcr-advanced-pro/gen10/s",
+        "name": "Giant TCR Advanced Pro Gen 10 (S)",
+        "sizeLabel": "S",
+        "riderHeightMm": {
+          "min": 1650,
+          "max": 1750
+        },
+        "geometry": {
+          "stackMm": 528,
+          "reachMm": 383,
+          "headTubeAngleDeg": 72.3,
+          "seatTubeAngleDeg": 74,
+          "bbDropMm": 70,
+          "headTubeLengthMm": 130,
+          "seatTubeLengthCtMm": 445,
+          "effectiveTopTubeMm": 535,
+          "wheelbaseMm": 977,
+          "standoverMm": 734
+        },
+        "notes": "10th-generation Giant TCR Advanced Pro (MY26 Advanced-grade composite frame; size S weight unpublished, size M bare frame claimed 800 g unpainted per giant-bicycles.com/global/tcr-testing). PowerCore 86 mm press-fit BB shell (PF41-86.5). Proprietary Giant Variant composite aero seatpost (-5/+15 mm offset; incompatible with round seatposts). Proprietary OverDrive Aero integrated headset with unpublished SHIS. Included Advanced SL-grade carbon fork (12x100 mm thru-axle, flat-mount disc, 45 mm rake, 33 mm max tire clearance, 330 g unpainted size M) uses a proprietary D-shaped OverDrive Aero steerer and unpublished lower crown-race seat, so stockForkId is omitted. Flat-mount disc, conventional rear derailleur hanger (13.4 g), and bolted braze-on FD hanger (14.5 g) verified across TCR Testing Results, TCR Advanced showcase, and MY26 TCR Advanced Pro 0 (AXS) (160 mm F / 140 mm R stock rotors); max rotor and chainring limits unpublished."
+      },
+      {
+        "id": "openbikespec.org/frame/giant/tcr-advanced-pro/gen10/m",
+        "name": "Giant TCR Advanced Pro Gen 10 (M)",
+        "sizeLabel": "M",
+        "weightGrams": 800,
+        "weightSource": "claimed",
+        "riderHeightMm": {
+          "min": 1710,
+          "max": 1810
+        },
+        "geometry": {
+          "stackMm": 545,
+          "reachMm": 388,
+          "headTubeAngleDeg": 73,
+          "seatTubeAngleDeg": 73.5,
+          "bbDropMm": 70,
+          "headTubeLengthMm": 145,
+          "seatTubeLengthCtMm": 470,
+          "effectiveTopTubeMm": 550,
+          "wheelbaseMm": 980,
+          "standoverMm": 752
+        },
+        "notes": "10th-generation Giant TCR Advanced Pro (MY26 Advanced-grade composite frame). Claimed bare frame weight 800 g (size M, unpainted, per giant-bicycles.com/global/tcr-testing; paint adds ~79 g on MY25 Pro 0; complete size M frameset 1610 g with fork, Variant seatpost, headset, hangers, and hardware). PowerCore 86 mm press-fit BB shell (PF41-86.5). Proprietary Giant Variant composite aero seatpost (-5/+15 mm offset; incompatible with round seatposts). Proprietary OverDrive Aero integrated headset with unpublished SHIS. Included Advanced SL-grade carbon fork (12x100 mm thru-axle, flat-mount disc, 45 mm rake, 33 mm max tire clearance, 330 g unpainted size M) uses a proprietary D-shaped OverDrive Aero steerer and unpublished lower crown-race seat, so stockForkId is omitted. Flat-mount disc, conventional rear derailleur hanger (13.4 g), and bolted braze-on FD hanger (14.5 g) verified across TCR Testing Results, TCR Advanced showcase, and MY26 TCR Advanced Pro 0 (AXS) (160 mm F / 140 mm R stock rotors); max rotor and chainring limits unpublished."
+      },
+      {
+        "id": "openbikespec.org/frame/giant/tcr-advanced-pro/gen10/ml",
+        "name": "Giant TCR Advanced Pro Gen 10 (ML)",
+        "sizeLabel": "ML",
+        "riderHeightMm": {
+          "min": 1770,
+          "max": 1870
+        },
+        "geometry": {
+          "stackMm": 562,
+          "reachMm": 393,
+          "headTubeAngleDeg": 73,
+          "seatTubeAngleDeg": 73,
+          "bbDropMm": 67,
+          "headTubeLengthMm": 165,
+          "seatTubeLengthCtMm": 500,
+          "effectiveTopTubeMm": 565,
+          "wheelbaseMm": 991,
+          "standoverMm": 768
+        },
+        "notes": "10th-generation Giant TCR Advanced Pro (MY26 Advanced-grade composite frame; size ML weight unpublished, size M bare frame claimed 800 g unpainted per giant-bicycles.com/global/tcr-testing). PowerCore 86 mm press-fit BB shell (PF41-86.5). Proprietary Giant Variant composite aero seatpost (-5/+15 mm offset; incompatible with round seatposts). Proprietary OverDrive Aero integrated headset with unpublished SHIS. Included Advanced SL-grade carbon fork (12x100 mm thru-axle, flat-mount disc, 45 mm rake, 33 mm max tire clearance, 330 g unpainted size M) uses a proprietary D-shaped OverDrive Aero steerer and unpublished lower crown-race seat, so stockForkId is omitted. Flat-mount disc, conventional rear derailleur hanger (13.4 g), and bolted braze-on FD hanger (14.5 g) verified across TCR Testing Results, TCR Advanced showcase, and MY26 TCR Advanced Pro 0 (AXS) (160 mm F / 140 mm R stock rotors); max rotor and chainring limits unpublished."
+      },
+      {
+        "id": "openbikespec.org/frame/giant/tcr-advanced-pro/gen10/l",
+        "name": "Giant TCR Advanced Pro Gen 10 (L)",
+        "sizeLabel": "L",
+        "riderHeightMm": {
+          "min": 1830,
+          "max": 1930
+        },
+        "geometry": {
+          "stackMm": 581,
+          "reachMm": 402,
+          "headTubeAngleDeg": 73,
+          "seatTubeAngleDeg": 73,
+          "bbDropMm": 67,
+          "headTubeLengthMm": 185,
+          "seatTubeLengthCtMm": 530,
+          "effectiveTopTubeMm": 580,
+          "wheelbaseMm": 1006,
+          "standoverMm": 786
+        },
+        "notes": "10th-generation Giant TCR Advanced Pro (MY26 Advanced-grade composite frame; size L weight unpublished, size M bare frame claimed 800 g unpainted per giant-bicycles.com/global/tcr-testing). PowerCore 86 mm press-fit BB shell (PF41-86.5). Proprietary Giant Variant composite aero seatpost (-5/+15 mm offset; incompatible with round seatposts). Proprietary OverDrive Aero integrated headset with unpublished SHIS. Included Advanced SL-grade carbon fork (12x100 mm thru-axle, flat-mount disc, 45 mm rake, 33 mm max tire clearance, 330 g unpainted size M) uses a proprietary D-shaped OverDrive Aero steerer and unpublished lower crown-race seat, so stockForkId is omitted. Flat-mount disc, conventional rear derailleur hanger (13.4 g), and bolted braze-on FD hanger (14.5 g) verified across TCR Testing Results, TCR Advanced showcase, and MY26 TCR Advanced Pro 0 (AXS) (160 mm F / 140 mm R stock rotors); max rotor and chainring limits unpublished."
+      },
+      {
+        "id": "openbikespec.org/frame/giant/tcr-advanced-pro/gen10/xl",
+        "name": "Giant TCR Advanced Pro Gen 10 (XL)",
+        "sizeLabel": "XL",
+        "riderHeightMm": {
+          "min": 1890,
+          "max": 1990
+        },
+        "geometry": {
+          "stackMm": 596,
+          "reachMm": 412,
+          "headTubeAngleDeg": 73,
+          "seatTubeAngleDeg": 72.5,
+          "bbDropMm": 67,
+          "headTubeLengthMm": 200,
+          "seatTubeLengthCtMm": 560,
+          "effectiveTopTubeMm": 600,
+          "wheelbaseMm": 1020,
+          "standoverMm": 803
+        },
+        "notes": "10th-generation Giant TCR Advanced Pro (MY26 Advanced-grade composite frame; size XL weight unpublished, size M bare frame claimed 800 g unpainted per giant-bicycles.com/global/tcr-testing). PowerCore 86 mm press-fit BB shell (PF41-86.5). Proprietary Giant Variant composite aero seatpost (-5/+15 mm offset; incompatible with round seatposts). Proprietary OverDrive Aero integrated headset with unpublished SHIS. Included Advanced SL-grade carbon fork (12x100 mm thru-axle, flat-mount disc, 45 mm rake, 33 mm max tire clearance, 330 g unpainted size M) uses a proprietary D-shaped OverDrive Aero steerer and unpublished lower crown-race seat, so stockForkId is omitted. Flat-mount disc, conventional rear derailleur hanger (13.4 g), and bolted braze-on FD hanger (14.5 g) verified across TCR Testing Results, TCR Advanced showcase, and MY26 TCR Advanced Pro 0 (AXS) (160 mm F / 140 mm R stock rotors); max rotor and chainring limits unpublished."
+      }
+    ]
+  }
+}

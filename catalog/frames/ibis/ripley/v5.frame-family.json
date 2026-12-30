@@ -1,0 +1,217 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "frame_family",
+  "frameFamily": {
+    "base": {
+      "brand": "Ibis",
+      "model": "Ripley",
+      "revision": "v5",
+      "discipline": "trail",
+      "material": "carbon",
+      "tags": [
+        "full-suspension",
+        "trail",
+        "dw-link",
+        "carbon",
+        "29er",
+        "mx-compatible",
+        "udh"
+      ],
+      "barStyle": "flat-bar",
+      "weightGrams": null,
+      "forkTravelRangeMm": {
+        "min": 130,
+        "max": 150
+      },
+      "geometry": {
+        "headTubeAngleDeg": 64.9,
+        "rearTravelMm": 130,
+        "fork": {
+          "travelMm": 140,
+          "offsetMm": 44,
+          "axleToCrownMm": 555
+        }
+      },
+      "clearances": [
+        {
+          "bsdMm": 622,
+          "position": "rear",
+          "maxTireWidthMm": 63.5
+        },
+        {
+          "bsdMm": 584,
+          "position": "rear",
+          "maxTireWidthMm": 63.5
+        }
+      ],
+      "drivetrain": {
+        "frontDerailleurCompatible": false,
+        "maxChainring1xTeeth": 34
+      },
+      "mounts": [
+        {
+          "location": "down_tube",
+          "kind": "boss",
+          "bolts": 2,
+          "count": 1
+        }
+      ],
+      "interfaces": [
+        {
+          "role": "axle",
+          "position": "rear",
+          "spec": "12x148"
+        },
+        {
+          "role": "bottom_bracket",
+          "spec": "BSA-73"
+        },
+        {
+          "role": "headset",
+          "position": "upper",
+          "spec": "ZS44/28.6"
+        },
+        {
+          "role": "headset",
+          "position": "lower",
+          "spec": "ZS56/40"
+        },
+        {
+          "role": "seatpost",
+          "spec": "34.9",
+          "params": {
+            "diameterMm": 34.9
+          }
+        },
+        {
+          "role": "brake_mount",
+          "position": "rear",
+          "spec": "post_mount",
+          "params": {
+            "nativeRotorMm": 180,
+            "maxRotorMm": 220
+          }
+        },
+        {
+          "role": "derailleur_hanger",
+          "spec": "UDH"
+        },
+        {
+          "role": "derailleur_hanger",
+          "spec": "standard"
+        },
+        {
+          "role": "rear_shock",
+          "spec": "210x52.5",
+          "params": {
+            "eyeToEyeMm": 210,
+            "strokeMm": 52.5
+          }
+        }
+      ],
+      "provenance": {
+        "originCountries": []
+      },
+      "sourceUrl": "https://www.ibiscycles.com/bikes/ripley",
+      "asOf": "2026-12-20",
+      "notes": "Ibis Ripley V5 carbon dw-link frame, 130mm rear travel, optimized for 140mm fork (555mm A2C, 44mm offset; 130-150mm compatible). MX/27.5 in rear compatible via flip-chip. Max tire 29x2.5 in or 27.5x2.5 in (63.5mm, min 8mm clearance). Min round chainring 30T, max round 34T (max oval 32T). STOW downtube storage."
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/frame/ibis/ripley/v5/sm",
+        "name": "Ibis Ripley V5 (SM)",
+        "sizeLabel": "SM",
+        "geometry": {
+          "stackMm": 613,
+          "reachMm": 440,
+          "seatTubeAngleDeg": 77.4,
+          "bbDropMm": 48,
+          "bbHeightMm": 326,
+          "chainstayLengthMm": 436,
+          "headTubeLengthMm": 85,
+          "seatTubeLengthCtMm": 395,
+          "effectiveTopTubeMm": 577,
+          "wheelbaseMm": 1187,
+          "standoverMm": 680
+        },
+        "variantNote": "Frame-only weight without shock unpublished (7.3 lbs / 3.3 kg XM with Fox Float)."
+      },
+      {
+        "id": "openbikespec.org/frame/ibis/ripley/v5/md",
+        "name": "Ibis Ripley V5 (MD)",
+        "sizeLabel": "MD",
+        "geometry": {
+          "stackMm": 619,
+          "reachMm": 460,
+          "seatTubeAngleDeg": 76.9,
+          "bbDropMm": 45,
+          "bbHeightMm": 329,
+          "chainstayLengthMm": 436,
+          "headTubeLengthMm": 95,
+          "seatTubeLengthCtMm": 400,
+          "effectiveTopTubeMm": 604,
+          "wheelbaseMm": 1211,
+          "standoverMm": 721
+        },
+        "variantNote": "Frame-only weight without shock unpublished (7.3 lbs / 3.3 kg XM with Fox Float)."
+      },
+      {
+        "id": "openbikespec.org/frame/ibis/ripley/v5/lg",
+        "name": "Ibis Ripley V5 (LG)",
+        "sizeLabel": "LG",
+        "geometry": {
+          "stackMm": 640,
+          "reachMm": 511,
+          "seatTubeAngleDeg": 77.4,
+          "bbDropMm": 39,
+          "bbHeightMm": 335,
+          "chainstayLengthMm": 440,
+          "headTubeLengthMm": 125,
+          "seatTubeLengthCtMm": 457,
+          "effectiveTopTubeMm": 654,
+          "wheelbaseMm": 1279,
+          "standoverMm": 759
+        },
+        "variantNote": "Frame-only weight without shock unpublished (7.3 lbs / 3.3 kg XM with Fox Float)."
+      },
+      {
+        "id": "openbikespec.org/frame/ibis/ripley/v5/xl",
+        "name": "Ibis Ripley V5 (XL)",
+        "sizeLabel": "XL",
+        "geometry": {
+          "stackMm": 650,
+          "reachMm": 545,
+          "seatTubeAngleDeg": 77.9,
+          "bbDropMm": 36,
+          "bbHeightMm": 338,
+          "chainstayLengthMm": 442,
+          "headTubeLengthMm": 140,
+          "seatTubeLengthCtMm": 477,
+          "effectiveTopTubeMm": 684,
+          "wheelbaseMm": 1321,
+          "standoverMm": 772
+        },
+        "variantNote": "Frame-only weight without shock unpublished (7.3 lbs / 3.3 kg XM with Fox Float)."
+      },
+      {
+        "id": "openbikespec.org/frame/ibis/ripley/v5/xm",
+        "name": "Ibis Ripley V5 (XM)",
+        "sizeLabel": "XM",
+        "geometry": {
+          "stackMm": 629,
+          "reachMm": 483,
+          "seatTubeAngleDeg": 76.9,
+          "bbDropMm": 42,
+          "bbHeightMm": 332,
+          "chainstayLengthMm": 437,
+          "headTubeLengthMm": 110,
+          "seatTubeLengthCtMm": 415,
+          "effectiveTopTubeMm": 629,
+          "wheelbaseMm": 1241,
+          "standoverMm": 744
+        },
+        "variantNote": "Frame-only weight without shock unpublished; Ibis publishes 7.3 lbs (3.3 kg) for size XM with Fox Float shock."
+      }
+    ]
+  }
+}

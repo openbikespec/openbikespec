@@ -1,0 +1,259 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "frame_family",
+  "frameFamily": {
+    "base": {
+      "brand": "Surly",
+      "model": "Karate Monkey",
+      "revision": "gen3",
+      "discipline": "trail",
+      "material": "steel",
+      "tags": [
+        "atb",
+        "bikepacking",
+        "hardtail",
+        "mtb",
+        "trail",
+        "steel",
+        "27.5-plus",
+        "29er"
+      ],
+      "barStyle": "flat-bar",
+      "weightGrams": null,
+      "stockForkId": "openbikespec.org/part/surly/karate-monkey-fork",
+      "forkTravelRangeMm": {
+        "min": 0,
+        "max": 140
+      },
+      "maxForkAxleToCrownMm": 551,
+      "geometry": {
+        "headTubeAngleDeg": 69,
+        "seatTubeAngleDeg": 73,
+        "bbDropMm": 55,
+        "chainstayLengthMm": 423,
+        "fork": {
+          "offsetMm": 47,
+          "axleToCrownMm": 483,
+          "travelMm": 0
+        }
+      },
+      "clearances": [
+        {
+          "bsdMm": 584,
+          "position": "rear",
+          "maxTireWidthMm": 76.2
+        },
+        {
+          "bsdMm": 622,
+          "position": "rear",
+          "maxTireWidthMm": 63.5
+        }
+      ],
+      "drivetrain": {
+        "frontDerailleurCompatible": true,
+        "maxChainring1xTeeth": 32,
+        "maxChainring2xTeeth": 36
+      },
+      "mounts": [
+        {
+          "location": "down_tube",
+          "kind": "boss",
+          "bolts": 3,
+          "count": 1,
+          "note": "Three-Pack accessory/bottle mount on inside of down tube"
+        },
+        {
+          "location": "rear_dropout",
+          "kind": "fender",
+          "note": "Rear dropout fender eyelets; quick-release fenders only per Surly ASTM 3 manual"
+        },
+        {
+          "location": "rear_dropout",
+          "kind": "rack",
+          "note": "Rear dropout rack eyelets (compatible with Surly Rear Rack and Rear Disc Rack Standard per Surly Rack Fit Guide)"
+        },
+        {
+          "location": "seatstay",
+          "kind": "rack",
+          "note": "Threaded upper and lower seatstay rack bosses"
+        },
+        {
+          "location": "seatstay",
+          "kind": "fender",
+          "note": "Seatstay bridge fender mount"
+        }
+      ],
+      "interfaces": [
+        {
+          "role": "axle",
+          "position": "rear",
+          "spec": "12x148",
+          "note": "Gnot-Boost 145mm rear spacing; Surly 12x142/148mm thru-axle included (thread pitch unpublished)"
+        },
+        {
+          "role": "axle",
+          "position": "rear",
+          "spec": "12x142",
+          "note": "Gnot-Boost 145mm rear spacing; Surly 12x142/148mm thru-axle included (thread pitch unpublished)"
+        },
+        {
+          "role": "axle",
+          "position": "rear",
+          "spec": "QR-135",
+          "note": "Compatible via Surly 10/12 Adapter Washers (sold separately) per Surly instruction sheet 85-000288"
+        },
+        {
+          "role": "bottom_bracket",
+          "spec": "BSA-73"
+        },
+        {
+          "role": "headset",
+          "position": "upper",
+          "spec": "ZS44/28.6"
+        },
+        {
+          "role": "headset",
+          "position": "lower",
+          "spec": "EC44/30"
+        },
+        {
+          "role": "headset",
+          "position": "lower",
+          "spec": "EC44/40"
+        },
+        {
+          "role": "seatpost",
+          "spec": "30.9",
+          "params": {
+            "diameterMm": 30.9
+          }
+        },
+        {
+          "role": "brake_mount",
+          "position": "rear",
+          "spec": "IS",
+          "params": {
+            "maxRotorMm": 203
+          }
+        },
+        {
+          "role": "derailleur_hanger",
+          "spec": "standard"
+        },
+        {
+          "role": "front_derailleur_mount",
+          "spec": "direct_mount_high",
+          "note": "Top-pull; requires 34.9mm seat-tube offset adapter (not included): 26mm offset for 135/142mm spacing or 29mm offset for 148mm spacing"
+        }
+      ],
+      "provenance": {
+        "originCountries": []
+      },
+      "sourceUrl": "https://surlybikes.com/products/karate-monkey-frameset-peach-salmon-sundae",
+      "asOf": "2026-12-28",
+      "notes": "4130 Chromoly Natch tubing, double-butted main triangle, trumpet-flared tubes, TIG welded, ED coated, ASTM Condition 3; stock rigid fork referenced via stockForkId. 44mm head tube accepts EC44/30 (straight 1-1/8 in) or EC44/40 (tapered 1.5 in) lower cup per Surly FAQ. Max suspension fork length 551mm A2C x 51mm offset (27.5+ 140mm, full extension). Horizontal rear-facing slotted Gnot-Boost 145mm dropouts accept 12x148, 12x142, or QR-135/10x135 (with Surly 10/12 Adapter Washers); chainstay adjustment range is unpublished. Max tire widths converted from 27.5 x 3.0 in (76.2 mm) and 29 x 2.5 in (63.5 mm). Max chainring: 32T 1x / 24-36T 2x Boost, or 28T 1x / 24-34T 2x non-Boost Mtn. 33.1mm seatpost clamp; dropper post compatible (routing type unpublished in surlybikes.com specs; suspension complete bikes spec TranzX YSP15 30.9mm dropper)."
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/frame/surly/karate-monkey/gen3/xs",
+        "name": "Surly Karate Monkey (XS)",
+        "sku": "FM1533",
+        "sizeLabel": "XS",
+        "riderHeightMm": {
+          "min": 1450,
+          "max": 1600
+        },
+        "geometry": {
+          "stackMm": 597,
+          "reachMm": 377,
+          "headTubeLengthMm": 100,
+          "seatTubeLengthCtMm": 330,
+          "effectiveTopTubeMm": 560,
+          "wheelbaseMm": 1053,
+          "standoverMm": 743
+        },
+        "variantNote": "Frame Specs lists 1 Standard + 1 Three-Pack bottle mount on XS-M (exact tube placement of Standard 2-bolt mount unpublished). Frame weight and numeric rider weight limit unpublished. Peach Salmon Sundae frameset SKU FM1533 (Snow Mold White FM3034; Fool's Gold FM1030)."
+      },
+      {
+        "id": "openbikespec.org/frame/surly/karate-monkey/gen3/s",
+        "name": "Surly Karate Monkey (S)",
+        "sku": "FM1534",
+        "sizeLabel": "S",
+        "riderHeightMm": {
+          "min": 1550,
+          "max": 1700
+        },
+        "geometry": {
+          "stackMm": 597,
+          "reachMm": 402,
+          "headTubeLengthMm": 100,
+          "seatTubeLengthCtMm": 368,
+          "effectiveTopTubeMm": 585,
+          "wheelbaseMm": 1078,
+          "standoverMm": 759
+        },
+        "variantNote": "Frame Specs lists 1 Standard + 1 Three-Pack bottle mount on XS-M (exact tube placement of Standard 2-bolt mount unpublished). Frame weight and numeric rider weight limit unpublished. Peach Salmon Sundae frameset SKU FM1534 (Snow Mold White FM3035; Fool's Gold FM1031)."
+      },
+      {
+        "id": "openbikespec.org/frame/surly/karate-monkey/gen3/m",
+        "name": "Surly Karate Monkey (M)",
+        "sku": "FM1535",
+        "sizeLabel": "M",
+        "riderHeightMm": {
+          "min": 1650,
+          "max": 1800
+        },
+        "geometry": {
+          "stackMm": 597,
+          "reachMm": 427,
+          "headTubeLengthMm": 100,
+          "seatTubeLengthCtMm": 419,
+          "effectiveTopTubeMm": 610,
+          "wheelbaseMm": 1103,
+          "standoverMm": 783
+        },
+        "variantNote": "Frame Specs lists 1 Standard + 1 Three-Pack bottle mount on XS-M (exact tube placement of Standard 2-bolt mount unpublished). Frame weight and numeric rider weight limit unpublished. Peach Salmon Sundae frameset SKU FM1535 (Snow Mold White FM3036; Fool's Gold FM1032)."
+      },
+      {
+        "id": "openbikespec.org/frame/surly/karate-monkey/gen3/l",
+        "name": "Surly Karate Monkey (L)",
+        "sku": "FM1536",
+        "sizeLabel": "L",
+        "riderHeightMm": {
+          "min": 1750,
+          "max": 1910
+        },
+        "geometry": {
+          "stackMm": 606,
+          "reachMm": 450,
+          "headTubeLengthMm": 110,
+          "seatTubeLengthCtMm": 470,
+          "effectiveTopTubeMm": 635,
+          "wheelbaseMm": 1129,
+          "standoverMm": 812
+        },
+        "variantNote": "Frame Specs lists 2 Standard + 1 Three-Pack bottle mounts on L-XL (exact tube placement of Standard 2-bolt mounts unpublished). Frame weight and numeric rider weight limit unpublished. Peach Salmon Sundae frameset SKU FM1536 (Snow Mold White FM3037; Fool's Gold FM1033)."
+      },
+      {
+        "id": "openbikespec.org/frame/surly/karate-monkey/gen3/xl",
+        "name": "Surly Karate Monkey (XL)",
+        "sku": "FM1537",
+        "sizeLabel": "XL",
+        "riderHeightMm": {
+          "min": 1850,
+          "max": 2010
+        },
+        "geometry": {
+          "stackMm": 615,
+          "reachMm": 472,
+          "headTubeLengthMm": 120,
+          "seatTubeLengthCtMm": 521,
+          "effectiveTopTubeMm": 660,
+          "wheelbaseMm": 1155,
+          "standoverMm": 827
+        },
+        "variantNote": "Frame Specs lists 2 Standard + 1 Three-Pack bottle mounts on L-XL (exact tube placement of Standard 2-bolt mounts unpublished). Frame weight and numeric rider weight limit unpublished. Peach Salmon Sundae frameset SKU FM1537 (Snow Mold White FM3038; Fool's Gold FM1034)."
+      }
+    ]
+  }
+}

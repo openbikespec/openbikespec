@@ -1,0 +1,251 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "frame_family",
+  "frameFamily": {
+    "base": {
+      "brand": "Specialized",
+      "model": "S-Works Crux",
+      "modelYear": 2026,
+      "discipline": "gravel",
+      "material": "carbon",
+      "tags": [
+        "gravel",
+        "carbon",
+        "udh",
+        "700c",
+        "650b",
+        "bsa"
+      ],
+      "barStyle": "drop-bar",
+      "weightGrams": null,
+      "stockForkId": "openbikespec.org/part/specialized/s-works-crux-fact-carbon-fork",
+      "maxSystemWeightKg": 125,
+      "geometry": {
+        "chainstayLengthMm": 425,
+        "fork": {
+          "offsetMm": 50,
+          "axleToCrownMm": 401,
+          "travelMm": 0
+        }
+      },
+      "clearances": [
+        {
+          "bsdMm": 622,
+          "position": "rear",
+          "maxTireWidthMm": 47
+        },
+        {
+          "bsdMm": 584,
+          "position": "rear",
+          "maxTireWidthMm": 53.3
+        }
+      ],
+      "drivetrain": {
+        "frontDerailleurCompatible": true
+      },
+      "mounts": [
+        {
+          "location": "down_tube",
+          "kind": "boss",
+          "bolts": 2,
+          "count": 1
+        },
+        {
+          "location": "seat_tube",
+          "kind": "boss",
+          "bolts": 2,
+          "count": 1
+        },
+        {
+          "location": "down_tube_underside",
+          "kind": "boss",
+          "bolts": 2,
+          "count": 1
+        }
+      ],
+      "interfaces": [
+        {
+          "role": "axle",
+          "position": "rear",
+          "spec": "12x142",
+          "params": {
+            "threadPitchMm": 1
+          }
+        },
+        {
+          "role": "bottom_bracket",
+          "spec": "BSA-68"
+        },
+        {
+          "role": "headset",
+          "position": "upper",
+          "spec": "IS42/28.6"
+        },
+        {
+          "role": "headset",
+          "position": "lower",
+          "spec": "IS49.5/40",
+          "note": "Specialized custom 49.5x40.5x6.5mm 45x45 deg integrated bearing (S162500005); incompatible with standard IS52/40 lower bearings"
+        },
+        {
+          "role": "seatpost",
+          "spec": "27.2",
+          "params": {
+            "diameterMm": 27.2,
+            "minInsertionMm": 75,
+            "maxInsertionMm": 200,
+            "dropperRouting": "internal"
+          }
+        },
+        {
+          "role": "brake_mount",
+          "position": "rear",
+          "spec": "flat_mount"
+        },
+        {
+          "role": "derailleur_hanger",
+          "spec": "UDH"
+        },
+        {
+          "role": "derailleur_hanger",
+          "spec": "standard"
+        },
+        {
+          "role": "front_derailleur_mount",
+          "spec": "braze_on",
+          "note": "Removable braze-on front derailleur hanger (S201900005)"
+        }
+      ],
+      "provenance": {
+        "originCountries": []
+      },
+      "sourceUrl": "https://www.specialized.com/us/en/s-works-crux-frameset-fact-12r-carbon/p/4223486",
+      "asOf": "2026-12-26",
+      "notes": "2026 S-Works Crux (FACT 12r Carbon, UDH revision)."
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/frame/specialized/s-works-crux/2026/49",
+        "name": "Specialized S-Works Crux (49cm)",
+        "sizeLabel": "49",
+        "geometry": {
+          "stackMm": 530,
+          "reachMm": 375,
+          "headTubeAngleDeg": 70.5,
+          "seatTubeAngleDeg": 75.5,
+          "bbDropMm": 74,
+          "bbHeightMm": 284,
+          "frontCenterMm": 594,
+          "headTubeLengthMm": 100,
+          "seatTubeLengthCtMm": 466,
+          "effectiveTopTubeMm": 512,
+          "wheelbaseMm": 1008,
+          "standoverMm": 749
+        },
+        "variantNote": "Bare frame weight published only for size 56 (725 g); complete frameset weight 1460 g (size 56). Max tire clearance 700x47 mm or 650bx2.1 in (53.3 mm). 30.0 mm seatpost collar; min/max seatpost insertion 75/200 mm; internal mechanical dropper routing supported. Upper headset bearing S092500002 (41.8x30.5x8 mm, 45x45 deg); lower bearing S162500005 (49.5x40.5x6.5 mm, 45x45 deg). M12x1.0x165 mm rear thru-axle (S200200011). Removable braze-on front derailleur hanger (S201900005); compatible with 1x and 2x drivetrains (electronic or mechanical). Structural weight limit 125 kg (275 lb); 0 kg front/rear cargo rack rating. Rotor size and chainring tooth limits unpublished in 2025 Crux User Manual (Rev R3)."
+      },
+      {
+        "id": "openbikespec.org/frame/specialized/s-works-crux/2026/52",
+        "name": "Specialized S-Works Crux (52cm)",
+        "sizeLabel": "52",
+        "geometry": {
+          "stackMm": 547,
+          "reachMm": 382,
+          "headTubeAngleDeg": 71.25,
+          "seatTubeAngleDeg": 74,
+          "bbDropMm": 74,
+          "bbHeightMm": 284,
+          "frontCenterMm": 600,
+          "headTubeLengthMm": 115,
+          "seatTubeLengthCtMm": 496,
+          "effectiveTopTubeMm": 539,
+          "wheelbaseMm": 1014,
+          "standoverMm": 772
+        },
+        "variantNote": "Bare frame weight published only for size 56 (725 g); complete frameset weight 1460 g (size 56). Max tire clearance 700x47 mm or 650bx2.1 in (53.3 mm). 30.0 mm seatpost collar; min/max seatpost insertion 75/200 mm; internal mechanical dropper routing supported. Upper headset bearing S092500002 (41.8x30.5x8 mm, 45x45 deg); lower bearing S162500005 (49.5x40.5x6.5 mm, 45x45 deg). M12x1.0x165 mm rear thru-axle (S200200011). Removable braze-on front derailleur hanger (S201900005); compatible with 1x and 2x drivetrains (electronic or mechanical). Structural weight limit 125 kg (275 lb); 0 kg front/rear cargo rack rating. Rotor size and chainring tooth limits unpublished in 2025 Crux User Manual (Rev R3)."
+      },
+      {
+        "id": "openbikespec.org/frame/specialized/s-works-crux/2026/54",
+        "name": "Specialized S-Works Crux (54cm)",
+        "sizeLabel": "54",
+        "geometry": {
+          "stackMm": 560,
+          "reachMm": 388,
+          "headTubeAngleDeg": 71.5,
+          "seatTubeAngleDeg": 74,
+          "bbDropMm": 72,
+          "bbHeightMm": 286,
+          "frontCenterMm": 608,
+          "headTubeLengthMm": 130,
+          "seatTubeLengthCtMm": 521,
+          "effectiveTopTubeMm": 549,
+          "wheelbaseMm": 1023,
+          "standoverMm": 794
+        },
+        "variantNote": "Bare frame weight published only for size 56 (725 g); complete frameset weight 1460 g (size 56). Max tire clearance 700x47 mm or 650bx2.1 in (53.3 mm). 30.0 mm seatpost collar; min/max seatpost insertion 75/200 mm; internal mechanical dropper routing supported. Upper headset bearing S092500002 (41.8x30.5x8 mm, 45x45 deg); lower bearing S162500005 (49.5x40.5x6.5 mm, 45x45 deg). M12x1.0x165 mm rear thru-axle (S200200011). Removable braze-on front derailleur hanger (S201900005); compatible with 1x and 2x drivetrains (electronic or mechanical). Structural weight limit 125 kg (275 lb); 0 kg front/rear cargo rack rating. Rotor size and chainring tooth limits unpublished in 2025 Crux User Manual (Rev R3)."
+      },
+      {
+        "id": "openbikespec.org/frame/specialized/s-works-crux/2026/56",
+        "name": "Specialized S-Works Crux (56cm)",
+        "sizeLabel": "56",
+        "weightGrams": 725,
+        "weightSource": "claimed",
+        "geometry": {
+          "stackMm": 578,
+          "reachMm": 397,
+          "headTubeAngleDeg": 72,
+          "seatTubeAngleDeg": 73.5,
+          "bbDropMm": 72,
+          "bbHeightMm": 286,
+          "frontCenterMm": 618,
+          "headTubeLengthMm": 147,
+          "seatTubeLengthCtMm": 546,
+          "effectiveTopTubeMm": 568,
+          "wheelbaseMm": 1033,
+          "standoverMm": 816
+        },
+        "variantNote": "Claimed bare frame weight 725 g (size 56, lightest colorway); complete frameset weight 1460 g (size 56 with fork, seatpost, and hardware). Max tire clearance 700x47 mm or 650bx2.1 in (53.3 mm). 30.0 mm seatpost collar; min/max seatpost insertion 75/200 mm; internal mechanical dropper routing supported. Upper headset bearing S092500002 (41.8x30.5x8 mm, 45x45 deg); lower bearing S162500005 (49.5x40.5x6.5 mm, 45x45 deg). M12x1.0x165 mm rear thru-axle (S200200011). Removable braze-on front derailleur hanger (S201900005); compatible with 1x and 2x drivetrains (electronic or mechanical). Structural weight limit 125 kg (275 lb); 0 kg front/rear cargo rack rating. Rotor size and chainring tooth limits unpublished in 2025 Crux User Manual (Rev R3)."
+      },
+      {
+        "id": "openbikespec.org/frame/specialized/s-works-crux/2026/58",
+        "name": "Specialized S-Works Crux (58cm)",
+        "sizeLabel": "58",
+        "geometry": {
+          "stackMm": 598,
+          "reachMm": 405,
+          "headTubeAngleDeg": 72.25,
+          "seatTubeAngleDeg": 73.5,
+          "bbDropMm": 72,
+          "bbHeightMm": 286,
+          "frontCenterMm": 630,
+          "headTubeLengthMm": 167,
+          "seatTubeLengthCtMm": 576,
+          "effectiveTopTubeMm": 582,
+          "wheelbaseMm": 1045,
+          "standoverMm": 841
+        },
+        "variantNote": "Bare frame weight published only for size 56 (725 g); complete frameset weight 1460 g (size 56). Max tire clearance 700x47 mm or 650bx2.1 in (53.3 mm). 30.0 mm seatpost collar; min/max seatpost insertion 75/200 mm; internal mechanical dropper routing supported. Upper headset bearing S092500002 (41.8x30.5x8 mm, 45x45 deg); lower bearing S162500005 (49.5x40.5x6.5 mm, 45x45 deg). M12x1.0x165 mm rear thru-axle (S200200011). Removable braze-on front derailleur hanger (S201900005); compatible with 1x and 2x drivetrains (electronic or mechanical). Structural weight limit 125 kg (275 lb); 0 kg front/rear cargo rack rating. Rotor size and chainring tooth limits unpublished in 2025 Crux User Manual (Rev R3)."
+      },
+      {
+        "id": "openbikespec.org/frame/specialized/s-works-crux/2026/61",
+        "name": "Specialized S-Works Crux (61cm)",
+        "sizeLabel": "61",
+        "geometry": {
+          "stackMm": 621,
+          "reachMm": 415,
+          "headTubeAngleDeg": 72.5,
+          "seatTubeAngleDeg": 73.5,
+          "bbDropMm": 72,
+          "bbHeightMm": 286,
+          "frontCenterMm": 644,
+          "headTubeLengthMm": 190,
+          "seatTubeLengthCtMm": 606,
+          "effectiveTopTubeMm": 599,
+          "wheelbaseMm": 1059,
+          "standoverMm": 866
+        },
+        "variantNote": "Bare frame weight published only for size 56 (725 g); complete frameset weight 1460 g (size 56). Max tire clearance 700x47 mm or 650bx2.1 in (53.3 mm). 30.0 mm seatpost collar; min/max seatpost insertion 75/200 mm; internal mechanical dropper routing supported. Upper headset bearing S092500002 (41.8x30.5x8 mm, 45x45 deg); lower bearing S162500005 (49.5x40.5x6.5 mm, 45x45 deg). M12x1.0x165 mm rear thru-axle (S200200011). Removable braze-on front derailleur hanger (S201900005); compatible with 1x and 2x drivetrains (electronic or mechanical). Structural weight limit 125 kg (275 lb); 0 kg front/rear cargo rack rating. Rotor size and chainring tooth limits unpublished in 2025 Crux User Manual (Rev R3)."
+      }
+    ]
+  }
+}
