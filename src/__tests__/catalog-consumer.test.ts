@@ -1,5 +1,3 @@
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import {
   evaluateBuildCompatibility,
@@ -7,60 +5,16 @@ import {
   matchInterfaces,
   type CompatibilityPart,
 } from '../compatibility.js';
-import { buildCatalogIndex } from '../node/catalog.js';
 import { REQUIRED_PART_INTERFACE_ROLES } from '../specRules.js';
-import type { Frame, Part } from '../types.js';
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const repoRoot = path.resolve(__dirname, '..', '..');
-
-const { catalog, index } = buildCatalogIndex(repoRoot);
-
-if (!catalog.valid || !index) {
-  throw new Error('Catalog index failed to build for catalog consumer tests.');
-}
-
-const framesById = new Map<string, Frame>(
-  index.frames.map((doc) => [doc.frame.id ?? '', doc.frame]),
-);
-const partsById = new Map<string, Part>(
-  index.parts.map((doc) => [doc.part.id ?? '', doc.part]),
-);
-const bundlesById = new Map(
-  index.bundles.map((doc) => [doc.bundle.id, doc.bundle]),
-);
-
-function getFrame(id: string): Frame {
-  const frame = framesById.get(id);
-  if (!frame) {
-    throw new Error(`Missing catalog frame: ${id}`);
-  }
-  return frame;
-}
-
-function getPart(id: string): Part {
-  const part = partsById.get(id);
-  if (!part) {
-    throw new Error(`Missing catalog part: ${id}`);
-  }
-  return part;
-}
-
-function getBundleParts(id: string, opts?: { includeOptional?: boolean }): Part[] {
-  const bundle = bundlesById.get(id);
-  if (!bundle) {
-    throw new Error(`Missing catalog bundle: ${id}`);
-  }
-  const includeOptional = opts?.includeOptional ?? true;
-  return bundle.items
-    .filter((item) => includeOptional || !item.optional)
-    .map((item) => getPart(item.partId));
-}
-
-function roleSet(part: Part): Set<string> {
-  return new Set((part.interfaces ?? []).map((iface) => iface.role));
-}
+import type { Part } from '../types.js';
+import {
+  bundlesById,
+  getBundleParts,
+  getFrame,
+  getPart,
+  partsById,
+  roleSet,
+} from './catalog/helpers.js';
 
 describe('catalog consumer robustness', () => {
   it('populates required interface roles for each part type', () => {
