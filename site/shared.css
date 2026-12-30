@@ -1,3 +1,15 @@
+@property --nav-fade-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --nav-fade-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
 @layer base, layout, components;
 
 @layer base {
@@ -121,7 +133,7 @@
     box-sizing: border-box;
     max-inline-size: 72rem;
     margin-inline: auto;
-    padding-block: 1.5rem 2.5rem;
+    padding-block: 1rem 2.5rem;
     padding-inline: 1rem;
     display: flex;
     flex-direction: column;
@@ -141,29 +153,98 @@
     flex-wrap: wrap;
     align-items: baseline;
     justify-content: space-between;
-    gap: 0.6rem 1.25rem;
+    gap: 0.35rem 1.25rem;
     border-block-start: 3px solid var(--ink);
-    padding-block-start: 0.75rem;
-    padding-block-end: 0.8rem;
+    padding-block-start: 0.55rem;
+    padding-block-end: 0.5rem;
     border-block-end: 1px solid var(--rule-hairline);
+  }
+
+  @media (max-width: 639px) and (pointer: coarse) {
+    .site-header {
+      gap: 0 1.25rem;
+      padding-block-end: 0.15rem;
+    }
   }
 
   @media (min-width: 640px) {
     .site-header {
       gap: 0.75rem 1.5rem;
+      padding-block-start: 0.75rem;
+      padding-block-end: 0.8rem;
+    }
+  }
+
+  .primary-nav {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+
+  @media (max-width: 639px) {
+    .primary-nav {
+      inline-size: 100%;
     }
   }
 
   .primary-nav ul {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     align-items: center;
-    gap: 0.25rem 0.625rem;
+    gap: 0.55rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 4px 5px;
+    margin: -4px -5px;
+    --nav-fade-size: 1.75rem;
+    --nav-fade-dir: right;
+    --nav-fade-start-pos: 0;
+    --nav-fade-end-pos: 100%;
+    mask:
+      linear-gradient(black, black) no-clip subtract,
+      linear-gradient(to var(--nav-fade-dir), black, transparent) var(--nav-fade-start-pos) 0 / var(--nav-fade-start) 100% no-repeat no-clip,
+      linear-gradient(to var(--nav-fade-dir), transparent, black) var(--nav-fade-end-pos) 0 / var(--nav-fade-end) 100% no-repeat no-clip;
+    animation: nav-fade-start linear both, nav-fade-end linear both;
+    animation-timeline: scroll(self inline);
+    animation-range: 0 var(--nav-fade-size), calc(100% - var(--nav-fade-size)) 100%;
+  }
+
+  .primary-nav ul::-webkit-scrollbar {
+    display: none;
+  }
+
+  .primary-nav ul:dir(rtl) {
+    --nav-fade-dir: left;
+    --nav-fade-start-pos: 100%;
+    --nav-fade-end-pos: 0;
+  }
+
+  @keyframes nav-fade-start {
+    to {
+      --nav-fade-start: var(--nav-fade-size);
+    }
+  }
+
+  @keyframes nav-fade-end {
+    from {
+      --nav-fade-end: var(--nav-fade-size);
+    }
+  }
+
+  @media (min-width: 400px) and (max-width: 639px) {
+    .primary-nav ul {
+      gap: 0.75rem;
+    }
   }
 
   @media (min-width: 640px) {
     .primary-nav ul {
+      flex-wrap: wrap;
+      overflow-x: visible;
+      padding: 0;
+      margin: 0;
       gap: 0.5rem 1.5rem;
+      mask: none;
+      animation: none;
     }
   }
 }
@@ -198,6 +279,8 @@
   .nav-link {
     display: inline-flex;
     align-items: center;
+    flex: none;
+    white-space: nowrap;
     min-block-size: 1.5rem;
     font-family: var(--font-sans);
     font-size: 0.75rem;
@@ -239,7 +322,6 @@
   @media (pointer: coarse) {
     .nav-link {
       min-block-size: 44px;
-      min-inline-size: 44px;
     }
   }
 
