@@ -83,9 +83,10 @@ Add deferred candidates only with verified catalog evidence via [GOVERNANCE.md](
 The official `openbikespec.org/` catalog requires ASCII-only `[a-z0-9-]` segments to avoid cross-OS Unicode filename normalization conflicts (`NFC` vs `NFD`). Implement the helper in [src/id.ts](../src/id.ts) against [slug-vectors.json](../spec/v0.1/conformance/slug-vectors.json):
 
 1. Apply Unicode `NFKD` decomposition and remove combining diacritical marks (`U+0300` to `U+036F`).
-2. Trim whitespace and convert ASCII letters to lowercase.
-3. Replace each run outside `[a-z0-9]` with one hyphen (`-`), then trim leading and trailing hyphens.
-4. Reject empty results (for example, unromanized non-Latin names); use romanized spellings for catalog records.
+2. Remove ASCII and curly apostrophes (`'` and `’`).
+3. Trim whitespace and convert ASCII letters to lowercase.
+4. Replace each run outside `[a-z0-9]` with one hyphen (`-`), then trim leading and trailing hyphens.
+5. Reject empty results (for example, unromanized non-Latin names); use romanized spellings for catalog records.
 
 Templates for `openbikespec.org/` catalog IDs (derived file paths must match):
 

@@ -351,7 +351,7 @@ describe('catalog consumer robustness', () => {
     const barClampMismatch = evaluateBundleCompatibility(
       [
         getPart('openbikespec.org/part/salsa/cowchipper-31-8mm-440mm'),
-        getPart('openbikespec.org/part/pnw/loam-stem-35mm-50mm'),
+        getPart('openbikespec.org/part/pnw-components/loam-stem-35mm-50mm'),
       ],
       undefined,
     );
@@ -466,7 +466,7 @@ describe('catalog consumer robustness', () => {
 
     const tallboyMLow = getFrame('openbikespec.org/frame/santa-cruz/tallboy-cc/v5/m-low');
     const dropper309On316Frame = evaluateBuildCompatibility(
-      [getPart('openbikespec.org/part/pnw/loam-dropper-gen2-30-9-150mm')],
+      [getPart('openbikespec.org/part/pnw-components/loam-dropper-gen2-30-9-150mm')],
       { frame: tallboyMLow },
     );
     expect(dropper309On316Frame.status).toBe('mismatch');
@@ -878,7 +878,7 @@ describe('catalog consumer robustness', () => {
       [
         getPart('openbikespec.org/part/rockshox/fs-pike-ult-c2-29-140mm-44mm'),
         getPart('openbikespec.org/part/cane-creek/40-zs44-zs56-40'),
-        getPart('openbikespec.org/part/pnw/loam-dropper-gen2-34-9-150mm'),
+        getPart('openbikespec.org/part/pnw-components/loam-dropper-gen2-34-9-150mm'),
         ...getBundleParts('openbikespec.org/bundle/sram/gx-eagle-transmission-1x12-10-52t'),
         getPart('openbikespec.org/part/vittoria/mezcal-xc-trail-29x2-35'),
       ],
@@ -888,7 +888,7 @@ describe('catalog consumer robustness', () => {
     expect(ripleyBuild.mismatches).toEqual([]);
 
     const ripleyBadPost = evaluateBuildCompatibility(
-      [getPart('openbikespec.org/part/pnw/loam-dropper-gen2-31-6-150mm')],
+      [getPart('openbikespec.org/part/pnw-components/loam-dropper-gen2-31-6-150mm')],
       { frame: ripleyMd },
     );
     expect(ripleyBadPost.status).toBe('mismatch');
@@ -927,7 +927,7 @@ describe('catalog consumer robustness', () => {
       [
         getPart('openbikespec.org/part/rockshox/fs-pike-ult-c2-29-120mm-44mm'),
         getPart('openbikespec.org/part/cane-creek/40-is42-is52-40'),
-        getPart('openbikespec.org/part/pnw/loam-dropper-gen2-31-6-150mm'),
+        getPart('openbikespec.org/part/pnw-components/loam-dropper-gen2-31-6-150mm'),
         getPart('openbikespec.org/part/maxxis/rekon-29x2-60-dual-exo-tr'),
       ],
       { frame: hummingbirdM },
@@ -937,7 +937,7 @@ describe('catalog consumer robustness', () => {
     expect(hummingbirdBuild.warnings).toEqual([]);
 
     const hummingbirdLongDropper = evaluateBuildCompatibility(
-      [getPart('openbikespec.org/part/pnw/loam-dropper-gen2-31-6-175mm')],
+      [getPart('openbikespec.org/part/pnw-components/loam-dropper-gen2-31-6-175mm')],
       { frame: hummingbirdM },
     );
     expect(hummingbirdLongDropper.status).toBe('compatible');
@@ -1162,7 +1162,7 @@ describe('catalog consumer robustness', () => {
       [
         getPart('openbikespec.org/part/rockshox/fs-pike-ult-c2-29-130mm-44mm'),
         getPart('openbikespec.org/part/cane-creek/40-is42-is52-40'),
-        getPart('openbikespec.org/part/pnw/loam-dropper-gen2-31-6-175mm'),
+        getPart('openbikespec.org/part/pnw-components/loam-dropper-gen2-31-6-175mm'),
         ...getBundleParts('openbikespec.org/bundle/sram/gx-eagle-transmission-1x12-10-52t'),
         getPart('openbikespec.org/part/sram/db-mvn-slv-a1'),
         getPart('openbikespec.org/part/sram/rt-hs-2-a1-180mm-6-bolt'),
@@ -1179,7 +1179,7 @@ describe('catalog consumer robustness', () => {
     // Spur V2 MD (248mm max insertion) warns when paired with 254mm full-insertion 150mm dropper
     const spurMdLow = getFrame('openbikespec.org/frame/transition/spur/v2/md-low');
     const spurMdDropperWarn = evaluateBuildCompatibility(
-      [getPart('openbikespec.org/part/pnw/loam-dropper-gen2-31-6-150mm')],
+      [getPart('openbikespec.org/part/pnw-components/loam-dropper-gen2-31-6-150mm')],
       { frame: spurMdLow, stockShock: spurStockShock },
     );
     expect(spurMdDropperWarn.status).toBe('compatible');
@@ -1237,7 +1237,7 @@ describe('catalog consumer robustness', () => {
       [
         getPart('openbikespec.org/part/rockshox/fs-pike-ult-c2-29-130mm-44mm'),
         getPart('openbikespec.org/part/cane-creek/40-is42-is52-40'),
-        getPart('openbikespec.org/part/pnw/loam-dropper-gen2-31-6-175mm'),
+        getPart('openbikespec.org/part/pnw-components/loam-dropper-gen2-31-6-175mm'),
         ...getBundleParts('openbikespec.org/bundle/shimano/xtr-m9100-1x12-10-51t'),
         getPart('openbikespec.org/part/shimano/bl-m9120'),
         getPart('openbikespec.org/part/shimano/br-m9120'),
@@ -1404,7 +1404,7 @@ describe('catalog consumer robustness', () => {
     const ventureMaxOn35Stem = evaluateBundleCompatibility(
       [
         getPart('openbikespec.org/part/ritchey/wcs-venturemax-31-8mm-420mm'),
-        getPart('openbikespec.org/part/pnw/loam-stem-35mm-50mm'),
+        getPart('openbikespec.org/part/pnw-components/loam-stem-35mm-50mm'),
       ],
       undefined,
     );
@@ -1416,7 +1416,7 @@ describe('catalog consumer robustness', () => {
     const toyonOn35Bar = evaluateBundleCompatibility(
       [
         getPart('openbikespec.org/part/ritchey/wcs-toyon-stem-31-8mm-80mm'),
-        getPart('openbikespec.org/part/pnw/loam-carbon-handlebar-35mm-38mm'),
+        getPart('openbikespec.org/part/pnw-components/loam-carbon-handlebar-35mm-38mm'),
       ],
       undefined,
     );
@@ -1467,7 +1467,7 @@ describe('catalog consumer robustness', () => {
       [
         getPart('openbikespec.org/part/bikeyoke/revive-3-0-31-6-185mm'),
         getPart('openbikespec.org/part/bikeyoke/triggy-alpha-long'),
-        getPart('openbikespec.org/part/pnw/loam-carbon-handlebar-35mm-38mm'),
+        getPart('openbikespec.org/part/pnw-components/loam-carbon-handlebar-35mm-38mm'),
       ],
       { frame: spurLgLow, stockShock: spurStockShock },
     );
@@ -1481,7 +1481,7 @@ describe('catalog consumer robustness', () => {
       [
         getPart('openbikespec.org/part/bikeyoke/revive-max-3-0-34-9-160mm'),
         getPart('openbikespec.org/part/bikeyoke/triggy-alpha-short'),
-        getPart('openbikespec.org/part/pnw/loam-carbon-handlebar-35mm-38mm'),
+        getPart('openbikespec.org/part/pnw-components/loam-carbon-handlebar-35mm-38mm'),
       ],
       { frame: ripleyV5Lg },
     );
@@ -1661,8 +1661,8 @@ describe('catalog consumer robustness', () => {
         getPart('openbikespec.org/part/cane-creek/40-is41-is52-40'),
         getPart('openbikespec.org/part/bikeyoke/revive-3-0-31-6-160mm'),
         getPart('openbikespec.org/part/bikeyoke/triggy-alpha-long'),
-        getPart('openbikespec.org/part/pnw/loam-stem-35mm-50mm'),
-        getPart('openbikespec.org/part/pnw/loam-carbon-handlebar-35mm-38mm'),
+        getPart('openbikespec.org/part/pnw-components/loam-stem-35mm-50mm'),
+        getPart('openbikespec.org/part/pnw-components/loam-carbon-handlebar-35mm-38mm'),
         ...getBundleParts('openbikespec.org/bundle/sram/eagle-90-transmission-1x12-10-52t'),
         getPart('openbikespec.org/part/sram/db-mvn-slv-a1'),
         getPart('openbikespec.org/part/sram/rt-hs-2-a1-180mm-6-bolt'),
@@ -1886,7 +1886,7 @@ describe('catalog consumer robustness', () => {
     const hopeE4XdBuild = evaluateBuildCompatibility(
       [
         getPart('openbikespec.org/part/rockshox/fs-lyrk-ult-d2-29-160mm-44mm'),
-        getPart('openbikespec.org/part/pnw/loam-carbon-handlebar-35mm-38mm'),
+        getPart('openbikespec.org/part/pnw-components/loam-carbon-handlebar-35mm-38mm'),
         getPart('openbikespec.org/part/hope/tech-4-e4'),
         getPart('openbikespec.org/part/hope/floating-rotor-180mm-6-bolt'),
         getPart('openbikespec.org/part/hope/pro-5-front-15x110-6-bolt-32h'),
@@ -1904,7 +1904,7 @@ describe('catalog consumer robustness', () => {
     const hopeV4MicroSplineBuild = evaluateBuildCompatibility(
       [
         getPart('openbikespec.org/part/rockshox/fs-pike-ult-c2-27-5-140mm-37mm'),
-        getPart('openbikespec.org/part/pnw/loam-carbon-handlebar-35mm-38mm'),
+        getPart('openbikespec.org/part/pnw-components/loam-carbon-handlebar-35mm-38mm'),
         getPart('openbikespec.org/part/hope/tech-4-v4'),
         getPart('openbikespec.org/part/hope/floating-rotor-200mm-6-bolt'),
         getPart('openbikespec.org/part/hope/pro-5-front-15x110-6-bolt-32h'),
@@ -2583,7 +2583,7 @@ describe('catalog consumer robustness', () => {
       [
         getPart('openbikespec.org/part/rockshox/fs-pike-ult-c2-29-140mm-44mm'),
         getPart('openbikespec.org/part/cane-creek/40-zs44-zs56-40'),
-        getPart('openbikespec.org/part/pnw/loam-dropper-gen2-34-9-150mm'),
+        getPart('openbikespec.org/part/pnw-components/loam-dropper-gen2-34-9-150mm'),
         ...getBundleParts('openbikespec.org/bundle/sram/gx-eagle-transmission-1x12-10-52t'),
         xmc150029Xd,
         getPart('openbikespec.org/part/sram/rt-hs-2-a1-180mm-centerlock'),
@@ -3199,7 +3199,7 @@ describe('catalog consumer robustness', () => {
       [
         swordLevers,
         getPart('openbikespec.org/part/shimano/br-rx820-f'),
-        getPart('openbikespec.org/part/pnw/loam-carbon-handlebar-35mm-38mm'),
+        getPart('openbikespec.org/part/pnw-components/loam-carbon-handlebar-35mm-38mm'),
         getPart('openbikespec.org/part/shimano/rd-rx822-gs'),
       ],
       undefined,
@@ -4383,7 +4383,7 @@ describe('catalog consumer robustness', () => {
 
     // Invalid: ST-RX610-R (23.8mm drop-bar clamp) paired with 22.2mm MTB riser bar fails control_clamp
     const rx610OnFlatBar = evaluateBundleCompatibility(
-      [stRx610R, getPart('openbikespec.org/part/pnw/loam-carbon-handlebar-35mm-38mm')],
+      [stRx610R, getPart('openbikespec.org/part/pnw-components/loam-carbon-handlebar-35mm-38mm')],
       undefined,
     );
     expect(rx610OnFlatBar.status).toBe('mismatch');
@@ -4655,8 +4655,8 @@ describe('catalog consumer robustness', () => {
         getPart('openbikespec.org/part/continental/kryptotal-re-enduro-soft-29x2-40'),
         getPart('openbikespec.org/part/bikeyoke/revive-max-3-0-34-9-160mm'),
         getPart('openbikespec.org/part/bikeyoke/triggy-alpha-long'),
-        getPart('openbikespec.org/part/pnw/loam-stem-35mm-50mm'),
-        getPart('openbikespec.org/part/pnw/loam-carbon-handlebar-35mm-38mm'),
+        getPart('openbikespec.org/part/pnw-components/loam-stem-35mm-50mm'),
+        getPart('openbikespec.org/part/pnw-components/loam-carbon-handlebar-35mm-38mm'),
       ],
       { frame: sj15S4, stockShock: genie210x55 },
     );
@@ -4686,8 +4686,8 @@ describe('catalog consumer robustness', () => {
           ...rear275Tire,
           interfaces: rear275Tire.interfaces?.map((i) => ({ ...i, position: 'rear' as const })),
         },
-        getPart('openbikespec.org/part/pnw/loam-stem-35mm-50mm'),
-        getPart('openbikespec.org/part/pnw/loam-carbon-handlebar-35mm-38mm'),
+        getPart('openbikespec.org/part/pnw-components/loam-stem-35mm-50mm'),
+        getPart('openbikespec.org/part/pnw-components/loam-carbon-handlebar-35mm-38mm'),
       ],
       { frame: sj15S1, stockShock: genie210x525 },
     );
@@ -5691,7 +5691,7 @@ describe('catalog consumer robustness', () => {
     const rivalLeversMismatches = evaluateBuildCompatibility(
       [
         rivalLevers,
-        getPart('openbikespec.org/part/pnw/loam-carbon-handlebar-35mm-38mm'),
+        getPart('openbikespec.org/part/pnw-components/loam-carbon-handlebar-35mm-38mm'),
         getPart('openbikespec.org/part/shimano/rd-r8150'),
       ],
       { frame: haydukeLg },
@@ -6709,7 +6709,7 @@ describe('catalog consumer robustness', () => {
       [
         getPart('openbikespec.org/part/rockshox/fs-lyrk-ult-d2-29-160mm-44mm'),
         getPart('openbikespec.org/part/cane-creek/40-is41-is52-40'),
-        getPart('openbikespec.org/part/pnw/loam-carbon-handlebar-35mm-38mm'),
+        getPart('openbikespec.org/part/pnw-components/loam-carbon-handlebar-35mm-38mm'),
         ...eagle70Parts,
         i9HgWheelset,
         getPart('openbikespec.org/part/sram/rt-hs-2-a1-200mm-6-bolt'),
@@ -6982,7 +6982,7 @@ describe('catalog consumer robustness', () => {
 
     // Invalid: 31.6mm dropper seatpost rejects 27.2mm seat tube
     const wrongSeatpost = evaluateBuildCompatibility(
-      [getPart('openbikespec.org/part/pnw/loam-dropper-gen2-31-6-150mm')],
+      [getPart('openbikespec.org/part/pnw-components/loam-dropper-gen2-31-6-150mm')],
       { frame: diverge56 },
     );
     expect(wrongSeatpost.status).toBe('mismatch');
@@ -7059,10 +7059,10 @@ describe('catalog consumer robustness', () => {
       [
         getPart('openbikespec.org/part/rockshox/fs-pike-ult-c2-29-120mm-44mm'),
         getPart('openbikespec.org/part/cane-creek/40-zs44-ec44-40'),
-        getPart('openbikespec.org/part/pnw/loam-dropper-gen2-31-6-150mm'),
-        getPart('openbikespec.org/part/pnw/loam-lever-gen2'),
-        getPart('openbikespec.org/part/pnw/loam-stem-35mm-50mm'),
-        getPart('openbikespec.org/part/pnw/loam-carbon-handlebar-35mm-38mm'),
+        getPart('openbikespec.org/part/pnw-components/loam-dropper-gen2-31-6-150mm'),
+        getPart('openbikespec.org/part/pnw-components/loam-lever-gen2'),
+        getPart('openbikespec.org/part/pnw-components/loam-stem-35mm-50mm'),
+        getPart('openbikespec.org/part/pnw-components/loam-carbon-handlebar-35mm-38mm'),
         ...getBundleParts('openbikespec.org/bundle/sram/x0-eagle-transmission-1x12-10-52t'),
         getPart('openbikespec.org/part/sram/db-motv-slv-a1'),
         getPart('openbikespec.org/part/sram/rt-cln-a2-180mm-6-bolt'),
@@ -7081,10 +7081,10 @@ describe('catalog consumer robustness', () => {
       [
         getPart('openbikespec.org/part/rockshox/fs-sid-ult3-d1-29-120mm-44mm'),
         getPart('openbikespec.org/part/cane-creek/40-zs44-ec44-40'),
-        getPart('openbikespec.org/part/pnw/loam-dropper-gen2-31-6-175mm'),
-        getPart('openbikespec.org/part/pnw/loam-lever-gen2'),
-        getPart('openbikespec.org/part/pnw/loam-stem-35mm-50mm'),
-        getPart('openbikespec.org/part/pnw/loam-carbon-handlebar-35mm-38mm'),
+        getPart('openbikespec.org/part/pnw-components/loam-dropper-gen2-31-6-175mm'),
+        getPart('openbikespec.org/part/pnw-components/loam-lever-gen2'),
+        getPart('openbikespec.org/part/pnw-components/loam-stem-35mm-50mm'),
+        getPart('openbikespec.org/part/pnw-components/loam-carbon-handlebar-35mm-38mm'),
         ...getBundleParts('openbikespec.org/bundle/sram/eagle-70-transmission-1x12-10-52t'),
         getPart('openbikespec.org/part/sram/db-db8-a1'),
         getPart('openbikespec.org/part/sram/rt-cln-a2-180mm-6-bolt'),
@@ -7100,7 +7100,7 @@ describe('catalog consumer robustness', () => {
     // Seatpost insertion boundary: MD (240mm max) warns on 150mm Loam (254mm full insertion),
     // and LG (270mm max) warns on 175mm Loam (279mm full insertion)
     const japhyMdDropperWarn = evaluateBuildCompatibility(
-      [getPart('openbikespec.org/part/pnw/loam-dropper-gen2-31-6-150mm')],
+      [getPart('openbikespec.org/part/pnw-components/loam-dropper-gen2-31-6-150mm')],
       { frame: japhyMd },
     );
     expect(japhyMdDropperWarn.status).toBe('compatible');
@@ -7108,7 +7108,7 @@ describe('catalog consumer robustness', () => {
     expect(japhyMdDropperWarn.warnings.map((w) => w.code)).toContain('SEATPOST_FULL_INSERTION');
 
     const japhyLgDropperWarn = evaluateBuildCompatibility(
-      [getPart('openbikespec.org/part/pnw/loam-dropper-gen2-31-6-175mm')],
+      [getPart('openbikespec.org/part/pnw-components/loam-dropper-gen2-31-6-175mm')],
       { frame: japhyLg },
     );
     expect(japhyLgDropperWarn.status).toBe('compatible');
@@ -7164,7 +7164,7 @@ describe('catalog consumer robustness', () => {
 
     // Invalid: 34.9mm dropper rejects 31.6mm seat tube
     const wrongSeatpost = evaluateBuildCompatibility(
-      [getPart('openbikespec.org/part/pnw/loam-dropper-gen2-34-9-150mm')],
+      [getPart('openbikespec.org/part/pnw-components/loam-dropper-gen2-34-9-150mm')],
       { frame: japhyMd },
     );
     expect(wrongSeatpost.status).toBe('mismatch');
@@ -7195,13 +7195,13 @@ describe('catalog consumer robustness', () => {
   });
 
   it('evaluates OneUp Dropper Post V3, Remote V3, and flat pedals across gravel and MTB builds', () => {
-    const v3_272_90 = getPart('openbikespec.org/part/oneup/dropper-post-v3-27-2-90mm');
-    const v3_272_120 = getPart('openbikespec.org/part/oneup/dropper-post-v3-27-2-120mm');
-    const v3_309_150 = getPart('openbikespec.org/part/oneup/dropper-post-v3-30-9-150mm');
-    const v3_316_150 = getPart('openbikespec.org/part/oneup/dropper-post-v3-31-6-150mm');
-    const remoteV3 = getPart('openbikespec.org/part/oneup/dropper-post-remote-v3');
-    const compPedals = getPart('openbikespec.org/part/oneup/composite-pedals');
-    const aluPedals = getPart('openbikespec.org/part/oneup/aluminum-pedals');
+    const v3_272_90 = getPart('openbikespec.org/part/oneup-components/dropper-post-v3-27-2-90mm');
+    const v3_272_120 = getPart('openbikespec.org/part/oneup-components/dropper-post-v3-27-2-120mm');
+    const v3_309_150 = getPart('openbikespec.org/part/oneup-components/dropper-post-v3-30-9-150mm');
+    const v3_316_150 = getPart('openbikespec.org/part/oneup-components/dropper-post-v3-31-6-150mm');
+    const remoteV3 = getPart('openbikespec.org/part/oneup-components/dropper-post-remote-v3');
+    const compPedals = getPart('openbikespec.org/part/oneup-components/composite-pedals');
+    const aluPedals = getPart('openbikespec.org/part/oneup-components/aluminum-pedals');
 
     for (const post of [v3_272_90, v3_272_120, v3_309_150, v3_316_150]) {
       expect(post.seatpost?.fullInsertionMm).toBeDefined();
@@ -7270,7 +7270,7 @@ describe('catalog consumer robustness', () => {
 
     // Dropper Remote V3 (22.2mm control_clamp) fits MTB flat bar and rejects 23.8mm drop bar
     const flatBarRemote = evaluateBuildCompatibility(
-      [getPart('openbikespec.org/part/pnw/loam-carbon-handlebar-35mm-38mm'), remoteV3],
+      [getPart('openbikespec.org/part/pnw-components/loam-carbon-handlebar-35mm-38mm'), remoteV3],
       undefined,
     );
     expect(flatBarRemote.status).toBe('compatible');
@@ -7293,9 +7293,9 @@ describe('catalog consumer robustness', () => {
   });
 
   it('evaluates Wolf Tooth ReMote Pro 22.2mm lever and Waveform Aluminum flat pedals', () => {
-    const remotePro = getPart('openbikespec.org/part/wolf-tooth/remote-pro-22-2mm');
-    const waveformLarge = getPart('openbikespec.org/part/wolf-tooth/waveform-aluminum-pedals-large');
-    const waveformSmall = getPart('openbikespec.org/part/wolf-tooth/waveform-aluminum-pedals-small');
+    const remotePro = getPart('openbikespec.org/part/wolf-tooth-components/remote-pro-22-2mm');
+    const waveformLarge = getPart('openbikespec.org/part/wolf-tooth-components/waveform-aluminum-pedals-large');
+    const waveformSmall = getPart('openbikespec.org/part/wolf-tooth-components/waveform-aluminum-pedals-small');
 
     expect(remotePro.weightGrams).toBe(48.5);
     expect(remotePro.sku).toBe('REMOTE-PRO-CLMP');
@@ -7309,8 +7309,8 @@ describe('catalog consumer robustness', () => {
     const japhyLg = getFrame('openbikespec.org/frame/esker/japhy/2026/lg');
     const validMtbCockpit = evaluateBuildCompatibility(
       [
-        getPart('openbikespec.org/part/pnw/loam-carbon-handlebar-35mm-38mm'),
-        getPart('openbikespec.org/part/oneup/dropper-post-v3-31-6-150mm'),
+        getPart('openbikespec.org/part/pnw-components/loam-carbon-handlebar-35mm-38mm'),
+        getPart('openbikespec.org/part/oneup-components/dropper-post-v3-31-6-150mm'),
         remotePro,
       ],
       { frame: japhyLg },
@@ -7323,8 +7323,8 @@ describe('catalog consumer robustness', () => {
     // Adding zero-interface Waveform flat pedals reports no_known_conflicts with 1 unknown part
     const mtbWithLargePedals = evaluateBuildCompatibility(
       [
-        getPart('openbikespec.org/part/pnw/loam-carbon-handlebar-35mm-38mm'),
-        getPart('openbikespec.org/part/oneup/dropper-post-v3-31-6-150mm'),
+        getPart('openbikespec.org/part/pnw-components/loam-carbon-handlebar-35mm-38mm'),
+        getPart('openbikespec.org/part/oneup-components/dropper-post-v3-31-6-150mm'),
         remotePro,
         waveformLarge,
       ],
@@ -7354,7 +7354,7 @@ describe('catalog consumer robustness', () => {
     // alongside hydraulic RockShox Reverb Stealth until dropper_actuation has 2+ non-cable families
     const cableLeverWithHydraulicPost = evaluateBuildCompatibility(
       [
-        getPart('openbikespec.org/part/pnw/loam-carbon-handlebar-35mm-38mm'),
+        getPart('openbikespec.org/part/pnw-components/loam-carbon-handlebar-35mm-38mm'),
         getPart('openbikespec.org/part/rockshox/sp-rvb-s-c1-31-6-150mm'),
         remotePro,
       ],
@@ -8165,8 +8165,8 @@ describe('catalog consumer robustness', () => {
         getPart('openbikespec.org/part/shimano/cn-m8100'),
         getPart('openbikespec.org/part/bikeyoke/revive-3-0-30-9-160mm'),
         getPart('openbikespec.org/part/bikeyoke/triggy-alpha-long'),
-        getPart('openbikespec.org/part/pnw/loam-stem-35mm-50mm'),
-        getPart('openbikespec.org/part/pnw/loam-carbon-handlebar-35mm-38mm'),
+        getPart('openbikespec.org/part/pnw-components/loam-stem-35mm-50mm'),
+        getPart('openbikespec.org/part/pnw-components/loam-carbon-handlebar-35mm-38mm'),
         getPart('openbikespec.org/part/dt-swiss/ex-1700-classic-30-29-boost-centerlock-micro-spline'),
         getPart('openbikespec.org/part/shimano/rt-cl800-180mm'),
         getPart('openbikespec.org/part/maxxis/forekaster-29x2-40-maxxterra-exo-tr'),
@@ -8430,9 +8430,9 @@ describe('catalog consumer robustness', () => {
         getPart('openbikespec.org/part/sram/db-mvn-slv-a1'),
         getPart('openbikespec.org/part/sram/rt-hs-2-a1-200mm-6-bolt'),
         getPart('openbikespec.org/part/fox/transfer-factory-31-6-180mm'),
-        getPart('openbikespec.org/part/wolf-tooth/remote-pro-22-2mm'),
-        getPart('openbikespec.org/part/pnw/loam-stem-35mm-50mm'),
-        getPart('openbikespec.org/part/pnw/loam-carbon-handlebar-35mm-38mm'),
+        getPart('openbikespec.org/part/wolf-tooth-components/remote-pro-22-2mm'),
+        getPart('openbikespec.org/part/pnw-components/loam-stem-35mm-50mm'),
+        getPart('openbikespec.org/part/pnw-components/loam-carbon-handlebar-35mm-38mm'),
         getPart('openbikespec.org/part/reserve/30-hd-carbon-29-boost-dt350-6-bolt-xd'),
         getPart('openbikespec.org/part/maxxis/forekaster-29x2-40-maxxterra-exo-tr'),
       ],
@@ -8648,7 +8648,7 @@ describe('catalog consumer robustness', () => {
         getPart('openbikespec.org/part/sram/rd-gx-e-b1'),
         getPart('openbikespec.org/part/sram/cs-xs-1275-a1-10-52t'),
         getPart('openbikespec.org/part/sram/cn-ttyp-gx-a1'),
-        getPart('openbikespec.org/part/oneup/dropper-post-v3-31-6-150mm'),
+        getPart('openbikespec.org/part/oneup-components/dropper-post-v3-31-6-150mm'),
         getPart('openbikespec.org/part/dt-swiss/ex-1700-classic-30-29-boost-centerlock-xd'),
         getPart('openbikespec.org/part/sram/rt-cln-a2-180mm-centerlock'),
         getPart('openbikespec.org/part/maxxis/forekaster-29x2-40-maxxterra-exo-tr'),
@@ -8754,7 +8754,7 @@ describe('catalog consumer robustness', () => {
     ).toBe(true);
 
     const wrongSeatpost = evaluateBuildCompatibility(
-      [getPart('openbikespec.org/part/oneup/dropper-post-v3-30-9-150mm')],
+      [getPart('openbikespec.org/part/oneup-components/dropper-post-v3-30-9-150mm')],
       { frame: stargazerM, stockFork },
     );
     expect(wrongSeatpost.status).toBe('mismatch');
@@ -8987,7 +8987,7 @@ describe('catalog consumer robustness', () => {
     // Invalid handlebar pairings: 35.0mm MTB stem and 22.2mm flat-bar shifter reject 31.8mm/23.8mm drop bar
     for (const bar of [bar420, bar440]) {
       const stem35Mismatch = evaluateBundleCompatibility(
-        [bar, getPart('openbikespec.org/part/pnw/loam-stem-35mm-50mm')],
+        [bar, getPart('openbikespec.org/part/pnw-components/loam-stem-35mm-50mm')],
         undefined,
       );
       expect(stem35Mismatch.status).toBe('mismatch');
@@ -9046,7 +9046,7 @@ describe('catalog consumer robustness', () => {
     const rival1xBuild = evaluateBuildCompatibility(
       [
         getPart('openbikespec.org/part/cane-creek/40-zs44-zs56-40'),
-        getPart('openbikespec.org/part/oneup/dropper-post-v3-30-9-150mm'),
+        getPart('openbikespec.org/part/oneup-components/dropper-post-v3-30-9-150mm'),
         ...getBundleParts('openbikespec.org/bundle/sram/rival-xplr-axs-1x12-10-44t'),
         getPart('openbikespec.org/part/dt-swiss/g-1800-spline-20-700c-centerlock-xdr'),
         getPart('openbikespec.org/part/sram/rt-cln-a2-160mm-centerlock'),
@@ -9061,7 +9061,7 @@ describe('catalog consumer robustness', () => {
 
     // 30.9mm dropper insertion across frame sizes (S: 250mm, M: 290mm, L: 320mm, XL: 310mm)
     const oneup309OnS = evaluateBuildCompatibility(
-      [getPart('openbikespec.org/part/oneup/dropper-post-v3-30-9-150mm')],
+      [getPart('openbikespec.org/part/oneup-components/dropper-post-v3-30-9-150mm')],
       { frame: waheelaS, stockFork: hiiliFork },
     );
     expect(oneup309OnS.status).toBe('compatible');
@@ -9084,7 +9084,7 @@ describe('catalog consumer robustness', () => {
     }
 
     const wrongDiameterPost = evaluateBuildCompatibility(
-      [getPart('openbikespec.org/part/oneup/dropper-post-v3-31-6-150mm')],
+      [getPart('openbikespec.org/part/oneup-components/dropper-post-v3-31-6-150mm')],
       { frame: waheelaL, stockFork: hiiliFork },
     );
     expect(wrongDiameterPost.status).toBe('mismatch');
@@ -9475,7 +9475,7 @@ describe('catalog consumer robustness', () => {
     const lyrik160 = getPart('openbikespec.org/part/rockshox/fs-lyrk-ult-d2-29-160mm-44mm');
     const pike130 = getPart('openbikespec.org/part/rockshox/fs-pike-ult-c2-29-130mm-44mm');
     const reserve30HdXd = getPart('openbikespec.org/part/reserve/30-hd-carbon-29-boost-dt350-6-bolt-xd');
-    const loamBar = getPart('openbikespec.org/part/pnw/loam-carbon-handlebar-35mm-38mm');
+    const loamBar = getPart('openbikespec.org/part/pnw-components/loam-carbon-handlebar-35mm-38mm');
 
     // Valid enduro build: Yeti SB140 (2026, LG) + Lyrik 160 + Reserve 30|HD 6-bolt + Dominion A4 + D-Series 203mm
     const yetiHayesBuild = evaluateBuildCompatibility(
@@ -9662,11 +9662,11 @@ describe('catalog consumer robustness', () => {
     const axsPod = getPart('openbikespec.org/part/sram/ec-axs-pod-b1');
     const x0Cassette = getPart('openbikespec.org/part/sram/cs-xs-1295-a1-10-52t');
     const x0Chain = getPart('openbikespec.org/part/sram/cn-ttyp-x0-a1');
-    const oneUp309 = getPart('openbikespec.org/part/oneup/dropper-post-v3-30-9-150mm');
+    const oneUp309 = getPart('openbikespec.org/part/oneup-components/dropper-post-v3-30-9-150mm');
     const dominionA4 = getPart('openbikespec.org/part/hayes/dominion-a4');
     const dSeries203 = getPart('openbikespec.org/part/hayes/d-series-203mm-6-bolt');
     const rekon29x26 = getPart('openbikespec.org/part/maxxis/rekon-29x2-60-dual-exo-tr');
-    const loamBar = getPart('openbikespec.org/part/pnw/loam-carbon-handlebar-35mm-38mm');
+    const loamBar = getPart('openbikespec.org/part/pnw-components/loam-carbon-handlebar-35mm-38mm');
 
     // Valid full 29er trail build on M Low and M X-Low (185x55 trunnion, 150mm tapered fork, BSA-73,
     // UDH Transmission, 30.9x150mm dropper within 250mm max insertion, 203mm max rear rotor, 29x2.6 tire)
@@ -9870,7 +9870,7 @@ describe('catalog consumer robustness', () => {
     );
 
     // Era Handlebar 60mm max stem clamp width passes 58mm PNW Loam Stem and rejects 64mm direct-mount stem
-    const pnwLoamStem = getPart('openbikespec.org/part/pnw/loam-stem-35mm-50mm');
+    const pnwLoamStem = getPart('openbikespec.org/part/pnw-components/loam-stem-35mm-50mm');
     const eraWithPnw = evaluateBundleCompatibility([pnwLoamStem, eraBar], undefined);
     expect(eraWithPnw.status).toBe('compatible');
     expect(eraWithPnw.mismatches).toEqual([]);
@@ -9954,9 +9954,9 @@ describe('catalog consumer robustness', () => {
   });
 
   it('validates Brooks Cambium C17, C17 Carved, and B17 saddles in bikepacking and touring builds', () => {
-    const c17 = getPart('openbikespec.org/part/brooks/cambium-c17');
-    const c17Carved = getPart('openbikespec.org/part/brooks/cambium-c17-carved');
-    const b17 = getPart('openbikespec.org/part/brooks/b17');
+    const c17 = getPart('openbikespec.org/part/brooks-england/cambium-c17');
+    const c17Carved = getPart('openbikespec.org/part/brooks-england/cambium-c17-carved');
+    const b17 = getPart('openbikespec.org/part/brooks-england/b17');
 
     const expectedSaddles = [
       { part: c17, model: 'Cambium C17', weightGrams: 464, origin: ['IT'] },
@@ -10116,7 +10116,7 @@ describe('catalog consumer robustness', () => {
         getPart('openbikespec.org/part/shimano/rt-cl800-180mm'),
         getPart('openbikespec.org/part/dt-swiss/g-1800-spline-20-700c-centerlock-micro-spline'),
         getPart('openbikespec.org/part/schwalbe/thunder-burt-super-ground-29x2-25'),
-        getPart('openbikespec.org/part/oneup/dropper-post-v3-31-6-150mm'),
+        getPart('openbikespec.org/part/oneup-components/dropper-post-v3-31-6-150mm'),
         getPart('openbikespec.org/part/ritchey/wcs-toyon-stem-31-8mm-80mm'),
         getPart('openbikespec.org/part/ritchey/wcs-beacon-31-8mm-440mm'),
       ],
@@ -10208,7 +10208,7 @@ describe('catalog consumer robustness', () => {
 
     // Invalid: 30.9mm seatpost rejected on 31.6mm seat tube
     const wrongPostOnSutra = evaluateBuildCompatibility(
-      [getPart('openbikespec.org/part/oneup/dropper-post-v3-30-9-150mm')],
+      [getPart('openbikespec.org/part/oneup-components/dropper-post-v3-30-9-150mm')],
       { frame: sutra54, stockFork: sutraFork },
     );
     expect(wrongPostOnSutra.status).toBe('mismatch');
@@ -10254,13 +10254,13 @@ describe('catalog consumer robustness', () => {
 
   it('validates PNW Coast Suspension Dropper (Internal/External), Coast Handlebar Gen 2, and Drop Bar Lever Kit', () => {
     const coastInternal = getPart(
-      'openbikespec.org/part/pnw/coast-suspension-dropper-27-2-100mm-internal',
+      'openbikespec.org/part/pnw-components/coast-suspension-dropper-27-2-100mm-internal',
     );
     const coastExternal = getPart(
-      'openbikespec.org/part/pnw/coast-suspension-dropper-27-2-100mm-external',
+      'openbikespec.org/part/pnw-components/coast-suspension-dropper-27-2-100mm-external',
     );
-    const coastBar = getPart('openbikespec.org/part/pnw/coast-handlebar-gen2-31-8mm-480mm');
-    const dropBarLever = getPart('openbikespec.org/part/pnw/drop-bar-lever-kit-24mm');
+    const coastBar = getPart('openbikespec.org/part/pnw-components/coast-handlebar-gen2-31-8mm-480mm');
+    const dropBarLever = getPart('openbikespec.org/part/pnw-components/drop-bar-lever-kit-24mm');
 
     expect(coastInternal.sku).toBe('CSDP272100IS');
     expect(coastInternal.weightGrams).toBe(596);
@@ -10392,7 +10392,7 @@ describe('catalog consumer robustness', () => {
 
     // Invalid: 35mm stem rejected on 31.8mm Coast Handlebar Gen 2
     const stem35OnCoastBar = evaluateBundleCompatibility(
-      [getPart('openbikespec.org/part/pnw/loam-stem-35mm-50mm'), coastBar],
+      [getPart('openbikespec.org/part/pnw-components/loam-stem-35mm-50mm'), coastBar],
       undefined,
     );
     expect(stem35OnCoastBar.status).toBe('mismatch');
@@ -10403,7 +10403,7 @@ describe('catalog consumer robustness', () => {
     // Invalid: 22.2mm MTB dropper levers rejected on 23.8mm Coast Handlebar Gen 2,
     // and 23.8mm Drop Bar Lever Kit rejected on 22.2mm flat bar
     const mtbLeverOnCoastBar = evaluateBundleCompatibility(
-      [coastBar, getPart('openbikespec.org/part/pnw/loam-lever-gen2')],
+      [coastBar, getPart('openbikespec.org/part/pnw-components/loam-lever-gen2')],
       undefined,
     );
     expect(mtbLeverOnCoastBar.status).toBe('mismatch');
@@ -10412,7 +10412,7 @@ describe('catalog consumer robustness', () => {
     ).toBe(true);
 
     const dropLeverOnFlatBar = evaluateBundleCompatibility(
-      [getPart('openbikespec.org/part/pnw/range-handlebar-gen4-35mm-38mm'), dropBarLever],
+      [getPart('openbikespec.org/part/pnw-components/range-handlebar-gen4-35mm-38mm'), dropBarLever],
       undefined,
     );
     expect(dropLeverOnFlatBar.status).toBe('mismatch');
@@ -10497,7 +10497,7 @@ describe('catalog consumer robustness', () => {
     const spurShock = spurLgLow.stockShockId ? getPart(spurLgLow.stockShockId) : undefined;
     const lyrik160 = getPart('openbikespec.org/part/rockshox/fs-lyrk-ult-d2-29-160mm-44mm');
     const pike130 = getPart('openbikespec.org/part/rockshox/fs-pike-ult-c2-29-130mm-44mm');
-    const loamBar = getPart('openbikespec.org/part/pnw/loam-carbon-handlebar-35mm-38mm');
+    const loamBar = getPart('openbikespec.org/part/pnw-components/loam-carbon-handlebar-35mm-38mm');
     const reserve30Hd6Bolt = getPart(
       'openbikespec.org/part/reserve/30-hd-carbon-29-boost-dt350-6-bolt-xd',
     );
@@ -11103,16 +11103,16 @@ describe('catalog consumer robustness', () => {
 
   it('validates Redshift ShockStop Suspension Stem, Endurance Seatpost, and Kitchen Sink Handlebars', () => {
     const shockstopStem = getPart(
-      'openbikespec.org/part/redshift/shockstop-suspension-stem-31-8mm-90mm',
+      'openbikespec.org/part/redshift-sports/shockstop-suspension-stem-31-8mm-90mm',
     );
     const shockstopPost = getPart(
-      'openbikespec.org/part/redshift/shockstop-endurance-seatpost-27-2-350mm',
+      'openbikespec.org/part/redshift-sports/shockstop-endurance-seatpost-27-2-350mm',
     );
     const kitchenSink = getPart(
-      'openbikespec.org/part/redshift/kitchen-sink-handlebar-31-8mm-440mm',
+      'openbikespec.org/part/redshift-sports/kitchen-sink-handlebar-31-8mm-440mm',
     );
     const kitchenSinkLoop = getPart(
-      'openbikespec.org/part/redshift/kitchen-sink-handlebar-loop-31-8mm-440mm',
+      'openbikespec.org/part/redshift-sports/kitchen-sink-handlebar-loop-31-8mm-440mm',
     );
 
     expect(shockstopStem.sku).toBe('RS-40-01');
@@ -11351,7 +11351,7 @@ describe('catalog consumer robustness', () => {
       [
         ec34Headset,
         qr700Wheelset,
-        getPart('openbikespec.org/part/redshift/shockstop-endurance-seatpost-27-2-350mm'),
+        getPart('openbikespec.org/part/redshift-sports/shockstop-endurance-seatpost-27-2-350mm'),
         {
           name: 'Synthetic 700x47mm Tire',
           type: 'tire',
@@ -11443,7 +11443,7 @@ describe('catalog consumer robustness', () => {
     // Pinned Layer 3 blind spot #1: 27.2mm internal dropper currently passes silently when frame omits dropperRouting
     // (despite Surly stating Dropper Post Compatible: No).
     const internalDropperOnBc = evaluateBuildCompatibility(
-      [getPart('openbikespec.org/part/oneup/dropper-post-v3-27-2-90mm')],
+      [getPart('openbikespec.org/part/oneup-components/dropper-post-v3-27-2-90mm')],
       { frame: bcM, stockFork: cocktailFork },
     );
     expect(internalDropperOnBc.status).toBe('compatible');
@@ -11522,8 +11522,8 @@ describe('catalog consumer robustness', () => {
         getPart('openbikespec.org/part/cane-creek/40-zs44-zs56-40'),
         getPart('openbikespec.org/part/race-face/turbine-stem-35mm-40mm'),
         osxBar,
-        getPart('openbikespec.org/part/oneup/dropper-post-v3-31-6-150mm'),
-        getPart('openbikespec.org/part/wolf-tooth/remote-pro-22-2mm'),
+        getPart('openbikespec.org/part/oneup-components/dropper-post-v3-31-6-150mm'),
+        getPart('openbikespec.org/part/wolf-tooth-components/remote-pro-22-2mm'),
         ...getBundleParts('openbikespec.org/bundle/sram/gx-eagle-transmission-1x12-10-52t'),
         getPart('openbikespec.org/part/race-face/turbine-30-29-boost-6-bolt-xd'),
         getPart('openbikespec.org/part/sram/db-mvn-slv-a1'),
@@ -11605,7 +11605,7 @@ describe('catalog consumer robustness', () => {
     expect(osxOn318Stem.mismatches.some((m) => m.comparison.role === 'handlebar_clamp')).toBe(true);
 
     const dropLeverOnOsx = evaluateBundleCompatibility(
-      [osxBar, getPart('openbikespec.org/part/pnw/drop-bar-lever-kit-24mm')],
+      [osxBar, getPart('openbikespec.org/part/pnw-components/drop-bar-lever-kit-24mm')],
       undefined,
     );
     expect(dropLeverOnOsx.status).toBe('mismatch');
@@ -11613,7 +11613,7 @@ describe('catalog consumer robustness', () => {
 
     // Size-specific seatpost max insertion: OneUp V3 31.6x150mm (244mm full insertion) warns on S (188mm)
     // and M (226mm) but clears M/L (251mm) and L (276mm) with zero warnings
-    const oneUp150 = getPart('openbikespec.org/part/oneup/dropper-post-v3-31-6-150mm');
+    const oneUp150 = getPart('openbikespec.org/part/oneup-components/dropper-post-v3-31-6-150mm');
     for (const smallFrame of [rootdownS, rootdownM]) {
       const warnResult = evaluateBuildCompatibility([oneUp150], { frame: smallFrame });
       expect(warnResult.status).toBe('compatible');
@@ -12080,7 +12080,7 @@ describe('catalog consumer robustness', () => {
     // 1) Fargo omits dropperRouting (Dropper Post Compatible: No without negative sentinel), so
     //    internal 27.2mm droppers currently pass silently.
     const fargoDropperBlindSpot = evaluateBuildCompatibility(
-      [getPart('openbikespec.org/part/oneup/dropper-post-v3-27-2-90mm')],
+      [getPart('openbikespec.org/part/oneup-components/dropper-post-v3-27-2-90mm')],
       { frame: fargoM, stockFork: cutthroatFork },
     );
     expect(fargoDropperBlindSpot.status).toBe('compatible');
@@ -12181,7 +12181,7 @@ describe('catalog consumer robustness', () => {
         getPart('openbikespec.org/part/sram/rt-hs-2-a1-200mm-centerlock'),
         getPart('openbikespec.org/part/dt-swiss/ex-1700-classic-30-29-boost-centerlock-xd'),
         getPart('openbikespec.org/part/schwalbe/magic-mary-radial-trail-pro-29x2-50'),
-        getPart('openbikespec.org/part/oneup/dropper-post-v3-31-6-150mm'),
+        getPart('openbikespec.org/part/oneup-components/dropper-post-v3-31-6-150mm'),
       ],
       { frame: sentinelMd29 },
     );
@@ -12197,7 +12197,7 @@ describe('catalog consumer robustness', () => {
         lyrik160,
         zs44Zs56,
         getPart('openbikespec.org/part/reserve/30-hd-carbon-mx-boost-dt350-6-bolt-xd'),
-        getPart('openbikespec.org/part/oneup/dropper-post-v3-31-6-150mm'),
+        getPart('openbikespec.org/part/oneup-components/dropper-post-v3-31-6-150mm'),
       ],
       { frame: sentinelSmMx },
     );
@@ -12252,7 +12252,7 @@ describe('catalog consumer robustness', () => {
 
     // OneUp V3 31.6x150mm (244mm full insertion) fits SM (245mm) cleanly with zero warnings
     const smOneUp150 = evaluateBuildCompatibility(
-      [getPart('openbikespec.org/part/oneup/dropper-post-v3-31-6-150mm')],
+      [getPart('openbikespec.org/part/oneup-components/dropper-post-v3-31-6-150mm')],
       { frame: sentinelSm29 },
     );
     expect(smOneUp150.status).toBe('compatible');
@@ -12549,8 +12549,8 @@ describe('catalog consumer robustness', () => {
         sdlx210x50,
         getPart('openbikespec.org/part/bikeyoke/revive-3-0-31-6-185mm'),
         getPart('openbikespec.org/part/bikeyoke/triggy-alpha-long'),
-        getPart('openbikespec.org/part/pnw/loam-stem-35mm-50mm'),
-        getPart('openbikespec.org/part/pnw/loam-carbon-handlebar-35mm-38mm'),
+        getPart('openbikespec.org/part/pnw-components/loam-stem-35mm-50mm'),
+        getPart('openbikespec.org/part/pnw-components/loam-carbon-handlebar-35mm-38mm'),
         ...getBundleParts('openbikespec.org/bundle/sram/x0-eagle-transmission-1x12-10-52t'),
         getPart('openbikespec.org/part/sram/db-mvn-slv-a1'),
         getPart('openbikespec.org/part/sram/rt-hs-2-a1-200mm-6-bolt'),
@@ -12577,7 +12577,7 @@ describe('catalog consumer robustness', () => {
         pike140,
         caneCreekIs42Is52,
         floatX210x50,
-        getPart('openbikespec.org/part/oneup/dropper-post-v3-31-6-150mm'),
+        getPart('openbikespec.org/part/oneup-components/dropper-post-v3-31-6-150mm'),
         ...getBundleParts('openbikespec.org/bundle/shimano/deore-xt-m8100-1x12-10-51t'),
         getPart('openbikespec.org/part/shimano/rt-cl800-180mm'),
         getPart(

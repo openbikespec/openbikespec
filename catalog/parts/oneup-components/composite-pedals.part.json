@@ -1,0 +1,26 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/oneup-components/composite-pedals",
+    "name": "OneUp Composite Pedals",
+    "type": "pedal",
+    "tags": [
+      "mtb",
+      "bikepacking",
+      "flat"
+    ],
+    "brand": "OneUp Components",
+    "model": "Composite Pedals",
+    "specs": "Flat composite pedals, 115x105mm nylon composite platform, 13.3-18.5mm convex height profile, 10 replaceable rear-loading hexagonal pins per side (40 pre-installed pins per pair), black chromoly steel axle",
+    "weightGrams": 355,
+    "weightSource": "claimed",
+    "interfaces": [],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.oneupcomponents.com/products/comp-pedal",
+    "asOf": "2026-12-28",
+    "notes": "Claimed weight 355 g per pair with 40 pre-installed pins. User-serviceable platform; variant SKU omitted because SKU varies by color (e.g., 1C0399BLK for Black)."
+  }
+}

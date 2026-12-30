@@ -1,0 +1,35 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/wolf-tooth-components/remote-pro-22-2mm",
+    "name": "Wolf Tooth ReMote Pro Dropper Lever (22.2mm Clamp)",
+    "type": "dropper_lever",
+    "tags": [
+      "mtb",
+      "bikepacking",
+      "dropper"
+    ],
+    "brand": "Wolf Tooth Components",
+    "model": "ReMote Pro",
+    "sku": "REMOTE-PRO-CLMP",
+    "specs": "6061-T6 aluminum mechanical cable-actuated dropper lever, 22.2mm handlebar clamp, 55mm lever length, variable cam pulley (5.3-4.6 leverage ratio), 48 deg rotational starting-position adjustment independent of cable tension, 12mm lateral adjustment (3 mount positions), 19x10x5mm sealed ball bearing, aluminum axle, stainless steel bolts",
+    "weightGrams": 48.5,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "control_clamp",
+        "spec": "22.2"
+      }
+    ],
+    "provenance": {
+      "originCountries": [
+        "US"
+      ],
+      "originNote": "Made in the USA per wolftoothcomponents.com/products/remote-pro."
+    },
+    "sourceUrl": "https://www.wolftoothcomponents.com/products/remote-pro",
+    "asOf": "2026-12-28",
+    "notes": "Black 22.2mm handlebar clamp variant (REMOTE-PRO-CLMP). Claimed weight 48.5 g with 22.2mm clamp; cable and housing are not included. Compatible with cable-actuated dropper posts; Wolf Tooth also offers separate direct-mount variants for Shimano I-Spec B/II/EV, SRAM MatchMaker X, Magura, Hope Tech 4, and Hayes Dominion brake clamps."
+  }
+}

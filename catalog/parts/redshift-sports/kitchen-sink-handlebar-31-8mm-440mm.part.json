@@ -1,0 +1,49 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/redshift-sports/kitchen-sink-handlebar-31-8mm-440mm",
+    "name": "Redshift Kitchen Sink Handlebar (31.8mm, 440mm)",
+    "type": "handlebar",
+    "tags": [
+      "gravel",
+      "bikepacking",
+      "drop-bar",
+      "alloy",
+      "flared"
+    ],
+    "brand": "Redshift Sports",
+    "model": "Kitchen Sink Handlebar",
+    "sku": "RS-60-01",
+    "specs": "6061-T6 aluminum flared gravel drop bar without loop, 440mm hood width (550mm drop width), 31.8mm stem clamp, 20mm rise, 7 deg backsweep, 25 deg flare, 70mm reach, 110mm drop, ASTM F2043 Class 2",
+    "weightGrams": 362,
+    "weightSource": "claimed",
+    "handlebar": {
+      "barStyle": "drop-bar",
+      "widthMm": 440,
+      "widthMeasuredAt": "hoods",
+      "riseMm": 20,
+      "backsweepDeg": 7,
+      "reachMm": 70,
+      "dropMm": 110,
+      "flareDeg": 25
+    },
+    "interfaces": [
+      {
+        "role": "handlebar_clamp",
+        "spec": "31.8"
+      },
+      {
+        "role": "control_clamp",
+        "spec": "23.8",
+        "note": "Canonical ISO 4210-5 drop-bar control zone diameter; exact control/grip tube OD is not printed numerically on Redshift Sports' specification graphics."
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://redshiftsports.com/products/gravel-handlebar-drop-bar-system",
+    "asOf": "2026-12-29",
+    "notes": "Without-loop 44 cm (440 mm) variant (SKU RS-60-01). Verified from redshiftsports.com/products/gravel-handlebar-drop-bar-system and official size/specification graphics (25_Deg_KSHB_Size_graphic_with_41-53cm.png and Kitchen_Sink_Handlebar_Specs). Measures 440 mm hood width and 550 mm drop width with 20 mm rise, 7 deg backsweep, 25 deg flare, 70 mm reach, and 110 mm drop; ASTM F2043 Class 2 rated. Canonical 23.8 mm drop-bar control_clamp diameter is recorded because control/grip tube OD is not printed numerically. Maximum stem clamp zone width unpublished. Redshift Sports states products are designed, tested, and hand-assembled in its Philadelphia warehouse without publishing component country of manufacture; originCountries is left empty."
+  }
+}

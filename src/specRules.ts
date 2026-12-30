@@ -1431,17 +1431,6 @@ export function validateCatalogHygiene(
           });
         }
       }
-      if (brand && typeof part.id === 'string') {
-        const brandSlug = slugify(brand);
-        if (brandSlug && !part.id.startsWith(`openbikespec.org/part/${brandSlug}/`)) {
-          errors.push({
-            layer: 2,
-            path: `${vPath}/id`,
-            message: `PartFamily variant ID "${part.id}" must match brand prefix "openbikespec.org/part/${brandSlug}/".`,
-            code: 'CATALOG_ID_NAMESPACE',
-          });
-        }
-      }
     });
     return errors;
   }
@@ -1488,6 +1477,16 @@ export function validateCatalogHygiene(
         message: 'Catalog part records must include a non-empty brand.',
         code: 'CATALOG_MISSING_BRAND',
       });
+    } else if (typeof id === 'string' && isValidCatalogId(id, 'part')) {
+      const brandSlug = slugify(entity.brand);
+      if (brandSlug && !id.startsWith(`openbikespec.org/part/${brandSlug}/`)) {
+        errors.push({
+          layer: 2,
+          path: '/part/id',
+          message: `Catalog part ID "${id}" must match brand prefix "openbikespec.org/part/${brandSlug}/".`,
+          code: 'CATALOG_ID_NAMESPACE',
+        });
+      }
     }
     if (typeof entity.type !== 'string' || entity.type.trim().length === 0) {
       errors.push({
@@ -1627,6 +1626,23 @@ export function validateCatalogHygiene(
           path: '/frame/id',
           message: `Cannot derive canonical frame ID: ${err instanceof Error ? err.message : String(err)}.`,
           code: 'CATALOG_FRAME_ID_MISMATCH',
+        });
+      }
+    }
+  } else if (expectedKind === 'bundle') {
+    if (
+      typeof entity.brand === 'string' &&
+      entity.brand.trim().length > 0 &&
+      typeof id === 'string' &&
+      isValidCatalogId(id, 'bundle')
+    ) {
+      const brandSlug = slugify(entity.brand);
+      if (brandSlug && !id.startsWith(`openbikespec.org/bundle/${brandSlug}/`)) {
+        errors.push({
+          layer: 2,
+          path: '/bundle/id',
+          message: `Catalog bundle ID "${id}" must match brand prefix "openbikespec.org/bundle/${brandSlug}/".`,
+          code: 'CATALOG_ID_NAMESPACE',
         });
       }
     }

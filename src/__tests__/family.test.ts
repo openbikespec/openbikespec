@@ -306,4 +306,116 @@ describe('catalog families validation, dual index round-trip, audit, and compat'
     expect(audit.summary.partFamilies).toBe(1);
     expect(audit.blockedSourceHosts.some((f) => f.kind === 'frame_family' && f.host === '99spokes.com')).toBe(true);
   });
+
+  it('enforces slugify(brand) on parts and part families and strips apostrophes', () => {
+    const root = makeTempRoot();
+    seedValidMiniCatalog(root);
+
+    // Reject shortened brand slug on standalone part
+    writeJson(root, 'catalog/parts/pnw/loam-dropper.part.json', {
+      specVersion: 'openbikespec/v0.1',
+      kind: 'part',
+      part: {
+        id: 'openbikespec.org/part/pnw/loam-dropper',
+        name: 'PNW Loam Dropper',
+        brand: 'PNW Components',
+        model: 'Loam Dropper',
+        type: 'seatpost',
+        interfaces: [{ role: 'seatpost', spec: '30.9', params: { diameterMm: 30.9 } }],
+        sourceUrl: 'https://example.com/pnw',
+        asOf: '2026-12-30',
+      },
+    });
+    const badPart = validateCatalog(root);
+    expect(badPart.valid).toBe(false);
+    expect(
+      badPart.fileResults.some((r) => r.errors.some((e) => e.code === 'CATALOG_ID_NAMESPACE')),
+    ).toBe(true);
+
+    // Accept full slugify(brand) on standalone part
+    fs.rmSync(path.join(root, 'catalog/parts/pnw/loam-dropper.part.json'));
+    writeJson(root, 'catalog/parts/pnw-components/loam-dropper.part.json', {
+      specVersion: 'openbikespec/v0.1',
+      kind: 'part',
+      part: {
+        id: 'openbikespec.org/part/pnw-components/loam-dropper',
+        name: 'PNW Loam Dropper',
+        brand: 'PNW Components',
+        model: 'Loam Dropper',
+        type: 'seatpost',
+        interfaces: [{ role: 'seatpost', spec: '30.9', params: { diameterMm: 30.9 } }],
+        sourceUrl: 'https://example.com/pnw',
+        asOf: '2026-12-30',
+      },
+    });
+    expect(validateCatalog(root).valid).toBe(true);
+
+    // Reject shortened brand slug on part_family
+    const badFamRel = 'catalog/parts/pnw/loam-dropper-family.part-family.json';
+    writeJson(root, badFamRel, {
+      specVersion: 'openbikespec/v0.1',
+      kind: 'part_family',
+      partFamily: {
+        base: {
+          brand: 'PNW Components',
+          model: 'Loam Dropper Post Gen 2',
+          type: 'seatpost',
+          sourceUrl: 'https://example.com/pnw',
+          asOf: '2026-12-30',
+        },
+        variants: [
+          {
+            id: 'openbikespec.org/part/pnw/loam-dropper-30-9',
+            name: 'PNW Loam Dropper 30.9',
+            interfaces: [{ role: 'seatpost', spec: '30.9', params: { diameterMm: 30.9 } }],
+          },
+          {
+            id: 'openbikespec.org/part/pnw/loam-dropper-31-6',
+            name: 'PNW Loam Dropper 31.6',
+            interfaces: [{ role: 'seatpost', spec: '31.6', params: { diameterMm: 31.6 } }],
+          },
+        ],
+      },
+    });
+    const badFam = validateCatalog(root);
+    expect(badFam.valid).toBe(false);
+    expect(
+      badFam.fileResults.some((r) => r.errors.some((e) => e.code === 'CATALOG_ID_NAMESPACE')),
+    ).toBe(true);
+
+    // Accept slugify("Stan's") === "stans" on both part and part_family
+    fs.rmSync(path.join(root, badFamRel));
+    writeJson(root, 'catalog/parts/stans/crest-mk4.part-family.json', {
+      specVersion: 'openbikespec/v0.1',
+      kind: 'part_family',
+      partFamily: {
+        base: {
+          brand: "Stan's",
+          model: 'Crest MK4',
+          type: 'rim',
+          sourceUrl: 'https://example.com/stans',
+          asOf: '2026-12-30',
+        },
+        variants: [
+          {
+            id: 'openbikespec.org/part/stans/crest-mk4-29-28h',
+            name: "Stan's Crest MK4 29 28H",
+            interfaces: [
+              { role: 'spoke_holes', spec: '28' },
+              { role: 'wheel_bsd', spec: '622', params: { internalWidthMm: 25, hookless: false } },
+            ],
+          },
+          {
+            id: 'openbikespec.org/part/stans/crest-mk4-29-32h',
+            name: "Stan's Crest MK4 29 32H",
+            interfaces: [
+              { role: 'spoke_holes', spec: '32' },
+              { role: 'wheel_bsd', spec: '622', params: { internalWidthMm: 25, hookless: false } },
+            ],
+          },
+        ],
+      },
+    });
+    expect(validateCatalog(root).valid).toBe(true);
+  });
 });

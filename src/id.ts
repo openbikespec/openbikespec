@@ -6,13 +6,15 @@ const ASCII_SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 /**
  * ASCII catalog slug helper:
- * NFKD decompose, strip combining diacritics (U+0300..U+036F), trim, lowercase ASCII,
- * collapse runs outside [a-z0-9] into single hyphens, and trim leading/trailing hyphens.
+ * NFKD decompose, strip combining diacritics (U+0300..U+036F), strip apostrophes (' and ’),
+ * trim, lowercase ASCII, collapse runs outside [a-z0-9] into single hyphens, and trim
+ * leading/trailing hyphens.
  */
 export function slugify(value: string): string {
   return String(value ?? '')
     .normalize('NFKD')
     .replace(/[\u0300-\u036f]/g, '')
+    .replace(/['\u2019]/g, '')
     .trim()
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')

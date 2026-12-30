@@ -9,7 +9,9 @@
     { "input": "CaféCrème", "expected": "cafecreme" },
     { "input": "FC-RX820-1", "expected": "fc-rx820-1" },
     { "input": "56R", "expected": "56r" },
-    { "input": "Mid Dropout", "expected": "mid-dropout" }
+    { "input": "Mid Dropout", "expected": "mid-dropout" },
+    { "input": "Stan's", "expected": "stans" },
+    { "input": "Stan’s", "expected": "stans" }
   ],
   "empty": [
     "シマノ",
