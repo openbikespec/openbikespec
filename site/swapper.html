@@ -116,13 +116,16 @@
         .segmented-group {
           display: inline-flex;
           flex-wrap: wrap;
-          border: 1px solid var(--ink);
+          border: 1px solid var(--rule-hairline);
+          border-radius: var(--radius);
+          overflow: hidden;
           background-color: var(--surface);
         }
 
         .segmented-group .btn {
           border: 0;
-          border-inline-start: 1px solid var(--ink);
+          border-radius: 0;
+          border-inline-start: 1px solid var(--rule-hairline);
         }
 
         .segmented-group .btn:first-child {
@@ -136,7 +139,8 @@
           padding: 0.35rem 0.72rem;
           background-color: var(--surface);
           color: var(--ink);
-          border: 1px solid var(--ink);
+          border: 1px solid var(--rule-hairline);
+          border-radius: var(--radius);
           font-family: var(--font-mono);
           font-size: var(--text-sm);
           font-weight: 600;
@@ -155,14 +159,16 @@
         }
 
         .btn[aria-pressed="true"] {
-          background-color: var(--ink);
+          background-color: var(--accent);
+          border-color: var(--accent);
           color: var(--surface);
         }
 
         @media (hover: hover) {
-          .btn:hover:not(:disabled) {
-            background-color: var(--ink);
-            color: var(--surface);
+          .btn:not([aria-pressed="true"]):hover:not(:disabled) {
+            background-color: var(--surface-recessed);
+            border-color: var(--ink-muted);
+            color: var(--ink);
           }
         }
 
@@ -194,7 +200,8 @@
         .status-banner {
           padding: 0.9rem 1.15rem;
           background-color: var(--surface-recessed);
-          border: 1.5px solid var(--ink);
+          border: 1px solid var(--rule-hairline);
+          border-radius: var(--radius);
           font-family: var(--font-mono);
           font-size: var(--text-sm);
           color: var(--ink);
@@ -214,7 +221,8 @@
           gap: 0.65rem 0.85rem;
           padding: 0.65rem 0.85rem;
           background-color: var(--surface-recessed);
-          border-block-end: 1.5px solid var(--ink);
+          border-block-start: 2px solid var(--accent);
+          border-block-end: 1px solid var(--rule-hairline);
         }
 
         .toolbar-group {
@@ -255,7 +263,7 @@
           cursor: pointer;
         }
 
-        @supports not (accent-color: #b83e26) {
+        @supports not (accent-color: #0b57a4) {
           .toolbar-range {
             -webkit-appearance: none;
             appearance: none;
@@ -266,7 +274,7 @@
             inline-size: 100%;
             block-size: 0.375rem;
             background-color: var(--rule-hairline);
-            border: 1px solid var(--ink);
+            border: 1px solid var(--ink-muted);
           }
 
           .toolbar-range::-webkit-slider-thumb {
@@ -276,21 +284,21 @@
             block-size: 1rem;
             margin-block-start: -0.35rem;
             background-color: var(--accent);
-            border: 1px solid var(--ink);
+            border: 1px solid var(--accent-hover);
           }
 
           .toolbar-range::-moz-range-track {
             inline-size: 100%;
             block-size: 0.375rem;
             background-color: var(--rule-hairline);
-            border: 1px solid var(--ink);
+            border: 1px solid var(--ink-muted);
           }
 
           .toolbar-range::-moz-range-thumb {
             inline-size: 1rem;
             block-size: 1rem;
             background-color: var(--accent);
-            border: 1px solid var(--ink);
+            border: 1px solid var(--accent-hover);
             border-radius: 0;
           }
         }
@@ -324,7 +332,7 @@
           display: grid;
           grid-template-columns: 1fr;
           background-color: var(--surface-recessed);
-          border-block-start: 1.5px solid var(--ink);
+          border-block-start: 1px solid var(--rule-hairline);
           font-family: var(--font-mono);
           font-size: var(--text-sm);
           font-variant-numeric: tabular-nums;
@@ -354,7 +362,7 @@
         @media (min-width: 760px) {
           .strip-cell:not(:first-child) {
             border-block-start: 0;
-            border-inline-start: 1px solid var(--ink);
+            border-inline-start: 1px solid var(--rule-hairline);
           }
         }
 
@@ -407,7 +415,8 @@
           padding: 0.4rem 0.6rem;
           background-color: var(--surface);
           color: var(--ink);
-          border: 1px solid var(--ink);
+          border: 1px solid var(--rule-hairline);
+          border-radius: var(--radius);
           font-family: inherit;
           font-size: var(--text-body);
         }
@@ -434,7 +443,7 @@
           align-items: baseline;
           justify-content: space-between;
           gap: 0.4rem 1rem;
-          border-block-end: 1.5px solid var(--ink);
+          border-block-end: 1px solid var(--rule-hairline);
         }
 
         .verdict-bar[data-status="compatible"] { background-color: var(--surface-ok); }
@@ -544,7 +553,7 @@
         }
 
         .finding-btn[aria-pressed="true"] {
-          outline: 1.5px solid var(--ink);
+          outline: 1.5px solid var(--accent);
           outline-offset: -1.5px;
         }
 
@@ -823,7 +832,9 @@
           overflow: auto;
           padding: 0.75rem 0.85rem;
           background-color: var(--surface);
-          border: 1px solid var(--ink);
+          border: 1px solid var(--rule-hairline);
+          border-inline-start: 3px solid var(--accent);
+          border-radius: var(--radius);
           font-size: var(--text-sm);
           line-height: 1.45;
           color: var(--ink);
@@ -1040,7 +1051,7 @@
     <script type="module">
       import { evaluateBuildCompatibility } from './v0.1/compatibility.js';
 
-      const STATUS_COLOR = { ok: '#1e5c4a', warn: '#8f5a12', err: '#b83e26' };
+      const STATUS_COLOR = { ok: '#14532d', warn: '#854d0e', err: '#b91c1c' };
       const STATUS_TEXT = { ok: 'Fits', warn: 'Warn', err: 'Mismatch' };
 
       const JOINT_META = {
@@ -1527,9 +1538,9 @@
       }
 
       function shadePaper(normalBias) {
-        if (normalBias > 0.35) return '#faf7f0';
-        if (normalBias > -0.1) return '#f1eadb';
-        return '#e3dac5';
+        if (normalBias > 0.35) return '#ffffff';
+        if (normalBias > -0.1) return '#eef2f6';
+        return '#dde4ec';
       }
 
       function buildScenePrimitives(proj, build, evalData) {
@@ -1545,7 +1556,7 @@
           const sa = proj.project(a);
           const sb = proj.project(b);
           const depth = (sa.depth + sb.depth) * 0.5 + (opts.bias ?? 0);
-          prims.push({ kind: 'line', depth, sa, sb, stroke: opts.stroke ?? '#181a1d', width: opts.width ?? 1, dash: opts.dash ?? null, alpha: opts.alpha ?? 1 });
+          prims.push({ kind: 'line', depth, sa, sb, stroke: opts.stroke ?? '#17191c', width: opts.width ?? 1, dash: opts.dash ?? null, alpha: opts.alpha ?? 1 });
         }
 
         function pushPoly(pts, opts = {}) {
@@ -1566,7 +1577,7 @@
           const srB = Math.max(1.1, rB * sb.scale);
           const depth = (sa.depth + sb.depth) * 0.5 + (opts.bias ?? 0);
           const light = opts.fill ? opts.fill : shadePaper(len > 0.01 ? (-dy * 0.7 - dx * 0.35) / len : 0.2);
-          prims.push({ kind: 'tube', depth, sa, sb, srA, srB, fill: light, stroke: opts.stroke ?? '#181a1d', strokeWidth: opts.strokeWidth ?? 1.25, alpha: opts.alpha ?? 1, dashed: opts.dashed ?? false });
+          prims.push({ kind: 'tube', depth, sa, sb, srA, srB, fill: light, stroke: opts.stroke ?? '#17191c', strokeWidth: opts.strokeWidth ?? 1.25, alpha: opts.alpha ?? 1, dashed: opts.dashed ?? false });
         }
 
         function pushTube(a, b, rA, rB, segs = 4, opts = {}) {
@@ -1614,13 +1625,13 @@
           for (let i = 0; i < segs; i++) {
             const j = (i + 1) % segs;
             pushPoly([ringL[i], ringL[j], ringR[j], ringR[i]], {
-              fill: opts.fill ?? '#e8e0cf', stroke: opts.stroke ?? '#181a1d', width: opts.width ?? 1.0, alpha: opts.alpha ?? 0.92,
+              fill: opts.fill ?? '#dce3eb', stroke: opts.stroke ?? '#17191c', width: opts.width ?? 1.0, alpha: opts.alpha ?? 0.92,
             });
             pushPoly([rimL[i], rimL[j], ringL[j], ringL[i]], {
-              fill: opts.sideFill ?? '#efe9da', stroke: opts.stroke ?? '#181a1d', width: i % 4 === 0 ? (opts.ribWidth ?? 0.85) : 0.45, alpha: opts.alpha ?? 0.72,
+              fill: opts.sideFill ?? '#eef2f6', stroke: opts.stroke ?? '#17191c', width: i % 4 === 0 ? (opts.ribWidth ?? 0.85) : 0.45, alpha: opts.alpha ?? 0.72,
             });
             pushPoly([rimRpts[i], rimRpts[j], ringR[j], ringR[i]], {
-              fill: opts.sideFill ?? '#efe9da', stroke: opts.stroke ?? '#181a1d', width: i % 4 === 0 ? (opts.ribWidth ?? 0.85) : 0.45, alpha: opts.alpha ?? 0.72,
+              fill: opts.sideFill ?? '#eef2f6', stroke: opts.stroke ?? '#17191c', width: i % 4 === 0 ? (opts.ribWidth ?? 0.85) : 0.45, alpha: opts.alpha ?? 0.72,
             });
           }
         }
@@ -1631,8 +1642,8 @@
           const clearanceErr = isRear ? evalData.rearTireVisualErr : evalData.frontTireVisualErr;
           const hubErr = isRear ? evalData.rearHubErr : evalData.frontHubErr;
 
-          pushCircleZ(center, -14, rimInnerR, 32, { stroke: '#4f565e', width: 0.9 });
-          pushCircleZ(center, 14, rimInnerR, 32, { stroke: '#4f565e', width: 0.9 });
+          pushCircleZ(center, -14, rimInnerR, 32, { stroke: '#555d66', width: 0.9 });
+          pushCircleZ(center, 14, rimInnerR, 32, { stroke: '#555d66', width: 0.9 });
 
           for (let i = 0; i < 16; i++) {
             const th = (i / 16) * Math.PI * 2;
@@ -1640,12 +1651,12 @@
             pushLine(
               { x: center.x + Math.cos(th + side * 0.25) * 24, y: center.y + Math.sin(th + side * 0.25) * 24, z: center.z + side * 28 },
               { x: center.x + Math.cos(th) * rimInnerR, y: center.y + Math.sin(th) * rimInnerR, z: center.z + side * 4 },
-              { stroke: '#7b7568', width: 0.75 }
+              { stroke: '#7b8591', width: 0.75 }
             );
           }
 
-          const hubCol = hubErr ? '#b83e26' : '#181a1d';
-          const hubFill = hubErr ? '#f7e6e1' : '#e3dac5';
+          const hubCol = hubErr ? '#b91c1c' : '#17191c';
+          const hubFill = hubErr ? '#fef2f2' : '#d4dce5';
           pushTube(
             { x: center.x, y: center.y, z: center.z - hubWidthMm * 0.5 },
             { x: center.x, y: center.y, z: center.z + hubWidthMm * 0.5 },
@@ -1656,9 +1667,9 @@
           pushDiscZ(center, 28, 25, 16, { fill: hubFill, stroke: hubCol, width: 1.1 });
 
           pushTireBand(center, rimR, tireMm, 32, {
-            fill: clearanceErr ? '#f0c9bf' : '#e8e0cf',
-            sideFill: clearanceErr ? '#f7e6e1' : '#f2ece0',
-            stroke: clearanceErr ? '#b83e26' : '#181a1d',
+            fill: clearanceErr ? '#fecaca' : '#dce3eb',
+            sideFill: clearanceErr ? '#fef2f2' : '#eef2f6',
+            stroke: clearanceErr ? '#b91c1c' : '#17191c',
             width: clearanceErr ? 1.5 : 1.0,
             ribWidth: clearanceErr ? 1.15 : 0.7,
             alpha: clearanceErr ? 0.86 : 0.78,
@@ -1668,12 +1679,12 @@
         // Ground drafting grid
         const groundY = g.rearAxle.y - ws.bsdMm / 2 - ws.tireMm;
         for (let gx = -900; gx <= 1200; gx += 150) {
-          pushLine({ x: gx, y: groundY, z: -360 }, { x: gx, y: groundY, z: 360 }, { stroke: '#d8cfbc', width: 0.75, bias: -900 });
+          pushLine({ x: gx, y: groundY, z: -360 }, { x: gx, y: groundY, z: 360 }, { stroke: '#dce2ea', width: 0.75, bias: -900 });
         }
         for (let gz = -360; gz <= 360; gz += 120) {
-          pushLine({ x: -900, y: groundY, z: gz }, { x: 1200, y: groundY, z: gz }, { stroke: '#d8cfbc', width: 0.75, bias: -900 });
+          pushLine({ x: -900, y: groundY, z: gz }, { x: 1200, y: groundY, z: gz }, { stroke: '#dce2ea', width: 0.75, bias: -900 });
         }
-        pushLine({ x: -900, y: groundY, z: 0 }, { x: 1200, y: groundY, z: 0 }, { stroke: '#b9ae98', width: 1.0, dash: [8, 5, 2, 5], bias: -899 });
+        pushLine({ x: -900, y: groundY, z: 0 }, { x: 1200, y: groundY, z: 0 }, { stroke: '#9aa5b1', width: 1.0, dash: [8, 5, 2, 5], bias: -899 });
 
         // Exploded offsets
         const forkShift = scale3(g.steerDir, e * 125);
@@ -1688,7 +1699,7 @@
         const brakeShift = { x: -e * 20, y: e * 38, z: -e * 62 };
 
         if (e > 0.02) {
-          const axisOpts = { stroke: '#b83e26', width: 1.0, dash: [5, 4], alpha: 0.8 };
+          const axisOpts = { stroke: '#0b57a4', width: 1.0, dash: [5, 4], alpha: 0.8 };
           pushLine(g.rearAxle, add3(g.rearAxle, rearWheelShift), axisOpts);
           pushLine(
             { x: g.rearAxle.x + rearWheelShift.x, y: g.rearAxle.y + rearWheelShift.y, z: ws.rearHubWidthMm * 0.5 },
@@ -1709,29 +1720,29 @@
 
         // Rear max-clearance envelope
         const maxEnvR = ws.bsdMm / 2 + ws.maxRearCl;
-        pushCircleZ(g.rearAxle, -ws.maxRearCl * 0.5, maxEnvR, 36, { stroke: '#8f8674', width: 0.9, dash: [5, 4] });
-        pushCircleZ(g.rearAxle, ws.maxRearCl * 0.5, maxEnvR, 36, { stroke: '#8f8674', width: 0.9, dash: [5, 4] });
+        pushCircleZ(g.rearAxle, -ws.maxRearCl * 0.5, maxEnvR, 36, { stroke: '#7b8591', width: 0.9, dash: [5, 4] });
+        pushCircleZ(g.rearAxle, ws.maxRearCl * 0.5, maxEnvR, 36, { stroke: '#7b8591', width: 0.9, dash: [5, 4] });
 
         // BB shell & datum crosshair
-        pushTube({ x: 0, y: 0, z: -g.bbWidthMm * 0.5 }, { x: 0, y: 0, z: g.bbWidthMm * 0.5 }, 24, 24, 2, { fill: '#ede6d6' });
-        pushDiscZ(g.bb, -g.bbWidthMm * 0.5, 24, 20, { fill: '#faf7f0', stroke: '#181a1d', width: 1.3 });
-        pushDiscZ(g.bb, g.bbWidthMm * 0.5, 24, 20, { fill: '#faf7f0', stroke: '#181a1d', width: 1.3 });
-        pushLine({ x: -34, y: 0, z: 0 }, { x: 34, y: 0, z: 0 }, { stroke: '#4f565e', width: 0.9 });
-        pushLine({ x: 0, y: -34, z: 0 }, { x: 0, y: 34, z: 0 }, { stroke: '#4f565e', width: 0.9 });
+        pushTube({ x: 0, y: 0, z: -g.bbWidthMm * 0.5 }, { x: 0, y: 0, z: g.bbWidthMm * 0.5 }, 24, 24, 2, { fill: '#e5ebf1' });
+        pushDiscZ(g.bb, -g.bbWidthMm * 0.5, 24, 20, { fill: '#ffffff', stroke: '#17191c', width: 1.3 });
+        pushDiscZ(g.bb, g.bbWidthMm * 0.5, 24, 20, { fill: '#ffffff', stroke: '#17191c', width: 1.3 });
+        pushLine({ x: -34, y: 0, z: 0 }, { x: 34, y: 0, z: 0 }, { stroke: '#555d66', width: 0.9 });
+        pushLine({ x: 0, y: -34, z: 0 }, { x: 0, y: 34, z: 0 }, { stroke: '#555d66', width: 0.9 });
 
         // Main triangle tubes
         pushTube(g.bb, g.stTop, 17, 15.5, 4);
         pushTube(g.bb, g.htBot, 21, 19, 5);
         pushTube(g.stTt, add3(g.htTop, { x: 2, y: -22, z: 0 }), 15, 14, 4);
-        pushTube(g.htTop, g.htBot, 23, 25, 2, { fill: '#ede6d6' });
+        pushTube(g.htTop, g.htBot, 23, 25, 2, { fill: '#e5ebf1' });
 
         // Rear suspension shock & linkage
         if (g.rearTravelMm > 0) {
           const shockStart = { x: Math.min(180, g.htBot.x * 0.42), y: Math.min(190, g.htBot.y * 0.4), z: 0 };
           const shockEnd = { x: g.stTt.x + 36, y: g.stTt.y - 84, z: 0 };
-          pushTube(shockStart, shockEnd, 14, 14, 2, { fill: '#d6ccb6', stroke: '#181a1d' });
+          pushTube(shockStart, shockEnd, 14, 14, 2, { fill: '#c8d2de', stroke: '#17191c' });
           for (const side of [-1, 1]) {
-            pushTube({ x: g.stTt.x + 2, y: g.stTt.y - 95, z: side * 22 }, { x: shockEnd.x, y: shockEnd.y, z: side * 20 }, 6, 6, 1, { fill: '#ede6d6' });
+            pushTube({ x: g.stTt.x + 2, y: g.stTt.y - 95, z: side * 22 }, { x: shockEnd.x, y: shockEnd.y, z: side * 20 }, 6, 6, 1, { fill: '#e5ebf1' });
           }
         }
 
@@ -1739,9 +1750,9 @@
         const stayR = 8.5;
         const yokeZ = g.maxRearCl * 0.5 + stayR + 1.5;
         const rearDropZ = g.rearAxleMm * 0.5;
-        pushTube({ x: g.rearAxle.x * 0.28, y: g.rearAxle.y * 0.28, z: -yokeZ }, { x: g.rearAxle.x * 0.28, y: g.rearAxle.y * 0.28, z: yokeZ }, 8, 8, 1, { fill: '#ede6d6' });
+        pushTube({ x: g.rearAxle.x * 0.28, y: g.rearAxle.y * 0.28, z: -yokeZ }, { x: g.rearAxle.x * 0.28, y: g.rearAxle.y * 0.28, z: yokeZ }, 8, 8, 1, { fill: '#e5ebf1' });
         const ssYokePt = lerp3(g.stTt, g.rearAxle, 0.34);
-        pushTube({ x: ssYokePt.x, y: ssYokePt.y, z: -yokeZ }, { x: ssYokePt.x, y: ssYokePt.y, z: yokeZ }, 7, 7, 1, { fill: '#ede6d6' });
+        pushTube({ x: ssYokePt.x, y: ssYokePt.y, z: -yokeZ }, { x: ssYokePt.x, y: ssYokePt.y, z: yokeZ }, 7, 7, 1, { fill: '#e5ebf1' });
 
         for (const side of [-1, 1]) {
           const drop = { x: g.rearAxle.x, y: g.rearAxle.y, z: side * rearDropZ };
@@ -1751,7 +1762,7 @@
           const ssYoke = { x: ssYokePt.x, y: ssYokePt.y, z: side * yokeZ };
           pushTube({ x: g.stTt.x, y: g.stTt.y - 8, z: side * 14 }, ssYoke, 8, 7.5, 2);
           pushTube(ssYoke, drop, 7.5, 7, 3);
-          pushDiscZ(g.rearAxle, side * rearDropZ, 13, 14, { fill: '#ede6d6', stroke: '#181a1d', width: 1.25 });
+          pushDiscZ(g.rearAxle, side * rearDropZ, 13, 14, { fill: '#e5ebf1', stroke: '#17191c', width: 1.25 });
         }
 
         // Hub dropout width mismatch bracket
@@ -1760,15 +1771,15 @@
             pushLine(
               { x: g.rearAxle.x, y: g.rearAxle.y, z: side * ws.rearHubWidthMm * 0.5 },
               { x: g.rearAxle.x, y: g.rearAxle.y, z: side * g.rearAxleMm * 0.5 },
-              { stroke: '#b83e26', width: 4.5, bias: 30 }
+              { stroke: '#b91c1c', width: 4.5, bias: 30 }
             );
           }
         }
 
         // Fork
         const forkStatus = jMap.headtube.status;
-        const forkStroke = forkStatus === 'ok' ? '#181a1d' : STATUS_COLOR[forkStatus];
-        const forkFill = forkStatus === 'ok' ? '#faf7f0' : (forkStatus === 'err' ? '#f7e6e1' : '#f4ebd8');
+        const forkStroke = forkStatus === 'ok' ? '#17191c' : STATUS_COLOR[forkStatus];
+        const forkFill = forkStatus === 'ok' ? '#ffffff' : (forkStatus === 'err' ? '#fef2f2' : '#fef7e6');
         const fCrown = add3(g.crown, forkShift);
         const fAxle = add3(g.activeFrontAxle, forkShift);
         const fHalfW = g.frontAxleMm * 0.5;
@@ -1779,12 +1790,12 @@
             pushLine(
               { x: g.crown.x, y: g.crown.y, z: side * forkTopW },
               { x: g.stockFrontAxle.x, y: g.stockFrontAxle.y, z: side * fHalfW },
-              { stroke: '#8f8674', width: 1.5, dash: [5, 4] }
+              { stroke: '#7b8591', width: 1.5, dash: [5, 4] }
             );
           }
         }
 
-        pushTube(g.htTop, fCrown, 13, 13, 1, { fill: '#ede6d6', stroke: forkStroke, strokeWidth: 1.0 });
+        pushTube(g.htTop, fCrown, 13, 13, 1, { fill: '#e5ebf1', stroke: forkStroke, strokeWidth: 1.0 });
         pushTube({ x: fCrown.x, y: fCrown.y, z: -forkTopW }, { x: fCrown.x, y: fCrown.y, z: forkTopW }, 14, 14, 2, { fill: forkFill, stroke: forkStroke, strokeWidth: 1.4 });
 
         for (const side of [-1, 1]) {
@@ -1792,7 +1803,7 @@
           const midLeg = lerp3(topLeg, { x: fAxle.x, y: fAxle.y, z: side * fHalfW }, 0.34);
           const botLeg = { x: fAxle.x, y: fAxle.y, z: side * fHalfW };
           if (g.forkTravelMm > 0) {
-            pushTube(topLeg, midLeg, 13, 13, 2, { fill: '#e8e0cf', stroke: forkStroke, strokeWidth: 1.25 });
+            pushTube(topLeg, midLeg, 13, 13, 2, { fill: '#dce3eb', stroke: forkStroke, strokeWidth: 1.25 });
             pushTube(midLeg, botLeg, 18, 15, 3, { fill: forkFill, stroke: forkStroke, strokeWidth: 1.45 });
           } else {
             pushTube(topLeg, botLeg, 13, 10, 4, { fill: forkFill, stroke: forkStroke, strokeWidth: 1.35 });
@@ -1809,7 +1820,7 @@
         // Seatpost & saddle
         const spBase = add3(g.stTop, seatShift);
         const spTop = add3(spBase, scale3(g.seatDir, 155));
-        pushTube(spBase, spTop, 13, 13, 2, { fill: '#ede6d6' });
+        pushTube(spBase, spTop, 13, 13, 2, { fill: '#e5ebf1' });
         const saddleNose = add3(spTop, { x: 118, y: 18, z: 0 });
         const saddleTail = add3(spTop, { x: -125, y: 24, z: 0 });
         pushPoly([
@@ -1817,13 +1828,13 @@
           add3(saddleNose, { x: 0, y: 0, z: 18 }),
           add3(saddleTail, { x: 0, y: 0, z: 66 }),
           add3(saddleTail, { x: 0, y: 0, z: -66 }),
-        ], { fill: '#e8e0cf', stroke: '#181a1d', width: 1.4 });
+        ], { fill: '#dce3eb', stroke: '#17191c', width: 1.4 });
 
         // Cockpit
         const stemBase = add3(add3(g.htTop, scale3(g.steerDir, -24)), cockpitShift);
         const stemTip = add3(stemBase, { x: dt.isDrop ? 88 : 48, y: 12, z: 0 });
-        pushTube(add3(g.htTop, cockpitShift), stemBase, 14, 14, 1, { fill: '#ede6d6' });
-        pushTube(stemBase, stemTip, 13, 12, 1, { fill: '#ede6d6' });
+        pushTube(add3(g.htTop, cockpitShift), stemBase, 14, 14, 1, { fill: '#e5ebf1' });
+        pushTube(stemBase, stemTip, 13, 12, 1, { fill: '#e5ebf1' });
 
         if (dt.isDrop) {
           for (const side of [-1, 1]) {
@@ -1831,19 +1842,19 @@
             const hood = { x: stemTip.x + 88, y: stemTip.y - 4, z: side * 210 };
             const dropBot = { x: stemTip.x + 76, y: stemTip.y - 120, z: side * 240 };
             const dropEnd = { x: stemTip.x - 18, y: stemTip.y - 124, z: side * 240 };
-            pushTube(stemTip, topEnd, 11, 11, 2, { fill: '#faf7f0' });
-            pushTube(topEnd, hood, 11, 11, 1, { fill: '#faf7f0' });
-            pushTube(hood, dropBot, 10.5, 10.5, 2, { fill: '#e8e0cf' });
-            pushTube(dropBot, dropEnd, 10.5, 10.5, 1, { fill: '#e8e0cf' });
-            pushTube(hood, { x: hood.x + 12, y: hood.y + 42, z: hood.z }, 10, 8, 1, { fill: '#d6ccb6' });
+            pushTube(stemTip, topEnd, 11, 11, 2, { fill: '#ffffff' });
+            pushTube(topEnd, hood, 11, 11, 1, { fill: '#ffffff' });
+            pushTube(hood, dropBot, 10.5, 10.5, 2, { fill: '#dce3eb' });
+            pushTube(dropBot, dropEnd, 10.5, 10.5, 1, { fill: '#dce3eb' });
+            pushTube(hood, { x: hood.x + 12, y: hood.y + 42, z: hood.z }, 10, 8, 1, { fill: '#c8d2de' });
           }
         } else {
           for (const side of [-1, 1]) {
             const rise = { x: stemTip.x - 12, y: stemTip.y + 24, z: side * 145 };
             const grip = { x: stemTip.x - 42, y: stemTip.y + 28, z: side * 385 };
-            pushTube(stemTip, rise, 12, 11, 1, { fill: '#faf7f0' });
-            pushTube(rise, grip, 11, 10.5, 3, { fill: '#faf7f0' });
-            pushTube(lerp3(rise, grip, 0.56), grip, 13.5, 13.5, 1, { fill: '#d6ccb6' });
+            pushTube(stemTip, rise, 12, 11, 1, { fill: '#ffffff' });
+            pushTube(rise, grip, 11, 10.5, 3, { fill: '#ffffff' });
+            pushTube(lerp3(rise, grip, 0.56), grip, 13.5, 13.5, 1, { fill: '#c8d2de' });
           }
         }
 
@@ -1856,8 +1867,8 @@
         // Cassette & crankset
         const cassZ = ws.rearHubWidthMm * 0.5 - 24 + cassetteShiftZ;
         const hubStatus = jMap.hub.status;
-        const cassStroke = hubStatus === 'err' ? '#b83e26' : hubStatus === 'warn' ? '#8f5a12' : '#181a1d';
-        const cassFill = hubStatus === 'err' ? '#f7e6e1' : hubStatus === 'warn' ? '#f4ebd8' : '#e8e0cf';
+        const cassStroke = hubStatus === 'err' ? '#b91c1c' : hubStatus === 'warn' ? '#854d0e' : '#17191c';
+        const cassFill = hubStatus === 'err' ? '#fef2f2' : hubStatus === 'warn' ? '#fef7e6' : '#dce3eb';
         const cogRadii = [dt.cogMaxMm, dt.cogMaxMm * 0.78, dt.cogMaxMm * 0.58, dt.cogMaxMm * 0.40];
         cogRadii.forEach((cr, idx) => {
           pushDiscZ(rearAxleActive, cassZ + idx * 7.5, cr, 20, { fill: cassFill, stroke: cassStroke, width: 1.05 });
@@ -1866,18 +1877,18 @@
         const bbDriveZ = g.bbWidthMm * 0.5 + 10 + driveCrankShiftZ;
         const ringZ = dt.chainlineMm + driveCrankShiftZ;
         const bbStatus = jMap.bb.status;
-        const crankStroke = bbStatus === 'err' ? '#b83e26' : bbStatus === 'warn' ? '#8f5a12' : '#181a1d';
-        const crankFill = bbStatus === 'err' ? '#f7e6e1' : '#faf7f0';
+        const crankStroke = bbStatus === 'err' ? '#b91c1c' : bbStatus === 'warn' ? '#854d0e' : '#17191c';
+        const crankFill = bbStatus === 'err' ? '#fef2f2' : '#ffffff';
 
         pushDiscZ(g.bb, ringZ, dt.ringRadiusMm, 24, { fill: crankFill, stroke: crankStroke, width: 1.3 });
         if (dt.is2x) pushDiscZ(g.bb, ringZ - 7, dt.ringRadiusMm * 0.65, 20, { fill: crankFill, stroke: crankStroke, width: 1.1 });
         pushTube({ x: 0, y: 0, z: bbDriveZ }, { x: 168, y: -24, z: bbDriveZ + 12 }, 10, 8, 2, { fill: crankFill, stroke: crankStroke });
         const bbNdsZ = -g.bbWidthMm * 0.5 - 10 + ndsCrankShiftZ;
-        pushTube({ x: 0, y: 0, z: bbNdsZ }, { x: -168, y: 24, z: bbNdsZ - 12 }, 10, 8, 2, { fill: '#faf7f0', stroke: '#181a1d' });
+        pushTube({ x: 0, y: 0, z: bbNdsZ }, { x: -168, y: 24, z: bbNdsZ - 12 }, 10, 8, 2, { fill: '#ffffff', stroke: '#17191c' });
 
         if (e < 0.25) {
           const chZ = dt.chainlineMm + driveCrankShiftZ * 0.4;
-          const chainOpts = { stroke: '#4f565e', width: 1.4, dash: [4, 2] };
+          const chainOpts = { stroke: '#555d66', width: 1.4, dash: [4, 2] };
           pushLine({ x: 0, y: dt.ringRadiusMm, z: chZ }, { x: rearAxleActive.x, y: rearAxleActive.y + cogRadii[1], z: cassZ + 8 }, chainOpts);
           pushLine({ x: 0, y: -dt.ringRadiusMm, z: chZ }, { x: rearAxleActive.x, y: rearAxleActive.y - cogRadii[2], z: cassZ + 12 }, chainOpts);
         }
@@ -1888,17 +1899,17 @@
         const brakeStatus = jMap.brake.status;
         const brakeErr = brakeStatus === 'err';
         pushDiscZ(rearAxleActive, rearRotorZ, rearRotorMm * 0.5, 22, {
-          fill: brakeErr ? '#f7e6e1' : '#e3dac5', stroke: brakeErr ? '#b83e26' : '#181a1d', width: brakeErr ? 1.5 : 1.0, alpha: 0.85,
+          fill: brakeErr ? '#fef2f2' : '#d4dce5', stroke: brakeErr ? '#b91c1c' : '#17191c', width: brakeErr ? 1.5 : 1.0, alpha: 0.85,
         });
-        pushDiscZ(frontAxleActive, -g.frontAxleMm * 0.5 + 14, 90, 20, { fill: '#e3dac5', stroke: '#4f565e', width: 0.9, alpha: 0.72 });
+        pushDiscZ(frontAxleActive, -g.frontAxleMm * 0.5 + 14, 90, 20, { fill: '#d4dce5', stroke: '#555d66', width: 0.9, alpha: 0.72 });
 
         const calPos = add3(g.brakePt, brakeShift);
-        const calColor = brakeOverride && brakeErr ? '#f0c9bf' : (brakeErr ? '#f0c9bf' : '#d6ccb6');
+        const calColor = brakeOverride && brakeErr ? '#fecaca' : (brakeErr ? '#fecaca' : '#c8d2de');
         pushTube(
           { x: calPos.x - 16, y: calPos.y - 6, z: calPos.z - 8 },
           { x: calPos.x + 16, y: calPos.y + 8, z: calPos.z + 8 },
           13, 11, 1,
-          { fill: calColor, stroke: brakeErr ? '#b83e26' : '#181a1d', strokeWidth: brakeErr ? 1.8 : 1.3 }
+          { fill: calColor, stroke: brakeErr ? '#b91c1c' : '#17191c', strokeWidth: brakeErr ? 1.8 : 1.3 }
         );
 
         prims.sort((a, b) => a.depth - b.depth);
@@ -1919,9 +1930,9 @@
         const cy = viewportH - 46;
         const len = 28;
         const axes = [
-          { label: 'X', vec: proj.dirToScreen(1, 0, 0), col: '#b83e26' },
-          { label: 'Y', vec: proj.dirToScreen(0, 1, 0), col: '#1e5c4a' },
-          { label: 'Z', vec: proj.dirToScreen(0, 0, 1), col: '#181a1d' },
+          { label: 'X', vec: proj.dirToScreen(1, 0, 0), col: '#b91c1c' },
+          { label: 'Y', vec: proj.dirToScreen(0, 1, 0), col: '#14532d' },
+          { label: 'Z', vec: proj.dirToScreen(0, 0, 1), col: '#0b57a4' },
         ];
         axes.sort((a, b) => a.vec.z - b.vec.z);
 
@@ -1941,7 +1952,7 @@
         }
         ctx.beginPath();
         ctx.arc(cx, cy, 3, 0, Math.PI * 2);
-        ctx.fillStyle = '#181a1d';
+        ctx.fillStyle = '#17191c';
         ctx.fill();
         ctx.restore();
       }
@@ -1949,9 +1960,9 @@
       function drawFrame(nowMs = performance.now()) {
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         ctx.clearRect(0, 0, viewportW, viewportH);
-        ctx.fillStyle = '#faf7f0';
+        ctx.fillStyle = '#ffffff';
         ctx.fillRect(0, 0, viewportW, viewportH);
-        ctx.strokeStyle = '#c7bda7';
+        ctx.strokeStyle = '#cdd4dc';
         ctx.lineWidth = 1;
         ctx.strokeRect(10.5, 10.5, viewportW - 21, viewportH - 21);
 
@@ -2043,10 +2054,10 @@
           ctx.globalAlpha = 1;
           ctx.beginPath();
           ctx.arc(m.screen.x, m.screen.y, baseR, 0, Math.PI * 2);
-          ctx.fillStyle = m.joint.status === 'ok' ? '#faf7f0' : col;
+          ctx.fillStyle = m.joint.status === 'ok' ? '#ffffff' : col;
           ctx.fill();
           ctx.lineWidth = isFocused ? 2.6 : 1.8;
-          ctx.strokeStyle = m.joint.status === 'ok' ? col : '#181a1d';
+          ctx.strokeStyle = m.joint.status === 'ok' ? col : '#17191c';
           ctx.stroke();
 
           if (isFocused || isHover) {
@@ -2056,7 +2067,7 @@
             const tw = ctx.measureText(label).width;
             const bx = clamp(m.screen.x + 14, 14, Math.max(14, viewportW - tw - padX * 2 - 14));
             const by = clamp(m.screen.y - 30, 18, Math.max(18, viewportH - 38));
-            ctx.fillStyle = '#faf7f0';
+            ctx.fillStyle = '#ffffff';
             ctx.fillRect(bx, by, tw + padX * 2, 24);
             ctx.strokeStyle = col;
             ctx.lineWidth = 1.5;

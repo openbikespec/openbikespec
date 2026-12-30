@@ -111,8 +111,9 @@
         .jump-link {
           display: inline-flex;
           align-items: center;
-          font-family: var(--font-mono);
+          font-family: var(--font-sans);
           font-size: var(--text-sm);
+          font-weight: 600;
           color: var(--ink-muted);
           text-decoration-color: var(--rule-hairline);
           text-underline-offset: 0.22em;
@@ -196,7 +197,9 @@
         .code-block {
           padding: 0.75rem 0.9rem;
           background-color: var(--surface);
-          border: 1px solid var(--ink);
+          border: 1px solid var(--rule-hairline);
+          border-inline-start: 3px solid var(--accent);
+          border-radius: var(--radius);
           font-size: var(--text-sm);
           line-height: 1.55;
           color: var(--ink);
@@ -212,10 +215,11 @@
           min-block-size: 1.75rem;
           padding-block: 0.25rem;
           padding-inline: 0.625rem;
-          background-color: var(--surface);
-          color: var(--ink);
-          border: 1px solid var(--ink);
-          font-family: var(--font-mono);
+          background-color: var(--accent);
+          color: var(--surface);
+          border: 1px solid var(--accent);
+          border-radius: var(--radius);
+          font-family: var(--font-sans);
           font-size: var(--text-sm);
           font-weight: 600;
           line-height: 1.2;
@@ -232,7 +236,8 @@
 
         @media (hover: hover) {
           .copy-button:hover {
-            background-color: var(--ink);
+            background-color: var(--accent-hover);
+            border-color: var(--accent-hover);
             color: var(--surface);
           }
         }
