@@ -1,0 +1,47 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/son/son-28-qr-100-centerlock-32h",
+    "name": "SON 28 Front Dynamo Hub (QR-100, Center Lock, 32H)",
+    "type": "hub",
+    "tags": [
+      "gravel",
+      "bikepacking",
+      "touring",
+      "dynamo",
+      "j-bend"
+    ],
+    "brand": "SON",
+    "model": "SON 28",
+    "specs": "QR-100mm (9x100mm) front hub dynamo (ships with 30g hex skewer 75200/75202), Center Lock disc, J-bend flange, 32H, 54mm PCD (23mm disc-side / 25mm connector-side flange-to-center, 50mm flange spacing per SON catalog), 6V/3W AC StVZO nominal output (at 15 km/h in 700c/29 in wheel), 4.8mm potential-free spade connectors, claw-pole generator with center coil, pressure compensation system, double-sealed SKF bearings",
+    "weightGrams": 430,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "axle",
+        "position": "front",
+        "spec": "QR-100"
+      },
+      {
+        "role": "rotor_mount",
+        "position": "front",
+        "spec": "centerlock"
+      },
+      {
+        "role": "spoke_holes",
+        "position": "front",
+        "spec": "32"
+      }
+    ],
+    "provenance": {
+      "originCountries": [
+        "DE"
+      ],
+      "originNote": "Made in Tübingen, Germany per nabendynamo.de."
+    },
+    "sourceUrl": "https://nabendynamo.de/en/products/hub-dynamos/for-standard-forks/",
+    "asOf": "2026-12-30",
+    "notes": "Claimed 430 g per nabendynamo.de (product page and SON 2024 range catalog p. 10 list 'incl. Hex Skewer' as delivery scope without explicitly stating whether 430 g includes or excludes the 30 g 100 mm hex skewer 75200/75202). SON 28 6V/3W (StVZO) claw-pole dynamo reaches 3W nominal output at 15 km/h in 700c/29 in wheels; includes center coil, pressure compensation system, 4.8 mm potential-free spade connectors, and double-sealed SKF bearings. Crossed spoke lacing is required/recommended (2-, 3-, or 4-cross in nabendynamo.de/en/service/spoke-length/, which excludes radial lacing on disc models; radial spoke pattern is not recommended in Montageanleitung_SON28-SON28disc_EN.pdf). Flange dimensions (54 mm PCD, 23 mm disc-side / 25 mm connector-side) per SON Spoke Length Calculator (28/32/36H family). Finish-agnostic 32H record (article numbers 323212 black anodized, 323202 polished, 323292 silver anodized, 323222 red anodized)."
+  }
+}
