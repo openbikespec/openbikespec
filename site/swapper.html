@@ -866,6 +866,7 @@
           <ul>
             <li><a href="./" class="nav-link">Home</a></li>
             <li><a href="./quickstart.html" class="nav-link">Quickstart</a></li>
+            <li><a href="./catalog.html" class="nav-link">Catalog</a></li>
             <li><a href="./swapper.html" class="nav-link" aria-current="page">Demo Playground</a></li>
             <li><a href="./glossary.html" class="nav-link">Glossary</a></li>
           </ul>
@@ -2331,6 +2332,10 @@
 
           const toolbar = document.createElement('div');
           toolbar.className = 'record-toolbar';
+          const linksWrap = document.createElement('span');
+          linksWrap.style.display = 'inline-flex';
+          linksWrap.style.flexWrap = 'wrap';
+          linksWrap.style.gap = '0.35rem 0.85rem';
           const sourceHref = safeHttpUrl(rec.sourceUrl);
           if (sourceHref) {
             const src = document.createElement('a');
@@ -2339,10 +2344,16 @@
             src.target = '_blank';
             src.rel = 'noopener noreferrer';
             src.textContent = 'Official source';
-            toolbar.append(src);
-          } else {
-            toolbar.append(document.createElement('span'));
+            linksWrap.append(src);
           }
+          if (rec.id) {
+            const catLink = document.createElement('a');
+            catLink.className = 'source-link';
+            catLink.href = `./catalog.html?id=${encodeURIComponent(rec.id)}`;
+            catLink.textContent = 'View in Catalog';
+            linksWrap.append(catLink);
+          }
+          toolbar.append(linksWrap);
 
           const codeId = `record-json-${idx}`;
           const copyWrap = document.createElement('span');
@@ -2435,17 +2446,30 @@
       function hydrateFromUrl() {
         const params = new URLSearchParams(window.location.search);
         const f = params.get('frame');
-        if (!f || !state.frameMap.has(f)) return false;
-        state.frame = f;
         const fork = params.get('fork');
-        state.fork = fork && state.partMap.has(fork) ? fork : '';
         const bundle = params.get('bundle');
-        state.bundle = bundle && state.bundleMap.has(bundle) ? bundle : '';
         const ws = params.get('wheelset');
-        state.wheelset = ws && state.partMap.has(ws) ? ws : '';
         const tire = params.get('tire');
-        state.tire = tire && state.partMap.has(tire) ? tire : '';
         const brake = params.get('brake');
+        const hasValidFrame = Boolean(f && state.frameMap.has(f));
+        const hasOtherParam = Boolean(
+          (fork && state.partMap.has(fork)) ||
+          (bundle && state.bundleMap.has(bundle)) ||
+          (ws && state.partMap.has(ws)) ||
+          (tire && state.partMap.has(tire)) ||
+          (brake && state.partMap.has(brake)),
+        );
+        if (!hasValidFrame && !hasOtherParam) return false;
+        const defaultFrame =
+          SCENARIOS.clean?.frame && state.frameMap.has(SCENARIOS.clean.frame)
+            ? SCENARIOS.clean.frame
+            : state.frames[0]?.id;
+        state.frame = hasValidFrame ? f : defaultFrame;
+        if (!state.frame) return false;
+        state.fork = fork && state.partMap.has(fork) ? fork : '';
+        state.bundle = bundle && state.bundleMap.has(bundle) ? bundle : '';
+        state.wheelset = ws && state.partMap.has(ws) ? ws : '';
+        state.tire = tire && state.partMap.has(tire) ? tire : '';
         state.brake = brake && state.partMap.has(brake) ? brake : '';
         return true;
       }

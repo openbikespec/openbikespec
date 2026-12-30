@@ -1,0 +1,3341 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light" />
+    <title>Catalog Browser: OpenBikeSpec</title>
+    <link rel="stylesheet" href="./shared.css" />
+    <style>
+      @layer base {
+        :root {
+          --text-h1: clamp(1.65rem, 1.25rem + 1.4vw, 2.2rem);
+          --text-h2: 1.25rem;
+        }
+
+        [hidden]:not([hidden="until-found"]) {
+          display: none !important;
+        }
+
+        :where([role="tab"], [role="region"][tabindex="0"], summary, pre[tabindex="0"]):focus-visible {
+          outline: 2.5px solid var(--accent);
+          outline-offset: 2px;
+        }
+      }
+
+      @layer layout {
+        .main-stack {
+          display: flex;
+          flex-direction: column;
+          gap: 1.25rem;
+        }
+
+        .intro-block {
+          display: flex;
+          flex-direction: column;
+          gap: 0.45rem;
+        }
+
+        .workspace-grid {
+          display: grid;
+          grid-template-columns: 1fr;
+          min-inline-size: 0;
+        }
+
+        @media (min-width: 960px) {
+          .workspace-grid {
+            grid-template-columns: minmax(18rem, 5fr) minmax(0, 7fr);
+            align-items: start;
+          }
+        }
+
+        .meta-grid {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 1px;
+          background-color: var(--rule-hairline);
+          border: 1px solid var(--rule-hairline);
+          border-radius: var(--radius);
+        }
+
+        @media (min-width: 640px) {
+          .meta-grid {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+          }
+        }
+
+        .meta-grid--3 {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        @media (min-width: 640px) {
+          .meta-grid--3 {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+          }
+        }
+
+        .spec-columns {
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: 0.85rem;
+          align-items: start;
+        }
+
+        @container detail (min-width: 720px) {
+          .spec-columns {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+          }
+        }
+      }
+
+      @layer components {
+        .page-title {
+          font-size: var(--text-h1);
+          font-weight: 650;
+          letter-spacing: -0.03em;
+          line-height: 1.08;
+        }
+
+        .page-lead {
+          color: var(--ink-muted);
+          max-inline-size: 68ch;
+        }
+
+        .catalog-bar-links {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: 0.35rem 0.9rem;
+        }
+
+        .bar-link {
+          color: var(--accent);
+          font-weight: 600;
+          text-decoration-color: var(--accent-border);
+          text-underline-offset: 0.2em;
+        }
+
+        .bar-link--muted {
+          color: var(--ink-muted);
+          font-weight: 500;
+          text-decoration-color: var(--rule-hairline);
+        }
+
+        @media (hover: hover) {
+          .bar-link:hover {
+            color: var(--accent-hover);
+            text-decoration-color: var(--accent-hover);
+          }
+        }
+
+        .status-banner {
+          padding: 0.9rem 1.15rem;
+          background-color: var(--surface-recessed);
+          border-block-end: 1px solid var(--rule-hairline);
+          font-family: var(--font-mono);
+          font-size: var(--text-sm);
+          color: var(--ink);
+        }
+
+        .status-banner--err {
+          background-color: var(--surface-err);
+          color: var(--status-err);
+        }
+
+        /* Accessible kind tablist */
+        .kind-tablist {
+          display: flex;
+          flex-wrap: nowrap;
+          overflow-x: auto;
+          background-color: var(--surface-recessed);
+          border-block-end: 1px solid var(--rule-hairline);
+        }
+
+        .kind-tab {
+          position: relative;
+          flex: none;
+          box-sizing: border-box;
+          display: inline-flex;
+          align-items: center;
+          gap: 0.35rem;
+          min-block-size: 2.65rem;
+          padding-block: 0.55rem;
+          padding-inline: 0.72rem;
+          border: 0;
+          border-inline-end: 1px solid var(--rule-hairline);
+          background-color: transparent;
+          color: var(--ink-muted);
+          font-family: var(--font-mono);
+          font-size: var(--text-sm);
+          font-weight: 600;
+          cursor: pointer;
+          white-space: nowrap;
+        }
+
+        @media (min-width: 520px) {
+          .kind-tab {
+            gap: 0.45rem;
+            padding-inline: 1.05rem;
+          }
+        }
+
+        .kind-tab[aria-selected="true"] {
+          background-color: var(--surface);
+          color: var(--ink);
+        }
+
+        .kind-tab[aria-selected="true"]::after {
+          content: "";
+          position: absolute;
+          inset: auto 0 0;
+          border-block-end: 3px solid var(--accent);
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+          .kind-tab {
+            transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+              color 150ms cubic-bezier(0.22, 1, 0.36, 1);
+          }
+        }
+
+        @media (hover: hover) {
+          .kind-tab:not([aria-selected="true"]):hover {
+            background-color: var(--accent-soft);
+            color: var(--ink);
+          }
+        }
+
+        @media (pointer: coarse) {
+          .kind-tab {
+            min-block-size: 44px;
+            padding-inline: 1rem;
+          }
+        }
+
+        @media (forced-colors: active) {
+          .kind-tab[aria-selected="true"]::after {
+            border-block-end-color: Highlight;
+          }
+        }
+
+        .tab-count {
+          color: var(--ink-muted);
+          font-weight: 500;
+          font-variant-numeric: tabular-nums;
+        }
+
+        .tab-count-extra {
+          display: none;
+        }
+
+        @media (min-width: 480px) {
+          .tab-count-extra {
+            display: inline;
+          }
+        }
+
+        /* Filter & Frame Fit Bar */
+        .filter-bar {
+          padding: 0.75rem 0.9rem;
+          border-block-end: 1px solid var(--rule-hairline);
+          display: flex;
+          flex-direction: column;
+          gap: 0.65rem;
+          background-color: var(--surface);
+        }
+
+        .filter-row {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: 0.45rem;
+        }
+
+        .filter-controls {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: 0.45rem;
+        }
+
+        @media (max-width: 639px) {
+          .filter-controls[data-open="false"] {
+            display: none;
+          }
+        }
+
+        .filter-toggle {
+          display: inline-flex;
+        }
+
+        @media (min-width: 640px) {
+          .filter-toggle {
+            display: none;
+          }
+        }
+
+        .search-input {
+          box-sizing: border-box;
+          flex: 1 1 14rem;
+          min-inline-size: 0;
+          min-block-size: 2.1rem;
+          padding: 0.35rem 0.6rem;
+          border: 1px solid var(--rule-hairline);
+          border-radius: var(--radius);
+          background-color: var(--surface);
+          color: var(--ink);
+          font-family: var(--font-sans);
+          font-size: var(--text-sm);
+        }
+
+        .search-input::placeholder {
+          color: var(--ink-muted);
+        }
+
+        .filter-select {
+          box-sizing: border-box;
+          max-inline-size: 100%;
+          min-block-size: 2.1rem;
+          padding: 0.3rem 0.5rem;
+          border: 1px solid var(--rule-hairline);
+          border-radius: var(--radius);
+          background-color: var(--surface);
+          color: var(--ink);
+          font-family: var(--font-mono);
+          font-size: var(--text-sm);
+        }
+
+        .fit-select {
+          flex: 1 1 16rem;
+          max-inline-size: 30rem;
+        }
+
+        .check-label {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.4rem;
+          font-family: var(--font-mono);
+          font-size: var(--text-sm);
+          color: var(--ink-muted);
+          cursor: pointer;
+          user-select: none;
+          white-space: nowrap;
+        }
+
+        .check-label input {
+          accent-color: var(--accent);
+        }
+
+        .fit-row {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: 0.45rem 0.75rem;
+          padding-block-start: 0.6rem;
+          border-block-start: 1px solid var(--rule-hairline);
+        }
+
+        .fit-label {
+          font-family: var(--font-mono);
+          font-size: var(--text-sm);
+          font-weight: 600;
+          color: var(--ink-muted);
+          white-space: nowrap;
+        }
+
+        .fit-hint {
+          font-family: var(--font-mono);
+          font-size: var(--text-sm);
+          color: var(--ink-muted);
+          margin-inline-start: auto;
+        }
+
+        /* Buttons & Badges */
+        .btn {
+          box-sizing: border-box;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 0.35rem;
+          min-block-size: 2.1rem;
+          padding: 0.3rem 0.65rem;
+          border: 1px solid var(--rule-hairline);
+          border-radius: var(--radius);
+          background-color: var(--surface);
+          color: var(--ink);
+          font-family: var(--font-mono);
+          font-size: var(--text-sm);
+          font-weight: 600;
+          line-height: 1.15;
+          text-decoration: none;
+          cursor: pointer;
+          white-space: nowrap;
+        }
+
+        .btn--primary {
+          background-color: var(--accent);
+          border-color: var(--accent);
+          color: var(--surface);
+        }
+
+        .btn--sm {
+          min-block-size: 1.85rem;
+          padding: 0.25rem 0.55rem;
+        }
+
+        @media (hover: hover) {
+          .btn:not(.btn--primary):hover {
+            background-color: var(--surface-recessed);
+            border-color: var(--ink-muted);
+          }
+
+          .btn--primary:hover {
+            background-color: var(--accent-hover);
+            border-color: var(--accent-hover);
+          }
+        }
+
+        .btn[data-copied] {
+          background-color: var(--status-ok);
+          border-color: var(--status-ok);
+          color: var(--surface);
+        }
+
+        .btn[data-failed] {
+          background-color: var(--status-err);
+          border-color: var(--status-err);
+          color: var(--surface);
+        }
+
+        @media (pointer: coarse) {
+          .btn,
+          .btn--sm,
+          .search-input,
+          .filter-select {
+            min-block-size: 44px;
+          }
+        }
+
+        .copy-wrap {
+          position: relative;
+          display: inline-flex;
+        }
+
+        .copy-status {
+          position: absolute;
+          inset-block-end: calc(100% + 0.35rem);
+          inset-inline-end: 0;
+          padding: 0.2rem 0.45rem;
+          background-color: var(--ink);
+          color: var(--surface);
+          font-family: var(--font-mono);
+          font-size: var(--text-sm);
+          white-space: nowrap;
+          pointer-events: none;
+          opacity: 0;
+        }
+
+        .btn:is([data-copied], [data-failed]) + .copy-status {
+          opacity: 1;
+        }
+
+        .badge {
+          display: inline-flex;
+          align-items: center;
+          padding: 0.12rem 0.42rem;
+          border: 1px solid var(--rule-hairline);
+          border-radius: var(--radius);
+          background-color: var(--surface-recessed);
+          color: var(--ink-muted);
+          font-family: var(--font-mono);
+          font-size: var(--text-sm);
+          font-weight: 600;
+          line-height: 1.25;
+          white-space: nowrap;
+        }
+
+        .badge--accent {
+          background-color: var(--accent-soft);
+          border-color: var(--accent-border);
+          color: var(--accent);
+        }
+
+        .badge--ok {
+          background-color: var(--surface-ok);
+          border-color: color-mix(in srgb, var(--status-ok) 38%, transparent);
+          color: var(--status-ok);
+        }
+
+        .badge--warn {
+          background-color: var(--surface-warn);
+          border-color: color-mix(in srgb, var(--status-warn) 38%, transparent);
+          color: var(--status-warn);
+        }
+
+        .badge--err {
+          background-color: var(--surface-err);
+          border-color: color-mix(in srgb, var(--status-err) 38%, transparent);
+          color: var(--status-err);
+        }
+
+        /* Master List */
+        .list-pane {
+          display: flex;
+          flex-direction: column;
+          min-inline-size: 0;
+          border-block-end: 1px solid var(--rule-hairline);
+        }
+
+        @media (min-width: 960px) {
+          .list-pane {
+            border-block-end: 0;
+            border-inline-end: 1px solid var(--rule-hairline);
+          }
+        }
+
+        .list-header {
+          padding: 0.45rem 0.85rem;
+          background-color: var(--surface-recessed);
+          border-block-end: 1px solid var(--rule-hairline);
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          justify-content: space-between;
+          gap: 0.35rem 0.75rem;
+          font-family: var(--font-mono);
+          font-size: var(--text-sm);
+          color: var(--ink-muted);
+        }
+
+        .list-scroll {
+          display: flex;
+          flex-direction: column;
+          min-inline-size: 0;
+          margin: 0;
+          padding: 0;
+          list-style: none;
+        }
+
+        .list-row {
+          margin: 0;
+          padding: 0;
+        }
+
+        .list-row--deferred {
+          content-visibility: auto;
+          contain-intrinsic-size: auto none auto 68px;
+        }
+
+        @media (min-width: 960px) {
+          .list-scroll {
+            max-block-size: min(46rem, 72vh);
+            overflow-y: auto;
+          }
+        }
+
+        .list-item {
+          box-sizing: border-box;
+          inline-size: 100%;
+          text-align: start;
+          padding: 0.65rem 0.85rem;
+          border: 0;
+          border-block-end: 1px solid var(--rule-hairline);
+          border-inline-start: 3px solid transparent;
+          background-color: var(--surface);
+          color: var(--ink);
+          display: flex;
+          flex-direction: column;
+          gap: 0.2rem;
+          cursor: pointer;
+          font-family: inherit;
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+          .list-item {
+            transition: background-color 140ms cubic-bezier(0.22, 1, 0.36, 1),
+              border-inline-start-color 140ms cubic-bezier(0.22, 1, 0.36, 1);
+          }
+        }
+
+        .list-item[aria-current="true"] {
+          background-color: var(--accent-soft);
+          border-inline-start-color: var(--accent);
+        }
+
+        @media (hover: hover) {
+          .list-item:not([aria-current="true"]):hover {
+            background-color: var(--surface-recessed);
+          }
+        }
+
+        @media (forced-colors: active) {
+          .list-item[aria-current="true"] {
+            border-inline-start-color: Highlight;
+          }
+        }
+
+        .list-item-top {
+          display: flex;
+          align-items: baseline;
+          justify-content: space-between;
+          gap: 0.6rem;
+        }
+
+        .list-item-title {
+          font-size: var(--text-body);
+          font-weight: 600;
+          line-height: 1.3;
+          color: var(--ink);
+          overflow-wrap: anywhere;
+        }
+
+        .list-item-trailing {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          justify-content: flex-end;
+          gap: 0.35rem;
+          flex-shrink: 0;
+        }
+
+        .list-item-count {
+          font-family: var(--font-mono);
+          font-size: var(--text-sm);
+          font-weight: 600;
+          color: var(--ink-muted);
+          font-variant-numeric: tabular-nums;
+          white-space: nowrap;
+        }
+
+        .list-item-count--accent {
+          color: var(--accent);
+        }
+
+        .list-item-meta {
+          font-family: var(--font-mono);
+          font-size: var(--text-sm);
+          color: var(--ink-muted);
+          overflow-wrap: anywhere;
+          font-variant-numeric: tabular-nums;
+        }
+
+        .list-item-sub {
+          font-size: var(--text-sm);
+          color: var(--ink-muted);
+          overflow-wrap: anywhere;
+        }
+
+        .empty-state {
+          padding: 1.5rem 1rem;
+          font-family: var(--font-mono);
+          font-size: var(--text-sm);
+          color: var(--ink-muted);
+        }
+
+        /* Detail Pane */
+        .detail-pane {
+          container-type: inline-size;
+          container-name: detail;
+          padding: 1rem;
+          min-inline-size: 0;
+          display: flex;
+          flex-direction: column;
+          gap: 1rem;
+          background-color: var(--surface);
+        }
+
+        @media (min-width: 640px) {
+          .detail-pane {
+            padding: 1.25rem;
+          }
+        }
+
+        @media (max-width: 959px) {
+          .workspace-grid[data-mobile-detail="true"] .list-pane {
+            display: none;
+          }
+
+          .workspace-grid[data-mobile-detail="false"] .detail-pane {
+            display: none;
+          }
+        }
+
+        .mobile-back {
+          align-self: flex-start;
+        }
+
+        @media (min-width: 960px) {
+          .mobile-back {
+            display: none;
+          }
+        }
+
+        .detail-head {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: flex-start;
+          justify-content: space-between;
+          gap: 0.75rem 1rem;
+          padding-block-end: 0.85rem;
+          border-block-end: 1px solid var(--rule-hairline);
+        }
+
+        .detail-head-main {
+          display: flex;
+          flex-direction: column;
+          gap: 0.3rem;
+          min-inline-size: 0;
+          flex: 1 1 16rem;
+        }
+
+        .detail-meta-line {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: 0.25rem 0.5rem;
+          font-family: var(--font-mono);
+          font-size: var(--text-sm);
+          color: var(--ink-muted);
+          overflow-wrap: anywhere;
+        }
+
+        .detail-meta-kind {
+          color: var(--accent);
+          font-weight: 600;
+        }
+
+        .detail-title {
+          font-size: var(--text-h2);
+          font-weight: 650;
+          letter-spacing: -0.02em;
+          line-height: 1.2;
+          overflow-wrap: anywhere;
+        }
+
+        .detail-id {
+          font-family: var(--font-mono);
+          font-size: var(--text-sm);
+          color: var(--ink-muted);
+          overflow-wrap: anywhere;
+        }
+
+        .detail-actions {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: 0.45rem;
+        }
+
+        .meta-cell {
+          padding: 0.55rem 0.7rem;
+          background-color: var(--surface);
+          min-inline-size: 0;
+        }
+
+        .meta-cell dt {
+          font-family: var(--font-mono);
+          font-size: var(--text-sm);
+          color: var(--ink-muted);
+        }
+
+        .meta-cell dd {
+          margin: 0.15rem 0 0;
+          font-family: var(--font-mono);
+          font-size: var(--text-sm);
+          font-weight: 600;
+          color: var(--ink);
+          overflow-wrap: anywhere;
+          font-variant-numeric: tabular-nums;
+        }
+
+        .meta-cell dd.is-unpublished {
+          color: var(--ink-muted);
+          font-weight: 500;
+        }
+
+        .inline-link {
+          background: transparent;
+          border: 0;
+          padding: 0;
+          font-family: var(--font-mono);
+          font-size: var(--text-sm);
+          font-weight: 600;
+          color: var(--accent);
+          text-decoration: underline;
+          text-decoration-color: var(--accent-border);
+          text-underline-offset: 0.2em;
+          cursor: pointer;
+          text-align: start;
+        }
+
+        @media (hover: hover) {
+          .inline-link:hover {
+            color: var(--accent-hover);
+            text-decoration-color: var(--accent-hover);
+          }
+        }
+
+        .callout {
+          padding: 0.65rem 0.85rem;
+          border: 1px solid var(--rule-hairline);
+          border-inline-start-width: 3px;
+          border-radius: var(--radius);
+          font-size: var(--text-sm);
+          line-height: 1.45;
+          overflow-wrap: anywhere;
+        }
+
+        .callout--ok {
+          background-color: var(--surface-ok);
+          border-inline-start-color: var(--status-ok);
+          color: var(--ink);
+        }
+
+        .callout--warn {
+          background-color: var(--surface-warn);
+          border-inline-start-color: var(--status-warn);
+          color: var(--ink);
+        }
+
+        .callout--err {
+          background-color: var(--surface-err);
+          border-inline-start-color: var(--status-err);
+          color: var(--ink);
+        }
+
+        .callout-list {
+          margin-block-start: 0.35rem;
+          padding-inline-start: 1.1rem;
+          list-style: square;
+          display: flex;
+          flex-direction: column;
+          gap: 0.2rem;
+          font-family: var(--font-mono);
+          font-size: var(--text-sm);
+        }
+
+        .section-block {
+          display: flex;
+          flex-direction: column;
+          gap: 0.4rem;
+          min-inline-size: 0;
+        }
+
+        .section-head {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: baseline;
+          justify-content: space-between;
+          gap: 0.25rem 0.75rem;
+        }
+
+        .section-title {
+          font-family: var(--font-sans);
+          font-size: var(--text-subhead);
+          font-weight: 650;
+          color: var(--ink);
+          letter-spacing: -0.01em;
+        }
+
+        .section-hint {
+          font-size: var(--text-sm);
+          color: var(--ink-muted);
+        }
+
+        /* Sticky responsive data tables */
+        .table-region {
+          overflow: auto;
+          max-inline-size: 100%;
+          border: 1px solid var(--rule-hairline);
+          border-radius: var(--radius);
+          background-color: var(--surface);
+        }
+
+        .data-table {
+          inline-size: 100%;
+          border-collapse: separate;
+          border-spacing: 0;
+          font-family: var(--font-mono);
+          font-size: var(--text-sm);
+          font-variant-numeric: tabular-nums;
+        }
+
+        .data-table th,
+        .data-table td {
+          padding: 0.45rem 0.65rem;
+          border-block-end: 1px solid var(--rule-hairline);
+          text-align: start;
+          vertical-align: top;
+        }
+
+        .data-table tbody tr:last-child th,
+        .data-table tbody tr:last-child td {
+          border-block-end: 0;
+        }
+
+        .data-table thead th {
+          position: sticky;
+          inset-block-start: 0;
+          z-index: 2;
+          background-color: var(--surface-recessed);
+          color: var(--ink-muted);
+          font-weight: 700;
+          white-space: nowrap;
+        }
+
+        .data-table tbody th {
+          background-color: var(--surface);
+          color: var(--ink-muted);
+          font-weight: 600;
+          white-space: nowrap;
+        }
+
+        .matrix-table tbody th {
+          position: sticky;
+          inset-inline-start: 0;
+          z-index: 1;
+          border-inline-end: 1px solid var(--rule-hairline);
+        }
+
+        .matrix-table thead th:first-child {
+          position: sticky;
+          inset-inline-start: 0;
+          z-index: 3;
+          border-inline-end: 1px solid var(--rule-hairline);
+        }
+
+        .data-table .num {
+          text-align: end;
+          white-space: nowrap;
+        }
+
+        .data-table .col-active {
+          background-color: var(--accent-soft);
+          color: var(--ink);
+          font-weight: 700;
+        }
+
+        .data-table thead th.col-active {
+          color: var(--accent);
+        }
+
+        .data-table tbody tr.row-active td,
+        .data-table tbody tr.row-active th {
+          background-color: var(--accent-soft);
+        }
+
+        .data-table tbody tr.row-clickable {
+          cursor: pointer;
+        }
+
+        @media (hover: hover) {
+          .data-table tbody tr.row-clickable:not(.row-active):hover td {
+            background-color: var(--surface-recessed);
+          }
+        }
+
+        .size-btn {
+          background: transparent;
+          border: 0;
+          padding: 0.1rem 0.25rem;
+          font-family: var(--font-mono);
+          font-size: var(--text-sm);
+          font-weight: 700;
+          color: inherit;
+          text-decoration: underline;
+          text-decoration-color: var(--rule-hairline);
+          text-underline-offset: 0.2em;
+          cursor: pointer;
+        }
+
+        .col-active .size-btn {
+          color: var(--accent);
+          text-decoration-color: var(--accent);
+        }
+
+        .row-dimmed td {
+          opacity: 0.48;
+          text-decoration: line-through;
+        }
+
+        .prose-note {
+          font-size: var(--text-body);
+          color: var(--ink-muted);
+          line-height: 1.5;
+          max-inline-size: 65ch;
+          overflow-wrap: anywhere;
+        }
+
+        .ref-list {
+          display: flex;
+          flex-direction: column;
+          margin: 0;
+          padding: 0;
+          list-style: none;
+          border-block-start: 1px solid var(--rule-hairline);
+        }
+
+        .ref-item {
+          padding-block: 0.45rem;
+          border-block-end: 1px solid var(--rule-hairline);
+          display: flex;
+          flex-wrap: wrap;
+          align-items: baseline;
+          justify-content: space-between;
+          gap: 0.25rem 0.75rem;
+          font-family: var(--font-mono);
+          font-size: var(--text-sm);
+        }
+
+        .ref-kind {
+          color: var(--ink-muted);
+        }
+
+        .bundle-rollup {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          justify-content: space-between;
+          gap: 0.5rem 1rem;
+          padding: 0.55rem 0.75rem;
+          background-color: var(--surface-recessed);
+          border: 1px solid var(--rule-hairline);
+          border-radius: var(--radius);
+          font-family: var(--font-mono);
+          font-size: var(--text-sm);
+        }
+
+        .bundle-weight {
+          font-weight: 700;
+          color: var(--ink);
+          font-variant-numeric: tabular-nums;
+        }
+
+        .unweighed-text {
+          color: var(--status-warn);
+        }
+
+        /* Collapsible JSON Disclosure */
+        .json-disclosure {
+          border: 1px solid var(--rule-hairline);
+          border-radius: var(--radius);
+          background-color: var(--surface-recessed);
+        }
+
+        .json-disclosure > summary {
+          list-style: none;
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          justify-content: space-between;
+          gap: 0.4rem 0.75rem;
+          padding: 0.65rem 0.85rem;
+          font-family: var(--font-mono);
+          font-size: var(--text-sm);
+          font-weight: 600;
+          color: var(--ink);
+          cursor: pointer;
+        }
+
+        .json-summary-left {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.5ch;
+        }
+
+        .json-summary-left::before {
+          content: "";
+          inline-size: 0.9em;
+          block-size: 0.9em;
+          flex-shrink: 0;
+          background-color: currentColor;
+          forced-color-adjust: none;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 5.5 8 10l4.5-4.5' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='square'/%3E%3C/svg%3E") no-repeat center / contain;
+          rotate: -90deg;
+        }
+
+        .json-summary-left:dir(rtl)::before {
+          rotate: 90deg;
+        }
+
+        .json-disclosure[open] > summary .json-summary-left::before {
+          rotate: 0deg;
+        }
+
+        .json-disclosure::details-content {
+          interpolate-size: allow-keywords;
+          overflow: clip;
+          contain: layout;
+        }
+
+        .json-disclosure:not([open])::details-content {
+          block-size: 0;
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+          .json-summary-left::before {
+            transition: rotate 180ms cubic-bezier(0.22, 1, 0.36, 1);
+          }
+
+          .json-disclosure::details-content {
+            transition: block-size, content-visibility, display;
+            transition-duration: 220ms;
+            transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+            transition-behavior: allow-discrete;
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .kind-tab,
+          .list-item,
+          .json-summary-left::before,
+          .json-disclosure::details-content {
+            transition-duration: 0.01ms !important;
+          }
+        }
+
+        .json-body {
+          padding: 0 0.85rem 0.85rem;
+          display: flex;
+          flex-direction: column;
+          gap: 0.55rem;
+          border-block-start: 1px solid var(--rule-hairline);
+          padding-block-start: 0.65rem;
+        }
+
+        .json-toolbar {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          justify-content: space-between;
+          gap: 0.5rem;
+        }
+
+        .segmented {
+          display: inline-flex;
+          border: 1px solid var(--rule-hairline);
+          border-radius: var(--radius);
+          overflow: hidden;
+          background-color: var(--surface);
+        }
+
+        .segmented button {
+          border: 0;
+          border-inline-start: 1px solid var(--rule-hairline);
+          background-color: var(--surface);
+          color: var(--ink-muted);
+          padding: 0.3rem 0.6rem;
+          font-family: var(--font-mono);
+          font-size: var(--text-sm);
+          font-weight: 600;
+          cursor: pointer;
+        }
+
+        .segmented button:first-child {
+          border-inline-start: 0;
+        }
+
+        .segmented button[aria-pressed="true"] {
+          background-color: var(--accent);
+          color: var(--surface);
+        }
+
+        .code-block {
+          padding: 0.7rem 0.85rem;
+          background-color: var(--surface);
+          border: 1px solid var(--rule-hairline);
+          border-inline-start: 3px solid var(--accent);
+          border-radius: var(--radius);
+          font-size: var(--text-sm);
+          line-height: 1.5;
+          max-block-size: 24rem;
+          overflow: auto;
+          color: var(--ink);
+        }
+
+        .sr-only-live {
+          position: absolute;
+          inline-size: 1px;
+          block-size: 1px;
+          overflow: hidden;
+          clip-path: inset(50%);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a href="#page-title" class="skip-link visually-hidden">Skip to main content</a>
+
+    <div class="page-shell">
+      <header class="site-header">
+        <div class="wordmark-group">
+          <a href="./" class="wordmark">OpenBikeSpec</a>
+          <span class="version-text">v0.1</span>
+        </div>
+        <nav class="primary-nav" aria-label="Primary">
+          <ul>
+            <li><a href="./" class="nav-link">Home</a></li>
+            <li><a href="./quickstart.html" class="nav-link">Quickstart</a></li>
+            <li><a href="./catalog.html" class="nav-link" aria-current="page">Catalog</a></li>
+            <li><a href="./swapper.html" class="nav-link">Demo Playground</a></li>
+            <li><a href="./glossary.html" class="nav-link">Glossary</a></li>
+          </ul>
+        </nav>
+      </header>
+
+      <main id="main-content" class="main-stack">
+        <div class="intro-block">
+          <h1 id="page-title" class="page-title" tabindex="-1">Catalog Browser</h1>
+          <p class="page-lead">
+            Browse primary-source OEM frames, parts, and groupset bundles. Compare sizes, filter parts against a target frame using the compatibility engine, and inspect concrete or source family JSON.
+          </p>
+        </div>
+
+        <div class="sheet">
+          <div class="diagram-bar">
+            <span id="index-meta"><strong>Catalog index · v0.1</strong> · Loading…</span>
+            <span class="catalog-bar-links">
+              <a href="./catalog-families-v0.1.json" class="bar-link" download>catalog-families-v0.1.json</a>
+              <a href="./catalog-v0.1.json" class="bar-link bar-link--muted" download>catalog-v0.1.json (flat)</a>
+            </span>
+          </div>
+
+          <div id="load-status" class="status-banner">
+            Loading ./catalog-families-v0.1.json…
+          </div>
+
+          <div class="kind-tablist" role="tablist" focusgroup="tablist nomemory" aria-label="Catalog record kind">
+            <button type="button" role="tab" id="tab-frames" data-kind="frames" aria-selected="true" focusgroupstart class="kind-tab">
+              Frames <span id="count-frames" class="tab-count"></span>
+            </button>
+            <button type="button" role="tab" id="tab-parts" data-kind="parts" aria-selected="false" class="kind-tab">
+              Parts <span id="count-parts" class="tab-count"></span>
+            </button>
+            <button type="button" role="tab" id="tab-bundles" data-kind="bundles" aria-selected="false" class="kind-tab">
+              Bundles <span id="count-bundles" class="tab-count"></span>
+            </button>
+          </div>
+
+          <div class="filter-bar">
+            <div class="filter-row">
+              <label for="search-input" class="visually-hidden">Search catalog</label>
+              <input
+                id="search-input"
+                type="search"
+                class="search-input"
+                placeholder="Search brand, model, ID, SKU, tag, or interface (e.g. BSA-68, 12x100, UDH)…"
+                disabled
+              />
+              <button
+                type="button"
+                id="filters-toggle"
+                class="btn filter-toggle"
+                aria-expanded="false"
+                aria-controls="kind-filters"
+                disabled
+              >Filters</button>
+              <button type="button" id="reset-btn" class="btn" disabled>Reset</button>
+            </div>
+
+            <div id="kind-filters" class="filter-controls" data-open="false"></div>
+
+            <div id="fit-row" class="fit-row" hidden>
+              <label for="fit-frame-select" class="fit-label">Check fit against frame:</label>
+              <select id="fit-frame-select" class="filter-select fit-select" disabled>
+                <option value="">None (show all)</option>
+              </select>
+              <label id="compat-only-wrap" class="check-label" hidden>
+                <input id="compat-only-toggle" type="checkbox" />
+                Hide mismatches
+              </label>
+              <span id="fit-hint" class="fit-hint"></span>
+            </div>
+          </div>
+
+          <p id="a11y-status" role="status" class="visually-hidden"></p>
+
+          <div id="workspace" class="workspace-grid" data-mobile-detail="false">
+            <aside class="list-pane" aria-label="Filtered catalog records">
+              <div class="list-header">
+                <span id="list-summary">0 records</span>
+                <span id="list-mode-label"></span>
+              </div>
+              <ul id="list-items" role="list" class="list-scroll"></ul>
+            </aside>
+
+            <section class="detail-pane" aria-label="Record datasheet">
+              <button type="button" id="mobile-back-btn" class="btn btn--sm mobile-back">← Back to list</button>
+              <div id="detail-content" class="main-stack"></div>
+            </section>
+          </div>
+        </div>
+      </main>
+
+      <footer class="site-footer">
+        <span>Catalog: CC0-1.0 · Code: MIT</span>
+        <span class="footer-links">
+          <a href="https://github.com/openbikespec/openbikespec" class="footer-link">GitHub</a>
+          <a href="https://www.npmjs.com/package/openbikespec" class="footer-link">npm</a>
+        </span>
+      </footer>
+    </div>
+
+    <script type="module">
+      import { createCatalogLookup, isCatalogFamiliesIndex } from './v0.1/catalogIndex.js';
+      import { evaluateBuildCompatibility } from './v0.1/compatibility.js';
+
+      const DIMENSION_SECTIONS = [
+        ['fork', 'Fork Specs'],
+        ['stem', 'Stem Specs'],
+        ['handlebar', 'Handlebar Specs'],
+        ['tire', 'Tire Specs'],
+        ['crankset', 'Crankset Specs'],
+        ['cassette', 'Cassette Specs'],
+        ['seatpost', 'Seatpost Specs'],
+        ['rotor', 'Rotor Specs'],
+        ['brake', 'Brake Specs'],
+        ['rearDerailleur', 'Rear Derailleur Specs'],
+        ['frontDerailleur', 'Front Derailleur Specs'],
+      ];
+
+      const GEO_METRICS = [
+        ['stackMm', 'Stack (mm)'],
+        ['reachMm', 'Reach (mm)'],
+        ['headTubeAngleDeg', 'Head angle (°)'],
+        ['seatTubeAngleDeg', 'Seat angle (°)'],
+        ['seatTubeAngleActualDeg', 'Seat angle actual (°)'],
+        ['bbDropMm', 'BB drop (mm)'],
+        ['bbHeightMm', 'BB height (mm)'],
+        ['chainstayLengthMm', 'Chainstay (mm)'],
+        ['frontCenterMm', 'Front center (mm)'],
+        ['headTubeLengthMm', 'Head tube (mm)'],
+        ['seatTubeLengthCtMm', 'Seat tube C–T (mm)'],
+        ['seatTubeLengthCcMm', 'Seat tube C–C (mm)'],
+        ['effectiveTopTubeMm', 'Effective TT (mm)'],
+        ['wheelbaseMm', 'Wheelbase (mm)'],
+        ['standoverMm', 'Standover (mm)'],
+        ['rearTravelMm', 'Rear travel (mm)'],
+      ];
+
+      const PLAYGROUND_PART_PARAM = {
+        fork: 'fork',
+        wheelset: 'wheelset',
+        tire: 'tire',
+        brake_caliper: 'brake',
+        brake: 'brake',
+      };
+
+      const state = {
+        loaded: false,
+        kind: 'frames',
+        q: '',
+        brand: '',
+        discipline: '',
+        material: '',
+        type: '',
+        role: '',
+        tag: '',
+        hasWeight: false,
+        sort: 'name',
+        frameView: 'families', // 'families' | 'all'
+        partView: 'grouped',   // 'grouped' | 'all'
+        fitFrameId: '',
+        compatOnly: false,
+        includeOptional: true,
+        jsonMode: 'concrete',  // 'concrete' | 'family'
+        selectedId: '',
+        mobileDetail: false,
+        mobileFiltersOpen: false,
+        lookup: null,
+        isCompactIndex: false,
+        frameGroups: [],
+        partGroups: [],
+        frameGroupById: new Map(),
+        partGroupById: new Map(),
+        stockForkRefs: new Map(),
+        stockShockRefs: new Map(),
+        bundleRefs: new Map(),
+        partTypeOrder: [],
+        interfaceMeta: new Map(),
+        fitCache: new Map(),
+        indexMeta: null,
+        lastListId: '',
+      };
+
+      // ---- DOM helpers ----
+      function el(tag, className, text) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined && text !== null) node.textContent = String(text);
+        return node;
+      }
+
+      function safeHttpUrl(raw) {
+        if (!raw) return null;
+        try {
+          const u = new URL(String(raw));
+          return u.protocol === 'https:' || u.protocol === 'http:' ? u.href : null;
+        } catch {
+          return null;
+        }
+      }
+
+      function fmtWeight(w) {
+        return typeof w === 'number' ? `${w.toLocaleString()} g` : 'Unpublished';
+      }
+
+      function fmtOrigin(provenance) {
+        const countries = provenance?.originCountries;
+        return Array.isArray(countries) && countries.length > 0 ? countries.join(', ') : 'Unpublished';
+      }
+
+      function fmtValue(val) {
+        if (val === null || val === undefined) return '—';
+        if (typeof val === 'boolean') return val ? 'Yes' : 'No';
+        if (Array.isArray(val)) return val.join(', ');
+        if (typeof val === 'object') {
+          if ('min' in val || 'max' in val) {
+            const parts = [];
+            if (val.min !== undefined) parts.push(`min ${val.min}`);
+            if (val.max !== undefined) parts.push(`max ${val.max}`);
+            return parts.join(' / ');
+          }
+          return JSON.stringify(val);
+        }
+        return String(val);
+      }
+
+      function makeBadge(text, variant = '') {
+        return el('span', variant ? `badge badge--${variant}` : 'badge', text);
+      }
+
+      function makeCopyButton(targetId, label, ariaLabel, extraClass = 'btn--sm') {
+        const wrap = el('span', 'copy-wrap');
+        const btn = el('button', `btn ${extraClass}`, label);
+        btn.type = 'button';
+        btn.setAttribute('command', '--copy');
+        btn.setAttribute('commandfor', targetId);
+        if (ariaLabel) btn.setAttribute('aria-label', ariaLabel);
+        const status = el('span', 'copy-status');
+        status.setAttribute('role', 'status');
+        wrap.append(btn, status);
+        return wrap;
+      }
+
+      function makeTableRegion(captionId, captionText, tableClass = '') {
+        const wrap = el('div', 'table-region');
+        wrap.setAttribute('tabindex', '0');
+        wrap.setAttribute('role', 'region');
+        wrap.setAttribute('aria-labelledby', captionId);
+        const table = el('table', tableClass ? `data-table ${tableClass}` : 'data-table');
+        const cap = el('caption', 'visually-hidden', captionText);
+        cap.id = captionId;
+        table.append(cap);
+        wrap.append(table);
+        return { wrap, table };
+      }
+
+      // ---- Copy handler (Invoker Commands + single fallback) ----
+      const copyTimers = new WeakMap();
+      let lastCopyMsg = '';
+
+      function reportCopy(button, ok) {
+        const tip = button.nextElementSibling;
+        if (!tip) return;
+        clearTimeout(copyTimers.get(button));
+        button.removeAttribute('data-copied');
+        button.removeAttribute('data-failed');
+        let message = ok ? 'Copied' : 'Copy failed';
+        if (message === lastCopyMsg) message += '\u00A0';
+        lastCopyMsg = message;
+        tip.textContent = '';
+        void button.offsetWidth;
+        button.setAttribute(ok ? 'data-copied' : 'data-failed', '');
+        requestAnimationFrame(() => {
+          tip.textContent = message;
+        });
+        copyTimers.set(
+          button,
+          setTimeout(() => {
+            button.removeAttribute('data-copied');
+            button.removeAttribute('data-failed');
+            tip.textContent = '';
+          }, 2000),
+        );
+      }
+
+      async function copyTargetText(button, target) {
+        const text = target.matches('input, textarea')
+          ? target.value
+          : (target.innerText || target.textContent || '').trim();
+        if (!text) return;
+        try {
+          await navigator.clipboard.writeText(text);
+          reportCopy(button, true);
+        } catch {
+          reportCopy(button, false);
+        }
+      }
+
+      if ('CommandEvent' in window) {
+        document.addEventListener(
+          'command',
+          (event) => {
+            if (event.command === '--copy') copyTargetText(event.source, event.target);
+          },
+          true,
+        );
+      } else {
+        document.addEventListener('click', (event) => {
+          if (event.defaultPrevented) return;
+          const button = event.target.closest('button[command="--copy"]');
+          if (!button) return;
+          const target = document.getElementById(button.getAttribute('commandfor'));
+          if (target) copyTargetText(button, target);
+        });
+      }
+
+      // ---- Indexing & Grouping ----
+      function compareText(a, b) {
+        return String(a || '').localeCompare(String(b || ''), undefined, { sensitivity: 'base', numeric: true });
+      }
+
+      function buildFrameGroups(lookup, rawIndex) {
+        const groups = [];
+        const covered = new Set();
+
+        for (const famDoc of lookup.frameFamilies) {
+          const base = famDoc.frameFamily.base;
+          const variants = famDoc.frameFamily.variants
+            .map((rawVar) => {
+              const concrete = lookup.getFrame(rawVar.id);
+              if (!concrete) return null;
+              covered.add(rawVar.id);
+              return { concrete, raw: rawVar };
+            })
+            .filter(Boolean);
+          if (variants.length === 0) continue;
+
+          const roles = new Set();
+          const searchParts = [
+            base.brand,
+            base.model,
+            base.revision,
+            base.modelYear,
+            base.discipline,
+            base.material,
+            base.barStyle,
+            ...(base.tags ?? []),
+          ];
+          for (const { concrete } of variants) {
+            searchParts.push(concrete.id, concrete.name, concrete.sizeLabel, concrete.sku, ...(concrete.tags ?? []));
+            for (const iface of concrete.interfaces ?? []) {
+              roles.add(iface.role);
+              searchParts.push(iface.role, iface.spec);
+            }
+          }
+          const maxAsOf = variants.reduce((m, v) => (v.concrete.asOf && v.concrete.asOf > m ? v.concrete.asOf : m), '');
+          const minWeight = variants.reduce(
+            (m, v) => (typeof v.concrete.weightGrams === 'number' && (m === null || v.concrete.weightGrams < m) ? v.concrete.weightGrams : m),
+            null,
+          );
+          const group = {
+            key: `fam:${variants[0].concrete.id}`,
+            sourceKind: 'frame_family',
+            brand: base.brand ?? variants[0].concrete.brand ?? '',
+            model: base.model ?? variants[0].concrete.model ?? variants[0].concrete.name,
+            revision: base.revision ?? (base.modelYear ? String(base.modelYear) : ''),
+            discipline: base.discipline ?? variants[0].concrete.discipline ?? '',
+            material: base.material ?? variants[0].concrete.material ?? '',
+            barStyle: base.barStyle ?? variants[0].concrete.barStyle ?? '',
+            base,
+            sourceDoc: famDoc,
+            variants,
+            roles,
+            maxAsOf,
+            minWeight,
+            searchText: searchParts.filter(Boolean).join(' ').toLowerCase(),
+          };
+          groups.push(group);
+        }
+
+        // Fallback grouping for any standalone frames (e.g., flat catalog-v0.1.json)
+        const standaloneBuckets = new Map();
+        for (const frame of lookup.frames) {
+          if (!frame.id || covered.has(frame.id)) continue;
+          const k = [frame.brand ?? '', frame.model ?? frame.name, frame.revision ?? frame.modelYear ?? ''].join('||');
+          let list = standaloneBuckets.get(k);
+          if (!list) {
+            list = [];
+            standaloneBuckets.set(k, list);
+          }
+          list.push(frame);
+        }
+        for (const list of standaloneBuckets.values()) {
+          const first = list[0];
+          const roles = new Set();
+          const searchParts = [first.brand, first.model, first.revision, first.discipline, first.material, first.barStyle];
+          for (const f of list) {
+            searchParts.push(f.id, f.name, f.sizeLabel, f.sku, ...(f.tags ?? []));
+            for (const iface of f.interfaces ?? []) {
+              roles.add(iface.role);
+              searchParts.push(iface.role, iface.spec);
+            }
+          }
+          const maxAsOf = list.reduce((m, f) => (f.asOf && f.asOf > m ? f.asOf : m), '');
+          const minWeight = list.reduce(
+            (m, f) => (typeof f.weightGrams === 'number' && (m === null || f.weightGrams < m) ? f.weightGrams : m),
+            null,
+          );
+          groups.push({
+            key: `grp:${first.id}`,
+            sourceKind: rawIndex && isCatalogFamiliesIndex(rawIndex) ? 'frame' : 'model_group',
+            brand: first.brand ?? '',
+            model: first.model ?? first.name,
+            revision: first.revision ?? (first.modelYear ? String(first.modelYear) : ''),
+            discipline: first.discipline ?? '',
+            material: first.material ?? '',
+            barStyle: first.barStyle ?? '',
+            base: null,
+            sourceDoc: null,
+            variants: list.map((f) => ({ concrete: f, raw: null })),
+            roles,
+            maxAsOf,
+            minWeight,
+            searchText: searchParts.filter(Boolean).join(' ').toLowerCase(),
+          });
+        }
+
+        groups.sort((a, b) => compareText(`${a.brand} ${a.model} ${a.revision}`, `${b.brand} ${b.model} ${b.revision}`));
+        return groups;
+      }
+
+      function buildPartGroups(lookup) {
+        const groups = [];
+        const covered = new Set();
+
+        for (const famDoc of lookup.partFamilies) {
+          const base = famDoc.partFamily.base;
+          const variants = famDoc.partFamily.variants
+            .map((rawVar) => {
+              const concrete = lookup.getPart(rawVar.id);
+              if (!concrete) return null;
+              covered.add(rawVar.id);
+              return { concrete, raw: rawVar };
+            })
+            .filter(Boolean);
+          if (variants.length === 0) continue;
+
+          const first = variants[0].concrete;
+          const roles = new Set();
+          const searchParts = [base.brand, base.model, base.type, base.specs, ...(base.tags ?? [])];
+          for (const { concrete } of variants) {
+            searchParts.push(concrete.id, concrete.name, concrete.model, concrete.sku, concrete.specs, ...(concrete.tags ?? []));
+            for (const iface of concrete.interfaces ?? []) {
+              roles.add(iface.role);
+              searchParts.push(iface.role, iface.spec);
+            }
+          }
+          const maxAsOf = variants.reduce((m, v) => (v.concrete.asOf && v.concrete.asOf > m ? v.concrete.asOf : m), '');
+          const minWeight = variants.reduce(
+            (m, v) => (typeof v.concrete.weightGrams === 'number' && (m === null || v.concrete.weightGrams < m) ? v.concrete.weightGrams : m),
+            null,
+          );
+          const hasWeight = variants.some((v) => typeof v.concrete.weightGrams === 'number');
+          groups.push({
+            key: `pfam:${first.id}`,
+            sourceKind: 'part_family',
+            brand: base.brand ?? first.brand ?? '',
+            model: base.model ?? first.model ?? first.name,
+            type: base.type ?? first.type ?? '',
+            base,
+            sourceDoc: famDoc,
+            variants,
+            roles,
+            maxAsOf,
+            minWeight,
+            hasWeight,
+            searchText: searchParts.filter(Boolean).join(' ').toLowerCase(),
+          });
+        }
+
+        // Fallback (brand, model) grouping for unmigrated standalone parts
+        const buckets = new Map();
+        for (const part of lookup.parts) {
+          if (!part.id || covered.has(part.id)) continue;
+          const k = [part.brand ?? '', part.model ?? part.name, part.type ?? ''].join('||');
+          let list = buckets.get(k);
+          if (!list) {
+            list = [];
+            buckets.set(k, list);
+          }
+          list.push(part);
+        }
+        for (const list of buckets.values()) {
+          const first = list[0];
+          const roles = new Set();
+          const searchParts = [first.brand, first.model, first.type];
+          for (const p of list) {
+            searchParts.push(p.id, p.name, p.sku, p.specs, ...(p.tags ?? []));
+            for (const iface of p.interfaces ?? []) {
+              roles.add(iface.role);
+              searchParts.push(iface.role, iface.spec);
+            }
+          }
+          const maxAsOf = list.reduce((m, p) => (p.asOf && p.asOf > m ? p.asOf : m), '');
+          const minWeight = list.reduce(
+            (m, p) => (typeof p.weightGrams === 'number' && (m === null || p.weightGrams < m) ? p.weightGrams : m),
+            null,
+          );
+          const hasWeight = list.some((p) => typeof p.weightGrams === 'number');
+          groups.push({
+            key: `pgrp:${first.id}`,
+            sourceKind: list.length > 1 ? 'model_group' : 'part',
+            brand: first.brand ?? '',
+            model: first.model ?? first.name,
+            type: first.type ?? '',
+            base: null,
+            sourceDoc: null,
+            variants: list.map((p) => ({ concrete: p, raw: null })),
+            roles,
+            maxAsOf,
+            minWeight,
+            hasWeight,
+            searchText: searchParts.filter(Boolean).join(' ').toLowerCase(),
+          });
+        }
+
+        groups.sort((a, b) => compareText(`${a.brand} ${a.model}`, `${b.brand} ${b.model}`));
+        return groups;
+      }
+
+      function buildReverseRefs(lookup, frameGroups) {
+        const stockForkRefs = new Map();
+        const stockShockRefs = new Map();
+        const bundleRefs = new Map();
+
+        const pushUnique = (map, key, val) => {
+          let arr = map.get(key);
+          if (!arr) {
+            arr = [];
+            map.set(key, arr);
+          }
+          if (!arr.includes(val)) arr.push(val);
+        };
+
+        for (const fg of frameGroups) {
+          for (const { concrete } of fg.variants) {
+            if (concrete.stockForkId) pushUnique(stockForkRefs, concrete.stockForkId, fg);
+            if (concrete.stockShockId) pushUnique(stockShockRefs, concrete.stockShockId, fg);
+          }
+        }
+        for (const bundle of lookup.bundles) {
+          for (const item of bundle.items) {
+            pushUnique(bundleRefs, item.partId, bundle);
+          }
+        }
+        return { stockForkRefs, stockShockRefs, bundleRefs };
+      }
+
+      // ---- Compatibility Fit Evaluation ----
+      function getFitCacheForFrame(frameId) {
+        if (!frameId || !state.lookup) return null;
+        let cache = state.fitCache.get(frameId);
+        if (cache) return cache;
+        const frame = state.lookup.getFrame(frameId);
+        if (!frame) return null;
+        const stockFork = state.lookup.resolveStockFork(frame);
+        const stockShock = state.lookup.resolveStockShock(frame);
+        cache = {
+          frame,
+          stockFork,
+          stockShock,
+          parts: new Map(),
+          bundles: new Map(),
+        };
+        state.fitCache.set(frameId, cache);
+        return cache;
+      }
+
+      function evaluatePartFit(part) {
+        const cache = getFitCacheForFrame(state.fitFrameId);
+        if (!cache || !part?.id) return null;
+        let res = cache.parts.get(part.id);
+        if (!res) {
+          res = evaluateBuildCompatibility([part], {
+            frame: cache.frame,
+            stockFork: cache.stockFork,
+            stockShock: cache.stockShock,
+          });
+          cache.parts.set(part.id, res);
+        }
+        return res;
+      }
+
+      function evaluateBundleFit(bundle) {
+        const cache = getFitCacheForFrame(state.fitFrameId);
+        if (!cache || !bundle?.id) return null;
+        const key = `${bundle.id}|opt:${state.includeOptional ? 1 : 0}`;
+        let res = cache.bundles.get(key);
+        if (!res) {
+          const parts = state.lookup.expandBundle(bundle, { includeOptional: state.includeOptional });
+          res = evaluateBuildCompatibility(parts, {
+            frame: cache.frame,
+            stockFork: cache.stockFork,
+            stockShock: cache.stockShock,
+          });
+          cache.bundles.set(key, res);
+        }
+        return res;
+      }
+
+      function verdictDisplay(res) {
+        if (!res) return null;
+        if (res.status === 'mismatch') return { label: 'Mismatch', variant: 'err' };
+        if (res.status === 'compatible') {
+          if (res.warnings?.length > 0) return { label: 'Warn', variant: 'warn' };
+          return { label: 'Fits', variant: 'ok' };
+        }
+        if (res.status === 'no_known_conflicts') return { label: 'Warn', variant: 'warn' };
+        return { label: 'Unknown', variant: '' };
+      }
+
+      function summarizeGroupFit(group) {
+        if (!state.fitFrameId) return null;
+        const results = group.variants.map((v) => evaluatePartFit(v.concrete));
+        const okCount = results.filter((r) => r && r.status === 'compatible' && r.warnings.length === 0).length;
+        const warnCount = results.filter(
+          (r) => r && (r.status === 'no_known_conflicts' || (r.status === 'compatible' && r.warnings.length > 0)),
+        ).length;
+        const errCount = results.filter((r) => r && r.status === 'mismatch').length;
+        const total = results.length;
+        if (total === 1) return verdictDisplay(results[0]);
+        if (okCount === total) return { label: `Fits (${total})`, variant: 'ok' };
+        if (errCount === total) return { label: 'Mismatch', variant: 'err' };
+        if (okCount + warnCount > 0) return { label: `${okCount + warnCount}/${total} fit`, variant: okCount > 0 ? 'warn' : 'warn' };
+        return { label: 'Unknown', variant: '' };
+      }
+
+      function renderFitCallout(res, frame) {
+        const disp = verdictDisplay(res);
+        const callout = el('div', `callout callout--${disp.variant || 'warn'}`);
+        const title = el('strong', '', `${disp.label} vs. ${frame.name || frame.id}`);
+        callout.append(title);
+
+        const list = el('ul', 'callout-list');
+        for (const m of res.mismatches ?? []) {
+          const reason = m.comparison?.reason || `${m.comparison?.role}: ${m.comparison?.specsA?.join('/')} vs ${m.comparison?.specsB?.join('/')}`;
+          list.append(el('li', '', `Mismatch (${m.partName}): ${reason}`));
+        }
+        for (const w of res.warnings ?? []) {
+          list.append(el('li', '', `Warning (${w.code}): ${w.message}`));
+        }
+        if (list.children.length > 0) {
+          callout.append(list);
+        } else if (res.status === 'compatible') {
+          callout.append(`: ${res.checkedParts} checked component(s), zero conflicts.`);
+        } else {
+          callout.append(': No overlapping interfaces published to check.');
+        }
+        return callout;
+      }
+
+      // ---- URL State Sync ----
+      function syncUrl(mode = 'replace') {
+        const params = new URLSearchParams();
+        if (state.kind && state.kind !== 'frames') params.set('kind', state.kind);
+        if (state.q.trim()) params.set('q', state.q.trim());
+        if (state.brand) params.set('brand', state.brand);
+        if (state.kind === 'frames') {
+          if (state.discipline) params.set('discipline', state.discipline);
+          if (state.material) params.set('material', state.material);
+          if (state.role) params.set('role', state.role);
+          if (state.frameView !== 'families') params.set('view', state.frameView);
+        } else if (state.kind === 'parts') {
+          if (state.type) params.set('type', state.type);
+          if (state.role) params.set('role', state.role);
+          if (state.hasWeight) params.set('hasWeight', '1');
+          if (state.partView !== 'grouped') params.set('view', state.partView);
+        } else {
+          if (state.tag) params.set('tag', state.tag);
+        }
+        if (state.fitFrameId) params.set('fit', state.fitFrameId);
+        if (state.compatOnly) params.set('compatOnly', '1');
+        if (state.selectedId) params.set('id', state.selectedId);
+        const query = params.toString();
+        const url = query ? `${window.location.pathname}?${query}` : window.location.pathname;
+        if (mode === 'push') window.history.pushState(null, '', url);
+        else window.history.replaceState(null, '', url);
+      }
+
+      function hydrateFromUrl() {
+        const params = new URLSearchParams(window.location.search);
+        const id = params.get('id') || '';
+        const explicitKind = params.get('kind');
+        state.q = params.get('q') || '';
+        state.brand = params.get('brand') || '';
+        state.discipline = params.get('discipline') || '';
+        state.material = params.get('material') || '';
+        state.type = params.get('type') || '';
+        state.role = params.get('role') || '';
+        state.tag = params.get('tag') || '';
+        state.hasWeight = params.get('hasWeight') === '1';
+        const fit = params.get('fit') || '';
+        state.fitFrameId = fit && state.lookup.getFrame(fit) ? fit : '';
+        state.compatOnly = params.get('compatOnly') === '1';
+        const view = params.get('view') || '';
+
+        if (id) {
+          if (state.lookup.getFrame(id)) {
+            state.kind = 'frames';
+            state.selectedId = id;
+            state.mobileDetail = true;
+          } else if (state.lookup.getPart(id)) {
+            state.kind = 'parts';
+            state.selectedId = id;
+            state.mobileDetail = true;
+          } else if (state.lookup.getBundle(id)) {
+            state.kind = 'bundles';
+            state.selectedId = id;
+            state.mobileDetail = true;
+          }
+        } else if (explicitKind === 'parts' || explicitKind === 'bundles' || explicitKind === 'frames') {
+          state.kind = explicitKind;
+        }
+
+        if (state.kind === 'frames' && (view === 'all' || view === 'families')) state.frameView = view;
+        if (state.kind === 'parts' && (view === 'all' || view === 'grouped')) state.partView = view;
+
+        document.getElementById('search-input').value = state.q;
+        document.getElementById('fit-frame-select').value = state.fitFrameId;
+        document.getElementById('compat-only-toggle').checked = state.compatOnly;
+      }
+
+      // ---- Filter Option Builders ----
+      function makeSelect(id, ariaLabel, options, currentValue, onChange) {
+        const select = el('select', 'filter-select');
+        select.id = id;
+        select.setAttribute('aria-label', ariaLabel);
+        for (const [value, label] of options) {
+          const opt = document.createElement('option');
+          opt.value = value;
+          opt.textContent = label;
+          if (value === currentValue) opt.selected = true;
+          select.append(opt);
+        }
+        select.addEventListener('change', (e) => onChange(e.target.value));
+        return select;
+      }
+
+      function populateFitFrameSelect() {
+        const select = document.getElementById('fit-frame-select');
+        select.textContent = '';
+        const noneOpt = document.createElement('option');
+        noneOpt.value = '';
+        noneOpt.textContent = 'None (show all)';
+        select.append(noneOpt);
+
+        for (const fg of state.frameGroups) {
+          const og = document.createElement('optgroup');
+          og.label = `${fg.brand} ${fg.model}${fg.revision ? ' ' + fg.revision : ''}`;
+          for (const { concrete } of fg.variants) {
+            const opt = document.createElement('option');
+            opt.value = concrete.id;
+            const bb = concrete.interfaces?.find((i) => i.role === 'bottom_bracket')?.spec;
+            const rear = concrete.interfaces?.find((i) => i.role === 'axle' && i.position === 'rear')?.spec;
+            const summary = [bb, rear].filter(Boolean).join(' · ');
+            opt.textContent = `${concrete.sizeLabel || concrete.name}${summary ? ' (' + summary + ')' : ''}`;
+            og.append(opt);
+          }
+          select.append(og);
+        }
+        select.value = state.fitFrameId;
+      }
+
+      function renderKindFilters() {
+        const container = document.getElementById('kind-filters');
+        container.textContent = '';
+
+        if (state.kind === 'frames') {
+          const brands = [...new Set(state.frameGroups.map((g) => g.brand).filter(Boolean))].sort(compareText);
+          const disciplines = [...new Set(state.frameGroups.map((g) => g.discipline).filter(Boolean))].sort(compareText);
+          const materials = [...new Set(state.frameGroups.map((g) => g.material).filter(Boolean))].sort(compareText);
+          const roles = [...new Set(state.frameGroups.flatMap((g) => [...g.roles]))].sort(compareText);
+
+          container.append(
+            makeSelect('f-brand', 'Filter frames by brand', [['', 'All brands'], ...brands.map((b) => [b, b])], state.brand, (v) => {
+              state.brand = v;
+              updateResults();
+            }),
+            makeSelect('f-discipline', 'Filter frames by discipline', [['', 'All disciplines'], ...disciplines.map((d) => [d, d])], state.discipline, (v) => {
+              state.discipline = v;
+              updateResults();
+            }),
+            makeSelect('f-material', 'Filter frames by material', [['', 'All materials'], ...materials.map((m) => [m, m])], state.material, (v) => {
+              state.material = v;
+              updateResults();
+            }),
+            makeSelect('f-role', 'Filter frames by interface role', [['', 'Any interface'], ...roles.map((r) => [r, r])], state.role, (v) => {
+              state.role = v;
+              updateResults();
+            }),
+            makeSelect('f-sort', 'Sort frames', [['name', 'Sort: Name'], ['weight', 'Sort: Weight'], ['asOf', 'Sort: Updated']], state.sort, (v) => {
+              state.sort = v;
+              handleSortChange();
+            }),
+            makeSelect('f-view', 'Frame grouping view', [['families', 'Group: Families'], ['all', 'Flat: All sizes']], state.frameView, (v) => {
+              state.frameView = v;
+              updateResults();
+            }),
+          );
+        } else if (state.kind === 'parts') {
+          const typeCounts = new Map();
+          for (const p of state.lookup.parts) {
+            if (p.type) typeCounts.set(p.type, (typeCounts.get(p.type) || 0) + 1);
+          }
+          const orderedTypes = [
+            ...state.partTypeOrder.filter((t) => typeCounts.has(t)),
+            ...[...typeCounts.keys()].filter((t) => !state.partTypeOrder.includes(t)).sort(compareText),
+          ];
+          const brands = [...new Set(state.lookup.parts.map((p) => p.brand).filter(Boolean))].sort(compareText);
+          const roles = [...new Set(state.partGroups.flatMap((g) => [...g.roles]))].sort(compareText);
+
+          const hasWeightLabel = el('label', 'check-label');
+          const hasWeightInput = el('input');
+          hasWeightInput.type = 'checkbox';
+          hasWeightInput.checked = state.hasWeight;
+          hasWeightInput.addEventListener('change', (e) => {
+            state.hasWeight = e.target.checked;
+            updateResults();
+          });
+          hasWeightLabel.append(hasWeightInput, 'Has weight');
+
+          container.append(
+            makeSelect('p-type', 'Filter parts by type', [['', 'All types'], ...orderedTypes.map((t) => [t, `${t} (${typeCounts.get(t)})`])], state.type, (v) => {
+              state.type = v;
+              updateResults();
+            }),
+            makeSelect('p-brand', 'Filter parts by brand', [['', 'All brands'], ...brands.map((b) => [b, b])], state.brand, (v) => {
+              state.brand = v;
+              updateResults();
+            }),
+            makeSelect('p-role', 'Filter parts by interface role', [['', 'Any interface'], ...roles.map((r) => [r, r])], state.role, (v) => {
+              state.role = v;
+              updateResults();
+            }),
+            makeSelect('p-sort', 'Sort parts', [['name', 'Sort: Name'], ['weight', 'Sort: Weight'], ['asOf', 'Sort: Updated']], state.sort, (v) => {
+              state.sort = v;
+              handleSortChange();
+            }),
+            makeSelect('p-view', 'Part grouping view', [['grouped', 'Group: Families + models'], ['all', 'Flat: All variants']], state.partView, (v) => {
+              state.partView = v;
+              updateResults();
+            }),
+            hasWeightLabel,
+          );
+        } else {
+          const brands = [...new Set(state.lookup.bundles.map((b) => b.brand).filter(Boolean))].sort(compareText);
+          const tags = [...new Set(state.lookup.bundles.flatMap((b) => b.tags ?? []))].sort(compareText);
+          container.append(
+            makeSelect('b-brand', 'Filter bundles by brand', [['', 'All brands'], ...brands.map((b) => [b, b])], state.brand, (v) => {
+              state.brand = v;
+              updateResults();
+            }),
+            makeSelect('b-tag', 'Filter bundles by tag', [['', 'All tags'], ...tags.map((t) => [t, t])], state.tag, (v) => {
+              state.tag = v;
+              updateResults();
+            }),
+            makeSelect('b-sort', 'Sort bundles', [['name', 'Sort: Name'], ['items', 'Sort: Item count'], ['asOf', 'Sort: Updated']], state.sort, (v) => {
+              state.sort = v;
+              handleSortChange();
+            }),
+          );
+        }
+      }
+
+      // ---- Filtered Data ----
+      function sortByWeight(a, b) {
+        const wa = typeof a === 'number' ? a : Number.POSITIVE_INFINITY;
+        const wb = typeof b === 'number' ? b : Number.POSITIVE_INFINITY;
+        return wa - wb;
+      }
+
+      function getFilteredFrameEntries() {
+        const q = state.q.trim().toLowerCase();
+        const groups = state.frameGroups.filter((g) => {
+          if (state.brand && g.brand !== state.brand) return false;
+          if (state.discipline && g.discipline !== state.discipline) return false;
+          if (state.material && g.material !== state.material) return false;
+          if (state.role && !g.roles.has(state.role)) return false;
+          if (q && !g.searchText.includes(q)) return false;
+          return true;
+        });
+
+        if (state.frameView === 'families') {
+          groups.sort((a, b) => {
+            if (state.sort === 'weight') return sortByWeight(a.minWeight, b.minWeight) || compareText(a.model, b.model);
+            if (state.sort === 'asOf') return (b.maxAsOf || '').localeCompare(a.maxAsOf || '') || compareText(a.brand, b.brand);
+            return compareText(`${a.brand} ${a.model} ${a.revision}`, `${b.brand} ${b.model} ${b.revision}`);
+          });
+          return groups;
+        }
+
+        const flat = [];
+        for (const g of groups) {
+          for (const { concrete } of g.variants) {
+            if (q) {
+              const hay = `${concrete.id} ${concrete.name} ${concrete.brand ?? ''} ${concrete.model ?? ''} ${concrete.sizeLabel ?? ''} ${(concrete.tags ?? []).join(' ')} ${(concrete.interfaces ?? []).map((i) => i.role + ' ' + i.spec).join(' ')}`.toLowerCase();
+              if (!hay.includes(q)) continue;
+            }
+            if (state.role && !(concrete.interfaces ?? []).some((i) => i.role === state.role)) continue;
+            flat.push({ group: g, frame: concrete });
+          }
+        }
+        flat.sort((a, b) => {
+          if (state.sort === 'weight') return sortByWeight(a.frame.weightGrams, b.frame.weightGrams) || compareText(a.frame.name, b.frame.name);
+          if (state.sort === 'asOf') return (b.frame.asOf || '').localeCompare(a.frame.asOf || '') || compareText(a.frame.name, b.frame.name);
+          return compareText(a.frame.name, b.frame.name);
+        });
+        return flat;
+      }
+
+      function getFilteredPartEntries() {
+        const q = state.q.trim().toLowerCase();
+        let groups = state.partGroups.filter((g) => {
+          if (state.type && g.type !== state.type) return false;
+          if (state.brand && g.brand !== state.brand) return false;
+          if (state.role && !g.roles.has(state.role)) return false;
+          if (state.hasWeight && !g.hasWeight) return false;
+          if (q && !g.searchText.includes(q)) return false;
+          return true;
+        });
+
+        if (state.partView === 'grouped') {
+          if (state.fitFrameId && state.compatOnly) {
+            groups = groups.filter((g) => g.variants.some((v) => evaluatePartFit(v.concrete)?.status !== 'mismatch'));
+          }
+          groups.sort((a, b) => {
+            if (state.sort === 'weight') return sortByWeight(a.minWeight, b.minWeight) || compareText(a.model, b.model);
+            if (state.sort === 'asOf') return (b.maxAsOf || '').localeCompare(a.maxAsOf || '') || compareText(a.brand, b.brand);
+            return compareText(`${a.brand} ${a.model}`, `${b.brand} ${b.model}`);
+          });
+          return groups;
+        }
+
+        const flat = [];
+        for (const g of groups) {
+          for (const { concrete } of g.variants) {
+            if (state.hasWeight && typeof concrete.weightGrams !== 'number') continue;
+            if (state.role && !(concrete.interfaces ?? []).some((i) => i.role === state.role)) continue;
+            if (q) {
+              const hay = `${concrete.id} ${concrete.name} ${concrete.brand ?? ''} ${concrete.model ?? ''} ${concrete.sku ?? ''} ${concrete.specs ?? ''} ${(concrete.tags ?? []).join(' ')} ${(concrete.interfaces ?? []).map((i) => i.role + ' ' + i.spec).join(' ')}`.toLowerCase();
+              if (!hay.includes(q)) continue;
+            }
+            const fitRes = evaluatePartFit(concrete);
+            if (state.fitFrameId && state.compatOnly && fitRes?.status === 'mismatch') continue;
+            flat.push({ group: g, part: concrete, fitRes });
+          }
+        }
+        flat.sort((a, b) => {
+          if (state.sort === 'weight') return sortByWeight(a.part.weightGrams, b.part.weightGrams) || compareText(a.part.name, b.part.name);
+          if (state.sort === 'asOf') return (b.part.asOf || '').localeCompare(a.part.asOf || '') || compareText(a.part.name, b.part.name);
+          return compareText(a.part.name, b.part.name);
+        });
+        return flat;
+      }
+
+      function getFilteredBundles() {
+        const q = state.q.trim().toLowerCase();
+        return state.lookup.bundles
+          .filter((b) => {
+            if (state.brand && b.brand !== state.brand) return false;
+            if (state.tag && !(b.tags ?? []).includes(state.tag)) return false;
+            if (q) {
+              const hay = `${b.id} ${b.name} ${b.brand ?? ''} ${b.description ?? ''} ${(b.tags ?? []).join(' ')}`.toLowerCase();
+              if (!hay.includes(q)) return false;
+            }
+            if (state.fitFrameId && state.compatOnly && evaluateBundleFit(b)?.status === 'mismatch') return false;
+            return true;
+          })
+          .sort((a, b) => {
+            if (state.sort === 'items') return b.items.length - a.items.length || compareText(a.name, b.name);
+            if (state.sort === 'asOf') return (b.asOf || '').localeCompare(a.asOf || '') || compareText(a.name, b.name);
+            return compareText(`${a.brand ?? ''} ${a.name}`, `${b.brand ?? ''} ${b.name}`);
+          });
+      }
+
+      // ---- Selection & Cross-Navigation ----
+      function selectRecord(id, kind, { pushHistory = true, openMobile = true } = {}) {
+        state.kind = kind;
+        state.selectedId = id;
+        state.lastListId = id;
+        if (openMobile) state.mobileDetail = true;
+        syncUrl(pushHistory ? 'push' : 'replace');
+        renderTabs();
+        renderKindFilters();
+        renderFitBar();
+        renderList();
+        renderDetail();
+        syncMobilePane();
+      }
+
+      function syncMobilePane() {
+        document.getElementById('workspace').dataset.mobileDetail = String(state.mobileDetail);
+      }
+
+      function renderTabs() {
+        const frameTab = document.getElementById('tab-frames');
+        const partTab = document.getElementById('tab-parts');
+        const bundleTab = document.getElementById('tab-bundles');
+        for (const tab of [frameTab, partTab, bundleTab]) {
+          const active = tab.dataset.kind === state.kind;
+          tab.setAttribute('aria-selected', String(active));
+          tab.toggleAttribute('focusgroupstart', active);
+          if (active) {
+            try {
+              tab.scrollIntoView({ block: 'nearest', inline: 'nearest', container: 'nearest' });
+            } catch {
+              tab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+            }
+          }
+        }
+        document.getElementById('count-frames').textContent = '';
+        document.getElementById('count-frames').append(
+          `(${state.frameGroups.length}`,
+          el('span', 'tab-count-extra', ` · ${state.lookup.frames.length}`),
+          ')',
+        );
+        document.getElementById('count-parts').textContent = `(${state.lookup.parts.length})`;
+        document.getElementById('count-bundles').textContent = `(${state.lookup.bundles.length})`;
+      }
+
+      function renderFitBar() {
+        const fitRow = document.getElementById('fit-row');
+        const show = state.kind === 'parts' || state.kind === 'bundles';
+        fitRow.hidden = !show;
+        document.getElementById('compat-only-wrap').hidden = !state.fitFrameId;
+        const hint = document.getElementById('fit-hint');
+        if (state.fitFrameId) {
+          const f = state.lookup.getFrame(state.fitFrameId);
+          hint.textContent = f ? `Active: ${f.sizeLabel || f.name} · ./v0.1/compatibility.js` : '';
+        } else {
+          hint.textContent = '';
+        }
+      }
+
+      // ---- Accessibility Announcements & Dynamic Reordering ----
+      const BASE_TITLE = 'Catalog Browser: OpenBikeSpec';
+      let searchAnnounceTimer = null;
+
+      function updateDocumentTitle(recordTitle) {
+        document.title = recordTitle ? `${recordTitle} | ${BASE_TITLE}` : BASE_TITLE;
+      }
+
+      function announceStatus(message) {
+        const live = document.getElementById('a11y-status');
+        if (!live) return;
+        live.textContent = '';
+        requestAnimationFrame(() => {
+          live.textContent = message;
+        });
+      }
+
+      function countActiveFilters() {
+        let n = 0;
+        if (state.brand) n++;
+        if (state.kind === 'frames') {
+          if (state.discipline) n++;
+          if (state.material) n++;
+          if (state.role) n++;
+          if (state.frameView !== 'families') n++;
+        } else if (state.kind === 'parts') {
+          if (state.type) n++;
+          if (state.role) n++;
+          if (state.hasWeight) n++;
+          if (state.partView !== 'grouped') n++;
+        } else if (state.tag) {
+          n++;
+        }
+        return n;
+      }
+
+      function updateFiltersToggleLabel() {
+        const btn = document.getElementById('filters-toggle');
+        const panel = document.getElementById('kind-filters');
+        if (!btn || !panel) return;
+        const count = countActiveFilters();
+        btn.textContent = count > 0 ? `Filters (${count})` : 'Filters';
+        btn.setAttribute('aria-expanded', String(state.mobileFiltersOpen));
+        panel.dataset.open = String(state.mobileFiltersOpen);
+      }
+
+      function getOrderedRecordIds() {
+        if (state.kind === 'frames') {
+          const entries = getFilteredFrameEntries();
+          return state.frameView === 'families'
+            ? entries.map((g) => g.variants[0].concrete.id)
+            : entries.map((e) => e.frame.id);
+        }
+        if (state.kind === 'parts') {
+          const entries = getFilteredPartEntries();
+          return state.partView === 'grouped'
+            ? entries.map((g) => g.variants[0].concrete.id)
+            : entries.map((e) => e.part.id);
+        }
+        return getFilteredBundles().map((b) => b.id);
+      }
+
+      function handleSortChange() {
+        const listEl = document.getElementById('list-items');
+        const orderedIds = getOrderedRecordIds();
+        const rowMap = new Map();
+        for (const li of listEl.children) {
+          if (li.dataset?.recordId) rowMap.set(li.dataset.recordId, li);
+        }
+        const canReorderInPlace =
+          orderedIds.length > 0 &&
+          orderedIds.length === rowMap.size &&
+          orderedIds.every((id) => rowMap.has(id));
+
+        if (canReorderInPlace) {
+          const move = Object.hasOwn(Element.prototype, 'moveBefore')
+            ? (node) => listEl.moveBefore(node, null)
+            : (node) => listEl.append(node);
+          for (const id of orderedIds) {
+            move(rowMap.get(id));
+          }
+          syncUrl('replace');
+        } else {
+          renderList();
+          syncUrl('replace');
+        }
+
+        const sortLabel = state.sort === 'weight' ? 'weight' : state.sort === 'asOf' ? 'updated date' : state.sort === 'items' ? 'item count' : 'name';
+        announceStatus(`Sorted by ${sortLabel}, ${orderedIds.length} ${state.kind === 'bundles' ? 'bundles' : 'items'}`);
+      }
+
+      // ---- Render Master List ----
+      function makeListRow(recordId, idx, btn) {
+        const li = el('li', idx >= 12 ? 'list-row list-row--deferred' : 'list-row');
+        li.dataset.recordId = recordId;
+        li.append(btn);
+        return li;
+      }
+
+      function renderList() {
+        const listEl = document.getElementById('list-items');
+        const summaryEl = document.getElementById('list-summary');
+        const modeEl = document.getElementById('list-mode-label');
+        listEl.textContent = '';
+
+        const frag = document.createDocumentFragment();
+
+        if (state.kind === 'frames') {
+          const entries = getFilteredFrameEntries();
+          if (state.frameView === 'families') {
+            const totalSizes = entries.reduce((s, g) => s + g.variants.length, 0);
+            summaryEl.textContent = `${entries.length} families (${totalSizes} sizes)`;
+            modeEl.textContent = 'frame_family';
+            if (entries.length === 0) {
+              frag.append(el('li', 'empty-state', 'No frames match the current filters.'));
+            } else {
+              entries.forEach((g, idx) => {
+                const firstId = g.variants[0].concrete.id;
+                const isSelected = g.variants.some((v) => v.concrete.id === state.selectedId);
+                const btn = el('button', 'list-item');
+                btn.type = 'button';
+                btn.dataset.recordId = firstId;
+                btn.setAttribute('aria-current', String(isSelected));
+
+                const top = el('div', 'list-item-top');
+                top.append(el('span', 'list-item-title', `${g.brand} ${g.model}${g.revision ? ' ' + g.revision : ''}`));
+                const trailing = el('span', 'list-item-trailing');
+                trailing.append(
+                  el(
+                    'span',
+                    g.sourceKind === 'frame_family' ? 'list-item-count list-item-count--accent' : 'list-item-count',
+                    `${g.variants.length} ${g.variants.length === 1 ? 'size' : 'sizes'}`,
+                  ),
+                );
+                top.append(trailing);
+
+                const first = g.variants[0].concrete;
+                const bb = first.interfaces?.find((i) => i.role === 'bottom_bracket')?.spec;
+                const rear = first.interfaces?.find((i) => i.role === 'axle' && i.position === 'rear')?.spec;
+                const meta = [g.discipline, g.material, bb, rear].filter(Boolean).join(' · ');
+                const sizes = g.variants.map((v) => v.concrete.sizeLabel || v.concrete.id.split('/').pop()).join(' · ');
+
+                btn.append(top, el('div', 'list-item-meta', meta || 'Specs pending'), el('div', 'list-item-sub', sizes));
+                btn.addEventListener('click', () => selectRecord(firstId, 'frames'));
+                frag.append(makeListRow(firstId, idx, btn));
+              });
+            }
+          } else {
+            summaryEl.textContent = `${entries.length} concrete sizes`;
+            modeEl.textContent = 'flat frame';
+            if (entries.length === 0) {
+              frag.append(el('li', 'empty-state', 'No frames match the current filters.'));
+            } else {
+              entries.forEach(({ frame }, idx) => {
+                const btn = el('button', 'list-item');
+                btn.type = 'button';
+                btn.dataset.recordId = frame.id;
+                btn.setAttribute('aria-current', String(frame.id === state.selectedId));
+                const top = el('div', 'list-item-top');
+                top.append(el('span', 'list-item-title', frame.name));
+                top.append(el('span', 'list-item-count', fmtWeight(frame.weightGrams)));
+                btn.append(top, el('div', 'list-item-meta', frame.id));
+                btn.addEventListener('click', () => selectRecord(frame.id, 'frames'));
+                frag.append(makeListRow(frame.id, idx, btn));
+              });
+            }
+          }
+        } else if (state.kind === 'parts') {
+          const entries = getFilteredPartEntries();
+          if (state.partView === 'grouped') {
+            const totalVariants = entries.reduce((s, g) => s + g.variants.length, 0);
+            summaryEl.textContent = `${entries.length} entries (${totalVariants} variants)`;
+            modeEl.textContent = 'families + models';
+            if (entries.length === 0) {
+              frag.append(el('li', 'empty-state', 'No parts match the current filters.'));
+            } else {
+              entries.forEach((g, idx) => {
+                const firstId = g.variants[0].concrete.id;
+                const isSelected = g.variants.some((v) => v.concrete.id === state.selectedId);
+                const btn = el('button', 'list-item');
+                btn.type = 'button';
+                btn.dataset.recordId = firstId;
+                btn.setAttribute('aria-current', String(isSelected));
+
+                const top = el('div', 'list-item-top');
+                top.append(el('span', 'list-item-title', g.sourceKind === 'part' ? g.variants[0].concrete.name : `${g.brand} ${g.model}`.trim()));
+                const trailing = el('span', 'list-item-trailing');
+                const fitDisp = summarizeGroupFit(g);
+                if (fitDisp) trailing.append(makeBadge(fitDisp.label, fitDisp.variant));
+                if (g.sourceKind === 'part_family') {
+                  trailing.append(el('span', 'list-item-count list-item-count--accent', `${g.variants.length} variants`));
+                } else if (g.sourceKind === 'model_group') {
+                  trailing.append(el('span', 'list-item-count', `${g.variants.length} grouped`));
+                }
+                top.append(trailing);
+
+                const first = g.variants[0].concrete;
+                const wLabel = g.variants.length === 1 ? fmtWeight(first.weightGrams) : g.minWeight !== null ? `from ${fmtWeight(g.minWeight)}` : 'Unpublished';
+                btn.append(top, el('div', 'list-item-meta', `${g.type || 'part'} · ${wLabel}`));
+                btn.addEventListener('click', () => selectRecord(firstId, 'parts'));
+                frag.append(makeListRow(firstId, idx, btn));
+              });
+            }
+          } else {
+            summaryEl.textContent = `${entries.length} concrete variants`;
+            modeEl.textContent = 'flat part';
+            if (entries.length === 0) {
+              frag.append(el('li', 'empty-state', 'No parts match the current filters.'));
+            } else {
+              entries.forEach(({ part, fitRes }, idx) => {
+                const btn = el('button', 'list-item');
+                btn.type = 'button';
+                btn.dataset.recordId = part.id;
+                btn.setAttribute('aria-current', String(part.id === state.selectedId));
+                const top = el('div', 'list-item-top');
+                top.append(el('span', 'list-item-title', part.name));
+                const fitDisp = verdictDisplay(fitRes);
+                if (fitDisp) top.append(makeBadge(fitDisp.label, fitDisp.variant));
+                btn.append(top, el('div', 'list-item-meta', `${part.type || 'part'} · ${fmtWeight(part.weightGrams)}`));
+                btn.addEventListener('click', () => selectRecord(part.id, 'parts'));
+                frag.append(makeListRow(part.id, idx, btn));
+              });
+            }
+          }
+        } else {
+          const bundles = getFilteredBundles();
+          summaryEl.textContent = `${bundles.length} bundles`;
+          modeEl.textContent = 'bundle';
+          if (bundles.length === 0) {
+            frag.append(el('li', 'empty-state', 'No bundles match the current filters.'));
+          } else {
+            bundles.forEach((b, idx) => {
+              const btn = el('button', 'list-item');
+              btn.type = 'button';
+              btn.dataset.recordId = b.id;
+              btn.setAttribute('aria-current', String(b.id === state.selectedId));
+              const top = el('div', 'list-item-top');
+              top.append(el('span', 'list-item-title', `${b.brand ? b.brand + ' ' : ''}${b.name}`));
+              const fitDisp = verdictDisplay(evaluateBundleFit(b));
+              if (fitDisp) top.append(makeBadge(fitDisp.label, fitDisp.variant));
+              const meta = `${b.items.length} items${b.tags?.length ? ' · ' + b.tags.join(' · ') : ''}`;
+              btn.append(top, el('div', 'list-item-meta', meta));
+              btn.addEventListener('click', () => selectRecord(b.id, 'bundles'));
+              frag.append(makeListRow(b.id, idx, btn));
+            });
+          }
+        }
+
+        listEl.append(frag);
+      }
+
+      // ---- Shared Detail Builders ----
+      function buildInterfacesTable(interfaces, overriddenRoles = new Set()) {
+        const section = el('div', 'section-block');
+        const head = el('div', 'section-head');
+        head.append(el('h3', 'section-title', 'Interfaces'));
+        section.append(head);
+
+        if (!interfaces || interfaces.length === 0) {
+          section.append(el('p', 'prose-note', 'No interfaces published.'));
+          return section;
+        }
+
+        const { wrap, table } = makeTableRegion('tbl-interfaces-cap', 'Mechanical fit interfaces');
+        const tbody = document.createElement('tbody');
+        for (const iface of interfaces) {
+          const tr = document.createElement('tr');
+          const th = document.createElement('th');
+          th.scope = 'row';
+          const roleLink = el('a', 'inline-link', iface.role);
+          roleLink.href = `./glossary.html?role=${encodeURIComponent(iface.role)}#interfaces`;
+          th.append(roleLink);
+          if (iface.position) th.append(` · ${iface.position}`);
+          const td = document.createElement('td');
+          td.append(el('strong', '', iface.spec));
+          if (iface.params && Object.keys(iface.params).length > 0) {
+            const pText = Object.entries(iface.params).map(([k, v]) => `${k}=${v}`).join(', ');
+            td.append(` (${pText})`);
+          }
+          if (overriddenRoles.has(iface.role)) {
+            td.append(' ', makeBadge('size override', 'warn'));
+          }
+          if (iface.note) {
+            td.append(el('div', 'prose-note', iface.note));
+          }
+          tr.append(th, td);
+          tbody.append(tr);
+        }
+        table.append(tbody);
+        section.append(wrap);
+        return section;
+      }
+
+      function buildClearancesTable(clearances) {
+        if (!clearances || clearances.length === 0) return null;
+        const section = el('div', 'section-block');
+        section.append(el('h3', 'section-title', 'Tire Clearances'));
+        const { wrap, table } = makeTableRegion('tbl-clearances-cap', 'Tire clearances');
+        const thead = document.createElement('thead');
+        const hr = document.createElement('tr');
+        for (const label of ['Wheel (BSD)', 'Pos', 'Max', 'Fenders', '2x FD']) {
+          const th = el('th', label === 'Max' || label === 'Fenders' || label === '2x FD' ? 'num' : '', label);
+          th.scope = 'col';
+          hr.append(th);
+        }
+        thead.append(hr);
+        const tbody = document.createElement('tbody');
+        for (const c of clearances) {
+          const tr = document.createElement('tr');
+          const wheelLabel = c.bsdMm === 622 ? '700c / 29" (622)' : c.bsdMm === 584 ? '650b / 27.5" (584)' : `${c.bsdMm} mm`;
+          tr.append(
+            el('td', '', wheelLabel),
+            el('td', '', c.position),
+            el('td', 'num', `${c.maxTireWidthMm} mm`),
+            el('td', 'num', c.withFendersMm ? `${c.withFendersMm} mm` : '—'),
+            el('td', 'num', c.withFrontDerailleurMm ? `${c.withFrontDerailleurMm} mm` : '—'),
+          );
+          tbody.append(tr);
+        }
+        table.append(thead, tbody);
+        section.append(wrap);
+        return section;
+      }
+
+      function buildMountsTable(mounts) {
+        if (!mounts || mounts.length === 0) return null;
+        const section = el('div', 'section-block');
+        section.append(el('h3', 'section-title', 'Mounts'));
+        const { wrap, table } = makeTableRegion('tbl-mounts-cap', 'Frame and fork mounts');
+        const thead = document.createElement('thead');
+        const hr = document.createElement('tr');
+        for (const h of ['Location', 'Kind', 'Details']) {
+          const th = el('th', '', h);
+          th.scope = 'col';
+          hr.append(th);
+        }
+        thead.append(hr);
+        const tbody = document.createElement('tbody');
+        for (const m of mounts) {
+          const tr = document.createElement('tr');
+          const details = [];
+          if (m.bolts) details.push(`${m.bolts}-bolt`);
+          if (m.count && m.count > 1) details.push(`×${m.count}`);
+          if (m.maxLoadKg) details.push(`max ${m.maxLoadKg} kg`);
+          if (m.note) details.push(m.note);
+          tr.append(el('td', '', m.location), el('td', '', m.kind), el('td', '', details.join(' · ') || '—'));
+          tbody.append(tr);
+        }
+        table.append(thead, tbody);
+        section.append(wrap);
+        return section;
+      }
+
+      function buildKeyValueTable(title, captionId, entries) {
+        const filtered = entries.filter(([, v]) => v !== undefined && v !== null);
+        if (filtered.length === 0) return null;
+        const section = el('div', 'section-block');
+        section.append(el('h3', 'section-title', title));
+        const { wrap, table } = makeTableRegion(captionId, title);
+        const tbody = document.createElement('tbody');
+        for (const [k, v] of filtered) {
+          const tr = document.createElement('tr');
+          const th = el('th', '', k);
+          th.scope = 'row';
+          tr.append(th, el('td', '', fmtValue(v)));
+          tbody.append(tr);
+        }
+        table.append(tbody);
+        section.append(wrap);
+        return section;
+      }
+
+      function buildJsonDisclosure(concreteDoc, familyDoc, kindLabel) {
+        const details = el('details', 'json-disclosure');
+        const summary = document.createElement('summary');
+        const left = el('span', 'json-summary-left', 'Raw JSON');
+        const right = el('span', 'section-hint', familyDoc ? `Concrete ${kindLabel} / Source Family` : `Concrete ${kindLabel}`);
+        summary.append(left, right);
+
+        const body = el('div', 'json-body');
+        const toolbar = el('div', 'json-toolbar');
+        const codeId = 'detail-raw-json';
+        const pre = el('pre', 'code-block');
+        pre.setAttribute('tabindex', '0');
+        pre.setAttribute('role', 'region');
+        pre.setAttribute('aria-label', 'Record JSON');
+        const code = el('code');
+        code.id = codeId;
+        pre.append(code);
+
+        const activeMode = familyDoc && state.jsonMode === 'family' ? 'family' : 'concrete';
+        code.textContent = JSON.stringify(activeMode === 'family' ? familyDoc : concreteDoc, null, 2);
+
+        if (familyDoc) {
+          const seg = el('div', 'segmented');
+          const btnConcrete = el('button', '', `Concrete ${kindLabel}`);
+          btnConcrete.type = 'button';
+          btnConcrete.setAttribute('aria-pressed', String(activeMode === 'concrete'));
+          const btnFamily = el('button', '', `Source ${kindLabel}Family`);
+          btnFamily.type = 'button';
+          btnFamily.setAttribute('aria-pressed', String(activeMode === 'family'));
+
+          btnConcrete.addEventListener('click', () => {
+            state.jsonMode = 'concrete';
+            btnConcrete.setAttribute('aria-pressed', 'true');
+            btnFamily.setAttribute('aria-pressed', 'false');
+            code.textContent = JSON.stringify(concreteDoc, null, 2);
+          });
+          btnFamily.addEventListener('click', () => {
+            state.jsonMode = 'family';
+            btnConcrete.setAttribute('aria-pressed', 'false');
+            btnFamily.setAttribute('aria-pressed', 'true');
+            code.textContent = JSON.stringify(familyDoc, null, 2);
+          });
+          seg.append(btnConcrete, btnFamily);
+          toolbar.append(seg);
+        } else {
+          toolbar.append(el('span'));
+        }
+
+        toolbar.append(makeCopyButton(codeId, 'Copy JSON', 'Copy record JSON'));
+        body.append(toolbar, pre);
+        details.append(summary, body);
+        return details;
+      }
+
+      function addMetaCell(dl, label, content, { unpublished = false } = {}) {
+        const div = el('div', 'meta-cell');
+        div.append(el('dt', '', label));
+        const dd = el('dd', unpublished ? 'is-unpublished' : '');
+        if (content instanceof Node) dd.append(content);
+        else dd.textContent = String(content);
+        div.append(dd);
+        dl.append(div);
+      }
+
+      function makeSourceNode(url, asOf) {
+        const href = safeHttpUrl(url);
+        const frag = document.createDocumentFragment();
+        if (href) {
+          const a = el('a', 'inline-link', asOf || 'Official source');
+          a.href = href;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          frag.append(a);
+        } else {
+          frag.append(asOf || 'Unpublished');
+        }
+        return frag;
+      }
+
+      // ---- Render Detail Views ----
+      function renderFrameDetail(container) {
+        let frame = state.lookup.getFrame(state.selectedId);
+        let group = state.frameGroupById.get(state.selectedId);
+        if (!frame || !group) {
+          const filtered = getFilteredFrameEntries();
+          if (filtered.length === 0) {
+            container.append(el('div', 'empty-state', 'Select a frame to inspect its datasheet.'));
+            return;
+          }
+          group = state.frameView === 'families' ? filtered[0] : filtered[0].group;
+          frame = state.frameView === 'families' ? group.variants[0].concrete : filtered[0].frame;
+          state.selectedId = frame.id;
+        }
+
+        const activeVar = group.variants.find((v) => v.concrete.id === frame.id);
+        const overriddenRoles = new Set((activeVar?.raw?.interfaces ?? []).map((i) => i.role));
+
+        // Header (starts directly with <h2>, plain monospace metadata line below)
+        const head = el('div', 'detail-head');
+        const main = el('div', 'detail-head-main');
+        const metaLine = el('div', 'detail-meta-line');
+        metaLine.append(
+          el('span', group.sourceKind === 'frame_family' ? 'detail-meta-kind' : '', group.sourceKind === 'frame_family' ? 'frame_family' : 'frame'),
+        );
+        const frameMetaParts = [frame.discipline, frame.material, frame.barStyle].filter(Boolean);
+        if (frameMetaParts.length > 0) metaLine.append(` · ${frameMetaParts.join(' · ')}`);
+        const idEl = el('div', 'detail-id', frame.id);
+        idEl.id = 'active-record-id';
+        main.append(el('h2', 'detail-title', frame.name), metaLine, idEl);
+        updateDocumentTitle(frame.name);
+
+        const actions = el('div', 'detail-actions');
+        actions.append(makeCopyButton('active-record-id', 'Copy ID', 'Copy frame ID'));
+        const playLink = el('a', 'btn btn--primary btn--sm', 'Open in Playground');
+        playLink.href = `./swapper.html?frame=${encodeURIComponent(frame.id)}`;
+        actions.append(playLink);
+        head.append(main, actions);
+        container.append(head);
+
+        // Metadata grid
+        const dl = el('dl', 'meta-grid');
+        addMetaCell(dl, 'Weight', fmtWeight(frame.weightGrams) + (frame.weightSource ? ` (${frame.weightSource})` : ''), { unpublished: typeof frame.weightGrams !== 'number' });
+        addMetaCell(dl, 'Origin', fmtOrigin(frame.provenance), { unpublished: !frame.provenance?.originCountries?.length });
+        const stockFork = state.lookup.resolveStockFork(frame);
+        if (stockFork) {
+          const btn = el('button', 'inline-link', `${stockFork.model || stockFork.name} →`);
+          btn.type = 'button';
+          btn.addEventListener('click', () => selectRecord(stockFork.id, 'parts'));
+          addMetaCell(dl, 'Stock Fork', btn);
+        } else if (frame.stockShockId) {
+          const stockShock = state.lookup.resolveStockShock(frame);
+          if (stockShock) {
+            const btn = el('button', 'inline-link', `${stockShock.model || stockShock.name} →`);
+            btn.type = 'button';
+            btn.addEventListener('click', () => selectRecord(stockShock.id, 'parts'));
+            addMetaCell(dl, 'Stock Shock', btn);
+          } else {
+            addMetaCell(dl, 'Max System', frame.maxSystemWeightKg ? `${frame.maxSystemWeightKg} kg` : 'Unpublished', { unpublished: !frame.maxSystemWeightKg });
+          }
+        } else {
+          addMetaCell(dl, 'Max System', frame.maxSystemWeightKg ? `${frame.maxSystemWeightKg} kg` : 'Unpublished', { unpublished: !frame.maxSystemWeightKg });
+        }
+        addMetaCell(dl, 'Verified', makeSourceNode(frame.sourceUrl, frame.asOf));
+        container.append(dl);
+
+        if (activeVar?.raw?.variantNote) {
+          const callout = el('div', 'callout callout--warn');
+          callout.append(el('strong', '', `Size ${frame.sizeLabel || ''} override: `), activeVar.raw.variantNote);
+          container.append(callout);
+        }
+
+        // Size Geometry Matrix
+        const geoRows = GEO_METRICS.filter(([k]) => group.variants.some((v) => v.concrete.geometry?.[k] !== undefined));
+        if (geoRows.length > 0 || group.variants.length > 1) {
+          const sec = el('div', 'section-block');
+          const sh = el('div', 'section-head');
+          sh.append(el('h3', 'section-title', 'Size Geometry Matrix'));
+          if (group.variants.length > 1) sh.append(el('span', 'section-hint', 'Click any size to switch'));
+          sec.append(sh);
+
+          const { wrap, table } = makeTableRegion('tbl-geo-cap', 'Frame size geometry matrix', 'matrix-table');
+          const thead = document.createElement('thead');
+          const hr = document.createElement('tr');
+          const corner = el('th', '', 'Metric');
+          corner.scope = 'col';
+          hr.append(corner);
+          for (const { concrete } of group.variants) {
+            const th = el('th', concrete.id === frame.id ? 'num col-active' : 'num');
+            th.scope = 'col';
+            const btn = el('button', 'size-btn', concrete.sizeLabel || concrete.id.split('/').pop());
+            btn.type = 'button';
+            btn.addEventListener('click', () => selectRecord(concrete.id, 'frames'));
+            th.append(btn);
+            hr.append(th);
+          }
+          thead.append(hr);
+
+          const tbody = document.createElement('tbody');
+          for (const [k, label] of geoRows) {
+            const tr = document.createElement('tr');
+            const th = el('th', '', label);
+            th.scope = 'row';
+            tr.append(th);
+            for (const { concrete } of group.variants) {
+              const val = concrete.geometry?.[k];
+              tr.append(el('td', concrete.id === frame.id ? 'num col-active' : 'num', val !== undefined ? val : '—'));
+            }
+            tbody.append(tr);
+          }
+          const wtTr = document.createElement('tr');
+          const wtTh = el('th', '', 'Weight (g)');
+          wtTh.scope = 'row';
+          wtTr.append(wtTh);
+          for (const { concrete } of group.variants) {
+            const val = concrete.weightGrams;
+            wtTr.append(el('td', concrete.id === frame.id ? 'num col-active' : 'num', typeof val === 'number' ? val.toLocaleString() : '—'));
+          }
+          tbody.append(wtTr);
+
+          table.append(thead, tbody);
+          sec.append(wrap);
+          container.append(sec);
+        }
+
+        // Interfaces + Clearances
+        const cols = el('div', 'spec-columns');
+        cols.append(buildInterfacesTable(frame.interfaces, overriddenRoles));
+        const rightStack = el('div', 'main-stack');
+        const clTable = buildClearancesTable(frame.clearances);
+        if (clTable) rightStack.append(clTable);
+        if (frame.drivetrain) {
+          const dtTable = buildKeyValueTable('Drivetrain Limits', 'tbl-dt-cap', Object.entries(frame.drivetrain));
+          if (dtTable) rightStack.append(dtTable);
+        }
+        if (frame.geometry?.fork) {
+          const fkTable = buildKeyValueTable('Geometry Fork Spec', 'tbl-geo-fork-cap', Object.entries(frame.geometry.fork));
+          if (fkTable) rightStack.append(fkTable);
+        }
+        if (rightStack.children.length > 0) cols.append(rightStack);
+        container.append(cols);
+
+        const mounts = buildMountsTable(frame.mounts);
+        if (mounts) container.append(mounts);
+
+        if (frame.provenance?.originNote) {
+          container.append(el('p', 'prose-note', `Origin note: ${frame.provenance.originNote}`));
+        }
+        if (frame.notes) {
+          const nSec = el('div', 'section-block');
+          nSec.append(el('h3', 'section-title', 'Notes'), el('p', 'prose-note', frame.notes));
+          container.append(nSec);
+        }
+
+        const concreteDoc = { specVersion: 'openbikespec/v0.1', kind: 'frame', frame };
+        container.append(buildJsonDisclosure(concreteDoc, group.sourceDoc, 'Frame'));
+      }
+
+      function renderPartDetail(container) {
+        let part = state.lookup.getPart(state.selectedId);
+        let group = state.partGroupById.get(state.selectedId);
+        if (!part || !group) {
+          const filtered = getFilteredPartEntries();
+          if (filtered.length === 0) {
+            container.append(el('div', 'empty-state', 'Select a part to inspect its datasheet.'));
+            return;
+          }
+          group = state.partView === 'grouped' ? filtered[0] : filtered[0].group;
+          part = state.partView === 'grouped' ? group.variants[0].concrete : filtered[0].part;
+          state.selectedId = part.id;
+        }
+
+        const activeVar = group.variants.find((v) => v.concrete.id === part.id);
+        const overriddenRoles = new Set((activeVar?.raw?.interfaces ?? []).map((i) => i.role));
+        const fitRes = evaluatePartFit(part);
+        const fitDisp = verdictDisplay(fitRes);
+
+        const head = el('div', 'detail-head');
+        const main = el('div', 'detail-head-main');
+        const metaLine = el('div', 'detail-meta-line');
+        const kindText = group.sourceKind === 'part_family' ? 'part_family' : group.sourceKind === 'model_group' ? `model group (${group.variants.length})` : 'part';
+        metaLine.append(el('span', group.sourceKind === 'part_family' ? 'detail-meta-kind' : '', kindText));
+        if (part.type) metaLine.append(` · ${part.type}`);
+        if (fitDisp) metaLine.append(' ', makeBadge(fitDisp.label, fitDisp.variant));
+        const idEl = el('div', 'detail-id', part.id);
+        idEl.id = 'active-record-id';
+        main.append(el('h2', 'detail-title', part.name), metaLine, idEl);
+        updateDocumentTitle(part.name);
+
+        const actions = el('div', 'detail-actions');
+        actions.append(makeCopyButton('active-record-id', 'Copy ID', 'Copy part ID'));
+        const paramName = PLAYGROUND_PART_PARAM[part.type];
+        if (paramName) {
+          const params = new URLSearchParams();
+          if (state.fitFrameId) params.set('frame', state.fitFrameId);
+          params.set(paramName, part.id);
+          const playLink = el('a', 'btn btn--primary btn--sm', 'Open in Playground');
+          playLink.href = `./swapper.html?${params.toString()}`;
+          actions.append(playLink);
+        }
+        head.append(main, actions);
+        container.append(head);
+
+        if (fitRes && state.fitFrameId) {
+          container.append(renderFitCallout(fitRes, state.lookup.getFrame(state.fitFrameId)));
+        }
+
+        const dl = el('dl', 'meta-grid meta-grid--3');
+        addMetaCell(dl, 'Weight', fmtWeight(part.weightGrams) + (part.weightSource ? ` (${part.weightSource})` : ''), { unpublished: typeof part.weightGrams !== 'number' });
+        addMetaCell(dl, 'Origin', fmtOrigin(part.provenance), { unpublished: !part.provenance?.originCountries?.length });
+        addMetaCell(dl, 'Verified', makeSourceNode(part.sourceUrl, part.asOf));
+        container.append(dl);
+
+        if (part.specs) {
+          container.append(el('p', 'prose-note', part.specs));
+        }
+
+        // Variants comparison table for families / model groups
+        if (group.variants.length > 1) {
+          const sec = el('div', 'section-block');
+          sec.append(el('h3', 'section-title', `Variants (${group.variants.length})`));
+          const { wrap, table } = makeTableRegion('tbl-variants-cap', 'Part variants');
+          const thead = document.createElement('thead');
+          const hr = document.createElement('tr');
+          const headers = ['Variant', 'Key Interfaces', 'Weight'];
+          if (state.fitFrameId) headers.push('Fit');
+          for (const h of headers) {
+            const th = el('th', h === 'Weight' || h === 'Fit' ? 'num' : '', h);
+            th.scope = 'col';
+            hr.append(th);
+          }
+          thead.append(hr);
+
+          const tbody = document.createElement('tbody');
+          for (const { concrete } of group.variants) {
+            const tr = document.createElement('tr');
+            tr.className = concrete.id === part.id ? 'row-active row-clickable' : 'row-clickable';
+            const shortName = group.brand && concrete.name.startsWith(group.brand + ' ')
+              ? concrete.name.slice(group.brand.length + 1)
+              : concrete.name;
+            const keyIfaces = (concrete.interfaces ?? []).map((i) => i.spec).slice(0, 4).join(' · ') || '—';
+            tr.append(el('td', '', shortName), el('td', '', keyIfaces), el('td', 'num', fmtWeight(concrete.weightGrams)));
+            if (state.fitFrameId) {
+              const tdFit = el('td', 'num');
+              const vd = verdictDisplay(evaluatePartFit(concrete));
+              if (vd) tdFit.append(makeBadge(vd.label, vd.variant));
+              tr.append(tdFit);
+            }
+            tr.addEventListener('click', () => selectRecord(concrete.id, 'parts'));
+            tbody.append(tr);
+          }
+          table.append(thead, tbody);
+          sec.append(wrap);
+          container.append(sec);
+        }
+
+        // Typed dimensions + Interfaces
+        const cols = el('div', 'spec-columns');
+        cols.append(buildInterfacesTable(part.interfaces, overriddenRoles));
+        const rightStack = el('div', 'main-stack');
+        for (const [key, label] of DIMENSION_SECTIONS) {
+          if (part[key] && typeof part[key] === 'object') {
+            const t = buildKeyValueTable(label, `tbl-dim-${key}`, Object.entries(part[key]));
+            if (t) rightStack.append(t);
+          }
+        }
+        const clTable = buildClearancesTable(part.clearances);
+        if (clTable) rightStack.append(clTable);
+        if (part.maxSystemWeightKg) {
+          rightStack.append(buildKeyValueTable('Limits', 'tbl-limits-cap', [['maxSystemWeightKg', `${part.maxSystemWeightKg} kg`]]));
+        }
+        if (rightStack.children.length > 0) cols.append(rightStack);
+        container.append(cols);
+
+        const mounts = buildMountsTable(part.mounts);
+        if (mounts) container.append(mounts);
+
+        // Reverse references
+        const forkFrames = state.stockForkRefs.get(part.id) ?? [];
+        const shockFrames = state.stockShockRefs.get(part.id) ?? [];
+        const bRefs = state.bundleRefs.get(part.id) ?? [];
+        if (forkFrames.length > 0 || shockFrames.length > 0 || bRefs.length > 0) {
+          const rSec = el('div', 'section-block');
+          rSec.append(el('h3', 'section-title', 'Referenced by'));
+          const refList = el('ul', 'ref-list');
+          refList.setAttribute('role', 'list');
+          const addRef = (kindText, label, onClick) => {
+            const li = el('li', 'ref-item');
+            const btn = el('button', 'inline-link', label);
+            btn.type = 'button';
+            btn.addEventListener('click', onClick);
+            li.append(btn, el('span', 'ref-kind', kindText));
+            refList.append(li);
+          };
+          for (const fg of forkFrames) {
+            addRef(`Stock fork (${fg.variants.length} sizes)`, `${fg.brand} ${fg.model}`, () => selectRecord(fg.variants[0].concrete.id, 'frames'));
+          }
+          for (const fg of shockFrames) {
+            addRef(`Stock shock (${fg.variants.length} sizes)`, `${fg.brand} ${fg.model}`, () => selectRecord(fg.variants[0].concrete.id, 'frames'));
+          }
+          for (const b of bRefs) {
+            addRef('Bundle', `${b.brand ? b.brand + ' ' : ''}${b.name}`, () => selectRecord(b.id, 'bundles'));
+          }
+          rSec.append(refList);
+          container.append(rSec);
+        }
+
+        if (part.provenance?.originNote) {
+          container.append(el('p', 'prose-note', `Origin note: ${part.provenance.originNote}`));
+        }
+        if (part.notes) {
+          const nSec = el('div', 'section-block');
+          nSec.append(el('h3', 'section-title', 'Notes'), el('p', 'prose-note', part.notes));
+          container.append(nSec);
+        }
+
+        const concreteDoc = { specVersion: 'openbikespec/v0.1', kind: 'part', part };
+        container.append(buildJsonDisclosure(concreteDoc, group.sourceDoc, 'Part'));
+      }
+
+      function renderBundleDetail(container) {
+        let bundle = state.lookup.getBundle(state.selectedId);
+        if (!bundle) {
+          const filtered = getFilteredBundles();
+          if (filtered.length === 0) {
+            container.append(el('div', 'empty-state', 'Select a bundle to inspect its contents.'));
+            return;
+          }
+          bundle = filtered[0];
+          state.selectedId = bundle.id;
+        }
+
+        const fitRes = evaluateBundleFit(bundle);
+        const fitDisp = verdictDisplay(fitRes);
+
+        const head = el('div', 'detail-head');
+        const main = el('div', 'detail-head-main');
+        const metaLine = el('div', 'detail-meta-line');
+        metaLine.append(el('span', 'detail-meta-kind', 'bundle'));
+        if (bundle.brand) metaLine.append(` · ${bundle.brand}`);
+        if (fitDisp) metaLine.append(' ', makeBadge(fitDisp.label, fitDisp.variant));
+        const idEl = el('div', 'detail-id', bundle.id);
+        idEl.id = 'active-record-id';
+        main.append(el('h2', 'detail-title', bundle.name), metaLine, idEl);
+        updateDocumentTitle(bundle.name);
+
+        const actions = el('div', 'detail-actions');
+        actions.append(makeCopyButton('active-record-id', 'Copy ID', 'Copy bundle ID'));
+        const params = new URLSearchParams();
+        if (state.fitFrameId) params.set('frame', state.fitFrameId);
+        params.set('bundle', bundle.id);
+        const playLink = el('a', 'btn btn--primary btn--sm', 'Open in Playground');
+        playLink.href = `./swapper.html?${params.toString()}`;
+        actions.append(playLink);
+        head.append(main, actions);
+        container.append(head);
+
+        if (fitRes && state.fitFrameId) {
+          container.append(renderFitCallout(fitRes, state.lookup.getFrame(state.fitFrameId)));
+        }
+
+        if (bundle.description) container.append(el('p', 'prose-note', bundle.description));
+
+        const activeItems = bundle.items.filter((it) => state.includeOptional || !it.optional);
+        let knownGrams = 0;
+        let unweighed = 0;
+        for (const item of activeItems) {
+          const part = state.lookup.getPart(item.partId);
+          const qty = item.quantity ?? 1;
+          if (part && typeof part.weightGrams === 'number') knownGrams += part.weightGrams * qty;
+          else unweighed += qty;
+        }
+
+        const rollup = el('div', 'bundle-rollup');
+        const optLabel = el('label', 'check-label');
+        const optCheck = el('input');
+        optCheck.type = 'checkbox';
+        optCheck.checked = state.includeOptional;
+        optCheck.addEventListener('change', (e) => {
+          state.includeOptional = e.target.checked;
+          renderList();
+          renderDetail();
+        });
+        optLabel.append(optCheck, 'Include optional items');
+        const weightWrap = el('span', 'bundle-weight', `Total: ${knownGrams.toLocaleString()} g`);
+        if (unweighed > 0) {
+          weightWrap.append(' ', el('span', 'unweighed-text', `+ ${unweighed} unweighed`));
+        }
+        rollup.append(optLabel, weightWrap);
+        container.append(rollup);
+
+        const sec = el('div', 'section-block');
+        sec.append(el('h3', 'section-title', `Components (${bundle.items.length})`));
+        const { wrap, table } = makeTableRegion('tbl-bundle-cap', 'Bundle component list');
+        const thead = document.createElement('thead');
+        const hr = document.createElement('tr');
+        for (const h of ['Component', 'Type', 'Qty', 'Weight']) {
+          const th = el('th', h === 'Qty' || h === 'Weight' ? 'num' : '', h);
+          th.scope = 'col';
+          hr.append(th);
+        }
+        thead.append(hr);
+
+        const tbody = document.createElement('tbody');
+        for (const item of bundle.items) {
+          const part = state.lookup.getPart(item.partId);
+          const qty = item.quantity ?? 1;
+          const tr = document.createElement('tr');
+          if (item.optional && !state.includeOptional) tr.className = 'row-dimmed';
+
+          const tdName = document.createElement('td');
+          if (part) {
+            const btn = el('button', 'inline-link', part.name);
+            btn.type = 'button';
+            btn.addEventListener('click', () => selectRecord(part.id, 'parts'));
+            tdName.append(btn);
+          } else {
+            tdName.textContent = item.partId;
+          }
+          if (item.optional) tdName.append(' ', makeBadge('optional'));
+          if (item.note) tdName.append(el('div', 'prose-note', item.note));
+
+          const tdWeight = el('td', 'num');
+          if (part && typeof part.weightGrams === 'number') {
+            tdWeight.textContent = `${(part.weightGrams * qty).toLocaleString()} g`;
+          } else {
+            tdWeight.classList.add('unweighed-text');
+            tdWeight.textContent = 'Unpublished';
+          }
+
+          tr.append(tdName, el('td', '', part?.type || '—'), el('td', 'num', String(qty)), tdWeight);
+          tbody.append(tr);
+        }
+        table.append(thead, tbody);
+        sec.append(wrap);
+        container.append(sec);
+
+        const dl = el('dl', 'meta-grid meta-grid--3');
+        addMetaCell(dl, 'Verified', makeSourceNode(bundle.sourceUrl, bundle.asOf));
+        addMetaCell(dl, 'Tags', bundle.tags?.length ? bundle.tags.join(', ') : '—');
+        addMetaCell(dl, 'Items', `${activeItems.length} active / ${bundle.items.length} total`);
+        container.append(dl);
+
+        const concreteDoc = { specVersion: 'openbikespec/v0.1', kind: 'bundle', bundle };
+        container.append(buildJsonDisclosure(concreteDoc, null, 'Bundle'));
+      }
+
+      function renderDetail() {
+        const container = document.getElementById('detail-content');
+        container.textContent = '';
+        if (!state.loaded) return;
+        if (state.kind === 'frames') renderFrameDetail(container);
+        else if (state.kind === 'parts') renderPartDetail(container);
+        else renderBundleDetail(container);
+      }
+
+      function updateResults({ announce = true, debounceMs = 0 } = {}) {
+        renderFitBar();
+        renderList();
+        renderDetail();
+        updateFiltersToggleLabel();
+        syncUrl('replace');
+        if (announce) {
+          clearTimeout(searchAnnounceTimer);
+          const msg = document.getElementById('list-summary').textContent;
+          if (debounceMs > 0) {
+            searchAnnounceTimer = setTimeout(() => announceStatus(msg), debounceMs);
+          } else {
+            announceStatus(msg);
+          }
+        }
+      }
+
+      // ---- Keyboard fallback for tabs without native focusgroup ----
+      const tablist = document.querySelector('[role="tablist"]');
+      const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+      for (const tab of tabs) {
+        tab.addEventListener('click', () => {
+          const nextKind = tab.dataset.kind;
+          if (nextKind === state.kind) return;
+          state.kind = nextKind;
+          state.brand = '';
+          state.discipline = '';
+          state.material = '';
+          state.type = '';
+          state.role = '';
+          state.tag = '';
+          state.hasWeight = false;
+          state.sort = 'name';
+          state.selectedId = '';
+          state.mobileDetail = false;
+          renderTabs();
+          renderKindFilters();
+          updateFiltersToggleLabel();
+          renderFitBar();
+          renderList();
+          renderDetail();
+          syncMobilePane();
+          syncUrl('replace');
+        });
+      }
+
+      if (!Object.hasOwn(HTMLElement.prototype, 'focusGroup')) {
+        tablist.addEventListener('keydown', (event) => {
+          const idx = tabs.indexOf(document.activeElement);
+          if (idx === -1) return;
+          let nextIdx = -1;
+          if (event.key === 'ArrowRight') nextIdx = (idx + 1) % tabs.length;
+          else if (event.key === 'ArrowLeft') nextIdx = (idx - 1 + tabs.length) % tabs.length;
+          else if (event.key === 'Home') nextIdx = 0;
+          else if (event.key === 'End') nextIdx = tabs.length - 1;
+          if (nextIdx !== -1) {
+            event.preventDefault();
+            tabs[nextIdx].focus();
+            tabs[nextIdx].click();
+          }
+        });
+      }
+
+      // ---- Global Control Events ----
+      document.getElementById('search-input').addEventListener('input', (e) => {
+        state.q = e.target.value;
+        updateResults({ debounceMs: 300 });
+      });
+
+      document.getElementById('filters-toggle').addEventListener('click', () => {
+        state.mobileFiltersOpen = !state.mobileFiltersOpen;
+        updateFiltersToggleLabel();
+      });
+
+      document.getElementById('fit-frame-select').addEventListener('change', (e) => {
+        state.fitFrameId = e.target.value;
+        if (!state.fitFrameId) {
+          state.compatOnly = false;
+          document.getElementById('compat-only-toggle').checked = false;
+        }
+        updateResults();
+      });
+
+      document.getElementById('compat-only-toggle').addEventListener('change', (e) => {
+        state.compatOnly = e.target.checked;
+        updateResults();
+      });
+
+      document.getElementById('reset-btn').addEventListener('click', () => {
+        state.q = '';
+        state.brand = '';
+        state.discipline = '';
+        state.material = '';
+        state.type = '';
+        state.role = '';
+        state.tag = '';
+        state.hasWeight = false;
+        state.sort = 'name';
+        state.fitFrameId = '';
+        state.compatOnly = false;
+        document.getElementById('search-input').value = '';
+        document.getElementById('fit-frame-select').value = '';
+        document.getElementById('compat-only-toggle').checked = false;
+        renderKindFilters();
+        updateResults();
+      });
+
+      document.getElementById('mobile-back-btn').addEventListener('click', () => {
+        state.mobileDetail = false;
+        syncMobilePane();
+        const activeBtn = document.querySelector(`.list-item[data-record-id="${CSS.escape(state.lastListId || state.selectedId)}"]`);
+        if (activeBtn) activeBtn.focus();
+      });
+
+      window.addEventListener('popstate', () => {
+        if (!state.loaded) return;
+        hydrateFromUrl();
+        renderTabs();
+        renderKindFilters();
+        renderFitBar();
+        renderList();
+        renderDetail();
+        syncMobilePane();
+      });
+
+      // ---- Init ----
+      async function init() {
+        const loadBanner = document.getElementById('load-status');
+        try {
+          const [catRes, ifaceRes, typesRes] = await Promise.all([
+            fetch('./catalog-families-v0.1.json', { signal: AbortSignal.timeout(15_000) }).then((r) =>
+              r.status === 404 ? fetch('./catalog-v0.1.json', { signal: AbortSignal.timeout(15_000) }) : r,
+            ),
+            fetch('./v0.1/registries/interfaces.json', { signal: AbortSignal.timeout(15_000) }).catch(() => null),
+            fetch('./v0.1/registries/part-types.json', { signal: AbortSignal.timeout(15_000) }).catch(() => null),
+          ]);
+          if (!catRes.ok) throw new Error(`HTTP ${catRes.status}`);
+          const catalog = await catRes.json();
+          state.isCompactIndex = isCatalogFamiliesIndex(catalog);
+          state.lookup = createCatalogLookup(catalog);
+          state.indexMeta = {
+            generatedAt: catalog.generatedAt,
+            contentHash: catalog.contentHash,
+          };
+
+          if (ifaceRes && ifaceRes.ok) {
+            const ifaceData = await ifaceRes.json();
+            for (const entry of ifaceData.roles ?? []) {
+              state.interfaceMeta.set(entry.role, entry);
+            }
+          }
+          if (typesRes && typesRes.ok) {
+            const typeData = await typesRes.json();
+            state.partTypeOrder = typeData.types ?? [];
+          }
+
+          state.frameGroups = buildFrameGroups(state.lookup, catalog);
+          state.partGroups = buildPartGroups(state.lookup);
+          for (const g of state.frameGroups) {
+            for (const { concrete } of g.variants) state.frameGroupById.set(concrete.id, g);
+          }
+          for (const g of state.partGroups) {
+            for (const { concrete } of g.variants) state.partGroupById.set(concrete.id, g);
+          }
+
+          const refs = buildReverseRefs(state.lookup, state.frameGroups);
+          state.stockForkRefs = refs.stockForkRefs;
+          state.stockShockRefs = refs.stockShockRefs;
+          state.bundleRefs = refs.bundleRefs;
+
+          const metaBar = document.getElementById('index-meta');
+          metaBar.textContent = '';
+          const shortHash = state.indexMeta.contentHash ? state.indexMeta.contentHash.slice(0, 12) : '';
+          metaBar.append(
+            el('strong', '', 'Catalog index · v0.1'),
+            ` · ${state.frameGroups.length} frame families (${state.lookup.frames.length} sizes) · ${state.lookup.parts.length} parts · ${state.lookup.bundles.length} bundles · asOf ${state.indexMeta.generatedAt}${shortHash ? ' · sha256:' + shortHash : ''}`,
+          );
+
+          populateFitFrameSelect();
+          hydrateFromUrl();
+
+          for (const id of ['search-input', 'filters-toggle', 'reset-btn', 'fit-frame-select']) {
+            document.getElementById(id).disabled = false;
+          }
+
+          state.loaded = true;
+          loadBanner.hidden = true;
+          renderTabs();
+          renderKindFilters();
+          updateFiltersToggleLabel();
+          renderFitBar();
+          renderList();
+          renderDetail();
+          syncMobilePane();
+        } catch (err) {
+          const isTimeout = err instanceof DOMException && err.name === 'TimeoutError';
+          loadBanner.setAttribute('role', 'alert');
+          loadBanner.classList.add('status-banner--err');
+          loadBanner.textContent = isTimeout
+            ? 'Loading the catalog index timed out after 15 seconds. Refresh to retry.'
+            : `Could not load catalog index (${err.message}). Serve _site/ over HTTP (for example: python3 -m http.server -d _site).`;
+          document.getElementById('index-meta').textContent = 'Catalog index · Unavailable';
+        }
+      }
+
+      init();
+    </script>
+  </body>
+</html>
