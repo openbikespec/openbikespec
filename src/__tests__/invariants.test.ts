@@ -2,9 +2,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
+import { expandFrameFamily } from '../family.js';
 import { mintFrameId } from '../id.js';
 import { canonicalJsonStringify, listJsonFilesRecursive } from '../node/catalog.js';
-import type { OpenBikeSpecFrameDoc } from '../types.js';
+import type { OpenBikeSpecFrameDoc, OpenBikeSpecFrameFamilyDoc } from '../types.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -43,19 +44,24 @@ describe('repository architectural and data invariants', () => {
     const frameFiles = listJsonFilesRecursive(path.join(repoRoot, 'catalog', 'frames'));
     expect(frameFiles.length).toBeGreaterThan(0);
     for (const filePath of frameFiles) {
-      const doc = JSON.parse(fs.readFileSync(filePath, 'utf8')) as OpenBikeSpecFrameDoc;
-      const f = doc.frame;
-      expect(
-        mintFrameId({
-          brand: f.brand,
-          model: f.model ?? f.name,
-          modelYear: f.modelYear,
-          revision: f.revision,
-          sizeLabel: f.sizeLabel ?? '',
-          settingLabel: f.geometry?.settingLabel,
-        }),
-        path.relative(repoRoot, filePath),
-      ).toBe(f.id);
+      const doc = JSON.parse(fs.readFileSync(filePath, 'utf8')) as
+        | OpenBikeSpecFrameDoc
+        | OpenBikeSpecFrameFamilyDoc;
+      const expanded = doc.kind === 'frame_family' ? expandFrameFamily(doc) : [doc];
+      for (const frameDoc of expanded) {
+        const f = frameDoc.frame;
+        expect(
+          mintFrameId({
+            brand: f.brand,
+            model: f.model ?? f.name,
+            modelYear: f.modelYear,
+            revision: f.revision,
+            sizeLabel: f.sizeLabel ?? '',
+            settingLabel: f.geometry?.settingLabel,
+          }),
+          path.relative(repoRoot, filePath),
+        ).toBe(f.id);
+      }
     }
   });
 
