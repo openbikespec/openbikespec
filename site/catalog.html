@@ -28,6 +28,7 @@
           display: flex;
           flex-direction: column;
           gap: 1.25rem;
+          min-inline-size: 0;
         }
 
         .intro-block {
@@ -38,7 +39,7 @@
 
         .workspace-grid {
           display: grid;
-          grid-template-columns: 1fr;
+          grid-template-columns: minmax(0, 1fr);
           min-inline-size: 0;
         }
 
@@ -68,6 +69,12 @@
           grid-template-columns: repeat(2, minmax(0, 1fr));
         }
 
+        @media (max-width: 639px) {
+          .meta-grid--3 > .meta-cell:last-child:nth-child(odd) {
+            grid-column: 1 / -1;
+          }
+        }
+
         @media (min-width: 640px) {
           .meta-grid--3 {
             grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -76,9 +83,10 @@
 
         .spec-columns {
           display: grid;
-          grid-template-columns: 1fr;
+          grid-template-columns: minmax(0, 1fr);
           gap: 0.85rem;
           align-items: start;
+          min-inline-size: 0;
         }
 
         @container detail (min-width: 720px) {
@@ -172,6 +180,20 @@
           white-space: nowrap;
         }
 
+        @media (max-width: 479px) {
+          .kind-tab {
+            flex: 1 1 0;
+            justify-content: center;
+            padding-inline: 0.35rem;
+            gap: 0.25rem;
+            font-size: 0.78rem;
+          }
+
+          .kind-tab:last-child {
+            border-inline-end: 0;
+          }
+        }
+
         @media (min-width: 520px) {
           .kind-tab {
             gap: 0.45rem;
@@ -208,7 +230,21 @@
         @media (pointer: coarse) {
           .kind-tab {
             min-block-size: 44px;
-            padding-inline: 1rem;
+          }
+
+          @media (min-width: 480px) {
+            .kind-tab {
+              padding-inline: 1rem;
+            }
+          }
+
+          .bar-link,
+          .size-btn,
+          .segmented button,
+          .check-label {
+            min-block-size: 44px;
+            display: inline-flex;
+            align-items: center;
           }
         }
 
@@ -261,6 +297,21 @@
         @media (max-width: 639px) {
           .filter-controls[data-open="false"] {
             display: none;
+          }
+
+          .filter-controls[data-open="true"] {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.45rem;
+          }
+
+          .filter-controls .filter-select {
+            inline-size: 100%;
+            min-inline-size: 0;
+          }
+
+          .filter-controls .check-label {
+            grid-column: 1 / -1;
           }
         }
 
@@ -348,6 +399,22 @@
           font-size: var(--text-sm);
           color: var(--ink-muted);
           margin-inline-start: auto;
+        }
+
+        @media (max-width: 639px) {
+          .search-input {
+            flex: 1 1 100%;
+          }
+
+          .fit-select {
+            flex: 1 1 100%;
+            inline-size: 100%;
+            max-inline-size: 100%;
+          }
+
+          .fit-hint {
+            margin-inline-start: 0;
+          }
         }
 
         /* Buttons & Badges */
@@ -844,8 +911,11 @@
 
         /* Sticky responsive data tables */
         .table-region {
+          container-type: inline-size;
+          container-name: table;
           overflow: auto;
           max-inline-size: 100%;
+          min-inline-size: 0;
           border: 1px solid var(--rule-hairline);
           border-radius: var(--radius);
           background-color: var(--surface);
@@ -866,6 +936,7 @@
           border-block-end: 1px solid var(--rule-hairline);
           text-align: start;
           vertical-align: top;
+          overflow-wrap: anywhere;
         }
 
         .data-table tbody tr:last-child th,
@@ -887,7 +958,6 @@
           background-color: var(--surface);
           color: var(--ink-muted);
           font-weight: 600;
-          white-space: nowrap;
         }
 
         .matrix-table tbody th {
@@ -895,6 +965,86 @@
           inset-inline-start: 0;
           z-index: 1;
           border-inline-end: 1px solid var(--rule-hairline);
+          white-space: nowrap;
+        }
+
+        @container table (max-width: 420px) {
+          .kv-table,
+          .kv-table tbody,
+          .kv-table tr,
+          .kv-table th,
+          .kv-table td {
+            display: block;
+          }
+
+          .kv-table tr {
+            padding: 0.55rem 0.7rem;
+            border-block-end: 1px solid var(--rule-hairline);
+          }
+
+          .kv-table tr:last-child {
+            border-block-end: 0;
+          }
+
+          .kv-table tbody th {
+            padding: 0 0 0.2rem;
+            border: 0;
+            background: transparent;
+            color: var(--ink-muted);
+          }
+
+          .kv-table td {
+            padding: 0;
+            border: 0;
+          }
+        }
+
+        @container table (max-width: 460px) {
+          .stack-table thead {
+            display: none;
+          }
+
+          .stack-table,
+          .stack-table tbody,
+          .stack-table tr {
+            display: block;
+          }
+
+          .stack-table tr {
+            padding: 0.6rem 0.7rem;
+            border-block-end: 1px solid var(--rule-hairline);
+          }
+
+          .stack-table tr:last-child {
+            border-block-end: 0;
+          }
+
+          .stack-table td:first-child {
+            display: block;
+            padding: 0 0 0.35rem;
+            border: 0;
+            font-weight: 600;
+            text-align: start;
+          }
+
+          .stack-table td:not(:first-child) {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 0.75rem;
+            padding: 0.16rem 0;
+            border: 0;
+            text-align: end;
+            white-space: normal;
+          }
+
+          .stack-table td:not(:first-child)::before {
+            content: attr(data-label);
+            color: var(--ink-muted);
+            font-weight: 600;
+            text-align: start;
+            flex-shrink: 0;
+          }
         }
 
         .matrix-table thead th:first-child {
@@ -1113,6 +1263,8 @@
 
         .segmented {
           display: inline-flex;
+          flex-wrap: wrap;
+          max-inline-size: 100%;
           border: 1px solid var(--rule-hairline);
           border-radius: var(--radius);
           overflow: hidden;
@@ -2515,7 +2667,7 @@
           return section;
         }
 
-        const { wrap, table } = makeTableRegion('tbl-interfaces-cap', 'Mechanical fit interfaces');
+        const { wrap, table } = makeTableRegion('tbl-interfaces-cap', 'Mechanical fit interfaces', 'kv-table');
         const tbody = document.createElement('tbody');
         for (const iface of interfaces) {
           const tr = document.createElement('tr');
@@ -2549,7 +2701,7 @@
         if (!clearances || clearances.length === 0) return null;
         const section = el('div', 'section-block');
         section.append(el('h3', 'section-title', 'Tire Clearances'));
-        const { wrap, table } = makeTableRegion('tbl-clearances-cap', 'Tire clearances');
+        const { wrap, table } = makeTableRegion('tbl-clearances-cap', 'Tire clearances', 'stack-table');
         const thead = document.createElement('thead');
         const hr = document.createElement('tr');
         for (const label of ['Wheel (BSD)', 'Pos', 'Max', 'Fenders', '2x FD']) {
@@ -2562,12 +2714,20 @@
         for (const c of clearances) {
           const tr = document.createElement('tr');
           const wheelLabel = c.bsdMm === 622 ? '700c / 29" (622)' : c.bsdMm === 584 ? '650b / 27.5" (584)' : `${c.bsdMm} mm`;
+          const tdPos = el('td', '', c.position);
+          tdPos.dataset.label = 'Pos';
+          const tdMax = el('td', 'num', `${c.maxTireWidthMm} mm`);
+          tdMax.dataset.label = 'Max';
+          const tdFenders = el('td', 'num', c.withFendersMm ? `${c.withFendersMm} mm` : '—');
+          tdFenders.dataset.label = 'Fenders';
+          const tdFd = el('td', 'num', c.withFrontDerailleurMm ? `${c.withFrontDerailleurMm} mm` : '—');
+          tdFd.dataset.label = '2x FD';
           tr.append(
             el('td', '', wheelLabel),
-            el('td', '', c.position),
-            el('td', 'num', `${c.maxTireWidthMm} mm`),
-            el('td', 'num', c.withFendersMm ? `${c.withFendersMm} mm` : '—'),
-            el('td', 'num', c.withFrontDerailleurMm ? `${c.withFrontDerailleurMm} mm` : '—'),
+            tdPos,
+            tdMax,
+            tdFenders,
+            tdFd,
           );
           tbody.append(tr);
         }
@@ -2580,7 +2740,7 @@
         if (!mounts || mounts.length === 0) return null;
         const section = el('div', 'section-block');
         section.append(el('h3', 'section-title', 'Mounts'));
-        const { wrap, table } = makeTableRegion('tbl-mounts-cap', 'Frame and fork mounts');
+        const { wrap, table } = makeTableRegion('tbl-mounts-cap', 'Frame and fork mounts', 'stack-table');
         const thead = document.createElement('thead');
         const hr = document.createElement('tr');
         for (const h of ['Location', 'Kind', 'Details']) {
@@ -2597,7 +2757,11 @@
           if (m.count && m.count > 1) details.push(`×${m.count}`);
           if (m.maxLoadKg) details.push(`max ${m.maxLoadKg} kg`);
           if (m.note) details.push(m.note);
-          tr.append(el('td', '', m.location), el('td', '', m.kind), el('td', '', details.join(' · ') || '—'));
+          const tdKind = el('td', '', m.kind);
+          tdKind.dataset.label = 'Kind';
+          const tdDetails = el('td', '', details.join(' · ') || '—');
+          tdDetails.dataset.label = 'Details';
+          tr.append(el('td', '', m.location), tdKind, tdDetails);
           tbody.append(tr);
         }
         table.append(thead, tbody);
@@ -2610,7 +2774,7 @@
         if (filtered.length === 0) return null;
         const section = el('div', 'section-block');
         section.append(el('h3', 'section-title', title));
-        const { wrap, table } = makeTableRegion(captionId, title);
+        const { wrap, table } = makeTableRegion(captionId, title, 'kv-table');
         const tbody = document.createElement('tbody');
         for (const [k, v] of filtered) {
           const tr = document.createElement('tr');
@@ -2954,7 +3118,7 @@
         if (group.variants.length > 1) {
           const sec = el('div', 'section-block');
           sec.append(el('h3', 'section-title', `Variants (${group.variants.length})`));
-          const { wrap, table } = makeTableRegion('tbl-variants-cap', 'Part variants');
+          const { wrap, table } = makeTableRegion('tbl-variants-cap', 'Part variants', 'stack-table');
           const thead = document.createElement('thead');
           const hr = document.createElement('tr');
           const headers = ['Variant', 'Key Interfaces', 'Weight'];
@@ -2974,9 +3138,14 @@
               ? concrete.name.slice(group.brand.length + 1)
               : concrete.name;
             const keyIfaces = (concrete.interfaces ?? []).map((i) => i.spec).slice(0, 4).join(' · ') || '—';
-            tr.append(el('td', '', shortName), el('td', '', keyIfaces), el('td', 'num', fmtWeight(concrete.weightGrams)));
+            const tdIfaces = el('td', '', keyIfaces);
+            tdIfaces.dataset.label = 'Key Interfaces';
+            const tdWeight = el('td', 'num', fmtWeight(concrete.weightGrams));
+            tdWeight.dataset.label = 'Weight';
+            tr.append(el('td', '', shortName), tdIfaces, tdWeight);
             if (state.fitFrameId) {
               const tdFit = el('td', 'num');
+              tdFit.dataset.label = 'Fit';
               const vd = verdictDisplay(evaluatePartFit(concrete));
               if (vd) tdFit.append(makeBadge(vd.label, vd.variant));
               tr.append(tdFit);
@@ -3126,7 +3295,7 @@
 
         const sec = el('div', 'section-block');
         sec.append(el('h3', 'section-title', `Components (${bundle.items.length})`));
-        const { wrap, table } = makeTableRegion('tbl-bundle-cap', 'Bundle component list');
+        const { wrap, table } = makeTableRegion('tbl-bundle-cap', 'Bundle component list', 'stack-table');
         const thead = document.createElement('thead');
         const hr = document.createElement('tr');
         for (const h of ['Component', 'Type', 'Qty', 'Weight']) {
@@ -3155,7 +3324,12 @@
           if (item.optional) tdName.append(' ', makeBadge('optional'));
           if (item.note) tdName.append(el('div', 'prose-note', item.note));
 
+          const tdType = el('td', '', part?.type || '—');
+          tdType.dataset.label = 'Type';
+          const tdQty = el('td', 'num', String(qty));
+          tdQty.dataset.label = 'Qty';
           const tdWeight = el('td', 'num');
+          tdWeight.dataset.label = 'Weight';
           if (part && typeof part.weightGrams === 'number') {
             tdWeight.textContent = `${(part.weightGrams * qty).toLocaleString()} g`;
           } else {
@@ -3163,7 +3337,7 @@
             tdWeight.textContent = 'Unpublished';
           }
 
-          tr.append(tdName, el('td', '', part?.type || '—'), el('td', 'num', String(qty)), tdWeight);
+          tr.append(tdName, tdType, tdQty, tdWeight);
           tbody.append(tr);
         }
         table.append(thead, tbody);

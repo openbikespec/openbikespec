@@ -36,7 +36,7 @@
 
         .demo-overview {
           display: grid;
-          grid-template-columns: 1fr;
+          grid-template-columns: minmax(0, 1fr);
         }
 
         @media (min-width: 760px) {
@@ -47,7 +47,7 @@
 
         .workbench {
           display: grid;
-          grid-template-columns: 1fr;
+          grid-template-columns: minmax(0, 1fr);
           gap: 1.15rem;
           align-items: start;
         }
@@ -132,6 +132,48 @@
           border-inline-start: 0;
         }
 
+        @media (max-width: 540px) {
+          .scenario-group {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            inline-size: 100%;
+          }
+
+          .scenario-group .btn {
+            min-inline-size: 0;
+            padding-inline: 0.35rem;
+            font-size: clamp(0.72rem, 2.9vw, 0.8125rem);
+            white-space: normal;
+            text-align: center;
+          }
+        }
+
+        @media (max-width: 639px) {
+          .camera-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.35rem;
+            inline-size: 100%;
+            border: 0;
+            background-color: transparent;
+            overflow: visible;
+          }
+
+          .camera-group .btn {
+            flex: 1 1 auto;
+            border: 1px solid var(--rule-hairline);
+            border-radius: var(--radius);
+          }
+
+          .camera-group .btn:first-child {
+            border-inline-start: 1px solid var(--rule-hairline);
+          }
+
+          .camera-group .btn[aria-pressed="true"] {
+            border-color: var(--accent);
+          }
+        }
+
         .btn {
           box-sizing: border-box;
           min-block-size: 2.25rem;
@@ -194,6 +236,14 @@
           .btn-icon {
             min-block-size: 2.75rem;
             min-inline-size: 2.75rem;
+          }
+
+          .control,
+          .finding-btn,
+          .disclosure > summary,
+          .inline-record > summary,
+          .source-link {
+            min-block-size: 44px;
           }
         }
 
@@ -263,6 +313,30 @@
           cursor: pointer;
         }
 
+        @media (max-width: 759px) {
+          .viewport-toolbar {
+            gap: 0.55rem 0.75rem;
+          }
+
+          .toolbar-sep {
+            display: none;
+          }
+
+          .toolbar-group[aria-label="Exploded view"] {
+            flex: 1 1 10rem;
+          }
+
+          .toolbar-control {
+            inline-size: 100%;
+          }
+
+          .toolbar-range {
+            flex: 1 1 4.5rem;
+            min-inline-size: 4rem;
+            inline-size: auto;
+          }
+        }
+
         @supports not (accent-color: #0b57a4) {
           .toolbar-range {
             -webkit-appearance: none;
@@ -308,7 +382,7 @@
           position: relative;
           background-color: var(--surface);
           inline-size: 100%;
-          block-size: clamp(22rem, 50vw, 33rem);
+          block-size: clamp(16.5rem, 58vw, 33rem);
           touch-action: none;
           user-select: none;
         }
@@ -330,7 +404,7 @@
 
         .title-strip {
           display: grid;
-          grid-template-columns: 1fr;
+          grid-template-columns: minmax(0, 1fr);
           background-color: var(--surface-recessed);
           border-block-start: 1px solid var(--rule-hairline);
           font-family: var(--font-mono);
@@ -881,7 +955,7 @@
               Check mechanical compatibility across catalog frames and components.
             </p>
           </div>
-          <div class="segmented-group" role="group" aria-label="Quick scenarios">
+          <div class="segmented-group scenario-group" role="group" aria-label="Quick scenarios">
             <button type="button" class="btn" data-scenario="clean" disabled>Clean build</button>
             <button type="button" class="btn" data-scenario="warning" disabled>Spacer warning</button>
             <button type="button" class="btn" data-scenario="conflict" disabled>Conflicts</button>
@@ -914,7 +988,7 @@
 
         <div class="sheet">
           <div id="viewport-toolbar" class="viewport-toolbar" role="toolbar" aria-label="Viewport controls" aria-controls="cad-canvas" focusgroup="toolbar wrap">
-            <div class="segmented-group" role="group" aria-label="Camera views">
+            <div class="segmented-group camera-group" role="group" aria-label="Camera views">
               <button type="button" class="btn btn-sm" data-view="iso" aria-pressed="true">3/4 Iso</button>
               <button type="button" class="btn btn-sm" data-view="side" aria-pressed="false">Side</button>
               <button type="button" class="btn btn-sm" data-view="rear" aria-pressed="false">Rear stays</button>
@@ -2064,19 +2138,42 @@
 
           if (isFocused || isHover) {
             const label = `${m.joint.name} · ${STATUS_TEXT[m.joint.status]}`;
-            ctx.font = '700 13px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace';
-            const padX = 8;
+            const isNarrow = viewportW < 520;
+            ctx.font = isNarrow
+              ? '700 11.5px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace'
+              : '700 13px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace';
+            const padX = isNarrow ? 7 : 8;
+            const boxH = isNarrow ? 22 : 24;
             const tw = ctx.measureText(label).width;
-            const bx = clamp(m.screen.x + 14, 14, Math.max(14, viewportW - tw - padX * 2 - 14));
-            const by = clamp(m.screen.y - 30, 18, Math.max(18, viewportH - 38));
+            const bw = Math.min(viewportW - 36, tw + padX * 2);
+            let bx;
+            let by;
+            if (isNarrow) {
+              bx = 18;
+              by = 18;
+              ctx.save();
+              ctx.beginPath();
+              ctx.setLineDash([3, 3]);
+              ctx.moveTo(bx + bw * 0.5, by + boxH);
+              ctx.lineTo(m.screen.x, m.screen.y);
+              ctx.strokeStyle = col;
+              ctx.globalAlpha = 0.7;
+              ctx.lineWidth = 1;
+              ctx.stroke();
+              ctx.restore();
+            } else {
+              bx = clamp(m.screen.x + 14, 14, Math.max(14, viewportW - bw - 14));
+              by = m.screen.y - baseR - 28;
+              if (by < 18) by = Math.min(viewportH - boxH - 14, m.screen.y + baseR + 6);
+            }
             ctx.fillStyle = '#ffffff';
-            ctx.fillRect(bx, by, tw + padX * 2, 24);
+            ctx.fillRect(bx, by, bw, boxH);
             ctx.strokeStyle = col;
             ctx.lineWidth = 1.5;
-            ctx.strokeRect(bx, by, tw + padX * 2, 24);
+            ctx.strokeRect(bx, by, bw, boxH);
             ctx.fillStyle = col;
             ctx.textBaseline = 'middle';
-            ctx.fillText(label, bx + padX, by + 12.5);
+            ctx.fillText(label, bx + padX, by + boxH * 0.5 + 0.5, Math.max(10, bw - padX * 2));
           }
           ctx.restore();
         }
@@ -2148,11 +2245,12 @@
         state.activePreset = '';
         document.querySelectorAll('[data-view]').forEach((b) => b.setAttribute('aria-pressed', 'false'));
 
-        if (jointId === 'headtube') Object.assign(camTarget, { yaw: 0.62, pitch: 0.18, zoom: 1.55, tx: g.htBot.x, ty: g.htBot.y, tz: 0 });
-        else if (jointId === 'bb') Object.assign(camTarget, { yaw: 0.42, pitch: 0.22, zoom: 1.65, tx: 0, ty: 0, tz: 20 });
-        else if (jointId === 'clearance') Object.assign(camTarget, { yaw: -1.34, pitch: 0.24, zoom: 1.95, tx: g.rearAxle.x + 120, ty: g.rearAxle.y + 150, tz: 0 });
-        else if (jointId === 'hub') Object.assign(camTarget, { yaw: -1.12, pitch: 0.18, zoom: 1.9, tx: g.rearAxle.x, ty: g.rearAxle.y, tz: 30 });
-        else if (jointId === 'brake') Object.assign(camTarget, { yaw: 2.68, pitch: 0.18, zoom: 1.85, tx: g.brakePt.x, ty: g.brakePt.y, tz: -g.rearAxleMm * 0.4 });
+        const zScale = viewportW < 520 ? 0.8 : 1;
+        if (jointId === 'headtube') Object.assign(camTarget, { yaw: 0.62, pitch: 0.18, zoom: 1.55 * zScale, tx: g.htBot.x, ty: g.htBot.y, tz: 0 });
+        else if (jointId === 'bb') Object.assign(camTarget, { yaw: 0.42, pitch: 0.22, zoom: 1.65 * zScale, tx: 0, ty: 0, tz: 20 });
+        else if (jointId === 'clearance') Object.assign(camTarget, { yaw: -1.34, pitch: 0.24, zoom: 1.95 * zScale, tx: g.rearAxle.x + 120, ty: g.rearAxle.y + 150, tz: 0 });
+        else if (jointId === 'hub') Object.assign(camTarget, { yaw: -1.12, pitch: 0.18, zoom: 1.9 * zScale, tx: g.rearAxle.x, ty: g.rearAxle.y, tz: 30 });
+        else if (jointId === 'brake') Object.assign(camTarget, { yaw: 2.68, pitch: 0.18, zoom: 1.85 * zScale, tx: g.brakePt.x, ty: g.brakePt.y, tz: -g.rearAxleMm * 0.4 });
         renderUI();
         scheduleRender();
       }

@@ -7,6 +7,18 @@
     <title>Glossary: OpenBikeSpec</title>
     <link rel="stylesheet" href="./shared.css" />
     <style>
+      @property --fade-start {
+        syntax: "<length>";
+        inherits: false;
+        initial-value: 0px;
+      }
+
+      @property --fade-end {
+        syntax: "<length>";
+        inherits: false;
+        initial-value: 0px;
+      }
+
       @layer base {
         :root {
           --surface-tint: var(--accent-soft);
@@ -40,7 +52,13 @@
         .jump-nav ul {
           display: flex;
           flex-wrap: wrap;
-          gap: 0.4rem 1.25rem;
+          gap: 0.25rem 0.9rem;
+        }
+
+        @media (min-width: 640px) {
+          .jump-nav ul {
+            gap: 0.4rem 1.25rem;
+          }
         }
 
         .section-block {
@@ -54,18 +72,68 @@
           display: flex;
           flex-wrap: nowrap;
           overflow-x: auto;
+          scrollbar-width: none;
+          scroll-snap-type: inline proximity;
+          scroll-padding-inline: 2.5rem;
           background-color: var(--surface-recessed);
           border-block: 1px solid var(--rule-hairline);
+          --fade-size: 2.5rem;
+          --fade-dir: right;
+          --fade-start-pos: 0;
+          --fade-end-pos: 100%;
+          mask:
+            linear-gradient(black, black) no-clip subtract,
+            linear-gradient(to var(--fade-dir), black, transparent) var(--fade-start-pos) 0 / var(--fade-start) 100% no-repeat no-clip,
+            linear-gradient(to var(--fade-dir), transparent, black) var(--fade-end-pos) 0 / var(--fade-end) 100% no-repeat no-clip;
+          animation: reveal-fade-start linear both, hide-fade-end linear both;
+          animation-timeline: scroll(self inline);
+          animation-range: 0 var(--fade-size), calc(100% - var(--fade-size)) 100%;
+        }
+
+        .zone-tablist::-webkit-scrollbar {
+          display: none;
+        }
+
+        .zone-tablist:dir(rtl) {
+          --fade-dir: left;
+          --fade-start-pos: 100%;
+          --fade-end-pos: 0;
+        }
+
+        .zone-tablist.more-start {
+          --fade-start: var(--fade-size);
+        }
+
+        .zone-tablist.more-end {
+          --fade-end: var(--fade-size);
+        }
+
+        @supports not (animation-timeline: scroll()) {
+          .zone-tablist {
+            transition: --fade-start 0.2s, --fade-end 0.2s;
+          }
+        }
+
+        @keyframes reveal-fade-start {
+          to {
+            --fade-start: var(--fade-size);
+          }
+        }
+
+        @keyframes hide-fade-end {
+          from {
+            --fade-end: var(--fade-size);
+          }
         }
 
         .zone-panels {
           display: grid;
-          grid-template-columns: 1fr;
+          grid-template-columns: minmax(0, 1fr);
         }
 
         .role-grid {
           display: grid;
-          grid-template-columns: 1fr;
+          grid-template-columns: minmax(0, 1fr);
         }
 
         @media (min-width: 720px) {
@@ -76,7 +144,7 @@
 
         .geo-layout {
           display: grid;
-          grid-template-columns: 1fr;
+          grid-template-columns: minmax(0, 1fr);
         }
 
         @media (min-width: 900px) {
@@ -87,7 +155,7 @@
 
         .terms-grid {
           display: grid;
-          grid-template-columns: 1fr;
+          grid-template-columns: minmax(0, 1fr);
         }
 
         @media (min-width: 720px) {
@@ -98,7 +166,7 @@
 
         .reg-grid {
           display: grid;
-          grid-template-columns: 1fr;
+          grid-template-columns: minmax(0, 1fr);
         }
 
         @media (min-width: 760px) {
@@ -185,7 +253,27 @@
         }
 
         .diagram-frame {
-          min-inline-size: 46rem;
+          min-inline-size: 0;
+        }
+
+        @media (min-width: 640px) {
+          .diagram-frame {
+            min-inline-size: 46rem;
+          }
+        }
+
+        @media (max-width: 639px) {
+          .zone-pin .pin-label {
+            display: none;
+          }
+
+          .zone-pin .pin-num {
+            font-size: 17px;
+          }
+
+          .zone-pin .pin-circle {
+            stroke-width: 2.4;
+          }
         }
 
         .diagram-svg {
@@ -278,6 +366,7 @@
           position: relative;
           flex: none;
           box-sizing: border-box;
+          scroll-snap-align: start;
           min-block-size: 2.5rem;
           padding-block: 0.55rem;
           padding-inline: 0.9rem;
@@ -289,6 +378,12 @@
           font-weight: 600;
           cursor: pointer;
           white-space: nowrap;
+        }
+
+        @media (max-width: 639px) {
+          .zone-tab {
+            padding-inline: 0.72rem;
+          }
         }
 
         .zone-tab:not(:last-child) {
@@ -519,7 +614,23 @@
         }
 
         .geo-svg-inner {
-          min-inline-size: 32rem;
+          min-inline-size: 0;
+        }
+
+        .geo-caption {
+          padding: 0.45rem 0.75rem;
+          background-color: var(--surface-recessed);
+          border-block-start: 1px solid var(--rule-hairline);
+          font-family: var(--font-mono);
+          font-size: 0.75rem;
+          color: var(--ink-muted);
+          overflow-wrap: anywhere;
+        }
+
+        @media (max-width: 639px) {
+          .geo-svg-wrap .diagram-svg text {
+            font-size: 14px;
+          }
         }
 
         .geo-dim {
@@ -571,9 +682,16 @@
           background-color: var(--surface);
         }
 
-        @media (max-width: 480px) {
+        @media (max-width: 479px) {
           .geo-list {
-            grid-template-columns: 1fr;
+            grid-template-columns: minmax(0, 1fr);
+          }
+        }
+
+        @media (max-width: 899px) {
+          .geo-list {
+            max-block-size: 17rem;
+            overflow-y: auto;
           }
         }
 
@@ -600,18 +718,22 @@
           cursor: pointer;
         }
 
-        @media (min-width: 481px) and (max-width: 899px) {
+        @media (max-width: 479px) {
+          .geo-row {
+            padding: 0.5rem 0.75rem;
+          }
+
+          .geo-row:last-child {
+            border-block-end: 0;
+          }
+        }
+
+        @media (min-width: 480px) and (max-width: 899px) {
           .geo-row:nth-child(odd) {
             border-inline-end: 1px solid var(--rule-hairline);
           }
 
           .geo-row:nth-last-child(-n+2) {
-            border-block-end: 0;
-          }
-        }
-
-        @media (max-width: 480px) {
-          .geo-row:last-child {
             border-block-end: 0;
           }
         }
@@ -795,6 +917,16 @@
           }
         }
 
+        .reg-files {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 0.25rem 0.35rem;
+        }
+
+        .reg-files .version-text {
+          white-space: nowrap;
+        }
+
         .reg-col {
           padding: 0.9rem 1.15rem;
           display: flex;
@@ -890,7 +1022,7 @@
             </div>
             <div class="diagram-scroll">
               <div class="diagram-frame">
-                <svg viewBox="0 0 960 392" class="diagram-svg" role="group" aria-label="Bicycle joint interfaces diagram">
+                <svg id="interfaces-svg" viewBox="0 0 960 392" class="diagram-svg" role="group" aria-label="Bicycle joint interfaces diagram">
                   <rect x="0" y="0" width="960" height="392" fill="#ffffff" />
 
                   <line x1="88" y1="368" x2="872" y2="368" stroke="#b8c2cc" stroke-width="1.2" stroke-dasharray="6 4" />
@@ -1119,7 +1251,7 @@
           <div class="sheet geo-layout">
             <div class="geo-svg-wrap">
               <div class="geo-svg-inner">
-                <svg viewBox="0 0 600 390" class="diagram-svg" role="img" aria-label="Frame geometry coordinate diagram">
+                <svg viewBox="0 0 600 370" class="diagram-svg" role="img" aria-label="Frame geometry coordinate diagram">
                   <defs>
                     <marker id="geo-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                       <path d="M 0 1 L 7 4 L 0 7 Z" fill="#0b57a4" />
@@ -1129,7 +1261,7 @@
                     </marker>
                   </defs>
 
-                  <rect x="0" y="0" width="600" height="390" fill="#ffffff" />
+                  <rect x="0" y="0" width="600" height="370" fill="#ffffff" />
 
                   <line x1="28" y1="322" x2="572" y2="322" stroke="#b8c2cc" stroke-width="1.2" stroke-dasharray="5 4" />
                   <text x="36" y="315" font-family="ui-monospace, monospace" font-size="12" fill="#555d66">Ground</text>
@@ -1262,10 +1394,9 @@
                     <text x="480" y="138" font-family="ui-monospace, monospace" font-size="12" font-weight="700" stroke="none">A2C + offset</text>
                   </g>
 
-                  <rect x="0" y="370" width="600" height="20" fill="#e6ecf2" stroke="#17191c" stroke-width="0.8" />
-                  <text x="12" y="384" font-family="ui-monospace, monospace" font-size="12" fill="#555d66">ORIGIN: BB (0, 0) · +X FORWARD · +Y UP · REF: Frame.geometry.fork</text>
                 </svg>
               </div>
+              <div class="geo-caption">ORIGIN: BB (0, 0) · +X FORWARD · +Y UP · REF: Frame.geometry.fork</div>
             </div>
 
             <div>
@@ -1340,7 +1471,11 @@
             <details class="reg-details">
               <summary>
                 <span class="reg-summary-left">Mounts, part types, and bar styles</span>
-                <span class="version-text">mounts.json · part-types.json · bar-styles.json</span>
+                <span class="reg-files">
+                  <span class="version-text">mounts.json</span>
+                  <span class="version-text">part-types.json</span>
+                  <span class="version-text">bar-styles.json</span>
+                </span>
               </summary>
               <div class="reg-grid" id="reg-grid">
                 <div class="reg-col">
@@ -1914,6 +2049,38 @@
         btn.append(makeEl('span', 'geo-field', field.key), makeEl('span', 'geo-def', field.def));
         btn.addEventListener('click', () => setGeoField(field.key));
         geoListEl.append(btn);
+      }
+
+      // Responsive SVG crop for narrow viewports (hides pin labels, enlarges pin circles)
+      const interfacesSvg = document.getElementById('interfaces-svg');
+      const narrowDiagramMq = window.matchMedia('(max-width: 639px)');
+      function syncInterfacesViewBox(mq) {
+        if (!interfacesSvg) return;
+        const narrow = mq.matches;
+        interfacesSvg.setAttribute('viewBox', narrow ? '88 22 730 356' : '0 0 960 392');
+        for (const c of interfacesSvg.querySelectorAll('.zone-pin .pin-circle')) {
+          c.setAttribute('r', narrow ? '18' : '14');
+        }
+      }
+      syncInterfacesViewBox(narrowDiagramMq);
+      narrowDiagramMq.addEventListener('change', syncInterfacesViewBox);
+
+      // Scroll-fade fallback for browsers without scroll-driven animations
+      if (!CSS.supports('animation-timeline', 'scroll()')) {
+        const scroller = document.querySelector('.zone-tablist');
+        if (scroller && scroller.firstElementChild && scroller.lastElementChild) {
+          const [first, last] = [scroller.firstElementChild, scroller.lastElementChild];
+          const observer = new IntersectionObserver(
+            (entries) => {
+              for (const { target, intersectionRatio } of entries) {
+                scroller.classList.toggle(target === first ? 'more-start' : 'more-end', intersectionRatio < 1);
+              }
+            },
+            { root: scroller, threshold: 1, rootMargin: '1px' },
+          );
+          observer.observe(first);
+          observer.observe(last);
+        }
       }
 
       loadInterfaces();
