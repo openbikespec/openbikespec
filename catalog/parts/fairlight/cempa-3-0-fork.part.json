@@ -1,0 +1,102 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/fairlight/cempa-3-0-fork",
+    "name": "Fairlight Cempa 3.0 Carbon Fork (50mm Offset)",
+    "type": "fork",
+    "tags": [
+      "gravel",
+      "bikepacking",
+      "carbon",
+      "rigid",
+      "oem-stock-fork"
+    ],
+    "brand": "Fairlight",
+    "model": "Cempa 3.0",
+    "specs": "Carbon rigid fork, 398mm axle-to-crown, 50mm offset, 1-1/8 to 1-1/2 in tapered steerer (330mm uncut), 12x100mm M12x1.5 thru-axle, flat mount disc (160/180mm), 700x53 / 650x62mm clearance",
+    "weightGrams": 495,
+    "weightSource": "claimed",
+    "fork": {
+      "offsetMm": 50,
+      "axleToCrownMm": 398,
+      "travelMm": 0
+    },
+    "clearances": [
+      {
+        "bsdMm": 622,
+        "position": "front",
+        "maxTireWidthMm": 53,
+        "withFendersMm": 47
+      },
+      {
+        "bsdMm": 584,
+        "position": "front",
+        "maxTireWidthMm": 62,
+        "withFendersMm": 55
+      }
+    ],
+    "mounts": [
+      {
+        "location": "fork_blade",
+        "kind": "boss",
+        "bolts": 3,
+        "count": 2,
+        "maxLoadKg": 3,
+        "note": "3-bolt cargo mounts per blade (3kg max per side, 10kg combined fork load limit)"
+      },
+      {
+        "location": "fork_crown",
+        "kind": "rack",
+        "maxLoadKg": 8,
+        "note": "Bonded M5 CNC aluminum crown insert for randonneur rack or light (10kg combined fork load limit)"
+      },
+      {
+        "location": "fork_blade",
+        "kind": "fender",
+        "note": "Dropout mudguard eyelets"
+      },
+      {
+        "location": "fork_crown",
+        "kind": "fender",
+        "note": "Rear fork crown M5 mudguard mount"
+      }
+    ],
+    "interfaces": [
+      {
+        "role": "axle",
+        "position": "front",
+        "spec": "12x100",
+        "params": {
+          "threadPitchMm": 1.5
+        },
+        "note": "Supplied 130.5mm x 12mm alloy thru-axle (M12x1.5)"
+      },
+      {
+        "role": "steerer",
+        "spec": "28.6_threadless",
+        "note": "1-1/8 to 1-1/2 in tapered carbon steerer, 330mm uncut length"
+      },
+      {
+        "role": "crown_race",
+        "spec": "40",
+        "note": "1.5 in lower bearing seat"
+      },
+      {
+        "role": "brake_mount",
+        "position": "front",
+        "spec": "flat_mount",
+        "params": {
+          "nativeRotorMm": 160,
+          "maxRotorMm": 180
+        }
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://media.fairlightcycles.com/wp-content/uploads/2025/04/Fairlight-Secan-3.0-Design-Notes-v1.pdf",
+    "asOf": "2026-12-30",
+    "notes": "OEM stock carbon fork for Fairlight Secan 3.0. Bonded 14g CNC aluminum crown insert and internal CNC aluminum blade plates; fully sleeved internal dynamo routing (3.5mm SON coaxial or 3x4mm Supernova wire). Claimed weight 495g painted without bolts or axle (550g with paint plus 55g combined for 8 steel bolts and alloy axle)."
+  }
+}
