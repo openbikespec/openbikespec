@@ -1435,7 +1435,7 @@
               <p class="term-body"><code>Part</code>: One physical component record such as a fork, wheelset, crankset, derailleur, or tire.</p>
               <p class="term-body"><code>PartFamily</code> (<code>part_family</code>): Shared <code>base</code> plus fit-distinct <code>variants[]</code> that expand deterministically to concrete <code>Part</code> records.</p>
               <p class="term-body"><code>Bundle</code>: A named preset referencing individual <code>partId</code> records, such as a groupset.</p>
-              <p class="term-body"><code>Build</code> (experimental): One build configuration pairing a frame with selected parts and setup overrides.</p>
+              <p class="term-body"><code>Build</code> (experimental, <code>.bikespec</code> JSON): One build configuration pairing a <code>frameId</code> with catalog part references (<code>items[]</code>), optional inline custom <code>parts[]</code>, and setup overrides (legacy <code>.build.json</code> alias also accepted).</p>
             </div>
             <div class="term-cell">
               <h3 class="term-title">Compatibility verdicts</h3>

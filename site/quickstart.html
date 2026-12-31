@@ -470,6 +470,7 @@
               <li><a href="#compatibility" class="jump-link">Compatibility</a></li>
               <li><a href="#weights" class="jump-link">Weights</a></li>
               <li><a href="#browser" class="jump-link">Browser</a></li>
+              <li><a href="#bikespec" class="jump-link">.bikespec builds</a></li>
               <li><a href="#validation" class="jump-link">Validation &amp; extensions</a></li>
               <li><a href="#cli" class="jump-link">CLI</a></li>
               <li><a href="#endpoints" class="jump-link">Endpoints</a></li>
@@ -647,6 +648,93 @@ const verdict = evaluateBuildCompatibility([wheelset], { frame, stockFork });</c
           </div>
         </section>
 
+        <section id="bikespec" class="recipe-section" aria-labelledby="bikespec-heading">
+          <div class="recipe-header">
+            <h2 id="bikespec-heading" class="recipe-title">Share portable .bikespec builds (experimental)</h2>
+            <p class="recipe-desc">
+              <code>.bikespec</code> files are plain UTF-8 JSON (<code>kind: "build"</code>; legacy <code>.build.json</code> accepted) storing compact <code>build.items</code> catalog <code>partId</code> references with <code>quantity</code> alongside optional inline custom <code>build.parts</code>. Export or drop one directly into the <a href="./swapper.html">Demo Playground</a>.
+            </p>
+          </div>
+          <div class="sheet recipe-split">
+            <div class="code-panel">
+              <div class="code-header">
+                <span id="bikespec-json-label" class="code-label">.bikespec JSON</span>
+                <span class="copy-wrap">
+                  <button type="button" class="copy-button" command="--copy" commandfor="bikespec-json-code" aria-label="Copy .bikespec build JSON">Copy</button>
+                  <span class="copy-status" role="status"></span>
+                </span>
+              </div>
+              <pre role="region" aria-labelledby="bikespec-json-label" tabindex="0" class="code-block"><code id="bikespec-json-code">{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "build",
+  "build": {
+    "name": "Karate Monkey XT 29er",
+    "frameId": "openbikespec.org/frame/surly/karate-monkey/gen3/m",
+    "items": [
+      { "partId": "openbikespec.org/part/shimano/rd-m8100-sgs" },
+      { "partId": "openbikespec.org/part/dt-swiss/ex-1700-classic-30-29-boost-centerlock-micro-spline" },
+      {
+        "partId": "openbikespec.org/part/maxxis/aspen-29x2-40-maxxspeed-120tpi-exo-tr",
+        "quantity": 2,
+        "note": "Front and rear."
+      }
+    ]
+  }
+}</code></pre>
+            </div>
+            <div class="code-panel">
+              <div class="code-header">
+                <span id="bikespec-ts-label" class="code-label">TypeScript</span>
+                <span class="copy-wrap">
+                  <button type="button" class="copy-button" command="--copy" commandfor="bikespec-ts-code" aria-label="Copy .bikespec loader code">Copy</button>
+                  <span class="copy-status" role="status"></span>
+                </span>
+              </div>
+              <pre role="region" aria-labelledby="bikespec-ts-label" tabindex="0" class="code-block"><code id="bikespec-ts-code">import { createCatalogLookup } from 'openbikespec/catalog';
+import { evaluateBuildCompatibility } from 'openbikespec/compatibility';
+import type { OpenBikeSpecBuildDoc, Part } from 'openbikespec';
+import catalog from './catalog-families-v0.1.json' with { type: 'json' };
+import doc from './karate-monkey-xt.bikespec' with { type: 'json' };
+
+const lookup = createCatalogLookup(catalog);
+const { build } = doc as OpenBikeSpecBuildDoc;
+const frame = build.frameId ? lookup.getFrame(build.frameId) : undefined;
+const fork = build.forkId ? lookup.getPart(build.forkId) : undefined;
+
+const unresolvedIds: string[] = [];
+const weighted: Array&lt;{ part: Part; qty: number }&gt; = [];
+if (fork) weighted.push({ part: fork, qty: 1 });
+
+for (const item of build.items ?? []) {
+  const part = lookup.getPart(item.partId);
+  if (!part) {
+    unresolvedIds.push(item.partId);
+    continue;
+  }
+  weighted.push({ part, qty: item.quantity ?? 1 });
+}
+for (const part of build.parts ?? []) {
+  weighted.push({ part, qty: part.quantity ?? 1 });
+}
+
+// Deduplicate by ID for compatibility checks so quantity &gt; 1 or duplicate slots do not inflate findings
+const seen = new Set&lt;string&gt;();
+const compatParts = weighted
+  .map((entry) => entry.part)
+  .filter((p) => !p.id || (!seen.has(p.id) && seen.add(p.id)));
+
+const verdict = frame
+  ? evaluateBuildCompatibility(compatParts, { frame, stockFork: lookup.resolveStockFork(frame) })
+  : undefined;
+
+const knownGrams = weighted.reduce(
+  (sum, { part, qty }) => (part.weightGrams != null ? sum + part.weightGrams * qty : sum),
+  0,
+);</code></pre>
+            </div>
+          </div>
+        </section>
+
         <section id="validation" class="recipe-section" aria-labelledby="validation-heading">
           <div class="recipe-header">
             <h2 id="validation-heading" class="recipe-title">Validate records and attach app data</h2>
@@ -721,8 +809,9 @@ openbikespec compat --index ./catalog-families-v0.1.json --json \
   --frame openbikespec.org/frame/surly/karate-monkey/gen3/m \
   openbikespec.org/part/dt-swiss/ex-1700-classic-30-29-boost-centerlock-micro-spline
 
-# Validate standalone or family JSON files (Layer 1 schema + Layer 2 rules)
-openbikespec validate path/to/part.part.json path/to/model.frame-family.json</code></pre>
+# Validate standalone, family, or .bikespec build files (Layer 1 schema + Layer 2 rules)
+# Note: openbikespec compat takes frame/part/bundle refs directly, not .bikespec files yet
+openbikespec validate path/to/part.part.json path/to/model.frame-family.json path/to/bike.bikespec</code></pre>
             </div>
           </div>
         </section>
@@ -744,7 +833,7 @@ openbikespec validate path/to/part.part.json path/to/model.frame-family.json</co
                 <li><a href="./v0.1/part.schema.json" class="endpoint-link">/v0.1/part.schema.json</a></li>
                 <li><a href="./v0.1/part-family.schema.json" class="endpoint-link">/v0.1/part-family.schema.json</a></li>
                 <li><a href="./v0.1/bundle.schema.json" class="endpoint-link">/v0.1/bundle.schema.json</a></li>
-                <li><a href="./v0.1/build.schema.json" class="endpoint-link">/v0.1/build.schema.json</a></li>
+                <li><a href="./v0.1/build.schema.json" class="endpoint-link">/v0.1/build.schema.json (.bikespec, experimental)</a></li>
                 <li><a href="./v0.1/catalog-index.schema.json" class="endpoint-link">/v0.1/catalog-index.schema.json</a></li>
                 <li><a href="./v0.1/catalog-families-index.schema.json" class="endpoint-link">/v0.1/catalog-families-index.schema.json</a></li>
               </ul>

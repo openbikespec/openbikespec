@@ -31,7 +31,7 @@ Catalog records are public domain (`CC0-1.0`); schemas, docs, TypeScript library
 - [part.schema.json](https://openbikespec.org/v0.1/part.schema.json): Standalone component record.
 - [part-family.schema.json](https://openbikespec.org/v0.1/part-family.schema.json): Multi-variant component family (`base` + `variants[]`).
 - [bundle.schema.json](https://openbikespec.org/v0.1/bundle.schema.json): Groupset or component preset referencing canonical part IDs.
-- [build.schema.json](https://openbikespec.org/v0.1/build.schema.json): Experimental complete-bike build document.
+- [build.schema.json](https://openbikespec.org/v0.1/build.schema.json): Experimental complete-bike build document (`.bikespec` JSON; legacy `.build.json` alias).
 - [catalog-families-index.schema.json](https://openbikespec.org/v0.1/catalog-families-index.schema.json): Schema for `catalog-families-v0.1.json`.
 - [catalog-index.schema.json](https://openbikespec.org/v0.1/catalog-index.schema.json): Schema for flat `catalog-v0.1.json`.
 
