@@ -1,0 +1,599 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part_family",
+  "partFamily": {
+    "base": {
+      "type": "rim",
+      "brand": "Velocity",
+      "model": "Cliffhanger",
+      "specs": "6063-T6 aluminum tubeless-ready clincher rim-brake mountain/touring/commuter/trekking/tandem rim, 25.0mm internal / 30.0mm external width, 21.6mm height, Presta 32-40mm valve, 110-130 kgf spoke tension, 45.0-65.0mm tire width range, Non-Machined or Machined sidewall",
+      "provenance": {
+        "originCountries": [
+          "US"
+        ],
+        "originNote": "Manufactured in Grand Rapids, Michigan, USA per velocityusa.com."
+      },
+      "sourceUrl": "https://velocityusa.com/pages/matrix",
+      "asOf": "2026-12-31",
+      "notes": "Rim-brake compatible with Non-Machined and Machined sidewall options (finish/sidewall-agnostic records omit top-level sku because Velocity issues separate SKUs for Black 4000, Silver 4001, Polished 4011, and Machined M options, while custom colors share ambiguous placeholder SKU 40custom). Tubeless / Clincher (Tubeless Ready; thin rim tape such as Velotape required for tubed or tubeless setup); hookless boolean omitted because Velocity spec tables do not explicitly classify the bead seat as ETRTO hooked or hookless. Tire width bounds (minTireWidthMm: 45, maxTireWidthMm: 65) reflect the Rim Specs \"Tire Widths: 45.0 mm - 65.0 mm\" specification, rims catalog \"Min Tire Width (mm)\" / \"Max Tire Width (mm)\" filters, Matrix \"Optimal tire width (mm)\" (45-65), and FAQ \"tire width recommendations\". 40H (700c, 650b, 26\", 20\") and 48H (all sizes) drillings omitted pending spoke_holes registry tokens."
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/part/velocity/cliffhanger-700c-28h",
+        "name": "Velocity Cliffhanger Rim (700c, 28H)",
+        "tags": [
+          "touring",
+          "commuter",
+          "gravel",
+          "bikepacking",
+          "alloy",
+          "700c",
+          "rim-brake",
+          "tubeless"
+        ],
+        "variantSpecs": "700c / 29 in (ETRTO 622x25), 28 holes, 598.0mm ERD",
+        "weightGrams": 675,
+        "weightSource": "claimed",
+        "interfaces": [
+          {
+            "role": "wheel_bsd",
+            "spec": "622",
+            "params": {
+              "internalWidthMm": 25,
+              "minTireWidthMm": 45,
+              "maxTireWidthMm": 65
+            }
+          },
+          {
+            "role": "spoke_holes",
+            "spec": "28"
+          }
+        ],
+        "sourceUrl": "https://velocityusa.com/products/cliffhanger-rim-700c",
+        "variantNote": "Standard 700c 28H SKUs: 4000-62228 / 4000M-62228 (Black), 4001-62228 / 4001M-62228 (Silver), 4011-62228 / 4011M-62228 (Polished)."
+      },
+      {
+        "id": "openbikespec.org/part/velocity/cliffhanger-700c-32h",
+        "name": "Velocity Cliffhanger Rim (700c, 32H)",
+        "tags": [
+          "touring",
+          "commuter",
+          "gravel",
+          "bikepacking",
+          "alloy",
+          "700c",
+          "rim-brake",
+          "tubeless"
+        ],
+        "variantSpecs": "700c / 29 in (ETRTO 622x25), 32 holes, 598.0mm ERD",
+        "weightGrams": 675,
+        "weightSource": "claimed",
+        "interfaces": [
+          {
+            "role": "wheel_bsd",
+            "spec": "622",
+            "params": {
+              "internalWidthMm": 25,
+              "minTireWidthMm": 45,
+              "maxTireWidthMm": 65
+            }
+          },
+          {
+            "role": "spoke_holes",
+            "spec": "32"
+          }
+        ],
+        "sourceUrl": "https://velocityusa.com/products/cliffhanger-rim-700c",
+        "variantNote": "Standard 700c 32H SKUs: 4000-62232 / 4000M-62232 (Black), 4001-62232 / 4001M-62232 (Silver), 4011-62232 / 4011M-62232 (Polished)."
+      },
+      {
+        "id": "openbikespec.org/part/velocity/cliffhanger-700c-36h",
+        "name": "Velocity Cliffhanger Rim (700c, 36H)",
+        "tags": [
+          "touring",
+          "commuter",
+          "gravel",
+          "bikepacking",
+          "alloy",
+          "700c",
+          "rim-brake",
+          "tubeless"
+        ],
+        "variantSpecs": "700c / 29 in (ETRTO 622x25), 36 holes, 598.0mm ERD",
+        "weightGrams": 675,
+        "weightSource": "claimed",
+        "interfaces": [
+          {
+            "role": "wheel_bsd",
+            "spec": "622",
+            "params": {
+              "internalWidthMm": 25,
+              "minTireWidthMm": 45,
+              "maxTireWidthMm": 65
+            }
+          },
+          {
+            "role": "spoke_holes",
+            "spec": "36"
+          }
+        ],
+        "sourceUrl": "https://velocityusa.com/products/cliffhanger-rim-700c",
+        "variantNote": "Standard 700c 36H SKUs: 4000-62236 / 4000M-62236 (Black), 4001-62236 / 4001M-62236 (Silver), 4011-62236 / 4011M-62236 (Polished)."
+      },
+      {
+        "id": "openbikespec.org/part/velocity/cliffhanger-650b-28h",
+        "name": "Velocity Cliffhanger Rim (650b, 28H)",
+        "tags": [
+          "touring",
+          "commuter",
+          "gravel",
+          "bikepacking",
+          "alloy",
+          "650b",
+          "rim-brake",
+          "tubeless"
+        ],
+        "variantSpecs": "650b / 27.5 in (ETRTO 584x25), 28 holes, 560.0mm ERD",
+        "weightGrams": 625,
+        "weightSource": "claimed",
+        "interfaces": [
+          {
+            "role": "wheel_bsd",
+            "spec": "584",
+            "params": {
+              "internalWidthMm": 25,
+              "minTireWidthMm": 45,
+              "maxTireWidthMm": 65
+            }
+          },
+          {
+            "role": "spoke_holes",
+            "spec": "28"
+          }
+        ],
+        "sourceUrl": "https://velocityusa.com/products/cliffhanger-rim-650b",
+        "variantNote": "Standard 650b 28H SKUs: 4000-58428 / 4000M-58428 (Black), 4001-58428 / 4001M-58428 (Silver), 4011-58428 / 4011M-58428 (Polished)."
+      },
+      {
+        "id": "openbikespec.org/part/velocity/cliffhanger-650b-32h",
+        "name": "Velocity Cliffhanger Rim (650b, 32H)",
+        "tags": [
+          "touring",
+          "commuter",
+          "gravel",
+          "bikepacking",
+          "alloy",
+          "650b",
+          "rim-brake",
+          "tubeless"
+        ],
+        "variantSpecs": "650b / 27.5 in (ETRTO 584x25), 32 holes, 560.0mm ERD",
+        "weightGrams": 625,
+        "weightSource": "claimed",
+        "interfaces": [
+          {
+            "role": "wheel_bsd",
+            "spec": "584",
+            "params": {
+              "internalWidthMm": 25,
+              "minTireWidthMm": 45,
+              "maxTireWidthMm": 65
+            }
+          },
+          {
+            "role": "spoke_holes",
+            "spec": "32"
+          }
+        ],
+        "sourceUrl": "https://velocityusa.com/products/cliffhanger-rim-650b",
+        "variantNote": "Standard 650b 32H SKUs: 4000-58432 / 4000M-58432 (Black), 4001-58432 / 4001M-58432 (Silver), 4011-58432 / 4011M-58432 (Polished)."
+      },
+      {
+        "id": "openbikespec.org/part/velocity/cliffhanger-650b-36h",
+        "name": "Velocity Cliffhanger Rim (650b, 36H)",
+        "tags": [
+          "touring",
+          "commuter",
+          "gravel",
+          "bikepacking",
+          "alloy",
+          "650b",
+          "rim-brake",
+          "tubeless"
+        ],
+        "variantSpecs": "650b / 27.5 in (ETRTO 584x25), 36 holes, 560.0mm ERD",
+        "weightGrams": 625,
+        "weightSource": "claimed",
+        "interfaces": [
+          {
+            "role": "wheel_bsd",
+            "spec": "584",
+            "params": {
+              "internalWidthMm": 25,
+              "minTireWidthMm": 45,
+              "maxTireWidthMm": 65
+            }
+          },
+          {
+            "role": "spoke_holes",
+            "spec": "36"
+          }
+        ],
+        "sourceUrl": "https://velocityusa.com/products/cliffhanger-rim-650b",
+        "variantNote": "Standard 650b 36H SKUs: 4000-58436 / 4000M-58436 (Black), 4001-58436 / 4001M-58436 (Silver), 4011-58436 / 4011M-58436 (Polished)."
+      },
+      {
+        "id": "openbikespec.org/part/velocity/cliffhanger-26-20h",
+        "name": "Velocity Cliffhanger Rim (26\", 20H)",
+        "tags": [
+          "touring",
+          "commuter",
+          "mtb",
+          "bikepacking",
+          "alloy",
+          "26",
+          "rim-brake",
+          "tubeless"
+        ],
+        "variantSpecs": "26 in (ETRTO 559x25), 20 holes, 535.0mm ERD",
+        "weightGrams": 600,
+        "weightSource": "claimed",
+        "interfaces": [
+          {
+            "role": "wheel_bsd",
+            "spec": "559",
+            "params": {
+              "internalWidthMm": 25,
+              "minTireWidthMm": 45,
+              "maxTireWidthMm": 65
+            }
+          },
+          {
+            "role": "spoke_holes",
+            "spec": "20"
+          }
+        ],
+        "sourceUrl": "https://velocityusa.com/products/cliffhanger-rim-26",
+        "variantNote": "Standard 26\" 20H SKUs: 4000-55920 / 4000M-55920 (Black), 4001-55920 / 4001M-55920 (Silver), 4011-55920 / 4011M-55920 (Polished)."
+      },
+      {
+        "id": "openbikespec.org/part/velocity/cliffhanger-26-24h",
+        "name": "Velocity Cliffhanger Rim (26\", 24H)",
+        "tags": [
+          "touring",
+          "commuter",
+          "mtb",
+          "bikepacking",
+          "alloy",
+          "26",
+          "rim-brake",
+          "tubeless"
+        ],
+        "variantSpecs": "26 in (ETRTO 559x25), 24 holes, 535.0mm ERD",
+        "weightGrams": 600,
+        "weightSource": "claimed",
+        "interfaces": [
+          {
+            "role": "wheel_bsd",
+            "spec": "559",
+            "params": {
+              "internalWidthMm": 25,
+              "minTireWidthMm": 45,
+              "maxTireWidthMm": 65
+            }
+          },
+          {
+            "role": "spoke_holes",
+            "spec": "24"
+          }
+        ],
+        "sourceUrl": "https://velocityusa.com/products/cliffhanger-rim-26",
+        "variantNote": "Standard 26\" 24H SKUs: 4000-55924 / 4000M-55924 (Black), 4001-55924 / 4001M-55924 (Silver), 4011-55924 / 4011M-55924 (Polished)."
+      },
+      {
+        "id": "openbikespec.org/part/velocity/cliffhanger-26-28h",
+        "name": "Velocity Cliffhanger Rim (26\", 28H)",
+        "tags": [
+          "touring",
+          "commuter",
+          "mtb",
+          "bikepacking",
+          "alloy",
+          "26",
+          "rim-brake",
+          "tubeless"
+        ],
+        "variantSpecs": "26 in (ETRTO 559x25), 28 holes, 535.0mm ERD",
+        "weightGrams": 600,
+        "weightSource": "claimed",
+        "interfaces": [
+          {
+            "role": "wheel_bsd",
+            "spec": "559",
+            "params": {
+              "internalWidthMm": 25,
+              "minTireWidthMm": 45,
+              "maxTireWidthMm": 65
+            }
+          },
+          {
+            "role": "spoke_holes",
+            "spec": "28"
+          }
+        ],
+        "sourceUrl": "https://velocityusa.com/products/cliffhanger-rim-26",
+        "variantNote": "Standard 26\" 28H SKUs: 4000-55928 / 4000M-55928 (Black), 4001-55928 / 4001M-55928 (Silver), 4011-55928 / 4011M-55928 (Polished)."
+      },
+      {
+        "id": "openbikespec.org/part/velocity/cliffhanger-26-32h",
+        "name": "Velocity Cliffhanger Rim (26\", 32H)",
+        "tags": [
+          "touring",
+          "commuter",
+          "mtb",
+          "bikepacking",
+          "alloy",
+          "26",
+          "rim-brake",
+          "tubeless"
+        ],
+        "variantSpecs": "26 in (ETRTO 559x25), 32 holes, 535.0mm ERD",
+        "weightGrams": 600,
+        "weightSource": "claimed",
+        "interfaces": [
+          {
+            "role": "wheel_bsd",
+            "spec": "559",
+            "params": {
+              "internalWidthMm": 25,
+              "minTireWidthMm": 45,
+              "maxTireWidthMm": 65
+            }
+          },
+          {
+            "role": "spoke_holes",
+            "spec": "32"
+          }
+        ],
+        "sourceUrl": "https://velocityusa.com/products/cliffhanger-rim-26",
+        "variantNote": "Standard 26\" 32H SKUs: 4000-55932 / 4000M-55932 (Black), 4001-55932 / 4001M-55932 (Silver), 4011-55932 / 4011M-55932 (Polished)."
+      },
+      {
+        "id": "openbikespec.org/part/velocity/cliffhanger-26-36h",
+        "name": "Velocity Cliffhanger Rim (26\", 36H)",
+        "tags": [
+          "touring",
+          "commuter",
+          "mtb",
+          "bikepacking",
+          "alloy",
+          "26",
+          "rim-brake",
+          "tubeless"
+        ],
+        "variantSpecs": "26 in (ETRTO 559x25), 36 holes, 535.0mm ERD",
+        "weightGrams": 600,
+        "weightSource": "claimed",
+        "interfaces": [
+          {
+            "role": "wheel_bsd",
+            "spec": "559",
+            "params": {
+              "internalWidthMm": 25,
+              "minTireWidthMm": 45,
+              "maxTireWidthMm": 65
+            }
+          },
+          {
+            "role": "spoke_holes",
+            "spec": "36"
+          }
+        ],
+        "sourceUrl": "https://velocityusa.com/products/cliffhanger-rim-26",
+        "variantNote": "Standard 26\" 36H SKUs: 4000-55936 / 4000M-55936 (Black), 4001-55936 / 4001M-55936 (Silver), 4011-55936 / 4011M-55936 (Polished)."
+      },
+      {
+        "id": "openbikespec.org/part/velocity/cliffhanger-24-32h",
+        "name": "Velocity Cliffhanger Rim (24\", 32H)",
+        "tags": [
+          "touring",
+          "commuter",
+          "cargo",
+          "alloy",
+          "24",
+          "rim-brake",
+          "tubeless"
+        ],
+        "variantSpecs": "24 in (ETRTO 507x25), 32 holes, 484.0mm ERD",
+        "weightGrams": 530,
+        "weightSource": "claimed",
+        "interfaces": [
+          {
+            "role": "wheel_bsd",
+            "spec": "507",
+            "params": {
+              "internalWidthMm": 25,
+              "minTireWidthMm": 45,
+              "maxTireWidthMm": 65
+            }
+          },
+          {
+            "role": "spoke_holes",
+            "spec": "32"
+          }
+        ],
+        "sourceUrl": "https://velocityusa.com/products/cliffhanger-rim-24",
+        "variantNote": "HTML Rim Specs table lists 530.0 g (Shopify variant JSON lists 600 g, conflicting with the published Rim Specs weight). Standard 24\" 32H SKUs: 4000-50732 / 4000M-50732 (Black), 4001-50732 / 4001M-50732 (Silver), 4011-50732 / 4011M-50732 (Polished)."
+      },
+      {
+        "id": "openbikespec.org/part/velocity/cliffhanger-24-36h",
+        "name": "Velocity Cliffhanger Rim (24\", 36H)",
+        "tags": [
+          "touring",
+          "commuter",
+          "cargo",
+          "alloy",
+          "24",
+          "rim-brake",
+          "tubeless"
+        ],
+        "variantSpecs": "24 in (ETRTO 507x25), 36 holes, 484.0mm ERD",
+        "weightGrams": 530,
+        "weightSource": "claimed",
+        "interfaces": [
+          {
+            "role": "wheel_bsd",
+            "spec": "507",
+            "params": {
+              "internalWidthMm": 25,
+              "minTireWidthMm": 45,
+              "maxTireWidthMm": 65
+            }
+          },
+          {
+            "role": "spoke_holes",
+            "spec": "36"
+          }
+        ],
+        "sourceUrl": "https://velocityusa.com/products/cliffhanger-rim-24",
+        "variantNote": "HTML Rim Specs table lists 530.0 g (Shopify variant JSON lists 600 g, conflicting with the published Rim Specs weight). Standard 24\" 36H SKUs: 4000-50736 / 4000M-50736 (Black), 4001-50736 / 4001M-50736 (Silver), 4011-50736 / 4011M-50736 (Polished)."
+      },
+      {
+        "id": "openbikespec.org/part/velocity/cliffhanger-20-24h",
+        "name": "Velocity Cliffhanger Rim (20\", 24H)",
+        "tags": [
+          "touring",
+          "commuter",
+          "cargo",
+          "folding",
+          "alloy",
+          "20",
+          "rim-brake",
+          "tubeless"
+        ],
+        "variantSpecs": "20 x 1.5 in (ETRTO 406x25), 24 holes, 381.0mm ERD",
+        "weightGrams": 430,
+        "weightSource": "claimed",
+        "interfaces": [
+          {
+            "role": "wheel_bsd",
+            "spec": "406",
+            "params": {
+              "internalWidthMm": 25,
+              "minTireWidthMm": 45,
+              "maxTireWidthMm": 65
+            }
+          },
+          {
+            "role": "spoke_holes",
+            "spec": "24"
+          }
+        ],
+        "sourceUrl": "https://velocityusa.com/products/cliffhanger-rim-20-x-1-5",
+        "variantNote": "Standard 20\" 24H SKUs: 4000-40624 / 4000M-40624 (Black), 4001-40624 / 4001M-40624 (Silver), 4011-40624 / 4011M-40624 (Polished)."
+      },
+      {
+        "id": "openbikespec.org/part/velocity/cliffhanger-20-28h",
+        "name": "Velocity Cliffhanger Rim (20\", 28H)",
+        "tags": [
+          "touring",
+          "commuter",
+          "cargo",
+          "folding",
+          "alloy",
+          "20",
+          "rim-brake",
+          "tubeless"
+        ],
+        "variantSpecs": "20 x 1.5 in (ETRTO 406x25), 28 holes, 381.0mm ERD",
+        "weightGrams": 430,
+        "weightSource": "claimed",
+        "interfaces": [
+          {
+            "role": "wheel_bsd",
+            "spec": "406",
+            "params": {
+              "internalWidthMm": 25,
+              "minTireWidthMm": 45,
+              "maxTireWidthMm": 65
+            }
+          },
+          {
+            "role": "spoke_holes",
+            "spec": "28"
+          }
+        ],
+        "sourceUrl": "https://velocityusa.com/products/cliffhanger-rim-20-x-1-5",
+        "variantNote": "Standard 20\" 28H SKUs: 4000-40628 / 4000M-40628 (Black), 4001-40628 / 4001M-40628 (Silver), 4011-40628 / 4011M-40628 (Polished)."
+      },
+      {
+        "id": "openbikespec.org/part/velocity/cliffhanger-20-32h",
+        "name": "Velocity Cliffhanger Rim (20\", 32H)",
+        "tags": [
+          "touring",
+          "commuter",
+          "cargo",
+          "folding",
+          "alloy",
+          "20",
+          "rim-brake",
+          "tubeless"
+        ],
+        "variantSpecs": "20 x 1.5 in (ETRTO 406x25), 32 holes, 381.0mm ERD",
+        "weightGrams": 430,
+        "weightSource": "claimed",
+        "interfaces": [
+          {
+            "role": "wheel_bsd",
+            "spec": "406",
+            "params": {
+              "internalWidthMm": 25,
+              "minTireWidthMm": 45,
+              "maxTireWidthMm": 65
+            }
+          },
+          {
+            "role": "spoke_holes",
+            "spec": "32"
+          }
+        ],
+        "sourceUrl": "https://velocityusa.com/products/cliffhanger-rim-20-x-1-5",
+        "variantNote": "Standard 20\" 32H SKUs: 4000-40632 / 4000M-40632 (Black), 4001-40632 / 4001M-40632 (Silver), 4011-40632 / 4011M-40632 (Polished)."
+      },
+      {
+        "id": "openbikespec.org/part/velocity/cliffhanger-20-36h",
+        "name": "Velocity Cliffhanger Rim (20\", 36H)",
+        "tags": [
+          "touring",
+          "commuter",
+          "cargo",
+          "folding",
+          "alloy",
+          "20",
+          "rim-brake",
+          "tubeless"
+        ],
+        "variantSpecs": "20 x 1.5 in (ETRTO 406x25), 36 holes, 381.0mm ERD",
+        "weightGrams": 430,
+        "weightSource": "claimed",
+        "interfaces": [
+          {
+            "role": "wheel_bsd",
+            "spec": "406",
+            "params": {
+              "internalWidthMm": 25,
+              "minTireWidthMm": 45,
+              "maxTireWidthMm": 65
+            }
+          },
+          {
+            "role": "spoke_holes",
+            "spec": "36"
+          }
+        ],
+        "sourceUrl": "https://velocityusa.com/products/cliffhanger-rim-20-x-1-5",
+        "variantNote": "Standard 20\" 36H SKUs: 4000-40636 / 4000M-40636 (Black), 4001-40636 / 4001M-40636 (Silver), 4011-40636 / 4011M-40636 (Polished)."
+      }
+    ]
+  }
+}
