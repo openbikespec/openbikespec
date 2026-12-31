@@ -4,16 +4,24 @@ All notable changes to the `openbikespec` package are documented in this file.
 
 This package follows Semantic Versioning while pre-1.0. The JSON wire format `specVersion` remains `"openbikespec/v0.1"`.
 
-## [Unreleased]
+## [0.5.1] - 2026-12-31
 
 ### Added
 
+* **`.bikespec` build format and `Build.items`:** Added `.bikespec` plain-JSON build files (`Build.items` part-ID references alongside inline `Build.parts`, `quantity` support, and Layer 2/3 validation) with export, import, and URL sharing in `site/swapper.html`.
+* **`crown_race.params.angleDeg` and Layer 3 mismatch check:** Added optional inner crown-race bevel angle (`angleDeg`, e.g., `36` or `45` deg) to `spec/v0.1/registries/interfaces.json` with hard `mismatch` enforcement in `src/compatibility.ts` when both headset and integrated-race fork declare conflicting angles, backfilled across 4 headsets (9 variants) and 9 integrated-race forks.
 * **Interactive Catalog Browser (`site/catalog.html`):** Browse frames, parts, and bundles from `catalog-families-v0.1.json` with size-geometry matrices, frame-fit filtering via `compatibility.js`, concrete/family JSON inspection, and cross-links to the Playground and Glossary.
-* **Pre-1.0 status notice (`site/index.html`):** Summarizes experimental sections (`Build`, `Frame.profile`) and deferred modeling decisions with a link to `docs/GOVERNANCE.md`.
+* **Pre-1.0 status notice and site metadata:** Added evolving pre-1.0 notice (`site/index.html`) plus `sitemap.xml`, `robots.txt`, `llms.txt`, and canonical metadata across hosted pages.
+* **Catalog expansion (243 frames in 45 families, 584 parts including 24 families, 27 bundles):** Added Lauf Seigla (with Grit 3rd Gen and JAF 2nd Gen forks), Ritchey Outback 2025, Sklar PBJ, Wilde Supertramp gen2, and Trek Marlin Gen 3 framesets, plus headsets (Chris King InSet 7, Wolf Tooth Performance ZS, Cane Creek 40 EC34), rims (DT Swiss R 470 & XM 481, WTB KOM Tough i30, Velocity Cliffhanger), brake levers (Shimano BL-MT200 & BL-M7100, Paul Love Lever), saddles (WTB Volt, Fizik Tempo Argo R5, Ergon SM Pro Men), grips (ESI Chunky, Ergon GA3, Wolf Tooth Fat Paw), and Rene Herse Fleecer Ridge TC 700x55.
 
 ### Changed
 
-* **Documentation and site sync:** Updated `site/quickstart.html`, `site/glossary.html`, `site/swapper.html`, `site/index.html`, `README.md`, `CONTRIBUTING.md`, `.agents/skills/catalog-import/SKILL.md`, and `docs/` to align with v0.4.0–v0.5.0 family documents, dual indexes, zero-dependency SDK subpaths, compatibility warning codes, and canonical brand-slug rules.
+* **Documentation and site sync:** Updated `site/quickstart.html`, `site/glossary.html`, `site/swapper.html`, `site/index.html`, `README.md`, `CONTRIBUTING.md`, `.agents/skills/catalog-import/SKILL.md`, and `docs/` to align with v0.5.0–v0.5.1 family documents, `.bikespec` builds, dual indexes, zero-dependency SDK subpaths, compatibility warning codes, and canonical brand-slug rules.
+
+### Fixed
+
+* **Mobile site layout:** Fixed mobile-viewport overflow, top navigation wrapping, and control alignment across `site/`.
+* **Lauf Seigla headset bevel mismatch in tests:** Updated Lauf Seigla build tests to pair Lauf's 45-deg integrated carbon forks with the matching 45-deg Chris King DropSet 2 instead of the 36-deg Cane Creek 40 IS42/IS52.
 
 ## [0.5.0] - 2026-12-30
 
