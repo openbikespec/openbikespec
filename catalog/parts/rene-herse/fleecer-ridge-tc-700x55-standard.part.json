@@ -1,0 +1,47 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/rene-herse/fleecer-ridge-tc-700x55-standard",
+    "name": "Rene Herse Fleecer Ridge TC 700Cx55 (Standard)",
+    "type": "tire",
+    "tags": [
+      "gravel",
+      "bikepacking",
+      "700c",
+      "29er",
+      "tubeless",
+      "knobby"
+    ],
+    "brand": "Rene Herse",
+    "model": "Fleecer Ridge TC",
+    "specs": "29\" x 2.2\" / 700Cx55 (ETRTO 55-622), Standard casing, tan sidewalls, Tubeless-Compatible folding clincher, 19-30mm internal rim width (hooked or hookless; also approved for Zipp 303 XPLR and ENVE G SES 30-35mm internal rims), 55 psi / 3.8 bar max (tubed and tubeless)",
+    "weightGrams": 595,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "wheel_bsd",
+        "spec": "622"
+      }
+    ],
+    "provenance": {
+      "originCountries": [
+        "JP"
+      ]
+    },
+    "sourceUrl": "https://www.renehersecycles.com/shop/components/tires/700c/700c-x-55-fleecer-ridge/",
+    "asOf": "2026-12-30",
+    "notes": "Standard casing (tan sidewalls, 595g claimed); Extralight (tan sidewalls, 545g), Endurance (dark tan sidewalls, 645g), and Endurance Plus (dark tan sidewalls, 665g) casings share the same 55-622 fit dimensions. Made in Japan. Approved on Zipp 303 XPLR and ENVE G SES (30-35mm internal width) beyond base 19-30mm range. Actual width approx. 56mm on 21mm internal rim and 57mm on 23mm internal rim (+0.5mm tubeless, +1mm Extralight). SKU omitted because not visibly printed on product page.",
+    "tire": {
+      "bsdMm": 622,
+      "widthMm": 55,
+      "tubelessReady": true,
+      "recommendedRimWidthMm": {
+        "min": 19,
+        "max": 30
+      },
+      "hooklessCompatible": true,
+      "maxHooklessPressureBar": 3.8
+    }
+  }
+}
