@@ -16,7 +16,7 @@
       },
       {
         "role": "brake_actuation",
-        "spec": "hydraulic_dot"
+        "spec": "hydraulic_dot_sram"
       },
       {
         "role": "shift_actuation",

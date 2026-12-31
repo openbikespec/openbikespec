@@ -282,14 +282,16 @@
       "role": "brake_actuation",
       "matingPair": "Brake lever <-> Brake caliper",
       "positions": ["front", "rear"],
-      "description": "Brake actuation fluid or cable-pull standard shared by mating brake levers and calipers.",
+      "description": "Brake actuation fluid or cable-pull standard shared by mating brake levers and calipers. Aftermarket conversion calipers (for example, Hope RX4-SR DOT for SRAM or RX4-SH for Shimano mineral) declare the target lever system's token, not the caliper brand.",
       "canonicalSpecs": [
         "hydraulic_mineral_shimano",
         "hydraulic_mineral_shimano_lv",
         "hydraulic_mineral_sram",
         "hydraulic_mineral_magura",
         "hydraulic_mineral_trp",
-        "hydraulic_dot",
+        "hydraulic_dot_sram",
+        "hydraulic_dot_hope",
+        "hydraulic_dot_hayes",
         "cable_short_pull",
         "cable_long_pull"
       ],
@@ -299,11 +301,15 @@
         "hydraulic_mineral_sram",
         "hydraulic_mineral_magura",
         "hydraulic_mineral_trp",
-        "hydraulic_dot"
+        "hydraulic_dot_sram",
+        "hydraulic_dot_hope",
+        "hydraulic_dot_hayes"
       ],
       "standards": [
         { "name": "Shimano Hydraulic Mineral Oil / Low-Viscosity Mineral Oil" },
         { "name": "SRAM Maxima Mineral Oil / DOT 5.1" },
+        { "name": "Hope DOT 4 / DOT 5.1" },
+        { "name": "Hayes DOT 4 / DOT 5.1" },
         { "name": "Magura Royal Blood Mineral Oil" },
         { "name": "TRP / Tektro Hydraulic Mineral Oil" },
         { "name": "Short-pull / Long-pull mechanical brake cable actuation" }

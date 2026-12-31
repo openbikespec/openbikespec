@@ -77,7 +77,10 @@ describe('OpenBikeSpec registries, validator, and catalog hygiene', () => {
     expect(isCanonicalInterfaceSpec('brake_actuation', 'hydraulic_mineral_shimano_lv')).toBe(true);
     expect(isCanonicalInterfaceSpec('brake_actuation', 'hydraulic_mineral_magura')).toBe(true);
     expect(isCanonicalInterfaceSpec('brake_actuation', 'hydraulic_mineral_trp')).toBe(true);
-    expect(isCanonicalInterfaceSpec('brake_actuation', 'hydraulic_dot')).toBe(true);
+    expect(isCanonicalInterfaceSpec('brake_actuation', 'hydraulic_dot_sram')).toBe(true);
+    expect(isCanonicalInterfaceSpec('brake_actuation', 'hydraulic_dot_hope')).toBe(true);
+    expect(isCanonicalInterfaceSpec('brake_actuation', 'hydraulic_dot_hayes')).toBe(true);
+    expect(isCanonicalInterfaceSpec('brake_actuation', 'hydraulic_dot')).toBe(false);
     expect(INTERFACE_ROLES.has('shift_actuation')).toBe(true);
     expect(isCanonicalInterfaceSpec('shift_actuation', 'shimano_mtb_12_mech')).toBe(true);
     expect(isCanonicalInterfaceSpec('shift_actuation', 'shimano_linkglide_11_mech')).toBe(true);

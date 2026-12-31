@@ -309,7 +309,7 @@ describe('interface matching and bundle compatibility', () => {
         {
           name: 'Rival AXS Lever',
           type: 'shift_brake_lever',
-          interfaces: [{ role: 'brake_actuation', spec: 'hydraulic_dot' }],
+          interfaces: [{ role: 'brake_actuation', spec: 'hydraulic_dot_sram' }],
         },
         {
           name: 'DB8 Brake',
@@ -413,6 +413,44 @@ describe('interface matching and bundle compatibility', () => {
     );
     expect(mulletTires.status).toBe('compatible');
     expect(mulletTires.mismatches).toEqual([]);
+  });
+
+  it('brand-isolates hydraulic DOT brake actuation between SRAM, Hope, and Hayes', () => {
+    const sramVsHope = evaluateBuildCompatibility(
+      [
+        {
+          name: 'Rival AXS Lever',
+          type: 'shift_brake_lever',
+          interfaces: [{ role: 'brake_actuation', spec: 'hydraulic_dot_sram' }],
+        },
+        {
+          name: 'Tech 4 E4 Brake',
+          type: 'brake',
+          interfaces: [{ role: 'brake_actuation', spec: 'hydraulic_dot_hope' }],
+        },
+      ],
+      frameInterfaces,
+    );
+    expect(sramVsHope.status).toBe('mismatch');
+    expect(sramVsHope.mismatches[0].peerPartName).toBe('Tech 4 E4 Brake');
+
+    const sramVsHayes = evaluateBuildCompatibility(
+      [
+        {
+          name: 'Rival AXS Lever',
+          type: 'shift_brake_lever',
+          interfaces: [{ role: 'brake_actuation', spec: 'hydraulic_dot_sram' }],
+        },
+        {
+          name: 'Dominion A4 Brake',
+          type: 'brake',
+          interfaces: [{ role: 'brake_actuation', spec: 'hydraulic_dot_hayes' }],
+        },
+      ],
+      frameInterfaces,
+    );
+    expect(sramVsHayes.status).toBe('mismatch');
+    expect(sramVsHayes.mismatches[0].peerPartName).toBe('Dominion A4 Brake');
   });
 
   it('checks Interface.params bounds for handlebar_clamp and axle thread pitch', () => {
