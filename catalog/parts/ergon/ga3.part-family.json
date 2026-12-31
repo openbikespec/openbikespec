@@ -1,0 +1,51 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part_family",
+  "partFamily": {
+    "base": {
+      "type": "grip",
+      "tags": [
+        "mtb",
+        "touring",
+        "ergonomic",
+        "lock-on"
+      ],
+      "brand": "Ergon",
+      "model": "GA3",
+      "specs": "Mini-wing ergonomic lock-on grip, black anodized aluminum clamp, GravityControl Rubber, left/right specific, sold as pair",
+      "weightGrams": null,
+      "provenance": {
+        "originCountries": [],
+        "originNote": "Official pages state the GravityControl Rubber compound is made in Germany, but do not specify country of manufacture for the complete assembled grip."
+      },
+      "sourceUrl": "https://ergonbike.shop/collections/grips/products/ergon-ga3-1",
+      "asOf": "2026-12-31"
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/part/ergon/ga3-small",
+        "name": "Ergon GA3 Grips (Small 31mm, Pair)",
+        "variantSpecs": "Size Small (31 mm diameter + mini-wing, glove sizes 6.5-8.5), 136 mm length, 22.2 mm handlebar diameter, 129 mm minimum straight bar space per side, inboard clamp (3 Nm, 3 mm hex), carbon bar compatible (do not use carbon paste), -10 to +20 deg rotation adjustment, replaceable end plugs",
+        "notes": "Official manual ERG_MAN_GA3_10_2019 (manual_ga3_190926_2019.pdf, titled GA3-S / GA3-L) specifies 22.2 mm handlebar diameter, 3 Nm clamp torque (3 mm hex) on handlebars certified for that torque, alcohol/isopropanol bar degreasing, unconditional prohibition on carbon paste when mounting, and -10 to +20 deg rotation adjustment. Standard GA3 is marked as a closeout item replaced by GMS on ergonbike.shop. Weight omitted because ergonbike.shop/products/ergon-ga3-1.json omits weight for Small (grams: 0). Variant SKU omitted because SKUs vary across 7 colorways on ergonbike.shop (Black MPN 42410088; Risky Red 42410788; Midsummer Blue 42410888; Yellow Mellow 42410388; Nightride Blue 42410488; Purple Reign 42410588; Juicy Orange 42410688)."
+      },
+      {
+        "id": "openbikespec.org/part/ergon/ga3-large",
+        "name": "Ergon GA3 Grips (Large 33mm, Pair)",
+        "variantSpecs": "Size Large (33 mm diameter + mini-wing, glove sizes 8.5-10.5), 136 mm length, 22.2 mm handlebar diameter, 129 mm minimum straight bar space per side, inboard clamp (3 Nm, 3 mm hex), carbon bar compatible (do not use carbon paste), -10 to +20 deg rotation adjustment, replaceable end plugs",
+        "sourceUrl": "https://www.ergonbike.com/en/product-overview/grips/ga3/42411188",
+        "notes": "Official manual ERG_MAN_GA3_10_2019 (manual_ga3_190926_2019.pdf, titled GA3-S / GA3-L) specifies 22.2 mm handlebar diameter, 3 Nm clamp torque (3 mm hex) on handlebars certified for that torque, alcohol/isopropanol bar degreasing, unconditional prohibition on carbon paste when mounting, and -10 to +20 deg rotation adjustment. Standard GA3 is marked as a closeout item replaced by GMS on ergonbike.shop. Weight omitted because ergonbike.com (42411188 JSON-LD weight: 0) and ergonbike.shop (ergon-ga3-1.json grams: 0) omit weight for Large. Variant SKU omitted because SKUs vary across 7 colorways (Black MPN 42411088; Risky Red MPN 42411188, GTIN-13 4260477068736; Midsummer Blue 42411288; Yellow Mellow 42411388; Nightride Blue 42411488; Purple Reign 42411588; Juicy Orange 42411688)."
+      },
+      {
+        "id": "openbikespec.org/part/ergon/ga3-single-twist-shift",
+        "name": "Ergon GA3 Single Twist Shift Grips (One Size, Pair)",
+        "model": "GA3 Single Twist Shift",
+        "sku": "42410288",
+        "variantSpecs": "Single Twist Shift (One Size, Black, for one-sided twist shifter compatibility)",
+        "weightGrams": 110,
+        "weightSource": "claimed",
+        "sourceUrl": "https://www.ergonbike.com/en/product-overview/grips/ga3/42410288",
+        "notes": "Claimed weight is 110 g per pair (Black, One Size, GTIN-13 4260477067685). Clamp-location wording (42410288 mentions both rubber-sheathed outer clamps and the internal aluminum clamp of the GA series), handlebar clamp diameter, torque, grip length, and outer diameter are deferred because the GA3 Single Twist Shift manual (RSPO_ER_MA_GRIP_MANUAL_GA3_STS_20250809_web.pdf) was not verified and 42410288 does not publish those dimensions."
+      }
+    ]
+  }
+}
