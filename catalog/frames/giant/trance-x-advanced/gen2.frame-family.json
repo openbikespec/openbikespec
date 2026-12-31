@@ -105,10 +105,6 @@
         {
           "role": "rear_shock",
           "spec": "185x52.5-trunnion",
-          "params": {
-            "eyeToEyeMm": 185,
-            "strokeMm": 52.5
-          },
           "note": "Trunnion upper mount (54mm x M10, no bushing required per Giant 2023-2026 Dual Suspension User Manual); lower eyelet hardware dimensions unpublished."
         }
       ],

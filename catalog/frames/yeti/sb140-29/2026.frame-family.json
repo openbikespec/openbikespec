@@ -103,9 +103,7 @@
           "role": "rear_shock",
           "spec": "210x55",
           "params": {
-            "eyeToEyeMm": 210,
-            "strokeMm": 55,
-            "upperHardwareMm": "36x8"
+            "upperHardwareMm": "8x36"
           },
           "note": "Front (air-can) eyelet uses M8x36mm hardware; rear (shaft) eyelet uses custom Yeti shock eyelet spacer (300030374) on 60mm shock extender."
         }

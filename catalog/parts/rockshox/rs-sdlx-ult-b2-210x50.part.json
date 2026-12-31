@@ -19,11 +19,7 @@
     "interfaces": [
       {
         "role": "rear_shock",
-        "spec": "210x50",
-        "params": {
-          "eyeToEyeMm": 210,
-          "strokeMm": 50
-        }
+        "spec": "210x50"
       }
     ],
     "provenance": {

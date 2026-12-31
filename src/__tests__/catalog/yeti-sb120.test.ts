@@ -114,9 +114,7 @@ describe('Yeti SB120 (MY27) frame family', () => {
       const shockIface = frame.interfaces?.find((i) => i.role === 'rear_shock');
       expect(shockIface?.spec).toBe('190x45');
       expect(shockIface?.params).toEqual({
-        eyeToEyeMm: 190,
-        strokeMm: 45,
-        upperHardwareMm: '36x8',
+        upperHardwareMm: '8x36',
       });
     }
   });

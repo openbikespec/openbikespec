@@ -29,11 +29,7 @@
         "interfaces": [
           {
             "role": "rear_shock",
-            "spec": "190x45",
-            "params": {
-              "eyeToEyeMm": 190,
-              "strokeMm": 45
-            }
+            "spec": "190x45"
           }
         ]
       },
@@ -54,11 +50,7 @@
         "interfaces": [
           {
             "role": "rear_shock",
-            "spec": "210x55",
-            "params": {
-              "eyeToEyeMm": 210,
-              "strokeMm": 55
-            }
+            "spec": "210x55"
           }
         ]
       }

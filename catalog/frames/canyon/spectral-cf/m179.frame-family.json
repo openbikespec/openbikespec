@@ -69,10 +69,6 @@
         {
           "role": "rear_shock",
           "spec": "210x55",
-          "params": {
-            "eyeToEyeMm": 210,
-            "strokeMm": 55
-          },
           "note": "Uses Canyon rear shock mounting kit GP7364-01 (10012733); eyelet bushing dimensions unpublished on product page."
         }
       ],

@@ -72,9 +72,7 @@
           "role": "rear_shock",
           "spec": "185x55-trunnion",
           "params": {
-            "eyeToEyeMm": 185,
-            "strokeMm": 55,
-            "lowerHardwareMm": "40x8"
+            "lowerHardwareMm": "8x40"
           },
           "note": "Trunnion upper mount (54x10mm, M10x1x19mm bolts W5270031); lower eyelet uses 40x8mm hardware with Mino Link progression chip (M8x1x60mm bolt W5274968)."
         }

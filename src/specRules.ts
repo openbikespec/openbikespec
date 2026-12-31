@@ -14,6 +14,7 @@ import {
   MOUNT_KINDS,
   MOUNT_LOCATIONS,
   PART_TYPES,
+  getInterfaceParamPattern,
   getInterfaceRoleDefinition,
   isAllowedInterfacePosition,
   isCanonicalInterfaceSpec,
@@ -323,8 +324,34 @@ function checkInterfaces(
             message: `Invalid type for ${role}.params.${paramKey} (expected ${expectedType}, got ${typeof paramValue}).`,
             code: 'NON_CANONICAL_INTERFACE_PARAM',
           });
+        } else if (typeof paramValue === 'string') {
+          const paramPattern = getInterfaceParamPattern(role, paramKey);
+          if (paramPattern && !paramPattern.test(paramValue)) {
+            warnings.push({
+              layer: 2,
+              path: `${basePath}/${index}/params/${paramKey}`,
+              message: `Non-canonical ${paramKey} "${paramValue}" for ${role} (expected pattern ${paramPattern.source}).`,
+              code: 'NON_CANONICAL_INTERFACE_PARAM',
+            });
+          }
         }
       }
+    }
+
+    if (
+      role === 'rear_shock' &&
+      typeof spec === 'string' &&
+      spec.endsWith('-trunnion') &&
+      isRecord(entry.params) &&
+      entry.params.upperHardwareMm !== undefined
+    ) {
+      warnings.push({
+        layer: 2,
+        path: `${basePath}/${index}/params/upperHardwareMm`,
+        message:
+          'Trunnion rear_shock specs ("-trunnion") must omit upperHardwareMm because the upper mount bolts directly without eyelet hardware.',
+        code: 'TRUNNION_UPPER_HARDWARE',
+      });
     }
   });
 }

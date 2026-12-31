@@ -491,6 +491,7 @@ export interface InterfaceRoleDefinition {
   exampleSpecs: string[];
   optionalParams?: string[];
   paramTypes?: Record<string, 'number' | 'string' | 'boolean' | readonly string[]>;
+  paramPatterns?: Record<string, string>;
   standards: StandardReference[];
 }
 

@@ -6258,12 +6258,12 @@ describe('catalog consumer robustness', () => {
     const helm160 = getPart('openbikespec.org/part/cane-creek/helm-mkii-air-29-160mm-44mm');
 
     const expectedShocks = [
-      { part: kitsuma210x55, sku: 'BCD2004', spec: '210x55', eye: 210, stroke: 55 },
-      { part: kitsuma230x60, sku: 'BCD2006', spec: '230x60', eye: 230, stroke: 60 },
-      { part: kitsuma230x65, sku: 'BCD2008', spec: '230x65', eye: 230, stroke: 65 },
-      { part: kitsuma205Trunnion, sku: 'BCD2018', spec: '205x60-trunnion', eye: 205, stroke: 60 },
+      { part: kitsuma210x55, sku: 'BCD2004', spec: '210x55' },
+      { part: kitsuma230x60, sku: 'BCD2006', spec: '230x60' },
+      { part: kitsuma230x65, sku: 'BCD2008', spec: '230x65' },
+      { part: kitsuma205Trunnion, sku: 'BCD2018', spec: '205x60-trunnion' },
     ];
-    for (const { part, sku, spec, eye, stroke } of expectedShocks) {
+    for (const { part, sku, spec } of expectedShocks) {
       expect(part.type).toBe('rear_shock');
       expect(part.brand).toBe('Cane Creek');
       expect(part.model).toBe('Kitsuma G2 Air');
@@ -6273,7 +6273,7 @@ describe('catalog consumer robustness', () => {
       expect(part.provenance?.originCountries).toEqual(['US']);
       const shockIface = part.interfaces?.find((i) => i.role === 'rear_shock');
       expect(shockIface?.spec).toBe(spec);
-      expect(shockIface?.params).toEqual({ eyeToEyeMm: eye, strokeMm: stroke });
+      expect(shockIface?.params).toBeUndefined();
     }
 
     for (const { part, travelMm, axleToCrownMm } of [
@@ -12240,7 +12240,6 @@ describe('catalog consumer robustness', () => {
         {
           role: 'rear_shock',
           spec: '205x65-trunnion',
-          params: { eyeToEyeMm: 205, strokeMm: 65 },
         },
       ],
     };

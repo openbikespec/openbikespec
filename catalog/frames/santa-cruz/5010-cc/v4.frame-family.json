@@ -93,10 +93,8 @@
           "role": "rear_shock",
           "spec": "210x50",
           "params": {
-            "eyeToEyeMm": 210,
-            "strokeMm": 50,
-            "upperHardwareMm": "25x8",
-            "lowerHardwareMm": "30x8"
+            "upperHardwareMm": "8x25",
+            "lowerHardwareMm": "8x30"
           }
         }
       ],

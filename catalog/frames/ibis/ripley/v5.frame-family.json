@@ -99,11 +99,7 @@
         },
         {
           "role": "rear_shock",
-          "spec": "210x52.5",
-          "params": {
-            "eyeToEyeMm": 210,
-            "strokeMm": 52.5
-          }
+          "spec": "210x52.5"
         }
       ],
       "provenance": {

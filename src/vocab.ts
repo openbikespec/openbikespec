@@ -23,6 +23,7 @@ const canonicalSpecsByRole = new Map<string, ReadonlySet<string>>();
 const specPatternByRole = new Map<string, RegExp>();
 const allowedPositionsByRole = new Map<string, ReadonlySet<string>>();
 const optionalParamsByRole = new Map<string, ReadonlySet<string>>();
+const paramPatternsByRole = new Map<string, ReadonlyMap<string, RegExp>>();
 
 for (const entry of INTERFACE_REGISTRY.roles) {
   if (entry.canonicalSpecs && entry.canonicalSpecs.length > 0) {
@@ -36,6 +37,15 @@ for (const entry of INTERFACE_REGISTRY.roles) {
   }
   if (entry.optionalParams && entry.optionalParams.length > 0) {
     optionalParamsByRole.set(entry.role, new Set(entry.optionalParams));
+  }
+  if (entry.paramPatterns) {
+    const patterns = new Map<string, RegExp>();
+    for (const [paramKey, pattern] of Object.entries(entry.paramPatterns)) {
+      patterns.set(paramKey, new RegExp(pattern));
+    }
+    if (patterns.size > 0) {
+      paramPatternsByRole.set(entry.role, patterns);
+    }
   }
 }
 
@@ -63,6 +73,10 @@ export function isKnownInterfaceParam(role: string, paramKey: string): boolean {
   }
   const allowed = optionalParamsByRole.get(role);
   return allowed ? allowed.has(paramKey) : false;
+}
+
+export function getInterfaceParamPattern(role: string, paramKey: string): RegExp | undefined {
+  return paramPatternsByRole.get(role)?.get(paramKey);
 }
 
 /**

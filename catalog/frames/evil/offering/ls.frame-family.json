@@ -89,11 +89,9 @@
           "role": "rear_shock",
           "spec": "185x55-trunnion",
           "params": {
-            "eyeToEyeMm": 185,
-            "strokeMm": 55,
-            "lowerHardwareMm": "20x8"
+            "lowerHardwareMm": "8x20"
           },
-          "note": "Trunnion upper mount; lower eyelet uses 20x8mm (published as 8x20mm) hardware. Offering LS Exploded View lists RockShox Super Deluxe Ultimate RCT 185x55mm Trunnion (00.4118.295.219, tune RS SDLX ULT RCT185X55 DB0 LLC 380TS B2); Evil also approves FOX FLOAT X2 and DPX2 185x55mm trunnion shocks."
+          "note": "Trunnion upper mount; lower eyelet uses 8x20mm hardware. Offering LS Exploded View lists RockShox Super Deluxe Ultimate RCT 185x55mm Trunnion (00.4118.295.219, tune RS SDLX ULT RCT185X55 DB0 LLC 380TS B2); Evil also approves FOX FLOAT X2 and DPX2 185x55mm trunnion shocks."
         }
       ],
       "provenance": {

@@ -876,6 +876,70 @@ describe('OpenBikeSpec registries, validator, and catalog hygiene', () => {
     expect(isKnownInterfaceParam('seatpost', 'minInsertionMm')).toBe(true);
     expect(isKnownInterfaceParam('seatpost', 'maxInsertionMm')).toBe(true);
     expect(isKnownInterfaceParam('seatpost', 'dropperRouting')).toBe(true);
+    expect(isKnownInterfaceParam('rear_shock', 'eyeToEyeMm')).toBe(false);
+    expect(isKnownInterfaceParam('rear_shock', 'strokeMm')).toBe(false);
+    expect(isKnownInterfaceParam('rear_shock', 'upperHardwareMm')).toBe(true);
+    expect(isKnownInterfaceParam('rear_shock', 'lowerHardwareMm')).toBe(true);
+
+    for (const hw of ['8x30', '10x40', '6x22', '8x21.84', '8x15.75', '8x19.05', '8x31.75']) {
+      const validShock = validateDocument({
+        specVersion: SPEC_VERSION,
+        kind: 'frame',
+        frame: {
+          name: `Valid Shock Hardware (${hw})`,
+          interfaces: [
+            { role: 'rear_shock', spec: '210x55', params: { upperHardwareMm: hw, lowerHardwareMm: hw } },
+          ],
+        },
+      });
+      expect(validShock.valid, hw).toBe(true);
+      expect(validShock.warnings, hw).toEqual([]);
+    }
+
+    for (const badHw of ['30x8', '40x10', '12x30', '8x30mm']) {
+      const invalidShock = validateDocument({
+        specVersion: SPEC_VERSION,
+        kind: 'frame',
+        frame: {
+          name: `Invalid Shock Hardware (${badHw})`,
+          interfaces: [{ role: 'rear_shock', spec: '210x55', params: { upperHardwareMm: badHw } }],
+        },
+      });
+      expect(invalidShock.valid, badHw).toBe(true);
+      expect(invalidShock.warnings.map((w) => w.code), badHw).toContain(
+        'NON_CANONICAL_INTERFACE_PARAM',
+      );
+    }
+
+    const trunnionUpperHw = validateDocument({
+      specVersion: SPEC_VERSION,
+      kind: 'frame',
+      frame: {
+        name: 'Trunnion Upper Hardware Frame',
+        interfaces: [
+          {
+            role: 'rear_shock',
+            spec: '185x55-trunnion',
+            params: { upperHardwareMm: '8x30', lowerHardwareMm: '8x30' },
+          },
+        ],
+      },
+    });
+    expect(trunnionUpperHw.valid).toBe(true);
+    expect(trunnionUpperHw.warnings.map((w) => w.code)).toContain('TRUNNION_UPPER_HARDWARE');
+
+    const trunnionLowerOnly = validateDocument({
+      specVersion: SPEC_VERSION,
+      kind: 'frame',
+      frame: {
+        name: 'Trunnion Lower Hardware Frame',
+        interfaces: [
+          { role: 'rear_shock', spec: '185x55-trunnion', params: { lowerHardwareMm: '8x30' } },
+        ],
+      },
+    });
+    expect(trunnionLowerOnly.valid).toBe(true);
+    expect(trunnionLowerOnly.warnings).toEqual([]);
     expect(isCanonicalInterfaceSpec('freehub', 'HG-L2')).toBe(true);
     expect(isCanonicalInterfaceSpec('chain_profile', 'sram_flattop_road')).toBe(true);
     expect(isCanonicalInterfaceSpec('chain_profile', 'sram_flattop_road_12')).toBe(false);

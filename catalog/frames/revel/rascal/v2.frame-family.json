@@ -107,9 +107,7 @@
           "role": "rear_shock",
           "spec": "210x50",
           "params": {
-            "eyeToEyeMm": 210,
-            "strokeMm": 50,
-            "upperHardwareMm": "25x8"
+            "upperHardwareMm": "8x25"
           },
           "note": "Front eyelet uses 25.0x8.0mm hardware (M6x1.0 bolt); rear eyelet mounts directly to yoke without DU bushing (M10x1.25 bolt). stockShockId omitted because V2 is archived with no single active frameset shock SKU (current Rascal SL ships RockShox Super Deluxe Ultimate 210x50mm)."
         }

@@ -83,9 +83,7 @@
           "role": "rear_shock",
           "spec": "205x60-trunnion",
           "params": {
-            "eyeToEyeMm": 205,
-            "strokeMm": 60,
-            "lowerHardwareMm": "30x8"
+            "lowerHardwareMm": "8x30"
           },
           "note": "Stock trunnion upper mount shock size (150mm rear travel); 30x8mm lower shock hardware. Current Carbon frameset ships with Fox Float X2 Factory 205x60mm (Closeout V3 ships with RockShox Super Deluxe Ultimate 205x60mm); stockShockId omitted because neither OEM variant is in catalog/parts/."
         },
@@ -93,9 +91,7 @@
           "role": "rear_shock",
           "spec": "205x65-trunnion",
           "params": {
-            "eyeToEyeMm": 205,
-            "strokeMm": 65,
-            "lowerHardwareMm": "30x8"
+            "lowerHardwareMm": "8x30"
           },
           "note": "Optional OEM-approved long-stroke shock size (160mm rear travel); same 205mm eye-to-eye, trunnion upper mount, and 30x8mm lower hardware."
         }

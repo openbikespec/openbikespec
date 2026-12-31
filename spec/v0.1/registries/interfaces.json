@@ -252,15 +252,17 @@
     {
       "role": "rear_shock",
       "matingPair": "Full-suspension frame linkage <-> Rear shock",
-      "description": "Metric rear shock eye-to-eye by stroke length in millimeters, with optional -trunnion suffix for trunnion upper mounts.",
+      "description": "Metric rear shock eye-to-eye by stroke length in millimeters, with optional -trunnion suffix for trunnion upper mounts. upperHardwareMm refers to the shock body/air-can end (always where trunnion threads sit) and lowerHardwareMm refers to the shaft/rebound end, independent of frame mounting orientation. Record values in bolt-first <bolt>x<width> millimeters (for example, \"8x30\", \"8x21.84\", \"10x40\") and omit upperHardwareMm on -trunnion shocks. Hardware strings apply to standard 12.7 mm DU/polymer eyelets, not RockShox \"BR\" Bearing Ready eyelets or bespoke yoke/clevis mounts.",
       "specPattern": "^\\d{3}(\\.\\d)?x\\d{2}(\\.\\d)?(-trunnion)?$",
       "exampleSpecs": ["210x50", "210x55", "230x60", "185x55-trunnion", "190x45"],
-      "optionalParams": ["eyeToEyeMm", "strokeMm", "upperHardwareMm", "lowerHardwareMm"],
+      "optionalParams": ["upperHardwareMm", "lowerHardwareMm"],
       "paramTypes": {
-        "eyeToEyeMm": "number",
-        "strokeMm": "number",
         "upperHardwareMm": "string",
         "lowerHardwareMm": "string"
+      },
+      "paramPatterns": {
+        "upperHardwareMm": "^([68]|10)x\\d{2}(\\.\\d{1,2})?$",
+        "lowerHardwareMm": "^([68]|10)x\\d{2}(\\.\\d{1,2})?$"
       },
       "standards": [
         { "name": "Metric rear shock eye-to-eye x stroke sizing" }

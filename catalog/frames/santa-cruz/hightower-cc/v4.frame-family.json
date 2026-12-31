@@ -103,10 +103,8 @@
           "role": "rear_shock",
           "spec": "230x57.5",
           "params": {
-            "eyeToEyeMm": 230,
-            "strokeMm": 57.5,
-            "upperHardwareMm": "40x10",
-            "lowerHardwareMm": "30x8"
+            "upperHardwareMm": "10x40",
+            "lowerHardwareMm": "8x30"
           },
           "note": "Upper 40x10mm standard bushing; lower 30x8mm roller bearing; compatible with coil and large-volume air shocks."
         }

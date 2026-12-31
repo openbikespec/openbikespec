@@ -27,11 +27,7 @@
         "interfaces": [
           {
             "role": "rear_shock",
-            "spec": "185x52.5-trunnion",
-            "params": {
-              "eyeToEyeMm": 185,
-              "strokeMm": 52.5
-            }
+            "spec": "185x52.5-trunnion"
           }
         ],
         "sourceUrl": "https://tech.ridefox.com/bike/parts-drawings/1132/float-x-part-information",
@@ -53,11 +49,7 @@
         "interfaces": [
           {
             "role": "rear_shock",
-            "spec": "185x55-trunnion",
-            "params": {
-              "eyeToEyeMm": 185,
-              "strokeMm": 55
-            }
+            "spec": "185x55-trunnion"
           }
         ],
         "sourceUrl": "https://www.ridefox.com/products/fox-float-x-factory-mtb-air-shock",
@@ -78,11 +70,7 @@
         "interfaces": [
           {
             "role": "rear_shock",
-            "spec": "210x50",
-            "params": {
-              "eyeToEyeMm": 210,
-              "strokeMm": 50
-            }
+            "spec": "210x50"
           }
         ],
         "sourceUrl": "https://www.ridefox.com/products/fox-float-x-factory-mtb-air-shock",
@@ -103,11 +91,7 @@
         "interfaces": [
           {
             "role": "rear_shock",
-            "spec": "210x55",
-            "params": {
-              "eyeToEyeMm": 210,
-              "strokeMm": 55
-            }
+            "spec": "210x55"
           }
         ],
         "sourceUrl": "https://www.ridefox.com/products/fox-float-x-factory-mtb-air-shock",
@@ -128,11 +112,7 @@
         "interfaces": [
           {
             "role": "rear_shock",
-            "spec": "230x57.5",
-            "params": {
-              "eyeToEyeMm": 230,
-              "strokeMm": 57.5
-            }
+            "spec": "230x57.5"
           }
         ],
         "sourceUrl": "https://tech.ridefox.com/bike/parts-drawings/1132/float-x-part-information",

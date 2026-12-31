@@ -140,10 +140,6 @@
           {
             "role": "rear_shock",
             "spec": "210x52.5",
-            "params": {
-              "eyeToEyeMm": 210,
-              "strokeMm": 52.5
-            },
             "note": "Forward eyelet uses 8x31.2mm axle with M5x0.8 bolt; rear eyelet mounts to Specialized shock extension via M8x1.25x27mm bolt and two 0.6mm washers"
           }
         ],
@@ -215,10 +211,6 @@
           {
             "role": "rear_shock",
             "spec": "210x55",
-            "params": {
-              "eyeToEyeMm": 210,
-              "strokeMm": 55
-            },
             "note": "Forward eyelet uses 8x31.2mm axle with M5x0.8 bolt; rear eyelet mounts to Specialized shock extension via M8x1.25x27mm bolt and two 0.6mm washers"
           }
         ],
@@ -296,10 +288,6 @@
           {
             "role": "rear_shock",
             "spec": "210x55",
-            "params": {
-              "eyeToEyeMm": 210,
-              "strokeMm": 55
-            },
             "note": "Forward eyelet uses 8x31.2mm axle with M5x0.8 bolt; rear eyelet mounts to Specialized shock extension via M8x1.25x27mm bolt and two 0.6mm washers"
           }
         ],
@@ -377,10 +365,6 @@
           {
             "role": "rear_shock",
             "spec": "210x55",
-            "params": {
-              "eyeToEyeMm": 210,
-              "strokeMm": 55
-            },
             "note": "Forward eyelet uses 8x31.2mm axle with M5x0.8 bolt; rear eyelet mounts to Specialized shock extension via M8x1.25x27mm bolt and two 0.6mm washers"
           }
         ],
@@ -458,10 +442,6 @@
           {
             "role": "rear_shock",
             "spec": "210x55",
-            "params": {
-              "eyeToEyeMm": 210,
-              "strokeMm": 55
-            },
             "note": "Forward eyelet uses 8x31.2mm axle with M5x0.8 bolt; rear eyelet mounts to Specialized shock extension via M8x1.25x27mm bolt and two 0.6mm washers"
           }
         ],
@@ -539,10 +519,6 @@
           {
             "role": "rear_shock",
             "spec": "210x55",
-            "params": {
-              "eyeToEyeMm": 210,
-              "strokeMm": 55
-            },
             "note": "Forward eyelet uses 8x31.2mm axle with M5x0.8 bolt; rear eyelet mounts to Specialized shock extension via M8x1.25x27mm bolt and two 0.6mm washers"
           }
         ],
