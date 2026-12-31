@@ -1,0 +1,223 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "frame_family",
+  "frameFamily": {
+    "base": {
+      "brand": "Santa Cruz",
+      "model": "Chameleon",
+      "revision": "v8",
+      "discipline": "trail",
+      "material": "aluminum",
+      "tags": [
+        "hardtail",
+        "mtb",
+        "trail",
+        "aluminum",
+        "29er",
+        "mx-compatible",
+        "sliding-dropouts",
+        "udh",
+        "iscg-05"
+      ],
+      "barStyle": "flat-bar",
+      "weightGrams": null,
+      "forkTravelRangeMm": {
+        "min": 130,
+        "max": 140
+      },
+      "geometry": {
+        "headTubeAngleDeg": 65,
+        "bbDropMm": 56,
+        "bbHeightMm": 315,
+        "chainstayLengthMm": 425,
+        "chainstayRangeMm": {
+          "min": 425,
+          "max": 437
+        },
+        "rearTravelMm": 0,
+        "fork": {
+          "offsetMm": 42,
+          "travelMm": 130
+        }
+      },
+      "clearances": [
+        {
+          "bsdMm": 622,
+          "position": "rear",
+          "maxTireWidthMm": 66
+        },
+        {
+          "bsdMm": 584,
+          "position": "rear",
+          "maxTireWidthMm": 71.1
+        }
+      ],
+      "drivetrain": {
+        "frontDerailleurCompatible": false,
+        "maxChainring1xTeeth": 34,
+        "mechanicalShiftingCompatible": true
+      },
+      "mounts": [
+        {
+          "location": "down_tube",
+          "kind": "boss",
+          "bolts": 2,
+          "count": 1,
+          "note": "Main front triangle inner water bottle mount (2x M5x16 bolts)."
+        },
+        {
+          "location": "down_tube_underside",
+          "kind": "boss",
+          "bolts": 3,
+          "count": 1,
+          "note": "Under downtube 3-bolt cargo and bottle mount (3x M5x16 bolts)."
+        }
+      ],
+      "interfaces": [
+        {
+          "role": "axle",
+          "position": "rear",
+          "spec": "12x148",
+          "note": "12x148mm Boost sliding dropouts (12x173.7mm rear thru-axle 08-22209 / Burgtec 04-22209; thread pitch unpublished); interchangeable 29er (23-22590/23-22591) and 27.5/MX (23-22592/23-22593) dropout kits."
+        },
+        {
+          "role": "bottom_bracket",
+          "spec": "BSA-73",
+          "params": {
+            "shellWidthMm": 73
+          }
+        },
+        {
+          "role": "headset",
+          "position": "upper",
+          "spec": "IS41/28.6"
+        },
+        {
+          "role": "headset",
+          "position": "lower",
+          "spec": "IS52/40"
+        },
+        {
+          "role": "seatpost",
+          "spec": "31.6",
+          "params": {
+            "diameterMm": 31.6,
+            "minInsertionMm": 80,
+            "dropperRouting": "internal"
+          },
+          "note": "36.4mm seatpost collar (SCB Seat Collar Fixed, Type 2, 36.4); 80mm minimum insertion per User Manual; 3 internal dropper routing ports."
+        },
+        {
+          "role": "brake_mount",
+          "position": "rear",
+          "spec": "post_mount",
+          "params": {
+            "nativeRotorMm": 180,
+            "maxRotorMm": 203
+          }
+        },
+        {
+          "role": "derailleur_hanger",
+          "spec": "UDH",
+          "note": "SCB UDH (23-23491, reverse-thread screw 26-23492 at 20 Nm); also singlespeed-compatible via sliding dropouts."
+        },
+        {
+          "role": "derailleur_hanger",
+          "spec": "standard"
+        }
+      ],
+      "provenance": {
+        "originCountries": []
+      },
+      "sourceUrl": "https://www.santacruzbicycles.com/pages/product-support/chameleon-8-my24",
+      "asOf": "2026-12-31",
+      "notes": "Chameleon 8 (MY23-MY24) aluminum trail hardtail frame, 29er or MX (29 in front / 27.5 in rear) convertible via interchangeable sliding 148x12mm UDH dropouts (not designed for a 27.5 in front wheel). Reference geometry uses a 130mm 29 in fork (130-140mm travel, 42-44mm offset recommended; axle-to-crown unpublished) and 29er dropout position (425-437mm chainstay range, wheelbase equals front center plus 425mm minimum chainstay, 56mm BB drop in 29er mode vs. 40mm in MX mode with 315mm BB height). Max rear tire 29x2.6 in (66mm) or 27.5x2.8 in (71.1mm). 1x or singlespeed drivetrain only (34T max 1x chainring, 30T or larger recommended for singlespeed), ISCG-05 chainguide mount. 203mm max rear rotor per Santa Cruz User Manual p. 13. Permissible total payload 300 lb (136 kg, rider and luggage) per User Manual p. 7 (maxSystemWeightKg omitted because limit excludes bicycle weight). Claimed frame weight 2.55 kg (5.63 lb / 2550 g, size unspecified), so weightGrams is null; SKUs are MY24 Matte Blackout frameset SKUs. Verified across chameleon-frame-2024, product-support/chameleon-8-my24, product-support/chameleon-8-my23, and Santa Cruz User Manual."
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/frame/santa-cruz/chameleon/v8/s",
+        "name": "Santa Cruz Chameleon 8 (S)",
+        "sku": "68-24248-2-808-0199",
+        "sizeLabel": "S",
+        "riderHeightMm": {
+          "min": 1520,
+          "max": 1650
+        },
+        "geometry": {
+          "stackMm": 620.1,
+          "reachMm": 420,
+          "seatTubeAngleDeg": 74.1,
+          "headTubeLengthMm": 100,
+          "seatTubeLengthCtMm": 380,
+          "effectiveTopTubeMm": 596.1,
+          "frontCenterMm": 729.4,
+          "wheelbaseMm": 1154.4,
+          "standoverMm": 682
+        }
+      },
+      {
+        "id": "openbikespec.org/frame/santa-cruz/chameleon/v8/m",
+        "name": "Santa Cruz Chameleon 8 (M)",
+        "sku": "68-24248-3-808-0199",
+        "sizeLabel": "M",
+        "riderHeightMm": {
+          "min": 1650,
+          "max": 1770
+        },
+        "geometry": {
+          "stackMm": 629.2,
+          "reachMm": 445,
+          "seatTubeAngleDeg": 74.3,
+          "headTubeLengthMm": 110,
+          "seatTubeLengthCtMm": 405,
+          "effectiveTopTubeMm": 621.3,
+          "frontCenterMm": 758.6,
+          "wheelbaseMm": 1183.6,
+          "standoverMm": 682
+        }
+      },
+      {
+        "id": "openbikespec.org/frame/santa-cruz/chameleon/v8/l",
+        "name": "Santa Cruz Chameleon 8 (L)",
+        "sku": "68-24248-4-808-0199",
+        "sizeLabel": "L",
+        "riderHeightMm": {
+          "min": 1770,
+          "max": 1850
+        },
+        "geometry": {
+          "stackMm": 638.2,
+          "reachMm": 465,
+          "seatTubeAngleDeg": 74.4,
+          "headTubeLengthMm": 120,
+          "seatTubeLengthCtMm": 430,
+          "effectiveTopTubeMm": 643.4,
+          "frontCenterMm": 782.8,
+          "wheelbaseMm": 1207.8,
+          "standoverMm": 686
+        }
+      },
+      {
+        "id": "openbikespec.org/frame/santa-cruz/chameleon/v8/xl",
+        "name": "Santa Cruz Chameleon 8 (XL)",
+        "sku": "68-24248-5-808-0199",
+        "sizeLabel": "XL",
+        "riderHeightMm": {
+          "min": 1850,
+          "max": 1980
+        },
+        "geometry": {
+          "stackMm": 647.3,
+          "reachMm": 490,
+          "seatTubeAngleDeg": 74.6,
+          "headTubeLengthMm": 130,
+          "seatTubeLengthCtMm": 460,
+          "effectiveTopTubeMm": 668.8,
+          "frontCenterMm": 812.1,
+          "wheelbaseMm": 1237.1,
+          "standoverMm": 708
+        }
+      }
+    ]
+  }
+}
