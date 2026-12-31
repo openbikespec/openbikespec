@@ -1,0 +1,107 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part_family",
+  "partFamily": {
+    "base": {
+      "type": "rim",
+      "brand": "WTB",
+      "model": "KOM Tough i30",
+      "specs": "Double-wall extruded 6069 aluminum alloy symmetrical crochet/hooked tubeless-ready (TCS 2.0) disc-only MTB rim, Dual I-Beam internal supports, sleeved epoxy-reinforced joint, 30mm internal width, 4D angled 32H spoke drilling, Presta valve (34mm TCS valve recommended), 35mm recommended tape width, Trail / Enduro / Gravity usage",
+      "interfaces": [
+        {
+          "role": "spoke_holes",
+          "spec": "32"
+        }
+      ],
+      "provenance": {
+        "originCountries": []
+      },
+      "sourceUrl": "https://www.wtb.com/products/kom-tough-i30",
+      "asOf": "2026-12-31",
+      "notes": "Disc-brake only. Crochet/hooked bead profile (hookless: false) per ISO/ETRTO 584x30c and 622x30c. TCS 2.0 recessed channel with Solid Strip; claimed weights include Solid Strip installed (Shopify JSON 680 g is shipping weight, not rim spec weight). Spoke tension and wheelbuilding limits differ by WTB primary source: the KOM Tough i30 product page lists 110-120 kgf max spoke tension range, whereas WTB_Wheel_Building_Standards_10172022-1.pdf (p. 1) specifies 3-cross lacing for 32H, Tight Side 105-125 kgf max, Loose Side 55-125 kgf max, 10% max (5% preferred) tension variance per side, 12 deg max spoke angle ('unless the rim is specially drilled to suit the application', relevant to 4D angled drilling), 0.4 mm max runout and dish tolerance, and no large-flange hub-drive e-bike motor use. Intended-use and ASTM classifications also conflict across WTB primary sources: the live product page lists 'USAGE: Trail / Enduro / Gravity' with no ASTM Condition number, TCS_WTB_Rim_Users_Manual_1_3_2024_CurrentMYOnly.pdf (pp. 5-6, footer Nov 5, 2023; stale p. 4 header 'Model Years 2023 and older') lists KOM Tough as Trail/Enduro ASTM Condition 4 (while internally defining Downhill as Condition 4 on p. 7 yet listing CZR i30 as Downhill / Condition 5 on pp. 5-6), and WTB_2020_Wheel_and_Hub_User_Manual_v7.pdf (p. 4) lists KOM Tough as ASTM Condition 5 ('Trail, Enduro, Gravity, Bikepacking'). Outer width, rim depth, maxTirePressureBar, and originCountries are omitted because WTB primary sources omit them. Hard tire-width bounds (minTireWidthMm/maxTireWidthMm) are also omitted: the product page mentions 2.4-2.5 in only in feature prose describing common rider-adopted widths on 30 mm rims rather than an official rim-rating table, and TCS_WTB_Rim_Users_Manual_1_3_2024_CurrentMYOnly.pdf (p. 22) reprints an ISO/ETRTO M13 chart for odd rim widths 29C and 31C (omitting 30C) listing 54-62 mm ETRTO additional widths and 64-72 mm WTB-suggested non-ETRTO widths."
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/part/wtb/kom-tough-i30-27-5-cvx-32h",
+        "name": "WTB KOM Tough i30 Rim (27.5\", 32H, CVX)",
+        "tags": [
+          "mtb",
+          "trail",
+          "enduro",
+          "alloy",
+          "27.5",
+          "tubeless"
+        ],
+        "sku": "W020-0642",
+        "variantSpecs": "27.5 in (ETRTO 30-584 / 584x30c), 32 holes, CVX spoke-bed reinforcement, 566mm ERD",
+        "weightGrams": 490,
+        "weightSource": "claimed",
+        "interfaces": [
+          {
+            "role": "wheel_bsd",
+            "spec": "584",
+            "params": {
+              "internalWidthMm": 30,
+              "hookless": false
+            }
+          }
+        ],
+        "variantNote": "SKU W020-0642 (GTIN 714401206427) includes CVX spoke-bed reinforcement (490 g with Solid Strip installed, 566 mm ERD)."
+      },
+      {
+        "id": "openbikespec.org/part/wtb/kom-tough-i30-27-5-32h",
+        "name": "WTB KOM Tough i30 Rim (27.5\", 32H)",
+        "tags": [
+          "mtb",
+          "trail",
+          "enduro",
+          "alloy",
+          "27.5",
+          "tubeless"
+        ],
+        "sku": "W020-0611",
+        "variantSpecs": "27.5 in (ETRTO 30-584 / 584x30c), 32 holes, 570mm ERD",
+        "weightGrams": 531,
+        "weightSource": "claimed",
+        "interfaces": [
+          {
+            "role": "wheel_bsd",
+            "spec": "584",
+            "params": {
+              "internalWidthMm": 30,
+              "hookless": false
+            }
+          }
+        ],
+        "variantNote": "SKU W020-0611 is listed in the Specs table on wtb.com without CVX reinforcement (531 g with Solid Strip installed, 570 mm ERD; not an active Shopify variant)."
+      },
+      {
+        "id": "openbikespec.org/part/wtb/kom-tough-i30-29-32h",
+        "name": "WTB KOM Tough i30 Rim (29\", 32H)",
+        "tags": [
+          "mtb",
+          "trail",
+          "enduro",
+          "alloy",
+          "29",
+          "tubeless"
+        ],
+        "sku": "W020-0612",
+        "variantSpecs": "29 in (ETRTO 30-622 / 622x30c), 32 holes, 605mm ERD",
+        "weightGrams": 550,
+        "weightSource": "claimed",
+        "interfaces": [
+          {
+            "role": "wheel_bsd",
+            "spec": "622",
+            "params": {
+              "internalWidthMm": 30,
+              "hookless": false
+            }
+          }
+        ],
+        "variantNote": "SKU W020-0612 (GTIN 714401206120; 550 g with Solid Strip installed, 605 mm ERD)."
+      }
+    ]
+  }
+}
