@@ -111,10 +111,6 @@
         {
           "role": "derailleur_hanger",
           "spec": "UDH"
-        },
-        {
-          "role": "derailleur_hanger",
-          "spec": "standard"
         }
       ],
       "provenance": {

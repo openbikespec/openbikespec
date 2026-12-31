@@ -63,10 +63,6 @@
           "spec": "UDH"
         },
         {
-          "role": "derailleur_hanger",
-          "spec": "standard"
-        },
-        {
           "role": "rear_shock",
           "spec": "210x55",
           "note": "Uses Canyon rear shock mounting kit GP7364-01 (10012733); eyelet bushing dimensions unpublished on product page."

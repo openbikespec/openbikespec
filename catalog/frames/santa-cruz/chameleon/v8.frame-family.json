@@ -119,10 +119,6 @@
           "role": "derailleur_hanger",
           "spec": "UDH",
           "note": "SCB UDH (23-23491, reverse-thread screw 26-23492 at 20 Nm); also singlespeed-compatible via sliding dropouts."
-        },
-        {
-          "role": "derailleur_hanger",
-          "spec": "standard"
         }
       ],
       "provenance": {

@@ -114,10 +114,6 @@
           "spec": "UDH"
         },
         {
-          "role": "derailleur_hanger",
-          "spec": "standard"
-        },
-        {
           "role": "rear_shock",
           "spec": "185x55-trunnion",
           "params": {

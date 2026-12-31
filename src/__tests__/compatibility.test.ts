@@ -273,17 +273,39 @@ describe('interface matching and bundle compatibility', () => {
 
   it('catches non-UDH derailleur_hanger mismatches and accepts standard hangers on UDH frames', () => {
     const nonUdhFrame = [{ role: 'derailleur_hanger', spec: 'standard' }];
-    const udhFrame = [
-      { role: 'derailleur_hanger', spec: 'UDH' },
-      { role: 'derailleur_hanger', spec: 'standard' },
-    ];
-    const tTypeRd = [{ role: 'derailleur_hanger', spec: 'UDH' }];
-    const standardRd = [{ role: 'derailleur_hanger', spec: 'standard' }];
+    const udhOnlyFrame = [{ role: 'derailleur_hanger', spec: 'UDH' }];
+    const tTypeRd = {
+      name: 'SRAM GX Eagle Transmission RD',
+      type: 'rear_derailleur',
+      interfaces: [{ role: 'derailleur_hanger', spec: 'UDH' }],
+    };
+    const standardRd = {
+      name: 'Shimano Deore XT RD-M8100',
+      type: 'rear_derailleur',
+      interfaces: [{ role: 'derailleur_hanger', spec: 'standard' }],
+    };
 
-    expect(matchInterfaces(tTypeRd, nonUdhFrame).status).toBe('mismatch');
-    expect(matchInterfaces(tTypeRd, udhFrame).status).toBe('compatible');
-    expect(matchInterfaces(standardRd, nonUdhFrame).status).toBe('compatible');
-    expect(matchInterfaces(standardRd, udhFrame).status).toBe('compatible');
+    // Layer 3 treats UDH-only frames as accepting both UDH Full Mount and standard RDs.
+    expect(evaluateBuildCompatibility([tTypeRd], { frame: { interfaces: udhOnlyFrame } }).status).toBe(
+      'compatible',
+    );
+    expect(
+      evaluateBuildCompatibility([standardRd], { frame: { interfaces: udhOnlyFrame } }).status,
+    ).toBe('compatible');
+    expect(evaluateBuildCompatibility([tTypeRd], udhOnlyFrame).status).toBe('compatible');
+    expect(evaluateBuildCompatibility([standardRd], udhOnlyFrame).status).toBe('compatible');
+    expect(evaluateBuildCompatibility([tTypeRd], { frame: { interfaces: nonUdhFrame } }).status).toBe(
+      'mismatch',
+    );
+    expect(
+      evaluateBuildCompatibility([standardRd], { frame: { interfaces: nonUdhFrame } }).status,
+    ).toBe('compatible');
+
+    // Low-level matchInterfaces remains symmetric exact-token matching.
+    expect(matchInterfaces(tTypeRd.interfaces, nonUdhFrame).status).toBe('mismatch');
+    expect(matchInterfaces(tTypeRd.interfaces, udhOnlyFrame).status).toBe('compatible');
+    expect(matchInterfaces(standardRd.interfaces, nonUdhFrame).status).toBe('compatible');
+    expect(matchInterfaces(standardRd.interfaces, udhOnlyFrame).status).toBe('mismatch');
   });
 
   it('enforces part-to-part brake_actuation, shift_actuation, and chain_profile mating rules', () => {

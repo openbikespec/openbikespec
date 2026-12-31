@@ -504,6 +504,27 @@ export function resolveBikeInterfaces(
   return [...(frame?.interfaces ?? []), ...(fork?.interfaces ?? [])];
 }
 
+function withImpliedFrameDerailleurHangers(
+  interfaces: readonly Interface[] | undefined,
+): readonly Interface[] | undefined {
+  if (!interfaces || interfaces.length === 0) {
+    return interfaces;
+  }
+  const hasUdh = interfaces.some(
+    (iface) => iface.role === 'derailleur_hanger' && iface.spec === 'UDH',
+  );
+  if (!hasUdh) {
+    return interfaces;
+  }
+  const hasStandard = interfaces.some(
+    (iface) => iface.role === 'derailleur_hanger' && iface.spec === 'standard',
+  );
+  if (hasStandard) {
+    return interfaces;
+  }
+  return [...interfaces, { role: 'derailleur_hanger', spec: 'standard' }];
+}
+
 export interface BikeCompatibilityTarget {
   frame?: {
     interfaces?: readonly Interface[];
@@ -2299,9 +2320,11 @@ export function evaluateBundleCompatibility(
       ? bundleForks.flatMap((fork) => fork.interfaces ?? [])
       : (bikeTarget.stockFork?.interfaces ?? [])
     : [];
-  const nonForkTarget = bikeTarget
-    ? resolveBikeInterfaces(bikeTarget.frame, { interfaces: activeForkInterfaces })
-    : (target as readonly Interface[] | undefined);
+  const nonForkTarget = withImpliedFrameDerailleurHangers(
+    bikeTarget
+      ? resolveBikeInterfaces(bikeTarget.frame, { interfaces: activeForkInterfaces })
+      : (target as readonly Interface[] | undefined),
+  );
   const activeClearances: Clearance[] = bikeTarget
     ? [
         ...(bikeTarget.frame?.clearances ?? []),

@@ -210,7 +210,7 @@
     {
       "role": "derailleur_hanger",
       "matingPair": "Frame rear dropout <-> Rear derailleur",
-      "description": "Rear derailleur hanger interface standard. Use UDH for SRAM Universal Derailleur Hanger dropouts and Full Mount derailleurs; use standard for conventional M10x1 hanger-mounted derailleurs and non-UDH dropouts (UDH frames support both UDH and standard).",
+      "description": "Rear derailleur hanger interface standard. Use UDH for SRAM Universal Derailleur Hanger dropouts and Full Mount derailleurs; use standard for conventional M10x1 hanger-mounted derailleurs and non-UDH dropouts. UDH frames declare only UDH; Layer 3 treats UDH frames as also accepting standard hanger-mounted derailleurs.",
       "canonicalSpecs": ["UDH", "standard"],
       "exampleSpecs": ["UDH", "standard"],
       "standards": [

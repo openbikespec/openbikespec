@@ -71,10 +71,6 @@
           "spec": "UDH"
         },
         {
-          "role": "derailleur_hanger",
-          "spec": "standard"
-        },
-        {
           "role": "front_derailleur_mount",
           "spec": "braze_on",
           "note": "Removable braze-on front derailleur hanger (M4 mounting bolts; blocking bolts installed for 1x setups)"

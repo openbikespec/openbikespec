@@ -1692,4 +1692,31 @@ describe('OpenBikeSpec registries, validator, and catalog hygiene', () => {
     expect(nonShifter.valid).toBe(false);
     expect(nonShifter.errors.map((e) => e.code)).toContain('INVALID_SHIFTER_DIMENSIONS');
   });
+
+  it('warns when a UDH frame redundantly declares standard derailleur_hanger', () => {
+    const redundant = validateDocument({
+      specVersion: SPEC_VERSION,
+      kind: 'frame',
+      frame: {
+        name: 'Redundant UDH Frame',
+        interfaces: [
+          { role: 'derailleur_hanger', spec: 'UDH' },
+          { role: 'derailleur_hanger', spec: 'standard' },
+        ],
+      },
+    });
+    expect(redundant.valid).toBe(true);
+    expect(redundant.warnings.map((w) => w.code)).toEqual(['REDUNDANT_UDH_STANDARD_HANGER']);
+
+    const udhOnly = validateDocument({
+      specVersion: SPEC_VERSION,
+      kind: 'frame',
+      frame: {
+        name: 'UDH-Only Frame',
+        interfaces: [{ role: 'derailleur_hanger', spec: 'UDH' }],
+      },
+    });
+    expect(udhOnly.valid).toBe(true);
+    expect(udhOnly.warnings).toEqual([]);
+  });
 });

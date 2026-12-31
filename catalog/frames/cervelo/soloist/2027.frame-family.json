@@ -87,11 +87,6 @@
           "note": "SRAM UDH dropout (DRH-896 standard / DRH-897 Shimano Direct Mount)"
         },
         {
-          "role": "derailleur_hanger",
-          "spec": "standard",
-          "note": "Accepts conventional M10x1 hanger-mounted derailleurs via DRH-896 UDH hanger"
-        },
-        {
           "role": "front_derailleur_mount",
           "spec": "braze_on",
           "note": "Removable braze-on FD mount (FDM-0E0)"

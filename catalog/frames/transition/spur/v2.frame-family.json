@@ -93,10 +93,6 @@
           "spec": "UDH"
         },
         {
-          "role": "derailleur_hanger",
-          "spec": "standard"
-        },
-        {
           "role": "rear_shock",
           "spec": "190x45",
           "params": {

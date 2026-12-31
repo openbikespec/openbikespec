@@ -100,11 +100,6 @@
           "note": "Salsa Alternator UDH Right dropout (M12x1.0 thru-axle, with fender mount)"
         },
         {
-          "role": "derailleur_hanger",
-          "spec": "standard",
-          "note": "UDH dropout accepts conventional M10x1 hanger-mounted derailleurs via standard UDH hanger"
-        },
-        {
           "role": "front_derailleur_mount",
           "spec": "direct_mount_high",
           "note": "High direct-mount via Problem Solvers 28.6mm clamp bracket (not included): FS1328 (29mm offset) for 148mm Boost spacing or FS1326 (26.5mm offset) for 142mm spacing"

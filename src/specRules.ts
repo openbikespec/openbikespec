@@ -808,8 +808,23 @@ function validateFrameEntity(
   checkMounts(frame.mounts, `${basePath}/mounts`, warnings);
   checkInterfaces(frame.interfaces, `${basePath}/interfaces`, warnings);
   if (Array.isArray(frame.interfaces)) {
+    const hasUdhHanger = frame.interfaces.some(
+      (entry) => isRecord(entry) && entry.role === 'derailleur_hanger' && entry.spec === 'UDH',
+    );
     frame.interfaces.forEach((entry, index) => {
-      if (!isRecord(entry) || entry.role !== 'seatpost' || !isRecord(entry.params)) {
+      if (!isRecord(entry)) {
+        return;
+      }
+      if (hasUdhHanger && entry.role === 'derailleur_hanger' && entry.spec === 'standard') {
+        warnings.push({
+          layer: 2,
+          path: `${basePath}/interfaces/${index}`,
+          message:
+            'Redundant derailleur_hanger "standard" alongside "UDH": UDH frames inherently accept standard hanger-mounted derailleurs; declare only "UDH".',
+          code: 'REDUNDANT_UDH_STANDARD_HANGER',
+        });
+      }
+      if (entry.role !== 'seatpost' || !isRecord(entry.params)) {
         return;
       }
       const { minInsertionMm, maxInsertionMm } = entry.params;

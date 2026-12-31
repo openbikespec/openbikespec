@@ -127,10 +127,6 @@
           "spec": "UDH"
         },
         {
-          "role": "derailleur_hanger",
-          "spec": "standard"
-        },
-        {
           "role": "front_derailleur_mount",
           "spec": "braze_on",
           "note": "Removable braze-on front derailleur mount (K33015; 1x cover K34285)"
