@@ -1,0 +1,54 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part_family",
+  "partFamily": {
+    "base": {
+      "type": "saddle",
+      "tags": [
+        "road",
+        "gravel",
+        "mtb",
+        "swat"
+      ],
+      "brand": "Specialized",
+      "model": "Power Comp",
+      "specs": "extra wide and elongated Body Geometry channel, carbon-reinforced shell, hollow Cr-Mo rails, Level 2 PU foam padding, water-resistant cover, SWAT-compatible mounts molded into the saddle base, Black",
+      "provenance": {
+        "originCountries": [],
+        "originNote": "Country of manufacture is not published on the specialized.com Power Comp product page (155836)."
+      },
+      "sourceUrl": "https://www.specialized.com/us/en/power-comp/p/155836",
+      "asOf": "2026-12-31",
+      "notes": "Verified via specialized.com/us/en/power-comp/p/155836 (product 155836, colorway Black 229240-155836, PDP metadata modelYear 2024). Overall saddle length, numeric rail cross-section/diameter, and rider/system weight limit are unpublished on the official Specialized product page and no manual PDF is linked. Interfaces omitted pending a multi-brand saddle_rail role."
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/part/specialized/power-comp-143mm",
+        "name": "Specialized Power Comp Saddle (143mm)",
+        "sku": "27116-1803",
+        "variantSpecs": "143mm width",
+        "weightGrams": 242,
+        "weightSource": "claimed",
+        "variantNote": "UPC 888818016594; Specialized skuCode 781186."
+      },
+      {
+        "id": "openbikespec.org/part/specialized/power-comp-155mm",
+        "name": "Specialized Power Comp Saddle (155mm)",
+        "sku": "27116-1805",
+        "variantSpecs": "155mm width",
+        "weightGrams": 249,
+        "weightSource": "claimed",
+        "variantNote": "UPC 888818016464; Specialized skuCode 781185."
+      },
+      {
+        "id": "openbikespec.org/part/specialized/power-comp-168mm",
+        "name": "Specialized Power Comp Saddle (168mm)",
+        "sku": "27116-1808",
+        "variantSpecs": "168mm width",
+        "weightGrams": 256,
+        "weightSource": "claimed",
+        "variantNote": "UPC 888818016471; Specialized skuCode 781184."
+      }
+    ]
+  }
+}
