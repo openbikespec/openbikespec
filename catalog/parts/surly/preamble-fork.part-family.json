@@ -1,0 +1,116 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part_family",
+  "partFamily": {
+    "base": {
+      "brand": "Surly",
+      "model": "Preamble Fork",
+      "type": "fork",
+      "tags": [
+        "all-road",
+        "commuter",
+        "gravel",
+        "steel",
+        "rigid",
+        "qr",
+        "oem-stock-fork"
+      ],
+      "specs": "4130 Chromoly Natch tubing, double-butted tapered blades, TIG welded, ED coated, 1-1/8 in (28.6mm) straight threadless steerer, 30mm crown race, 10x100mm QR dropout, 51mm IS disc mount (203mm max rotor), rack and fender mounts",
+      "weightGrams": 1134,
+      "weightSource": "claimed",
+      "fork": {
+        "travelMm": 0
+      },
+      "mounts": [
+        {
+          "location": "fork_blade",
+          "kind": "rack",
+          "maxLoadKg": 13.6,
+          "note": "Mid-blade rack mounts (generic Surly steel fork manual 85-000980_INST_D lists a 30 lb / 13.6 kg limit for mid-blade/lower rack mounts; lower rack mounts are not specified for Preamble)"
+        },
+        {
+          "location": "fork_blade",
+          "kind": "fender",
+          "note": "Lower dropout fender eyelets; quick-release fenders only per Surly ASTM Condition 2 instructions"
+        },
+        {
+          "location": "fork_crown",
+          "kind": "rack",
+          "note": "Fork crown rack mount"
+        },
+        {
+          "location": "fork_crown",
+          "kind": "fender",
+          "note": "Fork crown fender mount"
+        }
+      ],
+      "interfaces": [
+        {
+          "role": "axle",
+          "position": "front",
+          "spec": "QR-100"
+        },
+        {
+          "role": "steerer",
+          "spec": "28.6_threadless"
+        },
+        {
+          "role": "crown_race",
+          "spec": "30"
+        },
+        {
+          "role": "brake_mount",
+          "position": "front",
+          "spec": "IS",
+          "params": {
+            "maxRotorMm": 203
+          }
+        }
+      ],
+      "provenance": {
+        "originCountries": []
+      },
+      "sourceUrl": "https://surlybikes.com/products/preamble-fork",
+      "asOf": "2026-12-31",
+      "notes": "4130 Chromoly Natch tubing, double-butted tapered blades, TIG welded, E.D. coated, ASTM Condition 2 (85-000980_INST01.pdf / 85-000980_INST_D, max 15 cm / 6 in drops). Warranty terms conflict across primary sources: the preamble-fork product page states 1 year from retail purchase, whereas the linked generic steel fork manual 85-000980_INST_D (p. 4) states 3 years. Straight 1-1/8 in (28.6 mm) threadless steerer with 30 mm crown race, 10x100 mm QR dropout, and 51 mm IS disc brake mount (203 mm max rotor). Claimed weight 2.5 lbs (1134 g; wheel size and steerer cut state unspecified on product page). Specifications tables list 650b x 42 mm / 700c x 42 mm max tire clearance (with or without fenders), whereas the preamble-fork product page body and JSON-LD prose state up to 41 mm; requires minimum 6 mm clearance and quick-release fenders only per 85-000980_INST_D. Preamble pages list fork crown and mid-blade rack mounts plus front fender mounts (generic 85-000980_INST_D rates compatible mid-blade/lower rack mounts to 30 lb / 13.6 kg; lower rack mounts are not specified for Preamble). Manufacture origin is unpublished."
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/part/surly/preamble-fork-650b",
+        "name": "Surly Preamble Fork (650b)",
+        "variantSpecs": "650b (BSD 584), 380mm axle-to-crown, 47mm offset, 250mm uncut steerer, 650b x 42mm max tire clearance",
+        "fork": {
+          "offsetMm": 47,
+          "axleToCrownMm": 380
+        },
+        "clearances": [
+          {
+            "bsdMm": 584,
+            "position": "front",
+            "maxTireWidthMm": 42,
+            "withFendersMm": 42
+          }
+        ],
+        "variantNote": "Stock fork for Surly Preamble frame sizes XS and S (250 mm uncut steerer; colorway SKUs FK0764 Black, FK0745 Blue, FK0743 White, FK1261 Yellow)."
+      },
+      {
+        "id": "openbikespec.org/part/surly/preamble-fork-700c",
+        "name": "Surly Preamble Fork (700c)",
+        "variantSpecs": "700c (BSD 622), 400mm axle-to-crown, 44mm offset, 330mm uncut steerer, 700c x 42mm max tire clearance",
+        "fork": {
+          "offsetMm": 44,
+          "axleToCrownMm": 400
+        },
+        "clearances": [
+          {
+            "bsdMm": 622,
+            "position": "front",
+            "maxTireWidthMm": 42,
+            "withFendersMm": 42
+          }
+        ],
+        "variantNote": "Stock fork for Surly Preamble frame sizes M, L, and XL (330 mm uncut steerer; colorway SKUs FK0765 Black, FK0748 Blue, FK0746 White, FK1262 Yellow)."
+      }
+    ]
+  }
+}

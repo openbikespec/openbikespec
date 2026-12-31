@@ -1,0 +1,303 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "frame_family",
+  "frameFamily": {
+    "base": {
+      "brand": "Surly",
+      "model": "Preamble",
+      "revision": "gen1",
+      "discipline": "commuter",
+      "material": "steel",
+      "tags": [
+        "all-road",
+        "commuter",
+        "gravel",
+        "steel",
+        "rigid",
+        "qr",
+        "650b",
+        "700c"
+      ],
+      "weightGrams": null,
+      "forkTravelRangeMm": {
+        "min": 0,
+        "max": 0
+      },
+      "geometry": {
+        "fork": {
+          "travelMm": 0
+        }
+      },
+      "drivetrain": {
+        "frontDerailleurCompatible": true,
+        "maxChainring1xTeeth": 42,
+        "maxChainring2xTeeth": 46
+      },
+      "mounts": [
+        {
+          "location": "down_tube",
+          "kind": "boss",
+          "bolts": 2,
+          "count": 1
+        },
+        {
+          "location": "seat_tube",
+          "kind": "boss",
+          "bolts": 2,
+          "count": 1
+        },
+        {
+          "location": "rear_dropout",
+          "kind": "rack",
+          "note": "Rear rack mounts"
+        },
+        {
+          "location": "rear_dropout",
+          "kind": "fender",
+          "note": "Rear fender mounts; quick-release fenders only per Surly ASTM Condition 2 instructions"
+        }
+      ],
+      "interfaces": [
+        {
+          "role": "axle",
+          "position": "rear",
+          "spec": "QR-135",
+          "note": "Gnot-Boost 138mm rear spacing (accepts 10x135mm or 10x141mm QR hubs; +/-1.5mm nominal delta per side)"
+        },
+        {
+          "role": "bottom_bracket",
+          "spec": "BSA-68"
+        },
+        {
+          "role": "headset",
+          "position": "upper",
+          "spec": "EC34/28.6"
+        },
+        {
+          "role": "headset",
+          "position": "lower",
+          "spec": "EC34/30"
+        },
+        {
+          "role": "seatpost",
+          "spec": "27.2",
+          "params": {
+            "diameterMm": 27.2
+          },
+          "note": "Surly specs state Dropper Post Compatible: No; 30.0mm Surly Stainless seatpost clamp (insertion limits unpublished)"
+        },
+        {
+          "role": "brake_mount",
+          "position": "rear",
+          "spec": "IS",
+          "params": {
+            "maxRotorMm": 180
+          }
+        },
+        {
+          "role": "derailleur_hanger",
+          "spec": "standard",
+          "note": "Custom-cast single-position vertical dropout"
+        },
+        {
+          "role": "front_derailleur_mount",
+          "spec": "direct_mount_high",
+          "note": "Top-pull; requires 28.6mm seat-tube offset adapter (not included): 26mm offset for 135mm rear spacing or 29mm offset for 141mm Boost rear spacing"
+        }
+      ],
+      "provenance": {
+        "originCountries": []
+      },
+      "sourceUrl": "https://surlybikes.com/products/preamble-frameset-best-buds-green",
+      "asOf": "2026-12-31",
+      "notes": "100% Surly Chromoly steel, Natch tubing, double-butted main triangle, TIG welded, E.D. coated, ASTM Condition 2 (85-001135_INST01.pdf, max 15 cm / 6 in drops, 3-year limited warranty). Stock rigid Preamble Fork referenced via stockForkId (650b 380 mm A-C / 47 mm offset on XS-S; 700c 400 mm A-C / 44 mm offset on M-XL). Custom-cast single-position vertical dropouts with Gnot-Boost 138 mm rear spacing accept 10x135 mm or 10x141 mm rear axles (+/-1.5 mm nominal delta per side). Straight 1-1/8 in head tube (EC34/28.6 upper, EC34/30 lower). 27.2 mm seatpost with 30.0 mm Surly Stainless clamp; Surly lists Dropper Post Compatible: No and omits insertion limits. High direct-mount top-pull front derailleur mount (28.6 mm seat tube) requires 26 mm offset adapter for 135 mm rear spacing or 29 mm offset adapter for 141 mm Boost rear spacing. Crankset max chainring (at 47 mm chainline): 1x 42T, 2x 46/36T. Max rear tire 650b x 41 mm (XS-S) or 700c x 41 mm (M-XL) with or without fenders, requiring 6 mm minimum clearance and quick-release fenders only. In the two snapshotted complete-bike builds (Red Hot Cheddar Drop Bar with CUES 1x10, 26 lb 14 oz / ~12.19 kg Medium; Best Buds Green Flat Bar with CUES 1x9), both spec 141 mm rear QR hubs and 35 mm tires (other collections/preamble colorways—Thorfrost White, Skyrim Blue, Milky Lemonade, Hi-Viz Black—were not snapshotted). Bare frame weight and manufacture origin are unpublished (Shopify shipping weights excluded)."
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/frame/surly/preamble/gen1/xs",
+        "name": "Surly Preamble (XS)",
+        "sku": "FM9977",
+        "sizeLabel": "XS",
+        "stockForkId": "openbikespec.org/part/surly/preamble-fork-650b",
+        "riderHeightMm": {
+          "min": 1524,
+          "max": 1651
+        },
+        "geometry": {
+          "stackMm": 517,
+          "reachMm": 352,
+          "headTubeAngleDeg": 70,
+          "seatTubeAngleDeg": 74,
+          "bbDropMm": 54,
+          "chainstayLengthMm": 420,
+          "headTubeLengthMm": 120,
+          "seatTubeLengthCtMm": 410,
+          "effectiveTopTubeMm": 500,
+          "wheelbaseMm": 987,
+          "standoverMm": 722,
+          "fork": {
+            "offsetMm": 47,
+            "axleToCrownMm": 380
+          }
+        },
+        "clearances": [
+          {
+            "bsdMm": 584,
+            "position": "rear",
+            "maxTireWidthMm": 41,
+            "withFendersMm": 41
+          }
+        ],
+        "variantNote": "650b wheel platform (BSD 584). Best Buds Green frameset SKU FM9977 (GTIN 708752476851)."
+      },
+      {
+        "id": "openbikespec.org/frame/surly/preamble/gen1/s",
+        "name": "Surly Preamble (S)",
+        "sku": "FM9978",
+        "sizeLabel": "S",
+        "stockForkId": "openbikespec.org/part/surly/preamble-fork-650b",
+        "riderHeightMm": {
+          "min": 1626,
+          "max": 1727
+        },
+        "geometry": {
+          "stackMm": 535,
+          "reachMm": 381,
+          "headTubeAngleDeg": 71,
+          "seatTubeAngleDeg": 73,
+          "bbDropMm": 54,
+          "chainstayLengthMm": 420,
+          "headTubeLengthMm": 135,
+          "seatTubeLengthCtMm": 505,
+          "effectiveTopTubeMm": 545,
+          "wheelbaseMm": 1013,
+          "standoverMm": 776,
+          "fork": {
+            "offsetMm": 47,
+            "axleToCrownMm": 380
+          }
+        },
+        "clearances": [
+          {
+            "bsdMm": 584,
+            "position": "rear",
+            "maxTireWidthMm": 41,
+            "withFendersMm": 41
+          }
+        ],
+        "variantNote": "650b wheel platform (BSD 584). Best Buds Green frameset SKU FM9978 (GTIN 708752476875)."
+      },
+      {
+        "id": "openbikespec.org/frame/surly/preamble/gen1/m",
+        "name": "Surly Preamble (M)",
+        "sku": "FM9979",
+        "sizeLabel": "M",
+        "stockForkId": "openbikespec.org/part/surly/preamble-fork-700c",
+        "riderHeightMm": {
+          "min": 1702,
+          "max": 1829
+        },
+        "geometry": {
+          "stackMm": 567,
+          "reachMm": 391,
+          "headTubeAngleDeg": 72,
+          "seatTubeAngleDeg": 72.5,
+          "bbDropMm": 66,
+          "chainstayLengthMm": 435,
+          "headTubeLengthMm": 130,
+          "seatTubeLengthCtMm": 565,
+          "effectiveTopTubeMm": 570,
+          "wheelbaseMm": 1030,
+          "standoverMm": 826,
+          "fork": {
+            "offsetMm": 44,
+            "axleToCrownMm": 400
+          }
+        },
+        "clearances": [
+          {
+            "bsdMm": 622,
+            "position": "rear",
+            "maxTireWidthMm": 41,
+            "withFendersMm": 41
+          }
+        ],
+        "variantNote": "700c wheel platform (BSD 622). Best Buds Green frameset SKU FM9979 (GTIN 708752476899)."
+      },
+      {
+        "id": "openbikespec.org/frame/surly/preamble/gen1/l",
+        "name": "Surly Preamble (L)",
+        "sku": "FM9980",
+        "sizeLabel": "L",
+        "stockForkId": "openbikespec.org/part/surly/preamble-fork-700c",
+        "riderHeightMm": {
+          "min": 1803,
+          "max": 1905
+        },
+        "geometry": {
+          "stackMm": 605,
+          "reachMm": 404,
+          "headTubeAngleDeg": 72,
+          "seatTubeAngleDeg": 72,
+          "bbDropMm": 66,
+          "chainstayLengthMm": 435,
+          "headTubeLengthMm": 170,
+          "seatTubeLengthCtMm": 605,
+          "effectiveTopTubeMm": 600,
+          "wheelbaseMm": 1055,
+          "standoverMm": 863,
+          "fork": {
+            "offsetMm": 44,
+            "axleToCrownMm": 400
+          }
+        },
+        "clearances": [
+          {
+            "bsdMm": 622,
+            "position": "rear",
+            "maxTireWidthMm": 41,
+            "withFendersMm": 41
+          }
+        ],
+        "variantNote": "700c wheel platform (BSD 622). Best Buds Green frameset SKU FM9980 (GTIN 708752476912)."
+      },
+      {
+        "id": "openbikespec.org/frame/surly/preamble/gen1/xl",
+        "name": "Surly Preamble (XL)",
+        "sku": "FM9981",
+        "sizeLabel": "XL",
+        "stockForkId": "openbikespec.org/part/surly/preamble-fork-700c",
+        "riderHeightMm": {
+          "min": 1880,
+          "max": 2007
+        },
+        "geometry": {
+          "stackMm": 643,
+          "reachMm": 421,
+          "headTubeAngleDeg": 72,
+          "seatTubeAngleDeg": 72,
+          "bbDropMm": 66,
+          "chainstayLengthMm": 435,
+          "headTubeLengthMm": 210,
+          "seatTubeLengthCtMm": 645,
+          "effectiveTopTubeMm": 630,
+          "wheelbaseMm": 1085,
+          "standoverMm": 901,
+          "fork": {
+            "offsetMm": 44,
+            "axleToCrownMm": 400
+          }
+        },
+        "clearances": [
+          {
+            "bsdMm": 622,
+            "position": "rear",
+            "maxTireWidthMm": 41,
+            "withFendersMm": 41
+          }
+        ],
+        "variantNote": "700c wheel platform (BSD 622). Best Buds Green frameset SKU FM9981 (GTIN 708752476936)."
+      }
+    ]
+  }
+}
