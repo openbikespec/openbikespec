@@ -1,0 +1,139 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part_family",
+  "partFamily": {
+    "base": {
+      "type": "cassette",
+      "tags": [
+        "road",
+        "11-speed"
+      ],
+      "brand": "Shimano",
+      "model": "105 CS-R7000",
+      "sku": "CS-R7000",
+      "specs": "11-speed Hyperglide cassette, HG spline L (11/12-speed road freehub)",
+      "interfaces": [
+        {
+          "role": "freehub",
+          "spec": "HG-11"
+        },
+        {
+          "role": "chain_profile",
+          "spec": "standard_11"
+        },
+        {
+          "role": "cassette_indexing",
+          "spec": "hg"
+        }
+      ],
+      "provenance": {
+        "originCountries": []
+      },
+      "sourceUrl": "https://productinfo.shimano.com/en/product/CS-R7000",
+      "asOf": "2026-12-31",
+      "notes": "Claimed average weight from Shimano product specification table. Fits HG-11 road freehub bodies."
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/part/shimano/cs-r7000-12-25t",
+        "name": "105 CS-R7000 Cassette (12-25T)",
+        "variantSpecs": "12-25T (12-13-14-15-16-17-18-19-21-23-25T)",
+        "weightGrams": 269,
+        "weightSource": "claimed",
+        "cassette": {
+          "speeds": 11,
+          "minTeeth": 12,
+          "maxTeeth": 25,
+          "cogs": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            21,
+            23,
+            25
+          ]
+        }
+      },
+      {
+        "id": "openbikespec.org/part/shimano/cs-r7000-11-28t",
+        "name": "105 CS-R7000 Cassette (11-28T)",
+        "variantSpecs": "11-28T (11-12-13-14-15-17-19-21-23-25-28T)",
+        "weightGrams": 284,
+        "weightSource": "claimed",
+        "cassette": {
+          "speeds": 11,
+          "minTeeth": 11,
+          "maxTeeth": 28,
+          "cogs": [
+            11,
+            12,
+            13,
+            14,
+            15,
+            17,
+            19,
+            21,
+            23,
+            25,
+            28
+          ]
+        }
+      },
+      {
+        "id": "openbikespec.org/part/shimano/cs-r7000-11-30t",
+        "name": "105 CS-R7000 Cassette (11-30T)",
+        "variantSpecs": "11-30T (11-12-13-14-15-17-19-21-24-27-30T)",
+        "weightGrams": 304,
+        "weightSource": "claimed",
+        "cassette": {
+          "speeds": 11,
+          "minTeeth": 11,
+          "maxTeeth": 30,
+          "cogs": [
+            11,
+            12,
+            13,
+            14,
+            15,
+            17,
+            19,
+            21,
+            24,
+            27,
+            30
+          ]
+        }
+      },
+      {
+        "id": "openbikespec.org/part/shimano/cs-r7000-11-32t",
+        "name": "105 CS-R7000 Cassette (11-32T)",
+        "variantSpecs": "11-32T (11-12-13-14-16-18-20-22-25-28-32T)",
+        "weightGrams": 320,
+        "weightSource": "claimed",
+        "cassette": {
+          "speeds": 11,
+          "minTeeth": 11,
+          "maxTeeth": 32,
+          "cogs": [
+            11,
+            12,
+            13,
+            14,
+            16,
+            18,
+            20,
+            22,
+            25,
+            28,
+            32
+          ]
+        }
+      }
+    ]
+  }
+}

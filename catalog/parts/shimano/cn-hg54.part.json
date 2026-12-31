@@ -1,0 +1,33 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/shimano/cn-hg54",
+    "name": "CN-HG54 HG-X 10-Speed Chain",
+    "type": "chain",
+    "tags": [
+      "gravel",
+      "road",
+      "mtb",
+      "10-speed"
+    ],
+    "brand": "Shimano",
+    "model": "CN-HG54",
+    "sku": "CN-HG54",
+    "specs": "HG-X 10-speed directional chain, chromized roller link pins, 114 links",
+    "weightGrams": 273,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "chain_profile",
+        "spec": "standard_10"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://productinfo.shimano.com/en/product/CN-HG54",
+    "asOf": "2026-12-31",
+    "notes": "Claimed average weight for 114 links on Shimano product specification table. Compatible with GRX 2x10 (RX400) per Shimano C-454."
+  }
+}

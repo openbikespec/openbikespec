@@ -1,0 +1,50 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/shimano/fd-r7000-f",
+    "name": "105 FD-R7000-F Front Derailleur",
+    "type": "front_derailleur",
+    "tags": [
+      "road",
+      "2x11",
+      "mechanical"
+    ],
+    "brand": "Shimano",
+    "model": "105 FD-R7000",
+    "sku": "FD-R7000-F",
+    "specs": "2x11 mechanical front derailleur, braze-on mount, 43.5mm chainline, 16T capacity, 46-53T top chainring, 61-66 deg chainstay angle, HG 11-speed / LINKGLIDE chain",
+    "weightGrams": 96,
+    "weightSource": "claimed",
+    "frontDerailleur": {
+      "supportedSpeeds": [
+        11
+      ],
+      "maxChainringTeeth": 53,
+      "minTopChainringTeeth": 46,
+      "maxCapacityTeeth": 16,
+      "chainlineMm": 43.5
+    },
+    "interfaces": [
+      {
+        "role": "front_derailleur_mount",
+        "spec": "braze_on"
+      },
+      {
+        "role": "shift_actuation",
+        "position": "front",
+        "spec": "shimano_road_toggle_front_mech"
+      },
+      {
+        "role": "chain_profile",
+        "spec": "standard_11"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://productinfo.shimano.com/en/product/FD-R7000-F",
+    "asOf": "2026-12-31",
+    "notes": "Claimed average weight (direct type with screw) from Shimano product specification table. Clamp-band sibling FD-R7000-B (111g L size; 28.6mm w/ S-size adapter, 31.8mm, 34.9mm) can be added via 105-fd-r7000.part-family.json."
+  }
+}

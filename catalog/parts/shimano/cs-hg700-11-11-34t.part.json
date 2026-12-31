@@ -1,0 +1,58 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/shimano/cs-hg700-11-11-34t",
+    "name": "CS-HG700-11 Cassette (11-34T)",
+    "type": "cassette",
+    "tags": [
+      "road",
+      "gravel",
+      "11-speed"
+    ],
+    "brand": "Shimano",
+    "model": "CS-HG700-11",
+    "sku": "CS-HG700-11",
+    "specs": "11-speed, 11-34T (11-13-15-17-19-21-23-25-27-30-34T), HG spline M (requires 1.85mm spacer on HG-11 road freehub), HG 11-speed / LINKGLIDE chain",
+    "weightGrams": 379,
+    "weightSource": "claimed",
+    "cassette": {
+      "speeds": 11,
+      "minTeeth": 11,
+      "maxTeeth": 34,
+      "cogs": [
+        11,
+        13,
+        15,
+        17,
+        19,
+        21,
+        23,
+        25,
+        27,
+        30,
+        34
+      ]
+    },
+    "interfaces": [
+      {
+        "role": "freehub",
+        "spec": "HG"
+      },
+      {
+        "role": "chain_profile",
+        "spec": "standard_11"
+      },
+      {
+        "role": "cassette_indexing",
+        "spec": "hg"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://productinfo.shimano.com/en/product/CS-HG700-11",
+    "asOf": "2026-12-31",
+    "notes": "Claimed average weight from Shimano product specification table. Uses HG spline M width so HG-11 road freehubs require the included 1.85mm low spacer."
+  }
+}

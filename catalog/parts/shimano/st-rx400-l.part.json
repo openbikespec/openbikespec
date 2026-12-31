@@ -1,0 +1,43 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/shimano/st-rx400-l",
+    "name": "GRX ST-RX400-L Dual Control Lever",
+    "type": "shift_brake_lever",
+    "tags": [
+      "gravel",
+      "road",
+      "2x10",
+      "mechanical",
+      "hydraulic"
+    ],
+    "brand": "Shimano",
+    "model": "GRX ST-RX400-L",
+    "sku": "ST-RX400-L",
+    "specs": "Left lever, 2-speed mechanical front shift, hydraulic disc brake (mineral oil), 23.8-24.2mm clamp",
+    "weightGrams": 306,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "brake_actuation",
+        "spec": "hydraulic_mineral_shimano"
+      },
+      {
+        "role": "shift_actuation",
+        "position": "front",
+        "spec": "shimano_road_toggle_front_mech"
+      },
+      {
+        "role": "control_clamp",
+        "spec": "23.8"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://productinfo.shimano.com/en/product/ST-RX400-L",
+    "asOf": "2026-12-31",
+    "notes": "Claimed average weight from Shimano product specification table for ST-RX400-L."
+  }
+}

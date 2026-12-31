@@ -1,0 +1,46 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/shimano/st-rx400-r",
+    "name": "GRX ST-RX400-R Dual Control Lever",
+    "type": "shift_brake_lever",
+    "tags": [
+      "gravel",
+      "road",
+      "2x10",
+      "mechanical",
+      "hydraulic"
+    ],
+    "brand": "Shimano",
+    "model": "GRX ST-RX400-R",
+    "sku": "ST-RX400-R",
+    "specs": "Right lever, 10-speed mechanical rear shift, hydraulic disc brake (mineral oil), 23.8-24.2mm clamp",
+    "weightGrams": 307,
+    "weightSource": "claimed",
+    "shifter": {
+      "rearSpeeds": 10
+    },
+    "interfaces": [
+      {
+        "role": "brake_actuation",
+        "spec": "hydraulic_mineral_shimano"
+      },
+      {
+        "role": "shift_actuation",
+        "position": "rear",
+        "spec": "shimano_road_1_4_mech"
+      },
+      {
+        "role": "control_clamp",
+        "spec": "23.8"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://productinfo.shimano.com/en/product/ST-RX400-R",
+    "asOf": "2026-12-31",
+    "notes": "Claimed average weight from Shimano product specification table for ST-RX400-R."
+  }
+}

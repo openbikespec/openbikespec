@@ -1,0 +1,84 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part_family",
+  "partFamily": {
+    "base": {
+      "type": "crankset",
+      "tags": [
+        "gravel",
+        "road",
+        "2x10"
+      ],
+      "brand": "Shimano",
+      "model": "GRX FC-RX600-10",
+      "sku": "FC-RX600-10",
+      "specs": "2x10, 46-30T, 47mm chainline, 151mm Q-factor, Hollowtech II 24mm spindle, 110/80mm 4-arm PCD",
+      "crankset": {
+        "chainrings": [
+          46,
+          30
+        ],
+        "chainlineMm": 47,
+        "qFactorMm": 151
+      },
+      "interfaces": [
+        {
+          "role": "crank_spindle",
+          "spec": "HTII-24",
+          "params": {
+            "spindleWidth": "road"
+          }
+        },
+        {
+          "role": "chain_profile",
+          "spec": "standard_10"
+        }
+      ],
+      "provenance": {
+        "originCountries": []
+      },
+      "sourceUrl": "https://productinfo.shimano.com/en/product/FC-RX600-10",
+      "asOf": "2026-12-31",
+      "notes": "Shimano publishes 821g claimed average weight for the 170mm length without bottom bracket; other arm lengths omit weight."
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/part/shimano/fc-rx600-10-46-30t-165mm",
+        "name": "GRX FC-RX600-10 Crankset (46-30T, 165mm)",
+        "variantSpecs": "165mm crank arms",
+        "weightGrams": null,
+        "crankset": {
+          "armLengthMm": 165
+        }
+      },
+      {
+        "id": "openbikespec.org/part/shimano/fc-rx600-10-46-30t-170mm",
+        "name": "GRX FC-RX600-10 Crankset (46-30T, 170mm)",
+        "variantSpecs": "170mm crank arms",
+        "weightGrams": 821,
+        "weightSource": "claimed",
+        "crankset": {
+          "armLengthMm": 170
+        }
+      },
+      {
+        "id": "openbikespec.org/part/shimano/fc-rx600-10-46-30t-172-5mm",
+        "name": "GRX FC-RX600-10 Crankset (46-30T, 172.5mm)",
+        "variantSpecs": "172.5mm crank arms",
+        "weightGrams": null,
+        "crankset": {
+          "armLengthMm": 172.5
+        }
+      },
+      {
+        "id": "openbikespec.org/part/shimano/fc-rx600-10-46-30t-175mm",
+        "name": "GRX FC-RX600-10 Crankset (46-30T, 175mm)",
+        "variantSpecs": "175mm crank arms",
+        "weightGrams": null,
+        "crankset": {
+          "armLengthMm": 175
+        }
+      }
+    ]
+  }
+}

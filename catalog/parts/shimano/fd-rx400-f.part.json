@@ -1,0 +1,51 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/shimano/fd-rx400-f",
+    "name": "GRX FD-RX400-F Front Derailleur",
+    "type": "front_derailleur",
+    "tags": [
+      "gravel",
+      "road",
+      "2x10",
+      "mechanical"
+    ],
+    "brand": "Shimano",
+    "model": "GRX FD-RX400",
+    "sku": "FD-RX400-F",
+    "specs": "2x10 mechanical front derailleur, braze-on mount, 47mm chainline, 16T capacity, 46T top chainring, 63-66 deg chainstay angle, HG-X 10-speed chain",
+    "weightGrams": 96,
+    "weightSource": "claimed",
+    "frontDerailleur": {
+      "supportedSpeeds": [
+        10
+      ],
+      "maxChainringTeeth": 46,
+      "minTopChainringTeeth": 46,
+      "maxCapacityTeeth": 16,
+      "chainlineMm": 47
+    },
+    "interfaces": [
+      {
+        "role": "front_derailleur_mount",
+        "spec": "braze_on"
+      },
+      {
+        "role": "shift_actuation",
+        "position": "front",
+        "spec": "shimano_road_toggle_front_mech"
+      },
+      {
+        "role": "chain_profile",
+        "spec": "standard_10"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://productinfo.shimano.com/en/product/FD-RX400-F",
+    "asOf": "2026-12-31",
+    "notes": "Claimed average weight from Shimano product specification table."
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part_family",
+  "partFamily": {
+    "base": {
+      "type": "rear_derailleur",
+      "tags": [
+        "road",
+        "2x11",
+        "mechanical"
+      ],
+      "brand": "Shimano",
+      "model": "105 RD-R7000",
+      "specs": "11-speed mechanical Shadow RD, standard hanger mount, 16T max front difference",
+      "interfaces": [
+        {
+          "role": "derailleur_hanger",
+          "spec": "standard"
+        },
+        {
+          "role": "shift_actuation",
+          "position": "rear",
+          "spec": "shimano_road_1_4_mech"
+        },
+        {
+          "role": "chain_profile",
+          "spec": "standard_11"
+        },
+        {
+          "role": "cassette_indexing",
+          "spec": "hg"
+        }
+      ],
+      "provenance": {
+        "originCountries": []
+      },
+      "asOf": "2026-12-31",
+      "notes": "Claimed average weight from Shimano product specification table."
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/part/shimano/rd-r7000-ss",
+        "name": "105 RD-R7000-SS Rear Derailleur",
+        "sku": "RD-R7000-SS",
+        "variantSpecs": "SS short cage, top sprocket 11-14T, low sprocket 25-30T, 35T total capacity",
+        "weightGrams": 225,
+        "weightSource": "claimed",
+        "rearDerailleur": {
+          "supportedSpeeds": [
+            11
+          ],
+          "maxCogTeeth": 30,
+          "minLowCogTeeth": 25,
+          "minCogTeeth": 11,
+          "totalCapacityTeeth": 35,
+          "maxFrontChainrings": 2
+        },
+        "sourceUrl": "https://productinfo.shimano.com/en/product/RD-R7000-SS"
+      },
+      {
+        "id": "openbikespec.org/part/shimano/rd-r7000-gs",
+        "name": "105 RD-R7000-GS Rear Derailleur",
+        "sku": "RD-R7000-GS",
+        "variantSpecs": "GS medium cage, top sprocket 11-12T, low sprocket 28-34T, 39T total capacity",
+        "weightGrams": 232,
+        "weightSource": "claimed",
+        "rearDerailleur": {
+          "supportedSpeeds": [
+            11
+          ],
+          "maxCogTeeth": 34,
+          "minLowCogTeeth": 28,
+          "minCogTeeth": 11,
+          "totalCapacityTeeth": 39,
+          "maxFrontChainrings": 2
+        },
+        "sourceUrl": "https://productinfo.shimano.com/en/product/RD-R7000-GS"
+      }
+    ]
+  }
+}

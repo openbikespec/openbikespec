@@ -1,0 +1,82 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part_family",
+  "partFamily": {
+    "base": {
+      "type": "crankset",
+      "tags": [
+        "road",
+        "2x11"
+      ],
+      "brand": "Shimano",
+      "model": "105 FC-R7000",
+      "sku": "FC-R7000",
+      "specs": "2x11, 43.5mm chainline, 146mm Q-factor, Hollowtech II 24mm spindle, 110mm 4-arm asymmetric PCD",
+      "crankset": {
+        "armLengthMm": 170,
+        "chainlineMm": 43.5,
+        "qFactorMm": 146
+      },
+      "interfaces": [
+        {
+          "role": "crank_spindle",
+          "spec": "HTII-24",
+          "params": {
+            "spindleWidth": "road"
+          }
+        },
+        {
+          "role": "chain_profile",
+          "spec": "standard_11"
+        }
+      ],
+      "provenance": {
+        "originCountries": []
+      },
+      "sourceUrl": "https://productinfo.shimano.com/en/product/FC-R7000",
+      "asOf": "2026-12-31",
+      "notes": "Claimed average weights are published for 170mm without bottom bracket. Shimano also lists 160, 165, 172.5, and 175mm arm lengths on the FC-R7000 specification page, omitted here until per-chainring SKU pairings are verified."
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/part/shimano/fc-r7000-50-34t-170mm",
+        "name": "105 FC-R7000 Crankset (50-34T, 170mm)",
+        "variantSpecs": "50-34T, 170mm crank arms",
+        "weightGrams": 713.4,
+        "weightSource": "claimed",
+        "crankset": {
+          "chainrings": [
+            50,
+            34
+          ]
+        }
+      },
+      {
+        "id": "openbikespec.org/part/shimano/fc-r7000-52-36t-170mm",
+        "name": "105 FC-R7000 Crankset (52-36T, 170mm)",
+        "variantSpecs": "52-36T, 170mm crank arms",
+        "weightGrams": 742.6,
+        "weightSource": "claimed",
+        "crankset": {
+          "chainrings": [
+            52,
+            36
+          ]
+        }
+      },
+      {
+        "id": "openbikespec.org/part/shimano/fc-r7000-53-39t-170mm",
+        "name": "105 FC-R7000 Crankset (53-39T, 170mm)",
+        "variantSpecs": "53-39T, 170mm crank arms",
+        "weightGrams": 757.8,
+        "weightSource": "claimed",
+        "crankset": {
+          "chainrings": [
+            53,
+            39
+          ]
+        }
+      }
+    ]
+  }
+}

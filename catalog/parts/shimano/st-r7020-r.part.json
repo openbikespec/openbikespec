@@ -1,0 +1,44 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/shimano/st-r7020-r",
+    "name": "105 ST-R7020-R Dual Control Lever",
+    "type": "shift_brake_lever",
+    "tags": [
+      "road",
+      "2x11",
+      "mechanical",
+      "hydraulic"
+    ],
+    "brand": "Shimano",
+    "model": "105 ST-R7020-R",
+    "sku": "ST-R7020-R",
+    "specs": "Right lever, 11-speed mechanical rear shift, hydraulic disc brake (mineral oil), 23.8-24.2mm clamp",
+    "weightGrams": null,
+    "shifter": {
+      "rearSpeeds": 11
+    },
+    "interfaces": [
+      {
+        "role": "brake_actuation",
+        "spec": "hydraulic_mineral_shimano"
+      },
+      {
+        "role": "shift_actuation",
+        "position": "rear",
+        "spec": "shimano_road_1_4_mech"
+      },
+      {
+        "role": "control_clamp",
+        "spec": "23.8"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://productinfo.shimano.com/en/product/ST-R7020-R",
+    "asOf": "2026-12-31",
+    "notes": "Weight omitted because Shimano publishes pair weight only (610g pair)."
+  }
+}
