@@ -1,0 +1,107 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part_family",
+  "partFamily": {
+    "base": {
+      "weightGrams": 1444,
+      "weightSource": "claimed",
+      "interfaces": [
+        {
+          "role": "wheel_bsd",
+          "position": "front",
+          "spec": "622",
+          "params": {
+            "internalWidthMm": 30,
+            "hookless": true,
+            "minTireWidthMm": 53,
+            "maxTireWidthMm": 69,
+            "maxTirePressureBar": 3.1
+          }
+        },
+        {
+          "role": "wheel_bsd",
+          "position": "rear",
+          "spec": "622",
+          "params": {
+            "internalWidthMm": 30,
+            "hookless": true,
+            "minTireWidthMm": 53,
+            "maxTireWidthMm": 69,
+            "maxTirePressureBar": 3.1
+          }
+        },
+        {
+          "role": "axle",
+          "position": "front",
+          "spec": "15x110"
+        },
+        {
+          "role": "axle",
+          "position": "rear",
+          "spec": "12x148"
+        },
+        {
+          "role": "rotor_mount",
+          "spec": "centerlock"
+        }
+      ],
+      "brand": "Berd",
+      "model": "HAWK30",
+      "type": "wheelset",
+      "tags": [
+        "mtb",
+        "carbon",
+        "29er",
+        "boost"
+      ],
+      "maxSystemWeightKg": 127,
+      "provenance": {
+        "originCountries": [
+          "US",
+          "CA"
+        ],
+        "originNote": "We Are One Composites carbon rims made in Kamloops, BC, Canada; Berd PolyLight spokes made and wheels hand laced in Hopkins, MN, USA."
+      },
+      "sourceUrl": "https://berdspokes.com/products/berd-hawk30-carbon-wheels",
+      "asOf": "2026-12-20"
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/part/berd/hawk30-talon-29-boost-hg",
+        "name": "Berd HAWK30 Carbon Wheelset (29\", Talon Hubs, Boost, HG)",
+        "specs": "29 in, We Are One carbon rim (30mm internal / 37.5mm external / 18mm depth), 28h Berd PolyLight polymer spokes, Berd Talon hubs (54T ratchet), 15x110mm / 12x148mm Boost, Center Lock, 127 kg max system weight, HG freehub",
+        "notes": "Claimed weight 1444 g (662 g front, 782 g rear) without rim tape and valves. HG freehub body variant.",
+        "interfaces": [
+          {
+            "role": "freehub",
+            "spec": "HG"
+          }
+        ]
+      },
+      {
+        "id": "openbikespec.org/part/berd/hawk30-talon-29-boost-micro-spline",
+        "name": "Berd HAWK30 Carbon Wheelset (29\", Talon Hubs, Boost, Micro Spline)",
+        "specs": "29 in, We Are One carbon rim (30mm internal / 37.5mm external / 18mm depth), 28h Berd PolyLight polymer spokes, Berd Talon hubs (54T ratchet), 15x110mm / 12x148mm Boost, Center Lock, 127 kg max system weight, Micro Spline freehub",
+        "notes": "Claimed weight 1444 g (662 g front, 782 g rear) without rim tape and valves. Micro Spline freehub body variant.",
+        "interfaces": [
+          {
+            "role": "freehub",
+            "spec": "Micro Spline"
+          }
+        ]
+      },
+      {
+        "id": "openbikespec.org/part/berd/hawk30-talon-29-boost-xd",
+        "name": "Berd HAWK30 Carbon Wheelset (29\", Talon Hubs, Boost, XD)",
+        "specs": "29 in, We Are One carbon rim (30mm internal / 37.5mm external / 18mm depth), 28h Berd PolyLight polymer spokes, Berd Talon hubs (54T ratchet), 15x110mm / 12x148mm Boost, Center Lock, 127 kg max system weight, XD freehub",
+        "notes": "Claimed weight 1444 g (662 g front, 782 g rear) without rim tape and valves. XD freehub body variant.",
+        "interfaces": [
+          {
+            "role": "freehub",
+            "spec": "XD"
+          }
+        ]
+      }
+    ]
+  }
+}

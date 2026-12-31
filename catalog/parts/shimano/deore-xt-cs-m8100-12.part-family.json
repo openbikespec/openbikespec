@@ -1,0 +1,73 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part_family",
+  "partFamily": {
+    "base": {
+      "interfaces": [
+        {
+          "role": "freehub",
+          "spec": "Micro Spline"
+        },
+        {
+          "role": "chain_profile",
+          "spec": "shimano_hg_plus_12"
+        }
+      ],
+      "brand": "Shimano",
+      "model": "Deore XT CS-M8100-12",
+      "type": "cassette",
+      "sku": "CS-M8100-12",
+      "provenance": {
+        "originCountries": []
+      },
+      "asOf": "2026-12-19",
+      "sourceUrl": "https://productinfo.shimano.com/en/product/CS-M8100-12",
+      "cassette": {
+        "speeds": 12,
+        "minTeeth": 10
+      }
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/part/shimano/cs-m8100-12-10-45t",
+        "name": "Deore XT CS-M8100-12 Cassette (10-45T)",
+        "weightGrams": 461,
+        "weightSource": "claimed",
+        "specs": "12-speed, 10-45T cassette, Hyperglide+",
+        "notes": "Claimed average weight from Shimano product specification sheet.",
+        "cassette": {
+          "maxTeeth": 45
+        }
+      },
+      {
+        "id": "openbikespec.org/part/shimano/cs-m8100-12-10-51t",
+        "name": "Deore XT CS-M8100-12 Cassette (10-51T)",
+        "weightGrams": 470,
+        "weightSource": "claimed",
+        "tags": [
+          "mtb",
+          "1x12"
+        ],
+        "specs": "12-speed, 10-51T (10-12-14-16-18-21-24-28-33-39-45-51), Hyperglide+, 10 steel + 2 aluminum cogs, Micro Spline",
+        "notes": "Claimed average weight for 10-51T configuration from Shimano product specification sheet.",
+        "cassette": {
+          "maxTeeth": 51,
+          "cogs": [
+            10,
+            12,
+            14,
+            16,
+            18,
+            21,
+            24,
+            28,
+            33,
+            39,
+            45,
+            51
+          ]
+        }
+      }
+    ]
+  }
+}

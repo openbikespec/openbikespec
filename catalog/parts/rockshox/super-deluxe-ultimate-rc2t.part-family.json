@@ -1,0 +1,67 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part_family",
+  "partFamily": {
+    "base": {
+      "brand": "RockShox",
+      "model": "Super Deluxe Ultimate RC2T",
+      "type": "rear_shock",
+      "sku": "RS-SDLX-ULT-D1",
+      "provenance": {
+        "originCountries": []
+      },
+      "sourceUrl": "https://www.sram.com/en/rockshox/models/rs-sdlx-ult-d1",
+      "asOf": "2026-12-20"
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/part/rockshox/rs-sdlx-ult-d1-190x45",
+        "name": "RockShox Super Deluxe Ultimate RC2T (190x45mm)",
+        "weightGrams": null,
+        "tags": [
+          "mtb",
+          "suspension",
+          "air-shock",
+          "trail"
+        ],
+        "specs": "190mm eye-to-eye x 45mm stroke, standard eyelets, RC2T damper (HSC, LSC, 2-pos Open/Firm), LinearXL air spring",
+        "notes": "Weight omitted because SRAM publishes claimed weight for the 210x55mm configuration only.",
+        "interfaces": [
+          {
+            "role": "rear_shock",
+            "spec": "190x45",
+            "params": {
+              "eyeToEyeMm": 190,
+              "strokeMm": 45
+            }
+          }
+        ]
+      },
+      {
+        "id": "openbikespec.org/part/rockshox/rs-sdlx-ult-d1-210x55",
+        "name": "RockShox Super Deluxe Ultimate RC2T (210x55mm)",
+        "weightGrams": 530,
+        "weightSource": "claimed",
+        "tags": [
+          "mtb",
+          "suspension",
+          "air-shock",
+          "trail",
+          "all-mountain"
+        ],
+        "specs": "210mm eye-to-eye x 55mm stroke, standard eyelets, RC2T damper (HSC, LSC, 2-pos Open/Firm), LinearXL air spring",
+        "notes": "Claimed weight for 210x55mm with no mounting hardware installed.",
+        "interfaces": [
+          {
+            "role": "rear_shock",
+            "spec": "210x55",
+            "params": {
+              "eyeToEyeMm": 210,
+              "strokeMm": 55
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

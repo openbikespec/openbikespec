@@ -1,0 +1,51 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part_family",
+  "partFamily": {
+    "base": {
+      "weightGrams": null,
+      "interfaces": [
+        {
+          "role": "rotor_mount",
+          "spec": "6-bolt"
+        }
+      ],
+      "brand": "Hayes",
+      "model": "D-Series",
+      "type": "rotor",
+      "tags": [
+        "mtb",
+        "disc-brake"
+      ],
+      "provenance": {
+        "originCountries": []
+      },
+      "sourceUrl": "https://hayesbicycle.com/products/d-series-rotor",
+      "asOf": "2026-12-29",
+      "notes": "Weight omitted because Hayes does not publish claimed product weight for D-Series rotors (e-commerce shipping weight excluded). 1.95mm nominal thickness and 1.7mm minimum wear thickness per Dominion A4 Installation & Setup Guide p. 11. 6-bolt mount only (T25 Torx disc screw torque 5.65±0.56 Nm in star pattern; mounting hardware included; no Center Lock version).",
+      "rotor": {
+        "thicknessMm": 1.95
+      }
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/part/hayes/d-series-180mm-6-bolt",
+        "name": "Hayes D-Series 180mm Rotor (6-Bolt)",
+        "sku": "98-36153-K002",
+        "specs": "180mm disc brake rotor, 1.95mm nominal thickness (1.7mm min wear), 6-bolt mount, mounting hardware included",
+        "rotor": {
+          "diameterMm": 180
+        }
+      },
+      {
+        "id": "openbikespec.org/part/hayes/d-series-203mm-6-bolt",
+        "name": "Hayes D-Series 203mm Rotor (6-Bolt)",
+        "sku": "98-36153-K001",
+        "specs": "203mm disc brake rotor, 1.95mm nominal thickness (1.7mm min wear), 6-bolt mount, mounting hardware included",
+        "rotor": {
+          "diameterMm": 203
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part_family",
+  "partFamily": {
+    "base": {
+      "interfaces": [
+        {
+          "role": "wheel_bsd",
+          "spec": "622"
+        }
+      ],
+      "brand": "Pirelli",
+      "model": "P ZERO Race TLR",
+      "type": "tire",
+      "tags": [
+        "road",
+        "700c",
+        "tubeless",
+        "hookless-compatible"
+      ],
+      "provenance": {
+        "originCountries": [
+          "IT"
+        ],
+        "originNote": "Made in Italy per pirelli.com/tyres/en-ww/bike/tyres/catalogue/p-zero-race-tlr."
+      },
+      "sourceUrl": "https://www.pirelli.com/tyres/en-ww/bike/tyres/catalogue/p-zero-race-tlr",
+      "asOf": "2026-12-27",
+      "tire": {
+        "bsdMm": 622,
+        "tubelessReady": true,
+        "hooklessCompatible": true
+      }
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/part/pirelli/p-zero-race-tlr-700x28c",
+        "name": "Pirelli P ZERO Race TLR 700x28c",
+        "weightGrams": 315,
+        "weightSource": "claimed",
+        "sku": "4149600",
+        "specs": "700x28c (ETRTO 28-622), SmartEVO compound, SpeedCORE 120 TPI nylon casing, Tubeless Ready (TLR), hookless compatible, FSC-certified natural rubber, black",
+        "notes": "Black sidewall variant (IP code 4149600). Compatible with hookless rims within the SS/TSS maximum pressure marked on the sidewall.",
+        "tire": {
+          "widthMm": 28
+        }
+      },
+      {
+        "id": "openbikespec.org/part/pirelli/p-zero-race-tlr-700x30c",
+        "name": "Pirelli P ZERO Race TLR 700x30c",
+        "weightGrams": 335,
+        "weightSource": "claimed",
+        "sku": "3983700",
+        "specs": "700x30c (ETRTO 30-622), SmartEVO compound, SpeedCORE 120 TPI nylon casing, Tubeless Ready (TLR), hookless compatible, FSC-certified natural rubber, black",
+        "notes": "Black sidewall variant (IP code 3983700). Compatible with hookless rims within the SS/TSS maximum pressure marked on the sidewall.",
+        "tire": {
+          "widthMm": 30
+        }
+      }
+    ]
+  }
+}

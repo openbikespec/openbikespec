@@ -1,0 +1,93 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part_family",
+  "partFamily": {
+    "base": {
+      "weightGrams": null,
+      "interfaces": [
+        {
+          "role": "crank_spindle",
+          "spec": "HTII-24",
+          "params": {
+            "spindleWidth": "mtb"
+          }
+        },
+        {
+          "role": "chain_profile",
+          "spec": "standard_11"
+        }
+      ],
+      "brand": "Shimano",
+      "model": "CUES FC-U6000-1",
+      "type": "crankset",
+      "sku": "FC-U6000-1",
+      "provenance": {
+        "originCountries": []
+      },
+      "sourceUrl": "https://productinfo.shimano.com/en/product/FC-U6000-1",
+      "asOf": "2026-12-28",
+      "crankset": {
+        "armLengthMm": 170,
+        "qFactorMm": 180
+      }
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/part/shimano/fc-u6000-1-32t-52mm-170mm",
+        "name": "CUES FC-U6000-1 Crankset (32T, 52mm CL, 170mm)",
+        "tags": [
+          "mtb",
+          "touring",
+          "bikepacking",
+          "1x11",
+          "linkglide"
+        ],
+        "specs": "1x 2-Piece Hollowtech II crankset (9/10/11-speed LINKGLIDE), 32T 96mm BCD 4-arm steel chainring, 170mm aluminum arms, 52mm chainline, 180mm Q-factor, 135/142/148mm O.L.D.",
+        "notes": "Weight is unpublished ('-') on Shimano product specification sheet. 52mm chainline 32T variant (96mm 4-arm BCD); recommended BB: BB-MT501 (threaded 68/73mm) or BB-MT500-PA (press-fit).",
+        "crankset": {
+          "chainrings": [
+            32
+          ],
+          "chainlineMm": 52
+        }
+      },
+      {
+        "id": "openbikespec.org/part/shimano/fc-u6000-1-32t-55mm-170mm",
+        "name": "CUES FC-U6000-1 Crankset (32T, 55mm CL, 170mm)",
+        "tags": [
+          "mtb",
+          "bikepacking",
+          "1x11",
+          "linkglide"
+        ],
+        "specs": "1x 2-Piece Hollowtech II crankset (9/10/11-speed LINKGLIDE), 32T 96mm BCD 4-arm steel chainring, 170mm aluminum arms, 55mm chainline, 180mm Q-factor, 148/141mm O.L.D.",
+        "notes": "Weight is unpublished ('-') on Shimano product specification sheet. 55mm wide-chainline 32T variant for 148mm Boost / 141mm QR rear hubs (96mm 4-arm BCD); recommended BB: BB-MT501 (threaded 68/73mm) or BB-MT500-PA (press-fit).",
+        "crankset": {
+          "chainrings": [
+            32
+          ],
+          "chainlineMm": 55
+        }
+      },
+      {
+        "id": "openbikespec.org/part/shimano/fc-u6000-1-40t-50mm-170mm",
+        "name": "CUES FC-U6000-1 Crankset (40T, 50mm CL, 170mm)",
+        "tags": [
+          "touring",
+          "bikepacking",
+          "commuter",
+          "1x11",
+          "linkglide"
+        ],
+        "specs": "1x 2-Piece Hollowtech II crankset (9/10/11-speed LINKGLIDE), 40T 110mm BCD 4-arm steel chainring, 170mm aluminum arms, 50mm chainline, 180mm Q-factor, 135/142mm O.L.D.",
+        "notes": "Weight is unpublished ('-') on Shimano product specification sheet. 50mm chainline 40T trekking/touring variant (110mm 4-arm BCD, 135/142mm O.L.D.); recommended BB: BB-MT501 (threaded 68/73mm) or BB-MT500-PA (press-fit).",
+        "crankset": {
+          "chainrings": [
+            40
+          ],
+          "chainlineMm": 50
+        }
+      }
+    ]
+  }
+}

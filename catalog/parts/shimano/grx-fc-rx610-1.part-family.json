@@ -1,0 +1,68 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part_family",
+  "partFamily": {
+    "base": {
+      "interfaces": [
+        {
+          "role": "crank_spindle",
+          "spec": "HTII-24",
+          "params": {
+            "spindleWidth": "road"
+          }
+        },
+        {
+          "role": "chain_profile",
+          "spec": "shimano_hg_plus_12"
+        }
+      ],
+      "brand": "Shimano",
+      "model": "GRX FC-RX610-1",
+      "type": "crankset",
+      "tags": [
+        "gravel",
+        "bikepacking",
+        "1x12"
+      ],
+      "sku": "FC-RX610-1",
+      "crankset": {
+        "armLengthMm": 170,
+        "chainlineMm": 49.7,
+        "qFactorMm": 151
+      },
+      "provenance": {
+        "originCountries": []
+      },
+      "sourceUrl": "https://productinfo.shimano.com/en/product/FC-RX610-1",
+      "asOf": "2026-12-27"
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/part/shimano/fc-rx610-1-38t-170mm",
+        "name": "GRX FC-RX610-1 Crankset (38T, 170mm)",
+        "weightGrams": 791,
+        "weightSource": "claimed",
+        "specs": "1x12 Hollowtech II crankset, 38T steel chainring (110mm 4-arm BCD), 170mm aluminum crank arms, 24mm steel spindle, 49.7mm chainline, 151mm Q-factor",
+        "crankset": {
+          "chainrings": [
+            38
+          ]
+        },
+        "notes": "Claimed average weight for 170mm arms with 38T chainring, without bottom bracket. Recommended BB: BB-RS501 (threaded 68mm/70mm) or BB-RS500-PB (press-fit)."
+      },
+      {
+        "id": "openbikespec.org/part/shimano/fc-rx610-1-40t-170mm",
+        "name": "GRX FC-RX610-1 Crankset (40T, 170mm)",
+        "weightGrams": 812,
+        "weightSource": "claimed",
+        "specs": "1x12 Hollowtech II crankset, 40T steel chainring (110mm 4-arm BCD), 170mm aluminum crank arms, 24mm steel spindle, 49.7mm chainline, 151mm Q-factor",
+        "crankset": {
+          "chainrings": [
+            40
+          ]
+        },
+        "notes": "Claimed average weight for 170mm arms with 40T chainring, without bottom bracket. Recommended BB: BB-RS501 (threaded 68mm/70mm) or BB-RS500-PB (press-fit)."
+      }
+    ]
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part_family",
+  "partFamily": {
+    "base": {
+      "interfaces": [
+        {
+          "role": "wheel_bsd",
+          "position": "front",
+          "spec": "622",
+          "params": {
+            "internalWidthMm": 30,
+            "hookless": true,
+            "minTireWidthMm": 47,
+            "maxTireWidthMm": 71
+          }
+        },
+        {
+          "role": "wheel_bsd",
+          "position": "rear",
+          "spec": "622",
+          "params": {
+            "internalWidthMm": 30,
+            "hookless": true,
+            "minTireWidthMm": 47,
+            "maxTireWidthMm": 71
+          }
+        },
+        {
+          "role": "axle",
+          "position": "front",
+          "spec": "15x110"
+        },
+        {
+          "role": "axle",
+          "position": "rear",
+          "spec": "12x148"
+        },
+        {
+          "role": "rotor_mount",
+          "spec": "centerlock"
+        }
+      ],
+      "brand": "DT Swiss",
+      "model": "XMC 1500 SPLINE 30",
+      "type": "wheelset",
+      "tags": [
+        "mtb",
+        "all-mountain",
+        "carbon",
+        "29",
+        "boost",
+        "tubeless",
+        "hookless"
+      ],
+      "maxSystemWeightKg": 130,
+      "provenance": {
+        "originCountries": []
+      },
+      "sourceUrl": "https://www.dtswiss.com/en/wheels/wheels-mtb/all-mountain/xmc-1500-spline",
+      "asOf": "2026-12-26"
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/part/dt-swiss/xmc-1500-spline-30-29-boost-centerlock-micro-spline",
+        "name": "DT Swiss XMC 1500 SPLINE 30 29\" Wheelset (Boost, Center Lock, Micro Spline)",
+        "weightGrams": null,
+        "specs": "29 in asymmetric carbon hookless tubeless-ready (TSS) wheelset, 30mm internal width (front 36mm outer / 20mm height, rear 36.8mm outer / 22mm height), 28-hole front and rear, DT Swiss 240 DEG SPLINE hubs with Ratchet DEG 90 and DF 0/10/20 deg anti-pedal kickback system, DT complite t-head straightpull spokes (3-cross), 15x110mm front / 12x148mm rear Boost, Center Lock, Shimano Micro Spline freehub (included conversion kit installed), ASTM Category 4, 130 kg max system weight",
+        "notes": "Represents front article WXMC150BEIXCA28598 (682 g) paired with rear article WXMC150TEDRCA28599 using the included Shimano Micro Spline freehub conversion kit. Set weight is null because DT Swiss publishes the 917 g rear weight only with SRAM XD mounted. Set SKU omitted because DT Swiss assigns separate front and rear article numbers. Hookless / Tubeless Straight Side (TSS) rim profile; DT Swiss Wheels User Manual V2026.07 specifies TL/TLR tires only, 47-71 mm permitted (53-69 mm recommended) tire widths for 28-30 mm inner width, and defers maximum pressure to the tire manufacturer. E-bike approved (max 32 km/h or 250 W). Includes 32 mm tubeless tape, aluminum tubeless valves, and Center Lock to IS 6-bolt MTB adapters (for 1.8-2.2 mm thick rotors per manual Sec 3.4).",
+        "interfaces": [
+          {
+            "role": "freehub",
+            "spec": "Micro Spline"
+          }
+        ]
+      },
+      {
+        "id": "openbikespec.org/part/dt-swiss/xmc-1500-spline-30-29-boost-centerlock-xd",
+        "name": "DT Swiss XMC 1500 SPLINE 30 29\" Wheelset (Boost, Center Lock, XD)",
+        "weightGrams": 1599,
+        "weightSource": "claimed",
+        "specs": "29 in asymmetric carbon hookless tubeless-ready (TSS) wheelset, 30mm internal width (front 36mm outer / 20mm height, rear 36.8mm outer / 22mm height), 28-hole front and rear, DT Swiss 240 DEG SPLINE hubs with Ratchet DEG 90 and DF 0/10/20 deg anti-pedal kickback system, DT complite t-head straightpull spokes (3-cross), 15x110mm front / 12x148mm rear Boost, Center Lock, SRAM XD freehub (mounted), ASTM Category 4, 130 kg max system weight",
+        "notes": "Claimed 29 in set weight sums official DT Swiss front (682 g, article WXMC150BEIXCA28598) and SRAM XD rear (917 g, article WXMC150TEDRCA28599, SRAM XD mounted) weights. Set SKU omitted because DT Swiss assigns separate front and rear article numbers. Hookless / Tubeless Straight Side (TSS) rim profile; DT Swiss Wheels User Manual V2026.07 specifies TL/TLR tires only, 47-71 mm permitted (53-69 mm recommended) tire widths for 28-30 mm inner width, and defers maximum pressure to the tire manufacturer. E-bike approved (max 32 km/h or 250 W). Includes 32 mm tubeless tape, aluminum tubeless valves, Shimano Micro Spline freehub conversion kit, and Center Lock to IS 6-bolt MTB adapters (for 1.8-2.2 mm thick rotors per manual Sec 3.4).",
+        "interfaces": [
+          {
+            "role": "freehub",
+            "spec": "XD"
+          }
+        ]
+      }
+    ]
+  }
+}

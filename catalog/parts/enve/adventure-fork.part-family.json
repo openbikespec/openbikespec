@@ -1,0 +1,133 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part_family",
+  "partFamily": {
+    "base": {
+      "weightGrams": 575,
+      "weightSource": "claimed",
+      "interfaces": [
+        {
+          "role": "axle",
+          "position": "front",
+          "spec": "12x100"
+        },
+        {
+          "role": "steerer",
+          "spec": "28.6_threadless"
+        },
+        {
+          "role": "crown_race",
+          "spec": "40"
+        }
+      ],
+      "brand": "ENVE",
+      "model": "Adventure Fork",
+      "type": "fork",
+      "tags": [
+        "gravel",
+        "bikepacking",
+        "carbon",
+        "rigid",
+        "700c",
+        "650b"
+      ],
+      "sku": "200-2010-001",
+      "fork": {
+        "travelMm": 0
+      },
+      "mounts": [
+        {
+          "location": "fork_blade",
+          "kind": "boss",
+          "bolts": 3,
+          "count": 2,
+          "maxLoadKg": 6,
+          "note": "Three-Pack accessory mounts on each fork blade (6 kg max per side)"
+        },
+        {
+          "location": "fork_blade",
+          "kind": "rack",
+          "maxLoadKg": 18,
+          "note": "Front rack mounts (18 kg max low-mount rack; 10 kg max front-mount rack)"
+        },
+        {
+          "location": "fork_blade",
+          "kind": "fender"
+        }
+      ],
+      "provenance": {
+        "originCountries": []
+      },
+      "sourceUrl": "https://enve.com/products/adventure-fork",
+      "asOf": "2026-12-28"
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/part/enve/adventure-fork-49mm",
+        "name": "ENVE Adventure Fork (49mm Offset Setting)",
+        "specs": "Carbon rigid bikepacking/gravel fork in 49mm flip-chip rake setting, 398mm axle-to-crown, 49mm offset, 1-1/8 to 1-1/2 in tapered carbon steerer (350mm), 12x100mm thru-axle, flat-mount disc (140mm native / 160mm max), 700x53mm (29x2.1 in) and 27.5x2.4 in (61mm) max tire clearance, Three-Pack blade mounts, rack and fender mounts, internal dynamo routing",
+        "fork": {
+          "offsetMm": 49,
+          "axleToCrownMm": 398
+        },
+        "clearances": [
+          {
+            "bsdMm": 622,
+            "position": "front",
+            "maxTireWidthMm": 53
+          },
+          {
+            "bsdMm": 584,
+            "position": "front",
+            "maxTireWidthMm": 61
+          }
+        ],
+        "notes": "Reversible flip-chip dropout recorded in 49 mm rake / 398 mm axle-to-crown setting (see openbikespec.org/part/enve/adventure-fork-55-5mm for the 55.5 mm rake / 406 mm axle-to-crown setting with 160/180 mm flat-mount rotor and 700x58 mm / 27.5x2.6 in clearance). Claimed weight 575 g (steerer cut length and hardware condition unpublished on product page). 350 mm carbon steerer requires a compression plug and is not compatible with star nuts. Front 12x100 mm thru-axle thread pitch and length unpublished on product page. Includes internal dynamo hub wire routing. Max tire clearance 700x53 mm (29x2.1 in) and 27.5x2.4 in (61 mm).",
+        "interfaces": [
+          {
+            "role": "brake_mount",
+            "position": "front",
+            "spec": "flat_mount",
+            "params": {
+              "nativeRotorMm": 140,
+              "maxRotorMm": 160
+            }
+          }
+        ]
+      },
+      {
+        "id": "openbikespec.org/part/enve/adventure-fork-55-5mm",
+        "name": "ENVE Adventure Fork (55.5mm Offset Setting)",
+        "specs": "Carbon rigid bikepacking/gravel fork in 55.5mm flip-chip rake setting, 406mm axle-to-crown, 55.5mm offset, 1-1/8 to 1-1/2 in tapered carbon steerer (350mm), 12x100mm thru-axle, flat-mount disc (160mm native / 180mm max), 700x58mm (29x2.3 in) and 27.5x2.6 in (66mm) max tire clearance, Three-Pack blade mounts, rack and fender mounts, internal dynamo routing",
+        "fork": {
+          "offsetMm": 55.5,
+          "axleToCrownMm": 406
+        },
+        "clearances": [
+          {
+            "bsdMm": 622,
+            "position": "front",
+            "maxTireWidthMm": 58
+          },
+          {
+            "bsdMm": 584,
+            "position": "front",
+            "maxTireWidthMm": 66
+          }
+        ],
+        "notes": "Reversible flip-chip dropout recorded in 55.5 mm rake / 406 mm axle-to-crown setting (see openbikespec.org/part/enve/adventure-fork-49mm for the 49 mm rake / 398 mm axle-to-crown setting with 140/160 mm flat-mount rotor and 700x53 mm / 27.5x2.4 in clearance). Claimed weight 575 g (steerer cut length and hardware condition unpublished on product page). 350 mm carbon steerer requires a compression plug and is not compatible with star nuts. Front 12x100 mm thru-axle thread pitch and length unpublished on product page. Includes internal dynamo hub wire routing. Max tire clearance 700x58 mm (29x2.3 in) and 27.5x2.6 in (66 mm).",
+        "interfaces": [
+          {
+            "role": "brake_mount",
+            "position": "front",
+            "spec": "flat_mount",
+            "params": {
+              "nativeRotorMm": 160,
+              "maxRotorMm": 180
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

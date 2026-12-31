@@ -1,0 +1,57 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part_family",
+  "partFamily": {
+    "base": {
+      "interfaces": [
+        {
+          "role": "rotor_mount",
+          "spec": "6-bolt"
+        }
+      ],
+      "brand": "Hope",
+      "model": "Floating Rotor",
+      "type": "rotor",
+      "tags": [
+        "mtb",
+        "disc-brake",
+        "floating"
+      ],
+      "provenance": {
+        "originCountries": [
+          "GB"
+        ],
+        "originNote": "Manufactured in Barnoldswick, Lancashire, UK per hopetech.com/about-us/."
+      },
+      "sourceUrl": "https://www.hopetech.com/products/brakes/discs/floating-6-bolt-rotor/",
+      "asOf": "2026-12-26",
+      "rotor": {
+        "thicknessMm": 1.8
+      }
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/part/hope/floating-rotor-180mm-6-bolt",
+        "name": "Hope Floating 180mm Rotor (6-Bolt)",
+        "weightGrams": 146,
+        "weightSource": "claimed",
+        "specs": "180mm two-piece floating disc brake rotor (CNC aluminum carrier riveted to laser-cut 410 stainless steel braking surface), 1.8mm nominal thickness (1.5mm min wear), 6-bolt (44mm BCD) mount",
+        "notes": "Claimed 146g on current Hope product page (Hope Rotor Tech Book 2023 lists 142g). 1.8mm nominal braking-surface thickness and 1.5mm minimum wear thickness per Hope Floating Rotor Instructions and Rotor Tech Book 2023. Floating rivet heads (16mm diameter, centered 26.5mm below outer edge) sit 1mm proud of the braking surface (2.8mm overall width at rivets); verify caliper and frame/fork clearance. Includes 6x M5 Torx T25 mounting bolts (5 Nm).",
+        "rotor": {
+          "diameterMm": 180
+        }
+      },
+      {
+        "id": "openbikespec.org/part/hope/floating-rotor-200mm-6-bolt",
+        "name": "Hope Floating 200mm Rotor (6-Bolt)",
+        "weightGrams": 167.5,
+        "weightSource": "claimed",
+        "specs": "200mm two-piece floating disc brake rotor (CNC aluminum carrier riveted to laser-cut 410 stainless steel braking surface), 1.8mm nominal thickness (1.5mm min wear), 6-bolt (44mm BCD) mount",
+        "notes": "Claimed 167.5g, 1.8mm nominal braking-surface thickness, and 1.5mm minimum wear thickness per Hope Rotor Tech Book 2023 (linked from product page). Floating rivet heads (16mm diameter, centered 26.5mm below outer edge) sit 1mm proud of the braking surface (2.8mm overall width at rivets); verify caliper and frame/fork clearance. Includes 6x M5 Torx T25 mounting bolts (5 Nm).",
+        "rotor": {
+          "diameterMm": 200
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part_family",
+  "partFamily": {
+    "base": {
+      "interfaces": [
+        {
+          "role": "wheel_bsd",
+          "spec": "622"
+        }
+      ],
+      "brand": "Continental",
+      "model": "Grand Prix 5000 S TR",
+      "type": "tire",
+      "provenance": {
+        "originCountries": []
+      },
+      "sourceUrl": "https://www.continental-tires.com/products/b2c/bicycle/tires/grand-prix-5000-s-tr/",
+      "asOf": "2026-12-20",
+      "tire": {
+        "bsdMm": 622,
+        "tubelessReady": true,
+        "hooklessCompatible": true,
+        "maxHooklessPressureBar": 5
+      }
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/part/continental/grand-prix-5000-s-tr-700x28c",
+        "name": "Continental Grand Prix 5000 S TR 700x28c",
+        "weightGrams": 280,
+        "weightSource": "claimed",
+        "tags": [
+          "road",
+          "700c",
+          "tubeless",
+          "hookless-compatible"
+        ],
+        "specs": "700x28c (ETRTO 28-622), BlackChili compound, Vectran Breaker, Tubeless Ready, hookless compatible up to 5.0 bar (73 psi), foldable bead, black",
+        "notes": "Black sidewall variant. Hookless rim pressure limit 5.0 bar (73 psi).",
+        "tire": {
+          "widthMm": 28
+        }
+      },
+      {
+        "id": "openbikespec.org/part/continental/grand-prix-5000-s-tr-700x32c",
+        "name": "Continental Grand Prix 5000 S TR 700x32c",
+        "weightGrams": 325,
+        "weightSource": "claimed",
+        "tags": [
+          "road",
+          "all-road",
+          "700c",
+          "tubeless",
+          "hookless-compatible"
+        ],
+        "sku": "0101869",
+        "specs": "700x32c (ETRTO 32-622), BlackChili compound, Vectran Breaker, Tubeless Ready, hookless compatible up to 5.0 bar (73 psi), foldable bead, black",
+        "notes": "Black sidewall variant (0101869). Hookless rim pressure limit 5.0 bar (73 psi).",
+        "tire": {
+          "widthMm": 32
+        }
+      }
+    ]
+  }
+}

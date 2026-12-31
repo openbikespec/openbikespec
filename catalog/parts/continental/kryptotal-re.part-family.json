@@ -1,0 +1,80 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part_family",
+  "partFamily": {
+    "base": {
+      "brand": "Continental",
+      "model": "Kryptotal-Re",
+      "type": "tire",
+      "provenance": {
+        "originCountries": []
+      },
+      "sourceUrl": "https://www.continental-tires.com/products/bicycle/tires/kryptotal-re/",
+      "asOf": "2026-12-26",
+      "tire": {
+        "widthMm": 60,
+        "tubelessReady": true,
+        "recommendedRimWidthMm": {
+          "min": 21,
+          "max": 35
+        },
+        "hooklessCompatible": true,
+        "maxHooklessPressureBar": 2.5
+      }
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/part/continental/kryptotal-re-enduro-soft-27-5x2-40",
+        "name": "Continental Kryptotal-Re Enduro Soft 27.5x2.40\"",
+        "weightGrams": 1100,
+        "weightSource": "claimed",
+        "tags": [
+          "mtb",
+          "enduro",
+          "trail",
+          "27.5",
+          "tubeless",
+          "hookless-compatible"
+        ],
+        "sku": "0150632",
+        "specs": "27.5x2.40 in (ETRTO 60-584), Soft compound, Enduro single-ply casing with Apex sidewall reinforcement (3/330 TPI), Tubeless Ready, hookless compatible (2.5 bar / 36 psi max hookless; 3.5 bar / 51 psi max hooked), permitted inner rim width 21-35mm (30mm design rim), foldable bead, E25, black/black",
+        "notes": "Rear-wheel tread pattern for mixed terrain. Black/black Enduro Soft foldable TR variant (Art. No. 0150632 / EAN 4019238063134).",
+        "tire": {
+          "bsdMm": 584
+        },
+        "interfaces": [
+          {
+            "role": "wheel_bsd",
+            "spec": "584"
+          }
+        ]
+      },
+      {
+        "id": "openbikespec.org/part/continental/kryptotal-re-enduro-soft-29x2-40",
+        "name": "Continental Kryptotal-Re Enduro Soft 29x2.40\"",
+        "weightGrams": 1165,
+        "weightSource": "claimed",
+        "tags": [
+          "mtb",
+          "enduro",
+          "trail",
+          "29er",
+          "tubeless",
+          "hookless-compatible"
+        ],
+        "sku": "0150634",
+        "specs": "29x2.40 in (ETRTO 60-622), Soft compound, Enduro single-ply casing with Apex sidewall reinforcement (3/330 TPI), Tubeless Ready, hookless compatible (2.5 bar / 36 psi max hookless; 3.5 bar / 51 psi max hooked), permitted inner rim width 21-35mm (30mm design rim), foldable bead, E25, black/black",
+        "notes": "Rear-wheel tread pattern for mixed terrain. Black/black Enduro Soft foldable TR variant (Art. No. 0150634 / EAN 4019238063127).",
+        "tire": {
+          "bsdMm": 622
+        },
+        "interfaces": [
+          {
+            "role": "wheel_bsd",
+            "spec": "622"
+          }
+        ]
+      }
+    ]
+  }
+}

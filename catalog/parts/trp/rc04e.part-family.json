@@ -1,0 +1,53 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part_family",
+  "partFamily": {
+    "base": {
+      "weightGrams": null,
+      "interfaces": [
+        {
+          "role": "rotor_mount",
+          "spec": "centerlock"
+        }
+      ],
+      "brand": "TRP",
+      "model": "RC04E",
+      "type": "rotor",
+      "tags": [
+        "mtb",
+        "disc-brake",
+        "two-piece"
+      ],
+      "provenance": {
+        "originCountries": []
+      },
+      "sourceUrl": "https://trpcycling.com/products/rc04e-2-3mm-180-203mm",
+      "asOf": "2026-12-29",
+      "rotor": {
+        "thicknessMm": 2.3
+      }
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/part/trp/rc04e-180mm-centerlock",
+        "name": "TRP RC04E 180mm Rotor (Center Lock)",
+        "sku": "ABRT000199",
+        "specs": "180mm two-piece disc brake rotor, 2.3mm nominal thickness (1.8mm minimum wear thickness), Center Lock mount, lockring sold separately",
+        "notes": "Weight omitted because TRP does not publish claimed weight for RC04E rotors on trpcycling.com. 2.3mm nominal thickness and 1.8mm minimum wear thickness per Tektro-TRP Rotors Owner's Manual. Two-piece Center Lock rotor; lockring sold separately (40 Nm tightening torque per Tektro-TRP Rotors Owner's Manual). RC04E replaces the previous 2.3mm R1C rotor on trpcycling.com; also offered in 203mm (ABRT000198).",
+        "rotor": {
+          "diameterMm": 180
+        }
+      },
+      {
+        "id": "openbikespec.org/part/trp/rc04e-203mm-centerlock",
+        "name": "TRP RC04E 203mm Rotor (Center Lock)",
+        "sku": "ABRT000198",
+        "specs": "203mm two-piece disc brake rotor, 2.3mm nominal thickness (1.8mm minimum wear thickness), Center Lock mount, lockring sold separately",
+        "notes": "Weight omitted because TRP does not publish claimed weight for RC04E rotors on trpcycling.com. 2.3mm nominal thickness and 1.8mm minimum wear thickness per Tektro-TRP Rotors Owner's Manual. Two-piece Center Lock rotor; lockring sold separately (40 Nm tightening torque per Tektro-TRP Rotors Owner's Manual). RC04E replaces the previous 2.3mm R1C rotor on trpcycling.com; also offered in 180mm (ABRT000199).",
+        "rotor": {
+          "diameterMm": 203
+        }
+      }
+    ]
+  }
+}

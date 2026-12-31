@@ -1,0 +1,62 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part_family",
+  "partFamily": {
+    "base": {
+      "interfaces": [
+        {
+          "role": "wheel_bsd",
+          "spec": "622"
+        }
+      ],
+      "brand": "Pirelli",
+      "model": "Cinturato Gravel M High Performance Line",
+      "type": "tire",
+      "tags": [
+        "gravel",
+        "700c",
+        "tubeless",
+        "hookless-compatible"
+      ],
+      "provenance": {
+        "originCountries": [
+          "IT"
+        ],
+        "originNote": "High Performance Line gravel tyres are produced in Italy per pirelli.com/tyres/en-ww/bike/focus-gravel."
+      },
+      "sourceUrl": "https://www.pirelli.com/tyres/en-ww/bike/tyres/catalogue/cinturato-gravel-m",
+      "asOf": "2026-12-27",
+      "tire": {
+        "bsdMm": 622,
+        "tubelessReady": true,
+        "hooklessCompatible": true
+      }
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/part/pirelli/cinturato-gravel-m-high-performance-700x40c",
+        "name": "Pirelli Cinturato Gravel M High Performance Line 700x40c",
+        "weightGrams": 520,
+        "weightSource": "claimed",
+        "sku": "4596100",
+        "specs": "700x40c (ETRTO 40-622), High Performance Line, SmartEVO GR compound, ProWALL Gravel 120 TPI casing, Tubeless Ready (TLR), hookless compatible, FSC-certified natural rubber, black",
+        "notes": "Black sidewall variant (IP code 4596100). Compatible with hookless rims within the SS/TSS maximum pressure marked on the sidewall.",
+        "tire": {
+          "widthMm": 40
+        }
+      },
+      {
+        "id": "openbikespec.org/part/pirelli/cinturato-gravel-m-high-performance-700x45c",
+        "name": "Pirelli Cinturato Gravel M High Performance Line 700x45c",
+        "weightGrams": 570,
+        "weightSource": "claimed",
+        "sku": "4596300",
+        "specs": "700x45c (ETRTO 45-622), High Performance Line, SmartEVO GR compound, ProWALL Gravel 120 TPI casing, Tubeless Ready (TLR), hookless compatible, FSC-certified natural rubber, black",
+        "notes": "Black sidewall variant (IP code 4596300). Compatible with hookless rims within the SS/TSS maximum pressure marked on the sidewall.",
+        "tire": {
+          "widthMm": 45
+        }
+      }
+    ]
+  }
+}

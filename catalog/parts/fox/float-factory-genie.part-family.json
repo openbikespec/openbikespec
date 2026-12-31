@@ -1,0 +1,59 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part_family",
+  "partFamily": {
+    "base": {
+      "weightGrams": null,
+      "brand": "FOX",
+      "model": "FLOAT Factory GENIE",
+      "type": "rear_shock",
+      "tags": [
+        "mtb",
+        "suspension",
+        "air-shock",
+        "trail",
+        "all-mountain",
+        "genie"
+      ],
+      "provenance": {
+        "originCountries": []
+      },
+      "sourceUrl": "https://www.specialized.com/us/en/stumpjumper-15-pro-sram-x0-axs-fox-factory/p/4221403",
+      "asOf": "2026-12-27"
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/part/fox/float-factory-genie-210x52-5",
+        "name": "FOX FLOAT Factory GENIE Rear Shock (210x52.5mm)",
+        "specs": "210mm eye-to-eye x 52.5mm stroke, standard eyelets, Specialized GENIE dual-chamber air spring (1 outer sleeve spacer installed, max 4; 0.2 in^3 eyelet spacer installed, optional 0.4 in^3), Ride Dynamics Trail Tune, 2-position Open/Firm lever with 3-setting Open mode compression adjuster, LSR adjustment, Kashima Coat",
+        "notes": "OEM stock rear shock on Specialized Stumpjumper 15 Carbon size S1 (2025 Stumpjumper Carbon User Manual Rev R7, Sec. 4.2 and 11.9). Weight omitted because neither Specialized nor FOX publishes a weight for the 210x52.5mm GENIE unit.",
+        "interfaces": [
+          {
+            "role": "rear_shock",
+            "spec": "210x52.5",
+            "params": {
+              "eyeToEyeMm": 210,
+              "strokeMm": 52.5
+            }
+          }
+        ]
+      },
+      {
+        "id": "openbikespec.org/part/fox/float-factory-genie-210x55",
+        "name": "FOX FLOAT Factory GENIE Rear Shock (210x55mm)",
+        "specs": "210mm eye-to-eye x 55mm stroke, standard eyelets, Specialized GENIE dual-chamber air spring (1 outer sleeve spacer installed, max 4; 0.2 in^3 eyelet spacer installed, optional 0.4 in^3), Ride Dynamics Trail Tune, 2-position Open/Firm lever with 3-setting Open mode compression adjuster, LSR adjustment, Kashima Coat",
+        "notes": "OEM stock rear shock on Specialized Stumpjumper 15 Carbon sizes S2-S6 (2025 Stumpjumper Carbon User Manual Rev R7, Sec. 4.2 and 11.9). Weight omitted because neither Specialized nor FOX publishes a weight for the 210x55mm GENIE unit.",
+        "interfaces": [
+          {
+            "role": "rear_shock",
+            "spec": "210x55",
+            "params": {
+              "eyeToEyeMm": 210,
+              "strokeMm": 55
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

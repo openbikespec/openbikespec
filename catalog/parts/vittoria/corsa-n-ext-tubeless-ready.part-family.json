@@ -1,0 +1,67 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part_family",
+  "partFamily": {
+    "base": {
+      "interfaces": [
+        {
+          "role": "wheel_bsd",
+          "spec": "622"
+        }
+      ],
+      "brand": "Vittoria",
+      "model": "Corsa N.EXT Tubeless-Ready",
+      "type": "tire",
+      "tags": [
+        "road",
+        "700c",
+        "tubeless",
+        "hookless-compatible"
+      ],
+      "provenance": {
+        "originCountries": []
+      },
+      "sourceUrl": "https://vittoria.com/products/corsa-n-ext-tubeless-ready",
+      "asOf": "2026-12-29",
+      "tire": {
+        "bsdMm": 622,
+        "tubelessReady": true,
+        "hooklessCompatible": true
+      }
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/part/vittoria/corsa-n-ext-tlr-700x28c",
+        "name": "Vittoria Corsa N.EXT Tubeless-Ready 700x28c",
+        "weightGrams": 305,
+        "weightSource": "claimed",
+        "sku": "11A00400",
+        "specs": "700x28c (ETRTO 28-622), Race Formulation Graphene + Silica compound, 100 TPI nylon casing (3 layers under tread, puncture protection belt, bead chafer), Tubeless-Ready folding clincher, hookless compatible, recommended inner rim width 15-23mm (19mm design rim), black",
+        "notes": "Black sidewall Tubeless-Ready variant (SKU 11A00400). 100 TPI 3-layer nylon casing per Vittoria Magazine (vittoria.com/blogs/magazine/corsa-n-ext-and-corsa-pro-two-different-purposes-the-same-high-performance-you-expect-from-a-corsa). Recommended inner rim width (15-23mm; 19mm design rim) per Vittoria ETRTO guide (vittoria.com/blogs/magazine/vittoria-is-member-of-etrto); TSS / hookless compatible on widths 28mm and larger per product compatibility table. Pressure limits and country of manufacture are not published on the product page.",
+        "tire": {
+          "widthMm": 28,
+          "recommendedRimWidthMm": {
+            "min": 15,
+            "max": 23
+          }
+        }
+      },
+      {
+        "id": "openbikespec.org/part/vittoria/corsa-n-ext-tlr-700x30c",
+        "name": "Vittoria Corsa N.EXT Tubeless-Ready 700x30c",
+        "weightGrams": 320,
+        "weightSource": "claimed",
+        "sku": "11A00401",
+        "specs": "700x30c (ETRTO 30-622), Race Formulation Graphene + Silica compound, 100 TPI nylon casing (3 layers under tread, puncture protection belt, bead chafer), Tubeless-Ready folding clincher, hookless compatible, recommended inner rim width 16-25mm (21mm design rim), black",
+        "notes": "Black sidewall Tubeless-Ready variant (SKU 11A00401). 100 TPI 3-layer nylon casing per Vittoria Magazine (vittoria.com/blogs/magazine/corsa-n-ext-and-corsa-pro-two-different-purposes-the-same-high-performance-you-expect-from-a-corsa). Recommended inner rim width (16-25mm; 21mm design rim) per Vittoria ETRTO guide (vittoria.com/blogs/magazine/vittoria-is-member-of-etrto); TSS / hookless compatible on widths 28mm and larger per product compatibility table. Pressure limits and country of manufacture are not published on the product page.",
+        "tire": {
+          "widthMm": 30,
+          "recommendedRimWidthMm": {
+            "min": 16,
+            "max": 25
+          }
+        }
+      }
+    ]
+  }
+}

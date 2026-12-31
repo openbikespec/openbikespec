@@ -1,0 +1,71 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part_family",
+  "partFamily": {
+    "base": {
+      "brand": "Continental",
+      "model": "Terra Speed ProTection",
+      "type": "tire",
+      "provenance": {
+        "originCountries": []
+      },
+      "asOf": "2026-12-20",
+      "tire": {
+        "widthMm": 40,
+        "tubelessReady": true,
+        "hooklessCompatible": true,
+        "maxHooklessPressureBar": 3.5
+      }
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/part/continental/terra-speed-protection-650bx40",
+        "name": "Continental Terra Speed ProTection 650bx40",
+        "weightGrams": 445,
+        "weightSource": "claimed",
+        "tags": [
+          "gravel",
+          "650b",
+          "tubeless"
+        ],
+        "sku": "0101717",
+        "specs": "650x40B (ETRTO 40-584), BlackChili compound, ProTection casing, 3/180 TPI sidewalls (4/240 TPI under tread), Tubeless Ready, foldable bead, black/black, hookless compatible (3.5 bar / 51 psi max hookless; 5.0 bar / 73 psi max hooked)",
+        "sourceUrl": "https://www.continental-tires.com/products/bicycle/tires/terra-speed-protection/",
+        "notes": "Black/Black TR variant (Art. No. 0101717 / EAN 4019238029635). Max hooked pressure 5.0 bar / 73 psi; max hookless pressure 3.5 bar / 51 psi.",
+        "tire": {
+          "bsdMm": 584
+        },
+        "interfaces": [
+          {
+            "role": "wheel_bsd",
+            "spec": "584"
+          }
+        ]
+      },
+      {
+        "id": "openbikespec.org/part/continental/terra-speed-protection-700x40c",
+        "name": "Continental Terra Speed ProTection 700x40c",
+        "weightGrams": 455,
+        "weightSource": "claimed",
+        "tags": [
+          "gravel",
+          "700c",
+          "tubeless"
+        ],
+        "sku": "0101694",
+        "specs": "700x40c (ETRTO 40-622), BlackChili compound, ProTection casing, Tubeless Ready, foldable bead, black",
+        "sourceUrl": "https://www.continental-tires.com/products/b2c/bicycle/tires/terra-speed-protection/",
+        "notes": "Black sidewall ProTection TR variant (0101694).",
+        "tire": {
+          "bsdMm": 622
+        },
+        "interfaces": [
+          {
+            "role": "wheel_bsd",
+            "spec": "622"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part_family",
+  "partFamily": {
+    "base": {
+      "interfaces": [
+        {
+          "role": "rotor_mount",
+          "spec": "centerlock"
+        }
+      ],
+      "brand": "Shimano",
+      "model": "RT-CL800",
+      "type": "rotor",
+      "tags": [
+        "mtb",
+        "disc-brake"
+      ],
+      "sku": "RT-CL800",
+      "provenance": {
+        "originCountries": []
+      },
+      "sourceUrl": "https://productinfo.shimano.com/en/product/RT-CL800",
+      "asOf": "2026-12-19",
+      "rotor": {
+        "thicknessMm": 1.75
+      }
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/part/shimano/rt-cl800-160mm",
+        "name": "Shimano RT-CL800 160mm Ice-Tech Freeza Rotor (Center Lock)",
+        "weightGrams": 114,
+        "weightSource": "claimed",
+        "specs": "160mm Ice Technologies Freeza 3-layer stainless/aluminum/stainless rotor, 1.75mm thickness, Center Lock mount, narrow pad shape (resin or metal)",
+        "notes": "Claimed average weight for 160mm rotor without lockring from Shimano product specification sheet.",
+        "rotor": {
+          "diameterMm": 160
+        }
+      },
+      {
+        "id": "openbikespec.org/part/shimano/rt-cl800-180mm",
+        "name": "Shimano RT-CL800 180mm Ice-Tech Freeza Rotor (Center Lock)",
+        "weightGrams": 139,
+        "weightSource": "claimed",
+        "specs": "180mm Ice Technologies Freeza 3-layer stainless/aluminum/stainless rotor, 1.75mm thickness, Center Lock mount, narrow pad shape (resin or metal)",
+        "notes": "Claimed average weight for 180mm rotor without lockring from Shimano product specification sheet.",
+        "rotor": {
+          "diameterMm": 180
+        }
+      },
+      {
+        "id": "openbikespec.org/part/shimano/rt-cl800-203mm",
+        "name": "Shimano RT-CL800 203mm Ice-Tech Freeza Rotor (Center Lock)",
+        "weightGrams": 169,
+        "weightSource": "claimed",
+        "specs": "203mm Ice Technologies Freeza 3-layer stainless/aluminum/stainless rotor, 1.75mm thickness, Center Lock mount, narrow pad shape (resin or metal)",
+        "notes": "Claimed average weight for 203mm rotor without lockring from Shimano product specification sheet.",
+        "rotor": {
+          "diameterMm": 203
+        }
+      }
+    ]
+  }
+}

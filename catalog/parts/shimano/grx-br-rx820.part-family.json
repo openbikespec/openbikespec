@@ -1,0 +1,62 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part_family",
+  "partFamily": {
+    "base": {
+      "brand": "Shimano",
+      "model": "GRX BR-RX820",
+      "type": "brake_caliper",
+      "provenance": {
+        "originCountries": []
+      },
+      "notes": "Claimed average weight from Shimano product specification sheet.",
+      "asOf": "2026-12-19",
+      "brake": {
+        "pistons": 2,
+        "recommendedRotorThicknessMm": 1.8
+      }
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/part/shimano/br-rx820-f",
+        "name": "GRX BR-RX820 Front Brake Caliper",
+        "weightGrams": 146,
+        "weightSource": "claimed",
+        "sku": "BR-RX820-F",
+        "specs": "Front hydraulic disc brake caliper, flat mount",
+        "sourceUrl": "https://productinfo.shimano.com/en/product/BR-RX820-F",
+        "interfaces": [
+          {
+            "role": "brake_mount",
+            "position": "front",
+            "spec": "flat_mount"
+          },
+          {
+            "role": "brake_actuation",
+            "spec": "hydraulic_mineral_shimano"
+          }
+        ]
+      },
+      {
+        "id": "openbikespec.org/part/shimano/br-rx820-r",
+        "name": "GRX BR-RX820 Rear Brake Caliper",
+        "weightGrams": 136,
+        "weightSource": "claimed",
+        "sku": "BR-RX820-R",
+        "specs": "Rear hydraulic disc brake caliper, flat mount",
+        "sourceUrl": "https://productinfo.shimano.com/en/product/BR-RX820-R",
+        "interfaces": [
+          {
+            "role": "brake_mount",
+            "position": "rear",
+            "spec": "flat_mount"
+          },
+          {
+            "role": "brake_actuation",
+            "spec": "hydraulic_mineral_shimano"
+          }
+        ]
+      }
+    ]
+  }
+}

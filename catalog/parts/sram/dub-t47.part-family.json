@@ -1,0 +1,69 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part_family",
+  "partFamily": {
+    "base": {
+      "weightGrams": null,
+      "brand": "SRAM",
+      "model": "DUB T47",
+      "type": "bottom_bracket",
+      "sku": "BB-DUB-T47-A1",
+      "provenance": {
+        "originCountries": []
+      },
+      "sourceUrl": "https://www.sram.com/en/sram/models/bb-dub-t47-a1",
+      "asOf": "2026-12-20"
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/part/sram/bb-dub-t47-a1-85-5",
+        "name": "SRAM DUB T47 Bottom Bracket (85.5mm Internal)",
+        "tags": [
+          "road",
+          "gravel",
+          "threaded"
+        ],
+        "specs": "T47-85.5 (M47x1 internal threaded 85.5mm shell), DUB 28.99mm spindle, aluminum cups, sealed steel cartridge bearings",
+        "notes": "Weight omitted because not published by SRAM for the T47 85.5mm variant.",
+        "interfaces": [
+          {
+            "role": "bottom_bracket",
+            "spec": "T47-85.5"
+          },
+          {
+            "role": "crank_spindle",
+            "spec": "DUB-28.99",
+            "params": {
+              "spindleWidth": "road"
+            }
+          }
+        ]
+      },
+      {
+        "id": "openbikespec.org/part/sram/bb-dub-t47-a1-t47a-79",
+        "name": "SRAM DUB T47 Bottom Bracket (T47A 79mm Asymmetric)",
+        "tags": [
+          "road",
+          "gravel",
+          "threaded",
+          "t47a"
+        ],
+        "specs": "T47A asymmetric threaded shell (M47x1), DUB 28.99mm spindle, aluminum cups, sealed steel cartridge bearings",
+        "notes": "Weight omitted because not published by SRAM for the T47A variant. Compatible with Road and Road Wide DUB cranksets via SRAM spacer configurations.",
+        "interfaces": [
+          {
+            "role": "bottom_bracket",
+            "spec": "T47A-79"
+          },
+          {
+            "role": "crank_spindle",
+            "spec": "DUB-28.99",
+            "params": {
+              "spindleWidth": "road"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

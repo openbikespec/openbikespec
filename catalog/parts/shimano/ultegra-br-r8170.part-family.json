@@ -1,0 +1,63 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part_family",
+  "partFamily": {
+    "base": {
+      "weightGrams": 123,
+      "weightSource": "claimed",
+      "brand": "Shimano",
+      "model": "Ultegra BR-R8170",
+      "type": "brake_caliper",
+      "tags": [
+        "road",
+        "hydraulic",
+        "flat-mount"
+      ],
+      "sku": "BR-R8170",
+      "brake": {
+        "pistons": 2,
+        "recommendedRotorThicknessMm": 1.8
+      },
+      "provenance": {
+        "originCountries": []
+      },
+      "sourceUrl": "https://productinfo.shimano.com/en/product/BR-R8170",
+      "asOf": "2026-12-25",
+      "notes": "Claimed single-caliper average weight from Shimano product specification table."
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/part/shimano/br-r8170-f",
+        "name": "Ultegra BR-R8170 Front Brake Caliper",
+        "specs": "Front 2-piston hydraulic disc brake caliper, flat mount, resin/metal Ice Technologies pad compatible, mineral oil",
+        "interfaces": [
+          {
+            "role": "brake_mount",
+            "position": "front",
+            "spec": "flat_mount"
+          },
+          {
+            "role": "brake_actuation",
+            "spec": "hydraulic_mineral_shimano"
+          }
+        ]
+      },
+      {
+        "id": "openbikespec.org/part/shimano/br-r8170-r",
+        "name": "Ultegra BR-R8170 Rear Brake Caliper",
+        "specs": "Rear 2-piston hydraulic disc brake caliper, flat mount, resin/metal Ice Technologies pad compatible, mineral oil",
+        "interfaces": [
+          {
+            "role": "brake_mount",
+            "position": "rear",
+            "spec": "flat_mount"
+          },
+          {
+            "role": "brake_actuation",
+            "spec": "hydraulic_mineral_shimano"
+          }
+        ]
+      }
+    ]
+  }
+}

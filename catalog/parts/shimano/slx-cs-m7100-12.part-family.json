@@ -1,0 +1,87 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part_family",
+  "partFamily": {
+    "base": {
+      "interfaces": [
+        {
+          "role": "freehub",
+          "spec": "Micro Spline"
+        },
+        {
+          "role": "chain_profile",
+          "spec": "shimano_hg_plus_12"
+        }
+      ],
+      "brand": "Shimano",
+      "model": "SLX CS-M7100-12",
+      "type": "cassette",
+      "tags": [
+        "mtb",
+        "1x12"
+      ],
+      "sku": "CS-M7100-12",
+      "provenance": {
+        "originCountries": []
+      },
+      "sourceUrl": "https://productinfo.shimano.com/en/product/CS-M7100-12",
+      "asOf": "2026-12-19",
+      "cassette": {
+        "speeds": 12,
+        "minTeeth": 10
+      }
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/part/shimano/cs-m7100-12-10-45t",
+        "name": "SLX CS-M7100-12 Cassette (10-45T)",
+        "weightGrams": 513,
+        "weightSource": "claimed",
+        "specs": "12-speed, 10-45T (10-12-14-16-18-21-24-28-32-36-40-45), Hyperglide+, 11 steel + 1 aluminum cog, Micro Spline",
+        "notes": "Claimed average weight for 10-45T configuration from Shimano product specification sheet.",
+        "cassette": {
+          "maxTeeth": 45,
+          "cogs": [
+            10,
+            12,
+            14,
+            16,
+            18,
+            21,
+            24,
+            28,
+            32,
+            36,
+            40,
+            45
+          ]
+        }
+      },
+      {
+        "id": "openbikespec.org/part/shimano/cs-m7100-12-10-51t",
+        "name": "SLX CS-M7100-12 Cassette (10-51T)",
+        "weightGrams": 534,
+        "weightSource": "claimed",
+        "specs": "12-speed, 10-51T (10-12-14-16-18-21-24-28-33-39-45-51), Hyperglide+, 11 steel + 1 aluminum cog, Micro Spline",
+        "notes": "Claimed average weight for 10-51T configuration from Shimano product specification sheet.",
+        "cassette": {
+          "maxTeeth": 51,
+          "cogs": [
+            10,
+            12,
+            14,
+            16,
+            18,
+            21,
+            24,
+            28,
+            33,
+            39,
+            45,
+            51
+          ]
+        }
+      }
+    ]
+  }
+}

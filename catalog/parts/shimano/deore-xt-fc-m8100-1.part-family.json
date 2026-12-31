@@ -1,0 +1,67 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part_family",
+  "partFamily": {
+    "base": {
+      "interfaces": [
+        {
+          "role": "crank_spindle",
+          "spec": "HTII-24",
+          "params": {
+            "spindleWidth": "mtb"
+          }
+        },
+        {
+          "role": "chain_profile",
+          "spec": "shimano_hg_plus_12"
+        }
+      ],
+      "brand": "Shimano",
+      "model": "Deore XT FC-M8100-1",
+      "type": "crankset",
+      "tags": [
+        "mtb",
+        "1x12"
+      ],
+      "sku": "FC-M8100-1",
+      "provenance": {
+        "originCountries": []
+      },
+      "sourceUrl": "https://productinfo.shimano.com/en/product/FC-M8100-1",
+      "asOf": "2026-12-19",
+      "crankset": {
+        "armLengthMm": 170,
+        "chainlineMm": 52,
+        "qFactorMm": 172
+      }
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/part/shimano/fc-m8100-1-30t-170mm",
+        "name": "Deore XT FC-M8100-1 Crankset (30T, 170mm)",
+        "weightGrams": 626,
+        "weightSource": "claimed",
+        "specs": "1x12 Hollowtech II crankset, 30T direct-mount chainring, 170mm crank arms, 52mm chainline, 172mm Q-factor, 142/148mm O.L.D.",
+        "notes": "Claimed average weight for 170mm arms with 30T chainring, without bottom bracket. Recommended BB: BB-MT801.",
+        "crankset": {
+          "chainrings": [
+            30
+          ]
+        }
+      },
+      {
+        "id": "openbikespec.org/part/shimano/fc-m8100-1-32t-170mm",
+        "name": "Deore XT FC-M8100-1 Crankset (32T, 170mm)",
+        "weightGrams": 624,
+        "weightSource": "claimed",
+        "specs": "1x12 Hollowtech II crankset, 32T direct-mount chainring, 170mm crank arms, 52mm chainline, 172mm Q-factor, 142/148mm O.L.D.",
+        "notes": "Claimed average weight for 170mm arms with 32T chainring, without bottom bracket. Recommended BB: BB-MT801.",
+        "crankset": {
+          "chainrings": [
+            32
+          ]
+        }
+      }
+    ]
+  }
+}

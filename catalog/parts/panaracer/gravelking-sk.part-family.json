@@ -1,0 +1,72 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part_family",
+  "partFamily": {
+    "base": {
+      "brand": "Panaracer",
+      "model": "GravelKing SK",
+      "type": "tire",
+      "provenance": {
+        "originCountries": []
+      },
+      "sourceUrl": "https://panaracer.com/en/products/gravel/gravelking-sk/",
+      "asOf": "2026-12-20",
+      "tire": {
+        "tubelessReady": true,
+        "hooklessCompatible": true
+      }
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/part/panaracer/gravelking-sk-tlr-650bx48",
+        "name": "Panaracer GravelKing SK TLR 650bx48",
+        "weightGrams": 610,
+        "weightSource": "claimed",
+        "tags": [
+          "gravel",
+          "650b",
+          "tubeless"
+        ],
+        "sku": "RF650B48-GKSK-B2",
+        "specs": "650x48B / 27.5x1.90 in (ETRTO 48-584), ZSG Gravel compound, TuffTex casing, BeadLock, Tubeless Ready, foldable bead, black, 350 kPa / 50 psi max",
+        "notes": "Standard TLR black sidewall variant (RF650B48-GKSK-B2). Max pressure 350 kPa / 50 psi (3.5 bar).",
+        "tire": {
+          "bsdMm": 584,
+          "widthMm": 48,
+          "maxHooklessPressureBar": 3.5
+        },
+        "interfaces": [
+          {
+            "role": "wheel_bsd",
+            "spec": "584"
+          }
+        ]
+      },
+      {
+        "id": "openbikespec.org/part/panaracer/gravelking-sk-tlr-700x40c",
+        "name": "Panaracer GravelKing SK TLR 700x40c",
+        "weightGrams": 480,
+        "weightSource": "claimed",
+        "tags": [
+          "gravel",
+          "700c",
+          "tubeless"
+        ],
+        "sku": "RF740-GKSK-B2",
+        "specs": "700x40c (ETRTO 40-622), ZSG Gravel compound, TuffTex casing, BeadLock, Tubeless Ready, foldable bead, black",
+        "notes": "Standard TLR black sidewall variant (RF740-GKSK-B2).",
+        "tire": {
+          "bsdMm": 622,
+          "widthMm": 40,
+          "maxHooklessPressureBar": 4
+        },
+        "interfaces": [
+          {
+            "role": "wheel_bsd",
+            "spec": "622"
+          }
+        ]
+      }
+    ]
+  }
+}

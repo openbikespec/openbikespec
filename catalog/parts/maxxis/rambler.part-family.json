@@ -1,0 +1,70 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part_family",
+  "partFamily": {
+    "base": {
+      "brand": "Maxxis",
+      "model": "Rambler",
+      "type": "tire",
+      "provenance": {
+        "originCountries": []
+      },
+      "sourceUrl": "https://www.maxxis.com/us/tire/rambler/",
+      "asOf": "2026-12-20",
+      "tire": {
+        "tubelessReady": true,
+        "hooklessCompatible": true
+      }
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/part/maxxis/rambler-650bx47-dual-exo-tr",
+        "name": "Maxxis Rambler 650bx47 (Dual, EXO, TR)",
+        "weightGrams": 554,
+        "weightSource": "claimed",
+        "tags": [
+          "gravel",
+          "650b",
+          "tubeless"
+        ],
+        "sku": "TB00172000",
+        "specs": "650x47B (ETRTO 47-584), Dual compound, 120 TPI, EXO sidewall protection, Tubeless Ready, foldable bead, black",
+        "notes": "Part TB00172000 (black wall, 120 TPI, EXO/TR).",
+        "tire": {
+          "bsdMm": 584,
+          "widthMm": 47
+        },
+        "interfaces": [
+          {
+            "role": "wheel_bsd",
+            "spec": "584"
+          }
+        ]
+      },
+      {
+        "id": "openbikespec.org/part/maxxis/rambler-700x40c-dual-exo-tr",
+        "name": "Maxxis Rambler 700x40c (Dual, EXO, TR)",
+        "weightGrams": 480,
+        "weightSource": "claimed",
+        "tags": [
+          "gravel",
+          "700c",
+          "tubeless"
+        ],
+        "sku": "TB00195800",
+        "specs": "700x40c (ETRTO 40-622), Dual Compound, 120 TPI, EXO sidewall protection, Tubeless Ready, foldable bead, black",
+        "notes": "Standard black Dual Compound EXO/TR 120 TPI 700x40c variant (TB00195800).",
+        "tire": {
+          "bsdMm": 622,
+          "widthMm": 40
+        },
+        "interfaces": [
+          {
+            "role": "wheel_bsd",
+            "spec": "622"
+          }
+        ]
+      }
+    ]
+  }
+}

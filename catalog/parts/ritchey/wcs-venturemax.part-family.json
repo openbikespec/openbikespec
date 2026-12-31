@@ -1,0 +1,69 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part_family",
+  "partFamily": {
+    "base": {
+      "interfaces": [
+        {
+          "role": "handlebar_clamp",
+          "spec": "31.8",
+          "params": {
+            "maxClampWidthMm": 100
+          }
+        },
+        {
+          "role": "control_clamp",
+          "spec": "23.8"
+        }
+      ],
+      "brand": "Ritchey",
+      "model": "WCS VentureMax",
+      "type": "handlebar",
+      "tags": [
+        "gravel",
+        "bikepacking",
+        "drop-bar",
+        "alloy",
+        "flared"
+      ],
+      "handlebar": {
+        "barStyle": "drop-bar",
+        "reachMm": 75,
+        "dropMm": 102,
+        "flareDeg": 24,
+        "backsweepDeg": 4.6,
+        "outsweepDeg": 6
+      },
+      "provenance": {
+        "originCountries": []
+      },
+      "sourceUrl": "https://ritcheylogic.com/bike/handlebars/wcs-venturemax-handlebar",
+      "asOf": "2026-12-25"
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/part/ritchey/wcs-venturemax-31-8mm-420mm",
+        "name": "Ritchey WCS VentureMax Handlebar (31.8mm, 420mm)",
+        "weightGrams": 270,
+        "weightSource": "claimed",
+        "sku": "30355427117",
+        "specs": "Triple-butted 7050 alloy flared drop bar, 420mm width (center-to-center at initial bend; 523mm drop width), 31.8mm clamp (100mm clamp zone), 75mm reach, 102mm drop, 24 deg drop flare, 6 deg flare out, 4.6 deg backsweep, 38x22.5mm ergo-aero tops, Bio-bend drops",
+        "handlebar": {
+          "widthMm": 420
+        },
+        "notes": "Claimed weight for 42cm width. Width measured center-to-center at initial bend rather than at hoods (523mm drop width at bar ends per Ritchey spec diagram). Drilled for Shimano EW-RS910 bar-end junction box. Not compatible with Ritchey C260 stem. ASTM Condition 3 rated."
+      },
+      {
+        "id": "openbikespec.org/part/ritchey/wcs-venturemax-31-8mm-440mm",
+        "name": "Ritchey WCS VentureMax Handlebar (31.8mm, 440mm)",
+        "weightGrams": null,
+        "sku": "30355427118",
+        "specs": "Triple-butted 7050 alloy flared drop bar, 440mm width (center-to-center at initial bend; 543mm drop width), 31.8mm clamp (100mm clamp zone), 75mm reach, 102mm drop, 24 deg drop flare, 6 deg flare out, 4.6 deg backsweep, 38x22.5mm ergo-aero tops, Bio-bend drops",
+        "handlebar": {
+          "widthMm": 440
+        },
+        "notes": "Weight omitted because Ritchey publishes claimed weight only for the 42cm width (270g). Width measured center-to-center at initial bend rather than at hoods (543mm drop width at bar ends per Ritchey spec diagram). Drilled for Shimano EW-RS910 bar-end junction box. Not compatible with Ritchey C260 stem. ASTM Condition 3 rated."
+      }
+    ]
+  }
+}

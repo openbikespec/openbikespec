@@ -1,0 +1,63 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part_family",
+  "partFamily": {
+    "base": {
+      "interfaces": [
+        {
+          "role": "steerer",
+          "spec": "28.6_threadless"
+        },
+        {
+          "role": "handlebar_clamp",
+          "spec": "35.0",
+          "params": {
+            "clampWidthMm": 48
+          }
+        }
+      ],
+      "brand": "Race Face",
+      "model": "Turbine Stem",
+      "type": "stem",
+      "tags": [
+        "mtb",
+        "alloy",
+        "e-bike"
+      ],
+      "maxSystemWeightKg": 150,
+      "stem": {
+        "angleDeg": 0,
+        "stackHeightMm": 42
+      },
+      "provenance": {
+        "originCountries": []
+      },
+      "sourceUrl": "https://www.raceface.com/products/turbine-stem",
+      "asOf": "2026-12-29"
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/part/race-face/turbine-stem-35mm-40mm",
+        "name": "Race Face Turbine Stem (35mm Clamp, 40mm)",
+        "weightGrams": 125,
+        "weightSource": "claimed",
+        "specs": "6000-series aluminum, 40mm length, 35.0mm bar clamp (48mm clamp width), 1-1/8 in (28.6mm) threadless steerer, 0 deg rise, 42mm stack height, 6x M5x0.8 18mm bolts (5 Nm, TopLock zero-gap top faceplate), EN 17406:2020 Category 4, 150 kg system weight rating, eMTB Ready (Class 1 and Class 3)",
+        "stem": {
+          "lengthMm": 40
+        },
+        "notes": "Current successor to the discontinued Race Face Turbine R 35 Stem. Verified via raceface.com/products/turbine-stem, engineering drawing 611-40-023 Rev A, and Stem Owner's Guide 605-50-008 Rev B. Claimed weight 125 g per drawing 611-40-023 Rev A (web spec table lists 126 g for 40 mm). Bar bore centered at 21 mm of 42 mm stack height (0 mm offset). Variant SKU omitted because SKUs vary across 8 anodized colorways (Black 40 mm: 947-00-021-01)."
+      },
+      {
+        "id": "openbikespec.org/part/race-face/turbine-stem-35mm-50mm",
+        "name": "Race Face Turbine Stem (35mm Clamp, 50mm)",
+        "weightGrams": 135,
+        "weightSource": "claimed",
+        "specs": "6000-series aluminum, 50mm length, 35.0mm bar clamp (48mm clamp width), 1-1/8 in (28.6mm) threadless steerer, 0 deg rise, 42mm stack height, 6x M5x0.8 18mm bolts (5 Nm, TopLock zero-gap top faceplate), EN 17406:2020 Category 4, 150 kg system weight rating, eMTB Ready (Class 1 and Class 3)",
+        "stem": {
+          "lengthMm": 50
+        },
+        "notes": "Current successor to the discontinued Race Face Turbine R 35 Stem. Verified via raceface.com/products/turbine-stem, engineering drawing 611-40-023 Rev A, and Stem Owner's Guide 605-50-008 Rev B. Claimed weight 135 g per drawing 611-40-023 Rev A. Bar bore centered at 21 mm of 42 mm stack height (0 mm offset). Variant SKU omitted because SKUs vary across 8 anodized colorways (Black 50 mm: 947-00-022-01)."
+      }
+    ]
+  }
+}

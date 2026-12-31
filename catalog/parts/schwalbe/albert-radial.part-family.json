@@ -1,0 +1,76 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part_family",
+  "partFamily": {
+    "base": {
+      "brand": "Schwalbe",
+      "model": "Albert Radial",
+      "type": "tire",
+      "provenance": {
+        "originCountries": []
+      },
+      "asOf": "2026-12-26",
+      "tire": {
+        "widthMm": 63,
+        "tubelessReady": true,
+        "hooklessCompatible": true
+      }
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/part/schwalbe/albert-radial-trail-pro-27-5x2-50",
+        "name": "Schwalbe Albert Radial Trail Pro 27.5x2.50\"",
+        "weightGrams": 1100,
+        "weightSource": "claimed",
+        "tags": [
+          "mtb",
+          "enduro",
+          "trail",
+          "27.5",
+          "tubeless",
+          "radial"
+        ],
+        "sku": "11654605.01",
+        "specs": "27.5x2.50 in (ETRTO 63-584), SOFT compound, Trail Pro radial carcass (Schwalbe PRO line), 67 EPI, Tubeless Ready (TLR), folding bead, E-50, 2.6 bar / 38 psi max, 115 kg max load, black",
+        "sourceUrl": "https://www.schwalbe.com/en/TRAIL-PRO-Albert-Radial-11654605.01",
+        "notes": "Black sidewall Trail Pro Radial SOFT variant (11654605.01, EAN 4026495970860), HS641 tread.",
+        "tire": {
+          "bsdMm": 584
+        },
+        "interfaces": [
+          {
+            "role": "wheel_bsd",
+            "spec": "584"
+          }
+        ]
+      },
+      {
+        "id": "openbikespec.org/part/schwalbe/albert-radial-trail-pro-29x2-50",
+        "name": "Schwalbe Albert Radial Trail Pro 29x2.50\"",
+        "weightGrams": 1170,
+        "weightSource": "claimed",
+        "tags": [
+          "mtb",
+          "enduro",
+          "trail",
+          "29er",
+          "tubeless",
+          "radial"
+        ],
+        "sku": "11654590.01",
+        "specs": "29x2.50 in (ETRTO 63-622), SOFT compound, Trail Pro radial carcass (Schwalbe PRO line), 67 EPI, Tubeless Ready (TLR), folding bead, E-50, 2.6 bar / 38 psi max, 115 kg max load, black",
+        "sourceUrl": "https://www.schwalbe.com/en/TRAIL-PRO-Albert-Radial-11654590.01",
+        "notes": "Black sidewall Trail Pro Radial SOFT variant (11654590.01, EAN 4026495971102), HS641 tread.",
+        "tire": {
+          "bsdMm": 622
+        },
+        "interfaces": [
+          {
+            "role": "wheel_bsd",
+            "spec": "622"
+          }
+        ]
+      }
+    ]
+  }
+}

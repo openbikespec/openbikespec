@@ -1,0 +1,90 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part_family",
+  "partFamily": {
+    "base": {
+      "weightGrams": null,
+      "brand": "RockShox",
+      "model": "Vivid Ultimate",
+      "type": "rear_shock",
+      "sku": "RS-VIVD-ULT-D1",
+      "provenance": {
+        "originCountries": []
+      },
+      "sourceUrl": "https://www.sram.com/en/rockshox/models/rs-vivd-ult-d1",
+      "asOf": "2026-12-26"
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/part/rockshox/rs-vivd-ult-d1-205x60-trunnion",
+        "name": "RockShox Vivid Ultimate (205x60mm Trunnion)",
+        "tags": [
+          "mtb",
+          "suspension",
+          "air-shock",
+          "trunnion",
+          "enduro",
+          "downhill"
+        ],
+        "specs": "205mm eye-to-eye x 60mm stroke, metric trunnion upper mount, RC2T damper (HSC, LSC, Lockout, 20-click Rebound, 5-setting Externally Adjustable Hydraulic Bottom Out), LinearXL air spring",
+        "notes": "Metric trunnion 205x60mm configuration. E-bike approved. Weight omitted because SRAM does not publish a claimed weight on the RS-VIVD-ULT-D1 specification page.",
+        "interfaces": [
+          {
+            "role": "rear_shock",
+            "spec": "205x60-trunnion",
+            "params": {
+              "eyeToEyeMm": 205,
+              "strokeMm": 60
+            }
+          }
+        ]
+      },
+      {
+        "id": "openbikespec.org/part/rockshox/rs-vivd-ult-d1-230x60",
+        "name": "RockShox Vivid Ultimate (230x60mm)",
+        "tags": [
+          "mtb",
+          "suspension",
+          "air-shock",
+          "enduro",
+          "downhill"
+        ],
+        "specs": "230mm eye-to-eye x 60mm stroke, standard eyelets, RC2T damper (HSC, LSC, Lockout, 20-click Rebound, 5-setting Externally Adjustable Hydraulic Bottom Out), LinearXL air spring",
+        "notes": "E-bike approved. Weight omitted because SRAM does not publish a claimed weight on the RS-VIVD-ULT-D1 specification page.",
+        "interfaces": [
+          {
+            "role": "rear_shock",
+            "spec": "230x60",
+            "params": {
+              "eyeToEyeMm": 230,
+              "strokeMm": 60
+            }
+          }
+        ]
+      },
+      {
+        "id": "openbikespec.org/part/rockshox/rs-vivd-ult-d1-230x65",
+        "name": "RockShox Vivid Ultimate (230x65mm)",
+        "tags": [
+          "mtb",
+          "suspension",
+          "air-shock",
+          "enduro",
+          "downhill"
+        ],
+        "specs": "230mm eye-to-eye x 65mm stroke, standard eyelets, RC2T damper (HSC, LSC, Lockout, 20-click Rebound, 5-setting Externally Adjustable Hydraulic Bottom Out), LinearXL air spring",
+        "notes": "E-bike approved. Weight omitted because SRAM does not publish a claimed weight on the RS-VIVD-ULT-D1 specification page.",
+        "interfaces": [
+          {
+            "role": "rear_shock",
+            "spec": "230x65",
+            "params": {
+              "eyeToEyeMm": 230,
+              "strokeMm": 65
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

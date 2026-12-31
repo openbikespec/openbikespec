@@ -1,0 +1,62 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part_family",
+  "partFamily": {
+    "base": {
+      "weightGrams": null,
+      "interfaces": [
+        {
+          "role": "steerer",
+          "spec": "28.6_threadless"
+        },
+        {
+          "role": "handlebar_clamp",
+          "spec": "31.8",
+          "params": {
+            "clampWidthMm": 44
+          }
+        }
+      ],
+      "brand": "Ritchey",
+      "model": "WCS Toyon Stem",
+      "type": "stem",
+      "tags": [
+        "road",
+        "gravel",
+        "bikepacking",
+        "alloy"
+      ],
+      "stem": {
+        "angleDeg": 6,
+        "reversible": true,
+        "stackHeightMm": 42
+      },
+      "provenance": {
+        "originCountries": []
+      },
+      "sourceUrl": "https://ritcheylogic.com/bike/stems/wcs-toyon-stem",
+      "asOf": "2026-12-25",
+      "notes": "Weight omitted because Ritchey publishes claimed weight only for the 100mm length (139g). Uses Ritchey C220 220-degree bar wrap clamp interface; reversible +/-6 deg orientation. Includes matching top cap."
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/part/ritchey/wcs-toyon-stem-31-8mm-80mm",
+        "name": "Ritchey WCS Toyon Stem (31.8mm, 80mm, ±6°)",
+        "sku": "31055427132",
+        "specs": "2014 alloy threadless stem, 80mm length, +/-6 deg (84 deg / 6 deg) reversible angle, 42mm steerer stack height, 31.8mm bar clamp (44mm clamp width), 28.6mm (1-1/8 in) steerer clamp, stainless steel bolts",
+        "stem": {
+          "lengthMm": 80
+        }
+      },
+      {
+        "id": "openbikespec.org/part/ritchey/wcs-toyon-stem-31-8mm-90mm",
+        "name": "Ritchey WCS Toyon Stem (31.8mm, 90mm, ±6°)",
+        "sku": "31055427133",
+        "specs": "2014 alloy threadless stem, 90mm length, +/-6 deg (84 deg / 6 deg) reversible angle, 42mm steerer stack height, 31.8mm bar clamp (44mm clamp width), 28.6mm (1-1/8 in) steerer clamp, stainless steel bolts",
+        "stem": {
+          "lengthMm": 90
+        }
+      }
+    ]
+  }
+}

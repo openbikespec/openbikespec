@@ -1,0 +1,48 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part_family",
+  "partFamily": {
+    "base": {
+      "interfaces": [
+        {
+          "role": "control_clamp",
+          "spec": "22.2",
+          "note": "Built-in SRAM MatchMaker X (MMX) mount; standalone 22.2mm bar mounting requires optional BikeYoke Splits Clamp."
+        }
+      ],
+      "brand": "BikeYoke",
+      "model": "Triggy Alpha",
+      "type": "dropper_lever",
+      "tags": [
+        "mtb",
+        "dropper"
+      ],
+      "provenance": {
+        "originCountries": []
+      },
+      "asOf": "2026-12-25"
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/part/bikeyoke/triggy-alpha-long",
+        "name": "BikeYoke Triggy Alpha Remote Lever (Long)",
+        "weightGrams": 34,
+        "weightSource": "claimed",
+        "sku": "TRAL",
+        "specs": "Black anodized aluminum body and lever, stainless steel ball bearing pivot, long paddle (+7mm vs Short), 360-degree rotatable angle-adjustable paddle, 11mm max cable pull, integrated cable tensioner, SRAM MatchMaker X (MMX) interface (22.2mm Splits Clamp and Shimano I-Spec II/EV/B adapters optional)",
+        "sourceUrl": "https://bikeyoke.com/en/triggy-alpha/tral",
+        "notes": "Black Long paddle variant (TRAL). Claimed weight 34 g without bar clamp or brake-mount adapter; ships with 1.1mm shift cable. Direct SRAM MatchMaker X (MMX) mount built in; requires optional 22.2mm Splits Clamp for standalone bar mounting or Shimano I-Spec II/EV/B adapter for direct Shimano brake-lever mounting."
+      },
+      {
+        "id": "openbikespec.org/part/bikeyoke/triggy-alpha-short",
+        "name": "BikeYoke Triggy Alpha Remote Lever (Short)",
+        "weightGrams": 32,
+        "weightSource": "claimed",
+        "sku": "TRAS",
+        "specs": "Black anodized aluminum body and lever, stainless steel ball bearing pivot, short paddle, 360-degree rotatable angle-adjustable paddle, 11mm max cable pull, integrated cable tensioner, SRAM MatchMaker X (MMX) interface (22.2mm Splits Clamp and Shimano I-Spec II/EV/B adapters optional)",
+        "sourceUrl": "https://bikeyoke.com/en/triggy-alpha/tras",
+        "notes": "Black Short paddle variant (TRAS). Claimed weight 32 g without bar clamp or brake-mount adapter; ships with 1.1mm shift cable. Direct SRAM MatchMaker X (MMX) mount built in; requires optional 22.2mm Splits Clamp for standalone bar mounting or Shimano I-Spec II/EV/B adapter for direct Shimano brake-lever mounting."
+      }
+    ]
+  }
+}

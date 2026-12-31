@@ -1,0 +1,65 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part_family",
+  "partFamily": {
+    "base": {
+      "interfaces": [
+        {
+          "role": "rotor_mount",
+          "spec": "6-bolt"
+        }
+      ],
+      "brand": "Shimano",
+      "model": "SM-RT86",
+      "type": "rotor",
+      "tags": [
+        "mtb",
+        "disc-brake"
+      ],
+      "sku": "SM-RT86",
+      "provenance": {
+        "originCountries": []
+      },
+      "sourceUrl": "https://productinfo.shimano.com/en/product/SM-RT86",
+      "asOf": "2026-12-19",
+      "rotor": {
+        "thicknessMm": 1.75
+      }
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/part/shimano/sm-rt86-160mm",
+        "name": "Shimano SM-RT86 160mm Ice-Tech Rotor (6-Bolt)",
+        "weightGrams": 135,
+        "weightSource": "claimed",
+        "specs": "160mm Ice Technologies 3-layer stainless/aluminum/stainless rotor, 1.75mm thickness, 6-bolt mount, narrow pad shape (resin or metal)",
+        "notes": "Claimed average weight for 160mm rotor from Shimano product specification sheet.",
+        "rotor": {
+          "diameterMm": 160
+        }
+      },
+      {
+        "id": "openbikespec.org/part/shimano/sm-rt86-180mm",
+        "name": "Shimano SM-RT86 180mm Ice-Tech Rotor (6-Bolt)",
+        "weightGrams": 154,
+        "weightSource": "claimed",
+        "specs": "180mm Ice Technologies 3-layer stainless/aluminum/stainless rotor, 1.75mm thickness, 6-bolt mount, narrow pad shape (resin or metal)",
+        "notes": "Claimed average weight for 180mm rotor from Shimano product specification sheet.",
+        "rotor": {
+          "diameterMm": 180
+        }
+      },
+      {
+        "id": "openbikespec.org/part/shimano/sm-rt86-203mm",
+        "name": "Shimano SM-RT86 203mm Ice-Tech Rotor (6-Bolt)",
+        "weightGrams": 187,
+        "weightSource": "claimed",
+        "specs": "203mm Ice Technologies 3-layer stainless/aluminum/stainless rotor, 1.75mm thickness, 6-bolt mount, narrow pad shape (resin or metal)",
+        "notes": "Claimed average weight for 203mm rotor from Shimano product specification sheet.",
+        "rotor": {
+          "diameterMm": 203
+        }
+      }
+    ]
+  }
+}
