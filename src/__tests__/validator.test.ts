@@ -1205,4 +1205,83 @@ describe('OpenBikeSpec registries, validator, and catalog hygiene', () => {
     expect(validRd1xOnly.valid).toBe(true);
     expect(validRd1xOnly.warnings).toEqual([]);
   });
+
+  it('validates Build.items (.bikespec) cleanly and warns on cross-field duplicate refs', () => {
+    const validBikespec = validateDocument({
+      specVersion: SPEC_VERSION,
+      kind: 'build',
+      build: {
+        name: 'Trail Build',
+        frameId: 'openbikespec.org/frame/surly/karate-monkey/gen3/m',
+        items: [
+          {
+            partId: 'openbikespec.org/part/maxxis/aspen-29x2-40-maxxspeed-120tpi-exo-tr',
+            quantity: 1,
+            note: 'Front',
+            extensions: { demoApp: { psi: 21 } },
+          },
+          {
+            partId: 'openbikespec.org/part/maxxis/aspen-29x2-40-maxxspeed-120tpi-exo-tr',
+            quantity: 1,
+            note: 'Rear',
+            extensions: { demoApp: { psi: 24 } },
+          },
+        ],
+      },
+    });
+    expect(validBikespec.valid).toBe(true);
+    expect(validBikespec.errors).toEqual([]);
+    expect(validBikespec.warnings).toEqual([]);
+
+    const missingPartId = validateDocument({
+      specVersion: SPEC_VERSION,
+      kind: 'build',
+      build: {
+        name: 'Missing Part ID',
+        items: [{ quantity: 1 }],
+      },
+    });
+    expect(missingPartId.valid).toBe(false);
+    expect(missingPartId.errors[0]?.layer).toBe(1);
+
+    const zeroQuantity = validateDocument({
+      specVersion: SPEC_VERSION,
+      kind: 'build',
+      build: {
+        name: 'Zero Quantity',
+        items: [{ partId: 'openbikespec.org/part/example/tire', quantity: 0 }],
+      },
+    });
+    expect(zeroQuantity.valid).toBe(false);
+    expect(zeroQuantity.errors[0]?.layer).toBe(1);
+
+    const dupWarnings = validateDocument({
+      specVersion: SPEC_VERSION,
+      kind: 'build',
+      build: {
+        name: 'Duplicate Ref Build',
+        forkId: 'urn:uuid:11111111-1111-4111-8111-111111111111',
+        shockId: 'urn:uuid:22222222-2222-4222-8222-222222222222',
+        items: [
+          { partId: 'urn:uuid:11111111-1111-4111-8111-111111111111' },
+          { partId: 'urn:uuid:33333333-3333-4333-8333-333333333333' },
+        ],
+        parts: [
+          { id: 'urn:uuid:22222222-2222-4222-8222-222222222222', name: 'Shock Inline' },
+          { id: 'urn:uuid:33333333-3333-4333-8333-333333333333', name: 'Inline Duplicate' },
+        ],
+      },
+    });
+    expect(dupWarnings.valid).toBe(true);
+    expect(dupWarnings.warnings.map((w) => w.code)).toEqual([
+      'DUPLICATE_BUILD_SUSPENSION_REF',
+      'DUPLICATE_BUILD_SUSPENSION_REF',
+      'DUPLICATE_BUILD_PART_REF',
+    ]);
+
+    const fixtures = validateFixtures(repoRoot);
+    expect(
+      fixtures.results.some((r) => r.rel.endsWith('karate-monkey-xt.bikespec') && r.passed),
+    ).toBe(true);
+  });
 });

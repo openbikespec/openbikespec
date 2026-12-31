@@ -369,6 +369,14 @@ export interface Bundle {
   extensions?: Record<string, unknown>;
 }
 
+/** @experimental Experimental in openbikespec/v0.1. Reference to a Part ID installed on a Build. */
+export interface BuildItem {
+  partId: string;
+  quantity?: number;
+  note?: string;
+  extensions?: Record<string, unknown>;
+}
+
 /** @experimental Experimental in openbikespec/v0.1. Build configuration referencing a Frame. */
 export interface Build {
   id?: string;
@@ -378,6 +386,7 @@ export interface Build {
   name: string;
   setup?: BuildSetup;
   feel?: SubjectiveFeel;
+  items?: BuildItem[];
   parts?: Part[];
   asOf?: string;
   notes?: string;

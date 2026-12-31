@@ -663,6 +663,18 @@
         "extensions": { "$ref": "#/$defs/Extensions" }
       }
     },
+    "BuildItem": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Experimental in openbikespec/v0.1. Reference to a catalog or external Part ID installed on a Build.",
+      "required": ["partId"],
+      "properties": {
+        "partId": { "type": "string", "minLength": 1 },
+        "quantity": { "type": "integer", "minimum": 1 },
+        "note": { "type": "string" },
+        "extensions": { "$ref": "#/$defs/Extensions" }
+      }
+    },
     "Build": {
       "type": "object",
       "additionalProperties": true,
@@ -684,6 +696,10 @@
         "name": { "type": "string", "minLength": 1 },
         "setup": { "$ref": "#/$defs/BuildSetup" },
         "feel": { "$ref": "#/$defs/SubjectiveFeel" },
+        "items": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/BuildItem" }
+        },
         "parts": {
           "type": "array",
           "items": { "$ref": "#/$defs/Part" }

@@ -1,6 +1,6 @@
 # OpenBikeSpec
 
-OpenBikeSpec is an open JSON wire format (`openbikespec/v0.1`, pre-1.0) for bicycle frames, frame families, individual components, part families, groupset bundles, and experimental builds, paired with a CC0 factual catalog sourced from official manufacturer specifications.
+OpenBikeSpec is an open JSON wire format (`openbikespec/v0.1`, pre-1.0) for bicycle frames, frame families, individual components, part families, groupset bundles, and experimental builds (`.bikespec` JSON), paired with a CC0 factual catalog sourced from official manufacturer specifications.
 
 ## Documentation
 

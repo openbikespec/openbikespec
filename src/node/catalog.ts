@@ -128,11 +128,33 @@ export function listJsonFilesRecursive(dirPath: string): string[] {
   return results;
 }
 
+function listFixtureFilesRecursive(dirPath: string): string[] {
+  if (!fs.existsSync(dirPath)) {
+    return [];
+  }
+  const results: string[] = [];
+  const entries = fs
+    .readdirSync(dirPath, { withFileTypes: true })
+    .sort((a, b) => compareAscii(a.name, b.name));
+  for (const entry of entries) {
+    const fullPath = path.join(dirPath, entry.name);
+    if (entry.isDirectory()) {
+      results.push(...listFixtureFilesRecursive(fullPath));
+    } else if (
+      entry.isFile() &&
+      (entry.name.endsWith('.json') || entry.name.endsWith('.bikespec'))
+    ) {
+      results.push(fullPath);
+    }
+  }
+  return results;
+}
+
 export function validateFixtures(rootDir: string): FixtureValidationSummary {
   const specDir = path.join(rootDir, 'spec', 'v0.1');
-  const validFiles = listJsonFilesRecursive(path.join(specDir, 'examples', 'valid'));
+  const validFiles = listFixtureFilesRecursive(path.join(specDir, 'examples', 'valid'));
   const invalidDir = path.join(specDir, 'examples', 'invalid');
-  const invalidFiles = listJsonFilesRecursive(invalidDir).filter(
+  const invalidFiles = listFixtureFilesRecursive(invalidDir).filter(
     (filePath) => path.basename(filePath) !== 'expected.json',
   );
 

@@ -1,0 +1,25 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "build",
+  "build": {
+    "name": "Surly Karate Monkey Gen 3 (M) XT 29er",
+    "frameId": "openbikespec.org/frame/surly/karate-monkey/gen3/m",
+    "asOf": "2026-12-30",
+    "items": [
+      { "partId": "openbikespec.org/part/shimano/sl-m8100-r" },
+      { "partId": "openbikespec.org/part/shimano/rd-m8100-sgs" },
+      { "partId": "openbikespec.org/part/shimano/fc-m8100-1-32t-170mm" },
+      { "partId": "openbikespec.org/part/shimano/cs-m8100-12-10-51t" },
+      { "partId": "openbikespec.org/part/shimano/cn-m8100" },
+      { "partId": "openbikespec.org/part/shimano/bb-mt801" },
+      {
+        "partId": "openbikespec.org/part/dt-swiss/ex-1700-classic-30-29-boost-centerlock-micro-spline"
+      },
+      {
+        "partId": "openbikespec.org/part/maxxis/aspen-29x2-40-maxxspeed-120tpi-exo-tr",
+        "quantity": 2,
+        "note": "Front and rear."
+      }
+    ]
+  }
+}

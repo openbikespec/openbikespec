@@ -88,7 +88,7 @@ Run the deterministic Layer 3 checker from the CLI:
 openbikespec compat --frame <id|file> [--index <file>] [--json] <part|bundle...>
 ```
 
-`openbikespec compat` accepts either `catalog-v0.1.json` or `catalog-families-v0.1.json`, expands bundle IDs, resolves `Frame.stockForkId` and `Frame.stockShockId`, validates standalone JSON files, and exits with code `1` on `mismatch`. Pass a concrete variant ID (not a bare `.frame-family.json` or `.part-family.json` file).
+`openbikespec compat` accepts either `catalog-v0.1.json` or `catalog-families-v0.1.json`, expands bundle IDs, resolves `Frame.stockForkId` and `Frame.stockShockId`, validates standalone JSON files, and exits with code `1` on `mismatch`. Pass a concrete variant ID (not a bare `.frame-family.json` or `.part-family.json` file). `openbikespec compat` does not yet ingest `.bikespec` build files directly.
 
 ## Offline-First Consumption
 

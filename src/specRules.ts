@@ -1149,10 +1149,56 @@ function validateBuildEntity(
     }
   }
 
+  const suspensionIds = new Map<string, 'forkId' | 'shockId'>();
+  if (typeof build.forkId === 'string' && build.forkId.length > 0) {
+    suspensionIds.set(build.forkId, 'forkId');
+  }
+  if (typeof build.shockId === 'string' && build.shockId.length > 0) {
+    suspensionIds.set(build.shockId, 'shockId');
+  }
+
+  const itemPartIds = new Set<string>();
+  if (Array.isArray(build.items)) {
+    build.items.forEach((item, index) => {
+      if (!isRecord(item) || typeof item.partId !== 'string' || item.partId.length === 0) {
+        return;
+      }
+      itemPartIds.add(item.partId);
+      const suspensionField = suspensionIds.get(item.partId);
+      if (suspensionField) {
+        warnings.push({
+          layer: 2,
+          path: `${basePath}/items/${index}/partId`,
+          message: `build.items[${index}].partId ("${item.partId}") duplicates build.${suspensionField}; omit it from items to avoid double-counting weight or parts.`,
+          code: 'DUPLICATE_BUILD_SUSPENSION_REF',
+        });
+      }
+    });
+  }
+
   if (Array.isArray(build.parts)) {
     build.parts.forEach((part, index) => {
       if (isRecord(part)) {
         validatePartEntity(part, `${basePath}/parts/${index}`, errors, warnings);
+        if (typeof part.id === 'string' && part.id.length > 0) {
+          const suspensionField = suspensionIds.get(part.id);
+          if (suspensionField) {
+            warnings.push({
+              layer: 2,
+              path: `${basePath}/parts/${index}/id`,
+              message: `build.parts[${index}].id ("${part.id}") duplicates build.${suspensionField}; omit it from parts to avoid double-counting weight or parts.`,
+              code: 'DUPLICATE_BUILD_SUSPENSION_REF',
+            });
+          }
+          if (itemPartIds.has(part.id)) {
+            warnings.push({
+              layer: 2,
+              path: `${basePath}/parts/${index}/id`,
+              message: `build.parts[${index}].id ("${part.id}") duplicates an entry in build.items; keep build.items and inline build.parts disjoint.`,
+              code: 'DUPLICATE_BUILD_PART_REF',
+            });
+          }
+        }
       }
     });
   }
