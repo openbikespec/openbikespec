@@ -1,0 +1,54 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part_family",
+  "partFamily": {
+    "base": {
+      "type": "saddle",
+      "tags": [
+        "road",
+        "gravel",
+        "mtb",
+        "swat"
+      ],
+      "brand": "Specialized",
+      "model": "S-Works Power",
+      "specs": "elongated Body Geometry channel, FACT carbon fiber shell, 7x9mm FACT carbon rails, Level 1 PU padding, water-resistant cover, SWAT-compatible mounts molded into the saddle base, Black",
+      "provenance": {
+        "originCountries": [],
+        "originNote": "Country of manufacture is not published on specialized.com product page (156019) or Carbon Rail Saddle Instruction Guide (IG0273 Rev.C)."
+      },
+      "sourceUrl": "https://www.specialized.com/us/en/s-works-power/p/156019",
+      "asOf": "2026-12-31",
+      "notes": "Verified via specialized.com/us/en/s-works-power/p/156019 (product 156019, colorway Black 230742-156019; prior product URL 155835 returns HTTP 404) and Carbon Rail Saddle Instruction Guide PDF (0000016689_IG0273_revC.pdf, IG0273 Rev.C). Saddle length and saddle height are unpublished on specialized.com and IG0273 Rev.C. Compatible with vertical-load seatpost clamps (7mm rail grooves, smooth edges, split upper clamp <= 38-40mm span, clamped only on straight section of rails) and Specialized 7x9mm side-load clamps; incompatible with side-load clamps for 7mm round rails, rail grooves != 7mm diameter, sharp edges, or split upper clamp > 38-40mm. Recommended clamp torque: 80 in-lbf (9.0 N*m) vertical-load, 120 in-lbf (13.5 N*m) side-load (use seatpost limit if lower). Maximum rider weight limit: 240 lb (109 kg); maxSystemWeightKg omitted because total system weight limit is unpublished. Recommended replacement interval: 3 years. Interfaces omitted pending a multi-brand saddle_rail role."
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/part/specialized/s-works-power-130mm",
+        "name": "Specialized S-Works Power Saddle (130mm)",
+        "sku": "27121-1700",
+        "variantSpecs": "130mm width",
+        "weightGrams": 157,
+        "weightSource": "claimed",
+        "variantNote": "UPC 888818736706."
+      },
+      {
+        "id": "openbikespec.org/part/specialized/s-works-power-143mm",
+        "name": "Specialized S-Works Power Saddle (143mm)",
+        "sku": "27116-1703",
+        "variantSpecs": "143mm width",
+        "weightGrams": 159,
+        "weightSource": "claimed",
+        "variantNote": "UPC 888818012626."
+      },
+      {
+        "id": "openbikespec.org/part/specialized/s-works-power-155mm",
+        "name": "Specialized S-Works Power Saddle (155mm)",
+        "sku": "27116-1705",
+        "variantSpecs": "155mm width",
+        "weightGrams": 161,
+        "weightSource": "claimed",
+        "variantNote": "UPC 888818012640."
+      }
+    ]
+  }
+}
