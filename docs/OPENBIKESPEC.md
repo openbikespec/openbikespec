@@ -99,7 +99,7 @@ Templates for `openbikespec.org/` catalog IDs (derived file paths must match):
 
 ## Family Documents and Expansion Rules
 
-`FrameFamily` (`kind: "frame_family"`) and `PartFamily` (`kind: "part_family"`) reduce duplication across sizes and fit-distinct variants. Each family uses one-tier inheritance: `{ base, variants[] }`.
+`FrameFamily` (`kind: "frame_family"`) and `PartFamily` (`kind: "part_family"`) are source authoring formats that reduce duplication across sizes and fit-distinct variants. `npm run build-index` compiles family documents into concrete `Frame` and `Part` records for published catalog indexes. Each family uses one-tier inheritance: `{ base, variants[] }`.
 
 * **Top-level fields:** A variant field replaces the matching `base` field.
 * **Weight rule:** Setting `variant.weightGrams` to `null` clears an inherited `base.weightSource`. Never set `weightSource` on `base` without a numeric `weightGrams`.
@@ -190,7 +190,7 @@ Strings in `Interface.role`, `Mount`, and `Part.type` remain open in Layer 1 so 
 
 * [Common definitions](../spec/v0.1/common.schema.json)
 * [Frame schema](../spec/v0.1/frame.schema.json), [Frame family schema](../spec/v0.1/frame-family.schema.json), [Part schema](../spec/v0.1/part.schema.json), [Part family schema](../spec/v0.1/part-family.schema.json), [Bundle schema](../spec/v0.1/bundle.schema.json), [Build schema](../spec/v0.1/build.schema.json)
-* [Catalog index schema](../spec/v0.1/catalog-index.schema.json), [Catalog families index schema](../spec/v0.1/catalog-families-index.schema.json)
+* [Catalog index schema](../spec/v0.1/catalog-index.schema.json)
 * [Slug conformance vectors](../spec/v0.1/conformance/slug-vectors.json), [Family expansion vectors](../spec/v0.1/conformance/family-expansion-vectors.json)
 * Valid fixtures: `spec/v0.1/examples/valid/`
 * Invalid fixtures and expected error codes: `spec/v0.1/examples/invalid/` (`expected.json`)

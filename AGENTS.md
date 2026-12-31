@@ -28,11 +28,11 @@ Apply these rules to `AGENTS.md` and all files in `docs/` (excluding historical 
 * **Store facts only:** Record numerical specs, `Standards`, and neutral notes. Do not copy marketing text or product photos.
 * **Respect access controls:** Do not bypass HTTP 403 blocks, bot checks, or CAPTCHAs.
 * **Record unknowns honestly:** Set `weightGrams` to `null` and omit `weightSource` when an official source omits weight. Set `originCountries` to `[]` when origin is unverified.
-* **Follow curation scope and feedback loop:** Add canonical reference variants first, audit prose leakage, and log active gaps in `docs/GOVERNANCE.md` or `src/__tests__/catalog-consumer.test.ts` per `docs/CATALOG_STANDARDS.md`.
+* **Follow curation scope and feedback loop:** Curate published fit-distinct variants without cosmetic duplication, audit prose leakage, and log active gaps in `docs/GOVERNANCE.md` or `src/__tests__/catalog-consumer.test.ts` per `docs/CATALOG_STANDARDS.md`.
 
 ## Schema Sync and Verification
 
-* **Keep layers aligned:** Update `spec/v0.1/*.schema.json` (including `frame-family.schema.json`, `part-family.schema.json`, and `catalog-families-index.schema.json`), `spec/v0.1/registries/*.json`, `src/vocab.ts`, `src/family.ts`, `src/catalogIndex.ts`, `src/specRules.ts`, and `spec/v0.1/examples/` together for every schema change.
+* **Keep layers aligned:** Update `spec/v0.1/*.schema.json` (including `frame-family.schema.json` and `part-family.schema.json`), `spec/v0.1/registries/*.json`, `src/vocab.ts`, `src/family.ts`, `src/catalogIndex.ts`, `src/specRules.ts`, and `spec/v0.1/examples/` together for every schema change.
 * **Keep core runtime-agnostic:** Files in `src/` outside `src/node/` and `src/cli/` must not import `node:*` modules. Keep `src/family.ts`, `src/catalogIndex.ts`, and `src/compatibility.ts` free of `ajv`. Strict-CSP environments require Ajv standalone compilation.
 * **Use canonical units:** Store `mm`, `deg`, `grams`, `ETRTO` bead seat diameter, `SHIS`, and `ISO 3166-1 alpha-2`.
 * **Verify every change:** Run `npm run check` and `node dist/src/cli/openbikespec.js validate --catalog` before finishing edits.

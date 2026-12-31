@@ -12,15 +12,14 @@ Catalog records are public domain (`CC0-1.0`); schemas, docs, TypeScript library
 - [Demo Playground](https://openbikespec.org/swapper.html): Interactive 3D bike part swapper showing live mechanical compatibility verdicts.
 - [Glossary](https://openbikespec.org/glossary.html): Visual reference for mechanical interfaces, frame geometry dimensions, and canonical registries.
 
-## Catalog Indexes (CC0-1.0)
+## Catalog Index (CC0-1.0)
 
-- [Compact Catalog Index](https://openbikespec.org/catalog-families-v0.1.json): Recommended index containing native frame/part families, standalone records, and bundles for `createCatalogLookup()`.
-- [Flat Catalog Index](https://openbikespec.org/catalog-v0.1.json): Pre-expanded flat index for zero-expansion scripts such as `jq` or DuckDB.
+- [Catalog Index](https://openbikespec.org/catalog-v0.1.json): Compiled index containing concrete frames, parts, and bundles for `createCatalogLookup()`, `jq`, DuckDB, and downstream apps.
 
 ## Browser ES Modules (MIT, Zero Dependencies)
 
-- [catalogIndex.js](https://openbikespec.org/v0.1/catalogIndex.js): `createCatalogLookup()`, `isCatalogFamiliesIndex()`, bundle expansion, and stock fork/shock resolution.
-- [family.js](https://openbikespec.org/v0.1/family.js): Deterministic `FrameFamily` and `PartFamily` expansion helpers.
+- [catalogIndex.js](https://openbikespec.org/v0.1/catalogIndex.js): `createCatalogLookup()`, bundle expansion, and stock fork/shock resolution.
+- [family.js](https://openbikespec.org/v0.1/family.js): Deterministic `FrameFamily` and `PartFamily` authoring expansion helpers.
 - [compatibility.js](https://openbikespec.org/v0.1/compatibility.js): `evaluateBuildCompatibility()` multi-part interface and clearance checker.
 
 ## JSON Schemas (Draft 2020-12, MIT)
@@ -32,8 +31,7 @@ Catalog records are public domain (`CC0-1.0`); schemas, docs, TypeScript library
 - [part-family.schema.json](https://openbikespec.org/v0.1/part-family.schema.json): Multi-variant component family (`base` + `variants[]`).
 - [bundle.schema.json](https://openbikespec.org/v0.1/bundle.schema.json): Groupset or component preset referencing canonical part IDs.
 - [build.schema.json](https://openbikespec.org/v0.1/build.schema.json): Experimental complete-bike build document (`.bikespec` JSON; legacy `.build.json` alias).
-- [catalog-families-index.schema.json](https://openbikespec.org/v0.1/catalog-families-index.schema.json): Schema for `catalog-families-v0.1.json`.
-- [catalog-index.schema.json](https://openbikespec.org/v0.1/catalog-index.schema.json): Schema for flat `catalog-v0.1.json`.
+- [catalog-index.schema.json](https://openbikespec.org/v0.1/catalog-index.schema.json): Schema for `catalog-v0.1.json`.
 
 ## Canonical Registries
 

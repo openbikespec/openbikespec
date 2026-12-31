@@ -36,7 +36,6 @@ Delete entries once resolved; `git log` holds history. Do not log Application La
 * **Multi-speed rear derailleur rating:** microSHIFT `RD-G7005M` (9/10-speed) and Shimano `RD-U6000` (10/11-speed) support two rear speeds. Defer multi-speed arrays until 9-speed or 10-speed LINKGLIDE cassettes enter the `Catalog`.
 * **LINKGLIDE versus HG 11-speed cassette cog pitch:** `standard_11` shares chains across Shimano HG 11-speed and LINKGLIDE, while cassette cog pitches differ. Separate cassette indexing before adding HG 11-speed cassettes.
 * **Rack mount compatibility:** Tubus touring racks omit `interfaces` until the specification defines a verified frame-to-rack mating role.
-* **Remaining 2–3 variant `Part` groups:** Ninety-one exact-`(brand, type, model)` groups (`195` parts) remain standalone `.part.json` files. Decide whether to migrate 3-variant groups to `.part-family.json` or keep smaller groups standalone.
 * **Migrated family note deduplication:** Several converted `FrameFamily` and `PartFamily` records (Canyon Endurace CF R129, Chromag Rootdown, and SON 28) repeat trailing prose across variants. Tighten shared prose into `base.notes` and concise `variantNote` entries in a dedicated editorial pass.
 
 ## Experimental Sections
@@ -59,7 +58,7 @@ Delete entries once resolved; `git log` holds history. Do not log Application La
 
 ## Publishing Releases
 
-* **Hosted site and index:** Every push to `main` runs `.github/workflows/pages.yml`. That workflow deploys schemas, registries, `catalog-v0.1.json`, and `catalog-families-v0.1.json` to `https://openbikespec.org/`.
+* **Hosted site and index:** Every push to `main` runs `.github/workflows/pages.yml`. That workflow deploys schemas, registries, and `catalog-v0.1.json` to `https://openbikespec.org/`.
 * **Package version bump:** Update `CHANGELOG.md`, `"version"` in `package.json` (and `package-lock.json`), and push the commit to `main`.
 * **Automated release workflow:** Pushing a `package.json` change to `main` runs `.github/workflows/publish.yml`. For any unpublished version, the workflow runs `npm run check`, publishes to npm via Trusted Publishing, and creates GitHub Release `v<version>` with notes extracted from `CHANGELOG.md` (falling back to `--generate-notes`).
 * **Manual fallback:** Run `.github/workflows/publish.yml` via `workflow_dispatch` to retry a failed release.

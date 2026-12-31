@@ -1341,7 +1341,7 @@
         <div class="intro-block">
           <h1 id="page-title" class="page-title" tabindex="-1">Catalog Browser</h1>
           <p class="page-lead">
-            Browse primary-source OEM frames, parts, and groupset bundles. Compare sizes, filter parts against a target frame using the compatibility engine, and inspect concrete or source family JSON.
+            Browse primary-source OEM frames, parts, and groupset bundles. Compare sizes, filter parts against a target frame using the compatibility engine, and inspect concrete JSON.
           </p>
         </div>
 
@@ -1349,13 +1349,12 @@
           <div class="diagram-bar">
             <span id="index-meta"><strong>Catalog index · v0.1</strong> · Loading…</span>
             <span class="catalog-bar-links">
-              <a href="./catalog-families-v0.1.json" class="bar-link" download>catalog-families-v0.1.json</a>
-              <a href="./catalog-v0.1.json" class="bar-link bar-link--muted" download>catalog-v0.1.json (flat)</a>
+              <a href="./catalog-v0.1.json" class="bar-link" download>catalog-v0.1.json</a>
             </span>
           </div>
 
           <div id="load-status" class="status-banner">
-            Loading ./catalog-families-v0.1.json…
+            Loading ./catalog-v0.1.json…
           </div>
 
           <div class="kind-tablist" role="tablist" focusgroup="tablist nomemory" aria-label="Catalog record kind">
@@ -1435,7 +1434,7 @@
     </div>
 
     <script type="module">
-      import { createCatalogLookup, isCatalogFamiliesIndex } from './v0.1/catalogIndex.js';
+      import { createCatalogLookup } from './v0.1/catalogIndex.js';
       import { evaluateBuildCompatibility } from './v0.1/compatibility.js';
 
       const DIMENSION_SECTIONS = [
@@ -1496,12 +1495,10 @@
         fitFrameId: '',
         compatOnly: false,
         includeOptional: true,
-        jsonMode: 'concrete',  // 'concrete' | 'family'
         selectedId: '',
         mobileDetail: false,
         mobileFiltersOpen: false,
         lookup: null,
-        isCompactIndex: false,
         frameGroups: [],
         partGroups: [],
         frameGroupById: new Map(),
@@ -1683,81 +1680,99 @@
         return String(a || '').localeCompare(String(b || ''), undefined, { sensitivity: 'base', numeric: true });
       }
 
-      function buildFrameGroups(lookup, rawIndex) {
-        const groups = [];
-        const covered = new Set();
+      function frameSizeSortKey(frame) {
+        const raw = String(frame.sizeLabel || '').trim();
+        const lower = raw.toLowerCase();
+        const setting = String(frame.geometry?.settingLabel || '').toLowerCase();
 
-        for (const famDoc of lookup.frameFamilies) {
-          const base = famDoc.frameFamily.base;
-          const variants = famDoc.frameFamily.variants
-            .map((rawVar) => {
-              const concrete = lookup.getFrame(rawVar.id);
-              if (!concrete) return null;
-              covered.add(rawVar.id);
-              return { concrete, raw: rawVar };
-            })
-            .filter(Boolean);
-          if (variants.length === 0) continue;
+        const apparelRank = {
+          '3xs': 5,
+          xxxs: 5,
+          '2xs': 10,
+          xxs: 10,
+          xs: 20,
+          'x-small': 20,
+          s: 30,
+          sm: 30,
+          small: 30,
+          's/m': 35,
+          m: 40,
+          md: 40,
+          medium: 40,
+          xm: 43,
+          'm/l': 45,
+          ml: 45,
+          l: 50,
+          lg: 50,
+          large: 50,
+          'l/xl': 55,
+          xl: 60,
+          'x-large': 60,
+          '2xl': 70,
+          xxl: 70,
+          '3xl': 80,
+          xxxl: 80,
+        };
 
-          const roles = new Set();
-          const searchParts = [
-            base.brand,
-            base.model,
-            base.revision,
-            base.modelYear,
-            base.discipline,
-            base.material,
-            base.barStyle,
-            ...(base.tags ?? []),
-          ];
-          for (const { concrete } of variants) {
-            searchParts.push(concrete.id, concrete.name, concrete.sizeLabel, concrete.sku, ...(concrete.tags ?? []));
-            for (const iface of concrete.interfaces ?? []) {
-              roles.add(iface.role);
-              searchParts.push(iface.role, iface.spec);
-            }
-          }
-          const maxAsOf = variants.reduce((m, v) => (v.concrete.asOf && v.concrete.asOf > m ? v.concrete.asOf : m), '');
-          const minWeight = variants.reduce(
-            (m, v) => (typeof v.concrete.weightGrams === 'number' && (m === null || v.concrete.weightGrams < m) ? v.concrete.weightGrams : m),
-            null,
-          );
-          const group = {
-            key: `fam:${variants[0].concrete.id}`,
-            sourceKind: 'frame_family',
-            brand: base.brand ?? variants[0].concrete.brand ?? '',
-            model: base.model ?? variants[0].concrete.model ?? variants[0].concrete.name,
-            revision: base.revision ?? (base.modelYear ? String(base.modelYear) : ''),
-            discipline: base.discipline ?? variants[0].concrete.discipline ?? '',
-            material: base.material ?? variants[0].concrete.material ?? '',
-            barStyle: base.barStyle ?? variants[0].concrete.barStyle ?? '',
-            base,
-            sourceDoc: famDoc,
-            variants,
-            roles,
-            maxAsOf,
-            minWeight,
-            searchText: searchParts.filter(Boolean).join(' ').toLowerCase(),
-          };
-          groups.push(group);
+        if (Object.hasOwn(apparelRank, lower)) {
+          return [0, apparelRank[lower], 0, setting, frame.id || ''];
         }
+        const sWheelMatch = /^s\s+(\d+(?:\.\d+)?)$/.exec(lower);
+        if (sWheelMatch) {
+          return [0, 30, Number(sWheelMatch[1]), setting, frame.id || ''];
+        }
+        const sNumMatch = /^s(\d+)$/.exec(lower);
+        if (sNumMatch) {
+          return [1, Number(sNumMatch[1]), 0, setting, frame.id || ''];
+        }
+        const numSuffixMatch = /^(\d+(?:\.\d+)?)\s*([a-z]*)$/.exec(lower);
+        if (numSuffixMatch) {
+          return [2, Number(numSuffixMatch[1]), numSuffixMatch[2], setting, frame.id || ''];
+        }
+        return [3, lower, 0, setting, frame.id || ''];
+      }
 
-        // Fallback grouping for any standalone frames (e.g., flat catalog-v0.1.json)
-        const standaloneBuckets = new Map();
+      function compareFrameSize(a, b) {
+        const ka = frameSizeSortKey(a);
+        const kb = frameSizeSortKey(b);
+        for (let i = 0; i < ka.length; i += 1) {
+          if (ka[i] === kb[i]) continue;
+          if (typeof ka[i] === 'number' && typeof kb[i] === 'number') {
+            return ka[i] - kb[i];
+          }
+          return compareText(ka[i], kb[i]);
+        }
+        return 0;
+      }
+
+      function buildFrameGroups(lookup) {
+        const groups = [];
+        const buckets = new Map();
+
         for (const frame of lookup.frames) {
-          if (!frame.id || covered.has(frame.id)) continue;
+          if (!frame.id) continue;
           const k = [frame.brand ?? '', frame.model ?? frame.name, frame.revision ?? frame.modelYear ?? ''].join('||');
-          let list = standaloneBuckets.get(k);
+          let list = buckets.get(k);
           if (!list) {
             list = [];
-            standaloneBuckets.set(k, list);
+            buckets.set(k, list);
           }
           list.push(frame);
         }
-        for (const list of standaloneBuckets.values()) {
+
+        for (const list of buckets.values()) {
+          list.sort(compareFrameSize);
           const first = list[0];
           const roles = new Set();
-          const searchParts = [first.brand, first.model, first.revision, first.discipline, first.material, first.barStyle];
+          const searchParts = [
+            first.brand,
+            first.model,
+            first.revision,
+            first.modelYear,
+            first.discipline,
+            first.material,
+            first.barStyle,
+          ];
           for (const f of list) {
             searchParts.push(f.id, f.name, f.sizeLabel, f.sku, ...(f.tags ?? []));
             for (const iface of f.interfaces ?? []) {
@@ -1772,16 +1787,13 @@
           );
           groups.push({
             key: `grp:${first.id}`,
-            sourceKind: rawIndex && isCatalogFamiliesIndex(rawIndex) ? 'frame' : 'model_group',
             brand: first.brand ?? '',
             model: first.model ?? first.name,
             revision: first.revision ?? (first.modelYear ? String(first.modelYear) : ''),
             discipline: first.discipline ?? '',
             material: first.material ?? '',
             barStyle: first.barStyle ?? '',
-            base: null,
-            sourceDoc: null,
-            variants: list.map((f) => ({ concrete: f, raw: null })),
+            variants: list.map((f) => ({ concrete: f })),
             roles,
             maxAsOf,
             minWeight,
@@ -1795,57 +1807,10 @@
 
       function buildPartGroups(lookup) {
         const groups = [];
-        const covered = new Set();
-
-        for (const famDoc of lookup.partFamilies) {
-          const base = famDoc.partFamily.base;
-          const variants = famDoc.partFamily.variants
-            .map((rawVar) => {
-              const concrete = lookup.getPart(rawVar.id);
-              if (!concrete) return null;
-              covered.add(rawVar.id);
-              return { concrete, raw: rawVar };
-            })
-            .filter(Boolean);
-          if (variants.length === 0) continue;
-
-          const first = variants[0].concrete;
-          const roles = new Set();
-          const searchParts = [base.brand, base.model, base.type, base.specs, ...(base.tags ?? [])];
-          for (const { concrete } of variants) {
-            searchParts.push(concrete.id, concrete.name, concrete.model, concrete.sku, concrete.specs, ...(concrete.tags ?? []));
-            for (const iface of concrete.interfaces ?? []) {
-              roles.add(iface.role);
-              searchParts.push(iface.role, iface.spec);
-            }
-          }
-          const maxAsOf = variants.reduce((m, v) => (v.concrete.asOf && v.concrete.asOf > m ? v.concrete.asOf : m), '');
-          const minWeight = variants.reduce(
-            (m, v) => (typeof v.concrete.weightGrams === 'number' && (m === null || v.concrete.weightGrams < m) ? v.concrete.weightGrams : m),
-            null,
-          );
-          const hasWeight = variants.some((v) => typeof v.concrete.weightGrams === 'number');
-          groups.push({
-            key: `pfam:${first.id}`,
-            sourceKind: 'part_family',
-            brand: base.brand ?? first.brand ?? '',
-            model: base.model ?? first.model ?? first.name,
-            type: base.type ?? first.type ?? '',
-            base,
-            sourceDoc: famDoc,
-            variants,
-            roles,
-            maxAsOf,
-            minWeight,
-            hasWeight,
-            searchText: searchParts.filter(Boolean).join(' ').toLowerCase(),
-          });
-        }
-
-        // Fallback (brand, model) grouping for unmigrated standalone parts
         const buckets = new Map();
+
         for (const part of lookup.parts) {
-          if (!part.id || covered.has(part.id)) continue;
+          if (!part.id) continue;
           const k = [part.brand ?? '', part.model ?? part.name, part.type ?? ''].join('||');
           let list = buckets.get(k);
           if (!list) {
@@ -1854,6 +1819,7 @@
           }
           list.push(part);
         }
+
         for (const list of buckets.values()) {
           const first = list[0];
           const roles = new Set();
@@ -1873,13 +1839,10 @@
           const hasWeight = list.some((p) => typeof p.weightGrams === 'number');
           groups.push({
             key: `pgrp:${first.id}`,
-            sourceKind: list.length > 1 ? 'model_group' : 'part',
             brand: first.brand ?? '',
             model: first.model ?? first.name,
             type: first.type ?? '',
-            base: null,
-            sourceDoc: null,
-            variants: list.map((p) => ({ concrete: p, raw: null })),
+            variants: list.map((p) => ({ concrete: p })),
             roles,
             maxAsOf,
             minWeight,
@@ -2166,7 +2129,7 @@
               state.sort = v;
               handleSortChange();
             }),
-            makeSelect('f-view', 'Frame grouping view', [['families', 'Group: Families'], ['all', 'Flat: All sizes']], state.frameView, (v) => {
+            makeSelect('f-view', 'Frame grouping view', [['families', 'Group: By model'], ['all', 'Flat: All sizes']], state.frameView, (v) => {
               state.frameView = v;
               updateResults();
             }),
@@ -2210,7 +2173,7 @@
               state.sort = v;
               handleSortChange();
             }),
-            makeSelect('p-view', 'Part grouping view', [['grouped', 'Group: Families + models'], ['all', 'Flat: All variants']], state.partView, (v) => {
+            makeSelect('p-view', 'Part grouping view', [['grouped', 'Group: By model'], ['all', 'Flat: All variants']], state.partView, (v) => {
               state.partView = v;
               updateResults();
             }),
@@ -2517,8 +2480,8 @@
           const entries = getFilteredFrameEntries();
           if (state.frameView === 'families') {
             const totalSizes = entries.reduce((s, g) => s + g.variants.length, 0);
-            summaryEl.textContent = `${entries.length} families (${totalSizes} sizes)`;
-            modeEl.textContent = 'frame_family';
+            summaryEl.textContent = `${entries.length} models (${totalSizes} sizes)`;
+            modeEl.textContent = 'by model';
             if (entries.length === 0) {
               frag.append(el('li', 'empty-state', 'No frames match the current filters.'));
             } else {
@@ -2536,7 +2499,7 @@
                 trailing.append(
                   el(
                     'span',
-                    g.sourceKind === 'frame_family' ? 'list-item-count list-item-count--accent' : 'list-item-count',
+                    g.variants.length > 1 ? 'list-item-count list-item-count--accent' : 'list-item-count',
                     `${g.variants.length} ${g.variants.length === 1 ? 'size' : 'sizes'}`,
                   ),
                 );
@@ -2577,8 +2540,8 @@
           const entries = getFilteredPartEntries();
           if (state.partView === 'grouped') {
             const totalVariants = entries.reduce((s, g) => s + g.variants.length, 0);
-            summaryEl.textContent = `${entries.length} entries (${totalVariants} variants)`;
-            modeEl.textContent = 'families + models';
+            summaryEl.textContent = `${entries.length} models (${totalVariants} variants)`;
+            modeEl.textContent = 'by model';
             if (entries.length === 0) {
               frag.append(el('li', 'empty-state', 'No parts match the current filters.'));
             } else {
@@ -2591,14 +2554,12 @@
                 btn.setAttribute('aria-current', String(isSelected));
 
                 const top = el('div', 'list-item-top');
-                top.append(el('span', 'list-item-title', g.sourceKind === 'part' ? g.variants[0].concrete.name : `${g.brand} ${g.model}`.trim()));
+                top.append(el('span', 'list-item-title', g.variants.length === 1 ? g.variants[0].concrete.name : `${g.brand} ${g.model}`.trim()));
                 const trailing = el('span', 'list-item-trailing');
                 const fitDisp = summarizeGroupFit(g);
                 if (fitDisp) trailing.append(makeBadge(fitDisp.label, fitDisp.variant));
-                if (g.sourceKind === 'part_family') {
+                if (g.variants.length > 1) {
                   trailing.append(el('span', 'list-item-count list-item-count--accent', `${g.variants.length} variants`));
-                } else if (g.sourceKind === 'model_group') {
-                  trailing.append(el('span', 'list-item-count', `${g.variants.length} grouped`));
                 }
                 top.append(trailing);
 
@@ -2658,7 +2619,7 @@
       }
 
       // ---- Shared Detail Builders ----
-      function buildInterfacesTable(interfaces, overriddenRoles = new Set()) {
+      function buildInterfacesTable(interfaces) {
         const section = el('div', 'section-block');
         const head = el('div', 'section-head');
         head.append(el('h3', 'section-title', 'Interfaces'));
@@ -2684,9 +2645,6 @@
           if (iface.params && Object.keys(iface.params).length > 0) {
             const pText = Object.entries(iface.params).map(([k, v]) => `${k}=${v}`).join(', ');
             td.append(` (${pText})`);
-          }
-          if (overriddenRoles.has(iface.role)) {
-            td.append(' ', makeBadge('size override', 'warn'));
           }
           if (iface.note) {
             td.append(el('div', 'prose-note', iface.note));
@@ -2790,11 +2748,11 @@
         return section;
       }
 
-      function buildJsonDisclosure(concreteDoc, familyDoc, kindLabel) {
+      function buildJsonDisclosure(concreteDoc, kindLabel) {
         const details = el('details', 'json-disclosure');
         const summary = document.createElement('summary');
         const left = el('span', 'json-summary-left', 'Raw JSON');
-        const right = el('span', 'section-hint', familyDoc ? `Concrete ${kindLabel} / Source Family` : `Concrete ${kindLabel}`);
+        const right = el('span', 'section-hint', `Concrete ${kindLabel}`);
         summary.append(left, right);
 
         const body = el('div', 'json-body');
@@ -2806,39 +2764,10 @@
         pre.setAttribute('aria-label', 'Record JSON');
         const code = el('code');
         code.id = codeId;
+        code.textContent = JSON.stringify(concreteDoc, null, 2);
         pre.append(code);
 
-        const activeMode = familyDoc && state.jsonMode === 'family' ? 'family' : 'concrete';
-        code.textContent = JSON.stringify(activeMode === 'family' ? familyDoc : concreteDoc, null, 2);
-
-        if (familyDoc) {
-          const seg = el('div', 'segmented');
-          const btnConcrete = el('button', '', `Concrete ${kindLabel}`);
-          btnConcrete.type = 'button';
-          btnConcrete.setAttribute('aria-pressed', String(activeMode === 'concrete'));
-          const btnFamily = el('button', '', `Source ${kindLabel}Family`);
-          btnFamily.type = 'button';
-          btnFamily.setAttribute('aria-pressed', String(activeMode === 'family'));
-
-          btnConcrete.addEventListener('click', () => {
-            state.jsonMode = 'concrete';
-            btnConcrete.setAttribute('aria-pressed', 'true');
-            btnFamily.setAttribute('aria-pressed', 'false');
-            code.textContent = JSON.stringify(concreteDoc, null, 2);
-          });
-          btnFamily.addEventListener('click', () => {
-            state.jsonMode = 'family';
-            btnConcrete.setAttribute('aria-pressed', 'false');
-            btnFamily.setAttribute('aria-pressed', 'true');
-            code.textContent = JSON.stringify(familyDoc, null, 2);
-          });
-          seg.append(btnConcrete, btnFamily);
-          toolbar.append(seg);
-        } else {
-          toolbar.append(el('span'));
-        }
-
-        toolbar.append(makeCopyButton(codeId, 'Copy JSON', 'Copy record JSON'));
+        toolbar.append(el('span'), makeCopyButton(codeId, 'Copy JSON', 'Copy record JSON'));
         body.append(toolbar, pre);
         details.append(summary, body);
         return details;
@@ -2884,15 +2813,12 @@
           state.selectedId = frame.id;
         }
 
-        const activeVar = group.variants.find((v) => v.concrete.id === frame.id);
-        const overriddenRoles = new Set((activeVar?.raw?.interfaces ?? []).map((i) => i.role));
-
         // Header (starts directly with <h2>, plain monospace metadata line below)
         const head = el('div', 'detail-head');
         const main = el('div', 'detail-head-main');
         const metaLine = el('div', 'detail-meta-line');
         metaLine.append(
-          el('span', group.sourceKind === 'frame_family' ? 'detail-meta-kind' : '', group.sourceKind === 'frame_family' ? 'frame_family' : 'frame'),
+          el('span', '', group.variants.length > 1 ? `frame (${group.variants.length} sizes)` : 'frame'),
         );
         const frameMetaParts = [frame.discipline, frame.material, frame.barStyle].filter(Boolean);
         if (frameMetaParts.length > 0) metaLine.append(` · ${frameMetaParts.join(' · ')}`);
@@ -2934,12 +2860,6 @@
 
         if (frame.supersedes) {
           container.append(makeSupersedesNode(frame.supersedes, 'frames'));
-        }
-
-        if (activeVar?.raw?.variantNote) {
-          const callout = el('div', 'callout callout--warn');
-          callout.append(el('strong', '', `Size ${frame.sizeLabel || ''} override: `), activeVar.raw.variantNote);
-          container.append(callout);
         }
 
         // Size Geometry Matrix
@@ -2997,7 +2917,7 @@
 
         // Interfaces + Clearances
         const cols = el('div', 'spec-columns');
-        cols.append(buildInterfacesTable(frame.interfaces, overriddenRoles));
+        cols.append(buildInterfacesTable(frame.interfaces));
         const rightStack = el('div', 'main-stack');
         const clTable = buildClearancesTable(frame.clearances);
         if (clTable) rightStack.append(clTable);
@@ -3049,7 +2969,7 @@
         }
 
         const concreteDoc = { specVersion: 'openbikespec/v0.1', kind: 'frame', frame };
-        container.append(buildJsonDisclosure(concreteDoc, group.sourceDoc, 'Frame'));
+        container.append(buildJsonDisclosure(concreteDoc, 'Frame'));
       }
 
       function renderPartDetail(container) {
@@ -3066,16 +2986,14 @@
           state.selectedId = part.id;
         }
 
-        const activeVar = group.variants.find((v) => v.concrete.id === part.id);
-        const overriddenRoles = new Set((activeVar?.raw?.interfaces ?? []).map((i) => i.role));
         const fitRes = evaluatePartFit(part);
         const fitDisp = verdictDisplay(fitRes);
 
         const head = el('div', 'detail-head');
         const main = el('div', 'detail-head-main');
         const metaLine = el('div', 'detail-meta-line');
-        const kindText = group.sourceKind === 'part_family' ? 'part_family' : group.sourceKind === 'model_group' ? `model group (${group.variants.length})` : 'part';
-        metaLine.append(el('span', group.sourceKind === 'part_family' ? 'detail-meta-kind' : '', kindText));
+        const kindText = group.variants.length > 1 ? `part (${group.variants.length} variants)` : 'part';
+        metaLine.append(el('span', '', kindText));
         if (part.type) metaLine.append(` · ${part.type}`);
         if (part.sku) metaLine.append(` · SKU ${part.sku}`);
         if (fitDisp) metaLine.append(' ', makeBadge(fitDisp.label, fitDisp.variant));
@@ -3162,7 +3080,7 @@
 
         // Typed dimensions + Interfaces
         const cols = el('div', 'spec-columns');
-        cols.append(buildInterfacesTable(part.interfaces, overriddenRoles));
+        cols.append(buildInterfacesTable(part.interfaces));
         const rightStack = el('div', 'main-stack');
         for (const [key, label] of DIMENSION_SECTIONS) {
           if (part[key] && typeof part[key] === 'object') {
@@ -3221,7 +3139,7 @@
         }
 
         const concreteDoc = { specVersion: 'openbikespec/v0.1', kind: 'part', part };
-        container.append(buildJsonDisclosure(concreteDoc, group.sourceDoc, 'Part'));
+        container.append(buildJsonDisclosure(concreteDoc, 'Part'));
       }
 
       function renderBundleDetail(container) {
@@ -3353,7 +3271,7 @@
         container.append(dl);
 
         const concreteDoc = { specVersion: 'openbikespec/v0.1', kind: 'bundle', bundle };
-        container.append(buildJsonDisclosure(concreteDoc, null, 'Bundle'));
+        container.append(buildJsonDisclosure(concreteDoc, 'Bundle'));
       }
 
       function renderDetail() {
@@ -3495,15 +3413,12 @@
         const loadBanner = document.getElementById('load-status');
         try {
           const [catRes, ifaceRes, typesRes] = await Promise.all([
-            fetch('./catalog-families-v0.1.json', { signal: AbortSignal.timeout(15_000) }).then((r) =>
-              r.status === 404 ? fetch('./catalog-v0.1.json', { signal: AbortSignal.timeout(15_000) }) : r,
-            ),
+            fetch('./catalog-v0.1.json', { signal: AbortSignal.timeout(15_000) }),
             fetch('./v0.1/registries/interfaces.json', { signal: AbortSignal.timeout(15_000) }).catch(() => null),
             fetch('./v0.1/registries/part-types.json', { signal: AbortSignal.timeout(15_000) }).catch(() => null),
           ]);
           if (!catRes.ok) throw new Error(`HTTP ${catRes.status}`);
           const catalog = await catRes.json();
-          state.isCompactIndex = isCatalogFamiliesIndex(catalog);
           state.lookup = createCatalogLookup(catalog);
           state.indexMeta = {
             generatedAt: catalog.generatedAt,
@@ -3521,7 +3436,7 @@
             state.partTypeOrder = typeData.types ?? [];
           }
 
-          state.frameGroups = buildFrameGroups(state.lookup, catalog);
+          state.frameGroups = buildFrameGroups(state.lookup);
           state.partGroups = buildPartGroups(state.lookup);
           for (const g of state.frameGroups) {
             for (const { concrete } of g.variants) state.frameGroupById.set(concrete.id, g);
@@ -3540,7 +3455,7 @@
           const shortHash = state.indexMeta.contentHash ? state.indexMeta.contentHash.slice(0, 12) : '';
           metaBar.append(
             el('strong', '', 'Catalog index · v0.1'),
-            ` · ${state.frameGroups.length} frame families (${state.lookup.frames.length} sizes) · ${state.lookup.parts.length} parts · ${state.lookup.bundles.length} bundles · asOf ${state.indexMeta.generatedAt}${shortHash ? ' · sha256:' + shortHash : ''}`,
+            ` · ${state.frameGroups.length} frame models (${state.lookup.frames.length} sizes) · ${state.lookup.parts.length} parts · ${state.lookup.bundles.length} bundles · asOf ${state.indexMeta.generatedAt}${shortHash ? ' · sha256:' + shortHash : ''}`,
           );
 
           populateFitFrameSelect();

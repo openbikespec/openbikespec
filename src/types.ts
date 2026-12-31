@@ -521,16 +521,3 @@ export interface CatalogIndex {
   parts: OpenBikeSpecPartDoc[];
   bundles: OpenBikeSpecBundleDoc[];
 }
-
-export interface CatalogFamiliesIndex {
-  specVersion: typeof SPEC_VERSION;
-  indexVersion: 1;
-  source: string;
-  generatedAt: string;
-  contentHash: string;
-  frames: OpenBikeSpecFrameDoc[];
-  frameFamilies: OpenBikeSpecFrameFamilyDoc[];
-  parts: OpenBikeSpecPartDoc[];
-  partFamilies: OpenBikeSpecPartFamilyDoc[];
-  bundles: OpenBikeSpecBundleDoc[];
-}

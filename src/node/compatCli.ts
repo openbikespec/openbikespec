@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { createCatalogLookup, isCatalogFamiliesIndex } from '../catalogIndex.js';
+import { createCatalogLookup } from '../catalogIndex.js';
 import {
   evaluateBuildCompatibility,
   evaluateBundleCompatibility,
@@ -10,7 +10,6 @@ import {
 import type { ValidationIssue } from '../specRules.js';
 import type {
   Bundle,
-  CatalogFamiliesIndex,
   CatalogIndex,
   Frame,
   OpenBikeSpecBundleDoc,
@@ -18,11 +17,7 @@ import type {
   OpenBikeSpecPartDoc,
   Part,
 } from '../types.js';
-import {
-  validateCatalogFamiliesIndex,
-  validateCatalogIndex,
-  validateDocument,
-} from '../validator.js';
+import { validateCatalogIndex, validateDocument } from '../validator.js';
 import { buildCatalogIndex } from './catalog.js';
 
 export interface CompatReport {
@@ -41,40 +36,24 @@ export interface RunCompatOptions {
   itemRefs: readonly string[];
 }
 
-function validateLoadedIndex(parsed: unknown): { valid: boolean; errors: ValidationIssue[] } {
-  if (
-    typeof parsed === 'object' &&
-    parsed !== null &&
-    isCatalogFamiliesIndex(parsed as CatalogIndex | CatalogFamiliesIndex)
-  ) {
-    return validateCatalogFamiliesIndex(parsed);
-  }
-  return validateCatalogIndex(parsed);
-}
-
-export function loadCompatIndex(
-  rootDir: string,
-  indexPath?: string,
-): CatalogIndex | CatalogFamiliesIndex {
+export function loadCompatIndex(rootDir: string, indexPath?: string): CatalogIndex {
   if (indexPath) {
     const resolved = path.resolve(indexPath);
     const parsed = JSON.parse(fs.readFileSync(resolved, 'utf8')) as unknown;
-    const validation = validateLoadedIndex(parsed);
+    const validation = validateCatalogIndex(parsed);
     if (!validation.valid) {
       const details = validation.errors.map((e) => `${e.path} [${e.code}]: ${e.message}`).join('; ');
       throw new Error(`Invalid catalog index "${indexPath}": ${details}`);
     }
-    return parsed as CatalogIndex | CatalogFamiliesIndex;
+    return parsed as CatalogIndex;
   }
 
-  for (const filename of ['catalog-families-v0.1.json', 'catalog-v0.1.json']) {
-    const candidatePath = path.join(rootDir, 'dist', filename);
-    if (fs.existsSync(candidatePath)) {
-      const parsed = JSON.parse(fs.readFileSync(candidatePath, 'utf8')) as unknown;
-      const validation = validateLoadedIndex(parsed);
-      if (validation.valid) {
-        return parsed as CatalogIndex | CatalogFamiliesIndex;
-      }
+  const candidatePath = path.join(rootDir, 'dist', 'catalog-v0.1.json');
+  if (fs.existsSync(candidatePath)) {
+    const parsed = JSON.parse(fs.readFileSync(candidatePath, 'utf8')) as unknown;
+    const validation = validateCatalogIndex(parsed);
+    if (validation.valid) {
+      return parsed as CatalogIndex;
     }
   }
 

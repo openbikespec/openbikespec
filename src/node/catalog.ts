@@ -11,7 +11,6 @@ import {
 import { REQUIRED_PART_INTERFACE_ROLES, type ValidationIssue } from '../specRules.js';
 import {
   SPEC_VERSION,
-  type CatalogFamiliesIndex,
   type CatalogIndex,
   type CatalogKind,
   type OpenBikeSpecBundleDoc,
@@ -20,12 +19,7 @@ import {
   type OpenBikeSpecPartDoc,
   type OpenBikeSpecPartFamilyDoc,
 } from '../types.js';
-import {
-  validateCatalogFamiliesIndex,
-  validateCatalogIndex,
-  validateCatalogRecord,
-  validateDocument,
-} from '../validator.js';
+import { validateCatalogIndex, validateCatalogRecord, validateDocument } from '../validator.js';
 
 export interface FixtureResult {
   rel: string;
@@ -63,10 +57,8 @@ export interface CatalogValidationResult {
   fileResults: CatalogFileResult[];
   records: {
     frame: CatalogRecordEntry<OpenBikeSpecFrameDoc>[];
-    standaloneFrame: CatalogRecordEntry<OpenBikeSpecFrameDoc>[];
     frameFamily: CatalogRecordEntry<OpenBikeSpecFrameFamilyDoc>[];
     part: CatalogRecordEntry<OpenBikeSpecPartDoc>[];
-    standalonePart: CatalogRecordEntry<OpenBikeSpecPartDoc>[];
     partFamily: CatalogRecordEntry<OpenBikeSpecPartFamilyDoc>[];
     bundle: CatalogRecordEntry<OpenBikeSpecBundleDoc>[];
   };
@@ -326,10 +318,8 @@ export function validateCatalog(rootDir: string): CatalogValidationResult {
 
   const records: CatalogValidationResult['records'] = {
     frame: [],
-    standaloneFrame: [],
     frameFamily: [],
     part: [],
-    standalonePart: [],
     partFamily: [],
     bundle: [],
   };
@@ -419,16 +409,12 @@ export function validateCatalog(rootDir: string): CatalogValidationResult {
 
         if (errors.length === 0 && warnings.length === 0) {
           if (kind === 'frame') {
-            const entry = { filePath, rel, doc: doc as unknown as OpenBikeSpecFrameDoc };
-            records.frame.push(entry);
-            records.standaloneFrame.push(entry);
+            records.frame.push({ filePath, rel, doc: doc as unknown as OpenBikeSpecFrameDoc });
           } else if (kind === 'part') {
             const entityObj = doc.part as Record<string, unknown>;
             errors.push(...checkRequiredPartInterfaces(entityObj, '/part'));
             if (errors.length === 0) {
-              const entry = { filePath, rel, doc: doc as unknown as OpenBikeSpecPartDoc };
-              records.part.push(entry);
-              records.standalonePart.push(entry);
+              records.part.push({ filePath, rel, doc: doc as unknown as OpenBikeSpecPartDoc });
             }
           } else {
             records.bundle.push({ filePath, rel, doc: doc as unknown as OpenBikeSpecBundleDoc });
@@ -826,11 +812,10 @@ export function checkCatalogFormatting(rootDir: string): FormatCheckResult {
 export function buildCatalogIndex(rootDir: string): {
   catalog: CatalogValidationResult;
   index: CatalogIndex | null;
-  familiesIndex: CatalogFamiliesIndex | null;
 } {
   const catalog = validateCatalog(rootDir);
   if (!catalog.valid) {
-    return { catalog, index: null, familiesIndex: null };
+    return { catalog, index: null };
   }
 
   const allDates = [
@@ -877,73 +862,21 @@ export function buildCatalogIndex(rootDir: string): {
     );
   }
 
-  const standaloneFrames = catalog.records.standaloneFrame
-    .map(({ doc }) => doc)
-    .sort((a, b) => compareAscii(a.frame.id ?? '', b.frame.id ?? ''));
-  const frameFamilies = catalog.records.frameFamily
-    .slice()
-    .sort((a, b) => compareAscii(a.rel, b.rel))
-    .map(({ doc }) => doc);
-  const standaloneParts = catalog.records.standalonePart
-    .map(({ doc }) => doc)
-    .sort((a, b) => compareAscii(a.part.id ?? '', b.part.id ?? ''));
-  const partFamilies = catalog.records.partFamily
-    .slice()
-    .sort((a, b) => compareAscii(a.rel, b.rel))
-    .map(({ doc }) => doc);
-
-  const familiesContentHash = crypto
-    .createHash('sha256')
-    .update(
-      canonicalJsonStringify({
-        frames: standaloneFrames,
-        frameFamilies,
-        parts: standaloneParts,
-        partFamilies,
-        bundles,
-      }),
-    )
-    .digest('hex');
-
-  const familiesIndex: CatalogFamiliesIndex = {
-    specVersion: SPEC_VERSION,
-    indexVersion: 1,
-    source: 'openbikespec.org',
-    generatedAt,
-    contentHash: familiesContentHash,
-    frames: standaloneFrames,
-    frameFamilies,
-    parts: standaloneParts,
-    partFamilies,
-    bundles,
-  };
-
-  const familiesCheck = validateCatalogFamiliesIndex(familiesIndex);
-  if (!familiesCheck.valid) {
-    throw new Error(
-      `Generated catalog families index failed schema validation: ${familiesCheck.errors.map((e) => `${e.path} ${e.message}`).join('; ')}`,
-    );
-  }
-
-  return { catalog, index, familiesIndex };
+  return { catalog, index };
 }
 
 export function writeCatalogIndex(rootDir: string): {
   catalog: CatalogValidationResult;
   outPath: string | null;
-  familiesOutPath: string | null;
   index: CatalogIndex | null;
-  familiesIndex: CatalogFamiliesIndex | null;
 } {
-  const { catalog, index, familiesIndex } = buildCatalogIndex(rootDir);
-  if (!index || !familiesIndex) {
-    return { catalog, outPath: null, familiesOutPath: null, index: null, familiesIndex: null };
+  const { catalog, index } = buildCatalogIndex(rootDir);
+  if (!index) {
+    return { catalog, outPath: null, index: null };
   }
   const distDir = path.join(rootDir, 'dist');
   fs.mkdirSync(distDir, { recursive: true });
   const outPath = path.join(distDir, 'catalog-v0.1.json');
-  const familiesOutPath = path.join(distDir, 'catalog-families-v0.1.json');
   fs.writeFileSync(outPath, `${JSON.stringify(index, null, 2)}\n`, 'utf8');
-  fs.writeFileSync(familiesOutPath, `${JSON.stringify(familiesIndex, null, 2)}\n`, 'utf8');
-  return { catalog, outPath, familiesOutPath, index, familiesIndex };
+  return { catalog, outPath, index };
 }

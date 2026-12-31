@@ -7,7 +7,6 @@ import partFamilySchema from '../spec/v0.1/part-family.schema.json' with { type:
 import bundleSchema from '../spec/v0.1/bundle.schema.json' with { type: 'json' };
 import buildSchema from '../spec/v0.1/build.schema.json' with { type: 'json' };
 import catalogIndexSchema from '../spec/v0.1/catalog-index.schema.json' with { type: 'json' };
-import catalogFamiliesIndexSchema from '../spec/v0.1/catalog-families-index.schema.json' with { type: 'json' };
 import {
   runLayer2Validation,
   validateCatalogHygiene,
@@ -27,7 +26,6 @@ export interface OpenBikeSpecSchemas {
   bundle: Record<string, unknown>;
   build: Record<string, unknown>;
   catalogIndex?: Record<string, unknown>;
-  catalogFamiliesIndex?: Record<string, unknown>;
 }
 
 const Ajv2020Ctor =
@@ -113,7 +111,6 @@ function getDefaultSchemas(): OpenBikeSpecSchemas {
     bundle: bundleSchema as unknown as Record<string, unknown>,
     build: buildSchema as unknown as Record<string, unknown>,
     catalogIndex: catalogIndexSchema as unknown as Record<string, unknown>,
-    catalogFamiliesIndex: catalogFamiliesIndexSchema as unknown as Record<string, unknown>,
   };
 }
 
@@ -187,7 +184,6 @@ export function createSpecValidator(
 let cachedDefaultValidator: ((doc: unknown) => ValidationResult) | null = null;
 let cachedCatalogValidators: Record<CatalogKind, ValidateFunction> | null = null;
 let cachedIndexValidator: ValidateFunction | null = null;
-let cachedFamiliesIndexValidator: ValidateFunction | null = null;
 
 function getCatalogValidators(): Record<CatalogKind, ValidateFunction> {
   if (!cachedCatalogValidators) {
@@ -267,34 +263,6 @@ export function validateCatalogIndex(doc: unknown): ValidationResult {
   }
   const ok = cachedIndexValidator(doc);
   const errors = ok ? [] : mapAjvErrors(cachedIndexValidator.errors);
-  return {
-    valid: errors.length === 0,
-    kind: null,
-    errors,
-    warnings: [],
-  };
-}
-
-/**
- * Validates a compiled dist/catalog-families-v0.1.json index against catalog-families-index.schema.json.
- */
-export function validateCatalogFamiliesIndex(doc: unknown): ValidationResult {
-  if (!cachedFamiliesIndexValidator) {
-    const schemas = getDefaultSchemas();
-    const ajv = new Ajv2020Ctor({
-      allErrors: true,
-      allowUnionTypes: true,
-    });
-    ajv.addSchema(schemas.common);
-    ajv.addSchema(schemas.frame);
-    ajv.addSchema(schemas.frameFamily!);
-    ajv.addSchema(schemas.part);
-    ajv.addSchema(schemas.partFamily!);
-    ajv.addSchema(schemas.bundle);
-    cachedFamiliesIndexValidator = ajv.compile(schemas.catalogFamiliesIndex!);
-  }
-  const ok = cachedFamiliesIndexValidator(doc);
-  const errors = ok ? [] : mapAjvErrors(cachedFamiliesIndexValidator.errors);
   return {
     valid: errors.length === 0,
     kind: null,

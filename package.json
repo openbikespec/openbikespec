@@ -69,7 +69,7 @@
     "audit": "tsx src/cli/openbikespec.ts audit --catalog",
     "format-check": "tsx src/cli/openbikespec.ts format-check",
     "build-index": "tsx src/cli/openbikespec.ts build-index",
-    "build-site": "npm run build-index && npm run build && rm -rf _site && mkdir -p _site/v0.1 && cp -r site/. _site/ && cp -r spec/v0.1/. _site/v0.1/ && cp dist/catalog-v0.1.json _site/catalog-v0.1.json && cp dist/catalog-families-v0.1.json _site/catalog-families-v0.1.json && cp dist/src/compatibility.js _site/v0.1/compatibility.js && cp dist/src/family.js _site/v0.1/family.js && cp dist/src/catalogIndex.js _site/v0.1/catalogIndex.js && touch _site/.nojekyll",
+    "build-site": "npm run build-index && npm run build && rm -rf _site && mkdir -p _site/v0.1 && cp -r site/. _site/ && cp -r spec/v0.1/. _site/v0.1/ && cp dist/catalog-v0.1.json _site/catalog-v0.1.json && cp dist/src/compatibility.js _site/v0.1/compatibility.js && cp dist/src/family.js _site/v0.1/family.js && cp dist/src/catalogIndex.js _site/v0.1/catalogIndex.js && touch _site/.nojekyll",
     "check": "npm run typecheck && npm run test && npm run validate && npm run format-check && npm run build-index && npm run build",
     "prepublishOnly": "npm run check"
   }

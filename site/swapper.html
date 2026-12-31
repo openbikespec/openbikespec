@@ -1065,7 +1065,7 @@
           <div class="overview-col">
             <h2 class="section-heading">What this demo uses</h2>
             <ul class="overview-list">
-              <li><strong>Catalog geometry:</strong> Renders each frame, fork, wheel, and stay width directly from published dimensions in <code>catalog-families-v0.1.json</code> (expanded via <code>catalogIndex.js</code>).</li>
+              <li><strong>Catalog geometry:</strong> Renders each frame, fork, wheel, and stay width directly from published dimensions in <code>catalog-v0.1.json</code> (via <code>catalogIndex.js</code>).</li>
               <li><strong>Mechanical fit checks:</strong> Runs <code>evaluateBuildCompatibility()</code> in the browser to separate hard mismatches from spacer or clearance warnings.</li>
               <li><strong>Inspectable records:</strong> Exposes every active frame, groupset, and part record alongside the raw JSON output.</li>
             </ul>
@@ -3449,10 +3449,7 @@
       async function init() {
         const loadBanner = document.getElementById('load-status');
         try {
-          let res = await fetch('./catalog-families-v0.1.json', { signal: AbortSignal.timeout(15_000) });
-          if (res.status === 404) {
-            res = await fetch('./catalog-v0.1.json', { signal: AbortSignal.timeout(15_000) });
-          }
+          const res = await fetch('./catalog-v0.1.json', { signal: AbortSignal.timeout(15_000) });
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           const catalog = await res.json();
           const lookup = createCatalogLookup(catalog);

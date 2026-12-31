@@ -1,6 +1,6 @@
 # Catalog Standards
 
-These rules govern every record under `catalog/`. `npm run validate` and `npm run format-check` enforce checks before `npm run build-index` compiles `dist/catalog-v0.1.json` and `dist/catalog-families-v0.1.json`.
+These rules govern every record under `catalog/`. `npm run validate` and `npm run format-check` enforce checks before `npm run build-index` compiles `dist/catalog-v0.1.json`.
 
 ## Identifier and Path Rules
 
@@ -35,7 +35,7 @@ These rules govern every record under `catalog/`. `npm run validate` and `npm ru
 * **Valid stock fork references:** `Frame.stockForkId`, when set, must match an existing `Part` ID with `type: "fork"`. Shared metrics in `Frame.geometry.fork` (`offsetMm`, `axleToCrownMm`, `travelMm`) must equal `Part.fork`. Frame interfaces must not conflict with stock fork interfaces.
 * **Valid stock shock references:** `Frame.stockShockId`, when set, must match an existing `Part` ID with `type: "rear_shock"`. Frame interfaces must not conflict with stock shock interfaces.
 * **Fit-distinct part variants:** Split purchase-time exclusive options (`freehub` on hubs and wheelsets, `spoke_holes`, `rotor_mount`) into separate concrete `Part` records grouped by `Part.model`, or into variants inside one `.part-family.json` file. Keep physically multi-compatible single hardware (such as `BSA-68`/`BSA-73` bottom brackets, `HG-11`/`HG-L2` cassettes, or `UDH`/`standard` frames) on one record.
-* **Coexist singletons and families:** Keep single-record frames and parts as `.frame.json` or `.part.json`. Use `.frame-family.json` for multi-size frames and `.part-family.json` for families with two or more fit-distinct variants.
+* **Coexist singletons and families:** Family documents are source authoring formats compiled into flat concrete records in `dist/catalog-v0.1.json`. Keep `1`-variant catalog entries as `.frame.json` or `.part.json`. Put any model with two or more fit-distinct variants into `.frame-family.json` or `.part-family.json`.
 * **Validate expanded family records:** Every variant inside a family must pass all Layer 1, Layer 2, and Catalog Hygiene checks, plus unique IDs across standalone and family files (`CATALOG_DUPLICATE_ID`). All `FrameFamily` variants must share one model ID (`CATALOG_FAMILY_MODEL_MISMATCH`). All `PartFamily` variants must share one `brand` and `type` (`CATALOG_FAMILY_BRAND_TYPE_MISMATCH`).
 
 ## Formatting
@@ -75,8 +75,9 @@ The registry in [interfaces.json](../spec/v0.1/registries/interfaces.json) defin
 
 ## Catalog Curation Scope
 
-* **Avoid combinatorial explosion:** Add canonical reference variants first so `dist/catalog-v0.1.json` stays lean.
-* **Pick reference variants:** Use `170mm` crank arms, `180mm` and `200mm`/`203mm` MTB rotors, and `160mm` road and gravel rotors. Use primary fork offsets (`44mm` for 29", `37mm` for 27.5"). Add one flagship compound and one or two benchmark widths per tire model. Add extra sizes, chainrings, offsets, or casings on demand.
+* **Curate fit-distinct completeness:** Add all manufacturer-published fit-distinct variants listed on official specification tables or pages. Fit-distinct differences include geometry, dimensions, interfaces, structural casings, and published weights. Exclude purely cosmetic variants such as colors, finishes, or decals.
+* **Never extrapolate combinations:** Emit only configurations confirmed by the official primary source. Do not synthesize Cartesian combinations.
+* **Distinguish singletons from partial models:** Keep physically single-configuration hardware as `.part.json`. Expand multi-variant models inside `.part-family.json` as official tables are verified. Do not add a completeness flag to Layer 1 JSON; record partial scope factually in `notes` when helpful.
 * **Prefer structured primary sources:** Extract full lineups from official manufacturer PDFs and tables instead of fetching many SKU pages. Use sources such as SRAM Front Suspension Specifications PDFs and `productinfo.shimano.com` tables. Respect rate limits and site access controls.
 * **Batch by hardware family:** Land one component family per semantic commit. Core families include:
   * Shimano MTB 12-speed

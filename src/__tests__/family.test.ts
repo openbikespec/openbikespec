@@ -4,10 +4,8 @@ import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import {
   createCatalogLookup,
-  expandCatalogIndex,
   expandFrameFamily,
   expandPartFamily,
-  isCatalogFamiliesIndex,
 } from '../index.js';
 import { runCatalogAudit } from '../node/audit.js';
 import { buildCatalogIndex, validateCatalog } from '../node/catalog.js';
@@ -63,7 +61,7 @@ describe('family expansion conformance vectors', () => {
   }
 });
 
-describe('catalog families validation, dual index round-trip, audit, and compat', () => {
+describe('catalog families validation, flat index compilation, audit, and compat', () => {
   function seedValidMiniCatalog(root: string): void {
     writeJson(root, 'catalog/parts/acme/fork-1.part.json', {
       specVersion: 'openbikespec/v0.1',
@@ -216,27 +214,22 @@ describe('catalog families validation, dual index round-trip, audit, and compat'
     });
   }
 
-  it('validates families, builds dual indexes, and round-trips identically', () => {
+  it('validates families, builds flat index, and checks compat', () => {
     const root = makeTempRoot();
     seedValidMiniCatalog(root);
 
-    const { catalog, index, familiesIndex } = buildCatalogIndex(root);
+    const { catalog, index } = buildCatalogIndex(root);
     expect(catalog.valid).toBe(true);
     expect(catalog.records.frameFamily).toHaveLength(1);
     expect(catalog.records.frame).toHaveLength(2);
     expect(catalog.records.partFamily).toHaveLength(1);
     expect(catalog.records.part).toHaveLength(4);
     expect(index).not.toBeNull();
-    expect(familiesIndex).not.toBeNull();
-    expect(isCatalogFamiliesIndex(familiesIndex!)).toBe(true);
-    expect(isCatalogFamiliesIndex(index!)).toBe(false);
+    expect(index!.frames).toHaveLength(2);
+    expect(index!.parts).toHaveLength(4);
+    expect(index!.bundles).toHaveLength(1);
 
-    const reexpanded = expandCatalogIndex(familiesIndex!);
-    expect(reexpanded.frames).toEqual(index!.frames);
-    expect(reexpanded.parts).toEqual(index!.parts);
-    expect(reexpanded.bundles).toEqual(index!.bundles);
-
-    const lookup = createCatalogLookup(familiesIndex!);
+    const lookup = createCatalogLookup(index!);
     expect(lookup.getFrame('openbikespec.org/frame/acme/allroad/v1/s')?.interfaces).toContainEqual({
       role: 'seatpost',
       spec: '27.2',
@@ -244,13 +237,14 @@ describe('catalog families validation, dual index round-trip, audit, and compat'
     });
     expect(lookup.getPart('openbikespec.org/part/acme/tour-hub-15x100-6b-32h')?.weightGrams).toBeNull();
     expect(lookup.getPart('openbikespec.org/part/acme/tour-hub-15x100-6b-32h')?.weightSource).toBeUndefined();
-    expect(lookup.getFrameFamilyForId('openbikespec.org/frame/acme/allroad/v1/m')).toBeDefined();
-    expect(lookup.getPartFamilyForId('openbikespec.org/part/acme/tour-hub-12x100-cl-32h')).toBeDefined();
+    expect(lookup.resolveStockFork(lookup.getFrame('openbikespec.org/frame/acme/allroad/v1/m')!)?.id).toBe(
+      'openbikespec.org/part/acme/fork-1',
+    );
     expect(lookup.expandBundle('openbikespec.org/bundle/acme/hub-set')).toHaveLength(2);
 
-    // compatCli resolves variants from both families and rejects bare family file paths
+    // compatCli resolves variants compiled from families and rejects bare family file paths
     fs.mkdirSync(path.join(root, 'dist'), { recursive: true });
-    fs.writeFileSync(path.join(root, 'dist', 'catalog-families-v0.1.json'), `${JSON.stringify(familiesIndex, null, 2)}\n`);
+    fs.writeFileSync(path.join(root, 'dist', 'catalog-v0.1.json'), `${JSON.stringify(index, null, 2)}\n`);
     const report = runCompatCheck({
       rootDir: root,
       frameRef: 'openbikespec.org/frame/acme/allroad/v1/m',
