@@ -1,0 +1,82 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part_family",
+  "partFamily": {
+    "base": {
+      "type": "rim",
+      "brand": "DT Swiss",
+      "model": "R 470",
+      "tags": [
+        "road",
+        "endurance",
+        "e-bike",
+        "alloy",
+        "700c",
+        "tubeless"
+      ],
+      "specs": "Sleeve-joint aluminum hooked/crotchet tubeless-ready (TC) disc-only road rim, 20mm internal / 24mm outer width, 23mm rim height, non-eyelet spoke bore, Presta valve, ASTM Category 2, 120 kg max system weight, e-bike approved (max 32 km/h / 250 W)",
+      "weightGrams": 450,
+      "weightSource": "claimed",
+      "maxSystemWeightKg": 120,
+      "interfaces": [
+        {
+          "role": "wheel_bsd",
+          "spec": "622",
+          "params": {
+            "internalWidthMm": 20,
+            "hookless": false,
+            "minTireWidthMm": 23,
+            "maxTireWidthMm": 56
+          }
+        }
+      ],
+      "provenance": {
+        "originCountries": []
+      },
+      "sourceUrl": "https://www.dtswiss.com/en/components/rims-road/endurance/r-470",
+      "asOf": "2026-12-31",
+      "notes": "Disc-only rim (must not be used with rim brakes). Hooked / Crotchet tubeless TC profile; DT Swiss Rims User Manual V2026.04 specifies 23-56 mm permitted (25-30 mm recommended) tire widths for 18-20 mm inner width and defers maximum tire pressure to the tire manufacturer. Max spoke tension 1200 N crossed / 1000 N radial. Recommended tubeless ready tape width 23 mm. Black finish."
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/part/dt-swiss/r-470-700c-24h",
+        "name": "DT Swiss R 470 Rim (700C, 24H)",
+        "sku": "RDR047DPN24S011543",
+        "variantSpecs": "700C (ETRTO 622x20), 24 holes, 596mm ERD",
+        "interfaces": [
+          {
+            "role": "spoke_holes",
+            "spec": "24"
+          }
+        ],
+        "variantNote": "Model designation R 470 700C 23 mm DB VI."
+      },
+      {
+        "id": "openbikespec.org/part/dt-swiss/r-470-700c-28h",
+        "name": "DT Swiss R 470 Rim (700C, 28H)",
+        "sku": "RDR047DPN28S011544",
+        "variantSpecs": "700C (ETRTO 622x20), 28 holes, 596mm ERD",
+        "interfaces": [
+          {
+            "role": "spoke_holes",
+            "spec": "28"
+          }
+        ],
+        "variantNote": "Model designation R 470 700C 23 mm DB VI."
+      },
+      {
+        "id": "openbikespec.org/part/dt-swiss/r-470-700c-32h",
+        "name": "DT Swiss R 470 Rim (700C, 32H)",
+        "sku": "RDR047DPN32S011545",
+        "variantSpecs": "700C (ETRTO 622x20), 32 holes, 596mm ERD",
+        "interfaces": [
+          {
+            "role": "spoke_holes",
+            "spec": "32"
+          }
+        ],
+        "variantNote": "Model designation R 470 700C 23 mm DB VI."
+      }
+    ]
+  }
+}
