@@ -4,6 +4,21 @@ All notable changes to the `openbikespec` package are documented in this file.
 
 This package follows Semantic Versioning while pre-1.0. The JSON wire format `specVersion` remains `"openbikespec/v0.1"`.
 
+## [0.6.0] - 2026-12-31
+
+### Breaking (Pre-1.0)
+
+* **Flat-only published catalog index (`dist/catalog-v0.1.json`):** Removed `dist/catalog-families-v0.1.json`, `spec/v0.1/catalog-families-index.schema.json`, `CatalogFamiliesIndex`, `validateCatalogFamiliesIndex`, `isCatalogFamiliesIndex`, `expandCatalogIndex`, and `CatalogLookup` family-index accessors (`frameFamilies`, `partFamilies`, `getFrameFamilyForId`, `getPartFamilyForId`); `buildCatalogIndex()` and `writeCatalogIndex()` now emit `dist/catalog-v0.1.json` only. `FrameFamily`, `PartFamily`, and `openbikespec/family` remain first-class source authoring formats compiled into flat concrete records.
+
+### Added
+
+* **Specialized Allez (2025) frame family:** Added 7-size endurance road aluminum frameset (`44`–`61`) with compatibility tests covering BSA-68 threading, non-UDH dropouts, rear rack/fender clearances, and honest headset/fork omissions.
+
+### Changed
+
+* **Fit-distinct completeness and uniform `>=2` part families:** Replaced reference-variant curation caps in `docs/CATALOG_STANDARDS.md` and `AGENTS.md` with OEM-published fit-distinct completeness (excluding cosmetic finishes and unverified Cartesian extrapolations), and losslessly migrated all 91 remaining multi-variant standalone part groups (195 `.part.json` files) to `.part-family.json` (`250` frames in `46` families, `584` parts across `115` families and `268` singletons, `27` bundles).
+* **Unified flat-index site and CLI:** Simplified `site/catalog.html` (with natural ascending frame-size sorting), `site/swapper.html`, `site/quickstart.html`, `site/index.html`, `site/llms.txt`, and `openbikespec compat` to consume flat `catalog-v0.1.json` directly.
+
 ## [0.5.1] - 2026-12-31
 
 ### Added
