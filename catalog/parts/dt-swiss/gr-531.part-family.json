@@ -1,0 +1,207 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part_family",
+  "partFamily": {
+    "base": {
+      "type": "rim",
+      "brand": "DT Swiss",
+      "model": "GR 531",
+      "specs": "Welded aluminum hooked/crotchet tubeless-ready (TC) disc-only gravel rim, 24mm internal / 28mm outer width, 25mm rim height, non-eyelet PHR spoke bore, Presta valve, ASTM Category 2, 130 kg max system weight, e-bike approved (max 32 km/h / 250 W)",
+      "maxSystemWeightKg": 130,
+      "provenance": {
+        "originCountries": []
+      },
+      "sourceUrl": "https://www.dtswiss.com/en/components/rims-road/gravel/gr-531",
+      "asOf": "2026-12-31",
+      "notes": "Disc-only rim (must not be used with rim brakes). Hooked / Crotchet tubeless TC profile; DT Swiss Rims User Manual V2026.04 and Wheels User Manual V2026.07 specify 29-66 mm permitted (32-50 mm recommended) tire widths for 24-25 mm inner width and defer maximum tire pressure to the tire manufacturer (product-page overview prose mentions wide knobby tires up to 53 mm, while the official TC manual chart governs). Max spoke tension 1200 N crossed / 1000 N radial. Recommended tubeless tape width 27 mm (replace every 12 months). Includes DT Pro Lock Squorx alu silver nipples and mandatory PHR washers (do not reuse nipples or PHR washers). Black finish."
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/part/dt-swiss/gr-531-650b-24h",
+        "name": "DT Swiss GR 531 Rim (650B, 24H)",
+        "tags": [
+          "gravel",
+          "e-bike",
+          "alloy",
+          "650b",
+          "tubeless"
+        ],
+        "sku": "RDGR53BDPW24SA0772",
+        "variantSpecs": "650B / 27.5 in (ETRTO 584x24), 24 holes, 556mm ERD",
+        "weightGrams": 500,
+        "weightSource": "claimed",
+        "interfaces": [
+          {
+            "role": "wheel_bsd",
+            "spec": "584",
+            "params": {
+              "internalWidthMm": 24,
+              "hookless": false,
+              "minTireWidthMm": 29,
+              "maxTireWidthMm": 66
+            }
+          },
+          {
+            "role": "spoke_holes",
+            "spec": "24"
+          }
+        ]
+      },
+      {
+        "id": "openbikespec.org/part/dt-swiss/gr-531-650b-28h",
+        "name": "DT Swiss GR 531 Rim (650B, 28H)",
+        "tags": [
+          "gravel",
+          "e-bike",
+          "alloy",
+          "650b",
+          "tubeless"
+        ],
+        "sku": "RDGR53BDPW28SA0773",
+        "variantSpecs": "650B / 27.5 in (ETRTO 584x24), 28 holes, 556mm ERD",
+        "weightGrams": 500,
+        "weightSource": "claimed",
+        "interfaces": [
+          {
+            "role": "wheel_bsd",
+            "spec": "584",
+            "params": {
+              "internalWidthMm": 24,
+              "hookless": false,
+              "minTireWidthMm": 29,
+              "maxTireWidthMm": 66
+            }
+          },
+          {
+            "role": "spoke_holes",
+            "spec": "28"
+          }
+        ]
+      },
+      {
+        "id": "openbikespec.org/part/dt-swiss/gr-531-650b-32h",
+        "name": "DT Swiss GR 531 Rim (650B, 32H)",
+        "tags": [
+          "gravel",
+          "e-bike",
+          "alloy",
+          "650b",
+          "tubeless"
+        ],
+        "sku": "RDGR53BDPW32SA0774",
+        "variantSpecs": "650B / 27.5 in (ETRTO 584x24), 32 holes, 556mm ERD",
+        "weightGrams": 500,
+        "weightSource": "claimed",
+        "interfaces": [
+          {
+            "role": "wheel_bsd",
+            "spec": "584",
+            "params": {
+              "internalWidthMm": 24,
+              "hookless": false,
+              "minTireWidthMm": 29,
+              "maxTireWidthMm": 66
+            }
+          },
+          {
+            "role": "spoke_holes",
+            "spec": "32"
+          }
+        ]
+      },
+      {
+        "id": "openbikespec.org/part/dt-swiss/gr-531-700c-24h",
+        "name": "DT Swiss GR 531 Rim (700C, 24H)",
+        "tags": [
+          "gravel",
+          "e-bike",
+          "alloy",
+          "700c",
+          "tubeless"
+        ],
+        "sku": "RDGR53CDPW24SA0775",
+        "variantSpecs": "700C / 29 in (ETRTO 622x24), 24 holes, 594mm ERD",
+        "weightGrams": 535,
+        "weightSource": "claimed",
+        "interfaces": [
+          {
+            "role": "wheel_bsd",
+            "spec": "622",
+            "params": {
+              "internalWidthMm": 24,
+              "hookless": false,
+              "minTireWidthMm": 29,
+              "maxTireWidthMm": 66
+            }
+          },
+          {
+            "role": "spoke_holes",
+            "spec": "24"
+          }
+        ]
+      },
+      {
+        "id": "openbikespec.org/part/dt-swiss/gr-531-700c-28h",
+        "name": "DT Swiss GR 531 Rim (700C, 28H)",
+        "tags": [
+          "gravel",
+          "e-bike",
+          "alloy",
+          "700c",
+          "tubeless"
+        ],
+        "sku": "RDGR53CDPW28SA0776",
+        "variantSpecs": "700C / 29 in (ETRTO 622x24), 28 holes, 594mm ERD",
+        "weightGrams": 535,
+        "weightSource": "claimed",
+        "interfaces": [
+          {
+            "role": "wheel_bsd",
+            "spec": "622",
+            "params": {
+              "internalWidthMm": 24,
+              "hookless": false,
+              "minTireWidthMm": 29,
+              "maxTireWidthMm": 66
+            }
+          },
+          {
+            "role": "spoke_holes",
+            "spec": "28"
+          }
+        ]
+      },
+      {
+        "id": "openbikespec.org/part/dt-swiss/gr-531-700c-32h",
+        "name": "DT Swiss GR 531 Rim (700C, 32H)",
+        "tags": [
+          "gravel",
+          "e-bike",
+          "alloy",
+          "700c",
+          "tubeless"
+        ],
+        "sku": "RDGR53CDPW32SA0777",
+        "variantSpecs": "700C / 29 in (ETRTO 622x24), 32 holes, 594mm ERD",
+        "weightGrams": 535,
+        "weightSource": "claimed",
+        "interfaces": [
+          {
+            "role": "wheel_bsd",
+            "spec": "622",
+            "params": {
+              "internalWidthMm": 24,
+              "hookless": false,
+              "minTireWidthMm": 29,
+              "maxTireWidthMm": 66
+            }
+          },
+          {
+            "role": "spoke_holes",
+            "spec": "32"
+          }
+        ]
+      }
+    ]
+  }
+}
