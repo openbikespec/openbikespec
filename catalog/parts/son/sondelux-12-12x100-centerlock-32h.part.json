@@ -25,10 +25,12 @@
       },
       {
         "role": "rotor_mount",
+        "position": "front",
         "spec": "centerlock"
       },
       {
         "role": "spoke_holes",
+        "position": "front",
         "spec": "32"
       }
     ],

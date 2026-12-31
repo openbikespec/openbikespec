@@ -22,10 +22,12 @@
       },
       {
         "role": "rotor_mount",
+        "position": "front",
         "spec": "6-bolt"
       },
       {
         "role": "spoke_holes",
+        "position": "front",
         "spec": "32"
       }
     ],

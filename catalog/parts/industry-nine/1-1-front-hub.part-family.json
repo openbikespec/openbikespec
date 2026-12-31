@@ -12,6 +12,7 @@
         },
         {
           "role": "rotor_mount",
+          "position": "front",
           "spec": "6-bolt"
         }
       ],
@@ -41,6 +42,7 @@
         "interfaces": [
           {
             "role": "spoke_holes",
+            "position": "front",
             "spec": "28"
           }
         ]
@@ -52,6 +54,7 @@
         "interfaces": [
           {
             "role": "spoke_holes",
+            "position": "front",
             "spec": "32"
           }
         ]
