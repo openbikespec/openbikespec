@@ -1,0 +1,58 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/shimano/rd-u6020-10",
+    "name": "CUES RD-U6020-10 10-Speed Rear Derailleur",
+    "type": "rear_derailleur",
+    "tags": [
+      "mtb",
+      "touring",
+      "bikepacking",
+      "commuter",
+      "2x10",
+      "mechanical",
+      "linkglide"
+    ],
+    "brand": "Shimano",
+    "model": "CUES RD-U6020-10",
+    "sku": "RD-U6020-10",
+    "specs": "10-speed 2x mechanical LINKGLIDE rear derailleur, Shadow RD (no clutch), 11/13T pulleys, 11-39T cassette compatible, 44T total capacity, 16T max front difference, e-bike rated",
+    "weightGrams": null,
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://productinfo.shimano.com/en/product/RD-U6020-10",
+    "asOf": "2026-12-31",
+    "notes": "Weight is unpublished ('-') on Shimano product specification sheet. Rated for 2x10 setups with 11-39T LINKGLIDE cassette only (Low sprocket max/min: 39T/39T; Top sprocket max/min: 11T/11T) per Shimano C-433; incompatible with 11-43T and 11-48T cassettes. Offered with and without cable adjuster barrel.",
+    "interfaces": [
+      {
+        "role": "derailleur_hanger",
+        "spec": "standard"
+      },
+      {
+        "role": "shift_actuation",
+        "position": "rear",
+        "spec": "shimano_linkglide_mech"
+      },
+      {
+        "role": "chain_profile",
+        "spec": "standard_11"
+      },
+      {
+        "role": "cassette_indexing",
+        "spec": "shimano_linkglide"
+      }
+    ],
+    "rearDerailleur": {
+      "supportedSpeeds": [
+        10
+      ],
+      "maxCogTeeth": 39,
+      "minLowCogTeeth": 39,
+      "minCogTeeth": 11,
+      "totalCapacityTeeth": 44,
+      "maxFrontChainrings": 2
+    }
+  }
+}

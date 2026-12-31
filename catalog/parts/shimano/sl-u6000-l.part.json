@@ -1,0 +1,39 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/shimano/sl-u6000-l",
+    "name": "CUES SL-U6000-L 2-Speed Left Shifter",
+    "type": "shifter",
+    "tags": [
+      "mtb",
+      "touring",
+      "bikepacking",
+      "2x",
+      "mechanical",
+      "linkglide"
+    ],
+    "brand": "Shimano",
+    "model": "CUES SL-U6000-L",
+    "sku": "SL-U6000-L",
+    "specs": "2-speed mechanical left-hand Rapidfire Plus Mono shifter, clamp band mount, 2-Way Release, cable adjuster, OPTISLICK or steel inner cable, OT-SP41 outer casing",
+    "weightGrams": null,
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://productinfo.shimano.com/en/product/SL-U6000-L",
+    "asOf": "2026-12-31",
+    "notes": "Weight is unpublished ('-') on Shimano product specification sheet. Clamp-band mount (22.2mm flat-bar clamp); offered with and without Optical Gear Display. Compatible with CUES 2x front derailleurs including FD-U6000 and FD-U4000 series per Shimano C-440.",
+    "interfaces": [
+      {
+        "role": "shift_actuation",
+        "position": "front",
+        "spec": "shimano_cues_flat_mech"
+      },
+      {
+        "role": "control_clamp",
+        "spec": "22.2"
+      }
+    ]
+  }
+}

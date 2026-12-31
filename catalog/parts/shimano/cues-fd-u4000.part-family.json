@@ -1,0 +1,117 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part_family",
+  "partFamily": {
+    "base": {
+      "brand": "Shimano",
+      "model": "CUES FD-U4000",
+      "type": "front_derailleur",
+      "weightGrams": null,
+      "frontDerailleur": {
+        "supportedSpeeds": [
+          9,
+          10
+        ],
+        "maxChainringTeeth": 40,
+        "minTopChainringTeeth": 36,
+        "maxCapacityTeeth": 14,
+        "chainlineMm": 48.8
+      },
+      "interfaces": [
+        {
+          "role": "shift_actuation",
+          "position": "front",
+          "spec": "shimano_cues_flat_mech"
+        },
+        {
+          "role": "chain_profile",
+          "spec": "standard_11"
+        }
+      ],
+      "provenance": {
+        "originCountries": []
+      },
+      "asOf": "2026-12-31",
+      "notes": "Weight is unpublished ('-') on Shimano product specification sheet. Supports both 48.8mm standard and 51.8mm Boost chainlines (modeled with 48.8mm). Compatible with SL-U6000-L and SL-U4000-L per Shimano C-440. FD-U4000-E (E-type) is omitted pending direct_mount_low split."
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/part/shimano/fd-u4000-d",
+        "name": "CUES FD-U4000-D Front Derailleur (Direct Mount)",
+        "sku": "FD-U4000-D",
+        "tags": [
+          "mtb",
+          "touring",
+          "bikepacking",
+          "2x9",
+          "2x10",
+          "mechanical",
+          "linkglide"
+        ],
+        "specs": "2x10/9-speed Side Swing front derailleur, direct mount, front-pull cable routing, 48.8/51.8mm chainline, 36T/40T top gear teeth, 14T capacity, 64-69 deg chainstay angle, LINKGLIDE/HG 11-speed chain compatible",
+        "variantNote": "Shimano spec table and DM-LAFD001 label the mount 'Direct mount' / D-type (-D suffix; industry High Direct Mount convention).",
+        "sourceUrl": "https://productinfo.shimano.com/en/product/FD-U4000-D",
+        "interfaces": [
+          {
+            "role": "front_derailleur_mount",
+            "spec": "direct_mount_high"
+          }
+        ]
+      },
+      {
+        "id": "openbikespec.org/part/shimano/fd-u4000-m",
+        "name": "CUES FD-U4000-M Front Derailleur (Side Swing Clamp Band)",
+        "sku": "FD-U4000-M",
+        "tags": [
+          "mtb",
+          "touring",
+          "bikepacking",
+          "2x9",
+          "2x10",
+          "mechanical",
+          "linkglide"
+        ],
+        "specs": "2x10/9-speed Side Swing front derailleur, clamp band mount (34.9mm direct, 31.8mm w/ included M-size adapter), front-pull cable routing, 48.8/51.8mm chainline, 36T/40T top gear teeth, 14T capacity, 64-69 deg chainstay angle, LINKGLIDE/HG 11-speed chain compatible",
+        "variantNote": "Includes M-size adapter for 31.8mm seat tubes; 28.6mm is not supported on -M.",
+        "sourceUrl": "https://productinfo.shimano.com/en/product/FD-U4000-M",
+        "interfaces": [
+          {
+            "role": "front_derailleur_mount",
+            "spec": "clamp_34.9"
+          },
+          {
+            "role": "front_derailleur_mount",
+            "spec": "clamp_31.8"
+          }
+        ]
+      },
+      {
+        "id": "openbikespec.org/part/shimano/fd-u4000-l",
+        "name": "CUES FD-U4000-L Front Derailleur (Top Swing Clamp Band)",
+        "sku": "FD-U4000-L",
+        "tags": [
+          "mtb",
+          "touring",
+          "bikepacking",
+          "2x9",
+          "2x10",
+          "mechanical",
+          "linkglide"
+        ],
+        "specs": "2x10/9-speed Top Swing front derailleur, clamp band mount (34.9mm direct, 31.8mm w/ included M-size adapter), dual-pull cable routing, 48.8/51.8mm chainline, 36T/40T top gear teeth, 14T capacity, 64-69 deg chainstay angle, LINKGLIDE/HG 11-speed chain compatible",
+        "variantNote": "Includes M-size adapter (Y5RN98020) for 31.8mm seat tubes. Per EV-FD-U8010-4950 and Shimano spec table, S-size 28.6mm adapter (Y2JW98010) is assigned to FD-U8010/FD-U6010, not FD-U4000-L.",
+        "sourceUrl": "https://productinfo.shimano.com/en/product/FD-U4000-L",
+        "interfaces": [
+          {
+            "role": "front_derailleur_mount",
+            "spec": "clamp_34.9"
+          },
+          {
+            "role": "front_derailleur_mount",
+            "spec": "clamp_31.8"
+          }
+        ]
+      }
+    ]
+  }
+}

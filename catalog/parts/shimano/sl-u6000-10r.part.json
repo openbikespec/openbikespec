@@ -1,0 +1,43 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/shimano/sl-u6000-10r",
+    "name": "CUES SL-U6000-10R 10-Speed Shifter",
+    "type": "shifter",
+    "tags": [
+      "mtb",
+      "touring",
+      "bikepacking",
+      "1x10",
+      "2x10",
+      "mechanical",
+      "linkglide"
+    ],
+    "brand": "Shimano",
+    "model": "CUES SL-U6000-10R",
+    "sku": "SL-U6000-10R",
+    "specs": "10-speed mechanical right-hand Rapidfire Plus LINKGLIDE shifter, clamp band mount, 2-Way Release, max 2 shifts, removable Optical Gear Display, OPTISLICK inner cable, OT-SP41 outer casing",
+    "weightGrams": null,
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://productinfo.shimano.com/en/product/SL-U6000-10R",
+    "asOf": "2026-12-31",
+    "notes": "Weight is unpublished ('-') on Shimano product specification sheet. Clamp-band mount only (22.2mm flat-bar clamp; no I-SPEC B/II/EV). Removable Optical Gear Display. Compatible with LINKGLIDE 10-speed rear derailleurs per Shimano C-433.",
+    "interfaces": [
+      {
+        "role": "shift_actuation",
+        "position": "rear",
+        "spec": "shimano_linkglide_mech"
+      },
+      {
+        "role": "control_clamp",
+        "spec": "22.2"
+      }
+    ],
+    "shifter": {
+      "rearSpeeds": 10
+    }
+  }
+}

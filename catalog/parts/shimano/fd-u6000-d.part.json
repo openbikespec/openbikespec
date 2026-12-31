@@ -1,0 +1,54 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/shimano/fd-u6000-d",
+    "name": "CUES FD-U6000-D Front Derailleur",
+    "type": "front_derailleur",
+    "tags": [
+      "mtb",
+      "touring",
+      "bikepacking",
+      "2x10",
+      "2x11",
+      "mechanical",
+      "linkglide"
+    ],
+    "brand": "Shimano",
+    "model": "CUES FD-U6000",
+    "sku": "FD-U6000-D",
+    "specs": "2x11/10-speed Side Swing front derailleur, direct mount, front-pull cable routing, 48.8/51.8mm chainline, 36T/40T top gear teeth, 14T capacity, 64-69 deg chainstay angle, LINKGLIDE/HG 11-speed chain compatible",
+    "weightGrams": null,
+    "frontDerailleur": {
+      "supportedSpeeds": [
+        10,
+        11
+      ],
+      "maxChainringTeeth": 40,
+      "minTopChainringTeeth": 36,
+      "maxCapacityTeeth": 14,
+      "chainlineMm": 48.8
+    },
+    "interfaces": [
+      {
+        "role": "front_derailleur_mount",
+        "spec": "direct_mount_high"
+      },
+      {
+        "role": "shift_actuation",
+        "position": "front",
+        "spec": "shimano_cues_flat_mech"
+      },
+      {
+        "role": "chain_profile",
+        "spec": "standard_11"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://productinfo.shimano.com/en/product/FD-U6000-D",
+    "asOf": "2026-12-31",
+    "notes": "Weight is unpublished ('-') on Shimano product specification sheet. Supports both 48.8mm standard and 51.8mm Boost chainlines (modeled with 48.8mm). Angled stroke adjust screw and 4 link bushings. Shimano spec table and DM-LAFD001 label the mount 'Direct mount' / D-type (-D suffix; industry High Direct Mount convention). Compatible with SL-U6000-L and SL-U4000-L per Shimano C-440."
+  }
+}

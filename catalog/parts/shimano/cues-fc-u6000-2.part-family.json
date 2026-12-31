@@ -1,0 +1,119 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part_family",
+  "partFamily": {
+    "base": {
+      "weightGrams": null,
+      "interfaces": [
+        {
+          "role": "crank_spindle",
+          "spec": "HTII-24",
+          "params": {
+            "spindleWidth": "mtb"
+          }
+        },
+        {
+          "role": "chain_profile",
+          "spec": "standard_11"
+        }
+      ],
+      "brand": "Shimano",
+      "model": "CUES FC-U6000-2",
+      "type": "crankset",
+      "sku": "FC-U6000-2",
+      "provenance": {
+        "originCountries": []
+      },
+      "sourceUrl": "https://productinfo.shimano.com/en/product/FC-U6000-2",
+      "asOf": "2026-12-31",
+      "crankset": {
+        "chainlineMm": 48.8,
+        "qFactorMm": 180
+      }
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/part/shimano/fc-u6000-2-36-22t-170mm",
+        "name": "CUES FC-U6000-2 Crankset (36-22T, 170mm)",
+        "tags": [
+          "mtb",
+          "touring",
+          "bikepacking",
+          "2x10",
+          "2x11",
+          "linkglide"
+        ],
+        "specs": "2x 2-Piece Hollowtech II crankset (11/10/9-speed LINKGLIDE), 36-22T 96mm BCD 4-arm steel chainrings, 170mm aluminum arms, 48.8mm chainline, 180mm Q-factor, 135/142mm O.L.D.",
+        "notes": "Weight is unpublished ('-') on Shimano product specification sheet. 11/10/9-speed rear compatible (96mm 4-arm BCD); recommended BB: BB-MT501 (threaded 68/73mm) or BB-MT500-PA (press-fit). Boost 51.8mm chainline is separate SKU FC-U6000-2B.",
+        "crankset": {
+          "armLengthMm": 170,
+          "chainrings": [
+            36,
+            22
+          ]
+        }
+      },
+      {
+        "id": "openbikespec.org/part/shimano/fc-u6000-2-36-22t-175mm",
+        "name": "CUES FC-U6000-2 Crankset (36-22T, 175mm)",
+        "tags": [
+          "mtb",
+          "touring",
+          "bikepacking",
+          "2x10",
+          "2x11",
+          "linkglide"
+        ],
+        "specs": "2x 2-Piece Hollowtech II crankset (11/10/9-speed LINKGLIDE), 36-22T 96mm BCD 4-arm steel chainrings, 175mm aluminum arms, 48.8mm chainline, 180mm Q-factor, 135/142mm O.L.D.",
+        "notes": "Weight is unpublished ('-') on Shimano product specification sheet. 11/10/9-speed rear compatible (96mm 4-arm BCD); recommended BB: BB-MT501 (threaded 68/73mm) or BB-MT500-PA (press-fit). Boost 51.8mm chainline is separate SKU FC-U6000-2B.",
+        "crankset": {
+          "armLengthMm": 175,
+          "chainrings": [
+            36,
+            22
+          ]
+        }
+      },
+      {
+        "id": "openbikespec.org/part/shimano/fc-u6000-2-46-30t-170mm",
+        "name": "CUES FC-U6000-2 Crankset (46-30T, 170mm)",
+        "tags": [
+          "touring",
+          "bikepacking",
+          "commuter",
+          "2x10",
+          "linkglide"
+        ],
+        "specs": "2x 2-Piece Hollowtech II crankset (10/9-speed LINKGLIDE), 46-30T 110mm BCD 4-arm steel chainrings, 170mm aluminum arms, 48.8mm chainline, 180mm Q-factor, 135/142mm O.L.D.",
+        "notes": "Weight is unpublished ('-') on Shimano product specification sheet. 10/9-speed rear compatible only (110mm 4-arm BCD; optional chain guard/chain case supported); recommended BB: BB-MT501 (threaded 68/73mm) or BB-MT500-PA (press-fit). Requires 16T-capacity trekking FD (e.g. FD-U6010), not FD-U6000-D/FD-U4000.",
+        "crankset": {
+          "armLengthMm": 170,
+          "chainrings": [
+            46,
+            30
+          ]
+        }
+      },
+      {
+        "id": "openbikespec.org/part/shimano/fc-u6000-2-46-30t-175mm",
+        "name": "CUES FC-U6000-2 Crankset (46-30T, 175mm)",
+        "tags": [
+          "touring",
+          "bikepacking",
+          "commuter",
+          "2x10",
+          "linkglide"
+        ],
+        "specs": "2x 2-Piece Hollowtech II crankset (10/9-speed LINKGLIDE), 46-30T 110mm BCD 4-arm steel chainrings, 175mm aluminum arms, 48.8mm chainline, 180mm Q-factor, 135/142mm O.L.D.",
+        "notes": "Weight is unpublished ('-') on Shimano product specification sheet. 10/9-speed rear compatible only (110mm 4-arm BCD; optional chain guard/chain case supported); recommended BB: BB-MT501 (threaded 68/73mm) or BB-MT500-PA (press-fit). Requires 16T-capacity trekking FD (e.g. FD-U6010), not FD-U6000-D/FD-U4000.",
+        "crankset": {
+          "armLengthMm": 175,
+          "chainrings": [
+            46,
+            30
+          ]
+        }
+      }
+    ]
+  }
+}
