@@ -916,6 +916,103 @@
           color: var(--ink);
         }
 
+        .sheet.is-drop-target {
+          border-color: var(--accent);
+          outline: 2px dashed var(--accent);
+          outline-offset: -4px;
+          background-color: var(--accent-soft);
+        }
+
+        .build-actions {
+          border-block-start: 1px solid var(--rule-hairline);
+          padding: 0.9rem 1.15rem 1.05rem;
+          display: flex;
+          flex-direction: column;
+          gap: 0.65rem;
+        }
+
+        .build-actions-grid {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 0.45rem;
+        }
+
+        .build-actions-grid .btn {
+          inline-size: 100%;
+          min-inline-size: 0;
+          padding-inline: 0.45rem;
+          white-space: normal;
+          text-align: center;
+        }
+
+        .build-hint {
+          font-size: var(--text-sm);
+          color: var(--ink-muted);
+        }
+
+        .build-action-status {
+          font-family: var(--font-mono);
+          font-size: var(--text-sm);
+          min-block-size: 1.2em;
+          color: var(--status-ok);
+        }
+
+        .build-action-status[data-tone="err"] {
+          color: var(--status-err);
+        }
+
+        .build-action-status[data-tone="warn"] {
+          color: var(--status-warn);
+        }
+
+        .import-notice {
+          padding: 0.65rem 0.75rem;
+          border-inline-start: 3px solid var(--rule-hairline);
+          background-color: var(--surface-recessed);
+          font-size: var(--text-sm);
+          display: flex;
+          flex-direction: column;
+          gap: 0.4rem;
+          overflow-wrap: anywhere;
+        }
+
+        .import-notice--ok {
+          border-inline-start-color: var(--status-ok);
+          background-color: var(--surface-ok);
+        }
+
+        .import-notice--warn {
+          border-inline-start-color: var(--status-warn);
+          background-color: var(--surface-warn);
+        }
+
+        .import-notice--err {
+          border-inline-start-color: var(--status-err);
+          background-color: var(--surface-err);
+        }
+
+        .import-notice-head {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          justify-content: space-between;
+          gap: 0.35rem 0.75rem;
+          font-weight: 600;
+        }
+
+        .import-notice-list {
+          list-style: square;
+          padding-inline-start: 1.15rem;
+          display: flex;
+          flex-direction: column;
+          gap: 0.2rem;
+          color: var(--ink);
+        }
+
+        .import-notice-list code {
+          font-size: var(--text-sm);
+        }
+
         @media (forced-colors: active) {
           .btn[aria-pressed="true"] {
             background-color: Highlight;
@@ -1036,7 +1133,7 @@
         </div>
 
         <div class="workbench">
-          <section class="sheet" aria-labelledby="swap-heading">
+          <section id="components-sheet" class="sheet" aria-labelledby="swap-heading">
             <div class="panel-section">
               <h2 id="swap-heading" class="section-heading">Components</h2>
 
@@ -1072,6 +1169,25 @@
 
               <p class="spec-note" id="frame-dims">Loading frame dimensions.</p>
               <p class="visually-hidden" id="viewport-instructions">Drag to orbit, Shift-drag to pan, scroll to zoom. Arrow keys rotate, plus and minus zoom, R resets.</p>
+            </div>
+
+            <div class="build-actions">
+              <h3 class="section-heading">Share &amp; .bikespec</h3>
+              <div class="build-actions-grid" role="group" aria-label="Share and file actions">
+                <button type="button" class="btn btn-sm" id="copy-link-btn" disabled>Copy link</button>
+                <button type="button" class="btn btn-sm" id="copy-md-btn" disabled>Copy Markdown</button>
+                <button type="button" class="btn btn-sm" id="download-bikespec-btn" disabled>Download .bikespec</button>
+                <button type="button" class="btn btn-sm" id="load-bikespec-btn" disabled>Load .bikespec</button>
+              </div>
+              <input
+                type="file"
+                id="bikespec-file-input"
+                class="visually-hidden"
+                accept=".bikespec,.build.json,.json,application/json"
+              />
+              <p class="build-hint">Drop a <code>.bikespec</code> (or legacy <code>.build.json</code>) file anywhere in this panel to load it.</p>
+              <div id="build-action-status" class="build-action-status" role="status" aria-live="polite"></div>
+              <div id="import-notice" class="import-notice" hidden></div>
             </div>
           </section>
 
@@ -1202,6 +1318,10 @@
         explodeTarget: 0,
         explode: 0,
         lastEval: null,
+        loadedBuildName: '',
+        extraItems: [],
+        inlineParts: [],
+        importNotice: null,
       };
 
       const cam = { ...CAMERA_PRESETS.iso };
@@ -1330,20 +1450,62 @@
         const tire = state.tire ? (state.partMap.get(state.tire) ?? null) : null;
         const brakeOverride = state.brake ? (state.partMap.get(state.brake) ?? null) : null;
 
-        const bundleParts = bundle
-          ? bundle.items.map((item) => state.partMap.get(item.partId)).filter(Boolean)
+        const bundleEntries = bundle
+          ? bundle.items
+              .map((item) => ({ item, part: state.partMap.get(item.partId) ?? null }))
+              .filter((e) => e.part !== null)
           : [];
 
-        const filteredBundleParts = brakeOverride
-          ? bundleParts.filter((p) => !(p.type === 'brake_caliper' || p.type === 'brake') || /front/i.test(p.name))
-          : bundleParts;
+        const filteredBundleEntries = brakeOverride
+          ? bundleEntries.filter((e) => !(e.part.type === 'brake_caliper' || e.part.type === 'brake') || /front/i.test(e.part.name))
+          : bundleEntries;
+        const filteredBundleParts = filteredBundleEntries.map((e) => e.part);
 
+        const slotPartIds = new Set();
+        if (activeFork?.id) slotPartIds.add(activeFork.id);
+        for (const e of filteredBundleEntries) {
+          if (e.part.id) slotPartIds.add(e.part.id);
+        }
+        if (wheelset?.id) slotPartIds.add(wheelset.id);
+        if (tire?.id) slotPartIds.add(tire.id);
+        if (brakeOverride?.id) slotPartIds.add(brakeOverride.id);
+
+        const extraItems = state.extraItems.filter((e) => e.part && !slotPartIds.has(e.partId));
+        const inlineParts = state.inlineParts.filter((p) => p && typeof p.name === 'string');
+
+        const rawSelectedParts = [];
+        if (activeFork) rawSelectedParts.push(activeFork);
+        rawSelectedParts.push(...filteredBundleParts);
+        if (wheelset) rawSelectedParts.push(wheelset);
+        if (tire) rawSelectedParts.push(tire);
+        if (brakeOverride) rawSelectedParts.push(brakeOverride);
+        for (const e of extraItems) rawSelectedParts.push(e.part);
+        rawSelectedParts.push(...inlineParts);
+
+        // Deduplicate by ID for Layer 3 compatibility checks so quantity/duplicate slots never inflate findings
+        const seenCompatIds = new Set();
         const selectedParts = [];
-        if (activeFork) selectedParts.push(activeFork);
-        selectedParts.push(...filteredBundleParts);
-        if (wheelset) selectedParts.push(wheelset);
-        if (tire) selectedParts.push(tire);
-        if (brakeOverride) selectedParts.push(brakeOverride);
+        for (const part of rawSelectedParts) {
+          if (part.id) {
+            if (seenCompatIds.has(part.id)) continue;
+            seenCompatIds.add(part.id);
+          }
+          selectedParts.push(part);
+        }
+
+        const weightedParts = [];
+        for (const e of filteredBundleEntries) {
+          weightedParts.push({ role: `Groupset · ${e.part.type ?? 'part'}`, part: e.part, quantity: e.item.quantity ?? 1, note: e.item.note });
+        }
+        if (wheelset) weightedParts.push({ role: 'Wheelset', part: wheelset, quantity: 1 });
+        if (tire) weightedParts.push({ role: 'Tire', part: tire, quantity: 2 });
+        if (brakeOverride) weightedParts.push({ role: 'Rear caliper', part: brakeOverride, quantity: 1 });
+        for (const e of extraItems) {
+          weightedParts.push({ role: `Extra · ${e.part.type ?? 'part'}`, part: e.part, quantity: e.quantity ?? 1, note: e.note });
+        }
+        for (const p of inlineParts) {
+          weightedParts.push({ role: `Inline · ${p.type ?? 'part'}`, part: p, quantity: p.quantity ?? 1 });
+        }
 
         const activeRecords = [{ role: 'Frame', record: frame }];
         if (activeFork) activeRecords.push({ role: 'Fork', record: activeFork });
@@ -1355,19 +1517,160 @@
         if (wheelset) activeRecords.push({ role: 'Wheelset', record: wheelset });
         if (tire) activeRecords.push({ role: 'Tire', record: tire });
         if (brakeOverride) activeRecords.push({ role: 'Rear caliper', record: brakeOverride });
+        for (const e of extraItems) activeRecords.push({ role: `Extra · ${e.part.type ?? 'part'}`, record: e.part });
+        for (const p of inlineParts) activeRecords.push({ role: `Inline · ${p.type ?? 'part'}`, record: p });
 
         return {
           frame,
           stockFork,
           activeFork,
           bundle,
+          bundleEntries: filteredBundleEntries,
           bundleParts: filteredBundleParts,
           wheelset,
           tire,
           brakeOverride,
+          extraItems,
+          inlineParts,
+          weightedParts,
           selectedParts,
           activeRecords,
         };
+      }
+
+      function computeBuildWeight(build) {
+        let knownGrams = 0;
+        let unweighedCount = 0;
+        const addWeight = (record, qty = 1) => {
+          if (!record) return;
+          if (typeof record.weightGrams === 'number' && Number.isFinite(record.weightGrams)) {
+            knownGrams += record.weightGrams * qty;
+          } else {
+            unweighedCount += qty;
+          }
+        };
+        addWeight(build.frame, 1);
+        addWeight(build.activeFork ?? build.stockFork, 1);
+        for (const entry of build.weightedParts) {
+          addWeight(entry.part, entry.quantity ?? 1);
+        }
+        return { knownGrams: Math.round(knownGrams), unweighedCount };
+      }
+
+      function formatWeightSummary(weight) {
+        const kg = (weight.knownGrams / 1000).toFixed(2);
+        const base = `${weight.knownGrams.toLocaleString()} g (${kg} kg) known`;
+        return weight.unweighedCount > 0
+          ? `${base} · ${weight.unweighedCount} unweighed`
+          : base;
+      }
+
+      function serializeBikespec(build) {
+        const inlineIds = new Set(
+          build.inlineParts.map((p) => p.id).filter((id) => typeof id === 'string' && id.length > 0),
+        );
+        const items = [];
+        const pushItem = (partId, quantity, note, extensions) => {
+          if (!partId) return;
+          if (build.activeFork?.id && partId === build.activeFork.id) return;
+          if (inlineIds.has(partId)) return;
+          const entry = { partId };
+          if (typeof quantity === 'number' && quantity > 1) entry.quantity = quantity;
+          if (typeof note === 'string' && note.length > 0) entry.note = note;
+          if (extensions && typeof extensions === 'object' && !Array.isArray(extensions)) {
+            entry.extensions = extensions;
+          }
+          items.push(entry);
+        };
+
+        for (const e of build.bundleEntries) {
+          pushItem(e.item.partId, e.item.quantity ?? 1, e.item.note);
+        }
+        if (build.wheelset?.id) pushItem(build.wheelset.id, 1);
+        if (build.tire?.id) pushItem(build.tire.id, 2);
+        if (build.brakeOverride?.id) pushItem(build.brakeOverride.id, 1);
+        for (const e of build.extraItems) {
+          pushItem(e.partId, e.quantity ?? 1, e.note, e.extensions);
+        }
+
+        const buildObj = {
+          name: state.loadedBuildName || `${build.frame.name} Build`,
+          frameId: build.frame.id,
+          ...(build.activeFork?.id ? { forkId: build.activeFork.id } : {}),
+          asOf: new Date().toISOString().slice(0, 10),
+          items,
+        };
+        if (build.inlineParts.length > 0) {
+          buildObj.parts = build.inlineParts;
+        }
+        return {
+          specVersion: 'openbikespec/v0.1',
+          kind: 'build',
+          build: buildObj,
+        };
+      }
+
+      function deriveBikespecFilename(frame) {
+        const raw = (frame?.id ?? 'bike-build')
+          .replace(/^openbikespec\.org\/frame\//, '')
+          .replace(/[^a-zA-Z0-9._-]+/g, '-')
+          .replace(/^-+|-+$/g, '')
+          .toLowerCase();
+        return `${raw || 'bike-build'}.bikespec`;
+      }
+
+      function buildMarkdownSheet(build, evalData) {
+        const weight = computeBuildWeight(build);
+        const name = state.loadedBuildName || `${build.frame.name} Build`;
+        const verdictMap = {
+          compatible: 'Compatible',
+          mismatch: 'Mismatch',
+          no_known_conflicts: 'No known conflicts',
+          unknown: 'Unknown',
+        };
+        const statusText =
+          evalData.result.status === 'compatible' && evalData.result.warnings.length > 0
+            ? 'Fits with warnings'
+            : (verdictMap[evalData.result.status] ?? evalData.result.status);
+        const lines = [
+          `### ${name}`,
+          '',
+          `**Verdict:** ${statusText} (${evalData.result.checkedParts} checked, ${evalData.result.mismatches.length} mismatch${evalData.result.mismatches.length === 1 ? '' : 'es'}, ${evalData.result.warnings.length} warning${evalData.result.warnings.length === 1 ? '' : 's'})`,
+          `**Weight:** ${formatWeightSummary(weight)}`,
+          `**Playground:** [Open in OpenBikeSpec](${window.location.href})`,
+          '',
+          '| Role | Component | Weight |',
+          '| --- | --- | --- |',
+        ];
+        const cellWeight = (record, qty = 1) => {
+          if (typeof record?.weightGrams === 'number' && Number.isFinite(record.weightGrams)) {
+            return `${Math.round(record.weightGrams * qty)} g`;
+          }
+          return '—';
+        };
+        const esc = (s) => String(s ?? '').replaceAll('|', '\\|');
+        lines.push(`| Frame | ${esc(build.frame.name)} | ${cellWeight(build.frame, 1)} |`);
+        if (build.activeFork) {
+          lines.push(`| Fork | ${esc(build.activeFork.name)} | ${cellWeight(build.activeFork, 1)} |`);
+        } else if (build.stockFork) {
+          lines.push(`| Stock fork | ${esc(build.stockFork.name)} | ${cellWeight(build.stockFork, 1)} |`);
+        }
+        for (const entry of build.weightedParts) {
+          const qtySuffix = (entry.quantity ?? 1) > 1 ? ` ×${entry.quantity}` : '';
+          lines.push(`| ${esc(entry.role)} | ${esc(entry.part.name)}${qtySuffix} | ${cellWeight(entry.part, entry.quantity ?? 1)} |`);
+        }
+        if (evalData.result.mismatches.length > 0 || evalData.result.warnings.length > 0) {
+          lines.push('', '**Findings:**');
+          for (const m of evalData.result.mismatches) {
+            const cmp = m.comparison ?? {};
+            const detail = cmp.reason ?? `${(cmp.specsA ?? []).join(', ')} vs ${(cmp.specsB ?? []).join(', ')}`;
+            lines.push(`- **Mismatch** — ${m.partName ?? 'Part'} (\`${cmp.key ?? cmp.role ?? 'MISMATCH'}\`): ${detail}`);
+          }
+          for (const w of evalData.result.warnings) {
+            lines.push(`- **Warning** — ${w.partName ?? 'Part'} (\`${w.code ?? 'WARNING'}\`): ${w.message ?? 'Check compatibility note.'}`);
+          }
+        }
+        return lines.join('\n');
       }
 
       function computeFrame3D(frame, activeFork, stockFork, bsdMm = 622) {
@@ -2287,9 +2590,53 @@
         document.getElementById('tire-select').value = state.tire;
         document.getElementById('brake-select').value = state.brake;
 
+        const weight = computeBuildWeight(build);
         document.getElementById('strip-frame-id').textContent = frame.id;
         document.getElementById('frame-dims').textContent =
-          `Stack ${frame.geometry?.stackMm ?? '?'}mm · Reach ${frame.geometry?.reachMm ?? '?'}mm · BB ${getFrameBbSpec(frame)} · Rear ${getFrameRearAxleSpec(frame)} · Front ${g.frontAxleMm}mm · Max rear tire ${ws.maxRearCl}mm`;
+          `Stack ${frame.geometry?.stackMm ?? '?'}mm · Reach ${frame.geometry?.reachMm ?? '?'}mm · BB ${getFrameBbSpec(frame)} · Rear ${getFrameRearAxleSpec(frame)} · Front ${g.frontAxleMm}mm · Max rear tire ${ws.maxRearCl}mm · Weight ${formatWeightSummary(weight)}`;
+
+        const noticeEl = document.getElementById('import-notice');
+        if (noticeEl) {
+          if (!state.importNotice) {
+            noticeEl.hidden = true;
+            noticeEl.replaceChildren();
+          } else {
+            noticeEl.hidden = false;
+            noticeEl.className = `import-notice import-notice--${state.importNotice.tone}`;
+            const head = document.createElement('div');
+            head.className = 'import-notice-head';
+            const title = document.createElement('span');
+            title.textContent = state.importNotice.summary;
+            head.append(title);
+            if (state.extraItems.length > 0 || state.inlineParts.length > 0) {
+              const clearBtn = document.createElement('button');
+              clearBtn.type = 'button';
+              clearBtn.className = 'btn btn-sm';
+              clearBtn.textContent = 'Clear extras';
+              clearBtn.addEventListener('click', () => {
+                state.extraItems = [];
+                state.inlineParts = [];
+                state.importNotice = null;
+                announceBuildAction('Cleared extra and inline parts.');
+                renderUI();
+                scheduleRender();
+              });
+              head.append(clearBtn);
+            }
+            const children = [head];
+            if (state.importNotice.details.length > 0) {
+              const ul = document.createElement('ul');
+              ul.className = 'import-notice-list';
+              for (const line of state.importNotice.details) {
+                const li = document.createElement('li');
+                li.textContent = line;
+                ul.append(li);
+              }
+              children.push(ul);
+            }
+            noticeEl.replaceChildren(...children);
+          }
+        }
 
         const errCount = result.mismatches.length;
         const warnCount = result.warnings.length;
@@ -2537,10 +2884,227 @@
         state.wheelset = s.wheelset && state.partMap.has(s.wheelset) ? s.wheelset : '';
         state.tire = s.tire && state.partMap.has(s.tire) ? s.tire : '';
         state.brake = s.brake && state.partMap.has(s.brake) ? s.brake : '';
+        state.loadedBuildName = '';
+        state.extraItems = [];
+        state.inlineParts = [];
+        state.importNotice = null;
         state.focusedJoint = s.focus ?? 'headtube';
         renderUI();
         if (s.fly) flyToJoint(s.fly);
         else setCameraPreset(s.view ?? 'iso');
+      }
+
+      let buildActionTimer = 0;
+      let lastBuildAnnouncement = '';
+      function announceBuildAction(message, tone = 'ok') {
+        const el = document.getElementById('build-action-status');
+        if (!el) return;
+        clearTimeout(buildActionTimer);
+        let text = message;
+        if (text === lastBuildAnnouncement) text += '\u00A0';
+        lastBuildAnnouncement = text;
+        el.dataset.tone = tone;
+        el.textContent = '';
+        requestAnimationFrame(() => { el.textContent = text; });
+        buildActionTimer = setTimeout(() => {
+          el.textContent = '';
+        }, 3500);
+      }
+
+      function matchBundleForItems(entries) {
+        const entryIds = new Set(entries.map((e) => e.partId));
+        let best = null;
+        for (const bundle of state.bundles) {
+          const requiredIds = bundle.items.map((i) => i.partId);
+          const allPresent = requiredIds.every((id) => entryIds.has(id));
+          if (allPresent) {
+            if (!best || requiredIds.length > best.score) {
+              best = { bundle, brakeOverrideId: '', consumedIds: new Set(requiredIds), score: requiredIds.length };
+            }
+            continue;
+          }
+          // Check for bundle with rear brake caliper overridden by a different rear brake part
+          const nonRearBrakeIds = [];
+          let droppedRearBrake = false;
+          for (const item of bundle.items) {
+            const part = state.partMap.get(item.partId);
+            const isRearBrake = Boolean(part && (part.type === 'brake_caliper' || part.type === 'brake') && !/front/i.test(part.name));
+            if (isRearBrake) {
+              droppedRearBrake = true;
+            } else {
+              nonRearBrakeIds.push(item.partId);
+            }
+          }
+          if (droppedRearBrake && nonRearBrakeIds.length > 0 && nonRearBrakeIds.every((id) => entryIds.has(id))) {
+            const candidateOverride = entries.find(
+              (e) => !nonRearBrakeIds.includes(e.partId) && (e.part.type === 'brake_caliper' || e.part.type === 'brake'),
+            );
+            if (candidateOverride && (!best || nonRearBrakeIds.length > best.score)) {
+              best = {
+                bundle,
+                brakeOverrideId: candidateOverride.partId,
+                consumedIds: new Set([...nonRearBrakeIds, candidateOverride.partId]),
+                score: nonRearBrakeIds.length,
+              };
+            }
+          }
+        }
+        return best;
+      }
+
+      async function importBikespecFile(file) {
+        if (!file) return;
+        const maxBytes = 5 * 1024 * 1024;
+        if (file.size > maxBytes) {
+          state.importNotice = { tone: 'err', summary: `Could not load ${file.name}: file exceeds 5 MB.`, details: [] };
+          announceBuildAction('File too large (max 5 MB).', 'err');
+          renderUI();
+          return;
+        }
+        let doc;
+        try {
+          doc = JSON.parse(await file.text());
+        } catch (err) {
+          state.importNotice = {
+            tone: 'err',
+            summary: `Could not parse ${file.name} as JSON.`,
+            details: [err instanceof Error ? err.message : String(err)],
+          };
+          announceBuildAction('Invalid JSON in .bikespec file.', 'err');
+          renderUI();
+          return;
+        }
+        if (!doc || typeof doc !== 'object' || doc.kind !== 'build' || !doc.build || typeof doc.build !== 'object') {
+          state.importNotice = {
+            tone: 'err',
+            summary: `Could not load ${file.name}: expected a kind: "build" document.`,
+            details: [],
+          };
+          announceBuildAction('File is not an OpenBikeSpec build document.', 'err');
+          renderUI();
+          return;
+        }
+
+        const b = doc.build;
+        const warnings = [];
+        const loadedFrame = typeof b.frameId === 'string' ? state.frameMap.get(b.frameId) : null;
+        if (typeof b.frameId === 'string' && !loadedFrame) {
+          warnings.push(`Missing frame ID (kept current frame): ${b.frameId}`);
+        } else if (loadedFrame) {
+          state.frame = loadedFrame.id;
+        }
+
+        let nextFork = '';
+        if (typeof b.forkId === 'string' && b.forkId.length > 0) {
+          if (state.partMap.has(b.forkId)) {
+            nextFork = b.forkId;
+          } else {
+            warnings.push(`Missing fork ID: ${b.forkId}`);
+          }
+        }
+
+        const extraItems = [];
+        if (typeof b.shockId === 'string' && b.shockId.length > 0) {
+          const shockPart = state.partMap.get(b.shockId);
+          if (shockPart) {
+            extraItems.push({ partId: b.shockId, part: shockPart, quantity: 1, note: 'Rear shock' });
+          } else {
+            warnings.push(`Missing shock ID: ${b.shockId}`);
+          }
+        }
+
+        const resolvedItems = [];
+        if (Array.isArray(b.items)) {
+          for (const rawItem of b.items) {
+            if (!rawItem || typeof rawItem !== 'object' || typeof rawItem.partId !== 'string' || !rawItem.partId) {
+              continue;
+            }
+            const part = state.partMap.get(rawItem.partId);
+            if (!part) {
+              warnings.push(`Missing part ID: ${rawItem.partId}`);
+              continue;
+            }
+            resolvedItems.push({
+              partId: rawItem.partId,
+              part,
+              quantity: Number.isInteger(rawItem.quantity) && rawItem.quantity > 0 ? rawItem.quantity : 1,
+              note: typeof rawItem.note === 'string' ? rawItem.note : undefined,
+              extensions: rawItem.extensions && typeof rawItem.extensions === 'object' && !Array.isArray(rawItem.extensions)
+                ? rawItem.extensions
+                : undefined,
+            });
+          }
+        }
+
+        const remaining = [];
+        let nextWheelset = '';
+        let nextTire = '';
+        for (const entry of resolvedItems) {
+          if (!nextFork && entry.part.type === 'fork') {
+            nextFork = entry.partId;
+          } else if (!nextWheelset && entry.part.type === 'wheelset') {
+            nextWheelset = entry.partId;
+          } else if (!nextTire && entry.part.type === 'tire') {
+            nextTire = entry.partId;
+          } else {
+            remaining.push(entry);
+          }
+        }
+
+        let nextBundle = '';
+        let nextBrake = '';
+        const matchedBundle = matchBundleForItems(remaining);
+        if (matchedBundle) {
+          nextBundle = matchedBundle.bundle.id;
+          nextBrake = matchedBundle.brakeOverrideId;
+          const used = new Set();
+          for (const entry of remaining) {
+            if (matchedBundle.consumedIds.has(entry.partId) && !used.has(entry.partId)) {
+              used.add(entry.partId);
+              continue;
+            }
+            extraItems.push(entry);
+          }
+        } else {
+          for (const entry of remaining) {
+            if (!nextBrake && (entry.part.type === 'brake_caliper' || entry.part.type === 'brake') && !/front/i.test(entry.part.name)) {
+              nextBrake = entry.partId;
+            } else {
+              extraItems.push(entry);
+            }
+          }
+        }
+
+        const inlineParts = Array.isArray(b.parts)
+          ? b.parts.filter((p) => p && typeof p === 'object' && !Array.isArray(p) && typeof p.name === 'string')
+          : [];
+
+        state.fork = nextFork;
+        state.bundle = nextBundle;
+        state.wheelset = nextWheelset;
+        state.tire = nextTire;
+        state.brake = nextBrake;
+        state.loadedBuildName = typeof b.name === 'string' ? b.name : '';
+        state.extraItems = extraItems;
+        state.inlineParts = inlineParts;
+
+        const details = [...warnings];
+        const extraCount = extraItems.length + inlineParts.length;
+        if (extraCount > 0) {
+          details.push(
+            `${extraCount} extra/inline part${extraCount === 1 ? '' : 's'} not shown in the 6 dropdowns are still included in fit checks, weight totals, and re-export.`,
+          );
+        }
+        const label = state.loadedBuildName || file.name;
+        const tone = warnings.length > 0 ? 'warn' : 'ok';
+        state.importNotice = {
+          tone,
+          summary: warnings.length > 0 ? `Loaded "${label}" with ${warnings.length} warning${warnings.length === 1 ? '' : 's'}` : `Loaded "${label}"`,
+          details,
+        };
+        announceBuildAction(state.importNotice.summary, tone);
+        renderUI();
+        scheduleRender();
       }
 
       function hydrateFromUrl() {
@@ -2713,6 +3277,88 @@
         btn.addEventListener('click', () => applyScenario(btn.dataset.scenario));
       });
 
+      document.getElementById('copy-link-btn').addEventListener('click', async () => {
+        syncQueryParams();
+        try {
+          await navigator.clipboard.writeText(window.location.href);
+          const hasExtras = state.extraItems.length > 0 || state.inlineParts.length > 0;
+          announceBuildAction(
+            hasExtras ? 'Link copied (6 dropdown slots only).' : 'Share link copied.',
+            hasExtras ? 'warn' : 'ok',
+          );
+        } catch {
+          announceBuildAction('Copy failed — copy the URL from your address bar.', 'err');
+        }
+      });
+
+      document.getElementById('copy-md-btn').addEventListener('click', async () => {
+        const build = getActiveBuild();
+        if (!build) return;
+        syncQueryParams();
+        const evalData = evaluateAndMap(build);
+        const md = buildMarkdownSheet(build, evalData);
+        try {
+          await navigator.clipboard.writeText(md);
+          announceBuildAction('Markdown build sheet copied.');
+        } catch {
+          announceBuildAction('Copy failed — clipboard permission denied.', 'err');
+        }
+      });
+
+      document.getElementById('download-bikespec-btn').addEventListener('click', () => {
+        const build = getActiveBuild();
+        if (!build) return;
+        const doc = serializeBikespec(build);
+        const filename = deriveBikespecFilename(build.frame);
+        const blob = new Blob([`${JSON.stringify(doc, null, 2)}\n`], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.append(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        announceBuildAction(`Downloaded ${filename}.`);
+      });
+
+      const fileInput = document.getElementById('bikespec-file-input');
+      document.getElementById('load-bikespec-btn').addEventListener('click', () => {
+        fileInput.click();
+      });
+      fileInput.addEventListener('change', () => {
+        const file = fileInput.files?.[0];
+        fileInput.value = '';
+        if (file) importBikespecFile(file);
+      });
+
+      const componentsSheet = document.getElementById('components-sheet');
+      let dragDepth = 0;
+      componentsSheet.addEventListener('dragenter', (e) => {
+        if (!state.loaded) return;
+        if (!Array.from(e.dataTransfer?.types ?? []).includes('Files')) return;
+        e.preventDefault();
+        dragDepth += 1;
+        componentsSheet.classList.add('is-drop-target');
+      });
+      componentsSheet.addEventListener('dragover', (e) => {
+        if (!state.loaded) return;
+        if (!Array.from(e.dataTransfer?.types ?? []).includes('Files')) return;
+        e.preventDefault();
+      });
+      componentsSheet.addEventListener('dragleave', () => {
+        dragDepth = Math.max(0, dragDepth - 1);
+        if (dragDepth === 0) componentsSheet.classList.remove('is-drop-target');
+      });
+      componentsSheet.addEventListener('drop', (e) => {
+        if (!state.loaded) return;
+        e.preventDefault();
+        dragDepth = 0;
+        componentsSheet.classList.remove('is-drop-target');
+        const file = e.dataTransfer?.files?.[0];
+        if (file) importBikespecFile(file);
+      });
+
       const copyTimers = new WeakMap();
       let lastCopyMessage = '';
 
@@ -2825,7 +3471,7 @@
           populatePartsSelect(document.getElementById('tire-select'), state.parts.filter((p) => p.type === 'tire'), 'None');
           populatePartsSelect(document.getElementById('brake-select'), state.parts.filter((p) => p.type === 'brake_caliper' || p.type === 'brake'), 'From groupset');
 
-          for (const el of document.querySelectorAll('select:disabled, [data-scenario]:disabled')) {
+          for (const el of document.querySelectorAll('select:disabled, [data-scenario]:disabled, .build-actions button:disabled')) {
             el.disabled = false;
           }
 
