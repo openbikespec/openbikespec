@@ -1,0 +1,43 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part_family",
+  "partFamily": {
+    "base": {
+      "type": "saddle",
+      "tags": [
+        "road",
+        "racing"
+      ],
+      "brand": "Fizik",
+      "model": "Vento Argo R1",
+      "specs": "41mm height at 75mm width, 114mm length from nose at 75mm width, short-nose dropped-nose central-cutout profile, carbon-reinforced nylon shell, Type 1 PU foam padding, 7x9mm oval carbon rails, Black",
+      "provenance": {
+        "originCountries": [],
+        "originNote": "Country of manufacture is not published on fizik.com product specifications, Saddle Guide, Product Info FAQ, or Fizik Saddles / Carbon Rail Kit PDF manuals (Selle Royal Group S.p.A. / Fizik headquarters is in Pozzoleone, Vicenza, Italy)."
+      },
+      "sourceUrl": "https://www.fizik.com/en-us/products/saddles-vento-argo-r1-black-vargor1fa0",
+      "asOf": "2026-12-31",
+      "notes": "Verified via fizik.com/en-us/products/saddles-vento-argo-r1-black-vargor1fa0, Shopify product JSON (ID 9676693307734), fizik.com/en-us/pages/saddle-guide, fizik.com/en-us/pages/product-info, FIZIK_Saddles_en_it_de_pt_es_fr_jp_cn.pdf, and FIZIK_Carbon_rails__saddles__en_it_de_pt_es_fr_jp_cn.pdf. Legacy URL fizik.com/us_en/vento-argo-r1.html redirects to Vento Argo R1 Adaptive (saddles-vento-argo-r1-adaptive-black-vargor1aa0). Overall saddle length is not explicitly listed in the Vento Argo R1 specification table (the saddles-road collection FAQ states 265 mm generically for Argo). Anatomic center reference is marked at 75 mm saddle width. Rail center-to-center spacing is omitted on the Vento Argo R1 product page and 2020 Carbon Rail Kit PDF (the 2018 Saddles User Manual prints 42 +/- 1 mm only on fig. 4 for round rails and omits spacing on fig. 5 for oval rails). Torque guidance differs by source: Product Info FAQ states 18 Nm max and notes that if the seatpost supplier recommends a different torque, that becomes the limit; the 2020 Carbon Rail Kit PDF English panel states \"Tighten the clamp to a torque of 18Nm\" with no \"max\" qualifier or seatpost-limit caveat (German reads \"bis zu einem Drehmoment von 18 Nm\"); the 2018 Saddles User Manual states never exceed seatpost manufacturer indications and sets 12 N/m max for carbon rails. Seatpost clamp must match the oval 7x9 mm rail section (R = R2), exceed 30 mm total length (> 8 mm jaw contact at each end), use smooth radiused edges, and clamp strictly within the straight RAIL LIMIT protected braided section. Rated to 120 kg max rider/supported weight (maxSystemWeightKg omitted because Fizik publishes a rider/supported weight limit rather than total bike-plus-rider system weight); do not stress with vertical loads > 1000 N. Operating temperature range: -10 C to +50 C. Not Link compatible. Interfaces omitted pending a multi-brand saddle_rail role."
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/part/fizik/vento-argo-r1-140mm",
+        "name": "Fizik Vento Argo R1 Saddle (140mm)",
+        "sku": "70D7S00A03A23",
+        "variantSpecs": "140mm width",
+        "weightGrams": 179,
+        "weightSource": "claimed",
+        "variantNote": "GTIN 8021890486486; Shopify variant 50672312484182 (Shopify JSON lists 513 g shipping weight)."
+      },
+      {
+        "id": "openbikespec.org/part/fizik/vento-argo-r1-150mm",
+        "name": "Fizik Vento Argo R1 Saddle (150mm)",
+        "sku": "70D8S00A03A23",
+        "variantSpecs": "150mm width",
+        "weightGrams": 186,
+        "weightSource": "claimed",
+        "variantNote": "GTIN 8021890486516; Shopify variant 50672312516950 (Shopify JSON lists 520 g shipping weight)."
+      }
+    ]
+  }
+}
