@@ -328,6 +328,7 @@ function unionSets(a: Set<string> | undefined, b: Set<string>): Set<string> {
 }
 
 const SHIS_LOWER_CROWN_RACE_RE = /^(?:EC|ZS|IS)\d{2}(?:\.\d)?\/(\d{2}(?:\.\d)?)$/;
+const SHIS_UPPER_THREADLESS_STEERER_RE = /^(?:EC|ZS|IS)\d{2}(?:\.\d)?\/(\d{2}(?:\.\d)?)$/;
 
 function extractShisCrownRaces(entries: readonly Interface[]): Interface[] {
   const derived: Interface[] = [];
@@ -340,6 +341,78 @@ function extractShisCrownRaces(entries: readonly Interface[]): Interface[] {
     }
   }
   return derived;
+}
+
+function extractShisUpperThreadlessSteerers(entries: readonly Interface[]): Interface[] {
+  const derived: Interface[] = [];
+  for (const entry of entries) {
+    if (entry.role === 'headset' && entry.position === 'upper') {
+      const match = SHIS_UPPER_THREADLESS_STEERER_RE.exec(entry.spec);
+      if (match) {
+        derived.push({ role: 'steerer', spec: `${match[1]}_threadless` });
+      }
+    }
+  }
+  return derived;
+}
+
+function isHeadsetMissingFrameCheck(
+  part: CompatibilityPart,
+  matched: readonly InterfaceRoleComparison[],
+): boolean {
+  const requiredPositions = new Set<string>();
+  for (const iface of part.interfaces ?? []) {
+    if (iface.role === 'headset' && iface.position !== undefined) {
+      requiredPositions.add(iface.position);
+    }
+  }
+  if (requiredPositions.size === 0) {
+    return !matched.some((m) => m.role === 'headset');
+  }
+  for (const pos of requiredPositions) {
+    if (
+      !matched.some(
+        (m) => m.role === 'headset' && (m.position === pos || m.position === undefined),
+      )
+    ) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function checkHeadsetUpperSteerer(
+  headsetSideInterfaces: readonly Interface[] | undefined,
+  forkSideInterfaces: readonly Interface[] | undefined,
+  partName: string,
+  peerPartName: string | undefined,
+  mismatches: BundleCompatibilityResult['mismatches'],
+): InterfaceMatchStatus {
+  if (!headsetSideInterfaces || !forkSideInterfaces) {
+    return 'unknown';
+  }
+  const derivedUpper = extractShisUpperThreadlessSteerers(headsetSideInterfaces);
+  if (derivedUpper.length === 0) {
+    return 'unknown';
+  }
+  const forkThreadlessSteerers = forkSideInterfaces.filter(
+    (iface) => iface.role === 'steerer' && iface.spec.endsWith('_threadless'),
+  );
+  if (forkThreadlessSteerers.length === 0) {
+    return 'unknown';
+  }
+  const res = matchInterfaces(derivedUpper, forkThreadlessSteerers);
+  for (const mismatch of res.mismatched) {
+    mismatches.push({
+      partName,
+      ...(peerPartName ? { peerPartName } : {}),
+      comparison: {
+        ...mismatch,
+        reason: `Upper headset SHIS steerer OD (${mismatch.specsA.join(', ')}) does not match fork steerer (${mismatch.specsB.join(', ')}).`,
+      },
+    });
+  }
+  return res.status;
 }
 
 /**
@@ -2032,14 +2105,13 @@ export function evaluateBundleCompatibility(
   const bundleForks = bikeTarget ? bundleParts.filter((part) => part.type === 'fork') : [];
   const hasActiveFork =
     bikeTarget !== null && (bundleForks.length > 0 || bikeTarget.stockFork !== undefined);
+  const activeForkInterfaces = bikeTarget
+    ? bundleForks.length > 0
+      ? bundleForks.flatMap((fork) => fork.interfaces ?? [])
+      : (bikeTarget.stockFork?.interfaces ?? [])
+    : [];
   const nonForkTarget = bikeTarget
-    ? (() => {
-        const activeForkInterfaces =
-          bundleForks.length > 0
-            ? bundleForks.flatMap((fork) => fork.interfaces ?? [])
-            : (bikeTarget.stockFork?.interfaces ?? []);
-        return resolveBikeInterfaces(bikeTarget.frame, { interfaces: activeForkInterfaces });
-      })()
+    ? resolveBikeInterfaces(bikeTarget.frame, { interfaces: activeForkInterfaces })
     : (target as readonly Interface[] | undefined);
   const activeClearances: Clearance[] = bikeTarget
     ? [
@@ -2075,12 +2147,38 @@ export function evaluateBundleCompatibility(
         bikeTarget?.frame !== undefined &&
         part.type === 'headset' &&
         res.mismatched.length === 0 &&
-        !res.matched.some((m) => m.role === 'headset');
+        isHeadsetMissingFrameCheck(part, res.matched);
       if (!headsetMissingFrameCheck) {
         checkedFlags[i] = true;
       }
       for (const mismatch of res.mismatched) {
         mismatches.push({ partName: part.name, comparison: mismatch });
+      }
+    }
+
+    if (part.type === 'fork' && frameInterfaces) {
+      if (
+        checkHeadsetUpperSteerer(
+          frameInterfaces,
+          part.interfaces,
+          part.name,
+          undefined,
+          mismatches,
+        ) === 'mismatch'
+      ) {
+        checkedFlags[i] = true;
+      }
+    } else if (part.type === 'headset' && hasActiveFork) {
+      if (
+        checkHeadsetUpperSteerer(
+          part.interfaces,
+          activeForkInterfaces,
+          part.name,
+          undefined,
+          mismatches,
+        ) === 'mismatch'
+      ) {
+        checkedFlags[i] = true;
       }
     }
 
@@ -2156,6 +2254,46 @@ export function evaluateBundleCompatibility(
         const brake = partA.type === 'rotor' ? partB : partA;
         const rotor = partA.type === 'rotor' ? partA : partB;
         if (checkBrakeRotorThickness(brake, rotor, mismatches, warnings)) {
+          checkedFlags[i] = true;
+          checkedFlags[j] = true;
+        }
+      }
+
+      const isHeadsetForkPair =
+        bikeTarget === null &&
+        ((partA.type === 'headset' && partB.type === 'fork') ||
+          (partB.type === 'headset' && partA.type === 'fork'));
+      if (isHeadsetForkPair) {
+        const headset = partA.type === 'headset' ? partA : partB;
+        const fork = partA.type === 'fork' ? partA : partB;
+        const headsetCrownIfaces = (headset.interfaces ?? []).filter(
+          (iface) =>
+            iface.role === 'crown_race' ||
+            (iface.role === 'headset' && iface.position === 'lower'),
+        );
+        const forkCrownIfaces = (fork.interfaces ?? []).filter(
+          (iface) => iface.role === 'crown_race',
+        );
+        const crownRes = matchInterfaces(headsetCrownIfaces, forkCrownIfaces);
+        if (crownRes.status !== 'unknown') {
+          checkedFlags[i] = true;
+          checkedFlags[j] = true;
+          for (const mismatch of crownRes.mismatched) {
+            mismatches.push({
+              partName: partA.name,
+              peerPartName: partB.name,
+              comparison: mismatch,
+            });
+          }
+        }
+        const upperStatus = checkHeadsetUpperSteerer(
+          headset.interfaces,
+          fork.interfaces,
+          partA.name,
+          partB.name,
+          mismatches,
+        );
+        if (upperStatus !== 'unknown') {
           checkedFlags[i] = true;
           checkedFlags[j] = true;
         }

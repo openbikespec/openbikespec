@@ -1637,4 +1637,253 @@ describe('interface matching and bundle compatibility', () => {
     });
     expect(goodBuild.status).toBe('compatible');
   });
+
+  it('requires every declared headset cup position to match on partial-cup frames', () => {
+    const upperOnlyFrame = {
+      interfaces: [
+        { role: 'headset', position: 'upper' as const, spec: 'IS42/28.6' },
+        { role: 'bottom_bracket', spec: 'BSA-68' },
+      ],
+    };
+    const fullHeadsetIs42_36 = {
+      name: 'Two-Cup IS42/IS52 Headset (36 deg)',
+      type: 'headset',
+      interfaces: [
+        { role: 'headset', position: 'upper' as const, spec: 'IS42/28.6' },
+        { role: 'headset', position: 'lower' as const, spec: 'IS52/40' },
+        { role: 'crown_race', spec: '40', params: { angleDeg: 36 } },
+      ],
+    };
+    const fullHeadsetIs42_45 = {
+      name: 'Two-Cup IS42/IS52 Headset (45 deg)',
+      type: 'headset',
+      interfaces: [
+        { role: 'headset', position: 'upper' as const, spec: 'IS42/28.6' },
+        { role: 'headset', position: 'lower' as const, spec: 'IS52/40' },
+        { role: 'crown_race', spec: '40', params: { angleDeg: 45 } },
+      ],
+    };
+    const upperOnlyHeadset = {
+      name: 'Upper-Only IS42/28.6 Headset',
+      type: 'headset',
+      interfaces: [{ role: 'headset', position: 'upper' as const, spec: 'IS42/28.6' }],
+    };
+    const mismatchUpperHeadset = {
+      name: 'ZS44/ZS56 Headset',
+      type: 'headset',
+      interfaces: [
+        { role: 'headset', position: 'upper' as const, spec: 'ZS44/28.6' },
+        { role: 'headset', position: 'lower' as const, spec: 'ZS56/40' },
+      ],
+    };
+    const bb = {
+      name: 'BSA-68 BB',
+      type: 'bottom_bracket',
+      interfaces: [{ role: 'bottom_bracket', spec: 'BSA-68' }],
+    };
+    const fork36 = {
+      name: 'Integrated 36 deg Fork',
+      type: 'fork',
+      interfaces: [{ role: 'crown_race', spec: '40', params: { angleDeg: 36 } }],
+    };
+
+    const standalonePartial = evaluateBuildCompatibility([fullHeadsetIs42_36], {
+      frame: upperOnlyFrame,
+    });
+    expect(standalonePartial.status).toBe('unknown');
+    expect(standalonePartial.unknownParts).toBe(1);
+    expect(standalonePartial.mismatches).toEqual([]);
+
+    const withBbPartial = evaluateBuildCompatibility([fullHeadsetIs42_36, bb], {
+      frame: upperOnlyFrame,
+    });
+    expect(withBbPartial.status).toBe('no_known_conflicts');
+    expect(withBbPartial.checkedParts).toBe(1);
+    expect(withBbPartial.unknownParts).toBe(1);
+
+    const upperOnlyMatch = evaluateBuildCompatibility([upperOnlyHeadset], {
+      frame: upperOnlyFrame,
+    });
+    expect(upperOnlyMatch.status).toBe('compatible');
+
+    const upperMismatch = evaluateBuildCompatibility([mismatchUpperHeadset], {
+      frame: upperOnlyFrame,
+    });
+    expect(upperMismatch.status).toBe('mismatch');
+    expect(upperMismatch.mismatches.some((m) => m.comparison.key === 'headset::upper')).toBe(true);
+
+    const angleConflict = evaluateBuildCompatibility([fullHeadsetIs42_45], {
+      frame: upperOnlyFrame,
+      stockFork: fork36,
+    });
+    expect(angleConflict.status).toBe('mismatch');
+    expect(angleConflict.mismatches.some((m) => m.comparison.role === 'crown_race')).toBe(true);
+
+    const angleMatchPartialFrame = evaluateBuildCompatibility([fullHeadsetIs42_36], {
+      frame: upperOnlyFrame,
+      stockFork: fork36,
+    });
+    expect(angleMatchPartialFrame.status).toBe('unknown');
+    expect(angleMatchPartialFrame.unknownParts).toBe(1);
+  });
+
+  it('checks frameless headset-to-fork crown_race pairs without duplicating frame-backed mismatches', () => {
+    const headsetEc44_40 = {
+      name: 'EC44/40 Headset (45 deg)',
+      type: 'headset',
+      interfaces: [
+        { role: 'headset', position: 'upper' as const, spec: 'ZS44/28.6' },
+        { role: 'headset', position: 'lower' as const, spec: 'EC44/40' },
+        { role: 'crown_race', spec: '40', params: { angleDeg: 45 } },
+      ],
+    };
+    const headsetShisOnly = {
+      name: 'SHIS-Only EC44/40 Headset',
+      type: 'headset',
+      interfaces: [
+        { role: 'headset', position: 'upper' as const, spec: 'ZS44/28.6' },
+        { role: 'headset', position: 'lower' as const, spec: 'EC44/40' },
+      ],
+    };
+    const fork30 = {
+      name: 'Straight 30mm Fork',
+      type: 'fork',
+      interfaces: [
+        { role: 'steerer', spec: '28.6_threadless' },
+        { role: 'crown_race', spec: '30' },
+      ],
+    };
+    const fork40_36 = {
+      name: 'Tapered 40mm Fork (36 deg)',
+      type: 'fork',
+      interfaces: [
+        { role: 'steerer', spec: '28.6_threadless' },
+        { role: 'crown_race', spec: '40', params: { angleDeg: 36 } },
+      ],
+    };
+    const fork40_45 = {
+      name: 'Tapered 40mm Fork (45 deg)',
+      type: 'fork',
+      interfaces: [
+        { role: 'steerer', spec: '28.6_threadless' },
+        { role: 'crown_race', spec: '40', params: { angleDeg: 45 } },
+      ],
+    };
+
+    const diamMismatch = evaluateBundleCompatibility([headsetEc44_40, fork30], undefined);
+    expect(diamMismatch.status).toBe('mismatch');
+    expect(diamMismatch.mismatches.some((m) => m.comparison.role === 'crown_race')).toBe(true);
+
+    const shisMismatch = evaluateBundleCompatibility([headsetShisOnly, fork30], undefined);
+    expect(shisMismatch.status).toBe('mismatch');
+    expect(shisMismatch.mismatches.some((m) => m.comparison.role === 'crown_race')).toBe(true);
+
+    const angleMismatch = evaluateBundleCompatibility([headsetEc44_40, fork40_36], undefined);
+    expect(angleMismatch.status).toBe('mismatch');
+    expect(angleMismatch.mismatches[0].comparison.role).toBe('crown_race');
+    expect(angleMismatch.mismatches[0].comparison.reason).toContain('45 deg');
+    expect(angleMismatch.mismatches[0].comparison.reason).toContain('36 deg');
+
+    const matched = evaluateBundleCompatibility([headsetEc44_40, fork40_45], undefined);
+    expect(matched.status).toBe('compatible');
+    expect(matched.checkedParts).toBe(2);
+    expect(matched.unknownParts).toBe(0);
+
+    // Frame-backed build must report exactly one crown_race mismatch (no part-to-part duplicate)
+    const frameBacked = evaluateBuildCompatibility([headsetEc44_40, fork40_36], {
+      frame: {
+        interfaces: [
+          { role: 'headset', position: 'upper', spec: 'ZS44/28.6' },
+          { role: 'headset', position: 'lower', spec: 'EC44/40' },
+        ],
+      },
+    });
+    expect(frameBacked.status).toBe('mismatch');
+    expect(frameBacked.mismatches.filter((m) => m.comparison.role === 'crown_race')).toHaveLength(
+      1,
+    );
+
+    // Frame without SHIS keeps headset unchecked even when a matching fork is present
+    const frameNoShis = evaluateBuildCompatibility([headsetEc44_40, fork40_45], {
+      frame: { interfaces: [{ role: 'bottom_bracket', spec: 'BSA-68' }] },
+    });
+    expect(frameNoShis.status).toBe('unknown');
+    expect(frameNoShis.unknownParts).toBe(2);
+  });
+
+  it('cross-checks upper SHIS threadless steerer OD against fork steerer while skipping threaded/quill', () => {
+    const zs44Headset = {
+      name: 'ZS44/ZS56 Headset',
+      type: 'headset',
+      interfaces: [
+        { role: 'headset', position: 'upper' as const, spec: 'ZS44/28.6' },
+        { role: 'headset', position: 'lower' as const, spec: 'ZS56/40' },
+        { role: 'crown_race', spec: '40' },
+      ],
+    };
+    const zs44Frame = {
+      interfaces: [
+        { role: 'headset', position: 'upper' as const, spec: 'ZS44/28.6' },
+        { role: 'headset', position: 'lower' as const, spec: 'ZS56/40' },
+      ],
+    };
+    const fork318 = {
+      name: '1-1/4 Tapered Fork',
+      type: 'fork',
+      interfaces: [
+        { role: 'steerer', spec: '31.8_threadless' },
+        { role: 'crown_race', spec: '40' },
+      ],
+    };
+    const framelessMismatch = evaluateBundleCompatibility([zs44Headset, fork318], undefined);
+    expect(framelessMismatch.status).toBe('mismatch');
+    expect(framelessMismatch.mismatches.some((m) => m.comparison.role === 'steerer')).toBe(true);
+
+    const frameHeadsetMismatch = evaluateBuildCompatibility([zs44Headset, fork318], {
+      frame: zs44Frame,
+    });
+    expect(frameHeadsetMismatch.status).toBe('mismatch');
+    expect(frameHeadsetMismatch.mismatches.some((m) => m.comparison.role === 'steerer')).toBe(true);
+
+    const replacementForkMismatch = evaluateBuildCompatibility([fork318], { frame: zs44Frame });
+    expect(replacementForkMismatch.status).toBe('mismatch');
+    expect(replacementForkMismatch.mismatches.some((m) => m.comparison.role === 'steerer')).toBe(
+      true,
+    );
+
+    // Threaded SHIS (-24tpi) + quill fork must not false-mismatch steerer
+    const threadedHeadset = {
+      name: 'Threaded 1 in Headset',
+      type: 'headset',
+      interfaces: [
+        { role: 'headset', position: 'upper' as const, spec: 'EC30/25.4-24tpi' },
+        { role: 'headset', position: 'lower' as const, spec: 'EC30/26.4' },
+      ],
+    };
+    const quillFork = {
+      name: 'Quill 1 in Fork',
+      type: 'fork',
+      interfaces: [
+        { role: 'steerer', spec: '22.2_quill' },
+        { role: 'crown_race', spec: '26.4' },
+      ],
+    };
+    const threadedResult = evaluateBundleCompatibility([threadedHeadset, quillFork], undefined);
+    expect(threadedResult.status).toBe('compatible');
+    expect(threadedResult.mismatches).toEqual([]);
+
+    // Bare frame + stem with no fork must remain unknown and emit UNCHECKED_FRONT_WITHOUT_FORK
+    const stemOnly = evaluateBuildCompatibility(
+      [
+        {
+          name: 'Threadless Stem',
+          type: 'stem',
+          interfaces: [{ role: 'steerer', spec: '28.6_threadless' }],
+        },
+      ],
+      { frame: zs44Frame },
+    );
+    expect(stemOnly.status).toBe('unknown');
+    expect(stemOnly.warnings.some((w) => w.code === 'UNCHECKED_FRONT_WITHOUT_FORK')).toBe(true);
+  });
 });
