@@ -39,6 +39,10 @@
       {
         "role": "chain_profile",
         "spec": "sram_flattop_road"
+      },
+      {
+        "role": "cassette_indexing",
+        "spec": "sram_flattop"
       }
     ],
     "provenance": {

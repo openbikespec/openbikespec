@@ -23,6 +23,10 @@
       {
         "role": "chain_profile",
         "spec": "sram_t_type_12"
+      },
+      {
+        "role": "cassette_indexing",
+        "spec": "sram_t_type"
       }
     ],
     "provenance": {

@@ -29,7 +29,7 @@
       {
         "role": "shift_actuation",
         "position": "rear",
-        "spec": "shimano_linkglide_11_mech"
+        "spec": "shimano_linkglide_mech"
       },
       {
         "role": "control_clamp",

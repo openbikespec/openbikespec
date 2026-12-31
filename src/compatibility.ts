@@ -615,6 +615,7 @@ const PART_TO_PART_MATING_RULES: ReadonlyArray<{
     groupA: new Set(['crankset']),
     groupB: new Set(['rear_derailleur', 'front_derailleur']),
   },
+  { role: 'cassette_indexing', groupA: new Set(['cassette']), groupB: new Set(['rear_derailleur']) },
 ];
 
 const ROAD_68_SHELLS = new Set([
@@ -798,10 +799,16 @@ const FORK_OWNED_FRONT_ROLES: ReadonlySet<string> = new Set([
   'wheel_bsd',
 ]);
 
+// Mirrored from spec/v0.1/registries/interfaces.json shift_actuation.actuationBySpec so
+// dist/src/compatibility.js stays zero-import for standalone browser consumption. Parity is
+// enforced by src/__tests__/compatibility.test.ts.
 const MECHANICAL_SHIFT_ACTUATIONS: ReadonlySet<string> = new Set([
   'shimano_mtb_12_mech',
   'shimano_road_12_mech',
-  'shimano_linkglide_11_mech',
+  'shimano_road_1_4_mech',
+  'shimano_road_toggle_front_mech',
+  'shimano_linkglide_mech',
+  'shimano_cues_flat_mech',
   'sram_t_type_mech',
   'microshift_advent_x',
 ]);

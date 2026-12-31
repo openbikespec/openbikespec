@@ -46,6 +46,10 @@
       {
         "role": "chain_profile",
         "spec": "shimano_hg_plus_12"
+      },
+      {
+        "role": "cassette_indexing",
+        "spec": "shimano_hg_plus"
       }
     ],
     "provenance": {

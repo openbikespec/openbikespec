@@ -492,6 +492,7 @@ export interface InterfaceRoleDefinition {
   positions?: string[];
   description: string;
   canonicalSpecs?: string[];
+  actuationBySpec?: Record<string, 'mechanical' | 'electronic'>;
   specPattern?: string;
   exampleSpecs: string[];
   optionalParams?: string[];

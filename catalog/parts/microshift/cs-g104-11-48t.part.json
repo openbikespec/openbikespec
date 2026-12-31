@@ -22,6 +22,10 @@
       {
         "role": "chain_profile",
         "spec": "standard_10"
+      },
+      {
+        "role": "cassette_indexing",
+        "spec": "hg"
       }
     ],
     "provenance": {

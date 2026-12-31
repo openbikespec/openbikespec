@@ -27,6 +27,10 @@
       {
         "role": "freehub",
         "spec": "HG-L2"
+      },
+      {
+        "role": "cassette_indexing",
+        "spec": "shimano_hg_plus"
       }
     ],
     "provenance": {

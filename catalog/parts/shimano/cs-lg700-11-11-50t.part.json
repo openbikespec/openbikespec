@@ -26,6 +26,10 @@
       {
         "role": "chain_profile",
         "spec": "standard_11"
+      },
+      {
+        "role": "cassette_indexing",
+        "spec": "shimano_linkglide"
       }
     ],
     "provenance": {

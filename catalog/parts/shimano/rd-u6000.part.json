@@ -32,11 +32,15 @@
       {
         "role": "shift_actuation",
         "position": "rear",
-        "spec": "shimano_linkglide_11_mech"
+        "spec": "shimano_linkglide_mech"
       },
       {
         "role": "chain_profile",
         "spec": "standard_11"
+      },
+      {
+        "role": "cassette_indexing",
+        "spec": "shimano_linkglide"
       }
     ],
     "rearDerailleur": {

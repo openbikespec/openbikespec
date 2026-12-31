@@ -206,7 +206,7 @@ describe('Trek Marlin Gen 3 frameset', () => {
       },
       interfaces: [
         { role: 'front_derailleur_mount', spec: 'clamp_34.9' },
-        { role: 'shift_actuation', position: 'front', spec: 'shimano_linkglide_11_mech' },
+        { role: 'shift_actuation', position: 'front', spec: 'shimano_cues_flat_mech' },
         { role: 'chain_profile', spec: 'standard_11' },
       ],
     };
@@ -307,7 +307,7 @@ describe('Trek Marlin Gen 3 frameset', () => {
       frontDerailleur: { supportedSpeeds: [11], maxChainringTeeth: 36 },
       interfaces: [
         { role: 'front_derailleur_mount', spec: 'clamp_34.9' },
-        { role: 'shift_actuation', position: 'front', spec: 'shimano_linkglide_11_mech' },
+        { role: 'shift_actuation', position: 'front', spec: 'shimano_cues_flat_mech' },
         { role: 'chain_profile', spec: 'standard_11' },
       ],
     };

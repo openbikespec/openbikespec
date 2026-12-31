@@ -34,6 +34,10 @@
       {
         "role": "chain_profile",
         "spec": "sram_eagle_12"
+      },
+      {
+        "role": "cassette_indexing",
+        "spec": "sram_eagle"
       }
     ],
     "rearDerailleur": {

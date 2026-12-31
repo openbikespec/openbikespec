@@ -11,7 +11,7 @@
 * **Require real records:** Add a new canonical `Interface.role`, `Mount`, or `Part.type` only alongside verified catalog records that use it.
 * **Model real mating joints:** Each `Interface.role` must define one concrete two-part mechanical joint with canonical `spec` tokens.
 * **Defer speculative roles:** Do not add placeholder roles until concrete mating hardware enters the `Catalog`.
-* **Pairwise drivetrain and brake joints:** `interfaces.json` registers `brake_actuation`, `shift_actuation`, `chain_profile`, `control_clamp`, and `front_derailleur_mount` for pairwise compatibility checks. Structured checks cover derailleur speeds, cog capacity, rotor thickness, rim-tire limits, and bottom bracket shell widths.
+* **Pairwise drivetrain and brake joints:** `interfaces.json` registers `brake_actuation`, `shift_actuation`, `chain_profile`, `cassette_indexing`, `control_clamp`, and `front_derailleur_mount` for pairwise compatibility checks. Structured checks cover derailleur speeds, cog capacity, rotor thickness, rim-tire limits, and bottom bracket shell widths.
 * **Keep descriptive metadata open:** Do not police `discipline`, `material`, or `tags` in Layer 2.
 
 ## Layer 3 Reference Engine Policy
@@ -33,7 +33,6 @@ Delete entries once resolved; `git log` holds history. Do not log Application La
 * **Hooked versus hookless tire max pressure:** Continental Terra Speed (`5.0` vs `3.5 bar`) and Rene Herse Hurricane Ridge (`5.2` vs `4.0 bar`) split pressure limits. Defer a hooked-pressure field until Layer 3 compares `maxHooklessPressureBar` against `rim.params.maxTirePressureBar`.
 * **Headset external stack height:** Cane Creek 40 publishes `8 mm` upper and `4 mm` lower stack. Wait for a second headset family and frame stack limits before structuring.
 * **Proprietary-steerer OEM `stockForkId`:** Giant TCR Advanced Pro Gen 10 and Specialized Diverge 4 Carbon omit `stockForkId` because fork `Part` records require canonical round `steerer` and `SHIS` `crown_race`.
-* **LINKGLIDE versus HG 11-speed cassette cog pitch:** `standard_11` shares chains across Shimano HG 11-speed and LINKGLIDE, while cassette cog pitches differ. Separate cassette indexing before adding HG 11-speed cassettes.
 * **Rack mount compatibility:** Tubus touring racks omit `interfaces` until the specification defines a verified frame-to-rack mating role.
 * **Migrated family note deduplication:** Several converted `FrameFamily` and `PartFamily` records (Canyon Endurace CF R129, Chromag Rootdown, and SON 28) repeat trailing prose across variants. Tighten shared prose into `base.notes` and concise `variantNote` entries in a dedicated editorial pass.
 

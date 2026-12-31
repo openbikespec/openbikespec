@@ -12,6 +12,7 @@ import {
   PART_TYPES,
   SPEC_VERSION,
   getInterfaceRoleDefinition,
+  getShiftActuationType,
   isCanonicalInterfaceSpec,
   isKnownInterfaceParam,
   validateCatalogRecord,
@@ -84,12 +85,31 @@ describe('OpenBikeSpec registries, validator, and catalog hygiene', () => {
     expect(isCanonicalInterfaceSpec('brake_actuation', 'hydraulic_dot')).toBe(false);
     expect(INTERFACE_ROLES.has('shift_actuation')).toBe(true);
     expect(isCanonicalInterfaceSpec('shift_actuation', 'shimano_mtb_12_mech')).toBe(true);
-    expect(isCanonicalInterfaceSpec('shift_actuation', 'shimano_linkglide_11_mech')).toBe(true);
+    expect(isCanonicalInterfaceSpec('shift_actuation', 'shimano_linkglide_mech')).toBe(true);
+    expect(isCanonicalInterfaceSpec('shift_actuation', 'shimano_linkglide_11_mech')).toBe(false);
+    expect(isCanonicalInterfaceSpec('shift_actuation', 'microshift_advent_x')).toBe(true);
+    expect(isCanonicalInterfaceSpec('shift_actuation', 'shimano_road_1_4_mech')).toBe(true);
+    expect(isCanonicalInterfaceSpec('shift_actuation', 'shimano_road_toggle_front_mech')).toBe(true);
+    expect(isCanonicalInterfaceSpec('shift_actuation', 'shimano_cues_flat_mech')).toBe(true);
     expect(isCanonicalInterfaceSpec('shift_actuation', 'sram_t_type_mech')).toBe(true);
+    expect(getShiftActuationType('microshift_advent_x')).toBe('mechanical');
+    expect(getShiftActuationType('shimano_di2_12')).toBe('electronic');
+    expect(getShiftActuationType('sram_axs')).toBe('electronic');
     expect(INTERFACE_ROLES.has('chain_profile')).toBe(true);
     expect(isCanonicalInterfaceSpec('chain_profile', 'sram_t_type_12')).toBe(true);
     expect(isCanonicalInterfaceSpec('chain_profile', 'shimano_hg_plus_12')).toBe(true);
     expect(isCanonicalInterfaceSpec('chain_profile', 'standard_11')).toBe(true);
+    expect(INTERFACE_ROLES.has('cassette_indexing')).toBe(true);
+    for (const token of [
+      'hg',
+      'shimano_hg_plus',
+      'shimano_linkglide',
+      'sram_eagle',
+      'sram_flattop',
+      'sram_t_type',
+    ]) {
+      expect(isCanonicalInterfaceSpec('cassette_indexing', token), token).toBe(true);
+    }
 
     expect(BAR_STYLES.has('flat-bar')).toBe(true);
     expect(BAR_STYLES.has('drop-bar')).toBe(true);
@@ -1049,6 +1069,7 @@ describe('OpenBikeSpec registries, validator, and catalog hygiene', () => {
           interfaces: [
             { role: 'freehub', spec: 'HG-11' },
             { role: 'freehub', spec: 'HG-L2' },
+            { role: 'cassette_indexing', spec: 'shimano_hg_plus' },
           ],
           sourceUrl: 'https://example.com/cassette',
           asOf: '2026-12-20',
@@ -1586,6 +1607,7 @@ describe('OpenBikeSpec registries, validator, and catalog hygiene', () => {
             { role: 'derailleur_hanger', spec: 'standard' },
             { role: 'shift_actuation', position: 'rear', spec: 'shimano_mtb_12_mech' },
             { role: 'chain_profile', spec: 'shimano_hg_plus_12' },
+            { role: 'cassette_indexing', spec: 'shimano_hg_plus' },
           ],
           sourceUrl: 'https://example.com/rd',
           asOf: '2026-12-31',
@@ -1610,6 +1632,7 @@ describe('OpenBikeSpec registries, validator, and catalog hygiene', () => {
           interfaces: [
             { role: 'freehub', spec: 'HG' },
             { role: 'chain_profile', spec: 'standard_11' },
+            { role: 'cassette_indexing', spec: 'shimano_linkglide' },
           ],
           sourceUrl: 'https://example.com/cas',
           asOf: '2026-12-31',
@@ -1625,7 +1648,7 @@ describe('OpenBikeSpec registries, validator, and catalog hygiene', () => {
         name: 'Rear Shifter',
         type: 'shifter',
         shifter: { rearSpeeds: 10 },
-        interfaces: [{ role: 'shift_actuation', position: 'rear', spec: 'shimano_linkglide_11_mech' }],
+        interfaces: [{ role: 'shift_actuation', position: 'rear', spec: 'shimano_linkglide_mech' }],
       },
       {
         name: 'Paired Shifter Kit',
@@ -1655,7 +1678,7 @@ describe('OpenBikeSpec registries, validator, and catalog hygiene', () => {
         name: 'Front-Only Shifter',
         type: 'shifter',
         shifter: { rearSpeeds: 10 },
-        interfaces: [{ role: 'shift_actuation', position: 'front', spec: 'shimano_linkglide_11_mech' }],
+        interfaces: [{ role: 'shift_actuation', position: 'front', spec: 'shimano_linkglide_mech' }],
       },
     });
     expect(frontOnlyShifter.valid).toBe(false);

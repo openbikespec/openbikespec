@@ -318,22 +318,40 @@
     },
     {
       "role": "shift_actuation",
-      "matingPair": "Shifter <-> Rear derailleur",
+      "matingPair": "Shifter <-> Rear or front derailleur",
       "positions": ["front", "rear"],
-      "description": "Shifter-to-derailleur mechanical cable pull ratio or wireless protocol standard.",
+      "description": "Shifter-to-derailleur mechanical cable pull ratio or wireless protocol standard. Use shimano_road_1_4_mech on position \"rear\" (1.4 rear pull: Tiagra 4700, GRX 10s, 11s Road/GRX), shimano_road_toggle_front_mech on position \"front\" (toggle-link front pull: R7000/R8000/R9100/RX400/RX810, distinct from legacy long-arm FD-4700), and shimano_cues_flat_mech on position \"front\" (CUES flat-bar 2x front pull). actuationBySpec classifies each canonical spec as mechanical or electronic.",
       "canonicalSpecs": [
         "shimano_mtb_12_mech",
         "shimano_road_12_mech",
-        "shimano_linkglide_11_mech",
+        "shimano_road_1_4_mech",
+        "shimano_road_toggle_front_mech",
+        "shimano_linkglide_mech",
+        "shimano_cues_flat_mech",
         "shimano_di2_12",
         "sram_t_type_mech",
         "sram_axs",
         "microshift_advent_x"
       ],
+      "actuationBySpec": {
+        "shimano_mtb_12_mech": "mechanical",
+        "shimano_road_12_mech": "mechanical",
+        "shimano_road_1_4_mech": "mechanical",
+        "shimano_road_toggle_front_mech": "mechanical",
+        "shimano_linkglide_mech": "mechanical",
+        "shimano_cues_flat_mech": "mechanical",
+        "sram_t_type_mech": "mechanical",
+        "microshift_advent_x": "mechanical",
+        "shimano_di2_12": "electronic",
+        "sram_axs": "electronic"
+      },
       "exampleSpecs": [
         "shimano_mtb_12_mech",
         "shimano_road_12_mech",
-        "shimano_linkglide_11_mech",
+        "shimano_road_1_4_mech",
+        "shimano_road_toggle_front_mech",
+        "shimano_linkglide_mech",
+        "shimano_cues_flat_mech",
         "shimano_di2_12",
         "sram_t_type_mech",
         "sram_axs",
@@ -341,10 +359,12 @@
       ],
       "standards": [
         { "name": "Shimano 12-speed MTB / Road-GRX mechanical actuation" },
-        { "name": "Shimano LINKGLIDE 11-speed mechanical actuation (CUES U6000/U8000, Deore XT M8130)" },
+        { "name": "Shimano 1.4 rear pull (Tiagra 4700, GRX 10s, 11s Road/GRX) / toggle-link front mechanical actuation" },
+        { "name": "Shimano LINKGLIDE mechanical actuation (9/10/11-speed CUES, Deore XT M8130)" },
+        { "name": "Shimano CUES flat-bar 2x front mechanical actuation" },
         { "name": "Shimano 12-speed wireless/EW-SD300 Di2 (105 R7170, Ultegra R8170, Dura-Ace R9270, GRX RX825)" },
         { "name": "SRAM T-Type mechanical / AXS wireless protocol" },
-        { "name": "microSHIFT ADVENT X 10-speed actuation" }
+        { "name": "microSHIFT ADVENT X / Sword mechanical actuation" }
       ]
     },
     {
@@ -371,6 +391,31 @@
         { "name": "Shimano 12-speed Hyperglide+" },
         { "name": "SRAM Eagle 12-speed / Eagle Transmission T-Type / Road Flattop (12/13-speed)" },
         { "name": "ISO 9633 10/11-speed bicycle chain (including Shimano HG 11-speed and LINKGLIDE)" }
+      ]
+    },
+    {
+      "role": "cassette_indexing",
+      "matingPair": "Cassette <-> Rear derailleur",
+      "description": "Cog-pitch family matched between cassettes and rear derailleurs. Tokens identify the pitch family only; speed count lives in cassette.speeds and derailleur supportedSpeeds. Separates systems sharing a chain_profile (such as hg and shimano_linkglide on standard_11).",
+      "canonicalSpecs": [
+        "hg",
+        "shimano_hg_plus",
+        "shimano_linkglide",
+        "sram_eagle",
+        "sram_flattop",
+        "sram_t_type"
+      ],
+      "exampleSpecs": [
+        "hg",
+        "shimano_hg_plus",
+        "shimano_linkglide",
+        "sram_eagle",
+        "sram_flattop",
+        "sram_t_type"
+      ],
+      "standards": [
+        { "name": "Shimano HG (road/MTB 9-11s, including CS-HG700-11) / Hyperglide+ 12s / LINKGLIDE" },
+        { "name": "SRAM Eagle / Eagle Transmission T-Type / Road Flattop (12/13s)" }
       ]
     },
     {

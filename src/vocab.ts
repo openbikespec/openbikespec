@@ -24,10 +24,16 @@ const specPatternByRole = new Map<string, RegExp>();
 const allowedPositionsByRole = new Map<string, ReadonlySet<string>>();
 const optionalParamsByRole = new Map<string, ReadonlySet<string>>();
 const paramPatternsByRole = new Map<string, ReadonlyMap<string, RegExp>>();
+const actuationByShiftSpec = new Map<string, 'mechanical' | 'electronic'>();
 
 for (const entry of INTERFACE_REGISTRY.roles) {
   if (entry.canonicalSpecs && entry.canonicalSpecs.length > 0) {
     canonicalSpecsByRole.set(entry.role, new Set(entry.canonicalSpecs));
+  }
+  if (entry.actuationBySpec) {
+    for (const [spec, actuation] of Object.entries(entry.actuationBySpec)) {
+      actuationByShiftSpec.set(spec, actuation);
+    }
   }
   if (entry.specPattern) {
     specPatternByRole.set(entry.role, new RegExp(entry.specPattern));
@@ -77,6 +83,10 @@ export function isKnownInterfaceParam(role: string, paramKey: string): boolean {
 
 export function getInterfaceParamPattern(role: string, paramKey: string): RegExp | undefined {
   return paramPatternsByRole.get(role)?.get(paramKey);
+}
+
+export function getShiftActuationType(spec: string): 'mechanical' | 'electronic' | undefined {
+  return actuationByShiftSpec.get(spec);
 }
 
 /**

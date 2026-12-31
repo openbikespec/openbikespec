@@ -6,6 +6,7 @@ import {
   resolveBikeInterfaces,
 } from '../compatibility.js';
 import type { Interface } from '../types.js';
+import { getInterfaceRoleDefinition, getShiftActuationType } from '../vocab.js';
 
 describe('interface matching and bundle compatibility', () => {
   const frameInterfaces: Interface[] = [
@@ -2235,5 +2236,58 @@ describe('interface matching and bundle compatibility', () => {
     };
     const cas13 = { name: '13s Cassette', type: 'cassette', cassette: { speeds: 13 } };
     expect(evaluateBundleCompatibility([axsPod, rd13, cas13], undefined).status).toBe('compatible');
+  });
+
+  it('mismatches cassette_indexing across shared chain_profile and keeps shift_actuation parity with registry', () => {
+    const hgCassette = {
+      name: '11s HG Road Cassette',
+      type: 'cassette',
+      cassette: { speeds: 11 },
+      interfaces: [
+        { role: 'freehub', spec: 'HG-11' },
+        { role: 'chain_profile', spec: 'standard_11' },
+        { role: 'cassette_indexing', spec: 'hg' },
+      ],
+    };
+    const linkglideRd = {
+      name: 'LINKGLIDE RD',
+      type: 'rear_derailleur',
+      rearDerailleur: { supportedSpeeds: [11] },
+      interfaces: [
+        { role: 'derailleur_hanger', spec: 'standard' },
+        { role: 'shift_actuation', position: 'rear' as const, spec: 'shimano_linkglide_mech' },
+        { role: 'chain_profile', spec: 'standard_11' },
+        { role: 'cassette_indexing', spec: 'shimano_linkglide' },
+      ],
+    };
+    const res = evaluateBundleCompatibility([hgCassette, linkglideRd], undefined);
+    expect(res.status).toBe('mismatch');
+    expect(res.mismatches.map((m) => m.comparison.role)).toEqual(['cassette_indexing']);
+
+    // Registry parity: compatibility.ts mirrors interfaces.json shift_actuation.actuationBySpec
+    const shiftDef = getInterfaceRoleDefinition('shift_actuation');
+    const canonicalSpecs = shiftDef?.canonicalSpecs ?? [];
+    expect(canonicalSpecs.length).toBeGreaterThan(0);
+    const electronicOnlyFrame = {
+      drivetrain: { mechanicalShiftingCompatible: false },
+    };
+    for (const spec of canonicalSpecs) {
+      const actuation = getShiftActuationType(spec);
+      expect(actuation === 'mechanical' || actuation === 'electronic', spec).toBe(true);
+      const shifter = {
+        name: `Shifter (${spec})`,
+        type: 'shifter',
+        interfaces: [{ role: 'shift_actuation', spec }],
+      };
+      const check = evaluateBuildCompatibility([shifter], { frame: electronicOnlyFrame });
+      if (actuation === 'mechanical') {
+        expect(check.status, spec).toBe('mismatch');
+        expect(check.mismatches.map((m) => m.comparison.key), spec).toEqual([
+          'drivetrain::mechanical_shifting',
+        ]);
+      } else {
+        expect(check.mismatches, spec).toEqual([]);
+      }
+    }
   });
 });
