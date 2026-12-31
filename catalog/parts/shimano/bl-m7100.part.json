@@ -1,0 +1,36 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/shimano/bl-m7100",
+    "name": "SLX BL-M7100 Hydraulic Brake Lever (single side)",
+    "type": "brake_lever",
+    "tags": [
+      "mtb",
+      "hydraulic",
+      "mineral-oil"
+    ],
+    "brand": "Shimano",
+    "model": "SLX BL-M7100",
+    "sku": "BL-M7100",
+    "specs": "2-finger hydraulic disc brake lever, Servo Wave, Shimano mineral oil, open clamp band, I-SPEC EV compatible (20 deg rotation adjust), toolless reach adjust, straight SM-BH90-SBM hose joint, J-Kit OEM spec, funnel bleeding",
+    "weightGrams": 107,
+    "weightSource": "claimed",
+    "interfaces": [
+      {
+        "role": "brake_actuation",
+        "spec": "hydraulic_mineral_shimano"
+      },
+      {
+        "role": "control_clamp",
+        "spec": "22.2"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://productinfo.shimano.com/en/product/BL-M7100",
+    "asOf": "2026-12-31",
+    "notes": "Single-side lever (product slides show BL-M7100 (Left) and BL-M7100 (Right); exploded view EV-BL-M7100-4595C lists replacement lever blade units Y2S798010 right and Y2S798020 left); pair requires quantity 2. Claimed average weight 107 g from Shimano official specification table. No free stroke adjust. Compatible with clamp band and I-SPEC EV (not I-SPEC B or I-SPEC II). Recommended brake calipers: BR-M7100, BR-M7110-R, BR-M7120. Recommended brake hose kit: SM-BH90-SBM (straight hose joint). Clamp mounting screw M5 x 18 (4-6 N·m); bleed screw M5 x 4.7 with TL-BR003 funnel. Uses SHIMANO Hydraulic Mineral Oil (confirmed in DM-BROIL-03)."
+  }
+}
