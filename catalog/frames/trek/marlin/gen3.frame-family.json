@@ -1,0 +1,519 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "frame_family",
+  "frameFamily": {
+    "base": {
+      "brand": "Trek",
+      "model": "Marlin",
+      "revision": "gen3",
+      "discipline": "trail",
+      "material": "aluminum",
+      "tags": [
+        "mtb",
+        "xc",
+        "trail",
+        "hardtail",
+        "aluminum",
+        "qr-135",
+        "bsa"
+      ],
+      "barStyle": "flat-bar",
+      "weightGrams": null,
+      "maxSystemWeightKg": 136,
+      "forkTravelRangeMm": {
+        "max": 120
+      },
+      "geometry": {
+        "headTubeAngleDeg": 66.5,
+        "seatTubeAngleDeg": 74
+      },
+      "clearances": [
+        {
+          "bsdMm": 622,
+          "position": "rear",
+          "maxTireWidthMm": 61,
+          "withFrontDerailleurMm": 56
+        }
+      ],
+      "drivetrain": {
+        "frontDerailleurCompatible": true,
+        "maxChainring1xTeeth": 34,
+        "maxChainring2xTeeth": 36,
+        "chainlineRangeMm": {
+          "min": 49,
+          "max": 52
+        },
+        "mechanicalShiftingCompatible": true
+      },
+      "mounts": [
+        {
+          "location": "down_tube",
+          "kind": "boss",
+          "bolts": 2,
+          "count": 1
+        },
+        {
+          "location": "seat_tube",
+          "kind": "boss",
+          "bolts": 2,
+          "count": 1
+        },
+        {
+          "location": "rear_dropout",
+          "kind": "rack",
+          "note": "Integrated rear rack mounts"
+        }
+      ],
+      "interfaces": [
+        {
+          "role": "axle",
+          "position": "rear",
+          "spec": "QR-135",
+          "note": "135x5mm ThruSkew closed dropout using standard 135mm rear hub and 173x5mm ThruSkew skewer (PN W5294991, switch lever W5280203, 6 Nm)."
+        },
+        {
+          "role": "bottom_bracket",
+          "spec": "BSA-73",
+          "note": "BSA 73mm threaded shell; compatible with 30mm spindles (verify crank/BB compatibility)."
+        },
+        {
+          "role": "headset",
+          "position": "upper",
+          "spec": "ZS44/28.6"
+        },
+        {
+          "role": "headset",
+          "position": "lower",
+          "spec": "ZS44/30"
+        },
+        {
+          "role": "headset",
+          "position": "lower",
+          "spec": "EC44/40"
+        },
+        {
+          "role": "brake_mount",
+          "position": "rear",
+          "spec": "post_mount",
+          "params": {
+            "nativeRotorMm": 160,
+            "maxRotorMm": 180
+          }
+        },
+        {
+          "role": "derailleur_hanger",
+          "spec": "standard",
+          "note": "Conventional hanger W5260077 with screw W5270010 (1.5 Nm); non-UDH."
+        }
+      ],
+      "provenance": {
+        "originCountries": []
+      },
+      "sourceUrl": "https://www.trekbikes.com/us/en_US/bikes/mountain-bikes/cross-country-mountain-bikes/marlin/f/F321/marlin-gen-3-frameset/37982/",
+      "asOf": "2026-12-31",
+      "notes": "Trek Marlin Gen 3 (MY2023-2025) Alpha Silver Aluminum hardtail frameset (SKU 37982). Bare frame weight and country of manufacture are unpublished (complete Marlin 7 Gen 3 SKU 41217 size M claimed weight 15.03 kg with TLR sealant, no tubes). Combined bicycle, rider, and cargo weight limit 136 kg (300 lb). Straight 44mm head tube uses ZS44/28.6 upper and ZS44/30 lower (1-1/8 in straight steerer) or EC44/40 lower (Trek PN 5304967 / FSA Orbit ITA external lower cup for 1-1/8 to 1-1/2 in tapered steerer; Service Manual p. 6 lists a 13mm external lower bearing cup whereas Trek PN 5304967 product page spec table lists Stack height: 30mm with Headset type upper: Lower only). maxForkAxleToCrownMm is omitted on XS-XXL because Trek publishes cup-inclusive Axle to Race limits rather than bare unsagged fork A2C and PN 5304967 lower-cup stack conflicts across OEM pages. Rear 135x5mm ThruSkew closed dropout (PN W5294991 skewer, 6 Nm) uses standard QR-135 rear hub; conventional hanger W5260077 (non-UDH). BSA 73mm threaded BB supports 30mm spindles. Drivetrain limits: 1x 49mm chainline 22-32T, 1x 52mm chainline 22-34T, 2x 49mm chainline 22-36T (36/22T); exact front derailleur mount spec is unpublished. Rear tire clearance with a front derailleur is set conservatively to 56mm (2.2 in) across all sizes per Trek FAQ marlin-22 and Service Manual p. 6 footnote ** (Service Manual p. 6 table lists 29x2.4 for 2x M-XXL, conflicting with footnote ** and the FAQ). Internal routing accommodates EITHER a front derailleur OR an internal 31.6mm dropper post (not both simultaneously); seatpost clamp OD 36.2mm (Service Manual) / 36.4mm (frameset spec table). Rear post_mount 160mm native; chainstay integrated kickstand mount (Bontrager PN 562609) and rear dropout rack mounts."
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/frame/trek/marlin/gen3/xxs",
+        "name": "Trek Marlin Gen 3 (XXS)",
+        "sku": "5288503",
+        "sizeLabel": "XXS",
+        "riderHeightMm": {
+          "min": 1350,
+          "max": 1450
+        },
+        "forkTravelRangeMm": {
+          "max": 100
+        },
+        "maxForkAxleToCrownMm": 478,
+        "geometry": {
+          "stackMm": 544,
+          "reachMm": 365,
+          "seatTubeAngleActualDeg": 74,
+          "bbDropMm": 38,
+          "bbHeightMm": 302,
+          "chainstayLengthMm": 433,
+          "headTubeLengthMm": 90,
+          "seatTubeLengthCtMm": 320,
+          "effectiveTopTubeMm": 521,
+          "wheelbaseMm": 1060,
+          "standoverMm": 650,
+          "fork": {
+            "offsetMm": 40,
+            "axleToCrownMm": 478,
+            "travelMm": 80
+          }
+        },
+        "clearances": [
+          {
+            "bsdMm": 559,
+            "position": "rear",
+            "maxTireWidthMm": 61,
+            "withFrontDerailleurMm": 56
+          },
+          {
+            "bsdMm": 584,
+            "position": "rear",
+            "maxTireWidthMm": 61,
+            "withFrontDerailleurMm": 56
+          }
+        ],
+        "mounts": [
+          {
+            "location": "down_tube",
+            "kind": "boss",
+            "bolts": 2,
+            "count": 1
+          },
+          {
+            "location": "rear_dropout",
+            "kind": "rack",
+            "note": "Integrated rear rack mounts"
+          }
+        ],
+        "interfaces": [
+          {
+            "role": "brake_mount",
+            "position": "rear",
+            "spec": "post_mount",
+            "params": {
+              "nativeRotorMm": 160,
+              "maxRotorMm": 160
+            }
+          },
+          {
+            "role": "seatpost",
+            "spec": "31.6",
+            "params": {
+              "diameterMm": 31.6,
+              "maxInsertionMm": 200,
+              "dropperRouting": "internal"
+            }
+          }
+        ],
+        "variantNote": "Curved top tube; rider inseam 640-680mm. 26 in (559mm BSD) stock wheel or 27.5 in (584mm BSD) rear wheel (2.4 in / 61mm 1x, 2.2 in / 56mm 2x) when paired with a 27.5-compatible fork. 100mm max fork travel / 478mm max A2C (80mm reference fork on Marlin 7/8; 100mm 26-only on Marlin 6); 160mm max rear rotor; omits seat tube bottle mount for 200mm max seatpost insertion."
+      },
+      {
+        "id": "openbikespec.org/frame/trek/marlin/gen3/xs",
+        "name": "Trek Marlin Gen 3 (XS)",
+        "sku": "5288504",
+        "sizeLabel": "XS",
+        "riderHeightMm": {
+          "min": 1450,
+          "max": 1550
+        },
+        "geometry": {
+          "stackMm": 563,
+          "reachMm": 390,
+          "seatTubeAngleActualDeg": 73.8,
+          "bbDropMm": 45,
+          "bbHeightMm": 313,
+          "chainstayLengthMm": 433,
+          "headTubeLengthMm": 90,
+          "seatTubeLengthCtMm": 340,
+          "effectiveTopTubeMm": 551,
+          "wheelbaseMm": 1092,
+          "standoverMm": 658,
+          "fork": {
+            "offsetMm": 42,
+            "travelMm": 100
+          }
+        },
+        "clearances": [
+          {
+            "bsdMm": 584,
+            "position": "rear",
+            "maxTireWidthMm": 61,
+            "withFrontDerailleurMm": 56
+          }
+        ],
+        "mounts": [
+          {
+            "location": "down_tube",
+            "kind": "boss",
+            "bolts": 2,
+            "count": 1
+          },
+          {
+            "location": "rear_dropout",
+            "kind": "rack",
+            "note": "Integrated rear rack mounts"
+          }
+        ],
+        "interfaces": [
+          {
+            "role": "seatpost",
+            "spec": "31.6",
+            "params": {
+              "diameterMm": 31.6,
+              "maxInsertionMm": 200,
+              "dropperRouting": "internal"
+            }
+          }
+        ],
+        "variantNote": "Curved top tube; rider inseam 690-730mm. 27.5 in (584mm BSD) wheel (2.4 in / 61mm 1x, 2.2 in / 56mm 2x); 120mm max fork travel. Bare fork reference axleToCrownMm is unpublished on Trek geometry tables and omitted because Service Manual 510mm Recommended Axle to Race conflicts with the published stack (563mm) and wheelbase (1092mm), which imply ~491mm bare A2C plus ~2mm ZS44 lower cup. maxForkAxleToCrownMm is omitted because Service Manual lists 523mm* cup-inclusive max axle-to-race (with 5304967 external lower cup) while Trek FAQ marlin-22 lists 510mm max axle-to-race. 180mm max rear rotor; omits seat tube bottle mount for 200mm max seatpost insertion."
+      },
+      {
+        "id": "openbikespec.org/frame/trek/marlin/gen3/s",
+        "name": "Trek Marlin Gen 3 (S)",
+        "sku": "5288505",
+        "sizeLabel": "S",
+        "riderHeightMm": {
+          "min": 1550,
+          "max": 1650
+        },
+        "geometry": {
+          "stackMm": 572,
+          "reachMm": 415,
+          "seatTubeAngleActualDeg": 73.8,
+          "bbDropMm": 45,
+          "bbHeightMm": 313,
+          "chainstayLengthMm": 433,
+          "headTubeLengthMm": 100,
+          "seatTubeLengthCtMm": 370,
+          "effectiveTopTubeMm": 579,
+          "wheelbaseMm": 1121,
+          "standoverMm": 692,
+          "fork": {
+            "offsetMm": 42,
+            "travelMm": 100
+          }
+        },
+        "clearances": [
+          {
+            "bsdMm": 584,
+            "position": "rear",
+            "maxTireWidthMm": 61,
+            "withFrontDerailleurMm": 56
+          }
+        ],
+        "mounts": [
+          {
+            "location": "down_tube",
+            "kind": "boss",
+            "bolts": 2,
+            "count": 1
+          },
+          {
+            "location": "rear_dropout",
+            "kind": "rack",
+            "note": "Integrated rear rack mounts"
+          }
+        ],
+        "interfaces": [
+          {
+            "role": "seatpost",
+            "spec": "31.6",
+            "params": {
+              "diameterMm": 31.6,
+              "maxInsertionMm": 200,
+              "dropperRouting": "internal"
+            }
+          }
+        ],
+        "variantNote": "Straight top tube; rider inseam 740-780mm. 27.5 in (584mm BSD) wheel (2.4 in / 61mm 1x, 2.2 in / 56mm 2x); 120mm max fork travel. Bare fork reference axleToCrownMm is unpublished on Trek geometry tables and omitted because Service Manual 510mm Recommended Axle to Race conflicts with the published stack (572mm) and wheelbase (1121mm), which imply ~491mm bare A2C plus ~2mm ZS44 lower cup. maxForkAxleToCrownMm is omitted because Service Manual lists 523mm* cup-inclusive max axle-to-race (with 5304967 external lower cup) while Trek FAQ marlin-22 lists 510mm max axle-to-race. 180mm max rear rotor; omits seat tube bottle mount for 200mm max seatpost insertion."
+      },
+      {
+        "id": "openbikespec.org/frame/trek/marlin/gen3/m",
+        "name": "Trek Marlin Gen 3 (M)",
+        "sku": "5288506",
+        "sizeLabel": "M",
+        "riderHeightMm": {
+          "min": 1650,
+          "max": 1770
+        },
+        "geometry": {
+          "stackMm": 609,
+          "reachMm": 440,
+          "seatTubeAngleActualDeg": 73.4,
+          "bbDropMm": 60,
+          "bbHeightMm": 308,
+          "chainstayLengthMm": 438,
+          "headTubeLengthMm": 105,
+          "seatTubeLengthCtMm": 420,
+          "effectiveTopTubeMm": 615,
+          "wheelbaseMm": 1163,
+          "standoverMm": 747,
+          "fork": {
+            "offsetMm": 46,
+            "axleToCrownMm": 512,
+            "travelMm": 100
+          }
+        },
+        "interfaces": [
+          {
+            "role": "seatpost",
+            "spec": "31.6",
+            "params": {
+              "diameterMm": 31.6,
+              "maxInsertionMm": 216,
+              "dropperRouting": "internal"
+            }
+          }
+        ],
+        "variantNote": "Straight top tube; rider inseam 790-830mm. 29 in (622mm BSD) wheel (2.4 in / 61mm 1x, conservatively 2.2 in / 56mm 2x per Trek FAQ marlin-22 and Service Manual footnote **; Service Manual p. 6 table prints 29x2.4 for 2x M-XXL); 120mm max fork travel (540mm* cup-inclusive max axle-to-race with 5304967 cup; bare maxForkAxleToCrownMm omitted); 180mm max rear rotor; 216mm max seatpost insertion."
+      },
+      {
+        "id": "openbikespec.org/frame/trek/marlin/gen3/ml",
+        "name": "Trek Marlin Gen 3 (ML)",
+        "sku": "5288507",
+        "sizeLabel": "ML",
+        "riderHeightMm": {
+          "min": 1730,
+          "max": 1800
+        },
+        "geometry": {
+          "stackMm": 614,
+          "reachMm": 455,
+          "seatTubeAngleActualDeg": 73.4,
+          "bbDropMm": 60,
+          "bbHeightMm": 308,
+          "chainstayLengthMm": 438,
+          "headTubeLengthMm": 110,
+          "seatTubeLengthCtMm": 435,
+          "effectiveTopTubeMm": 631,
+          "wheelbaseMm": 1180,
+          "standoverMm": 759,
+          "fork": {
+            "offsetMm": 46,
+            "axleToCrownMm": 512,
+            "travelMm": 100
+          }
+        },
+        "interfaces": [
+          {
+            "role": "seatpost",
+            "spec": "31.6",
+            "params": {
+              "diameterMm": 31.6,
+              "maxInsertionMm": 240,
+              "dropperRouting": "internal"
+            }
+          }
+        ],
+        "variantNote": "Straight top tube; rider inseam 810-860mm. 29 in (622mm BSD) wheel (2.4 in / 61mm 1x, conservatively 2.2 in / 56mm 2x per Trek FAQ marlin-22 and Service Manual footnote **; Service Manual p. 6 table prints 29x2.4 for 2x M-XXL); 120mm max fork travel (540mm* cup-inclusive max axle-to-race with 5304967 cup; bare maxForkAxleToCrownMm omitted); 180mm max rear rotor; 240mm max seatpost insertion."
+      },
+      {
+        "id": "openbikespec.org/frame/trek/marlin/gen3/l",
+        "name": "Trek Marlin Gen 3 (L)",
+        "sku": "5288508",
+        "sizeLabel": "L",
+        "riderHeightMm": {
+          "min": 1770,
+          "max": 1880
+        },
+        "geometry": {
+          "stackMm": 618,
+          "reachMm": 470,
+          "seatTubeAngleActualDeg": 73.4,
+          "bbDropMm": 60,
+          "bbHeightMm": 308,
+          "chainstayLengthMm": 438,
+          "headTubeLengthMm": 115,
+          "seatTubeLengthCtMm": 450,
+          "effectiveTopTubeMm": 647,
+          "wheelbaseMm": 1197,
+          "standoverMm": 771,
+          "fork": {
+            "offsetMm": 46,
+            "axleToCrownMm": 512,
+            "travelMm": 100
+          }
+        },
+        "interfaces": [
+          {
+            "role": "seatpost",
+            "spec": "31.6",
+            "params": {
+              "diameterMm": 31.6,
+              "maxInsertionMm": 240,
+              "dropperRouting": "internal"
+            }
+          }
+        ],
+        "variantNote": "Straight top tube; rider inseam 840-890mm. 29 in (622mm BSD) wheel (2.4 in / 61mm 1x, conservatively 2.2 in / 56mm 2x per Trek FAQ marlin-22 and Service Manual footnote **; Service Manual p. 6 table prints 29x2.4 for 2x M-XXL); 120mm max fork travel (540mm* cup-inclusive max axle-to-race with 5304967 cup; bare maxForkAxleToCrownMm omitted); 180mm max rear rotor; 240mm max seatpost insertion."
+      },
+      {
+        "id": "openbikespec.org/frame/trek/marlin/gen3/xl",
+        "name": "Trek Marlin Gen 3 (XL)",
+        "sku": "5288509",
+        "sizeLabel": "XL",
+        "riderHeightMm": {
+          "min": 1880,
+          "max": 1950
+        },
+        "geometry": {
+          "stackMm": 637,
+          "reachMm": 495,
+          "seatTubeAngleActualDeg": 73.4,
+          "bbDropMm": 60,
+          "bbHeightMm": 308,
+          "chainstayLengthMm": 438,
+          "headTubeLengthMm": 135,
+          "seatTubeLengthCtMm": 500,
+          "effectiveTopTubeMm": 678,
+          "wheelbaseMm": 1230,
+          "standoverMm": 791,
+          "fork": {
+            "offsetMm": 46,
+            "axleToCrownMm": 512,
+            "travelMm": 100
+          }
+        },
+        "interfaces": [
+          {
+            "role": "seatpost",
+            "spec": "31.6",
+            "params": {
+              "diameterMm": 31.6,
+              "maxInsertionMm": 240,
+              "dropperRouting": "internal"
+            }
+          }
+        ],
+        "variantNote": "Straight top tube; rider inseam 890-910mm. 29 in (622mm BSD) wheel (2.4 in / 61mm 1x, conservatively 2.2 in / 56mm 2x per Trek FAQ marlin-22 and Service Manual footnote **; Service Manual p. 6 table prints 29x2.4 for 2x M-XXL); 120mm max fork travel (540mm* cup-inclusive max axle-to-race with 5304967 cup; bare maxForkAxleToCrownMm omitted); 180mm max rear rotor; 240mm max seatpost insertion."
+      },
+      {
+        "id": "openbikespec.org/frame/trek/marlin/gen3/xxl",
+        "name": "Trek Marlin Gen 3 (XXL)",
+        "sku": "5288510",
+        "sizeLabel": "XXL",
+        "riderHeightMm": {
+          "min": 1950,
+          "max": 2030
+        },
+        "geometry": {
+          "stackMm": 651,
+          "reachMm": 520,
+          "seatTubeAngleActualDeg": 73.4,
+          "bbDropMm": 60,
+          "bbHeightMm": 308,
+          "chainstayLengthMm": 438,
+          "headTubeLengthMm": 150,
+          "seatTubeLengthCtMm": 540,
+          "effectiveTopTubeMm": 707,
+          "wheelbaseMm": 1261,
+          "standoverMm": 816,
+          "fork": {
+            "offsetMm": 46,
+            "axleToCrownMm": 512,
+            "travelMm": 100
+          }
+        },
+        "interfaces": [
+          {
+            "role": "seatpost",
+            "spec": "31.6",
+            "params": {
+              "diameterMm": 31.6,
+              "maxInsertionMm": 245,
+              "dropperRouting": "internal"
+            }
+          }
+        ],
+        "variantNote": "Straight top tube; rider inseam 910-970mm. 29 in (622mm BSD) wheel (2.4 in / 61mm 1x, conservatively 2.2 in / 56mm 2x per Trek FAQ marlin-22 and Service Manual footnote **; Service Manual p. 6 table prints 29x2.4 for 2x M-XXL); 120mm max fork travel (540mm* cup-inclusive max axle-to-race with 5304967 cup; bare maxForkAxleToCrownMm omitted); 180mm max rear rotor; 245mm max seatpost insertion."
+      }
+    ]
+  }
+}
