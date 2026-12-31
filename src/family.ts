@@ -21,6 +21,7 @@ const PART_DIMENSION_KEYS = [
   'brake',
   'rearDerailleur',
   'frontDerailleur',
+  'shifter',
 ] as const;
 
 function cloneValue<T>(value: T): T {

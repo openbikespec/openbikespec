@@ -18,7 +18,9 @@
     "specs": "12-speed wireless AXS road rear derailleur, 1x and 2x compatible, standard hanger mount, 10-28T to 10-36T cassette range (36T max cog), aluminum cage, steel pulley bearings, Road Flattop D1/E1",
     "weightGrams": null,
     "rearDerailleur": {
-      "speeds": 12,
+      "supportedSpeeds": [
+        12
+      ],
       "maxCogTeeth": 36,
       "minLowCogTeeth": 28,
       "minCogTeeth": 10,

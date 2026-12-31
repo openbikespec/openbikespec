@@ -30,6 +30,7 @@ These rules govern every record under `catalog/`. `npm run validate` and `npm ru
 * **Zero warnings:** `openbikespec validate --catalog` fails on any Layer 2 warning in `catalog/` files or valid fixtures.
 * **Valid bundle references:** Every `partId` inside `bundle.items` must match an existing `Part` ID in `catalog/parts/`. Bundles must pass internal compatibility with zero mismatches and zero unknown parts (`CATALOG_BUNDLE_INCOMPATIBLE`).
 * **Required interface roles:** Every catalog `Part` must declare the core mating interface roles for its `type` (`CATALOG_MISSING_REQUIRED_INTERFACE`). Secondary numeric dimensions are tracked by `openbikespec audit`.
+* **Required cassette speeds:** Every catalog `type: "cassette"` record must declare integer `cassette.speeds` (`CATALOG_MISSING_CASSETTE_SPEEDS`).
 * **Valid `supersedes` references:** When set, `supersedes` must reference an existing same-kind catalog ID (`CATALOG_UNKNOWN_SUPERSEDES_REF`) and must not reference itself (`CATALOG_SELF_SUPERSEDES`).
 * **Cross-model SKU uniqueness:** Reject duplicate `(brand, sku)` across distinct `Part.model` records (`CATALOG_DUPLICATE_SKU`). Fit-distinct variants sharing one `Part.model` can share a manufacturer series code.
 * **Valid stock fork references:** `Frame.stockForkId`, when set, must match an existing `Part` ID with `type: "fork"`. Shared metrics in `Frame.geometry.fork` (`offsetMm`, `axleToCrownMm`, `travelMm`) must equal `Part.fork`. Frame interfaces must not conflict with stock fork interfaces.

@@ -129,7 +129,7 @@ export interface BrakeDimensions {
 }
 
 export interface RearDerailleurDimensions {
-  speeds?: number;
+  supportedSpeeds?: number[];
   maxCogTeeth?: number;
   minLowCogTeeth?: number;
   minCogTeeth?: number;
@@ -138,11 +138,15 @@ export interface RearDerailleurDimensions {
 }
 
 export interface FrontDerailleurDimensions {
-  speeds?: number;
+  supportedSpeeds?: number[];
   maxChainringTeeth?: number;
   minTopChainringTeeth?: number;
   maxCapacityTeeth?: number;
   chainlineMm?: number;
+}
+
+export interface ShifterDimensions {
+  rearSpeeds?: number;
 }
 
 export interface WheelTire {
@@ -337,6 +341,7 @@ export interface Part {
   brake?: BrakeDimensions;
   rearDerailleur?: RearDerailleurDimensions;
   frontDerailleur?: FrontDerailleurDimensions;
+  shifter?: ShifterDimensions;
   clearances?: Clearance[];
   mounts?: Mount[];
   interfaces?: Interface[];

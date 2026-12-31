@@ -18,7 +18,9 @@
     "weightGrams": 110,
     "weightSource": "claimed",
     "frontDerailleur": {
-      "speeds": 12,
+      "supportedSpeeds": [
+        12
+      ],
       "maxChainringTeeth": 52,
       "minTopChainringTeeth": 46,
       "maxCapacityTeeth": 16,

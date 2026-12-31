@@ -38,7 +38,9 @@
     "sourceUrl": "https://productinfo.shimano.com/en/product/FD-RX820",
     "model": "GRX FD-RX820",
     "frontDerailleur": {
-      "speeds": 12,
+      "supportedSpeeds": [
+        12
+      ],
       "maxChainringTeeth": 48,
       "minTopChainringTeeth": 46,
       "maxCapacityTeeth": 17,

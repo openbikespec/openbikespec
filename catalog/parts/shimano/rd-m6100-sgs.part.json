@@ -37,7 +37,9 @@
       }
     ],
     "rearDerailleur": {
-      "speeds": 12,
+      "supportedSpeeds": [
+        12
+      ],
       "maxCogTeeth": 51,
       "minCogTeeth": 10,
       "totalCapacityTeeth": 41,

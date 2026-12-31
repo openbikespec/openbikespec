@@ -11,6 +11,7 @@ import type {
   RearDerailleurDimensions,
   RotorDimensions,
   SeatpostDimensions,
+  ShifterDimensions,
   TireDimensions,
 } from './types.js';
 
@@ -534,6 +535,7 @@ export interface CompatibilityPart {
   cassette?: CassetteDimensions;
   rearDerailleur?: RearDerailleurDimensions;
   frontDerailleur?: FrontDerailleurDimensions;
+  shifter?: ShifterDimensions;
 }
 
 export interface CompatibilityWarning {
@@ -1676,6 +1678,19 @@ function checkBrakeRotorThickness(
   return true;
 }
 
+function getSupportedSpeeds(speeds: readonly number[] | undefined): number[] {
+  return Array.isArray(speeds) ? speeds.filter((v): v is number => typeof v === 'number') : [];
+}
+
+function formatSpeedList(speeds: readonly number[]): string {
+  const sorted = [...new Set(speeds)].sort((a, b) => a - b);
+  return `${sorted.join('/')}-speed`;
+}
+
+function hasSpeedOverlap(a: readonly number[], b: readonly number[]): boolean {
+  return a.some((speed) => b.includes(speed));
+}
+
 function checkDrivetrainCompatibility(
   bundleParts: readonly CompatibilityPart[],
   checkedFlags: boolean[],
@@ -1694,9 +1709,18 @@ function checkDrivetrainCompatibility(
   const cranksets = bundleParts
     .map((part, index) => ({ part, index }))
     .filter((entry) => entry.part.type === 'crankset' && entry.part.crankset);
+  const rearShifters = bundleParts
+    .map((part, index) => ({ part, index }))
+    .filter(
+      (entry) =>
+        (entry.part.type === 'shifter' || entry.part.type === 'shift_brake_lever') &&
+        typeof entry.part.shifter?.rearSpeeds === 'number',
+    );
+  let hadSpeedMismatch = false;
 
   for (const rdEntry of rds) {
     const rd = rdEntry.part.rearDerailleur!;
+    const rdSpeeds = getSupportedSpeeds(rd.supportedSpeeds);
     if (typeof rd.maxFrontChainrings === 'number') {
       for (const crankEntry of cranksets) {
         const rings = crankEntry.part.crankset!.chainrings;
@@ -1742,19 +1766,20 @@ function checkDrivetrainCompatibility(
     for (const casEntry of cassettes) {
       const cas = casEntry.part.cassette!;
       let checked = false;
-      if (typeof rd.speeds === 'number' && typeof cas.speeds === 'number') {
+      if (rdSpeeds.length > 0 && typeof cas.speeds === 'number') {
         checked = true;
-        if (rd.speeds !== cas.speeds) {
+        if (!rdSpeeds.includes(cas.speeds)) {
+          hadSpeedMismatch = true;
           mismatches.push({
             partName: rdEntry.part.name,
             peerPartName: casEntry.part.name,
             comparison: {
               key: 'drivetrain::speeds',
               role: 'drivetrain',
-              specsA: [`${rd.speeds}-speed`],
+              specsA: [formatSpeedList(rdSpeeds)],
               specsB: [`${cas.speeds}-speed`],
               status: 'mismatch',
-              reason: `Rear derailleur (${rd.speeds}-speed) does not match cassette (${cas.speeds}-speed).`,
+              reason: `Rear derailleur (${formatSpeedList(rdSpeeds)}) does not match cassette (${cas.speeds}-speed).`,
             },
           });
         }
@@ -1843,23 +1868,25 @@ function checkDrivetrainCompatibility(
 
   for (const fdEntry of fds) {
     const fd = fdEntry.part.frontDerailleur!;
-    if (typeof fd.speeds === 'number') {
+    const fdSpeeds = getSupportedSpeeds(fd.supportedSpeeds);
+    if (fdSpeeds.length > 0) {
       for (const casEntry of cassettes) {
         const cas = casEntry.part.cassette!;
         if (typeof cas.speeds === 'number') {
           checkedFlags[fdEntry.index] = true;
           checkedFlags[casEntry.index] = true;
-          if (fd.speeds !== cas.speeds) {
+          if (!fdSpeeds.includes(cas.speeds)) {
+            hadSpeedMismatch = true;
             mismatches.push({
               partName: fdEntry.part.name,
               peerPartName: casEntry.part.name,
               comparison: {
                 key: 'front_derailleur::speeds',
                 role: 'front_derailleur',
-                specsA: [`${fd.speeds}-speed`],
+                specsA: [formatSpeedList(fdSpeeds)],
                 specsB: [`${cas.speeds}-speed`],
                 status: 'mismatch',
-                reason: `Front derailleur (${fd.speeds}-speed) does not match cassette (${cas.speeds}-speed).`,
+                reason: `Front derailleur (${formatSpeedList(fdSpeeds)}) does not match cassette (${cas.speeds}-speed).`,
               },
             });
           }
@@ -1867,20 +1894,22 @@ function checkDrivetrainCompatibility(
       }
       for (const rdEntry of rds) {
         const rd = rdEntry.part.rearDerailleur!;
-        if (typeof rd.speeds === 'number') {
+        const rdSpeeds = getSupportedSpeeds(rd.supportedSpeeds);
+        if (rdSpeeds.length > 0) {
           checkedFlags[fdEntry.index] = true;
           checkedFlags[rdEntry.index] = true;
-          if (fd.speeds !== rd.speeds) {
+          if (!hasSpeedOverlap(fdSpeeds, rdSpeeds)) {
+            hadSpeedMismatch = true;
             mismatches.push({
               partName: fdEntry.part.name,
               peerPartName: rdEntry.part.name,
               comparison: {
                 key: 'front_derailleur::speeds',
                 role: 'front_derailleur',
-                specsA: [`${fd.speeds}-speed`],
-                specsB: [`${rd.speeds}-speed`],
+                specsA: [formatSpeedList(fdSpeeds)],
+                specsB: [formatSpeedList(rdSpeeds)],
                 status: 'mismatch',
-                reason: `Front derailleur (${fd.speeds}-speed) does not match rear derailleur (${rd.speeds}-speed).`,
+                reason: `Front derailleur (${formatSpeedList(fdSpeeds)}) does not match rear derailleur (${formatSpeedList(rdSpeeds)}).`,
               },
             });
           }
@@ -1970,6 +1999,131 @@ function checkDrivetrainCompatibility(
           message: `Front derailleur chainline (${fd.chainlineMm}mm) differs from crankset chainline (${crank.chainlineMm}mm) by ${diff}mm.`,
         });
       }
+    }
+  }
+
+  for (const shifterEntry of rearShifters) {
+    const shifterSpeed = shifterEntry.part.shifter!.rearSpeeds!;
+    for (const casEntry of cassettes) {
+      const cas = casEntry.part.cassette!;
+      if (typeof cas.speeds === 'number') {
+        checkedFlags[shifterEntry.index] = true;
+        checkedFlags[casEntry.index] = true;
+        if (shifterSpeed !== cas.speeds) {
+          hadSpeedMismatch = true;
+          mismatches.push({
+            partName: shifterEntry.part.name,
+            peerPartName: casEntry.part.name,
+            comparison: {
+              key: 'drivetrain::speeds',
+              role: 'drivetrain',
+              specsA: [`${shifterSpeed}-speed`],
+              specsB: [`${cas.speeds}-speed`],
+              status: 'mismatch',
+              reason: `Shifter (${shifterSpeed}-speed) does not match cassette (${cas.speeds}-speed).`,
+            },
+          });
+        }
+      }
+    }
+    for (const rdEntry of rds) {
+      const rdSpeeds = getSupportedSpeeds(rdEntry.part.rearDerailleur!.supportedSpeeds);
+      if (rdSpeeds.length > 0) {
+        checkedFlags[shifterEntry.index] = true;
+        checkedFlags[rdEntry.index] = true;
+        if (!rdSpeeds.includes(shifterSpeed)) {
+          hadSpeedMismatch = true;
+          mismatches.push({
+            partName: shifterEntry.part.name,
+            peerPartName: rdEntry.part.name,
+            comparison: {
+              key: 'drivetrain::speeds',
+              role: 'drivetrain',
+              specsA: [`${shifterSpeed}-speed`],
+              specsB: [formatSpeedList(rdSpeeds)],
+              status: 'mismatch',
+              reason: `Shifter (${shifterSpeed}-speed) does not match rear derailleur (${formatSpeedList(rdSpeeds)}).`,
+            },
+          });
+        }
+      }
+    }
+    for (const fdEntry of fds) {
+      const fdSpeeds = getSupportedSpeeds(fdEntry.part.frontDerailleur!.supportedSpeeds);
+      if (fdSpeeds.length > 0) {
+        checkedFlags[fdEntry.index] = true;
+        checkedFlags[shifterEntry.index] = true;
+        if (!fdSpeeds.includes(shifterSpeed)) {
+          hadSpeedMismatch = true;
+          mismatches.push({
+            partName: fdEntry.part.name,
+            peerPartName: shifterEntry.part.name,
+            comparison: {
+              key: 'front_derailleur::speeds',
+              role: 'front_derailleur',
+              specsA: [formatSpeedList(fdSpeeds)],
+              specsB: [`${shifterSpeed}-speed`],
+              status: 'mismatch',
+              reason: `Front derailleur (${formatSpeedList(fdSpeeds)}) does not match shifter (${shifterSpeed}-speed).`,
+            },
+          });
+        }
+      }
+    }
+  }
+
+  const speedParticipants: Array<{ part: CompatibilityPart; index: number; speeds: number[] }> = [];
+  for (const entry of rds) {
+    const speeds = getSupportedSpeeds(entry.part.rearDerailleur!.supportedSpeeds);
+    if (speeds.length > 0) {
+      speedParticipants.push({ part: entry.part, index: entry.index, speeds });
+    }
+  }
+  for (const entry of fds) {
+    const speeds = getSupportedSpeeds(entry.part.frontDerailleur!.supportedSpeeds);
+    if (speeds.length > 0) {
+      speedParticipants.push({ part: entry.part, index: entry.index, speeds });
+    }
+  }
+  for (const entry of cassettes) {
+    if (typeof entry.part.cassette!.speeds === 'number') {
+      speedParticipants.push({
+        part: entry.part,
+        index: entry.index,
+        speeds: [entry.part.cassette!.speeds],
+      });
+    }
+  }
+  for (const entry of rearShifters) {
+    speedParticipants.push({
+      part: entry.part,
+      index: entry.index,
+      speeds: [entry.part.shifter!.rearSpeeds!],
+    });
+  }
+
+  if (speedParticipants.length >= 3 && !hadSpeedMismatch) {
+    let common = new Set(speedParticipants[0].speeds);
+    for (let i = 1; i < speedParticipants.length; i += 1) {
+      common = new Set(speedParticipants[i].speeds.filter((s) => common.has(s)));
+    }
+    if (common.size === 0) {
+      for (const participant of speedParticipants) {
+        checkedFlags[participant.index] = true;
+      }
+      mismatches.push({
+        partName: speedParticipants[0].part.name,
+        comparison: {
+          key: 'drivetrain::speeds',
+          role: 'drivetrain',
+          specsA: [formatSpeedList(speedParticipants[0].speeds)],
+          specsB: speedParticipants
+            .slice(1)
+            .map((p) => `${p.part.name}: ${formatSpeedList(p.speeds)}`),
+          status: 'mismatch',
+          reason: 'No common drivetrain speed is supported across all speed-rated components.',
+        },
+      });
     }
   }
 }

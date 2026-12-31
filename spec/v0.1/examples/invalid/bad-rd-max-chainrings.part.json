@@ -5,7 +5,9 @@
     "name": "Invalid RD Max Front Chainrings",
     "type": "rear_derailleur",
     "rearDerailleur": {
-      "speeds": 12,
+      "supportedSpeeds": [
+        12
+      ],
       "maxFrontChainrings": 0
     }
   }

@@ -39,7 +39,9 @@
     "notes": "Claimed weight is SRAM engineering estimate including AXS battery. Requires UDH frame for Full Mount attachment.",
     "model": "X0 Eagle Transmission RD",
     "rearDerailleur": {
-      "speeds": 12,
+      "supportedSpeeds": [
+        12
+      ],
       "maxCogTeeth": 52,
       "minCogTeeth": 10,
       "maxFrontChainrings": 1

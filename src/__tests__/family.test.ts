@@ -465,4 +465,30 @@ describe('catalog families validation, flat index compilation, audit, and compat
     });
     expect(validateCatalog(root).valid).toBe(true);
   });
+
+  it('merges shifter dimensions when expanding a part family', () => {
+    const expanded = expandPartFamily({
+      specVersion: 'openbikespec/v0.1',
+      kind: 'part_family',
+      partFamily: {
+        base: {
+          brand: 'Acme',
+          type: 'shifter',
+          shifter: { rearSpeeds: 11 },
+        },
+        variants: [
+          { id: 'openbikespec.org/part/acme/shifter-11s', name: 'Acme 11s Shifter' },
+          {
+            id: 'openbikespec.org/part/acme/shifter-10s',
+            name: 'Acme 10s Shifter',
+            shifter: { rearSpeeds: 10 },
+          },
+        ],
+      },
+    });
+    expect(expanded.map((doc) => doc.part.shifter)).toEqual([
+      { rearSpeeds: 11 },
+      { rearSpeeds: 10 },
+    ]);
+  });
 });

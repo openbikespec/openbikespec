@@ -17,7 +17,10 @@
     "weightGrams": 305,
     "weightSource": "claimed",
     "rearDerailleur": {
-      "speeds": 10,
+      "supportedSpeeds": [
+        9,
+        10
+      ],
       "maxCogTeeth": 48,
       "minLowCogTeeth": 42,
       "minCogTeeth": 11,

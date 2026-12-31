@@ -1012,8 +1012,8 @@ describe('OpenBikeSpec registries, validator, and catalog hygiene', () => {
       part: {
         name: 'Bad Front Derailleur',
         type: 'front_derailleur',
-        frontDerailleur: { speeds: 12, minTopChainringTeeth: 50, maxChainringTeeth: 46 },
-        rearDerailleur: { speeds: 12, maxCogTeeth: 36, minLowCogTeeth: 40 },
+        frontDerailleur: { supportedSpeeds: [12], minTopChainringTeeth: 50, maxChainringTeeth: 46 },
+        rearDerailleur: { supportedSpeeds: [12], maxCogTeeth: 36, minLowCogTeeth: 40 },
         brake: { pistons: 2 },
       },
     });
@@ -1045,6 +1045,7 @@ describe('OpenBikeSpec registries, validator, and catalog hygiene', () => {
           brand: 'Test',
           model: 'Dual HG',
           type: 'cassette',
+          cassette: { speeds: 12 },
           interfaces: [
             { role: 'freehub', spec: 'HG-11' },
             { role: 'freehub', spec: 'HG-L2' },
@@ -1271,7 +1272,7 @@ describe('OpenBikeSpec registries, validator, and catalog hygiene', () => {
       part: {
         name: '1x Rear Derailleur',
         type: 'rear_derailleur',
-        rearDerailleur: { speeds: 12, maxCogTeeth: 52, maxFrontChainrings: 1 },
+        rearDerailleur: { supportedSpeeds: [12], maxCogTeeth: 52, maxFrontChainrings: 1 },
       },
     });
     expect(validRd1xOnly.valid).toBe(true);
@@ -1546,5 +1547,126 @@ describe('OpenBikeSpec registries, validator, and catalog hygiene', () => {
     expect(invertedFrameSeatpost.errors.map((e) => e.code)).toContain(
       'INVALID_SEATPOST_DIMENSIONS',
     );
+  });
+
+  it('validates derailleur supportedSpeeds arrays, catalog cassette.speeds, and shifter.rearSpeeds scoping', () => {
+    for (const part of [
+      { name: 'Single RD', type: 'rear_derailleur', rearDerailleur: { supportedSpeeds: [11] } },
+      { name: 'Multi RD', type: 'rear_derailleur', rearDerailleur: { supportedSpeeds: [10, 11] } },
+      { name: 'Single FD', type: 'front_derailleur', frontDerailleur: { supportedSpeeds: [11] } },
+      { name: 'Multi FD', type: 'front_derailleur', frontDerailleur: { supportedSpeeds: [10, 11] } },
+    ]) {
+      const res = validateDocument({ specVersion: SPEC_VERSION, kind: 'part', part });
+      expect(res.valid, part.name).toBe(true);
+      expect(res.errors, part.name).toEqual([]);
+    }
+
+    for (const badRd of [
+      { name: 'Empty RD', type: 'rear_derailleur', rearDerailleur: { supportedSpeeds: [] } },
+      { name: 'Dup RD', type: 'rear_derailleur', rearDerailleur: { supportedSpeeds: [11, 11] } },
+      { name: 'Scalar RD', type: 'rear_derailleur', rearDerailleur: { supportedSpeeds: 11 } },
+    ]) {
+      const res = validateDocument({ specVersion: SPEC_VERSION, kind: 'part', part: badRd });
+      expect(res.valid, badRd.name).toBe(false);
+    }
+
+    // Strict catalog rejects legacy scalar rearDerailleur.speeds
+    const legacyRd = validateCatalogRecord(
+      {
+        specVersion: SPEC_VERSION,
+        kind: 'part',
+        part: {
+          id: 'openbikespec.org/part/test/legacy-rd',
+          name: 'Legacy RD',
+          brand: 'Test',
+          model: 'Legacy RD',
+          type: 'rear_derailleur',
+          rearDerailleur: { speeds: 12 },
+          interfaces: [
+            { role: 'derailleur_hanger', spec: 'standard' },
+            { role: 'shift_actuation', position: 'rear', spec: 'shimano_mtb_12_mech' },
+            { role: 'chain_profile', spec: 'shimano_hg_plus_12' },
+          ],
+          sourceUrl: 'https://example.com/rd',
+          asOf: '2026-12-31',
+        },
+      },
+      'part',
+    );
+    expect(legacyRd.valid).toBe(false);
+    expect(legacyRd.errors.map((e) => e.code)).toContain('CATALOG_UNKNOWN_PROPERTY');
+
+    // Catalog cassettes must declare integer cassette.speeds
+    const missingCasSpeeds = validateCatalogRecord(
+      {
+        specVersion: SPEC_VERSION,
+        kind: 'part',
+        part: {
+          id: 'openbikespec.org/part/test/no-speeds-cas',
+          name: 'No Speeds Cassette',
+          brand: 'Test',
+          model: 'No Speeds',
+          type: 'cassette',
+          interfaces: [
+            { role: 'freehub', spec: 'HG' },
+            { role: 'chain_profile', spec: 'standard_11' },
+          ],
+          sourceUrl: 'https://example.com/cas',
+          asOf: '2026-12-31',
+        },
+      },
+      'part',
+    );
+    expect(missingCasSpeeds.valid).toBe(false);
+    expect(missingCasSpeeds.errors.map((e) => e.code)).toContain('CATALOG_MISSING_CASSETTE_SPEEDS');
+
+    for (const shifterPart of [
+      {
+        name: 'Rear Shifter',
+        type: 'shifter',
+        shifter: { rearSpeeds: 10 },
+        interfaces: [{ role: 'shift_actuation', position: 'rear', spec: 'shimano_linkglide_11_mech' }],
+      },
+      {
+        name: 'Paired Shifter Kit',
+        type: 'shifter',
+        shifter: { rearSpeeds: 11 },
+        interfaces: [
+          { role: 'shift_actuation', position: 'front', spec: 'shimano_road_12_mech' },
+          { role: 'shift_actuation', position: 'rear', spec: 'shimano_road_12_mech' },
+        ],
+      },
+      {
+        name: 'Unpositioned Shifter',
+        type: 'shift_brake_lever',
+        shifter: { rearSpeeds: 12 },
+        interfaces: [{ role: 'shift_actuation', spec: 'shimano_road_12_mech' }],
+      },
+    ]) {
+      const res = validateDocument({ specVersion: SPEC_VERSION, kind: 'part', part: shifterPart });
+      expect(res.valid, shifterPart.name).toBe(true);
+      expect(res.errors, shifterPart.name).toEqual([]);
+    }
+
+    const frontOnlyShifter = validateDocument({
+      specVersion: SPEC_VERSION,
+      kind: 'part',
+      part: {
+        name: 'Front-Only Shifter',
+        type: 'shifter',
+        shifter: { rearSpeeds: 10 },
+        interfaces: [{ role: 'shift_actuation', position: 'front', spec: 'shimano_linkglide_11_mech' }],
+      },
+    });
+    expect(frontOnlyShifter.valid).toBe(false);
+    expect(frontOnlyShifter.errors.map((e) => e.code)).toContain('INVALID_SHIFTER_DIMENSIONS');
+
+    const nonShifter = validateDocument({
+      specVersion: SPEC_VERSION,
+      kind: 'part',
+      part: { name: 'Cassette With Shifter Field', type: 'cassette', shifter: { rearSpeeds: 11 } },
+    });
+    expect(nonShifter.valid).toBe(false);
+    expect(nonShifter.errors.map((e) => e.code)).toContain('INVALID_SHIFTER_DIMENSIONS');
   });
 });

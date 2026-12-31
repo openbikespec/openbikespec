@@ -17,7 +17,9 @@
     "specs": "2x12 wireless AXS Yaw front derailleur with auto trim, braze-on mount, 45.0mm chainline, 46/33T, 48/35T, and 50/37T chainring combinations (13T jump), 61-66 deg chainstay angle, Road Flattop D1/E1",
     "weightGrams": null,
     "frontDerailleur": {
-      "speeds": 12,
+      "supportedSpeeds": [
+        12
+      ],
       "maxChainringTeeth": 50,
       "minTopChainringTeeth": 46,
       "maxCapacityTeeth": 13,

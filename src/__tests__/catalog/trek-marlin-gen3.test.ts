@@ -198,7 +198,7 @@ describe('Trek Marlin Gen 3 frameset', () => {
       name: 'Synthetic 2x11 MTB Front Derailleur',
       type: 'front_derailleur',
       frontDerailleur: {
-        speeds: 11,
+        supportedSpeeds: [11],
         maxChainringTeeth: 36,
         minTopChainringTeeth: 34,
         maxCapacityTeeth: 14,
@@ -304,7 +304,7 @@ describe('Trek Marlin Gen 3 frameset', () => {
     const dummyFd: CompatibilityPart = {
       name: 'Synthetic 2x Front Derailleur',
       type: 'front_derailleur',
-      frontDerailleur: { speeds: 11, maxChainringTeeth: 36 },
+      frontDerailleur: { supportedSpeeds: [11], maxChainringTeeth: 36 },
       interfaces: [
         { role: 'front_derailleur_mount', spec: 'clamp_34.9' },
         { role: 'shift_actuation', position: 'front', spec: 'shimano_linkglide_11_mech' },

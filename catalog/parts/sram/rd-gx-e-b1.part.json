@@ -39,7 +39,9 @@
     "notes": "Claimed weight is without AXS battery. Requires UDH frame for Full Mount attachment.",
     "model": "GX Eagle Transmission RD",
     "rearDerailleur": {
-      "speeds": 12,
+      "supportedSpeeds": [
+        12
+      ],
       "maxCogTeeth": 52,
       "minCogTeeth": 10,
       "maxFrontChainrings": 1

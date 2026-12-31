@@ -38,7 +38,7 @@ describe('Fairlight Secan 3.0 frameset and Cempa 3.0 fork', () => {
     name: 'Synthetic 28.6mm Clamp 2x12 Gravel Front Derailleur',
     type: 'front_derailleur',
     frontDerailleur: {
-      speeds: 12,
+      supportedSpeeds: [12],
       maxChainringTeeth: 48,
       minTopChainringTeeth: 46,
       maxCapacityTeeth: 17,

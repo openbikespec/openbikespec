@@ -242,7 +242,13 @@
       "type": "object",
       "additionalProperties": true,
       "properties": {
-        "speeds": { "type": "integer", "minimum": 1 },
+        "supportedSpeeds": {
+          "type": "array",
+          "items": { "type": "integer", "minimum": 1 },
+          "minItems": 1,
+          "uniqueItems": true,
+          "description": "Supported rear drivetrain speed counts rated for this derailleur (for example, [12] or [10, 11])."
+        },
         "maxCogTeeth": { "type": "integer", "minimum": 1 },
         "minLowCogTeeth": { "type": "integer", "minimum": 1 },
         "minCogTeeth": { "type": "integer", "minimum": 1 },
@@ -258,11 +264,28 @@
       "type": "object",
       "additionalProperties": true,
       "properties": {
-        "speeds": { "type": "integer", "minimum": 1 },
+        "supportedSpeeds": {
+          "type": "array",
+          "items": { "type": "integer", "minimum": 1 },
+          "minItems": 1,
+          "uniqueItems": true,
+          "description": "Supported rear drivetrain speed counts rated for this derailleur (for example, [12] or [10, 11])."
+        },
         "maxChainringTeeth": { "type": "integer", "minimum": 1 },
         "minTopChainringTeeth": { "type": "integer", "minimum": 1 },
         "maxCapacityTeeth": { "type": "integer", "minimum": 1 },
         "chainlineMm": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "ShifterDimensions": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "rearSpeeds": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Indexed rear drivetrain speed count for mechanical rear shifters and right-hand shift-brake levers. Omit on programmable wireless controllers such as SRAM AXS pods."
+        }
       }
     },
     "WheelTire": {
@@ -616,6 +639,7 @@
         "brake": { "$ref": "#/$defs/BrakeDimensions" },
         "rearDerailleur": { "$ref": "#/$defs/RearDerailleurDimensions" },
         "frontDerailleur": { "$ref": "#/$defs/FrontDerailleurDimensions" },
+        "shifter": { "$ref": "#/$defs/ShifterDimensions" },
         "clearances": {
           "type": "array",
           "items": { "$ref": "#/$defs/Clearance" }
@@ -712,6 +736,7 @@
         "brake": { "$ref": "#/$defs/BrakeDimensions" },
         "rearDerailleur": { "$ref": "#/$defs/RearDerailleurDimensions" },
         "frontDerailleur": { "$ref": "#/$defs/FrontDerailleurDimensions" },
+        "shifter": { "$ref": "#/$defs/ShifterDimensions" },
         "clearances": {
           "type": "array",
           "items": { "$ref": "#/$defs/Clearance" }
@@ -916,6 +941,7 @@
         "brake": { "$ref": "#/$defs/BrakeDimensions" },
         "rearDerailleur": { "$ref": "#/$defs/RearDerailleurDimensions" },
         "frontDerailleur": { "$ref": "#/$defs/FrontDerailleurDimensions" },
+        "shifter": { "$ref": "#/$defs/ShifterDimensions" },
         "clearances": {
           "type": "array",
           "items": { "$ref": "#/$defs/Clearance" }
@@ -970,6 +996,7 @@
         "brake": { "$ref": "#/$defs/BrakeDimensions" },
         "rearDerailleur": { "$ref": "#/$defs/RearDerailleurDimensions" },
         "frontDerailleur": { "$ref": "#/$defs/FrontDerailleurDimensions" },
+        "shifter": { "$ref": "#/$defs/ShifterDimensions" },
         "clearances": {
           "type": "array",
           "items": { "$ref": "#/$defs/Clearance" }

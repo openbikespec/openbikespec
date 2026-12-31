@@ -39,7 +39,9 @@
     "sourceUrl": "https://www.sram.com/en/sram/models/rd-frc-1e-e1",
     "model": "Force XPLR AXS RD",
     "rearDerailleur": {
-      "speeds": 13,
+      "supportedSpeeds": [
+        13
+      ],
       "maxCogTeeth": 46,
       "minCogTeeth": 10,
       "maxFrontChainrings": 1

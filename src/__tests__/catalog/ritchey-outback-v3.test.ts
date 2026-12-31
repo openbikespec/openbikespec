@@ -47,7 +47,7 @@ describe('Ritchey Outback (2025) frameset and WCS Carbon Adventure Gravel Fork',
     name: 'Synthetic 28.6mm Clamp 2x12 Gravel Front Derailleur',
     type: 'front_derailleur',
     frontDerailleur: {
-      speeds: 12,
+      supportedSpeeds: [12],
       maxChainringTeeth: 50,
       minTopChainringTeeth: 46,
       maxCapacityTeeth: 16,

@@ -5,7 +5,9 @@
     "name": "Bad Derailleur Capacity",
     "type": "rear_derailleur",
     "rearDerailleur": {
-      "speeds": 12,
+      "supportedSpeeds": [
+        12
+      ],
       "minCogTeeth": 52,
       "maxCogTeeth": 10
     }

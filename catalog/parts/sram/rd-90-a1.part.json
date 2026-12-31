@@ -39,7 +39,9 @@
     "notes": "Claimed weight is SRAM engineering estimate. Requires a UDH-compatible frame (Full Mount hangerless interface) and T-Type cassette/chain.",
     "model": "Eagle 90 Transmission RD",
     "rearDerailleur": {
-      "speeds": 12,
+      "supportedSpeeds": [
+        12
+      ],
       "maxCogTeeth": 52,
       "minCogTeeth": 10,
       "maxFrontChainrings": 1

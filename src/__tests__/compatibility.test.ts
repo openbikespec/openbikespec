@@ -758,7 +758,7 @@ describe('interface matching and bundle compatibility', () => {
         {
           name: '12s RD',
           type: 'rear_derailleur',
-          rearDerailleur: { speeds: 12, maxCogTeeth: 44, minCogTeeth: 10 },
+          rearDerailleur: { supportedSpeeds: [12], maxCogTeeth: 44, minCogTeeth: 10 },
         },
         {
           name: '13s Cassette',
@@ -779,7 +779,12 @@ describe('interface matching and bundle compatibility', () => {
         {
           name: 'Short RD',
           type: 'rear_derailleur',
-          rearDerailleur: { speeds: 12, maxCogTeeth: 40, minCogTeeth: 11, totalCapacityTeeth: 38 },
+          rearDerailleur: {
+            supportedSpeeds: [12],
+            maxCogTeeth: 40,
+            minCogTeeth: 11,
+            totalCapacityTeeth: 38,
+          },
         },
         {
           name: 'Wide Cassette',
@@ -805,7 +810,7 @@ describe('interface matching and bundle compatibility', () => {
           name: 'GRX FD',
           type: 'front_derailleur',
           frontDerailleur: {
-            speeds: 12,
+            supportedSpeeds: [12],
             maxChainringTeeth: 48,
             minTopChainringTeeth: 46,
             maxCapacityTeeth: 17,
@@ -832,7 +837,7 @@ describe('interface matching and bundle compatibility', () => {
           name: 'GRX FD',
           type: 'front_derailleur',
           frontDerailleur: {
-            speeds: 12,
+            supportedSpeeds: [12],
             maxChainringTeeth: 48,
             minTopChainringTeeth: 46,
             maxCapacityTeeth: 17,
@@ -1379,7 +1384,7 @@ describe('interface matching and bundle compatibility', () => {
         {
           name: 'XPLR RD',
           type: 'rear_derailleur',
-          rearDerailleur: { speeds: 12, maxCogTeeth: 44, minLowCogTeeth: 36 },
+          rearDerailleur: { supportedSpeeds: [12], maxCogTeeth: 44, minLowCogTeeth: 36 },
         },
         {
           name: '10-33T Cassette',
@@ -1399,12 +1404,12 @@ describe('interface matching and bundle compatibility', () => {
         {
           name: '12s FD',
           type: 'front_derailleur',
-          frontDerailleur: { speeds: 12, maxChainringTeeth: 50 },
+          frontDerailleur: { supportedSpeeds: [12], maxChainringTeeth: 50 },
         },
         {
           name: '13s RD',
           type: 'rear_derailleur',
-          rearDerailleur: { speeds: 13, maxCogTeeth: 46 },
+          rearDerailleur: { supportedSpeeds: [13], maxCogTeeth: 46 },
         },
         {
           name: '13s Cassette',
@@ -1697,7 +1702,7 @@ describe('interface matching and bundle compatibility', () => {
     const rd1x = {
       name: '1x XPLR RD',
       type: 'rear_derailleur',
-      rearDerailleur: { speeds: 12, maxCogTeeth: 44, maxFrontChainrings: 1 },
+      rearDerailleur: { supportedSpeeds: [12], maxCogTeeth: 44, maxFrontChainrings: 1 },
     };
     const crank2x = {
       name: '2x Road Crank',
@@ -1707,7 +1712,7 @@ describe('interface matching and bundle compatibility', () => {
     const fd = {
       name: '12s FD',
       type: 'front_derailleur',
-      frontDerailleur: { speeds: 12, maxChainringTeeth: 50 },
+      frontDerailleur: { supportedSpeeds: [12], maxChainringTeeth: 50 },
     };
     const rd1xVs2x = evaluateBundleCompatibility([rd1x, crank2x, fd], undefined);
     expect(rd1xVs2x.status).toBe('mismatch');
@@ -2160,5 +2165,75 @@ describe('interface matching and bundle compatibility', () => {
       expect(exact.mismatches).toEqual([]);
       expect(exact.warnings).toEqual([]);
     }
+  });
+
+  it('checks derailleur supportedSpeeds, shifter.rearSpeeds, and N-way speed intersection', () => {
+    const rd1011 = {
+      name: '10/11s RD',
+      type: 'rear_derailleur',
+      rearDerailleur: { supportedSpeeds: [10, 11] },
+    };
+    const fd1011 = {
+      name: '10/11s FD',
+      type: 'front_derailleur',
+      frontDerailleur: { supportedSpeeds: [10, 11] },
+    };
+    const cas10 = { name: '10s Cassette', type: 'cassette', cassette: { speeds: 10 } };
+    const cas11 = { name: '11s Cassette', type: 'cassette', cassette: { speeds: 11 } };
+    const cas12 = { name: '12s Cassette', type: 'cassette', cassette: { speeds: 12 } };
+    const shifter10 = { name: '10s Rear Shifter', type: 'shifter', shifter: { rearSpeeds: 10 } };
+
+    expect(evaluateBundleCompatibility([rd1011, cas10], undefined).status).toBe('compatible');
+    expect(evaluateBundleCompatibility([rd1011, cas11], undefined).status).toBe('compatible');
+    const rdVs12 = evaluateBundleCompatibility([rd1011, cas12], undefined);
+    expect(rdVs12.status).toBe('mismatch');
+    expect(rdVs12.mismatches.map((m) => m.comparison.key)).toContain('drivetrain::speeds');
+
+    const ok10 = evaluateBundleCompatibility([fd1011, rd1011, cas10, shifter10], undefined);
+    expect(ok10.status).toBe('compatible');
+    expect(ok10.mismatches).toEqual([]);
+
+    const badShifterCas = evaluateBundleCompatibility(
+      [fd1011, rd1011, cas11, shifter10],
+      undefined,
+    );
+    expect(badShifterCas.status).toBe('mismatch');
+    expect(badShifterCas.mismatches.map((m) => m.comparison.key)).toContain('drivetrain::speeds');
+
+    const fd910 = {
+      name: '9/10s FD',
+      type: 'front_derailleur',
+      frontDerailleur: { supportedSpeeds: [9, 10] },
+    };
+    const fdMismatch = evaluateBundleCompatibility([fd910, rd1011, cas11], undefined);
+    expect(fdMismatch.status).toBe('mismatch');
+    expect(fdMismatch.mismatches.map((m) => m.comparison.key)).toContain(
+      'front_derailleur::speeds',
+    );
+
+    // 3-way pairwise-overlapping empty intersection: [9,10] ∩ [10,11] ∩ [9,11] = ∅
+    const rd911 = {
+      name: '9/11s RD',
+      type: 'rear_derailleur',
+      rearDerailleur: { supportedSpeeds: [9, 11] },
+    };
+    const emptyIntersection = evaluateBundleCompatibility([fd910, rd1011, rd911], undefined);
+    expect(emptyIntersection.status).toBe('mismatch');
+    expect(emptyIntersection.mismatches.map((m) => m.comparison.key)).toContain('drivetrain::speeds');
+    expect(emptyIntersection.mismatches[0].comparison.reason).toContain('No common drivetrain speed');
+
+    const axsPod = {
+      name: 'AXS Wireless Pod',
+      type: 'shifter',
+      interfaces: [{ role: 'shift_actuation', spec: 'sram_axs' }],
+    };
+    const rd13 = {
+      name: '13s XPLR RD',
+      type: 'rear_derailleur',
+      rearDerailleur: { supportedSpeeds: [13] },
+      interfaces: [{ role: 'shift_actuation', spec: 'sram_axs' }],
+    };
+    const cas13 = { name: '13s Cassette', type: 'cassette', cassette: { speeds: 13 } };
+    expect(evaluateBundleCompatibility([axsPod, rd13, cas13], undefined).status).toBe('compatible');
   });
 });

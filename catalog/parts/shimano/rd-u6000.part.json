@@ -23,7 +23,7 @@
     },
     "sourceUrl": "https://productinfo.shimano.com/en/product/RD-U6000",
     "asOf": "2026-12-28",
-    "notes": "Weight is unpublished ('-') on Shimano product specification sheet. Rated for 1x setups only (Max. front difference: 0T) across both 11-speed (11-50T) and 10-speed (11-48T) LINKGLIDE drivetrains per Shimano C-433; modeled as 11-speed with minLowCogTeeth 48T.",
+    "notes": "Weight is unpublished ('-') on Shimano product specification sheet. Rated for 1x setups only (Max. front difference: 0T) across both 11-speed (11-50T) and 10-speed (11-48T) LINKGLIDE drivetrains per Shimano C-433 (minLowCogTeeth 48T; pairing with 10-speed CS-LG400-10 11-43T emits DRIVETRAIN_MIN_LOW_COG).",
     "interfaces": [
       {
         "role": "derailleur_hanger",
@@ -40,7 +40,10 @@
       }
     ],
     "rearDerailleur": {
-      "speeds": 11,
+      "supportedSpeeds": [
+        10,
+        11
+      ],
       "maxCogTeeth": 50,
       "minLowCogTeeth": 48,
       "minCogTeeth": 11,

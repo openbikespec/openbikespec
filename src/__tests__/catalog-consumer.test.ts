@@ -3101,7 +3101,7 @@ describe('catalog consumer robustness', () => {
     expect(swordLevers.weightGrams).toBe(466);
     expect(swordRd.weightGrams).toBe(305);
     expect(swordRd.rearDerailleur).toEqual({
-      speeds: 10,
+      supportedSpeeds: [9, 10],
       maxCogTeeth: 48,
       minLowCogTeeth: 42,
       minCogTeeth: 11,
@@ -5512,14 +5512,14 @@ describe('catalog consumer robustness', () => {
       qFactorMm: 145,
     });
     expect(rivalFd.frontDerailleur).toEqual({
-      speeds: 12,
+      supportedSpeeds: [12],
       maxChainringTeeth: 50,
       minTopChainringTeeth: 46,
       maxCapacityTeeth: 13,
       chainlineMm: 45,
     });
     expect(rivalRd.rearDerailleur).toEqual({
-      speeds: 12,
+      supportedSpeeds: [12],
       maxCogTeeth: 36,
       minLowCogTeeth: 28,
       minCogTeeth: 10,
@@ -13159,7 +13159,7 @@ describe('catalog consumer robustness', () => {
     expect(csLg700.weightGrams).toBe(609);
     expect(cnLg500.weightGrams).toBe(257);
     expect(rdU6000.rearDerailleur).toEqual({
-      speeds: 11,
+      supportedSpeeds: [10, 11],
       maxCogTeeth: 50,
       minLowCogTeeth: 48,
       minCogTeeth: 11,
@@ -13167,7 +13167,7 @@ describe('catalog consumer robustness', () => {
       maxFrontChainrings: 1,
     });
     expect(rdU8000.rearDerailleur).toEqual({
-      speeds: 11,
+      supportedSpeeds: [11],
       maxCogTeeth: 50,
       minLowCogTeeth: 50,
       minCogTeeth: 11,

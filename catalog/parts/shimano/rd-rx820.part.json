@@ -38,7 +38,9 @@
     "sourceUrl": "https://productinfo.shimano.com/en/product/RD-RX820",
     "model": "GRX RD-RX820",
     "rearDerailleur": {
-      "speeds": 12,
+      "supportedSpeeds": [
+        12
+      ],
       "maxCogTeeth": 36,
       "minLowCogTeeth": 34,
       "minCogTeeth": 11,

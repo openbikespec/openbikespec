@@ -56,12 +56,12 @@ export const SECONDARY_PART_DIMENSIONS: Readonly<Record<string, readonly string[
   crankset: ['crankset.armLengthMm', 'crankset.chainrings', 'crankset.chainlineMm'],
   fork: ['fork.offsetMm', 'fork.axleToCrownMm', 'fork.travelMm', 'clearances'],
   front_derailleur: [
-    'frontDerailleur.speeds',
+    'frontDerailleur.supportedSpeeds',
     'frontDerailleur.maxChainringTeeth',
     'frontDerailleur.maxCapacityTeeth',
   ],
   handlebar: ['handlebar.barStyle', 'handlebar.widthMm'],
-  rear_derailleur: ['rearDerailleur.speeds', 'rearDerailleur.maxCogTeeth'],
+  rear_derailleur: ['rearDerailleur.supportedSpeeds', 'rearDerailleur.maxCogTeeth'],
   rotor: ['rotor.diameterMm'],
   seatpost: ['seatpost'],
   stem: ['stem.lengthMm'],
@@ -1009,6 +1009,37 @@ function validatePartEntity(
       });
     }
   }
+  if (isRecord(part.shifter) && part.shifter.rearSpeeds !== undefined) {
+    if (
+      typeof part.type === 'string' &&
+      part.type !== 'shifter' &&
+      part.type !== 'shift_brake_lever'
+    ) {
+      errors.push({
+        layer: 2,
+        path: `${basePath}/shifter/rearSpeeds`,
+        message: 'shifter.rearSpeeds is valid only on shifter or shift_brake_lever parts.',
+        code: 'INVALID_SHIFTER_DIMENSIONS',
+      });
+    } else if (Array.isArray(part.interfaces)) {
+      const shiftActuations = part.interfaces.filter(
+        (entry): entry is Record<string, unknown> =>
+          isRecord(entry) && entry.role === 'shift_actuation',
+      );
+      if (
+        shiftActuations.length > 0 &&
+        shiftActuations.every((entry) => entry.position === 'front')
+      ) {
+        errors.push({
+          layer: 2,
+          path: `${basePath}/shifter/rearSpeeds`,
+          message:
+            'shifter.rearSpeeds cannot be set on a front-only shifter (every shift_actuation interface has position "front").',
+          code: 'INVALID_SHIFTER_DIMENSIONS',
+        });
+      }
+    }
+  }
   if (isRecord(part.cassette)) {
     const cas = part.cassette;
     const casPath = `${basePath}/cassette`;
@@ -1678,6 +1709,17 @@ export function validateCatalogHygiene(
         path: '/part/model',
         message: 'Catalog part records must include a non-empty model.',
         code: 'CATALOG_MISSING_PART_MODEL',
+      });
+    }
+    if (
+      entity.type === 'cassette' &&
+      (!isRecord(entity.cassette) || typeof entity.cassette.speeds !== 'number')
+    ) {
+      errors.push({
+        layer: 2,
+        path: '/part/cassette/speeds',
+        message: 'Catalog cassette records must declare integer cassette.speeds.',
+        code: 'CATALOG_MISSING_CASSETTE_SPEEDS',
       });
     }
     if (Array.isArray(entity.interfaces)) {
