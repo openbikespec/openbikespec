@@ -1,0 +1,27 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/wolf-tooth-components/fat-paw-grips-v2",
+    "name": "Wolf Tooth Fat Paw Grips V2 (36mm, Pair)",
+    "type": "grip",
+    "tags": [
+      "mtb",
+      "slip-on",
+      "silicone"
+    ],
+    "brand": "Wolf Tooth Components",
+    "model": "Fat Paw Grips V2",
+    "revision": "v2",
+    "supersedes": "openbikespec.org/part/wolf-tooth-components/fat-paw-grips",
+    "specs": "100% silicone foam grip, 36mm installed diameter, 9.5mm uninstalled wall thickness, 135mm length, slip-on with bar end plugs included, sold as pair",
+    "weightGrams": 103,
+    "weightSource": "claimed",
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.wolftoothcomponents.com/products/fat-paw-grips-v2",
+    "asOf": "2026-12-31",
+    "notes": "Claimed weight is 103 g per pair (Tech Specs print \"Weight: 103 g / pair\"; Shopify product JSON lists an unlabeled 135 g across both V1 and V2, likely packaged or shipping weight). Tech Specs list Material as 100% silicone and the lead paragraph describes a consistent density cross-section silicone foam, while a carried-over bullet still mentions dual-density silicone compound. Installed diameter 36 mm, uninstalled wall thickness 9.5 mm (feature bullet also mentions 9 mm thick foam), length 135 mm. Fits all mountain bike handlebars (22.2 mm nominal flat-bar diameter is standard convention, not printed as a number on the product page); 91% isopropyl alcohol recommended for slip-on installation. Origin omitted because V2 Tech Specs omit Made in the USA and Wolf Tooth's FAQ notes a small number of products and sub-components are sourced nationally and internationally. Variant SKU omitted because SKUs vary across colorways (Black FATPAW2-BLK, Blue FATPAW2-BLU, Orange FATPAW2-ORG, Red FATPAW2-RED)."
+  }
+}
