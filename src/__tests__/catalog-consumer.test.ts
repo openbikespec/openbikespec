@@ -177,7 +177,9 @@ describe('catalog consumer robustness', () => {
       { frame: aspero54Fwd, stockFork: asperoStockFork },
     );
     expect(asperoApexBuild.mismatches).toEqual([]);
-    expect(asperoApexBuild.warnings).toEqual([]);
+    expect(asperoApexBuild.warnings.map((w) => w.code)).toEqual([
+      'CRANK_SPINDLE_SPACER_REQUIRED',
+    ]);
     expect(asperoApexBuild.unknownParts).toBe(0);
     expect(asperoApexBuild.status).toBe('compatible');
 
@@ -813,7 +815,9 @@ describe('catalog consumer robustness', () => {
     );
     expect(checkpointBuild.status).toBe('compatible');
     expect(checkpointBuild.mismatches).toEqual([]);
-    expect(checkpointBuild.warnings).toEqual([]);
+    expect(checkpointBuild.warnings.map((w) => w.code)).toEqual([
+      'CRANK_SPINDLE_SPACER_REQUIRED',
+    ]);
     expect(checkpointBuild.unknownParts).toBe(0);
 
     const checkpointBadBb = evaluateBuildCompatibility(
@@ -863,7 +867,9 @@ describe('catalog consumer robustness', () => {
     );
     expect(grizlSramBuild.status).toBe('compatible');
     expect(grizlSramBuild.mismatches).toEqual([]);
-    expect(grizlSramBuild.warnings).toEqual([]);
+    expect(grizlSramBuild.warnings.map((w) => w.code)).toEqual([
+      'CRANK_SPINDLE_SPACER_REQUIRED',
+    ]);
 
     const grizlBadBb = evaluateBuildCompatibility(
       [getPart('openbikespec.org/part/sram/bb-dub-bsa-a1')],
@@ -1032,7 +1038,9 @@ describe('catalog consumer robustness', () => {
     );
     expect(cutthroatBuild.status).toBe('compatible');
     expect(cutthroatBuild.mismatches).toEqual([]);
-    expect(cutthroatBuild.warnings).toEqual([]);
+    expect(cutthroatBuild.warnings.map((w) => w.code)).toEqual([
+      'CRANK_SPINDLE_SPACER_REQUIRED',
+    ]);
 
     // Cutthroat C rejects 12x100/12x142 non-Boost gravel wheels
     const cutthroatNonBoost = evaluateBuildCompatibility(
@@ -1354,7 +1362,9 @@ describe('catalog consumer robustness', () => {
     );
     expect(ritcheyBeaconCutthroatBuild.status).toBe('compatible');
     expect(ritcheyBeaconCutthroatBuild.mismatches).toEqual([]);
-    expect(ritcheyBeaconCutthroatBuild.warnings).toEqual([]);
+    expect(ritcheyBeaconCutthroatBuild.warnings.map((w) => w.code)).toEqual([
+      'CRANK_SPINDLE_SPACER_REQUIRED',
+    ]);
     expect(ritcheyBeaconCutthroatBuild.unknownParts).toBe(0);
 
     const stigmataM = getFrame('openbikespec.org/frame/santa-cruz/stigmata-cc/v4/m');
@@ -2322,7 +2332,9 @@ describe('catalog consumer robustness', () => {
     );
     expect(domaneRivalBuild.status).toBe('compatible');
     expect(domaneRivalBuild.mismatches).toEqual([]);
-    expect(domaneRivalBuild.warnings).toEqual([]);
+    expect(domaneRivalBuild.warnings.map((w) => w.code)).toEqual([
+      'CRANK_SPINDLE_SPACER_REQUIRED',
+    ]);
     expect(domaneRivalBuild.unknownParts).toBe(0);
 
     // Invalid: UDH-only Full Mount RD mismatches Domane SL Gen 4 conventional hanger (W524188)
@@ -2848,7 +2860,9 @@ describe('catalog consumer robustness', () => {
     );
     expect(switchbladeValidBuild.status).toBe('compatible');
     expect(switchbladeValidBuild.mismatches).toEqual([]);
-    expect(switchbladeValidBuild.warnings).toEqual([]);
+    expect(switchbladeValidBuild.warnings.map((w) => w.code)).toEqual([
+      'CRANK_SPINDLE_SPACER_REQUIRED',
+    ]);
     expect(switchbladeValidBuild.unknownParts).toBe(0);
 
     // Valid MX rear clearance on Pivot Switchblade Gen 3 (MD, High) with 27.5x2.4" rear tire
@@ -3569,7 +3583,9 @@ describe('catalog consumer robustness', () => {
     );
     expect(ckCheckpointApexWide.status).toBe('compatible');
     expect(ckCheckpointApexWide.mismatches).toEqual([]);
-    expect(ckCheckpointApexWide.warnings).toEqual([]);
+    expect(ckCheckpointApexWide.warnings.map((w) => w.code)).toEqual([
+      'CRANK_SPINDLE_SPACER_REQUIRED',
+    ]);
 
     // Invalid T47 24i & 30i pairings: T47A-79 shell, BSA-68 shell, cross-spindle, MTB cranks, and T47-73 DUB
     for (const ckT47Bb of [ckT4724i, ckT4730i]) {
@@ -5175,7 +5191,9 @@ describe('catalog consumer robustness', () => {
     );
     expect(enduraceXplrBuild.status).toBe('compatible');
     expect(enduraceXplrBuild.mismatches).toEqual([]);
-    expect(enduraceXplrBuild.warnings).toEqual([]);
+    expect(enduraceXplrBuild.warnings.map((w) => w.code)).toEqual([
+      'CRANK_SPINDLE_SPACER_REQUIRED',
+    ]);
     expect(enduraceXplrBuild.unknownParts).toBe(0);
 
     // Invalid: standard 1-1/8" stem (28.6_threadless) rejects FK0154's 1-1/4" (31.8_threadless) steerer;
@@ -5990,7 +6008,10 @@ describe('catalog consumer robustness', () => {
     );
     expect(validTrance0Core.status).toBe('compatible');
     expect(validTrance0Core.mismatches).toEqual([]);
-    expect(validTrance0Core.warnings.map((w) => w.code)).toEqual(['UNCHECKED_FRONT_WITHOUT_FORK']);
+    expect(validTrance0Core.warnings.map((w) => w.code)).toEqual([
+      'UNCHECKED_FRONT_WITHOUT_FORK',
+      'CRANK_SPINDLE_SPACER_REQUIRED',
+    ]);
 
     // Valid M build with 150 mm tapered fork: clears UNCHECKED_FRONT_WITHOUT_FORK; proprietary Flip Chip - Headset omits SHIS, so fork evaluates unknown (unknownParts: 1)
     const validTrance0WithFork = evaluateBuildCompatibility(
@@ -6013,7 +6034,9 @@ describe('catalog consumer robustness', () => {
     );
     expect(validTrance0WithFork.status).toBe('no_known_conflicts');
     expect(validTrance0WithFork.mismatches).toEqual([]);
-    expect(validTrance0WithFork.warnings).toEqual([]);
+    expect(validTrance0WithFork.warnings.map((w) => w.code)).toEqual([
+      'CRANK_SPINDLE_SPACER_REQUIRED',
+    ]);
     expect(validTrance0WithFork.unknownParts).toBe(1);
 
     // Seatpost max insertion depth: 180 mm Transfer (288 mm full insertion) fits M (305 mm) cleanly, warns on S (280 mm); 150 mm Transfer (253 mm) fits S cleanly
@@ -6200,7 +6223,9 @@ describe('catalog consumer robustness', () => {
     );
     expect(loadedCutthroatBuild.status).toBe('no_known_conflicts');
     expect(loadedCutthroatBuild.mismatches).toEqual([]);
-    expect(loadedCutthroatBuild.warnings).toEqual([]);
+    expect(loadedCutthroatBuild.warnings.map((w) => w.code)).toEqual([
+      'CRANK_SPINDLE_SPACER_REQUIRED',
+    ]);
     expect(loadedCutthroatBuild.checkedParts).toBe(13);
     expect(loadedCutthroatBuild.unknownParts).toBe(2);
 
@@ -10020,7 +10045,9 @@ describe('catalog consumer robustness', () => {
       );
       expect(cutthroatBuild.status).toBe('no_known_conflicts');
       expect(cutthroatBuild.mismatches).toEqual([]);
-      expect(cutthroatBuild.warnings).toEqual([]);
+      expect(cutthroatBuild.warnings.map((w) => w.code)).toEqual([
+        'CRANK_SPINDLE_SPACER_REQUIRED',
+      ]);
       expect(cutthroatBuild.checkedParts).toBe(13);
       expect(cutthroatBuild.unknownParts).toBe(1);
     }

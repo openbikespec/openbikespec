@@ -66,11 +66,23 @@ function filterEntriesForComparison(
   });
 }
 
-const SPINDLE_WIDTH_COMPATIBILITY: Readonly<Record<string, ReadonlySet<string>>> = {
-  road: new Set(['road', 'road_wide']),
-  road_wide: new Set(['road', 'road_wide']),
-  mtb: new Set(['mtb', 'mtb_wide']),
-  mtb_wide: new Set(['mtb', 'mtb_wide']),
+const SPACER_COMPATIBLE_SPINDLE_WIDTHS: Readonly<
+  Record<
+    string,
+    ReadonlyArray<{
+      widths: readonly [string, string];
+      requireExplicitShell?: boolean;
+    }>
+  >
+> = {
+  'DUB-28.99': [
+    { widths: ['road', 'road_wide'] },
+    { widths: ['mtb', 'mtb_wide'] },
+    { widths: ['road_wide', 'mtb'] },
+    { widths: ['road_wide', 'mtb_wide'] },
+    { widths: ['road', 'mtb'], requireExplicitShell: true },
+    { widths: ['road', 'mtb_wide'], requireExplicitShell: true },
+  ],
 };
 
 const SPACER_COMPATIBLE_FREEHUBS: ReadonlyArray<{
@@ -203,7 +215,7 @@ function checkMatchedParams(
         const wB = b.params?.spindleWidth;
         if (typeof wA === 'string' && typeof wB === 'string') {
           sawWidthPair = true;
-          if (wA === wB || SPINDLE_WIDTH_COMPATIBILITY[wA]?.has(wB) === true) {
+          if (wA === wB) {
             anyWidthFits = true;
           } else {
             lastWidthReason = `Crank spindle width "${wA}" does not match "${wB}".`;
@@ -584,6 +596,7 @@ export interface CompatibilityWarning {
     | 'TIRE_RIM_WIDTH_RECOMMENDATION'
     | 'ROTOR_THICKNESS_RECOMMENDATION'
     | 'FREEHUB_SPACER_REQUIRED'
+    | 'CRANK_SPINDLE_SPACER_REQUIRED'
     | 'FRONT_DERAILLEUR_CHAINLINE'
     | 'UNDECLARED_WHEEL_SIZE'
     | 'UNCHECKED_FRONT_WITHOUT_FORK'
@@ -669,6 +682,25 @@ const ROAD_ONLY_INTERNAL_SHELLS = new Set([
   'T47A-79',
   'BBright-79',
 ]);
+
+function isSpindleWidthCompatibleWithShells(
+  spindleWidth: string,
+  bbSpecs: readonly string[],
+): boolean {
+  if (bbSpecs.length === 0) {
+    return true;
+  }
+  if (spindleWidth === 'road') {
+    return bbSpecs.some((spec) => ROAD_68_SHELLS.has(spec));
+  }
+  if (spindleWidth === 'mtb' || spindleWidth === 'mtb_wide') {
+    return !bbSpecs.every((spec) => ROAD_ONLY_INTERNAL_SHELLS.has(spec));
+  }
+  if (spindleWidth === 'road_wide') {
+    return !bbSpecs.every((spec) => spec === 'PF41-92');
+  }
+  return true;
+}
 
 function checkCranksetShellWidth(
   part: CompatibilityPart,
@@ -2350,6 +2382,72 @@ export function evaluateBundleCompatibility(
               message: `${spacerRule.cassette} cassette requires a ${spacerRule.spacerMm}mm spacer on an ${spacerRule.hub} freehub body.`,
             });
             continue;
+          }
+        }
+        if (mismatch.role === 'crank_spindle') {
+          const bbIsA = partA.type === 'bottom_bracket';
+          const crankIsB = partB.type === 'crankset';
+          const bbIsB = partB.type === 'bottom_bracket';
+          const crankIsA = partA.type === 'crankset';
+          if ((bbIsA && crankIsB) || (bbIsB && crankIsA)) {
+            const bbPart = bbIsA ? partA : partB;
+            const crankPart = crankIsB ? partB : partA;
+            const bbEntries = bbIsA ? filteredA : filteredB;
+            const crankEntries = crankIsB ? filteredB : filteredA;
+            const crankSpecs = new Set(crankEntries.map((entry) => entry.spec));
+            const sharedSpecs = Array.from(
+              new Set(bbEntries.map((entry) => entry.spec).filter((spec) => crankSpecs.has(spec))),
+            );
+            const bbShellSpecs = (bbPart.interfaces ?? [])
+              .filter((entry) => entry.role === 'bottom_bracket')
+              .map((entry) => entry.spec);
+            let spacerMatch: { spec: string; bbW: string; crankW: string } | undefined;
+            for (const spec of sharedSpecs) {
+              const pairs = SPACER_COMPATIBLE_SPINDLE_WIDTHS[spec];
+              if (!pairs) {
+                continue;
+              }
+              const bbWidths = bbEntries
+                .filter(
+                  (entry) => entry.spec === spec && typeof entry.params?.spindleWidth === 'string',
+                )
+                .map((entry) => String(entry.params!.spindleWidth));
+              const crankWidths = crankEntries
+                .filter(
+                  (entry) => entry.spec === spec && typeof entry.params?.spindleWidth === 'string',
+                )
+                .map((entry) => String(entry.params!.spindleWidth));
+              for (const bbW of bbWidths) {
+                for (const crankW of crankWidths) {
+                  if (!isSpindleWidthCompatibleWithShells(crankW, bbShellSpecs)) {
+                    continue;
+                  }
+                  const rule = pairs.find(
+                    ({ widths: [first, second] }) =>
+                      (first === bbW && second === crankW) || (first === crankW && second === bbW),
+                  );
+                  if (rule && (!rule.requireExplicitShell || bbShellSpecs.length > 0)) {
+                    spacerMatch = { spec, bbW, crankW };
+                    break;
+                  }
+                }
+                if (spacerMatch) {
+                  break;
+                }
+              }
+              if (spacerMatch) {
+                break;
+              }
+            }
+            if (spacerMatch) {
+              warnings.push({
+                partName: bbPart.name,
+                peerPartName: crankPart.name,
+                code: 'CRANK_SPINDLE_SPACER_REQUIRED',
+                message: `${spacerMatch.spec} ${spacerMatch.crankW} crankset requires an appropriate DUB spacer/fit kit for ${spacerMatch.crankW} on a ${spacerMatch.bbW} bottom bracket (verify BB manufacturer chart).`,
+              });
+              continue;
+            }
           }
         }
         mismatches.push({

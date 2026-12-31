@@ -145,7 +145,9 @@ describe('WTB Volt Saddle PartFamily', () => {
     );
     expect(cutthroatBuild.status).toBe('no_known_conflicts');
     expect(cutthroatBuild.mismatches).toEqual([]);
-    expect(cutthroatBuild.warnings).toEqual([]);
+    expect(cutthroatBuild.warnings.map((w) => w.code)).toEqual([
+      'CRANK_SPINDLE_SPACER_REQUIRED',
+    ]);
     expect(cutthroatBuild.checkedParts).toBe(13);
     expect(cutthroatBuild.unknownParts).toBe(1);
 

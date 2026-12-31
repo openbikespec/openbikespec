@@ -1924,4 +1924,147 @@ describe('interface matching and bundle compatibility', () => {
     expect(stemOnly.status).toBe('unknown');
     expect(stemOnly.warnings.some((w) => w.code === 'UNCHECKED_FRONT_WITHOUT_FORK')).toBe(true);
   });
+
+  it('emits CRANK_SPINDLE_SPACER_REQUIRED only for valid SRAM DUB spindle-width spacer pairings', () => {
+    const dubBb = (spindleWidth: string) => ({
+      name: `DUB ${spindleWidth} BB`,
+      type: 'bottom_bracket',
+      interfaces: [{ role: 'crank_spindle', spec: 'DUB-28.99', params: { spindleWidth } }],
+    });
+    const dubCrank = (spindleWidth: string) => ({
+      name: `DUB ${spindleWidth} Crank`,
+      type: 'crankset',
+      interfaces: [{ role: 'crank_spindle', spec: 'DUB-28.99', params: { spindleWidth } }],
+    });
+
+    // DUB spacer-kit pairings stay compatible and emit CRANK_SPINDLE_SPACER_REQUIRED
+    for (const [bbW, crankW] of [
+      ['road', 'road_wide'],
+      ['mtb', 'mtb_wide'],
+    ] as const) {
+      const res = evaluateBundleCompatibility([dubBb(bbW), dubCrank(crankW)], undefined);
+      expect(res.status).toBe('compatible');
+      expect(res.mismatches).toEqual([]);
+      expect(res.warnings.map((w) => w.code)).toEqual(['CRANK_SPINDLE_SPACER_REQUIRED']);
+      expect(res.warnings[0].partName).toBe(`DUB ${bbW} BB`);
+      expect(res.warnings[0].peerPartName).toBe(`DUB ${crankW} Crank`);
+    }
+
+    // DUB road_wide crank on mtb BB fits BSA-73 with spacer warning, but still fails PF41-92 shell check
+    const roadWideOnBsa73 = evaluateBuildCompatibility([dubBb('mtb'), dubCrank('road_wide')], {
+      frame: { interfaces: [{ role: 'bottom_bracket', spec: 'BSA-73' }] },
+    });
+    expect(roadWideOnBsa73.status).toBe('compatible');
+    expect(roadWideOnBsa73.mismatches).toEqual([]);
+    expect(roadWideOnBsa73.warnings.map((w) => w.code)).toEqual(['CRANK_SPINDLE_SPACER_REQUIRED']);
+
+    const roadWideOnPf92 = evaluateBuildCompatibility([dubBb('mtb'), dubCrank('road_wide')], {
+      frame: { interfaces: [{ role: 'bottom_bracket', spec: 'PF41-92' }] },
+    });
+    expect(roadWideOnPf92.status).toBe('mismatch');
+    expect(roadWideOnPf92.mismatches.map((m) => m.comparison.key)).toEqual([
+      'crank_spindle::shell_width',
+    ]);
+
+    // Unsupported DUB width cross-pairings remain hard mismatches
+    const dubRoadVsMtb = evaluateBundleCompatibility([dubBb('road'), dubCrank('mtb')], undefined);
+    expect(dubRoadVsMtb.status).toBe('mismatch');
+    expect(dubRoadVsMtb.mismatches.some((m) => m.comparison.role === 'crank_spindle')).toBe(true);
+    expect(dubRoadVsMtb.warnings).toEqual([]);
+
+    // Frame-less DUB BBs enforce bottom_bracket shell compatibility before downgrading to a warning
+    const pf865RoadWideBb = {
+      name: 'PF41-86.5 DUB road_wide BB',
+      type: 'bottom_bracket',
+      interfaces: [
+        { role: 'bottom_bracket', spec: 'PF41-86.5' },
+        { role: 'crank_spindle', spec: 'DUB-28.99', params: { spindleWidth: 'road_wide' } },
+      ],
+    };
+    const pf865WithMtbWide = evaluateBundleCompatibility(
+      [pf865RoadWideBb, dubCrank('mtb_wide')],
+      undefined,
+    );
+    expect(pf865WithMtbWide.status).toBe('mismatch');
+    expect(pf865WithMtbWide.mismatches.some((m) => m.comparison.role === 'crank_spindle')).toBe(
+      true,
+    );
+    expect(pf865WithMtbWide.warnings).toEqual([]);
+
+    const pf92MtbBb = {
+      name: 'PF41-92 DUB mtb BB',
+      type: 'bottom_bracket',
+      interfaces: [
+        { role: 'bottom_bracket', spec: 'PF41-92' },
+        { role: 'crank_spindle', spec: 'DUB-28.99', params: { spindleWidth: 'mtb' } },
+      ],
+    };
+    const pf92WithRoadWide = evaluateBundleCompatibility(
+      [pf92MtbBb, dubCrank('road_wide')],
+      undefined,
+    );
+    expect(pf92WithRoadWide.status).toBe('mismatch');
+    expect(pf92WithRoadWide.mismatches.some((m) => m.comparison.role === 'crank_spindle')).toBe(
+      true,
+    );
+    expect(pf92WithRoadWide.warnings).toEqual([]);
+
+    // BSA-68/BSA-73 DUB mtb BB accepts DUB road crank on BSA-68 with spacer warning, rejects on BSA-73
+    const bsaMtbBb = {
+      name: 'BSA-68/73 DUB mtb BB',
+      type: 'bottom_bracket',
+      interfaces: [
+        { role: 'bottom_bracket', spec: 'BSA-68' },
+        { role: 'bottom_bracket', spec: 'BSA-73' },
+        { role: 'crank_spindle', spec: 'DUB-28.99', params: { spindleWidth: 'mtb' } },
+      ],
+    };
+    const roadOnBsa68 = evaluateBuildCompatibility([bsaMtbBb, dubCrank('road')], {
+      frame: { interfaces: [{ role: 'bottom_bracket', spec: 'BSA-68' }] },
+    });
+    expect(roadOnBsa68.status).toBe('compatible');
+    expect(roadOnBsa68.mismatches).toEqual([]);
+    expect(roadOnBsa68.warnings.map((w) => w.code)).toEqual(['CRANK_SPINDLE_SPACER_REQUIRED']);
+    expect(roadOnBsa68.warnings[0].message).toContain('DUB spacer/fit kit');
+
+    const roadOnBsa73 = evaluateBuildCompatibility([bsaMtbBb, dubCrank('road')], {
+      frame: { interfaces: [{ role: 'bottom_bracket', spec: 'BSA-73' }] },
+    });
+    expect(roadOnBsa73.status).toBe('mismatch');
+    expect(roadOnBsa73.mismatches.map((m) => m.comparison.key)).toEqual([
+      'crank_spindle::shell_width',
+    ]);
+
+    // Non-DUB specs (HTII-24, 30mm) are not spacer-compatible and remain hard mismatches
+    for (const spec of ['HTII-24', '30mm'] as const) {
+      const nonDubMismatch = evaluateBundleCompatibility(
+        [
+          {
+            name: `${spec} road BB`,
+            type: 'bottom_bracket',
+            interfaces: [{ role: 'crank_spindle', spec, params: { spindleWidth: 'road' } }],
+          },
+          {
+            name: `${spec} mtb Crank`,
+            type: 'crankset',
+            interfaces: [{ role: 'crank_spindle', spec, params: { spindleWidth: 'mtb' } }],
+          },
+        ],
+        undefined,
+      );
+      expect(nonDubMismatch.status).toBe('mismatch');
+      expect(nonDubMismatch.mismatches.some((m) => m.comparison.role === 'crank_spindle')).toBe(
+        true,
+      );
+      expect(nonDubMismatch.warnings).toEqual([]);
+    }
+
+    // Exact DUB spindle-width matches stay compatible with zero warnings
+    for (const width of ['road', 'mtb_wide'] as const) {
+      const exact = evaluateBundleCompatibility([dubBb(width), dubCrank(width)], undefined);
+      expect(exact.status).toBe('compatible');
+      expect(exact.mismatches).toEqual([]);
+      expect(exact.warnings).toEqual([]);
+    }
+  });
 });
