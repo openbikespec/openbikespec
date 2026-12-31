@@ -1,0 +1,153 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part_family",
+  "partFamily": {
+    "base": {
+      "type": "rim",
+      "brand": "DT Swiss",
+      "model": "XM 481",
+      "specs": "Welded aluminum hooked/crotchet tubeless-ready (TC) disc-only MTB rim, 30mm internal / 35mm outer width, 21mm rim height, non-eyelet PHR spoke bore, Presta valve, ASTM Category 4, 120 kg max system weight, e-bike approved (max 32 km/h / 250 W)",
+      "maxSystemWeightKg": 120,
+      "provenance": {
+        "originCountries": []
+      },
+      "sourceUrl": "https://www.dtswiss.com/en/components/rims-mtb/all-mountain/xm-481",
+      "asOf": "2026-12-31",
+      "notes": "Disc-only rim (must not be used with rim brakes). Hooked / Crotchet tubeless TC profile; DT Swiss Rims User Manual V2026.04 specifies 47-71 mm permitted (53-69 mm recommended) tire widths for 28-30 mm inner width and defers maximum tire pressure to the tire manufacturer. Max spoke tension 1200 N crossed / 1000 N radial. Recommended tubeless tape width 32 mm. Includes DT Pro Lock Squorx alu silver nipples and mandatory PHR washers."
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/part/dt-swiss/xm-481-27-5-28h",
+        "name": "DT Swiss XM 481 Rim (27.5\", 28H)",
+        "tags": [
+          "mtb",
+          "all-mountain",
+          "e-bike",
+          "alloy",
+          "27.5",
+          "tubeless"
+        ],
+        "sku": "RDXM4865028S011430",
+        "variantSpecs": "27.5 in (ETRTO 584x30), 28 holes, 563mm ERD",
+        "weightGrams": 510,
+        "weightSource": "claimed",
+        "interfaces": [
+          {
+            "role": "wheel_bsd",
+            "spec": "584",
+            "params": {
+              "internalWidthMm": 30,
+              "hookless": false,
+              "minTireWidthMm": 47,
+              "maxTireWidthMm": 71
+            }
+          },
+          {
+            "role": "spoke_holes",
+            "spec": "28"
+          }
+        ],
+        "variantNote": "Model designation XM 481 27.5 30 mm DB VI."
+      },
+      {
+        "id": "openbikespec.org/part/dt-swiss/xm-481-27-5-32h",
+        "name": "DT Swiss XM 481 Rim (27.5\", 32H)",
+        "tags": [
+          "mtb",
+          "all-mountain",
+          "e-bike",
+          "alloy",
+          "27.5",
+          "tubeless"
+        ],
+        "sku": "RDXM4865032S011431",
+        "variantSpecs": "27.5 in (ETRTO 584x30), 32 holes, 563mm ERD",
+        "weightGrams": 510,
+        "weightSource": "claimed",
+        "interfaces": [
+          {
+            "role": "wheel_bsd",
+            "spec": "584",
+            "params": {
+              "internalWidthMm": 30,
+              "hookless": false,
+              "minTireWidthMm": 47,
+              "maxTireWidthMm": 71
+            }
+          },
+          {
+            "role": "spoke_holes",
+            "spec": "32"
+          }
+        ],
+        "variantNote": "Model designation XM 481 27.5 30 mm DB VI."
+      },
+      {
+        "id": "openbikespec.org/part/dt-swiss/xm-481-29-28h",
+        "name": "DT Swiss XM 481 Rim (29\", 28H)",
+        "tags": [
+          "mtb",
+          "all-mountain",
+          "e-bike",
+          "alloy",
+          "29",
+          "tubeless"
+        ],
+        "sku": "RDXM4829P28S011432",
+        "variantSpecs": "29 in (ETRTO 622x30), 28 holes, 601mm ERD",
+        "weightGrams": 550,
+        "weightSource": "claimed",
+        "interfaces": [
+          {
+            "role": "wheel_bsd",
+            "spec": "622",
+            "params": {
+              "internalWidthMm": 30,
+              "hookless": false,
+              "minTireWidthMm": 47,
+              "maxTireWidthMm": 71
+            }
+          },
+          {
+            "role": "spoke_holes",
+            "spec": "28"
+          }
+        ],
+        "variantNote": "Model designation XM 481 29 30 mm DB VI."
+      },
+      {
+        "id": "openbikespec.org/part/dt-swiss/xm-481-29-32h",
+        "name": "DT Swiss XM 481 Rim (29\", 32H)",
+        "tags": [
+          "mtb",
+          "all-mountain",
+          "e-bike",
+          "alloy",
+          "29",
+          "tubeless"
+        ],
+        "sku": "RDXM4829P32S011433",
+        "variantSpecs": "29 in (ETRTO 622x30), 32 holes, 601mm ERD",
+        "weightGrams": 550,
+        "weightSource": "claimed",
+        "interfaces": [
+          {
+            "role": "wheel_bsd",
+            "spec": "622",
+            "params": {
+              "internalWidthMm": 30,
+              "hookless": false,
+              "minTireWidthMm": 47,
+              "maxTireWidthMm": 71
+            }
+          },
+          {
+            "role": "spoke_holes",
+            "spec": "32"
+          }
+        ],
+        "variantNote": "Model designation XM 481 29 30 mm DB VI."
+      }
+    ]
+  }
+}
