@@ -215,6 +215,29 @@ function checkMatchedParams(
     if (sawWidthPair && !anyWidthFits) {
       return lastWidthReason;
     }
+  } else if (role === 'crown_race') {
+    let sawAnglePair = false;
+    let anyAngleFits = false;
+    let lastAngleReason: string | undefined;
+
+    for (const a of entriesA) {
+      for (const b of entriesB) {
+        const angleA = a.params?.angleDeg;
+        const angleB = b.params?.angleDeg;
+        if (typeof angleA === 'number' && typeof angleB === 'number') {
+          sawAnglePair = true;
+          if (angleA === angleB) {
+            anyAngleFits = true;
+          } else {
+            lastAngleReason = `Crown race bevel angle (${angleA} deg) does not match (${angleB} deg).`;
+          }
+        }
+      }
+    }
+
+    if (sawAnglePair && !anyAngleFits) {
+      return lastAngleReason;
+    }
   }
 
   return undefined;
@@ -326,7 +349,8 @@ function extractShisCrownRaces(entries: readonly Interface[]): Interface[] {
  * position overlaps and mismatches only when none overlap.
  * When one side declares `crown_race` and the other declares lower `headset` SHIS codes,
  * accepted crown-race diameters are derived from the SHIS suffix.
- * Overlapping `handlebar_clamp`, `seatpost`, and `axle` pairs also enforce compatible `params`.
+ * Overlapping `handlebar_clamp`, `seatpost`, `axle`, `crank_spindle`, and `crown_race` pairs also
+ * enforce compatible `params`.
  */
 export function matchInterfaces(
   interfacesA: readonly Interface[] | undefined,

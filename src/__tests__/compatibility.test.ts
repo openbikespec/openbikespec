@@ -1583,4 +1583,58 @@ describe('interface matching and bundle compatibility', () => {
       rd1xVs2x.mismatches.filter((m) => m.comparison.key === 'drivetrain::rd_front_chainrings'),
     ).toHaveLength(2);
   });
+
+  it('checks crown_race.params.angleDeg only when both sides declare it', () => {
+    const race36: Interface[] = [{ role: 'crown_race', spec: '40', params: { angleDeg: 36 } }];
+    const race45: Interface[] = [{ role: 'crown_race', spec: '40', params: { angleDeg: 45 } }];
+    const raceBare: Interface[] = [{ role: 'crown_race', spec: '40' }];
+    const frameIs52: Interface[] = [
+      { role: 'headset', position: 'upper', spec: 'IS42/28.6' },
+      { role: 'headset', position: 'lower', spec: 'IS52/40' },
+    ];
+
+    const conflict = matchInterfaces(race36, race45);
+    expect(conflict.status).toBe('mismatch');
+    expect(conflict.mismatched[0].role).toBe('crown_race');
+    expect(conflict.mismatched[0].reason).toContain('36 deg');
+    expect(conflict.mismatched[0].reason).toContain('45 deg');
+
+    expect(matchInterfaces(race36, race36).status).toBe('compatible');
+    expect(matchInterfaces(race45, race45).status).toBe('compatible');
+    expect(matchInterfaces(raceBare, race45).status).toBe('compatible');
+    expect(matchInterfaces(race36, frameIs52).status).toBe('compatible');
+
+    const fork36 = {
+      name: 'Integrated 36 deg Fork',
+      type: 'fork',
+      interfaces: race36,
+    };
+    const headset45 = {
+      name: '45 deg Headset',
+      type: 'headset',
+      interfaces: [...frameIs52, ...race45],
+    };
+    const headset36 = {
+      name: '36 deg Headset',
+      type: 'headset',
+      interfaces: [...frameIs52, ...race36],
+    };
+
+    const badBuild = evaluateBuildCompatibility([fork36, headset45], {
+      frame: { interfaces: frameIs52 },
+    });
+    expect(badBuild.status).toBe('mismatch');
+    expect(badBuild.mismatches.some((m) => m.comparison.role === 'crown_race')).toBe(true);
+    expect(
+      badBuild.mismatches.find((m) => m.comparison.role === 'crown_race')?.comparison.reason,
+    ).toContain('36 deg');
+    expect(
+      badBuild.mismatches.find((m) => m.comparison.role === 'crown_race')?.comparison.reason,
+    ).toContain('45 deg');
+
+    const goodBuild = evaluateBuildCompatibility([fork36, headset36], {
+      frame: { interfaces: frameIs52 },
+    });
+    expect(goodBuild.status).toBe('compatible');
+  });
 });

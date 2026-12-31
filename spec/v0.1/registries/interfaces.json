@@ -67,9 +67,13 @@
     {
       "role": "crown_race",
       "matingPair": "Fork crown race seat <-> Lower headset bearing / Frame head tube",
-      "description": "SHIS lower crown race seat inner diameter in millimeters.",
+      "description": "SHIS lower crown race seat inner diameter in millimeters. Use optional params.angleDeg for the inner bearing bevel or integrated fork crown-race seat angle in degrees (for example, 36 or 45); omit angleDeg on non-integrated forks that accept a pressed-on headset baseplate.",
       "canonicalSpecs": ["26.4", "27.0", "30", "33", "40"],
       "exampleSpecs": ["30", "40", "26.4", "33"],
+      "optionalParams": ["angleDeg"],
+      "paramTypes": {
+        "angleDeg": "number"
+      },
       "standards": [
         { "name": "SHIS (Standardized Headset Identification System)" }
       ]
