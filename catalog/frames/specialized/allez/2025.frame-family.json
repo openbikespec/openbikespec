@@ -1,0 +1,344 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "frame_family",
+  "frameFamily": {
+    "base": {
+      "brand": "Specialized",
+      "model": "Allez",
+      "modelYear": 2025,
+      "discipline": "road",
+      "material": "aluminum",
+      "tags": [
+        "road",
+        "endurance",
+        "aluminum",
+        "700c",
+        "bsa"
+      ],
+      "barStyle": "drop-bar",
+      "weightGrams": null,
+      "maxSystemWeightKg": 125,
+      "forkTravelRangeMm": {
+        "min": 0,
+        "max": 0
+      },
+      "geometry": {
+        "fork": {
+          "offsetMm": 47,
+          "axleToCrownMm": 378,
+          "travelMm": 0
+        }
+      },
+      "clearances": [
+        {
+          "bsdMm": 622,
+          "position": "rear",
+          "maxTireWidthMm": 35,
+          "withFendersMm": 32
+        }
+      ],
+      "drivetrain": {
+        "frontDerailleurCompatible": true,
+        "mechanicalShiftingCompatible": true
+      },
+      "mounts": [
+        {
+          "location": "down_tube",
+          "kind": "boss",
+          "bolts": 2,
+          "count": 1
+        },
+        {
+          "location": "seat_tube",
+          "kind": "boss",
+          "bolts": 2,
+          "count": 1
+        },
+        {
+          "location": "rear_dropout",
+          "kind": "rack",
+          "maxLoadKg": 25,
+          "note": "Rear dropout rack eyelets paired with rack-compatible 31.8 mm seatpost clamp S164700002 (25 kg / 55 lb rear cargo limit)"
+        },
+        {
+          "location": "seatstay",
+          "kind": "fender",
+          "note": "Seatstay bridge fender eyelet"
+        },
+        {
+          "location": "chainstay",
+          "kind": "fender",
+          "note": "Chainstay/BB bridge fender eyelet"
+        },
+        {
+          "location": "rear_dropout",
+          "kind": "fender",
+          "note": "Rear dropout fender eyelets"
+        }
+      ],
+      "interfaces": [
+        {
+          "role": "axle",
+          "position": "rear",
+          "spec": "12x142",
+          "note": "OEM rear thru-axle S180200005 (6 mm hex, 15 Nm); thread pitch unpublished"
+        },
+        {
+          "role": "bottom_bracket",
+          "spec": "BSA-68",
+          "params": {
+            "shellWidthMm": 68
+          },
+          "note": "Requires bottom bracket with center sleeve; do not face BB shell"
+        },
+        {
+          "role": "brake_mount",
+          "position": "rear",
+          "spec": "flat_mount",
+          "note": "Stock 160 mm rotor; max rear rotor size unpublished"
+        },
+        {
+          "role": "derailleur_hanger",
+          "spec": "standard",
+          "note": "Bolt-on rear derailleur hanger S182600001 (4 mm hex, 4.5 Nm; non-UDH)"
+        },
+        {
+          "role": "front_derailleur_mount",
+          "spec": "braze_on"
+        }
+      ],
+      "provenance": {
+        "originCountries": []
+      },
+      "sourceUrl": "https://www.specialized.com/us/en/allez-shimano-claris/p/4221796",
+      "asOf": "2026-12-31",
+      "notes": "2025 Specialized Allez (E5 Premium Aluminum double-butted frame, product ID 221796 / 4221796, 2023 Allez E5 Disc User Manual 0000187872_UM_R1 01/22). Product page copy claims 1,375 g for the Allez frame while footnote \"**\" states \"Based on production frame set weights. Actual weights may vary slightly.\" without specifying size or finish; weightGrams left null per size. Stock Specialized FACT full carbon fork (OEM S222300001 Satin / S222300002 Gloss; 378 mm A2C, 47 mm offset, 0 mm travel, 1-1/8 in to 1-3/8 in tapered steerer with 28.6 mm stem clamp and expander plug S142500007, 12x100 mm thru-axle S180200004, front flat-mount disc with 160 mm stock rotor, 700x35 mm max tire / 700x32 mm with fenders, fender eyelets, crown-mounted cargo racks prohibited; fork weight and max rotor size unpublished) and stockForkId omitted because interfaces.json lacks a canonical 1-3/8 in crown_race token. Integrated headset kit S132500004 uses upper bearing S092500002 (1-1/8 in) and lower bearing S102500902 (1-3/8 in tapered); exact SHIS codes and bearing dimensions are unpublished in the Allez manual, so headset is omitted. Max 30 mm spacers below stem (50 mm max above head tube including 20 mm cover), max 5 mm solid spacer above stem, max 45 mm combined stem clamp + top spacer stack. Max tire clearance 700x35 mm bare or 700x32 mm with fenders (6 mm CEN minimum). Internal down-tube mechanical shift routing to BB cable guide S156500004. 31.8 mm rack-compatible seatpost clamp S164700002 (6.2 Nm). 125 kg (275 lb) structural weight limit; 25 kg (55 lb) rear cargo limit."
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/frame/specialized/allez/2025/44",
+        "name": "Specialized Allez (44cm)",
+        "sizeLabel": "44",
+        "geometry": {
+          "stackMm": 519,
+          "reachMm": 356,
+          "headTubeAngleDeg": 69.5,
+          "seatTubeAngleDeg": 75.25,
+          "bbDropMm": 77,
+          "bbHeightMm": 273,
+          "chainstayLengthMm": 420,
+          "frontCenterMm": 576,
+          "headTubeLengthMm": 110,
+          "seatTubeLengthCtMm": 430,
+          "effectiveTopTubeMm": 493,
+          "wheelbaseMm": 984,
+          "standoverMm": 715
+        },
+        "interfaces": [
+          {
+            "role": "seatpost",
+            "spec": "27.2",
+            "params": {
+              "diameterMm": 27.2,
+              "minInsertionMm": 100,
+              "maxInsertionMm": 185
+            }
+          }
+        ],
+        "variantNote": "Published trail 81 mm."
+      },
+      {
+        "id": "openbikespec.org/frame/specialized/allez/2025/49",
+        "name": "Specialized Allez (49cm)",
+        "sizeLabel": "49",
+        "geometry": {
+          "stackMm": 536,
+          "reachMm": 359,
+          "headTubeAngleDeg": 70.5,
+          "seatTubeAngleDeg": 75.25,
+          "bbDropMm": 77,
+          "bbHeightMm": 273,
+          "chainstayLengthMm": 420,
+          "frontCenterMm": 577,
+          "headTubeLengthMm": 125,
+          "seatTubeLengthCtMm": 460,
+          "effectiveTopTubeMm": 500,
+          "wheelbaseMm": 984,
+          "standoverMm": 739
+        },
+        "interfaces": [
+          {
+            "role": "seatpost",
+            "spec": "27.2",
+            "params": {
+              "diameterMm": 27.2,
+              "minInsertionMm": 100,
+              "maxInsertionMm": 205
+            }
+          }
+        ],
+        "variantNote": "Published trail 74 mm."
+      },
+      {
+        "id": "openbikespec.org/frame/specialized/allez/2025/52",
+        "name": "Specialized Allez (52cm)",
+        "sizeLabel": "52",
+        "geometry": {
+          "stackMm": 552,
+          "reachMm": 364,
+          "headTubeAngleDeg": 71,
+          "seatTubeAngleDeg": 73.25,
+          "bbDropMm": 77,
+          "bbHeightMm": 273,
+          "chainstayLengthMm": 425,
+          "frontCenterMm": 583,
+          "headTubeLengthMm": 140,
+          "seatTubeLengthCtMm": 490,
+          "effectiveTopTubeMm": 530,
+          "wheelbaseMm": 995,
+          "standoverMm": 761
+        },
+        "interfaces": [
+          {
+            "role": "seatpost",
+            "spec": "27.2",
+            "params": {
+              "diameterMm": 27.2,
+              "minInsertionMm": 100,
+              "maxInsertionMm": 235
+            }
+          }
+        ],
+        "variantNote": "Published trail 71 mm."
+      },
+      {
+        "id": "openbikespec.org/frame/specialized/allez/2025/54",
+        "name": "Specialized Allez (54cm)",
+        "sizeLabel": "54",
+        "geometry": {
+          "stackMm": 569,
+          "reachMm": 370,
+          "headTubeAngleDeg": 72,
+          "seatTubeAngleDeg": 73.25,
+          "bbDropMm": 76,
+          "bbHeightMm": 274,
+          "chainstayLengthMm": 425,
+          "frontCenterMm": 585,
+          "headTubeLengthMm": 155,
+          "seatTubeLengthCtMm": 510,
+          "effectiveTopTubeMm": 541,
+          "wheelbaseMm": 998,
+          "standoverMm": 781
+        },
+        "interfaces": [
+          {
+            "role": "seatpost",
+            "spec": "27.2",
+            "params": {
+              "diameterMm": 27.2,
+              "minInsertionMm": 100,
+              "maxInsertionMm": 255
+            }
+          }
+        ],
+        "variantNote": "Published trail 64 mm."
+      },
+      {
+        "id": "openbikespec.org/frame/specialized/allez/2025/56",
+        "name": "Specialized Allez (56cm)",
+        "sizeLabel": "56",
+        "geometry": {
+          "stackMm": 590,
+          "reachMm": 378,
+          "headTubeAngleDeg": 72.5,
+          "seatTubeAngleDeg": 73.25,
+          "bbDropMm": 76,
+          "bbHeightMm": 274,
+          "chainstayLengthMm": 425,
+          "frontCenterMm": 594,
+          "headTubeLengthMm": 175,
+          "seatTubeLengthCtMm": 530,
+          "effectiveTopTubeMm": 556,
+          "wheelbaseMm": 1008,
+          "standoverMm": 801
+        },
+        "interfaces": [
+          {
+            "role": "seatpost",
+            "spec": "27.2",
+            "params": {
+              "diameterMm": 27.2,
+              "minInsertionMm": 100,
+              "maxInsertionMm": 275
+            }
+          }
+        ],
+        "variantNote": "Published trail 61 mm."
+      },
+      {
+        "id": "openbikespec.org/frame/specialized/allez/2025/58",
+        "name": "Specialized Allez (58cm)",
+        "sizeLabel": "58",
+        "geometry": {
+          "stackMm": 610,
+          "reachMm": 386,
+          "headTubeAngleDeg": 73,
+          "seatTubeAngleDeg": 73.25,
+          "bbDropMm": 74.5,
+          "bbHeightMm": 275.5,
+          "chainstayLengthMm": 425,
+          "frontCenterMm": 603,
+          "headTubeLengthMm": 195,
+          "seatTubeLengthCtMm": 550,
+          "effectiveTopTubeMm": 569,
+          "wheelbaseMm": 1017,
+          "standoverMm": 821
+        },
+        "interfaces": [
+          {
+            "role": "seatpost",
+            "spec": "27.2",
+            "params": {
+              "diameterMm": 27.2,
+              "minInsertionMm": 100,
+              "maxInsertionMm": 295
+            }
+          }
+        ],
+        "variantNote": "Published trail 58 mm."
+      },
+      {
+        "id": "openbikespec.org/frame/specialized/allez/2025/61",
+        "name": "Specialized Allez (61cm)",
+        "sizeLabel": "61",
+        "geometry": {
+          "stackMm": 643,
+          "reachMm": 392,
+          "headTubeAngleDeg": 73,
+          "seatTubeAngleDeg": 73.25,
+          "bbDropMm": 74.5,
+          "bbHeightMm": 275.5,
+          "chainstayLengthMm": 425,
+          "frontCenterMm": 619,
+          "headTubeLengthMm": 230,
+          "seatTubeLengthCtMm": 580,
+          "effectiveTopTubeMm": 586,
+          "wheelbaseMm": 1033,
+          "standoverMm": 852
+        },
+        "interfaces": [
+          {
+            "role": "seatpost",
+            "spec": "27.2",
+            "params": {
+              "diameterMm": 27.2,
+              "minInsertionMm": 100,
+              "maxInsertionMm": 325
+            }
+          }
+        ],
+        "variantNote": "Published trail 58 mm."
+      }
+    ]
+  }
+}
