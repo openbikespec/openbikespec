@@ -28,7 +28,10 @@
       },
       {
         "role": "crown_race",
-        "spec": "40"
+        "spec": "40",
+        "params": {
+          "angleDeg": 36
+        }
       }
     ],
     "provenance": {

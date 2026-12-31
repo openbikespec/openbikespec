@@ -39,7 +39,10 @@
           },
           {
             "role": "crown_race",
-            "spec": "40"
+            "spec": "40",
+            "params": {
+              "angleDeg": 36
+            }
           }
         ],
         "notes": "Complete IS/IS Short Cover headset (SKU BAA0741K; Cane Creek 40 IS specs list 9mm or 15mm upper stack and 1mm lower stack without explicitly mapping Short Cover to 9mm in text). Bare weight omitted because not published per configuration on canecreek.com; manufacture origin unpublished."
@@ -68,7 +71,10 @@
           },
           {
             "role": "crown_race",
-            "spec": "40"
+            "spec": "40",
+            "params": {
+              "angleDeg": 36
+            }
           }
         ],
         "notes": "Complete IS/IS Short Cover headset (SKU BAA0783K; Cane Creek 40 IS specs list 9mm or 15mm upper stack and 1mm lower stack without explicitly mapping Short Cover to 9mm in text). Bare weight omitted because not published per configuration on canecreek.com; manufacture origin unpublished."
@@ -96,7 +102,10 @@
           },
           {
             "role": "crown_race",
-            "spec": "30"
+            "spec": "30",
+            "params": {
+              "angleDeg": 36
+            }
           }
         ],
         "notes": "Complete ZS/EC straight 1-1/8 in headset (SKU BAA0719K; Cane Creek 40 ZS specs list 8mm or 15mm upper stack without per-SKU assignment in text, 12mm EC lower stack). Bare weight omitted because not published per configuration on canecreek.com; manufacture origin unpublished."
@@ -124,7 +133,10 @@
           },
           {
             "role": "crown_race",
-            "spec": "40"
+            "spec": "40",
+            "params": {
+              "angleDeg": 36
+            }
           }
         ],
         "notes": "Complete ZS/EC tapered headset (SKU BAA0717K; Tall Cover sibling is BAA2020K; Cane Creek 40 ZS specs list 8mm or 15mm upper stack without per-SKU assignment in text, 12mm EC lower stack). Bare weight omitted because not published per configuration on canecreek.com; manufacture origin unpublished."
@@ -151,7 +163,10 @@
           },
           {
             "role": "crown_race",
-            "spec": "40"
+            "spec": "40",
+            "params": {
+              "angleDeg": 36
+            }
           }
         ],
         "notes": "Complete ZS/ZS tapered headset (SKU BAA0533K; Cane Creek 40 ZS specs list 8mm or 15mm upper stack without per-SKU assignment in text, 4mm ZS lower stack). Bare weight omitted because not published per configuration on canecreek.com; manufacture origin unpublished."
@@ -182,7 +197,10 @@
           },
           {
             "role": "crown_race",
-            "spec": "30"
+            "spec": "30",
+            "params": {
+              "angleDeg": 36
+            }
           }
         ],
         "asOf": "2026-12-31",

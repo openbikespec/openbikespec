@@ -37,7 +37,7 @@ describe('Wolf Tooth Performance ZS Headset (ZS44/28.6 | ZS56/40)', () => {
     expect(performanceZs.interfaces).toEqual([
       { role: 'headset', position: 'upper', spec: 'ZS44/28.6' },
       { role: 'headset', position: 'lower', spec: 'ZS56/40' },
-      { role: 'crown_race', spec: '40' },
+      { role: 'crown_race', spec: '40', params: { angleDeg: 36 } },
     ]);
     expect(performanceZs.sourceUrl).toBe(
       'https://www.wolftoothcomponents.com/products/wolf-tooth-performance-zs-headsets-zero-stack',

@@ -80,6 +80,9 @@
       {
         "role": "crown_race",
         "spec": "40",
+        "params": {
+          "angleDeg": 36
+        },
         "note": "Integrated SHIS 40 (36-degree) carbon crown race"
       },
       {

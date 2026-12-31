@@ -50,7 +50,7 @@ describe('Cane Creek 40-Series EC34/28.6 | EC34/30 headset variant', () => {
     expect(ec34Headset.interfaces).toEqual([
       { role: 'headset', position: 'upper', spec: 'EC34/28.6' },
       { role: 'headset', position: 'lower', spec: 'EC34/30' },
-      { role: 'crown_race', spec: '30' },
+      { role: 'crown_race', spec: '30', params: { angleDeg: 36 } },
     ]);
     expect(ec34Headset.sourceUrl).toBe('https://www.canecreek.com/products/40');
     expect(ec34Headset.asOf).toBe('2026-12-31');

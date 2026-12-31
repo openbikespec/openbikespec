@@ -50,6 +50,9 @@
       {
         "role": "crown_race",
         "spec": "40",
+        "params": {
+          "angleDeg": 45
+        },
         "note": "Integrated 45 deg carbon crown seat mating to Specialized 49.5x40.5x6.5mm lower bearing (S162500005)"
       },
       {

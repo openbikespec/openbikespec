@@ -28,7 +28,7 @@ describe('Rene Herse Fleecer Ridge TC 700Cx55 (Standard)', () => {
   const zipp303S = getPart('openbikespec.org/part/zipp/303-s-700c-centerlock-xdr');
   const zipp303XplrS = getPart('openbikespec.org/part/zipp/303-xplr-s-700c-centerlock-xdr');
 
-  const seiglaHeadset = getPart('openbikespec.org/part/cane-creek/40-is42-is52-40');
+  const seiglaHeadset = getPart('openbikespec.org/part/chris-king/dropset-2');
   const cutthroatHeadset = getPart('openbikespec.org/part/cane-creek/40-is41-is52-40');
   const rotor160Cl = getPart('openbikespec.org/part/sram/rt-cln-a2-160mm-centerlock');
   const stem = getPart('openbikespec.org/part/zipp/service-course-stem-31-8mm-100mm');

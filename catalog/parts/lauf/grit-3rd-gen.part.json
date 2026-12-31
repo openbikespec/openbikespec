@@ -38,6 +38,9 @@
       {
         "role": "crown_race",
         "spec": "40",
+        "params": {
+          "angleDeg": 45
+        },
         "note": "Integrated 45 deg carbon crown race for 1.5 in lower bearing."
       },
       {

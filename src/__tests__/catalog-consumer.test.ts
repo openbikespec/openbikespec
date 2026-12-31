@@ -13095,15 +13095,26 @@ describe('catalog consumer robustness', () => {
       true,
     );
 
-    // Queued Layer 3 blind spot (Pass B Keep in review-inbox.md):
-    // Invert's integrated 36-deg SHIS 40 crown race currently passes with Chris King DropSet 2 (45-deg
-    // lower bearing) on IS42/IS52 frames pending crown_race.params.angleDeg enforcement.
-    const crownRaceAngleBlindSpot = evaluateBuildCompatibility(
+    // Integrated 36-deg SHIS 40 crown race rejects Chris King DropSet 2 (45-deg lower bearing)
+    // and accepts Cane Creek 40 IS42/IS52 (36-deg lower bearing) on IS42/IS52 frames.
+    const rascalM = getFrame('openbikespec.org/frame/revel/rascal/v2/m');
+    const crownRaceAngleMismatch = evaluateBuildCompatibility(
       [invertCs40, getPart('openbikespec.org/part/chris-king/dropset-2')],
-      { frame: getFrame('openbikespec.org/frame/revel/rascal/v2/m') },
+      { frame: rascalM },
     );
-    expect(crownRaceAngleBlindSpot.status).toBe('compatible');
-    expect(crownRaceAngleBlindSpot.mismatches).toEqual([]);
+    expect(crownRaceAngleMismatch.status).toBe('mismatch');
+    const crownRaceMismatch = crownRaceAngleMismatch.mismatches.find(
+      (m) => m.comparison.role === 'crown_race',
+    );
+    expect(crownRaceMismatch?.comparison.reason).toContain('36 deg');
+    expect(crownRaceMismatch?.comparison.reason).toContain('45 deg');
+
+    const crownRaceAngleMatch = evaluateBuildCompatibility(
+      [invertCs40, getPart('openbikespec.org/part/cane-creek/40-is42-is52-40')],
+      { frame: rascalM },
+    );
+    expect(crownRaceAngleMatch.status).toBe('compatible');
+    expect(crownRaceAngleMatch.mismatches).toEqual([]);
   });
 
   it('validates Shimano CUES U6000/U8000 1x11 LINKGLIDE parts and bundles across bikepacking and MTB builds', () => {

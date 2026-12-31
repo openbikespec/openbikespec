@@ -7,7 +7,8 @@ describe('Lauf Seigla gen1 frameset, Grit 3rd gen fork, and JAF 2nd gen fork', (
   const gritFork = getPart('openbikespec.org/part/lauf/grit-3rd-gen');
   const jafFork = getPart('openbikespec.org/part/lauf/jaf-2nd-gen');
 
-  const headsetIs42 = getPart('openbikespec.org/part/cane-creek/40-is42-is52-40');
+  const headsetIs42 = getPart('openbikespec.org/part/chris-king/dropset-2');
+  const headsetIs42_36Deg = getPart('openbikespec.org/part/cane-creek/40-is42-is52-40');
   const headsetIs41 = getPart('openbikespec.org/part/cane-creek/40-is41-is52-40');
   const bbBsa68 = getPart('openbikespec.org/part/shimano/sm-bbr60-bsa');
   const wheelset303Xplr = getPart('openbikespec.org/part/zipp/303-xplr-s-700c-centerlock-xdr');
@@ -192,6 +193,16 @@ describe('Lauf Seigla gen1 frameset, Grit 3rd gen fork, and JAF 2nd gen fork', (
     });
     expect(wrongHeadset.status).toBe('mismatch');
     expect(wrongHeadset.mismatches.some((m) => m.comparison.role === 'headset')).toBe(true);
+
+    // 36-deg Cane Creek 40 IS42/IS52 mismatches Grit's 45-deg integrated carbon crown race
+    const wrongCrownRaceAngle = evaluateBuildCompatibility([headsetIs42_36Deg], {
+      frame: frameM,
+      stockFork: gritFork,
+    });
+    expect(wrongCrownRaceAngle.status).toBe('mismatch');
+    expect(wrongCrownRaceAngle.mismatches.some((m) => m.comparison.role === 'crown_race')).toBe(
+      true,
+    );
 
     // 31.6mm seatpost mismatches 27.2mm seat tube
     const wrongSeatpost = evaluateBuildCompatibility([seatpost316], {

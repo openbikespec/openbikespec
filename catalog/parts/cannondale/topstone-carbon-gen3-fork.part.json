@@ -69,6 +69,9 @@
       {
         "role": "crown_race",
         "spec": "40",
+        "params": {
+          "angleDeg": 45
+        },
         "note": "Integrated 45 deg lower crown race seat mating to IS52/40 lower headset bearing (K35045)"
       },
       {

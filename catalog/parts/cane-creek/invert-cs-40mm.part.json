@@ -42,6 +42,9 @@
       {
         "role": "crown_race",
         "spec": "40",
+        "params": {
+          "angleDeg": 36
+        },
         "note": "Integrated 36-degree SHIS 40 crown race (51.8mm OD lower bearing; includes 52mm ZN40 bearing)"
       },
       {

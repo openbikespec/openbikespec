@@ -79,6 +79,9 @@
       {
         "role": "crown_race",
         "spec": "30",
+        "params": {
+          "angleDeg": 45
+        },
         "note": "Integrated 45-degree bearing contact crown race (47mm crown OD) for IS42/30 lower headset"
       },
       {
