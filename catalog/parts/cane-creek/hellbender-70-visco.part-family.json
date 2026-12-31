@@ -1,0 +1,86 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part_family",
+  "partFamily": {
+    "base": {
+      "type": "headset",
+      "brand": "Cane Creek",
+      "model": "Hellbender 70 Visco",
+      "weightGrams": null,
+      "provenance": {
+        "originCountries": []
+      },
+      "sourceUrl": "https://www.canecreek.com/products/hellbender-70-visco",
+      "asOf": "2026-12-31",
+      "notes": "Steering-damping 7075 T-6 aluminum headset assembly with sealed stainless-steel Hellbender bearings and damping plates with fluorocarbon gel. Cane Creek notes: 'Not designed for aggressive mountain bike use.' Stack heights, bare weights, and manufacture origin unpublished."
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/part/cane-creek/hellbender-70-visco-zs44-28-6-upper",
+        "name": "Cane Creek Hellbender 70 Visco Upper Headset (ZS44/28.6)",
+        "tags": [
+          "gravel",
+          "bikepacking",
+          "touring",
+          "zero-stack",
+          "steering-damper",
+          "upper-only"
+        ],
+        "sku": "BAA2187K",
+        "specs": "ZS44/28.6 upper damping assembly, 7075 T-6 aluminum cup/cover, stainless-steel Hellbender bearing, fluorocarbon gel damping plates",
+        "interfaces": [
+          {
+            "role": "headset",
+            "position": "upper",
+            "spec": "ZS44/28.6"
+          }
+        ]
+      },
+      {
+        "id": "openbikespec.org/part/cane-creek/hellbender-70-visco-ec34-28-6-upper",
+        "name": "Cane Creek Hellbender 70 Visco Upper Headset (EC34/28.6)",
+        "tags": [
+          "gravel",
+          "bikepacking",
+          "touring",
+          "external-cup",
+          "steering-damper",
+          "upper-only"
+        ],
+        "sku": "BAA2391K",
+        "specs": "EC34/28.6 upper damping assembly, 7075 T-6 aluminum cup/cover, stainless-steel Hellbender bearing, fluorocarbon gel damping plates",
+        "interfaces": [
+          {
+            "role": "headset",
+            "position": "upper",
+            "spec": "EC34/28.6"
+          }
+        ]
+      },
+      {
+        "id": "openbikespec.org/part/cane-creek/hellbender-70-visco-zs56-40-lower",
+        "name": "Cane Creek Hellbender 70 Visco Lower Headset (ZS56/40)",
+        "tags": [
+          "gravel",
+          "bikepacking",
+          "touring",
+          "zero-stack",
+          "lower-only"
+        ],
+        "specs": "ZS56/40 lower assembly, 7075 T-6 aluminum cup, stainless-steel Hellbender bearing, 40mm crown race seat (crown race inclusion not stated on product page)",
+        "interfaces": [
+          {
+            "role": "headset",
+            "position": "lower",
+            "spec": "ZS56/40"
+          },
+          {
+            "role": "crown_race",
+            "spec": "40"
+          }
+        ],
+        "variantNote": "SKU omitted because Shopify JSON lists BAA2137K while the Product Specifications table lists BAA2188K."
+      }
+    ]
+  }
+}

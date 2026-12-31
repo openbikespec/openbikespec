@@ -1,0 +1,80 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part_family",
+  "partFamily": {
+    "base": {
+      "type": "headset",
+      "brand": "Cane Creek",
+      "model": "HCR Headset",
+      "weightGrams": null,
+      "provenance": {
+        "originCountries": []
+      },
+      "sourceUrl": "https://www.canecreek.com/products/hcr-headset",
+      "asOf": "2026-12-31",
+      "notes": "Hidden Cable Routing (HCR) machined 6061-T6 aluminum headset with stainless-steel Hellbender bearings, interlocking cable seal, steerer tube seal, bearing lip seal, dual-lip crown race seal, and conversion spacer for third-party stems. Drivetrain compatibility spec: 'Optimized for wireless drivetrains.' Stack heights and bare headset-only weights unpublished (147g stated only for EC44/EC44 headset plus 15mm of spacers); manufacture origin unpublished. Cosmetic Silver (S) colorway SKUs excluded."
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/part/cane-creek/hcr-ec44-ec44-40",
+        "name": "Cane Creek HCR Headset (EC44/28.6 | EC44/40)",
+        "tags": [
+          "gravel",
+          "road",
+          "mtb",
+          "external-cup",
+          "internal-routing",
+          "tapered"
+        ],
+        "sku": "BAA2445",
+        "specs": "EC44/28.6 upper, EC44/40 lower, machined 6061-T6 aluminum cups, stainless-steel Hellbender bearings, hidden cable routing seals",
+        "interfaces": [
+          {
+            "role": "headset",
+            "position": "upper",
+            "spec": "EC44/28.6"
+          },
+          {
+            "role": "headset",
+            "position": "lower",
+            "spec": "EC44/40"
+          },
+          {
+            "role": "crown_race",
+            "spec": "40"
+          }
+        ]
+      },
+      {
+        "id": "openbikespec.org/part/cane-creek/hcr-is52-is52-40",
+        "name": "Cane Creek HCR Headset (IS52/28.6 | IS52/40)",
+        "tags": [
+          "gravel",
+          "road",
+          "mtb",
+          "integrated",
+          "internal-routing",
+          "tapered"
+        ],
+        "sku": "BAA2446",
+        "specs": "IS52/28.6 upper, IS52/40 lower (8.7mm IS headset bore depth), machined 6061-T6 aluminum per Cane Creek 'Headset Cups' spec line, stainless-steel Hellbender bearings, hidden cable routing seals",
+        "interfaces": [
+          {
+            "role": "headset",
+            "position": "upper",
+            "spec": "IS52/28.6"
+          },
+          {
+            "role": "headset",
+            "position": "lower",
+            "spec": "IS52/40"
+          },
+          {
+            "role": "crown_race",
+            "spec": "40"
+          }
+        ]
+      }
+    ]
+  }
+}

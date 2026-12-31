@@ -1,0 +1,200 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part_family",
+  "partFamily": {
+    "base": {
+      "type": "headset",
+      "brand": "Cane Creek",
+      "model": "Hellbender 70 Lite",
+      "weightGrams": null,
+      "provenance": {
+        "originCountries": []
+      },
+      "sourceUrl": "https://www.canecreek.com/products/hellbender-70-lite",
+      "asOf": "2026-12-31",
+      "notes": "6061 T-6 aluminum cups/covers with aluminum/steel hybrid Hellbender LITE bearings, HB70 Lite preload assembly, alloy dual-seal crown race, and carbon-friendly captured compression ring. Category-level reference weights published as 90g (ZS) and 54g (IS); per-SKU bare weights (including IS47/33 and IS49.5/40) are not broken out separately so weightGrams is null across all variants. Stack heights and manufacture origin unpublished."
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/part/cane-creek/hellbender-70-lite-zs44-zs56-40",
+        "name": "Cane Creek Hellbender 70 Lite Headset (ZS44/28.6 | ZS56/40)",
+        "tags": [
+          "mtb",
+          "gravel",
+          "zero-stack",
+          "lightweight",
+          "tapered"
+        ],
+        "sku": "BAA2170K",
+        "specs": "ZS44/28.6 upper, ZS56/40 lower, 6061 T-6 aluminum cups/cover, aluminum/steel hybrid Hellbender LITE bearings, alloy dual-seal crown race",
+        "interfaces": [
+          {
+            "role": "headset",
+            "position": "upper",
+            "spec": "ZS44/28.6"
+          },
+          {
+            "role": "headset",
+            "position": "lower",
+            "spec": "ZS56/40"
+          },
+          {
+            "role": "crown_race",
+            "spec": "40"
+          }
+        ],
+        "variantNote": "Published category-level ZS reference weight (90g)."
+      },
+      {
+        "id": "openbikespec.org/part/cane-creek/hellbender-70-lite-is41-is52-40",
+        "name": "Cane Creek Hellbender 70 Lite Headset (IS41/28.6 | IS52/40)",
+        "tags": [
+          "mtb",
+          "gravel",
+          "road",
+          "integrated",
+          "lightweight",
+          "tapered"
+        ],
+        "sku": "BAA2171K",
+        "specs": "IS41/28.6 upper, IS52/40 lower, 6061 T-6 aluminum cover, aluminum/steel hybrid Hellbender LITE bearings, alloy dual-seal crown race",
+        "interfaces": [
+          {
+            "role": "headset",
+            "position": "upper",
+            "spec": "IS41/28.6"
+          },
+          {
+            "role": "headset",
+            "position": "lower",
+            "spec": "IS52/40"
+          },
+          {
+            "role": "crown_race",
+            "spec": "40"
+          }
+        ],
+        "variantNote": "Published category-level IS reference weight (54g)."
+      },
+      {
+        "id": "openbikespec.org/part/cane-creek/hellbender-70-lite-is42-is52-40",
+        "name": "Cane Creek Hellbender 70 Lite Headset (IS42/28.6 | IS52/40)",
+        "tags": [
+          "mtb",
+          "gravel",
+          "road",
+          "integrated",
+          "lightweight",
+          "tapered"
+        ],
+        "sku": "BAA2172K",
+        "specs": "IS42/28.6 upper, IS52/40 lower, 6061 T-6 aluminum cover, aluminum/steel hybrid Hellbender LITE bearings, alloy dual-seal crown race",
+        "interfaces": [
+          {
+            "role": "headset",
+            "position": "upper",
+            "spec": "IS42/28.6"
+          },
+          {
+            "role": "headset",
+            "position": "lower",
+            "spec": "IS52/40"
+          },
+          {
+            "role": "crown_race",
+            "spec": "40"
+          }
+        ],
+        "variantNote": "Published category-level IS reference weight (54g)."
+      },
+      {
+        "id": "openbikespec.org/part/cane-creek/hellbender-70-lite-is41-is47-33",
+        "name": "Cane Creek Hellbender 70 Lite Headset (IS41/28.6 | IS47/33)",
+        "tags": [
+          "gravel",
+          "road",
+          "integrated",
+          "lightweight",
+          "tapered"
+        ],
+        "sku": "BAA2173K",
+        "specs": "IS41/28.6 upper, IS47/33 lower (1-1/4 in tapered), 6061 T-6 aluminum cover, aluminum/steel hybrid Hellbender LITE bearings, alloy dual-seal crown race",
+        "interfaces": [
+          {
+            "role": "headset",
+            "position": "upper",
+            "spec": "IS41/28.6"
+          },
+          {
+            "role": "headset",
+            "position": "lower",
+            "spec": "IS47/33"
+          },
+          {
+            "role": "crown_race",
+            "spec": "33"
+          }
+        ]
+      },
+      {
+        "id": "openbikespec.org/part/cane-creek/hellbender-70-lite-is42-is47-33",
+        "name": "Cane Creek Hellbender 70 Lite Headset (IS42/28.6 | IS47/33)",
+        "tags": [
+          "gravel",
+          "road",
+          "integrated",
+          "lightweight",
+          "tapered"
+        ],
+        "sku": "BAA2174K",
+        "specs": "IS42/28.6 upper, IS47/33 lower (1-1/4 in tapered), 6061 T-6 aluminum cover, aluminum/steel hybrid Hellbender LITE bearings, alloy dual-seal crown race",
+        "interfaces": [
+          {
+            "role": "headset",
+            "position": "upper",
+            "spec": "IS42/28.6"
+          },
+          {
+            "role": "headset",
+            "position": "lower",
+            "spec": "IS47/33"
+          },
+          {
+            "role": "crown_race",
+            "spec": "33"
+          }
+        ]
+      },
+      {
+        "id": "openbikespec.org/part/cane-creek/hellbender-70-lite-is42-is49-5-40",
+        "name": "Cane Creek Hellbender 70 Lite Headset (IS42/28.6 | IS49.5/40, Crux/Aethos)",
+        "tags": [
+          "gravel",
+          "road",
+          "integrated",
+          "lightweight",
+          "tapered"
+        ],
+        "sku": "BAA2471",
+        "specs": "IS42/28.6 upper, IS49.5/40 lower (Crux/Aethos fitment), 6061 T-6 aluminum cover, aluminum/steel hybrid Hellbender LITE bearings, alloy dual-seal crown race",
+        "interfaces": [
+          {
+            "role": "headset",
+            "position": "upper",
+            "spec": "IS42/28.6"
+          },
+          {
+            "role": "headset",
+            "position": "lower",
+            "spec": "IS49.5/40"
+          },
+          {
+            "role": "crown_race",
+            "spec": "40"
+          }
+        ],
+        "variantNote": "Cane Creek lists this variant as 'IS42/28.6 | IS49.5 - Black - Crux/Aethos - BAA2471' without '/40', a 40mm crown-race spec, or 'Specialized'; '/40' and crown_race '40' are cross-verified from Specialized S-Works Crux (catalog/frames/specialized/s-works-crux/2026.frame-family.json, bearing S162500005), while Aethos IS49.5/40 dimensions are not independently verified against a primary Specialized Aethos source."
+      }
+    ]
+  }
+}

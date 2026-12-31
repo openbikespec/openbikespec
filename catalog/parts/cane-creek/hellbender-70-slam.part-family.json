@@ -1,0 +1,171 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part_family",
+  "partFamily": {
+    "base": {
+      "type": "headset",
+      "brand": "Cane Creek",
+      "model": "Hellbender 70 Slam",
+      "weightGrams": null,
+      "provenance": {
+        "originCountries": []
+      },
+      "sourceUrl": "https://www.canecreek.com/products/hellbender-70-slam",
+      "asOf": "2026-12-31",
+      "notes": "Low-stack 6061 T-6 aluminum headset with carbon-friendly captured compression ring and sealed stainless-steel Hellbender bearings; complete assemblies include alloy dual-seal crown race. Upper stack heights: 2mm (ZS) and 4.6mm (IS); lower stack heights not separately restated on product page. Bare weights omitted because Shopify JSON lists 68g-136g shipping weights only; manufacture origin unpublished."
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/part/cane-creek/hellbender-70-slam-zs44-zs56-40",
+        "name": "Cane Creek Hellbender 70 Slam Headset (ZS44/28.6 | ZS56/40)",
+        "tags": [
+          "mtb",
+          "gravel",
+          "zero-stack",
+          "low-stack",
+          "tapered"
+        ],
+        "sku": "BAA2160K",
+        "specs": "ZS44/28.6 upper (2mm upper stack), ZS56/40 lower, 6061 T-6 aluminum, carbon-friendly captured compression ring, sealed stainless-steel Hellbender bearings, alloy dual-seal crown race",
+        "interfaces": [
+          {
+            "role": "headset",
+            "position": "upper",
+            "spec": "ZS44/28.6"
+          },
+          {
+            "role": "headset",
+            "position": "lower",
+            "spec": "ZS56/40"
+          },
+          {
+            "role": "crown_race",
+            "spec": "40"
+          }
+        ]
+      },
+      {
+        "id": "openbikespec.org/part/cane-creek/hellbender-70-slam-is41-is52-40",
+        "name": "Cane Creek Hellbender 70 Slam Headset (IS41/28.6 | IS52/40)",
+        "tags": [
+          "mtb",
+          "gravel",
+          "road",
+          "integrated",
+          "low-stack",
+          "tapered"
+        ],
+        "sku": "BAA2161K",
+        "specs": "IS41/28.6 upper (4.6mm upper stack), IS52/40 lower, 6061 T-6 aluminum, carbon-friendly captured compression ring, sealed stainless-steel Hellbender bearings, alloy dual-seal crown race",
+        "interfaces": [
+          {
+            "role": "headset",
+            "position": "upper",
+            "spec": "IS41/28.6"
+          },
+          {
+            "role": "headset",
+            "position": "lower",
+            "spec": "IS52/40"
+          },
+          {
+            "role": "crown_race",
+            "spec": "40"
+          }
+        ]
+      },
+      {
+        "id": "openbikespec.org/part/cane-creek/hellbender-70-slam-is42-is52-40",
+        "name": "Cane Creek Hellbender 70 Slam Headset (IS42/28.6 | IS52/40)",
+        "tags": [
+          "mtb",
+          "gravel",
+          "road",
+          "integrated",
+          "low-stack",
+          "tapered"
+        ],
+        "sku": "BAA2162K",
+        "specs": "IS42/28.6 upper (4.6mm upper stack), IS52/40 lower, 6061 T-6 aluminum, carbon-friendly captured compression ring, sealed stainless-steel Hellbender bearings, alloy dual-seal crown race",
+        "interfaces": [
+          {
+            "role": "headset",
+            "position": "upper",
+            "spec": "IS42/28.6"
+          },
+          {
+            "role": "headset",
+            "position": "lower",
+            "spec": "IS52/40"
+          },
+          {
+            "role": "crown_race",
+            "spec": "40"
+          }
+        ]
+      },
+      {
+        "id": "openbikespec.org/part/cane-creek/hellbender-70-slam-zs44-28-6-upper",
+        "name": "Cane Creek Hellbender 70 Slam Upper Headset (ZS44/28.6)",
+        "tags": [
+          "mtb",
+          "gravel",
+          "zero-stack",
+          "low-stack",
+          "upper-only"
+        ],
+        "sku": "BAA2163K",
+        "specs": "ZS44/28.6 upper assembly only (2mm stack), 6061 T-6 aluminum, carbon-friendly captured compression ring, sealed stainless-steel Hellbender bearing",
+        "interfaces": [
+          {
+            "role": "headset",
+            "position": "upper",
+            "spec": "ZS44/28.6"
+          }
+        ]
+      },
+      {
+        "id": "openbikespec.org/part/cane-creek/hellbender-70-slam-is41-28-6-upper",
+        "name": "Cane Creek Hellbender 70 Slam Upper Headset (IS41/28.6)",
+        "tags": [
+          "mtb",
+          "gravel",
+          "road",
+          "integrated",
+          "low-stack",
+          "upper-only"
+        ],
+        "sku": "BAA2164K",
+        "specs": "IS41/28.6 upper assembly only (4.6mm stack), 6061 T-6 aluminum, carbon-friendly captured compression ring, sealed stainless-steel Hellbender bearing",
+        "interfaces": [
+          {
+            "role": "headset",
+            "position": "upper",
+            "spec": "IS41/28.6"
+          }
+        ]
+      },
+      {
+        "id": "openbikespec.org/part/cane-creek/hellbender-70-slam-is42-28-6-upper",
+        "name": "Cane Creek Hellbender 70 Slam Upper Headset (IS42/28.6)",
+        "tags": [
+          "mtb",
+          "gravel",
+          "road",
+          "integrated",
+          "low-stack",
+          "upper-only"
+        ],
+        "sku": "BAA2165K",
+        "specs": "IS42/28.6 upper assembly only (4.6mm stack), 6061 T-6 aluminum, carbon-friendly captured compression ring, sealed stainless-steel Hellbender bearing",
+        "interfaces": [
+          {
+            "role": "headset",
+            "position": "upper",
+            "spec": "IS42/28.6"
+          }
+        ]
+      }
+    ]
+  }
+}

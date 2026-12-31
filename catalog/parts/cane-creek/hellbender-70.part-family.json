@@ -1,0 +1,208 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part_family",
+  "partFamily": {
+    "base": {
+      "type": "headset",
+      "brand": "Cane Creek",
+      "model": "Hellbender 70",
+      "weightGrams": null,
+      "provenance": {
+        "originCountries": []
+      },
+      "sourceUrl": "https://www.canecreek.com/products/hellbender-70",
+      "asOf": "2026-12-31",
+      "notes": "Machined 6061 T-6 aluminum cups and covers, alloy dual-seal crown race, upper bearing seal, double-lip lower bearing seal, and sealed stainless-steel Hellbender 36x45 deg cartridge bearings; Interlok spacer compatible. Includes top cap, preload bolt, top cover, compression ring, bearings, crown race, and cups (when applicable); star nut not included. Per-SKU bare weights unpublished on /products/hellbender-70 (Shopify JSON lists 145g/181g shipping weights; /products/hellbender-70-lite cites generic 117g ZS and 81g IS reference weights); manufacture origin unpublished. Cosmetic colorways excluded."
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/part/cane-creek/hellbender-70-zs44-ec44-40",
+        "name": "Cane Creek Hellbender 70 Headset (ZS44/28.6 | EC44/40)",
+        "tags": [
+          "mtb",
+          "gravel",
+          "zero-stack",
+          "external-cup",
+          "tapered"
+        ],
+        "sku": "BAA1187K",
+        "specs": "ZS44/28.6 upper (8mm stack, 41mm 36x45 deg bearing), EC44/40 lower (12mm stack, 52mm 36x45 deg bearing), 6061 T-6 aluminum cups/cover, alloy dual-seal crown race",
+        "interfaces": [
+          {
+            "role": "headset",
+            "position": "upper",
+            "spec": "ZS44/28.6"
+          },
+          {
+            "role": "headset",
+            "position": "lower",
+            "spec": "EC44/40"
+          },
+          {
+            "role": "crown_race",
+            "spec": "40",
+            "params": {
+              "angleDeg": 36
+            }
+          }
+        ]
+      },
+      {
+        "id": "openbikespec.org/part/cane-creek/hellbender-70-zs44-zs56-40",
+        "name": "Cane Creek Hellbender 70 Headset (ZS44/28.6 | ZS56/40)",
+        "tags": [
+          "mtb",
+          "gravel",
+          "zero-stack",
+          "tapered"
+        ],
+        "sku": "BAA1186K",
+        "specs": "ZS44/28.6 upper (8mm stack, 41mm 36x45 deg bearing), ZS56/40 lower (4mm stack, 52mm 36x45 deg bearing), 6061 T-6 aluminum cups/cover, alloy dual-seal crown race",
+        "interfaces": [
+          {
+            "role": "headset",
+            "position": "upper",
+            "spec": "ZS44/28.6"
+          },
+          {
+            "role": "headset",
+            "position": "lower",
+            "spec": "ZS56/40"
+          },
+          {
+            "role": "crown_race",
+            "spec": "40",
+            "params": {
+              "angleDeg": 36
+            }
+          }
+        ]
+      },
+      {
+        "id": "openbikespec.org/part/cane-creek/hellbender-70-zs56-zs56-40",
+        "name": "Cane Creek Hellbender 70 Headset (ZS56/28.6 | ZS56/40)",
+        "tags": [
+          "mtb",
+          "zero-stack",
+          "tapered"
+        ],
+        "sku": "BAA2279K",
+        "specs": "ZS56/28.6 upper (8mm stack), ZS56/40 lower (4mm stack, 52mm 36x45 deg bearing), 6061 T-6 aluminum cups/cover, alloy dual-seal crown race",
+        "interfaces": [
+          {
+            "role": "headset",
+            "position": "upper",
+            "spec": "ZS56/28.6"
+          },
+          {
+            "role": "headset",
+            "position": "lower",
+            "spec": "ZS56/40"
+          },
+          {
+            "role": "crown_race",
+            "spec": "40",
+            "params": {
+              "angleDeg": 36
+            }
+          }
+        ]
+      },
+      {
+        "id": "openbikespec.org/part/cane-creek/hellbender-70-is41-is52-40",
+        "name": "Cane Creek Hellbender 70 Headset (IS41/28.6 | IS52/40)",
+        "tags": [
+          "mtb",
+          "gravel",
+          "road",
+          "integrated",
+          "tapered"
+        ],
+        "sku": "BAA1188K",
+        "specs": "IS41/28.6 upper (9mm stack, 41mm 36x45 deg bearing), IS52/40 lower (1mm stack, 52mm 36x45 deg bearing), 6061 T-6 aluminum cover, alloy dual-seal crown race",
+        "interfaces": [
+          {
+            "role": "headset",
+            "position": "upper",
+            "spec": "IS41/28.6"
+          },
+          {
+            "role": "headset",
+            "position": "lower",
+            "spec": "IS52/40"
+          },
+          {
+            "role": "crown_race",
+            "spec": "40",
+            "params": {
+              "angleDeg": 36
+            }
+          }
+        ]
+      },
+      {
+        "id": "openbikespec.org/part/cane-creek/hellbender-70-is42-is52-40",
+        "name": "Cane Creek Hellbender 70 Headset (IS42/28.6 | IS52/40)",
+        "tags": [
+          "mtb",
+          "gravel",
+          "road",
+          "integrated",
+          "tapered"
+        ],
+        "sku": "BAA1189K",
+        "specs": "IS42/28.6 upper (9mm stack, 42mm 36x45 deg bearing), IS52/40 lower (1mm stack, 52mm 36x45 deg bearing), 6061 T-6 aluminum cover, alloy dual-seal crown race",
+        "interfaces": [
+          {
+            "role": "headset",
+            "position": "upper",
+            "spec": "IS42/28.6"
+          },
+          {
+            "role": "headset",
+            "position": "lower",
+            "spec": "IS52/40"
+          },
+          {
+            "role": "crown_race",
+            "spec": "40",
+            "params": {
+              "angleDeg": 36
+            }
+          }
+        ]
+      },
+      {
+        "id": "openbikespec.org/part/cane-creek/hellbender-70-is42-is52-40-specialized",
+        "name": "Cane Creek Hellbender 70 Headset (IS42/28.6 | IS52/40, Specialized Stumpjumper Evo & Levo)",
+        "tags": [
+          "mtb",
+          "integrated",
+          "tapered"
+        ],
+        "sku": "BAA2247K",
+        "specs": "IS42/28.6 upper (9mm stack, 42mm 36x45 deg bearing), IS52/40 lower (1mm stack, 52mm 36x45 deg bearing), Specialized Stumpjumper Evo & Levo fitment, 6061 T-6 aluminum cover, alloy dual-seal crown race",
+        "interfaces": [
+          {
+            "role": "headset",
+            "position": "upper",
+            "spec": "IS42/28.6"
+          },
+          {
+            "role": "headset",
+            "position": "lower",
+            "spec": "IS52/40"
+          },
+          {
+            "role": "crown_race",
+            "spec": "40",
+            "params": {
+              "angleDeg": 36
+            }
+          }
+        ],
+        "variantNote": "Specialized Stumpjumper Evo & Levo specific SKU (BAA2247K)."
+      }
+    ]
+  }
+}
