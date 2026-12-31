@@ -1,0 +1,212 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part_family",
+  "partFamily": {
+    "base": {
+      "type": "stem",
+      "brand": "Thomson",
+      "model": "Elite 31.8mm X4 Stem",
+      "tags": [
+        "gravel",
+        "mtb",
+        "road"
+      ],
+      "specs": "Machined threadless stem, 31.8mm handlebar clamp (31.90mm drawing bore, 4-bolt faceplate 4.0 Nm), 28.6mm (1-1/8 in) steerer clamp (28.60mm drawing bore, 2-bolt clamp 5.5 Nm), 40.64mm stack height",
+      "weightGrams": null,
+      "stem": {
+        "stackHeightMm": 40.64
+      },
+      "interfaces": [
+        {
+          "role": "steerer",
+          "spec": "28.6_threadless"
+        },
+        {
+          "role": "handlebar_clamp",
+          "spec": "31.8"
+        }
+      ],
+      "provenance": {
+        "originCountries": [
+          "US"
+        ],
+        "originNote": "Machined in Macon, Georgia, USA per bikethomson.com and L.H. Thomson Co. PDFs."
+      },
+      "sourceUrl": "https://bikethomson.com/products/elite-x4-stems",
+      "asOf": "2026-12-31",
+      "notes": "Verified via bikethomson.com/products/elite-x4-stems, Drawing No. WEB 006 Rev B (thomson-stems-x4-stem.pdf), and thomson-stems-x4-instructions.pdf. Compatible with threadless carbon fiber, aluminum, and steel steerers (steerer must extend at least 3 mm above stem with at least a 5 mm spacer; product page specifies \"3mm bolts and matching faceplate\"). Per-variant weights are omitted (null) because Thomson does not publish variant weights (Shopify lists a 907 g shipping weight placeholder). Drawing No. WEB 006 Rev B assigns bare SM-E* part numbers; cosmetic finishes on Shopify 115101-XX-* SKUs (-BK Black, -SL Silver, and 115101-32-PBU Glacier for 90mm 0 deg) are excluded. Three 1-1/2 in threadless steerer variants (SM-E155 45mm 0 deg, SM-E158 75mm 0 deg, SM-E159 95mm 0 deg; 38.1mm bore) are omitted pending a canonical 38.1_threadless steerer token."
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/part/thomson/elite-x4-stem-31-8mm-40mm-0deg",
+        "name": "Thomson Elite 31.8mm X4 Stem (40mm, 0°)",
+        "sku": "SM-E174",
+        "variantSpecs": "40mm length, 0 deg angle, block-style body",
+        "stem": {
+          "lengthMm": 40,
+          "angleDeg": 0
+        }
+      },
+      {
+        "id": "openbikespec.org/part/thomson/elite-x4-stem-31-8mm-50mm-0deg",
+        "name": "Thomson Elite 31.8mm X4 Stem (50mm, 0°)",
+        "sku": "SM-E130",
+        "variantSpecs": "50mm length, 0 deg angle, block-style body",
+        "stem": {
+          "lengthMm": 50,
+          "angleDeg": 0
+        }
+      },
+      {
+        "id": "openbikespec.org/part/thomson/elite-x4-stem-31-8mm-60mm-0deg",
+        "name": "Thomson Elite 31.8mm X4 Stem (60mm, 0°)",
+        "sku": "SM-E164",
+        "variantSpecs": "60mm length, 0 deg angle, block-style body",
+        "stem": {
+          "lengthMm": 60,
+          "angleDeg": 0
+        }
+      },
+      {
+        "id": "openbikespec.org/part/thomson/elite-x4-stem-31-8mm-70mm-0deg",
+        "name": "Thomson Elite 31.8mm X4 Stem (70mm, 0°)",
+        "sku": "SM-E131",
+        "variantSpecs": "70mm length, 0 deg angle",
+        "stem": {
+          "lengthMm": 70,
+          "angleDeg": 0
+        }
+      },
+      {
+        "id": "openbikespec.org/part/thomson/elite-x4-stem-31-8mm-80mm-0deg",
+        "name": "Thomson Elite 31.8mm X4 Stem (80mm, 0°)",
+        "sku": "SM-E157",
+        "variantSpecs": "80mm length, 0 deg angle",
+        "stem": {
+          "lengthMm": 80,
+          "angleDeg": 0
+        }
+      },
+      {
+        "id": "openbikespec.org/part/thomson/elite-x4-stem-31-8mm-90mm-0deg",
+        "name": "Thomson Elite 31.8mm X4 Stem (90mm, 0°)",
+        "sku": "SM-E132",
+        "variantSpecs": "90mm length, 0 deg angle",
+        "stem": {
+          "lengthMm": 90,
+          "angleDeg": 0
+        }
+      },
+      {
+        "id": "openbikespec.org/part/thomson/elite-x4-stem-31-8mm-100mm-0deg",
+        "name": "Thomson Elite 31.8mm X4 Stem (100mm, 0°)",
+        "sku": "SM-E133",
+        "variantSpecs": "100mm length, 0 deg angle",
+        "stem": {
+          "lengthMm": 100,
+          "angleDeg": 0
+        }
+      },
+      {
+        "id": "openbikespec.org/part/thomson/elite-x4-stem-31-8mm-110mm-0deg",
+        "name": "Thomson Elite 31.8mm X4 Stem (110mm, 0°)",
+        "sku": "SM-E134",
+        "variantSpecs": "110mm length, 0 deg angle",
+        "stem": {
+          "lengthMm": 110,
+          "angleDeg": 0
+        }
+      },
+      {
+        "id": "openbikespec.org/part/thomson/elite-x4-stem-31-8mm-120mm-0deg",
+        "name": "Thomson Elite 31.8mm X4 Stem (120mm, 0°)",
+        "sku": "SM-E135",
+        "variantSpecs": "120mm length, 0 deg angle",
+        "stem": {
+          "lengthMm": 120,
+          "angleDeg": 0
+        }
+      },
+      {
+        "id": "openbikespec.org/part/thomson/elite-x4-stem-31-8mm-130mm-0deg",
+        "name": "Thomson Elite 31.8mm X4 Stem (130mm, 0°)",
+        "sku": "SM-E136",
+        "variantSpecs": "130mm length, 0 deg angle",
+        "stem": {
+          "lengthMm": 130,
+          "angleDeg": 0
+        }
+      },
+      {
+        "id": "openbikespec.org/part/thomson/elite-x4-stem-31-8mm-70mm-10deg",
+        "name": "Thomson Elite 31.8mm X4 Stem (70mm, 10°)",
+        "sku": "SM-E169",
+        "variantSpecs": "70mm length, 10 deg angle",
+        "stem": {
+          "lengthMm": 70,
+          "angleDeg": 10
+        }
+      },
+      {
+        "id": "openbikespec.org/part/thomson/elite-x4-stem-31-8mm-80mm-10deg",
+        "name": "Thomson Elite 31.8mm X4 Stem (80mm, 10°)",
+        "sku": "SM-E163",
+        "variantSpecs": "80mm length, 10 deg angle",
+        "stem": {
+          "lengthMm": 80,
+          "angleDeg": 10
+        }
+      },
+      {
+        "id": "openbikespec.org/part/thomson/elite-x4-stem-31-8mm-90mm-10deg",
+        "name": "Thomson Elite 31.8mm X4 Stem (90mm, 10°)",
+        "sku": "SM-E138",
+        "variantSpecs": "90mm length, 10 deg angle",
+        "stem": {
+          "lengthMm": 90,
+          "angleDeg": 10
+        }
+      },
+      {
+        "id": "openbikespec.org/part/thomson/elite-x4-stem-31-8mm-100mm-10deg",
+        "name": "Thomson Elite 31.8mm X4 Stem (100mm, 10°)",
+        "sku": "SM-E139",
+        "variantSpecs": "100mm length, 10 deg angle",
+        "stem": {
+          "lengthMm": 100,
+          "angleDeg": 10
+        }
+      },
+      {
+        "id": "openbikespec.org/part/thomson/elite-x4-stem-31-8mm-110mm-10deg",
+        "name": "Thomson Elite 31.8mm X4 Stem (110mm, 10°)",
+        "sku": "SM-E140",
+        "variantSpecs": "110mm length, 10 deg angle",
+        "stem": {
+          "lengthMm": 110,
+          "angleDeg": 10
+        }
+      },
+      {
+        "id": "openbikespec.org/part/thomson/elite-x4-stem-31-8mm-120mm-10deg",
+        "name": "Thomson Elite 31.8mm X4 Stem (120mm, 10°)",
+        "sku": "SM-E141",
+        "variantSpecs": "120mm length, 10 deg angle",
+        "stem": {
+          "lengthMm": 120,
+          "angleDeg": 10
+        }
+      },
+      {
+        "id": "openbikespec.org/part/thomson/elite-x4-stem-31-8mm-130mm-10deg",
+        "name": "Thomson Elite 31.8mm X4 Stem (130mm, 10°)",
+        "sku": "SM-E142",
+        "variantSpecs": "130mm length, 10 deg angle",
+        "stem": {
+          "lengthMm": 130,
+          "angleDeg": 10
+        }
+      }
+    ]
+  }
+}
