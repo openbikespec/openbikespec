@@ -1,0 +1,35 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/shimano/bl-m6100",
+    "name": "Deore BL-M6100 Hydraulic Brake Lever (single side)",
+    "type": "brake_lever",
+    "tags": [
+      "mtb",
+      "hydraulic",
+      "mineral-oil"
+    ],
+    "brand": "Shimano",
+    "model": "Deore BL-M6100",
+    "sku": "BL-M6100",
+    "specs": "2-finger hydraulic disc brake lever, Servo Wave, Shimano mineral oil, open clamp band, I-SPEC EV compatible (10 deg rotation adjust), tool reach adjust, straight SM-BH90-SS hose joint, J-Kit OEM spec, funnel bleeding",
+    "weightGrams": null,
+    "interfaces": [
+      {
+        "role": "brake_actuation",
+        "spec": "hydraulic_mineral_shimano"
+      },
+      {
+        "role": "control_clamp",
+        "spec": "22.2"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://productinfo.shimano.com/en/product/BL-M6100",
+    "asOf": "2026-12-31",
+    "notes": "Single-side lever; Left and Right levers are handed (a pair requires one Left and one Right lever; quantity 2 applies only as a BOM/weight count on this single unhanded catalog record). Product slides show BL-M6100 Left and Right in Series Color and Black (SHIMANO Logo). Nominal 22.2 mm flat-bar clamp diameter is not printed verbatim in the fetched BL-M6100 documentation (productinfo.shimano.com/en/product/BL-M6100, EV-BL-M6100-4660A, DM-BROIL-03, DM-MBDBR01-01, UM-8VR0A-015); recorded per the ISO 4210-5 MTB flat-bar clamp standard. Official Shimano specification table omits average weight (\"-\"). No free stroke adjust; tool-based reach adjust. Compatible with clamp band and I-SPEC EV (10 deg shifter rotation adjust), not I-SPEC B or I-SPEC II. Recommended brake calipers: BR-M6100, BR-M6120. Recommended brake hose kit: SM-BH90-SS (straight hose joint). Clamp screw M5 x 18 (Y2GR98010, 4–6 N·m); bleed screw M5 with O-ring (Y8RM98010, 0.5–1 N·m) using TL-BR003 / SM-DISC funnel; SM-BH90 connector insert Y8JA98020 (flare nut 5–7 N·m). Uses SHIMANO Hydraulic Mineral Oil (confirmed in DM-BROIL-03)."
+  }
+}
