@@ -32,6 +32,9 @@
     },
     "sourceUrl": "https://productinfo.shimano.com/en/product/SL-M9100-R",
     "asOf": "2026-12-25",
-    "notes": "Claimed average weight per piece with rubber grooved grip on main and release levers from Shimano product specification sheet."
+    "notes": "Claimed average weight per piece with rubber grooved grip on main and release levers from Shimano product specification sheet.",
+    "shifter": {
+      "rearSpeeds": 12
+    }
   }
 }

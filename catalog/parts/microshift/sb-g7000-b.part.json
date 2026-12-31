@@ -36,6 +36,9 @@
     },
     "sourceUrl": "https://www.microshift.com/models/sb-g7000-b/",
     "asOf": "2026-12-26",
-    "notes": "Claimed pair weight sum from microshift.com (276g right + 190g left); 2026 microSHIFT catalog PDF lists individual component SKUs SB-G7000-R-B (256g) and SB-G7000-L (176g). High-pivot brake lever geometry for road-pull mechanical brakes; compatible with Sword and ADVENT X rear derailleurs."
+    "notes": "Claimed pair weight sum from microshift.com (276g right + 190g left); 2026 microSHIFT catalog PDF lists individual component SKUs SB-G7000-R-B (256g) and SB-G7000-L (176g). High-pivot brake lever geometry for road-pull mechanical brakes; compatible with Sword and ADVENT X rear derailleurs.",
+    "shifter": {
+      "rearSpeeds": 10
+    }
   }
 }

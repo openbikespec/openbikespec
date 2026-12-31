@@ -38,6 +38,9 @@
     },
     "sourceUrl": "https://productinfo.shimano.com/en/product/ST-RX610-R",
     "asOf": "2026-12-27",
-    "notes": "Weight omitted because Shimano publishes pair weights only (610g for ST-RX610-L/R 2x pair; 543g for ST-RX610-R + BL-RX610-L 1x pair). Recommended brake calipers: BR-RX400, BR-RX410."
+    "notes": "Weight omitted because Shimano publishes pair weights only (610g for ST-RX610-L/R 2x pair; 543g for ST-RX610-R + BL-RX610-L 1x pair). Recommended brake calipers: BR-RX400, BR-RX410.",
+    "shifter": {
+      "rearSpeeds": 12
+    }
   }
 }

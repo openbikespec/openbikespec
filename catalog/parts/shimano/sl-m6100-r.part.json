@@ -31,6 +31,9 @@
         "role": "control_clamp",
         "spec": "22.2"
       }
-    ]
+    ],
+    "shifter": {
+      "rearSpeeds": 12
+    }
   }
 }

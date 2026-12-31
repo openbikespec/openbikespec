@@ -36,6 +36,9 @@
     },
     "sourceUrl": "https://productinfo.shimano.com/en/product/ST-R7120-R",
     "asOf": "2026-12-20",
-    "notes": "Weight omitted because Shimano publishes pair weight only (612g pair)."
+    "notes": "Weight omitted because Shimano publishes pair weight only (612g pair).",
+    "shifter": {
+      "rearSpeeds": 12
+    }
   }
 }
