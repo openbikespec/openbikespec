@@ -73,7 +73,6 @@ describe('Specialized Allez (2025) frame family', () => {
       const seatpostIface = frame.interfaces?.find((i) => i.role === 'seatpost');
       expect(seatpostIface?.spec).toBe('27.2');
       expect(seatpostIface?.params).toEqual({
-        diameterMm: 27.2,
         minInsertionMm: 100,
         maxInsertionMm,
       });
@@ -114,7 +113,13 @@ describe('Specialized Allez (2025) frame family', () => {
     // Zero-interface saddle and pedal parts account for unknownParts: 2;
     // front/steerer interfaces emit UNCHECKED_FRONT_WITHOUT_FORK because stockForkId is omitted.
     expect(mech105Build.unknownParts).toBe(2);
-    expect(mech105Build.warnings.every((w) => w.code === 'UNCHECKED_FRONT_WITHOUT_FORK')).toBe(true);
+    expect(
+      mech105Build.warnings.every(
+        (w) =>
+          w.code === 'UNCHECKED_FRONT_WITHOUT_FORK' || w.code === 'FRAME_MIN_SEATPOST_INSERTION',
+      ),
+    ).toBe(true);
+    expect(mech105Build.warnings.some((w) => w.code === 'FRAME_MIN_SEATPOST_INSERTION')).toBe(true);
     expect(mech105Build.warnings.length).toBeGreaterThan(0);
 
     const frame56 = getFrame('openbikespec.org/frame/specialized/allez/2025/56');
@@ -133,7 +138,13 @@ describe('Specialized Allez (2025) frame family', () => {
     expect(rivalAxsBuild.status).toBe('compatible');
     expect(rivalAxsBuild.mismatches).toEqual([]);
     expect(rivalAxsBuild.unknownParts).toBe(0);
-    expect(rivalAxsBuild.warnings.every((w) => w.code === 'UNCHECKED_FRONT_WITHOUT_FORK')).toBe(true);
+    expect(
+      rivalAxsBuild.warnings.every(
+        (w) =>
+          w.code === 'UNCHECKED_FRONT_WITHOUT_FORK' || w.code === 'FRAME_MIN_SEATPOST_INSERTION',
+      ),
+    ).toBe(true);
+    expect(rivalAxsBuild.warnings.some((w) => w.code === 'FRAME_MIN_SEATPOST_INSERTION')).toBe(true);
   });
 
   it('rejects tire clearance, BB shell, seatpost, axle, hanger, brake mount, and fork travel mismatches', () => {

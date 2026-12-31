@@ -566,7 +566,7 @@ describe('interface matching and bundle compatibility', () => {
           {
             role: 'seatpost',
             spec: '31.6',
-            params: { diameterMm: 31.6, maxInsertionMm: 260, dropperRouting: 'internal' },
+            params: { maxInsertionMm: 260, dropperRouting: 'internal' },
           },
         ],
       },
@@ -632,7 +632,7 @@ describe('interface matching and bundle compatibility', () => {
             {
               role: 'seatpost',
               spec: '31.6',
-              params: { diameterMm: 31.6, dropperRouting: 'external' },
+              params: { dropperRouting: 'external' },
             },
           ],
         },
@@ -656,6 +656,100 @@ describe('interface matching and bundle compatibility', () => {
     );
     expect(wirelessDropper.status).toBe('compatible');
     expect(wirelessDropper.warnings).toEqual([]);
+
+    const externalOnFlatInternalTarget = evaluateBuildCompatibility(
+      [
+        {
+          name: 'External Dropper',
+          type: 'seatpost',
+          seatpost: { dropperRouting: 'external' },
+          interfaces: [{ role: 'seatpost', spec: '31.6' }],
+        },
+      ],
+      [{ role: 'seatpost', spec: '31.6', params: { maxInsertionMm: 260, dropperRouting: 'internal' } }],
+    );
+    expect(externalOnFlatInternalTarget.status).toBe('compatible');
+    expect(externalOnFlatInternalTarget.mismatches).toEqual([]);
+    expect(externalOnFlatInternalTarget.warnings.map((w) => w.code)).toEqual([
+      'DROPPER_EXTERNAL_ON_INTERNAL',
+    ]);
+
+    const frameMinTarget = {
+      frame: {
+        interfaces: [
+          { role: 'seatpost', spec: '31.6', params: { minInsertionMm: 100 } },
+        ],
+      },
+    };
+    const postBelowFrameMin = evaluateBuildCompatibility(
+      [
+        {
+          name: 'Short Min Insertion Post',
+          type: 'seatpost',
+          seatpost: { minInsertionMm: 80, lengthMm: 350 },
+          interfaces: [{ role: 'seatpost', spec: '31.6' }],
+        },
+      ],
+      frameMinTarget,
+    );
+    expect(postBelowFrameMin.status).toBe('compatible');
+    expect(postBelowFrameMin.mismatches).toEqual([]);
+    expect(postBelowFrameMin.warnings.map((w) => w.code)).toEqual([
+      'FRAME_MIN_SEATPOST_INSERTION',
+    ]);
+
+    const postAtFrameMin = evaluateBuildCompatibility(
+      [
+        {
+          name: 'Exact Min Insertion Post',
+          type: 'seatpost',
+          seatpost: { minInsertionMm: 100, lengthMm: 350 },
+          interfaces: [{ role: 'seatpost', spec: '31.6' }],
+        },
+      ],
+      frameMinTarget,
+    );
+    expect(postAtFrameMin.status).toBe('compatible');
+    expect(postAtFrameMin.mismatches).toEqual([]);
+    expect(postAtFrameMin.warnings).toEqual([]);
+
+    const deepFrameMinTarget = {
+      frame: {
+        interfaces: [
+          { role: 'seatpost', spec: '31.6', params: { minInsertionMm: 120 } },
+        ],
+      },
+    };
+    const shortFullInsertionPost = evaluateBuildCompatibility(
+      [
+        {
+          name: 'Short Full Insertion Post',
+          type: 'seatpost',
+          seatpost: { fullInsertionMm: 110, lengthMm: 300 },
+          interfaces: [{ role: 'seatpost', spec: '31.6' }],
+        },
+      ],
+      deepFrameMinTarget,
+    );
+    expect(shortFullInsertionPost.status).toBe('mismatch');
+    expect(shortFullInsertionPost.mismatches.map((m) => m.comparison.key)).toEqual([
+      'seatpost::frame_min_insertion',
+    ]);
+
+    // Rigid lengthMm includes clamp head (~30-50mm), so do not treat it as insertable length
+    const shortLengthPost = evaluateBuildCompatibility(
+      [
+        {
+          name: 'Short Total Length Post',
+          type: 'seatpost',
+          seatpost: { lengthMm: 110 },
+          interfaces: [{ role: 'seatpost', spec: '31.6' }],
+        },
+      ],
+      deepFrameMinTarget,
+    );
+    expect(shortLengthPost.status).toBe('compatible');
+    expect(shortLengthPost.mismatches).toEqual([]);
   });
 
   it('enforces RD speeds/capacity, FD rules, control_clamp, rim-tire, rotor thickness, shell width, and XDR spacers', () => {

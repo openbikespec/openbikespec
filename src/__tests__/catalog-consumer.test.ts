@@ -5443,7 +5443,7 @@ describe('catalog consumer robustness', () => {
         {
           role: 'seatpost',
           spec: '30.9',
-          params: { diameterMm: 30.9, maxInsertionMm: 265, dropperRouting: 'internal' },
+          params: { maxInsertionMm: 265, dropperRouting: 'internal' },
         },
       ],
     };
@@ -6908,7 +6908,6 @@ describe('catalog consumer robustness', () => {
       expect(frame.interfaces?.some((i) => i.role === 'headset')).toBe(false);
       const seatpostIface = frame.interfaces?.find((i) => i.role === 'seatpost');
       expect(seatpostIface?.params).toEqual({
-        diameterMm: 27.2,
         minInsertionMm: 75,
         maxInsertionMm,
         dropperRouting: 'internal',
@@ -7255,7 +7254,7 @@ describe('catalog consumer robustness', () => {
     const crux90 = evaluateBuildCompatibility([v3_272_90], { frame: crux56 });
     expect(crux90.status).toBe('compatible');
     expect(crux90.mismatches).toEqual([]);
-    expect(crux90.warnings).toEqual([]);
+    expect(crux90.warnings.map((w) => w.code)).toEqual(['FRAME_MIN_SEATPOST_INSERTION']);
 
     const crux120 = evaluateBuildCompatibility([v3_272_120], { frame: crux56 });
     expect(crux120.status).toBe('compatible');
@@ -12685,9 +12684,7 @@ describe('catalog consumer robustness', () => {
         fullInsertionMm: 320,
         dropperRouting: 'internal',
       },
-      interfaces: [
-        { role: 'seatpost', spec: '31.6', params: { diameterMm: 31.6, dropperRouting: 'internal' } },
-      ],
+      interfaces: [{ role: 'seatpost', spec: '31.6' }],
     };
     const deepDropperWarn = evaluateBuildCompatibility([syntheticLongDropper], { frame: rascalS });
     expect(deepDropperWarn.status).toBe('compatible');

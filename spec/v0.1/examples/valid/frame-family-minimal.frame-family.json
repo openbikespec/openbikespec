@@ -19,15 +19,26 @@
         }
       },
       "interfaces": [
-        { "role": "bottom_bracket", "spec": "BSA-68" },
-        { "role": "axle", "position": "rear", "spec": "12x142" },
+        {
+          "role": "bottom_bracket",
+          "spec": "BSA-68"
+        },
+        {
+          "role": "axle",
+          "position": "rear",
+          "spec": "12x142"
+        },
         {
           "role": "seatpost",
           "spec": "27.2",
-          "params": { "diameterMm": 27.2, "maxInsertionMm": 200 }
+          "params": {
+            "maxInsertionMm": 200
+          }
         }
       ],
-      "provenance": { "originCountries": [] },
+      "provenance": {
+        "originCountries": []
+      },
       "sourceUrl": "https://example.com/allroad-v1",
       "asOf": "2026-12-30",
       "notes": "Double-butted steel gravel frameset."
@@ -45,7 +56,9 @@
           {
             "role": "seatpost",
             "spec": "27.2",
-            "params": { "diameterMm": 27.2, "maxInsertionMm": 170 }
+            "params": {
+              "maxInsertionMm": 170
+            }
           }
         ]
       },

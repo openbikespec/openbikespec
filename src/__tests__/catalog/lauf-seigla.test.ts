@@ -80,7 +80,7 @@ describe('Lauf Seigla gen1 frameset, Grit 3rd gen fork, and JAF 2nd gen fork', (
     );
     expect(gritUdhBuild.status).toBe('compatible');
     expect(gritUdhBuild.mismatches).toEqual([]);
-    expect(gritUdhBuild.warnings).toEqual([]);
+    expect(gritUdhBuild.warnings.map((w) => w.code)).toEqual(['FRAME_MIN_SEATPOST_INSERTION']);
     expect(gritUdhBuild.unknownParts).toBe(0);
 
     const frameL = getFrame('openbikespec.org/frame/lauf/seigla/gen1/large');
@@ -99,7 +99,7 @@ describe('Lauf Seigla gen1 frameset, Grit 3rd gen fork, and JAF 2nd gen fork', (
     );
     expect(jafRigidBuild.status).toBe('compatible');
     expect(jafRigidBuild.mismatches).toEqual([]);
-    expect(jafRigidBuild.warnings).toEqual([]);
+    expect(jafRigidBuild.warnings.map((w) => w.code)).toEqual(['FRAME_MIN_SEATPOST_INSERTION']);
     expect(jafRigidBuild.unknownParts).toBe(0);
   });
 

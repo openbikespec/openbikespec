@@ -13,6 +13,7 @@ import {
   SPEC_VERSION,
   getInterfaceRoleDefinition,
   isCanonicalInterfaceSpec,
+  isKnownInterfaceParam,
   validateCatalogRecord,
   validateDocument,
 } from '../index.js';
@@ -871,6 +872,10 @@ describe('OpenBikeSpec registries, validator, and catalog hygiene', () => {
     expect(isCanonicalInterfaceSpec('seatpost', '34.9')).toBe(true);
     expect(isCanonicalInterfaceSpec('seatpost', '34.9mm')).toBe(false);
     expect(isCanonicalInterfaceSpec('seatpost', '34.90')).toBe(false);
+    expect(isKnownInterfaceParam('seatpost', 'diameterMm')).toBe(false);
+    expect(isKnownInterfaceParam('seatpost', 'minInsertionMm')).toBe(true);
+    expect(isKnownInterfaceParam('seatpost', 'maxInsertionMm')).toBe(true);
+    expect(isKnownInterfaceParam('seatpost', 'dropperRouting')).toBe(true);
     expect(isCanonicalInterfaceSpec('freehub', 'HG-L2')).toBe(true);
     expect(isCanonicalInterfaceSpec('chain_profile', 'sram_flattop_road')).toBe(true);
     expect(isCanonicalInterfaceSpec('chain_profile', 'sram_flattop_road_12')).toBe(false);
@@ -1430,5 +1435,52 @@ describe('OpenBikeSpec registries, validator, and catalog hygiene', () => {
     });
     expect(buildDoc.valid).toBe(true);
     expect(buildDoc.errors).toEqual([]);
+  });
+
+  it('warns on seatpost part interface params and rejects inverted frame seatpost insertion bounds', () => {
+    const partWithSeatpostParams = validateDocument({
+      specVersion: SPEC_VERSION,
+      kind: 'part',
+      part: {
+        name: 'Param Seatpost',
+        type: 'seatpost',
+        interfaces: [
+          {
+            role: 'seatpost',
+            spec: '31.6',
+            params: {
+              minInsertionMm: 100,
+              maxInsertionMm: 260,
+              dropperRouting: 'internal',
+            },
+          },
+        ],
+      },
+    });
+    expect(partWithSeatpostParams.valid).toBe(true);
+    expect(partWithSeatpostParams.warnings.map((w) => w.code)).toEqual([
+      'PART_SEATPOST_INTERFACE_PARAM',
+      'PART_SEATPOST_INTERFACE_PARAM',
+      'PART_SEATPOST_INTERFACE_PARAM',
+    ]);
+
+    const invertedFrameSeatpost = validateDocument({
+      specVersion: SPEC_VERSION,
+      kind: 'frame',
+      frame: {
+        name: 'Inverted Seatpost Frame',
+        interfaces: [
+          {
+            role: 'seatpost',
+            spec: '31.6',
+            params: { minInsertionMm: 180, maxInsertionMm: 160 },
+          },
+        ],
+      },
+    });
+    expect(invertedFrameSeatpost.valid).toBe(false);
+    expect(invertedFrameSeatpost.errors.map((e) => e.code)).toContain(
+      'INVALID_SEATPOST_DIMENSIONS',
+    );
   });
 });

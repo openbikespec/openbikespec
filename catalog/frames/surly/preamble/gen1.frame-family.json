@@ -81,9 +81,6 @@
         {
           "role": "seatpost",
           "spec": "27.2",
-          "params": {
-            "diameterMm": 27.2
-          },
           "note": "Surly specs state Dropper Post Compatible: No; 30.0mm Surly Stainless seatpost clamp (insertion limits unpublished)"
         },
         {

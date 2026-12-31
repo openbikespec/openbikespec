@@ -11,12 +11,18 @@
     "discipline": "mtb",
     "material": "carbon",
     "barStyle": "flat-bar",
-    "forkTravelRangeMm": { "min": 130, "max": 150 },
+    "forkTravelRangeMm": {
+      "min": 130,
+      "max": 150
+    },
     "maxForkAxleToCrownMm": 561,
     "drivetrain": {
       "frontDerailleurCompatible": false,
       "maxChainring1xTeeth": 36,
-      "chainlineRangeMm": { "min": 52, "max": 55 },
+      "chainlineRangeMm": {
+        "min": 52,
+        "max": 55
+      },
       "mechanicalShiftingCompatible": true
     },
     "geometry": {
@@ -37,10 +43,24 @@
       }
     },
     "interfaces": [
-      { "role": "headset", "position": "upper", "spec": "ZS44/28.6" },
-      { "role": "headset", "position": "lower", "spec": "ZS56/40" },
-      { "role": "seatpost", "spec": "31.6", "params": { "diameterMm": 31.6 } },
-      { "role": "bottom_bracket", "spec": "BSA-73" }
+      {
+        "role": "headset",
+        "position": "upper",
+        "spec": "ZS44/28.6"
+      },
+      {
+        "role": "headset",
+        "position": "lower",
+        "spec": "ZS56/40"
+      },
+      {
+        "role": "seatpost",
+        "spec": "31.6"
+      },
+      {
+        "role": "bottom_bracket",
+        "spec": "BSA-73"
+      }
     ],
     "sourceUrl": "https://example.com/trail-130",
     "asOf": "2026-12-16",
@@ -49,64 +69,172 @@
       "source": "photo_derived",
       "note": "Derived from Size M studio frameset photo.",
       "tubes": {
-        "headTube": { "depthMm": [50, 62] },
+        "headTube": {
+          "depthMm": [
+            50,
+            62
+          ]
+        },
         "topTube": {
           "startOnSeatTube": 0.82,
           "endOffsetFromHtTopMm": 20,
           "stations": [
-            [0.0, 36],
-            [0.5, 38, 5],
-            [1.0, 48, 0]
+            [
+              0.0,
+              36
+            ],
+            [
+              0.5,
+              38,
+              5
+            ],
+            [
+              1.0,
+              48,
+              0
+            ]
           ]
         },
         "downTube": {
           "endOffsetFromHtBottomMm": 16,
           "stations": [
-            [0.0, 58, 0],
-            [0.75, 56, -4],
-            [0.92, 60, -12],
-            [1.0, 64, 0]
+            [
+              0.0,
+              58,
+              0
+            ],
+            [
+              0.75,
+              56,
+              -4
+            ],
+            [
+              0.92,
+              60,
+              -12
+            ],
+            [
+              1.0,
+              64,
+              0
+            ]
           ]
         },
-        "seatTube": { "depthMm": 36 },
-        "chainstay": { "depthMm": [36, 20] },
-        "seatstay": { "endOnSeatTube": 0.74, "depthMm": [18, 22] }
+        "seatTube": {
+          "depthMm": 36
+        },
+        "chainstay": {
+          "depthMm": [
+            36,
+            20
+          ]
+        },
+        "seatstay": {
+          "endOnSeatTube": 0.74,
+          "depthMm": [
+            18,
+            22
+          ]
+        }
       },
       "contours": {
         "frontTriangle": {
           "outer": [
-            [-18, -22],
-            [40, -16],
-            [455, 505],
-            [465, 625],
-            [425, 635],
-            [-95, 370],
-            [-125, 405],
-            [-145, 395]
+            [
+              -18,
+              -22
+            ],
+            [
+              40,
+              -16
+            ],
+            [
+              455,
+              505
+            ],
+            [
+              465,
+              625
+            ],
+            [
+              425,
+              635
+            ],
+            [
+              -95,
+              370
+            ],
+            [
+              -125,
+              405
+            ],
+            [
+              -145,
+              395
+            ]
           ],
           "holes": [
             [
-              [24, 52],
-              [395, 498],
-              [388, 565],
-              [-62, 338]
+              [
+                24,
+                52
+              ],
+              [
+                395,
+                498
+              ],
+              [
+                388,
+                565
+              ],
+              [
+                -62,
+                338
+              ]
             ]
           ]
         },
         "rearTriangle": {
           "outer": [
-            [-10, 10],
-            [-437, 32],
-            [-437, 50],
-            [-105, 315],
-            [-80, 295],
-            [-390, 68],
-            [-20, 32]
+            [
+              -10,
+              10
+            ],
+            [
+              -437,
+              32
+            ],
+            [
+              -437,
+              50
+            ],
+            [
+              -105,
+              315
+            ],
+            [
+              -80,
+              295
+            ],
+            [
+              -390,
+              68
+            ],
+            [
+              -20,
+              32
+            ]
           ]
         },
         "shock": {
-          "mountA": [-75, 295],
-          "mountB": [110, 255],
+          "mountA": [
+            -75,
+            295
+          ],
+          "mountB": [
+            110,
+            255
+          ],
           "bodyDepthMm": 46
         }
       }

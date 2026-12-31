@@ -131,56 +131,6 @@ function checkMatchedParams(
     if (sawPair && !anyFits) {
       return lastReason;
     }
-  } else if (role === 'seatpost') {
-    let sawInsertionPair = false;
-    let anyInsertionFits = false;
-    let lastInsertionReason: string | undefined;
-    let sawRoutingPair = false;
-    let anyRoutingFits = false;
-    let lastRoutingReason: string | undefined;
-
-    for (const a of entriesA) {
-      for (const b of entriesB) {
-        const aMin = a.params?.minInsertionMm;
-        const bMax = b.params?.maxInsertionMm;
-        if (typeof aMin === 'number' && typeof bMax === 'number') {
-          sawInsertionPair = true;
-          if (aMin <= bMax) {
-            anyInsertionFits = true;
-          } else {
-            lastInsertionReason = `Seatpost min insertion (${aMin}mm) exceeds frame max insertion (${bMax}mm).`;
-          }
-        }
-        const bMin = b.params?.minInsertionMm;
-        const aMax = a.params?.maxInsertionMm;
-        if (typeof bMin === 'number' && typeof aMax === 'number') {
-          sawInsertionPair = true;
-          if (bMin <= aMax) {
-            anyInsertionFits = true;
-          } else {
-            lastInsertionReason = `Seatpost min insertion (${bMin}mm) exceeds frame max insertion (${aMax}mm).`;
-          }
-        }
-
-        const rA = a.params?.dropperRouting;
-        const rB = b.params?.dropperRouting;
-        if (typeof rA === 'string' && typeof rB === 'string') {
-          sawRoutingPair = true;
-          if (rA === 'wireless' || rB === 'wireless' || rA === rB) {
-            anyRoutingFits = true;
-          } else {
-            lastRoutingReason = `Dropper routing "${rA}" conflicts with "${rB}".`;
-          }
-        }
-      }
-    }
-
-    if (sawInsertionPair && !anyInsertionFits) {
-      return lastInsertionReason;
-    }
-    if (sawRoutingPair && !anyRoutingFits) {
-      return lastRoutingReason;
-    }
   } else if (role === 'axle') {
     let sawPitchPair = false;
     let anyPitchFits = false;
@@ -434,7 +384,7 @@ function checkHeadsetUpperSteerer(
  * position overlaps and mismatches only when none overlap.
  * When one side declares `crown_race` and the other declares lower `headset` SHIS codes,
  * accepted crown-race diameters are derived from the SHIS suffix.
- * Overlapping `handlebar_clamp`, `seatpost`, `axle`, `crank_spindle`, and `crown_race` pairs also
+ * Overlapping `handlebar_clamp`, `axle`, `crank_spindle`, and `crown_race` pairs also
  * enforce compatible `params`.
  */
 export function matchInterfaces(
@@ -605,7 +555,8 @@ export interface CompatibilityWarning {
     | 'DROPPER_EXTERNAL_ON_INTERNAL'
     | 'MIXED_WHEEL_TIRE_COVERAGE'
     | 'FORK_TRAVEL_BELOW_MIN'
-    | 'FRAME_CHAINLINE_RANGE';
+    | 'FRAME_CHAINLINE_RANGE'
+    | 'FRAME_MIN_SEATPOST_INSERTION';
   message: string;
 }
 
@@ -2038,13 +1989,15 @@ function checkSeatpostDimensions(
   }
 
   let checked = false;
-  const partParamRouting = (part.interfaces ?? [])
-    .filter((iface) => iface.role === 'seatpost')
-    .map((iface) => iface.params?.dropperRouting)
-    .find((value): value is string => typeof value === 'string');
-  const dropperRouting = part.seatpost?.dropperRouting ?? partParamRouting;
+  const dropperRouting = part.seatpost?.dropperRouting;
   const minInsertionMm = part.seatpost?.minInsertionMm;
   const fullInsertionMm = part.seatpost?.fullInsertionMm;
+
+  const frameMinInsertions = frameSeatposts
+    .map((iface) => iface.params?.minInsertionMm)
+    .filter((value): value is number => typeof value === 'number');
+  const frameMinInsertionMm =
+    frameMinInsertions.length > 0 ? Math.max(...frameMinInsertions) : undefined;
 
   const frameRoutings = frameSeatposts
     .map((iface) => iface.params?.dropperRouting)
@@ -2082,6 +2035,20 @@ function checkSeatpostDimensions(
     .filter((value): value is number => typeof value === 'number');
   if (frameMaxInsertions.length > 0) {
     const maxInsertionMm = Math.max(...frameMaxInsertions);
+    if (typeof frameMinInsertionMm === 'number' && frameMinInsertionMm > maxInsertionMm) {
+      checked = true;
+      mismatches.push({
+        partName: part.name,
+        comparison: {
+          key: 'seatpost::insertion',
+          role: 'seatpost',
+          specsA: [`min ${frameMinInsertionMm}mm`],
+          specsB: [`max ${maxInsertionMm}mm`],
+          status: 'mismatch',
+          reason: `Frame min seatpost insertion (${frameMinInsertionMm}mm) exceeds frame max insertion (${maxInsertionMm}mm).`,
+        },
+      });
+    }
     if (typeof minInsertionMm === 'number') {
       checked = true;
       if (minInsertionMm > maxInsertionMm) {
@@ -2105,6 +2072,35 @@ function checkSeatpostDimensions(
           partName: part.name,
           code: 'SEATPOST_FULL_INSERTION',
           message: `Seatpost full insertion (${fullInsertionMm}mm) exceeds frame max insertion (${maxInsertionMm}mm); post cannot slam completely.`,
+        });
+      }
+    }
+  }
+
+  if (typeof frameMinInsertionMm === 'number') {
+    if (typeof fullInsertionMm === 'number') {
+      checked = true;
+      if (frameMinInsertionMm > fullInsertionMm) {
+        mismatches.push({
+          partName: part.name,
+          comparison: {
+            key: 'seatpost::frame_min_insertion',
+            role: 'seatpost',
+            specsA: [`min ${frameMinInsertionMm}mm`],
+            specsB: [`${fullInsertionMm}mm`],
+            status: 'mismatch',
+            reason: `Frame min seatpost insertion (${frameMinInsertionMm}mm) exceeds seatpost full insertion (${fullInsertionMm}mm).`,
+          },
+        });
+      }
+    }
+    if (typeof minInsertionMm === 'number') {
+      checked = true;
+      if (minInsertionMm < frameMinInsertionMm) {
+        warnings.push({
+          partName: part.name,
+          code: 'FRAME_MIN_SEATPOST_INSERTION',
+          message: `Frame requires at least ${frameMinInsertionMm}mm seatpost insertion, which exceeds the seatpost's ${minInsertionMm}mm minimum mark; do not rely on the post's minimum mark alone.`,
         });
       }
     }
@@ -2161,19 +2157,7 @@ export function evaluateBundleCompatibility(
   for (let i = 0; i < bundleParts.length; i += 1) {
     const part = bundleParts[i];
     const partTarget = bikeTarget && part.type === 'fork' ? frameInterfaces : nonForkTarget;
-    const partInterfacesForMatch =
-      bikeTarget !== null && part.type === 'seatpost' && part.interfaces
-        ? part.interfaces.map((iface) => {
-            if (iface.role === 'seatpost' && iface.params?.dropperRouting !== undefined) {
-              const { dropperRouting: _ignored, ...restParams } = iface.params;
-              return Object.keys(restParams).length > 0
-                ? { ...iface, params: restParams }
-                : { role: iface.role, spec: iface.spec, ...(iface.position ? { position: iface.position } : {}) };
-            }
-            return iface;
-          })
-        : part.interfaces;
-    const res = matchInterfaces(partInterfacesForMatch, partTarget);
+    const res = matchInterfaces(part.interfaces, partTarget);
     if (res.status !== 'unknown') {
       const headsetMissingFrameCheck =
         bikeTarget?.frame !== undefined &&

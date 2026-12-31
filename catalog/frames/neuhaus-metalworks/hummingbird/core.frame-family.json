@@ -108,7 +108,6 @@
             "role": "seatpost",
             "spec": "31.6",
             "params": {
-              "diameterMm": 31.6,
               "maxInsertionMm": 250
             }
           }
@@ -133,7 +132,6 @@
             "role": "seatpost",
             "spec": "31.6",
             "params": {
-              "diameterMm": 31.6,
               "maxInsertionMm": 270
             }
           }
@@ -158,7 +156,6 @@
             "role": "seatpost",
             "spec": "31.6",
             "params": {
-              "diameterMm": 31.6,
               "maxInsertionMm": 300
             }
           }
@@ -183,7 +180,6 @@
             "role": "seatpost",
             "spec": "31.6",
             "params": {
-              "diameterMm": 31.6,
               "maxInsertionMm": 320
             }
           }
@@ -208,7 +204,6 @@
             "role": "seatpost",
             "spec": "31.6",
             "params": {
-              "diameterMm": 31.6,
               "maxInsertionMm": 340
             }
           }

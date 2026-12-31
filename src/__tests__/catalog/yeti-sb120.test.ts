@@ -101,7 +101,6 @@ describe('Yeti SB120 (MY27) frame family', () => {
       const seatpostIface = frame.interfaces?.find((i) => i.role === 'seatpost');
       expect(seatpostIface?.spec).toBe('31.6');
       expect(seatpostIface?.params).toEqual({
-        diameterMm: 31.6,
         maxInsertionMm: maxInsertion,
         dropperRouting: 'internal',
       });

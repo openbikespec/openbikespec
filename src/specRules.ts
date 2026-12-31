@@ -780,6 +780,26 @@ function validateFrameEntity(
   }
   checkMounts(frame.mounts, `${basePath}/mounts`, warnings);
   checkInterfaces(frame.interfaces, `${basePath}/interfaces`, warnings);
+  if (Array.isArray(frame.interfaces)) {
+    frame.interfaces.forEach((entry, index) => {
+      if (!isRecord(entry) || entry.role !== 'seatpost' || !isRecord(entry.params)) {
+        return;
+      }
+      const { minInsertionMm, maxInsertionMm } = entry.params;
+      if (
+        typeof minInsertionMm === 'number' &&
+        typeof maxInsertionMm === 'number' &&
+        minInsertionMm > maxInsertionMm
+      ) {
+        errors.push({
+          layer: 2,
+          path: `${basePath}/interfaces/${index}/params`,
+          message: `Frame seatpost minInsertionMm (${minInsertionMm}) must be <= maxInsertionMm (${maxInsertionMm}).`,
+          code: 'INVALID_SEATPOST_DIMENSIONS',
+        });
+      }
+    });
+  }
   checkFrameForkProperties(frame, basePath, warnings);
 
   // Only validate top-level Frame.profile; extensions remain opaque to the spec validator.
@@ -1078,7 +1098,42 @@ function validatePartEntity(
   checkClearances(part.clearances, `${basePath}/clearances`, errors);
   checkMounts(part.mounts, `${basePath}/mounts`, warnings);
   checkInterfaces(part.interfaces, `${basePath}/interfaces`, warnings);
+  checkPartSeatpostInterfaceParams(part, basePath, warnings);
   checkSingleAxleHubInterfacePositions(part, basePath, warnings);
+}
+
+const FRAME_ONLY_SEATPOST_INTERFACE_PARAMS = [
+  'minInsertionMm',
+  'maxInsertionMm',
+  'dropperRouting',
+] as const;
+
+function checkPartSeatpostInterfaceParams(
+  part: Record<string, unknown>,
+  basePath: string,
+  warnings: ValidationIssue[],
+): void {
+  if (part.type !== 'seatpost' || !Array.isArray(part.interfaces)) {
+    return;
+  }
+  part.interfaces.forEach((entry, index) => {
+    if (!isRecord(entry) || entry.role !== 'seatpost' || !isRecord(entry.params)) {
+      return;
+    }
+    for (const paramKey of FRAME_ONLY_SEATPOST_INTERFACE_PARAMS) {
+      if (
+        Object.prototype.hasOwnProperty.call(entry.params, paramKey) &&
+        entry.params[paramKey] !== undefined
+      ) {
+        warnings.push({
+          layer: 2,
+          path: `${basePath}/interfaces/${index}/params/${paramKey}`,
+          message: `Move seatpost "${paramKey}" from interface params onto Part.seatpost; seatpost interface params are frame-side only.`,
+          code: 'PART_SEATPOST_INTERFACE_PARAM',
+        });
+      }
+    }
+  });
 }
 
 function checkSingleAxleHubInterfacePositions(

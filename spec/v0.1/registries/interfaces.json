@@ -221,12 +221,11 @@
     {
       "role": "seatpost",
       "matingPair": "Seat tube inner bore <-> Seatpost outer diameter",
-      "description": "Nominal seatpost diameter in millimeters.",
+      "description": "Nominal seatpost diameter in millimeters. minInsertionMm, maxInsertionMm, and dropperRouting are frame-side seat-tube params; seatpost parts declare them on Part.seatpost.",
       "canonicalSpecs": ["27.2", "30.9", "31.6", "34.9"],
       "exampleSpecs": ["27.2", "30.9", "31.6", "34.9"],
-      "optionalParams": ["diameterMm", "minInsertionMm", "maxInsertionMm", "dropperRouting"],
+      "optionalParams": ["minInsertionMm", "maxInsertionMm", "dropperRouting"],
       "paramTypes": {
-        "diameterMm": "number",
         "minInsertionMm": "number",
         "maxInsertionMm": "number",
         "dropperRouting": ["internal", "external", "wireless"]

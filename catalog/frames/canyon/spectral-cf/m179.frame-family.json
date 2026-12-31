@@ -50,7 +50,6 @@
           "role": "seatpost",
           "spec": "34.9",
           "params": {
-            "diameterMm": 34.9,
             "dropperRouting": "internal"
           }
         },

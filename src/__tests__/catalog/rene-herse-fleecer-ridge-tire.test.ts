@@ -71,7 +71,7 @@ describe('Rene Herse Fleecer Ridge TC 700Cx55 (Standard)', () => {
     );
     expect(seiglaBuild.status).toBe('compatible');
     expect(seiglaBuild.mismatches).toEqual([]);
-    expect(seiglaBuild.warnings).toEqual([]);
+    expect(seiglaBuild.warnings.map((w) => w.code)).toEqual(['FRAME_MIN_SEATPOST_INSERTION']);
     expect(seiglaBuild.unknownParts).toBe(0);
 
     // 2. Salsa Cutthroat C (61mm 29er clearance) + DT Swiss XMC 1500 SPLINE 30 (30mm hookless, 47-71mm)

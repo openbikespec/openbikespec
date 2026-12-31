@@ -201,7 +201,7 @@ describe('catalog families validation, flat index compilation, audit, and compat
             { role: 'bottom_bracket', spec: 'BSA-68' },
             { role: 'headset', position: 'upper', spec: 'ZS44/28.6' },
             { role: 'headset', position: 'lower', spec: 'EC44/40' },
-            { role: 'seatpost', spec: '27.2', params: { diameterMm: 27.2, maxInsertionMm: 200 } },
+            { role: 'seatpost', spec: '27.2', params: { maxInsertionMm: 200 } },
           ],
           provenance: { originCountries: [] },
           sourceUrl: 'https://example.com/acme-allroad',
@@ -214,7 +214,7 @@ describe('catalog families validation, flat index compilation, audit, and compat
             sizeLabel: 'S',
             geometry: { stackMm: 550, reachMm: 375 },
             interfaces: [
-              { role: 'seatpost', spec: '27.2', params: { diameterMm: 27.2, maxInsertionMm: 170 } },
+              { role: 'seatpost', spec: '27.2', params: { maxInsertionMm: 170 } },
             ],
           },
           {
@@ -286,7 +286,7 @@ describe('catalog families validation, flat index compilation, audit, and compat
     expect(lookup.getFrame('openbikespec.org/frame/acme/allroad/v1/s')?.interfaces).toContainEqual({
       role: 'seatpost',
       spec: '27.2',
-      params: { diameterMm: 27.2, maxInsertionMm: 170 },
+      params: { maxInsertionMm: 170 },
     });
     expect(lookup.getPart('openbikespec.org/part/acme/tour-hub-15x100-6b-32h')?.weightGrams).toBeNull();
     expect(lookup.getPart('openbikespec.org/part/acme/tour-hub-15x100-6b-32h')?.weightSource).toBeUndefined();
@@ -368,7 +368,7 @@ describe('catalog families validation, flat index compilation, audit, and compat
         brand: 'PNW Components',
         model: 'Loam Dropper',
         type: 'seatpost',
-        interfaces: [{ role: 'seatpost', spec: '30.9', params: { diameterMm: 30.9 } }],
+        interfaces: [{ role: 'seatpost', spec: '30.9' }],
         sourceUrl: 'https://example.com/pnw',
         asOf: '2026-12-30',
       },
@@ -390,7 +390,7 @@ describe('catalog families validation, flat index compilation, audit, and compat
         brand: 'PNW Components',
         model: 'Loam Dropper',
         type: 'seatpost',
-        interfaces: [{ role: 'seatpost', spec: '30.9', params: { diameterMm: 30.9 } }],
+        interfaces: [{ role: 'seatpost', spec: '30.9' }],
         sourceUrl: 'https://example.com/pnw',
         asOf: '2026-12-30',
       },
@@ -414,12 +414,12 @@ describe('catalog families validation, flat index compilation, audit, and compat
           {
             id: 'openbikespec.org/part/pnw/loam-dropper-30-9',
             name: 'PNW Loam Dropper 30.9',
-            interfaces: [{ role: 'seatpost', spec: '30.9', params: { diameterMm: 30.9 } }],
+            interfaces: [{ role: 'seatpost', spec: '30.9' }],
           },
           {
             id: 'openbikespec.org/part/pnw/loam-dropper-31-6',
             name: 'PNW Loam Dropper 31.6',
-            interfaces: [{ role: 'seatpost', spec: '31.6', params: { diameterMm: 31.6 } }],
+            interfaces: [{ role: 'seatpost', spec: '31.6' }],
           },
         ],
       },

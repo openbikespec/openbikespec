@@ -120,7 +120,6 @@
           "role": "seatpost",
           "spec": "27.2",
           "params": {
-            "diameterMm": 27.2,
             "dropperRouting": "internal"
           },
           "note": "29.8mm or 30.0mm seat clamp; 1x internal dropper exit port on back of seat tube with external downtube/BB-guide routing"

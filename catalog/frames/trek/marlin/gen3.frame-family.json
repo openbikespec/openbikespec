@@ -186,7 +186,6 @@
             "role": "seatpost",
             "spec": "31.6",
             "params": {
-              "diameterMm": 31.6,
               "maxInsertionMm": 200,
               "dropperRouting": "internal"
             }
@@ -246,7 +245,6 @@
             "role": "seatpost",
             "spec": "31.6",
             "params": {
-              "diameterMm": 31.6,
               "maxInsertionMm": 200,
               "dropperRouting": "internal"
             }
@@ -306,7 +304,6 @@
             "role": "seatpost",
             "spec": "31.6",
             "params": {
-              "diameterMm": 31.6,
               "maxInsertionMm": 200,
               "dropperRouting": "internal"
             }
@@ -346,7 +343,6 @@
             "role": "seatpost",
             "spec": "31.6",
             "params": {
-              "diameterMm": 31.6,
               "maxInsertionMm": 216,
               "dropperRouting": "internal"
             }
@@ -386,7 +382,6 @@
             "role": "seatpost",
             "spec": "31.6",
             "params": {
-              "diameterMm": 31.6,
               "maxInsertionMm": 240,
               "dropperRouting": "internal"
             }
@@ -426,7 +421,6 @@
             "role": "seatpost",
             "spec": "31.6",
             "params": {
-              "diameterMm": 31.6,
               "maxInsertionMm": 240,
               "dropperRouting": "internal"
             }
@@ -466,7 +460,6 @@
             "role": "seatpost",
             "spec": "31.6",
             "params": {
-              "diameterMm": 31.6,
               "maxInsertionMm": 240,
               "dropperRouting": "internal"
             }
@@ -506,7 +499,6 @@
             "role": "seatpost",
             "spec": "31.6",
             "params": {
-              "diameterMm": 31.6,
               "maxInsertionMm": 245,
               "dropperRouting": "internal"
             }

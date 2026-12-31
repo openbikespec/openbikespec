@@ -67,10 +67,7 @@
         },
         {
           "role": "seatpost",
-          "spec": "27.2",
-          "params": {
-            "diameterMm": 27.2
-          }
+          "spec": "27.2"
         },
         {
           "role": "brake_mount",

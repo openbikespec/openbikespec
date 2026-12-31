@@ -113,7 +113,6 @@
           "role": "seatpost",
           "spec": "31.6",
           "params": {
-            "diameterMm": 31.6,
             "dropperRouting": "internal"
           },
           "note": "35.0mm seat collar; stealth internal dropper routing supported (insertion limits unpublished)"

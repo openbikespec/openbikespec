@@ -104,7 +104,6 @@
           "role": "seatpost",
           "spec": "27.2",
           "params": {
-            "diameterMm": 27.2,
             "minInsertionMm": 100,
             "dropperRouting": "wireless"
           },

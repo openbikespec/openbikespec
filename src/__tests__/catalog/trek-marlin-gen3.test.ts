@@ -357,13 +357,7 @@ describe('Trek Marlin Gen 3 frameset', () => {
       name: 'Synthetic 31.6mm 210mm-Min-Insertion Seatpost',
       type: 'seatpost',
       seatpost: { lengthMm: 450, minInsertionMm: 210 },
-      interfaces: [
-        {
-          role: 'seatpost',
-          spec: '31.6',
-          params: { diameterMm: 31.6, minInsertionMm: 210 },
-        },
-      ],
+      interfaces: [{ role: 'seatpost', spec: '31.6' }],
     };
     const xxsInsertionConflict = evaluateBuildCompatibility([deepMinPost], { frame: frameXxs });
     expect(xxsInsertionConflict.status).toBe('mismatch');

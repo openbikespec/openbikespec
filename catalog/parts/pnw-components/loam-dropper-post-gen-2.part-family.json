@@ -36,10 +36,7 @@
         "interfaces": [
           {
             "role": "seatpost",
-            "spec": "30.9",
-            "params": {
-              "diameterMm": 30.9
-            }
+            "spec": "30.9"
           }
         ],
         "asOf": "2026-12-20",
@@ -61,10 +58,7 @@
         "interfaces": [
           {
             "role": "seatpost",
-            "spec": "31.6",
-            "params": {
-              "diameterMm": 31.6
-            }
+            "spec": "31.6"
           }
         ],
         "asOf": "2026-12-19",
@@ -86,10 +80,7 @@
         "interfaces": [
           {
             "role": "seatpost",
-            "spec": "31.6",
-            "params": {
-              "diameterMm": 31.6
-            }
+            "spec": "31.6"
           }
         ],
         "asOf": "2026-12-19",
@@ -113,10 +104,7 @@
         "interfaces": [
           {
             "role": "seatpost",
-            "spec": "34.9",
-            "params": {
-              "diameterMm": 34.9
-            }
+            "spec": "34.9"
           }
         ],
         "asOf": "2026-12-20",
@@ -140,10 +128,7 @@
         "interfaces": [
           {
             "role": "seatpost",
-            "spec": "34.9",
-            "params": {
-              "diameterMm": 34.9
-            }
+            "spec": "34.9"
           }
         ],
         "asOf": "2026-12-20",

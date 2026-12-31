@@ -37,10 +37,7 @@
         "interfaces": [
           {
             "role": "seatpost",
-            "spec": "30.9",
-            "params": {
-              "diameterMm": 30.9
-            }
+            "spec": "30.9"
           }
         ],
         "variantNote": "Dimensions verified from FOX User Spec Sheet 1 of 4 and Fitment Guide 2987: 186mm minimum collar-to-rail stack, 439mm A+D overall length (411mm rail-to-lower-tube CAD plus 28mm bottom cable actuator), and 253mm full insertion (439mm minus 186mm; CAD prints 224mm lower tube plus 28mm actuator with 1mm rounding delta against 411mm). Adjustable air pressure 275-325 psi (19-22 bar) via Schrader valve under saddle clamp; max seatpost collar torque 45 in-lb (5.1 N-m); not compatible with 8mm round saddle rails. Remote lever and cable kit sold separately. Weight and variant SKU omitted because FOX does not publish them on tech.ridefox.com specification documents."
@@ -59,10 +56,7 @@
         "interfaces": [
           {
             "role": "seatpost",
-            "spec": "30.9",
-            "params": {
-              "diameterMm": 30.9
-            }
+            "spec": "30.9"
           }
         ],
         "variantNote": "Dimensions verified from FOX User Spec Sheet 1 of 4 and Fitment Guide 2987: 216mm minimum collar-to-rail stack, 504mm A+D overall length (476mm rail-to-lower-tube CAD plus 28mm bottom cable actuator), and 288mm full insertion (260mm lower tube plus 28mm actuator). Adjustable air pressure 275-325 psi (19-22 bar) via Schrader valve under saddle clamp; max seatpost collar torque 45 in-lb (5.1 N-m); not compatible with 8mm round saddle rails. Remote lever and cable kit sold separately. Weight and variant SKU omitted because FOX does not publish them on tech.ridefox.com specification documents."
@@ -81,10 +75,7 @@
         "interfaces": [
           {
             "role": "seatpost",
-            "spec": "31.6",
-            "params": {
-              "diameterMm": 31.6
-            }
+            "spec": "31.6"
           }
         ],
         "variantNote": "Dimensions verified from FOX User Spec Sheet 1 of 4 and Fitment Guide 2987: 186mm minimum collar-to-rail stack, 439mm A+D overall length (411mm rail-to-lower-tube CAD plus 28mm bottom cable actuator), and 253mm full insertion (439mm minus 186mm; CAD prints 224mm lower tube plus 28mm actuator with 1mm rounding delta against 411mm). Adjustable air pressure 275-325 psi (19-22 bar) via Schrader valve under saddle clamp; max seatpost collar torque 45 in-lb (5.1 N-m); not compatible with 8mm round saddle rails. Remote lever and cable kit sold separately. Weight and variant SKU omitted because FOX does not publish them on tech.ridefox.com specification documents."
@@ -103,10 +94,7 @@
         "interfaces": [
           {
             "role": "seatpost",
-            "spec": "31.6",
-            "params": {
-              "diameterMm": 31.6
-            }
+            "spec": "31.6"
           }
         ],
         "variantNote": "Dimensions verified from FOX User Spec Sheet 1 of 4 and Fitment Guide 2987: 216mm minimum collar-to-rail stack, 504mm A+D overall length (476mm rail-to-lower-tube CAD plus 28mm bottom cable actuator), and 288mm full insertion (260mm lower tube plus 28mm actuator). Adjustable air pressure 275-325 psi (19-22 bar) via Schrader valve under saddle clamp; max seatpost collar torque 45 in-lb (5.1 N-m); not compatible with 8mm round saddle rails. Remote lever and cable kit sold separately. Weight and variant SKU omitted because FOX does not publish them on tech.ridefox.com specification documents."
@@ -125,10 +113,7 @@
         "interfaces": [
           {
             "role": "seatpost",
-            "spec": "34.9",
-            "params": {
-              "diameterMm": 34.9
-            }
+            "spec": "34.9"
           }
         ],
         "variantNote": "Dimensions verified from FOX User Spec Sheet 3 of 4 and Fitment Guide 2987: 186mm minimum collar-to-rail stack, 437mm A+D overall length (409mm rail-to-lower-tube CAD plus 28mm bottom cable actuator), and 251mm full insertion (437mm minus 186mm; CAD prints 222mm lower tube plus 28mm actuator with 1mm rounding delta against 409mm). Adjustable air pressure 275-325 psi (19-22 bar) via Schrader valve under saddle clamp; max seatpost collar torque 45 in-lb (5.1 N-m); not compatible with 8mm round saddle rails. Remote lever and cable kit sold separately. Weight and variant SKU omitted because FOX does not publish them on tech.ridefox.com specification documents."
@@ -147,10 +132,7 @@
         "interfaces": [
           {
             "role": "seatpost",
-            "spec": "34.9",
-            "params": {
-              "diameterMm": 34.9
-            }
+            "spec": "34.9"
           }
         ],
         "variantNote": "Dimensions verified from FOX User Spec Sheet 3 of 4 and Fitment Guide 2987: 216mm minimum collar-to-rail stack, 502mm A+D overall length (474mm rail-to-lower-tube CAD plus 28mm bottom cable actuator), and 286mm full insertion (258mm lower tube plus 28mm actuator). Adjustable air pressure 275-325 psi (19-22 bar) via Schrader valve under saddle clamp; max seatpost collar torque 45 in-lb (5.1 N-m); not compatible with 8mm round saddle rails. Remote lever and cable kit sold separately. Weight and variant SKU omitted because FOX does not publish them on tech.ridefox.com specification documents."

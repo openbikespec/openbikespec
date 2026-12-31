@@ -110,7 +110,6 @@
           "role": "seatpost",
           "spec": "31.6",
           "params": {
-            "diameterMm": 31.6,
             "dropperRouting": "internal"
           },
           "note": "External housing along down tube entering lower seat tube grommet for internal dropper routing; short seat tube proportioned for 100mm dropper posts (min/max insertion unpublished)"

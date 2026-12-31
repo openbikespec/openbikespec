@@ -280,13 +280,7 @@ describe('Sklar PBJ frameset, PBJ fork, PBJ handlebar, and Sklar headset', () =>
       name: 'Synthetic 31.6mm Long-Min-Insertion Seatpost',
       type: 'seatpost',
       seatpost: { lengthMm: 450, minInsertionMm: 180 },
-      interfaces: [
-        {
-          role: 'seatpost',
-          spec: '31.6',
-          params: { diameterMm: 31.6, minInsertionMm: 180 },
-        },
-      ],
+      interfaces: [{ role: 'seatpost', spec: '31.6' }],
     };
     const xsInsertionConflict = evaluateBuildCompatibility([deepMinPost], {
       frame: frameXs,

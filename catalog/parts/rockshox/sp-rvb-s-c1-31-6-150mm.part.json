@@ -17,10 +17,7 @@
     "interfaces": [
       {
         "role": "seatpost",
-        "spec": "31.6",
-        "params": {
-          "diameterMm": 31.6
-        }
+        "spec": "31.6"
       }
     ],
     "provenance": {
