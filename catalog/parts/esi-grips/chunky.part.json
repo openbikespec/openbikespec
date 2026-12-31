@@ -1,0 +1,28 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/esi-grips/chunky",
+    "name": "ESI Chunky Silicone Grips (32mm, Pair)",
+    "type": "grip",
+    "tags": [
+      "mtb",
+      "slip-on",
+      "silicone"
+    ],
+    "brand": "ESI Grips",
+    "model": "Chunky",
+    "specs": "Silicone grip (latex-free and natural rubber-free), 32 mm installed diameter, 5 1/8 in (~130.2 mm) length, made for standard 22 mm bars (can fit applications down to 19 mm), open-end slip-on with bar plugs included, sold as pair",
+    "weightGrams": 60,
+    "weightSource": "claimed",
+    "provenance": {
+      "originCountries": [
+        "US"
+      ],
+      "originNote": "Made in the USA (both grips and bar plugs) per esigrips.com/products/chunky and esigrips.com/pages/faq."
+    },
+    "sourceUrl": "https://esigrips.com/products/chunky",
+    "asOf": "2026-12-31",
+    "notes": "Claimed weight is 60 g (±5% tolerance) per pair including both grips and included bar plugs, per official product page and FAQ (esigrips.com/pages/faq). Published length is 5 1/8 in (~130.2 mm) and installed diameter is 32 mm; ESI specifies fitment for standard 22 mm bars (can fit applications down to 19 mm; nominal 22.2 mm follows ISO 4210-5 convention rather than an ESI-published figure), trimmable and compatible with grip shift. Variant SKU omitted because SKUs vary by colorway."
+  }
+}
