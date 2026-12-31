@@ -1,0 +1,26 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/odi/elite-pro-lock-on-grips-130mm",
+    "name": "ODI Elite Pro v2.1 Lock-On Grips (130mm)",
+    "type": "grip",
+    "tags": [
+      "mtb",
+      "lock-on"
+    ],
+    "brand": "ODI",
+    "model": "Elite Pro Lock-On Grips",
+    "specs": "130 mm length, v2.1 single-clamp Lock-On system, ergonomic padded profile, half-waffle front pattern, variable knurl pattern, reinforced soft end",
+    "weightGrams": null,
+    "provenance": {
+      "originCountries": [
+        "US"
+      ],
+      "originNote": "ODI states on odigrips.com/pages/about-us that it produces its grips exclusively in its own facility in the USA (Riverside, CA)."
+    },
+    "sourceUrl": "https://www.odigrips.com/products/elitelock-ongrips-2622",
+    "asOf": "2026-12-31",
+    "notes": "Single fit-distinct configuration (130 mm length); variant SKU omitted because SKUs vary across 6 cosmetic colorways (Black D33EPB-B, Red D33EPBR-B, Graphite D33EPH-B, Army Green D33EPAG-B, Yeti - Turquoise D33EPTQ-B, Navy Blue D33EPDU-U). Product weightGrams is null because odigrips.com does not publish an actual grip weight (Shopify product JSON lists an unlabeled 227 g / 0.5 lb across all variants, matching vans-v2-1-lock-on-grips-135mm.json across all 7 variants and appearing to be a flat shipping or packaged weight rather than component weight). Outer diameter in mm is omitted because odigrips.com only tags the model as Large Diameter without publishing a numeric diameter."
+  }
+}
