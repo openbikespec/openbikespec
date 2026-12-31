@@ -1,0 +1,113 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/sklar/pbj-fork",
+    "name": "Sklar PBJ Fork",
+    "type": "fork",
+    "tags": [
+      "atb",
+      "mtb",
+      "bikepacking",
+      "steel",
+      "chromoly",
+      "rigid",
+      "29er",
+      "27.5-plus",
+      "32er",
+      "boost",
+      "oem-stock-fork"
+    ],
+    "brand": "Sklar",
+    "model": "PBJ Fork",
+    "specs": "Custom-drawn and butted Chromoly steel unicrown rigid fork, 485mm axle-to-crown, 52mm offset, 28.6mm (1-1/8 in) straight steerer (350mm uncut), 30mm crown race, 15x110mm Boost thru-axle (M15x1.5, 134mm length), post mount disc (180mm native), 29x2.8 in / 27.5x2.8 in / 32x2.4 in clearance, 3-pack cargo mounts, rack/fender mounts, internal dynamo routing",
+    "weightGrams": 1570,
+    "weightSource": "claimed",
+    "fork": {
+      "offsetMm": 52,
+      "axleToCrownMm": 485,
+      "travelMm": 0
+    },
+    "clearances": [
+      {
+        "bsdMm": 622,
+        "position": "front",
+        "maxTireWidthMm": 71
+      },
+      {
+        "bsdMm": 584,
+        "position": "front",
+        "maxTireWidthMm": 71
+      },
+      {
+        "bsdMm": 686,
+        "position": "front",
+        "maxTireWidthMm": 61
+      }
+    ],
+    "mounts": [
+      {
+        "location": "fork_blade",
+        "kind": "boss",
+        "bolts": 3,
+        "count": 2,
+        "note": "3-pack cargo cage mounts on left and right blades"
+      },
+      {
+        "location": "fork_blade",
+        "kind": "rack",
+        "note": "Mid-blade M5 and dropout M5 rack mounts"
+      },
+      {
+        "location": "fork_blade",
+        "kind": "fender",
+        "note": "Mid-blade M5 and dropout M5 fender mounts"
+      },
+      {
+        "location": "fork_crown",
+        "kind": "rack",
+        "note": "M6 thru-hole at fork crown for rack (paired with crown fender mount; Table 5 lists hole at crown for rack or fender and FAQ specifies M6 boss at crown)"
+      },
+      {
+        "location": "fork_crown",
+        "kind": "fender",
+        "note": "M6 thru-hole at fork crown for fender"
+      }
+    ],
+    "interfaces": [
+      {
+        "role": "steerer",
+        "spec": "28.6_threadless",
+        "note": "1-1/8 in straight Chromoly steerer, 350mm uncut length"
+      },
+      {
+        "role": "crown_race",
+        "spec": "30"
+      },
+      {
+        "role": "axle",
+        "position": "front",
+        "spec": "15x110",
+        "params": {
+          "threadPitchMm": 1.5
+        },
+        "note": "Included 134mm thru-axle, M15x1.5 with 14mm thread length"
+      },
+      {
+        "role": "brake_mount",
+        "position": "front",
+        "spec": "post_mount",
+        "params": {
+          "nativeRotorMm": 180
+        },
+        "note": "180mm native post mount; max rotor diameter unpublished"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://sklarbikes.com/products/pbj-fork-steel-suspension-corrected-29er-fork",
+    "asOf": "2026-12-30",
+    "notes": "OEM stock rigid fork for the Sklar PBJ (485mm axle-to-crown, 52mm offset) with investment-cast dropouts. Chromoly material, unicrown construction, 100mm suspension correction, and M5/M6 mount thread specs are cross-verified from https://sklarbikes.com/products/pbj (Table 5 and FAQ) rather than the standalone fork product page. Claimed weight (1570g) is uncut with 350mm steerer. External brake routing and internal dynamo wire routing. Manufacture origin unpublished on standalone fork page."
+  }
+}

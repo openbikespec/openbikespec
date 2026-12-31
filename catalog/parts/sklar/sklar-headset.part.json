@@ -1,0 +1,52 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/sklar/sklar-headset",
+    "name": "Sklar Headset (EC34/28.6 | EC44/30-40)",
+    "type": "headset",
+    "tags": [
+      "atb",
+      "mtb",
+      "bikepacking",
+      "external-cup",
+      "straight-steerer",
+      "tapered"
+    ],
+    "brand": "Sklar",
+    "model": "Sklar Headset",
+    "specs": "EC34/28.6 upper, EC44/30 and EC44/40 lower (includes both 1-1/8 in 30mm and 1-1/2 in 40mm crown races plus star nut)",
+    "weightGrams": null,
+    "interfaces": [
+      {
+        "role": "headset",
+        "position": "upper",
+        "spec": "EC34/28.6"
+      },
+      {
+        "role": "headset",
+        "position": "lower",
+        "spec": "EC44/30"
+      },
+      {
+        "role": "headset",
+        "position": "lower",
+        "spec": "EC44/40"
+      },
+      {
+        "role": "crown_race",
+        "spec": "30"
+      },
+      {
+        "role": "crown_race",
+        "spec": "40"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://sklarbikes.com/products/sklar-headset",
+    "asOf": "2026-12-30",
+    "notes": "External-cup headset for 34mm upper / 44mm lower head tubes. The sklar-headset product page text states 1-1/8 in and 1-1/2 in crown races, star nut, and a diagram image (diagram image not text-verified; stack height and bearing angles unpublished in text). Exact SHIS codes (EC34/28.6, EC44/30, EC44/40) and crown race diameters (30mm, 40mm) are cross-verified from https://sklarbikes.com/products/pbj (Table 5 links to /products/sklar-headset and FAQ lists EC34/28.6, EC44/30, and 33/40 swaps). Bare headset weight is unpublished; Shopify JSON lists 91g variant weight with requires_shipping: true. Manufacture origin unpublished."
+  }
+}

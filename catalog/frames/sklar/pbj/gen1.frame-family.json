@@ -1,0 +1,293 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "frame_family",
+  "frameFamily": {
+    "base": {
+      "brand": "Sklar",
+      "model": "PBJ",
+      "revision": "gen1",
+      "discipline": "atb",
+      "material": "steel",
+      "tags": [
+        "atb",
+        "mtb",
+        "bikepacking",
+        "steel",
+        "chromoly",
+        "rigid",
+        "suspension-corrected",
+        "29er",
+        "boost",
+        "sliding-dropouts"
+      ],
+      "barStyle": "alt-bar",
+      "weightGrams": null,
+      "stockForkId": "openbikespec.org/part/sklar/pbj-fork",
+      "forkTravelRangeMm": {
+        "min": 0,
+        "max": 120
+      },
+      "geometry": {
+        "bbDropMm": 68,
+        "bbHeightMm": 317,
+        "chainstayLengthMm": 432,
+        "chainstayRangeMm": {
+          "min": 432
+        },
+        "fork": {
+          "offsetMm": 52,
+          "axleToCrownMm": 485,
+          "travelMm": 0
+        }
+      },
+      "clearances": [
+        {
+          "bsdMm": 622,
+          "position": "rear",
+          "maxTireWidthMm": 71
+        }
+      ],
+      "drivetrain": {
+        "maxChainring1xTeeth": 36,
+        "chainlineRangeMm": {
+          "min": 52,
+          "max": 52
+        },
+        "mechanicalShiftingCompatible": true
+      },
+      "mounts": [
+        {
+          "location": "down_tube",
+          "kind": "boss",
+          "count": 1,
+          "note": "Main triangle bottle cage mount (Table 5 states two in main triangle; down_tube assignment inferred)"
+        },
+        {
+          "location": "seat_tube",
+          "kind": "boss",
+          "count": 1,
+          "note": "Main triangle bottle cage mount (Table 5 states two in main triangle; seat_tube assignment inferred)"
+        },
+        {
+          "location": "down_tube_underside",
+          "kind": "boss",
+          "count": 1,
+          "note": "Underside down-tube bottle cage mount"
+        },
+        {
+          "location": "rear_dropout",
+          "kind": "rack",
+          "note": "Rear rack mounts (FAQ recommends Sklar Rear Rack, Nitto R15 or R14; rear_dropout vs seatstay eyelet location inferred)"
+        }
+      ],
+      "interfaces": [
+        {
+          "role": "headset",
+          "position": "upper",
+          "spec": "EC34/28.6"
+        },
+        {
+          "role": "headset",
+          "position": "lower",
+          "spec": "EC44/30",
+          "note": "With stock 1-1/8 in straight-steerer PBJ steel fork"
+        },
+        {
+          "role": "headset",
+          "position": "lower",
+          "spec": "EC44/40",
+          "note": "With 1.5 in tapered-steerer fork (suspension or carbon rigid) via lower crown race swap"
+        },
+        {
+          "role": "headset",
+          "position": "lower",
+          "spec": "EC44/33",
+          "note": "With 1-1/4 in tapered-steerer fork via lower crown race swap"
+        },
+        {
+          "role": "bottom_bracket",
+          "spec": "BSA-73",
+          "params": {
+            "shellWidthMm": 73
+          }
+        },
+        {
+          "role": "axle",
+          "position": "rear",
+          "spec": "12x148",
+          "params": {
+            "threadPitchMm": 1.5
+          },
+          "note": "Stock 171mm M12x1.5 Boost thru-axle; optional PBJ UDH Full Mount dropout insert kit requires a separate UDH rear thru-axle (sold separately)"
+        },
+        {
+          "role": "brake_mount",
+          "position": "rear",
+          "spec": "post_mount",
+          "params": {
+            "nativeRotorMm": 160,
+            "maxRotorMm": 180
+          },
+          "note": "Stock 160mm Post Mount sliding dropout insert; optional PBJ UDH Full Mount insert kit uses IS 51mm brake mount (listed as ISO by Sklar)"
+        },
+        {
+          "role": "derailleur_hanger",
+          "spec": "standard",
+          "note": "Stock sliding dropout insert with replaceable hanger; optional PBJ UDH Full Mount insert kit (with IS 51mm brake mount, listed as ISO by Sklar; separate UDH rear thru-axle sold separately) and single-speed (no hanger) dropout insert kit available separately"
+        }
+      ],
+      "provenance": {
+        "originCountries": [
+          "TW"
+        ],
+        "originNote": "Made by hand in Taichung, Taiwan (per Sklar PBJ FAQ)"
+      },
+      "sourceUrl": "https://sklarbikes.com/products/pbj",
+      "asOf": "2026-12-30",
+      "notes": "Double-butted heat-treated Chromoly steel all-terrain frame (size-specific custom-drawn tubeset, ovalized top tube, cast 4130 steel chainstay yoke, asymmetrical chainstays, top-tube/down-tube gussets, ED coated, liquid paint finish). Frameset includes color-matched PBJ steel fork (referenced via stockForkId), 34.9mm seatpost collar, and front/rear thru-axles. Suspension-corrected for 100mm fork (485mm rigid A-C); FAQ also mentions 110mm or 120mm travel forks (44mm or 51mm offset recommended). Adjustable sliding dropouts with 432mm minimum chainstay length (max range unpublished). Designed for 29 x 2.4-2.6 in (66mm) tires and clears most 29 x 2.8 in (71mm) depending on rim width. Full external cable routing plus stealth internal dropper routing. Table 5 states \"Chainring Clearance: Up to 36T\"; all three complete builds are 1x and front derailleur compatibility is unpublished. Rear fender compatibility on the frame is unconfirmed in primary specs (Table 5 lists fender mounts on the fork only). Standover height and bare frame/frameset weight are unpublished; Shopify JSON lists 14.0 lb (6350 g) variant weight with requires_shipping: true."
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/frame/sklar/pbj/gen1/xs",
+        "name": "Sklar PBJ (XS)",
+        "sizeLabel": "XS",
+        "geometry": {
+          "stackMm": 574,
+          "reachMm": 411,
+          "effectiveTopTubeMm": 569,
+          "headTubeLengthMm": 70,
+          "frontCenterMm": 675,
+          "headTubeAngleDeg": 68,
+          "seatTubeAngleDeg": 74.5,
+          "wheelbaseMm": 1098,
+          "seatTubeLengthCtMm": 360
+        },
+        "interfaces": [
+          {
+            "role": "seatpost",
+            "spec": "31.6",
+            "params": {
+              "diameterMm": 31.6,
+              "maxInsertionMm": 172,
+              "dropperRouting": "internal"
+            },
+            "note": "34.9mm seatpost collar included"
+          }
+        ]
+      },
+      {
+        "id": "openbikespec.org/frame/sklar/pbj/gen1/small",
+        "name": "Sklar PBJ (Small)",
+        "sizeLabel": "Small",
+        "geometry": {
+          "stackMm": 588,
+          "reachMm": 433,
+          "effectiveTopTubeMm": 602,
+          "headTubeLengthMm": 85,
+          "frontCenterMm": 698,
+          "headTubeAngleDeg": 68.5,
+          "seatTubeAngleDeg": 74,
+          "wheelbaseMm": 1124,
+          "seatTubeLengthCtMm": 410
+        },
+        "interfaces": [
+          {
+            "role": "seatpost",
+            "spec": "31.6",
+            "params": {
+              "diameterMm": 31.6,
+              "maxInsertionMm": 223,
+              "dropperRouting": "internal"
+            },
+            "note": "34.9mm seatpost collar included"
+          }
+        ]
+      },
+      {
+        "id": "openbikespec.org/frame/sklar/pbj/gen1/medium",
+        "name": "Sklar PBJ (Medium)",
+        "sizeLabel": "Medium",
+        "geometry": {
+          "stackMm": 615,
+          "reachMm": 461,
+          "effectiveTopTubeMm": 637,
+          "headTubeLengthMm": 110,
+          "frontCenterMm": 730,
+          "headTubeAngleDeg": 69,
+          "seatTubeAngleDeg": 74,
+          "wheelbaseMm": 1165,
+          "seatTubeLengthCtMm": 440
+        },
+        "interfaces": [
+          {
+            "role": "seatpost",
+            "spec": "31.6",
+            "params": {
+              "diameterMm": 31.6,
+              "maxInsertionMm": 251,
+              "dropperRouting": "internal"
+            },
+            "note": "34.9mm seatpost collar included"
+          }
+        ],
+        "variantNote": "Published wheelbaseMm (1165) matches Sklar Table 4 verbatim, differing by +11.6 mm from BB-drop-projected trig (1153.4 mm) and +12.2 mm from the embedded Medium CAD SVG axle coordinates (1152.8 mm)."
+      },
+      {
+        "id": "openbikespec.org/frame/sklar/pbj/gen1/large",
+        "name": "Sklar PBJ (Large)",
+        "sizeLabel": "Large",
+        "geometry": {
+          "stackMm": 641,
+          "reachMm": 475,
+          "effectiveTopTubeMm": 659,
+          "headTubeLengthMm": 140,
+          "frontCenterMm": 755,
+          "headTubeAngleDeg": 69,
+          "seatTubeAngleDeg": 74,
+          "wheelbaseMm": 1182,
+          "seatTubeLengthCtMm": 505
+        },
+        "interfaces": [
+          {
+            "role": "seatpost",
+            "spec": "31.6",
+            "params": {
+              "diameterMm": 31.6,
+              "maxInsertionMm": 316,
+              "dropperRouting": "internal"
+            },
+            "note": "34.9mm seatpost collar included"
+          }
+        ]
+      },
+      {
+        "id": "openbikespec.org/frame/sklar/pbj/gen1/xl",
+        "name": "Sklar PBJ (XL)",
+        "sizeLabel": "XL",
+        "geometry": {
+          "stackMm": 670,
+          "reachMm": 508,
+          "effectiveTopTubeMm": 700,
+          "headTubeLengthMm": 170,
+          "frontCenterMm": 795,
+          "headTubeAngleDeg": 69,
+          "seatTubeAngleDeg": 74,
+          "wheelbaseMm": 1222,
+          "seatTubeLengthCtMm": 530
+        },
+        "interfaces": [
+          {
+            "role": "seatpost",
+            "spec": "31.6",
+            "params": {
+              "diameterMm": 31.6,
+              "maxInsertionMm": 340,
+              "dropperRouting": "internal"
+            },
+            "note": "34.9mm seatpost collar included"
+          }
+        ]
+      }
+    ]
+  }
+}
