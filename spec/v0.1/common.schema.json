@@ -153,7 +153,10 @@
         "riseMm": { "type": "number" },
         "backsweepDeg": { "type": "number", "minimum": 0, "maximum": 90 },
         "upsweepDeg": { "type": "number", "minimum": 0, "maximum": 90 },
-        "reachMm": { "type": "number", "minimum": 0 },
+        "reachMm": {
+          "type": "number",
+          "description": "Horizontal distance from stem clamp center to the forward bend (drop bar) or primary grip center (flat/alt-bar); positive is forward (+X), negative is rearward. Do not measure to bar ends (can differ by ~30 mm on a ~28 deg swept bar) or to forward loops on alt-bars (for example, Jones or Moloko), where loop reach differs from grip reach."
+        },
         "dropMm": { "type": "number", "minimum": 0 },
         "flareDeg": { "type": "number", "minimum": 0, "maximum": 90 },
         "outsweepDeg": { "type": "number", "minimum": 0, "maximum": 90 },
@@ -441,7 +444,10 @@
         "stemAngleDeg": { "type": "number", "minimum": -90, "maximum": 90 },
         "spacersHeightMm": { "type": "number", "minimum": 0 },
         "barWidthMm": { "type": "number", "exclusiveMinimum": 0 },
-        "barReachMm": { "type": "number", "minimum": 0 },
+        "barReachMm": {
+          "type": "number",
+          "description": "Horizontal handlebar reach in millimeters from stem clamp center to the forward bend (drop bar) or primary grip center (flat/alt-bar); positive is forward (+X), negative is rearward. Do not measure to bar ends or forward alt-bar loops (for example, Jones or Moloko)."
+        },
         "barDropMm": { "type": "number", "minimum": 0 },
         "barFlareDeg": { "type": "number", "minimum": 0, "maximum": 90 },
         "hoodReachOffsetMm": { "type": "number" },

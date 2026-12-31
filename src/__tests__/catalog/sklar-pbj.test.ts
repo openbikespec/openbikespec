@@ -85,6 +85,7 @@ describe('Sklar PBJ frameset, PBJ fork, PBJ handlebar, and Sklar headset', () =>
       riseMm: 40,
       backsweepDeg: 28,
       upsweepDeg: 3,
+      reachMm: -112,
     });
 
     expect(sklarHeadset.weightGrams).toBeNull();

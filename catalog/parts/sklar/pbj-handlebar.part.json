@@ -25,7 +25,8 @@
       "minTrimWidthMm": 725,
       "riseMm": 40,
       "backsweepDeg": 28,
-      "upsweepDeg": 3
+      "upsweepDeg": 3,
+      "reachMm": -112
     },
     "interfaces": [
       {
@@ -43,6 +44,6 @@
     },
     "sourceUrl": "https://sklarbikes.com/products/pbj-handlebar-riser-bar-for-alt-cyclists",
     "asOf": "2026-12-30",
-    "notes": "7000-series aluminum alt-bar riser; colorway SKUs PBJHB-SIL (polished silver) and PBJHB-BLK (black) omitted on colorway-neutral record. Manufacturer-published -112mm rearward reach is omitted from structured handlebar.reachMm because the schema requires reachMm >= 0. Manufacture origin unpublished."
+    "notes": "7000-series aluminum alt-bar riser; colorway SKUs PBJHB-SIL (polished silver) and PBJHB-BLK (black) omitted on colorway-neutral record. Manufacture origin unpublished."
   }
 }
