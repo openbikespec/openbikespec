@@ -1,0 +1,96 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/wilde/supertramp-steel-fork",
+    "name": "Wilde Supertramp Steel Fork",
+    "type": "fork",
+    "tags": [
+      "atb",
+      "bikepacking",
+      "steel",
+      "rigid",
+      "segmented",
+      "29er",
+      "27.5-plus",
+      "boost",
+      "oem-stock-fork"
+    ],
+    "brand": "Wilde",
+    "model": "Supertramp Steel Fork",
+    "specs": "Segmented steel rigid fork, 450mm axle-to-crown, 50mm offset, 28.6mm (1-1/8 in) straight steerer (350mm uncut), 30mm crown race, 15x110mm Boost thru-axle (M15x1.5, 135mm), 51mm IS disc mount (180mm max rotor), 29x2.8 in clearance, three-pack / mid-blade / 8-pack & 24-pack rack / fender mounts, internal dynamo routing",
+    "weightGrams": null,
+    "fork": {
+      "offsetMm": 50,
+      "axleToCrownMm": 450,
+      "travelMm": 0
+    },
+    "clearances": [
+      {
+        "bsdMm": 622,
+        "position": "front",
+        "maxTireWidthMm": 71.1
+      },
+      {
+        "bsdMm": 584,
+        "position": "front",
+        "maxTireWidthMm": 71.1
+      }
+    ],
+    "mounts": [
+      {
+        "location": "fork_blade",
+        "kind": "boss",
+        "bolts": 3,
+        "count": 2,
+        "note": "Three-pack mounts on fork blades"
+      },
+      {
+        "location": "fork_blade",
+        "kind": "rack",
+        "note": "Mid-blade rack mounts, double-eyelet fork ends, and mounts for Surly 8-pack and 24-pack racks"
+      },
+      {
+        "location": "fork_blade",
+        "kind": "fender",
+        "note": "Fender mounts and double-eyelet fork ends"
+      }
+    ],
+    "interfaces": [
+      {
+        "role": "axle",
+        "position": "front",
+        "spec": "15x110",
+        "params": {
+          "threadPitchMm": 1.5
+        },
+        "note": "110mm Boost spacing, 15mm thru-axle (1.5 x 135mm)"
+      },
+      {
+        "role": "steerer",
+        "spec": "28.6_threadless",
+        "note": "1-1/8 in straight steerer (350mm steerer tube length on standalone fork)"
+      },
+      {
+        "role": "crown_race",
+        "spec": "30",
+        "note": "30mm crown race seat for 1-1/8 in straight steerer"
+      },
+      {
+        "role": "brake_mount",
+        "position": "front",
+        "spec": "IS",
+        "params": {
+          "maxRotorMm": 180
+        },
+        "note": "51mm ISO disc mount, 180mm max rotor size"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.wildebikes.com/products/supertramp-steel-fork",
+    "asOf": "2026-12-30",
+    "notes": "Wilde segmented steel fork paired with the Supertramp frameset and also sold separately as an aftermarket powder-coated black fork (SKU supertrampamforkblack; top-level sku omitted because frameset fork ships color-matched). Features internal dynamo routing, double-eyelet fork ends, fender mounts, three-pack mounts, mid-blade rack mounts, and Surly 8-pack / 24-pack rack mounts. Max tire width converted from published 29 x 2.8 in (71.1mm); 71.1mm is carried over from the published 29 x 2.8 in (71.1mm) rating for 27.5 / 650b (584mm BSD) setups paired with the X-Small frame because Clearance.maxTireWidthMm is required and no separate 27.5 in fork tire width is published (unverified). Standalone fork weight and manufacture origin are unpublished on the fork product page."
+  }
+}

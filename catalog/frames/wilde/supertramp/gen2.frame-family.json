@@ -1,0 +1,253 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "frame_family",
+  "frameFamily": {
+    "base": {
+      "brand": "Wilde",
+      "model": "Supertramp",
+      "revision": "gen2",
+      "discipline": "bikepacking",
+      "material": "steel",
+      "tags": [
+        "atb",
+        "bikepacking",
+        "trekking",
+        "steel",
+        "chromoly",
+        "rigid",
+        "boost",
+        "udh",
+        "29er",
+        "650b"
+      ],
+      "barStyle": "alt-bar",
+      "weightGrams": null,
+      "stockForkId": "openbikespec.org/part/wilde/supertramp-steel-fork",
+      "geometry": {
+        "headTubeAngleDeg": 69.5,
+        "seatTubeAngleDeg": 73.5,
+        "bbDropMm": 66,
+        "chainstayLengthMm": 440,
+        "fork": {
+          "offsetMm": 50,
+          "axleToCrownMm": 450,
+          "travelMm": 0
+        }
+      },
+      "clearances": [
+        {
+          "bsdMm": 622,
+          "position": "rear",
+          "maxTireWidthMm": 66
+        }
+      ],
+      "drivetrain": {
+        "maxChainring1xTeeth": 36,
+        "mechanicalShiftingCompatible": true
+      },
+      "mounts": [
+        {
+          "location": "down_tube",
+          "kind": "boss",
+          "bolts": 3,
+          "count": 1,
+          "note": "Three-pack mounts on top of downtube"
+        },
+        {
+          "location": "down_tube_underside",
+          "kind": "boss",
+          "bolts": 3,
+          "count": 1,
+          "note": "Three-pack mounts on bottom of downtube"
+        },
+        {
+          "location": "seat_tube",
+          "kind": "boss",
+          "bolts": 2,
+          "count": 1,
+          "note": "Bottle boss on seat tube"
+        },
+        {
+          "location": "top_tube",
+          "kind": "boss",
+          "bolts": 2,
+          "count": 1,
+          "note": "Top tube feedbag mounts"
+        },
+        {
+          "location": "rear_dropout",
+          "kind": "fender",
+          "note": "Rear fender mounts"
+        }
+      ],
+      "interfaces": [
+        {
+          "role": "axle",
+          "position": "rear",
+          "spec": "12x148",
+          "params": {
+            "threadPitchMm": 1
+          },
+          "note": "148mm Boost spacing; M12x1.0 x 179.5mm rear thru-axle"
+        },
+        {
+          "role": "bottom_bracket",
+          "spec": "BSA-73",
+          "params": {
+            "shellWidthMm": 73
+          }
+        },
+        {
+          "role": "headset",
+          "position": "upper",
+          "spec": "EC34/28.6",
+          "note": "EC 34/34 external cup headset for 1-1/8 in straight steerer"
+        },
+        {
+          "role": "headset",
+          "position": "lower",
+          "spec": "EC34/30",
+          "note": "EC 34/34 external cup headset for 1-1/8 in straight steerer (30mm crown race)"
+        },
+        {
+          "role": "seatpost",
+          "spec": "31.6",
+          "params": {
+            "diameterMm": 31.6,
+            "dropperRouting": "internal"
+          },
+          "note": "35.0mm seat collar; stealth internal dropper routing supported (insertion limits unpublished)"
+        },
+        {
+          "role": "brake_mount",
+          "position": "rear",
+          "spec": "post_mount",
+          "note": "Post Mount rear disc brake (native and max rotor diameters unpublished)"
+        },
+        {
+          "role": "derailleur_hanger",
+          "spec": "UDH"
+        },
+        {
+          "role": "derailleur_hanger",
+          "spec": "standard"
+        }
+      ],
+      "provenance": {
+        "originCountries": [
+          "TW"
+        ],
+        "originNote": "Handmade in Taiwan at the Maxway factory; Wilde TLC seamless double-butted 4130 chromoly tubing by Founderland (Taichung, Taiwan)"
+      },
+      "sourceUrl": "https://www.wildebikes.com/products/supertramp",
+      "asOf": "2026-12-30",
+      "notes": "2nd-gen (Dirt Champagne) Wilde Supertramp steel ATB/bikepacking frame built with Wilde TLC seamless double-butted 4130 chromoly tubing (Founderland, Taichung, Taiwan), phosphate dipped, E.D. coated, and wet painted; 3-year limited original-owner warranty. Paired with the segmented Supertramp Steel Fork via stockForkId (450mm A2C, 50mm offset; published trail 84mm across all sizes). Uses modular downtube cable guides (Paragon Machine Works compatible) for AXS, 1x, or dropper routing plus full-loop braze-on stay guides. Standover measured with a 2.25 in tire. Seat tube lengths are center-to-center (seatTubeLengthCcMm; center-to-top unpublished). Bare frame and frameset weights are unpublished (Shopify 15.0 lb is shipping weight; complete Shimano Deore M6100 1x12 bike is 28.2 lb / ~12,791 g). Earlier 1st-gen (Sparkly Green / Grey) frames used a non-UDH derhangermaxway hanger, ZS44 headset, and M12x1.5 x 178mm rear thru-axle."
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/frame/wilde/supertramp/gen2/x-small",
+        "name": "Wilde Supertramp (X-Small)",
+        "sizeLabel": "X-Small",
+        "riderHeightMm": {
+          "min": 1524,
+          "max": 1626
+        },
+        "geometry": {
+          "stackMm": 588,
+          "reachMm": 388,
+          "headTubeAngleDeg": 68.5,
+          "headTubeLengthMm": 125,
+          "seatTubeLengthCcMm": 360,
+          "effectiveTopTubeMm": 564,
+          "bbDropMm": 63,
+          "chainstayLengthMm": 430,
+          "standoverMm": 750
+        },
+        "clearances": [
+          {
+            "bsdMm": 584,
+            "position": "rear",
+            "maxTireWidthMm": 66
+          }
+        ],
+        "variantNote": "Designed around 27.5 / 650b (584mm BSD) wheels with 430mm chainstays, 63mm BB drop, and 68.5 deg head tube angle; 66mm is carried over from the published 29 x 2.6 in clearance because Clearance.maxTireWidthMm is required and no separate 27.5 in rear tire width is published (exact X-Small width limit is unverified). Head tube extension: 49mm; published trail: 84mm. Frameset SKU omitted (null in Shopify JSON)."
+      },
+      {
+        "id": "openbikespec.org/frame/wilde/supertramp/gen2/small",
+        "name": "Wilde Supertramp (Small)",
+        "sku": "SUPERTRAMP-SM-DC",
+        "sizeLabel": "Small",
+        "riderHeightMm": {
+          "min": 1626,
+          "max": 1727
+        },
+        "geometry": {
+          "stackMm": 604,
+          "reachMm": 412,
+          "headTubeLengthMm": 130,
+          "seatTubeLengthCcMm": 375,
+          "effectiveTopTubeMm": 591,
+          "standoverMm": 782
+        },
+        "variantNote": "29 / 700c (622mm BSD) wheel size; head tube extension: 49mm; published trail: 84mm."
+      },
+      {
+        "id": "openbikespec.org/frame/wilde/supertramp/gen2/medium",
+        "name": "Wilde Supertramp (Medium)",
+        "sku": "SUPERTRAMP-MD-DC",
+        "sizeLabel": "Medium",
+        "riderHeightMm": {
+          "min": 1727,
+          "max": 1803
+        },
+        "geometry": {
+          "stackMm": 618,
+          "reachMm": 427,
+          "headTubeLengthMm": 145,
+          "seatTubeLengthCcMm": 405,
+          "effectiveTopTubeMm": 610,
+          "standoverMm": 806
+        },
+        "variantNote": "29 / 700c (622mm BSD) wheel size; head tube extension: 50mm; published trail: 84mm."
+      },
+      {
+        "id": "openbikespec.org/frame/wilde/supertramp/gen2/large",
+        "name": "Wilde Supertramp (Large)",
+        "sku": "SUPERTRAMP--LG-DC",
+        "sizeLabel": "Large",
+        "riderHeightMm": {
+          "min": 1803,
+          "max": 1880
+        },
+        "geometry": {
+          "stackMm": 628,
+          "reachMm": 445,
+          "headTubeLengthMm": 155,
+          "seatTubeLengthCcMm": 425,
+          "effectiveTopTubeMm": 631,
+          "standoverMm": 823
+        },
+        "variantNote": "29 / 700c (622mm BSD) wheel size; head tube extension: 51mm; published trail: 84mm."
+      },
+      {
+        "id": "openbikespec.org/frame/wilde/supertramp/gen2/x-large",
+        "name": "Wilde Supertramp (X-Large)",
+        "sku": "SUPERTRAMP-XL-DC",
+        "sizeLabel": "X-Large",
+        "riderHeightMm": {
+          "min": 1854,
+          "max": 1930
+        },
+        "geometry": {
+          "stackMm": 646,
+          "reachMm": 459.5,
+          "headTubeLengthMm": 175,
+          "seatTubeLengthCcMm": 455,
+          "effectiveTopTubeMm": 651,
+          "standoverMm": 850
+        },
+        "variantNote": "29 / 700c (622mm BSD) wheel size; head tube extension: 52mm; published trail: 84mm."
+      }
+    ]
+  }
+}
