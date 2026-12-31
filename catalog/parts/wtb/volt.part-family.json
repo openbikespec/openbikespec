@@ -1,0 +1,146 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part_family",
+  "partFamily": {
+    "base": {
+      "type": "saddle",
+      "tags": [
+        "gravel",
+        "cross-country",
+        "trail",
+        "enduro",
+        "bikepacking"
+      ],
+      "brand": "WTB",
+      "model": "Volt",
+      "specs": "265mm length, Contoured profile, Medium padding level, Microfiber cover, Love Channel and Comfort Zone relief",
+      "provenance": {
+        "originCountries": [],
+        "originNote": "Country of manufacture is not published on WTB primary product pages, Saddle Technology page, or WTB Saddle User's Manual."
+      },
+      "sourceUrl": "https://www.wtb.com/products/volt",
+      "asOf": "2026-12-31",
+      "notes": "Verified via wtb.com/products/volt (including its inline Frequently Asked Questions / FAQPage JSON-LD section), wtb.com/pages/saddle-technology, and Saddle_USER_MANUAL_-_WTB2_10_2016.pdf. Claimed weights are published in the wtb.com/products/volt Specs table and (for the 11 active variants) embedded data-variant-sku-info JSON (Shopify volt.json lists 680 g / 1.5 lb uniformly across the 11 active variants as shipping weight; legacy variants W065-0581 and W065-0585 appear only in the Specs table). The wtb.com/products/volt inline FAQ section states all WTB saddles meet or exceed the ISO saddle standard (printed verbatim as 400 kN downward on tail, likely a unit typo for 400 N); maximum rider weight is unpublished. Interfaces omitted pending a multi-brand saddle_rail role (wtb.com/products/volt omits rail profile mm on active variants)."
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/part/wtb/volt-narrow-steel",
+        "name": "WTB Volt Saddle (Narrow 135mm, Steel)",
+        "sku": "W065-0584",
+        "variantSpecs": "Narrow 135mm width (69-101mm sit-bone range), Steel rails (Gloss black), Flex-Tuned Shell, DNAx Padding",
+        "weightGrams": 292,
+        "weightSource": "claimed",
+        "variantNote": "GTIN 714401655843."
+      },
+      {
+        "id": "openbikespec.org/part/wtb/volt-narrow-cromoly",
+        "name": "WTB Volt Saddle (Narrow 135mm, Cromoly)",
+        "sku": "W065-0583",
+        "variantSpecs": "Narrow 135mm width (69-101mm sit-bone range), Cromoly rails (Metal and gloss black), Flex-Tuned Shell, HLX Padding",
+        "weightGrams": 290,
+        "weightSource": "claimed",
+        "variantNote": "GTIN 714401655836."
+      },
+      {
+        "id": "openbikespec.org/part/wtb/volt-narrow-titanium",
+        "name": "WTB Volt Saddle (Narrow 135mm, Titanium)",
+        "sku": "W065-0582",
+        "variantSpecs": "Narrow 135mm width (69-101mm sit-bone range), Titanium rails (Metal and matte black), Flex-Tuned Shell, DNA Padding",
+        "weightGrams": 208,
+        "weightSource": "claimed",
+        "variantNote": "GTIN 714401655829."
+      },
+      {
+        "id": "openbikespec.org/part/wtb/volt-narrow-carbon",
+        "name": "WTB Volt Saddle (Narrow 135mm, Carbon)",
+        "sku": "W065-0581",
+        "variantSpecs": "Narrow 135mm width (69-101mm sit-bone range), Carbon 7mm x 9mm rails, Flex-Tuned Shell, DNA Padding",
+        "weightGrams": 165,
+        "weightSource": "claimed",
+        "variantNote": "Listed in wtb.com/products/volt Specs table; absent from active Shopify variant picker. Carbon-rail clamp torque limits per WTB Saddle User's Manual: 80 in-lbf (9.0 Nm) vertical-load clamp, 120 in-lbf (13.5 Nm) side-load clamp (consult seatpost manual and use the lower limit)."
+      },
+      {
+        "id": "openbikespec.org/part/wtb/volt-medium-steel",
+        "name": "WTB Volt Saddle (Medium 142mm, Steel)",
+        "sku": "W065-0587",
+        "variantSpecs": "Medium 142mm width (100-115mm sit-bone range), Steel rails (Gloss black), Flex-Tuned Shell, DNAx Padding",
+        "weightGrams": 315,
+        "weightSource": "claimed",
+        "variantNote": "GTIN 714401655874."
+      },
+      {
+        "id": "openbikespec.org/part/wtb/volt-medium-cromoly",
+        "name": "WTB Volt Saddle (Medium 142mm, Cromoly)",
+        "sku": "W065-0586",
+        "variantSpecs": "Medium 142mm width (100-115mm sit-bone range), Cromoly rails (Metal and gloss black), Flex-Tuned Shell, HLX Padding",
+        "weightGrams": 310,
+        "weightSource": "claimed",
+        "variantNote": "GTIN 714401655867."
+      },
+      {
+        "id": "openbikespec.org/part/wtb/volt-medium-titanium",
+        "name": "WTB Volt Saddle (Medium 142mm, Titanium)",
+        "sku": "W065-0585",
+        "variantSpecs": "Medium 142mm width (100-115mm sit-bone range), Titanium rails (Metal and matte black), Flex-Tuned Shell, DNA Padding",
+        "weightGrams": 225,
+        "weightSource": "claimed",
+        "variantNote": "Listed in wtb.com/products/volt Specs table (Flex-Tuned Shell); absent from active Shopify variant picker (superseded there by W065-0671 Fusion Form Titanium)."
+      },
+      {
+        "id": "openbikespec.org/part/wtb/volt-medium-fusion-form-stainless",
+        "name": "WTB Volt Saddle (Medium 142mm, Fusion Form, Stainless)",
+        "sku": "W065-0672",
+        "variantSpecs": "Medium 142mm width (100-115mm sit-bone range), Stainless rails (Black), Fusion Form Base with integrated underside tool mount, DNAx Padding",
+        "weightGrams": 270,
+        "weightSource": "claimed",
+        "variantNote": "GTIN 714401656727."
+      },
+      {
+        "id": "openbikespec.org/part/wtb/volt-medium-fusion-form-titanium",
+        "name": "WTB Volt Saddle (Medium 142mm, Fusion Form, Titanium)",
+        "sku": "W065-0671",
+        "supersedes": "openbikespec.org/part/wtb/volt-medium-titanium",
+        "variantSpecs": "Medium 142mm width (100-115mm sit-bone range), Titanium rails (Metal and matte black), Fusion Form Base with integrated underside tool mount, DNA Padding",
+        "weightGrams": 225,
+        "weightSource": "claimed",
+        "variantNote": "GTIN 714401656710. Supersedes W065-0585 in active Shopify variant picker."
+      },
+      {
+        "id": "openbikespec.org/part/wtb/volt-medium-fusion-form-carbon",
+        "name": "WTB Volt Saddle (Medium 142mm, Fusion Form, Carbon)",
+        "sku": "W065-0670",
+        "variantSpecs": "Medium 142mm width (100-115mm sit-bone range), Carbon rails, Fusion Form Base with integrated underside tool mount, DNA Padding",
+        "weightGrams": 174,
+        "weightSource": "claimed",
+        "variantNote": "GTIN 714401656703. Rail profile mm is not explicitly stated in W065-0670 Specs table row; carbon-rail clamp torque limits per WTB Saddle User's Manual apply: 80 in-lbf (9.0 Nm) vertical-load clamp, 120 in-lbf (13.5 Nm) side-load clamp (consult seatpost manual and use the lower limit)."
+      },
+      {
+        "id": "openbikespec.org/part/wtb/volt-wide-steel",
+        "name": "WTB Volt Saddle (Wide 150mm, Steel)",
+        "sku": "W065-0590",
+        "variantSpecs": "Wide 150mm width (115-130mm sit-bone range), Steel rails (Gloss black), Flex-Tuned Shell, DNAx Padding",
+        "weightGrams": 320,
+        "weightSource": "claimed",
+        "variantNote": "GTIN 714401655904."
+      },
+      {
+        "id": "openbikespec.org/part/wtb/volt-wide-cromoly",
+        "name": "WTB Volt Saddle (Wide 150mm, Cromoly)",
+        "sku": "W065-0589",
+        "variantSpecs": "Wide 150mm width (115-130mm sit-bone range), Cromoly rails (Metal and gloss black), Flex-Tuned Shell, HLX Padding",
+        "weightGrams": 315,
+        "weightSource": "claimed",
+        "variantNote": "GTIN 714401655898."
+      },
+      {
+        "id": "openbikespec.org/part/wtb/volt-wide-titanium",
+        "name": "WTB Volt Saddle (Wide 150mm, Titanium)",
+        "sku": "W065-0588",
+        "variantSpecs": "Wide 150mm width (115-130mm sit-bone range), Titanium rails (Metal and matte black), Flex-Tuned Shell, DNA Padding",
+        "weightGrams": 230,
+        "weightSource": "claimed",
+        "variantNote": "GTIN 714401655881."
+      }
+    ]
+  }
+}
