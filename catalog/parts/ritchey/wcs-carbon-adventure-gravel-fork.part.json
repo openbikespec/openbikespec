@@ -1,0 +1,101 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/ritchey/wcs-carbon-adventure-gravel-fork",
+    "name": "Ritchey WCS Carbon Adventure Gravel Fork",
+    "type": "fork",
+    "tags": [
+      "gravel",
+      "bikepacking",
+      "carbon",
+      "rigid",
+      "oem-stock-fork"
+    ],
+    "brand": "Ritchey",
+    "model": "WCS Carbon Adventure Gravel Fork",
+    "sku": "34556117012",
+    "specs": "Carbon rigid gravel fork, 393mm axle-to-crown, 50mm offset, 1-1/8 in straight steerer (330mm tech drawing / 300mm product spec, max 30mm spacers below stem), 45-deg integrated crown race, 12x100mm thru-axle, flat mount disc (140/160mm), 700x48mm / 650bx2.0in clearance, 3-bolt blade mounts",
+    "weightGrams": 445,
+    "weightSource": "claimed",
+    "fork": {
+      "offsetMm": 50,
+      "axleToCrownMm": 393,
+      "travelMm": 0
+    },
+    "clearances": [
+      {
+        "bsdMm": 622,
+        "position": "front",
+        "maxTireWidthMm": 48
+      },
+      {
+        "bsdMm": 584,
+        "position": "front",
+        "maxTireWidthMm": 50.8
+      }
+    ],
+    "mounts": [
+      {
+        "location": "fork_blade",
+        "kind": "boss",
+        "bolts": 3,
+        "count": 2,
+        "maxLoadKg": 2.5,
+        "note": "3 M5xP0.8 multi-purpose mounts per fork leg (M5x12L button head bolts, 2.5kg max payload per leg)"
+      },
+      {
+        "location": "fork_blade",
+        "kind": "rack",
+        "count": 2,
+        "note": "Dropout rack mounts"
+      },
+      {
+        "location": "fork_blade",
+        "kind": "fender",
+        "count": 2,
+        "note": "Dropout fender mounts"
+      },
+      {
+        "location": "fork_crown",
+        "kind": "fender",
+        "bolts": 1,
+        "count": 1,
+        "note": "Threaded M5xP0.8 rear crown fender mount; front fork crown mount is closed and not intended for lights or accessories"
+      }
+    ],
+    "interfaces": [
+      {
+        "role": "axle",
+        "position": "front",
+        "spec": "12x100",
+        "note": "12x100mm alloy thru-axle included (spare axle SKU 15055337003; thread pitch unpublished)"
+      },
+      {
+        "role": "steerer",
+        "spec": "28.6_threadless",
+        "note": "1-1/8 in straight steerer (28.6mm OD); max 30mm spacers below stem"
+      },
+      {
+        "role": "crown_race",
+        "spec": "30",
+        "note": "Integrated 45-degree bearing contact crown race (47mm crown OD) for IS42/30 lower headset"
+      },
+      {
+        "role": "brake_mount",
+        "position": "front",
+        "spec": "flat_mount",
+        "params": {
+          "nativeRotorMm": 140,
+          "maxRotorMm": 160
+        }
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://ritcheylogic.com/bike/frames/outback-frameset",
+    "asOf": "2026-12-30",
+    "notes": "OEM stock carbon fork for 2025 Ritchey Outback frameset (spare part SKU 34556117012). Claimed weight 445g with uncut steerer and without thru-axle. Fork spacing 60mm. Geometry PDF and Fork Tech Drawing specify 393mm axle-to-crown and 330mm steerer length (47mm crown OD); product page HTML also lists 390mm fork length and 300mm steerer length. Internal dynamo cable routing."
+  }
+}

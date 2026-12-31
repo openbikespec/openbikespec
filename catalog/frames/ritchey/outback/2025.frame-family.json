@@ -1,0 +1,228 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "frame_family",
+  "frameFamily": {
+    "base": {
+      "brand": "Ritchey",
+      "model": "Outback",
+      "modelYear": 2025,
+      "discipline": "gravel_bikepacking",
+      "material": "steel",
+      "tags": [
+        "gravel",
+        "bikepacking",
+        "expedition",
+        "steel",
+        "700c",
+        "650b"
+      ],
+      "barStyle": "drop-bar",
+      "weightGrams": null,
+      "stockForkId": "openbikespec.org/part/ritchey/wcs-carbon-adventure-gravel-fork",
+      "geometry": {
+        "chainstayLengthMm": 453,
+        "fork": {
+          "offsetMm": 50,
+          "axleToCrownMm": 393,
+          "travelMm": 0
+        }
+      },
+      "clearances": [
+        {
+          "bsdMm": 622,
+          "position": "rear",
+          "maxTireWidthMm": 48
+        },
+        {
+          "bsdMm": 584,
+          "position": "rear",
+          "maxTireWidthMm": 50.8
+        }
+      ],
+      "drivetrain": {
+        "frontDerailleurCompatible": true,
+        "maxChainring1xTeeth": 46,
+        "maxChainring2xTeeth": 50,
+        "chainlineRangeMm": {
+          "min": 49,
+          "max": 49
+        },
+        "mechanicalShiftingCompatible": true
+      },
+      "interfaces": [
+        {
+          "role": "axle",
+          "position": "rear",
+          "spec": "12x142",
+          "note": "142mm spacing with 12mm alloy thru-axle included (spare axle SKU 15055337001; thread pitch unpublished)"
+        },
+        {
+          "role": "bottom_bracket",
+          "spec": "BSA-68",
+          "params": {
+            "shellWidthMm": 68
+          }
+        },
+        {
+          "role": "headset",
+          "position": "upper",
+          "spec": "IS42/28.6",
+          "note": "Straight 1-1/8 in headtube; included WCS upper headset has 16mm stack height (SKU 33055337009)"
+        },
+        {
+          "role": "headset",
+          "position": "lower",
+          "spec": "IS42/30",
+          "note": "Included WCS lower headset (SKU 33055337014; 41.8/30.5/8mm 45x45 deg bearing SKU 55050007032)"
+        },
+        {
+          "role": "seatpost",
+          "spec": "27.2",
+          "params": {
+            "diameterMm": 27.2,
+            "dropperRouting": "internal"
+          },
+          "note": "Integrated seat collar (6Nm max); internal dropper seatpost routing (seat tube only)"
+        },
+        {
+          "role": "brake_mount",
+          "position": "rear",
+          "spec": "flat_mount",
+          "params": {
+            "nativeRotorMm": 140,
+            "maxRotorMm": 160
+          },
+          "note": "10mm rear flat-mount bracket height; 160mm rotor requires adapter"
+        },
+        {
+          "role": "derailleur_hanger",
+          "spec": "standard",
+          "note": "Replaceable stainless-steel hanger (SKU 55000007009); not compatible with Direct Mount standard and related components (SRAM T-Type derailleurs and cassettes)"
+        },
+        {
+          "role": "front_derailleur_mount",
+          "spec": "clamp_28.6",
+          "note": "28.6mm seat tube clamp (2.5Nm max)"
+        }
+      ],
+      "provenance": {
+        "originCountries": []
+      },
+      "sourceUrl": "https://ritcheylogic.com/bike/frames/outback-frameset",
+      "asOf": "2026-12-30",
+      "notes": "2025 (OUTBACKMY25) TIG-welded, heat-treated triple-butted Ritchey Logic steel frame with Electrophoretic Deposition (ED) coat. External mechanical cable routing and stealth wire routing for semi-wireless Di2 groupsets (only compatible with 12-speed Shimano Di2 EW-SD300 wire). Published drivetrain range: 1x 36-46T or 2x 46/30T-50/34T, 49mm chainline. Rear frame spacing 58mm; 700x48mm or 650bx2.0in (50.8mm) tire clearance depending on tire/rim. 3 bottle cage mounts and rack/fender mounts (exact locations and bolt counts unpublished). Standover reference tire unpublished; originCountries unpublished."
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/frame/ritchey/outback/2025/xs",
+        "name": "Ritchey Outback (XS)",
+        "sizeLabel": "XS",
+        "geometry": {
+          "stackMm": 532,
+          "reachMm": 373,
+          "headTubeAngleDeg": 69.5,
+          "seatTubeAngleDeg": 74,
+          "bbDropMm": 70,
+          "headTubeLengthMm": 115,
+          "seatTubeLengthCtMm": 410,
+          "effectiveTopTubeMm": 526,
+          "wheelbaseMm": 1047,
+          "standoverMm": 740
+        },
+        "variantNote": "Actual top tube 508mm; size XS frame weight unpublished."
+      },
+      {
+        "id": "openbikespec.org/frame/ritchey/outback/2025/s",
+        "name": "Ritchey Outback (S)",
+        "sizeLabel": "S",
+        "geometry": {
+          "stackMm": 548,
+          "reachMm": 378,
+          "headTubeAngleDeg": 70,
+          "seatTubeAngleDeg": 73.5,
+          "bbDropMm": 70,
+          "headTubeLengthMm": 130,
+          "seatTubeLengthCtMm": 435,
+          "effectiveTopTubeMm": 541,
+          "wheelbaseMm": 1053,
+          "standoverMm": 759
+        },
+        "variantNote": "Actual top tube 521mm; size S frame weight unpublished."
+      },
+      {
+        "id": "openbikespec.org/frame/ritchey/outback/2025/m",
+        "name": "Ritchey Outback (M)",
+        "sizeLabel": "M",
+        "geometry": {
+          "stackMm": 567,
+          "reachMm": 383,
+          "headTubeAngleDeg": 70.5,
+          "seatTubeAngleDeg": 73,
+          "bbDropMm": 68,
+          "headTubeLengthMm": 150,
+          "seatTubeLengthCtMm": 460,
+          "effectiveTopTubeMm": 557,
+          "wheelbaseMm": 1061,
+          "standoverMm": 782
+        },
+        "variantNote": "Actual top tube 535mm; size M frame weight unpublished."
+      },
+      {
+        "id": "openbikespec.org/frame/ritchey/outback/2025/l",
+        "name": "Ritchey Outback (L)",
+        "sizeLabel": "L",
+        "weightGrams": 2175,
+        "weightSource": "claimed",
+        "geometry": {
+          "stackMm": 587,
+          "reachMm": 390,
+          "headTubeAngleDeg": 71,
+          "seatTubeAngleDeg": 73,
+          "bbDropMm": 68,
+          "headTubeLengthMm": 170,
+          "seatTubeLengthCtMm": 490,
+          "effectiveTopTubeMm": 570,
+          "wheelbaseMm": 1070,
+          "standoverMm": 806
+        },
+        "variantNote": "Actual top tube 549mm; claimed weight 2175g (size L, without thru-axle)."
+      },
+      {
+        "id": "openbikespec.org/frame/ritchey/outback/2025/xl",
+        "name": "Ritchey Outback (XL)",
+        "sizeLabel": "XL",
+        "geometry": {
+          "stackMm": 606,
+          "reachMm": 395,
+          "headTubeAngleDeg": 71,
+          "seatTubeAngleDeg": 73,
+          "bbDropMm": 68,
+          "headTubeLengthMm": 190,
+          "seatTubeLengthCtMm": 525,
+          "effectiveTopTubeMm": 581,
+          "wheelbaseMm": 1081,
+          "standoverMm": 832
+        },
+        "variantNote": "Actual top tube 561mm; size XL frame weight unpublished."
+      },
+      {
+        "id": "openbikespec.org/frame/ritchey/outback/2025/xxl",
+        "name": "Ritchey Outback (XXL)",
+        "sizeLabel": "XXL",
+        "geometry": {
+          "stackMm": 637,
+          "reachMm": 400,
+          "headTubeAngleDeg": 71.5,
+          "seatTubeAngleDeg": 73,
+          "bbDropMm": 68,
+          "headTubeLengthMm": 220,
+          "seatTubeLengthCtMm": 555,
+          "effectiveTopTubeMm": 595,
+          "wheelbaseMm": 1091,
+          "standoverMm": 862
+        },
+        "variantNote": "Actual top tube 575mm; size XXL frame weight unpublished."
+      }
+    ]
+  }
+}
