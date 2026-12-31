@@ -1,0 +1,44 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/wolf-tooth-components/performance-zs-zs44-zs56-40",
+    "name": "Wolf Tooth Performance ZS Headset (ZS44/28.6 | ZS56/40)",
+    "type": "headset",
+    "tags": [
+      "mtb",
+      "gravel",
+      "zero-stack",
+      "tapered"
+    ],
+    "brand": "Wolf Tooth Components",
+    "model": "Performance ZS",
+    "specs": "ZS44/28.6 upper (6mm stack), ZS56/40 lower, 6061 aluminum cups, Enduro black oxide steel sealed bearings (36x45 deg bevels; 30.2x41x6.50mm upper, 40x52x6.50mm lower), O-ring steerer seal, molded upper and dual-lip crown race seals, includes stem cap with integrated spacer, aluminum bolt, and star nut",
+    "weightGrams": null,
+    "interfaces": [
+      {
+        "role": "headset",
+        "position": "upper",
+        "spec": "ZS44/28.6"
+      },
+      {
+        "role": "headset",
+        "position": "lower",
+        "spec": "ZS56/40"
+      },
+      {
+        "role": "crown_race",
+        "spec": "40"
+      }
+    ],
+    "provenance": {
+      "originCountries": [
+        "US"
+      ],
+      "originNote": "Made in the USA; machined in-house at Wolf Tooth's Minnesota shop per wolftoothcomponents.com/products/wolf-tooth-performance-zs-headsets-zero-stack."
+    },
+    "sourceUrl": "https://www.wolftoothcomponents.com/products/wolf-tooth-performance-zs-headsets-zero-stack",
+    "asOf": "2026-12-31",
+    "notes": "ZS44/28.6 upper (6mm top cover equals 6mm total stack; only upper stack option on Performance ZS) paired with ZS56/40 lower (lower stack height not published numerically in text on product page or BEARING_HEADSET_DIMENSIONS.PDF). Uppers and lowers are sold separately across 7 colorways with no combined set SKU (upper: ZS44U-5MM-BLK-B, ZS44U-5MM-RED-B, ZS44U-5MM-BLU-B, ZS44U-5MM-ORG-B, ZS44U-5MM-GLD-B, ZS44U-5MM-RSIL-B, ZS44U-5MM-PRU-B; lower: ZS56L-40-BLK-B, ZS56L-40-RED-B, ZS56L-40-BLU-B, ZS56L-40-ORG-B, ZS56L-40-GLD-B, ZS56L-40-RSIL-B, ZS56L-40-PRU-B). Enduro black oxide steel sealed bearings (1-year warranty): 30.2x41x6.50mm (36x45 deg) upper, 40x52x6.50mm (36x45 deg) lower. Upper assembly includes stem cap with integrated spacer, aluminum bolt (2-3 Nm stem cap bolt torque with light grease on threads only), and star nut for steel/aluminum steerers (carbon steerers require a separate compression plug). Bare combined weight omitted (weightGrams=null) because Tech Specs list '55-58g' without clarifying per-assembly vs. complete set and Shopify variant metadata lists shipping weights (76g uppers, 58g/76g lowers)."
+  }
+}
