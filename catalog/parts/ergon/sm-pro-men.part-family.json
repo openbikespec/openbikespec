@@ -1,0 +1,48 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part_family",
+  "partFamily": {
+    "base": {
+      "type": "saddle",
+      "tags": [
+        "mtb",
+        "trail",
+        "xc",
+        "marathon",
+        "touring"
+      ],
+      "brand": "Ergon",
+      "model": "SM Pro Men",
+      "specs": "269mm length, Nylon Composite shell with progressive deep relief channel opening, TiNox 7x7mm round rails, Microfiber cover with anti-friction side flanks, Orthopedic AirCell Foam with OrthoCell Pads, removable integrated Topeak QuickClick saddle bag mount, Stealth",
+      "provenance": {
+        "originCountries": [],
+        "originNote": "Country of manufacture is not published on ergonbike.com product pages, ergonbike.shop, FAQ, or official saddle manual PDF."
+      },
+      "sourceUrl": "https://ergonbike.shop/products/ergon-sm-pro-men-1",
+      "asOf": "2026-12-31",
+      "notes": "Verified via ergonbike.com/en/product-overview/saddles/sm-pro-men/44001002, 44001007, 44001402, 44001407, and 44001502, ergonbike.shop/products/ergon-sm-pro-men-1, ergonbike.com/en/faq, and info_saddle-serie.pdf?v23 (legacy seed URL ergonbike.com/en/product-details.html?a=saettel&anr=44010035&s=smmtb redirected to ergonbike.com/en). Recommended maximum rider load is 220 lbs (~100 kg; Ergon FAQ states 220 lbs is a recommended maximum rider weight for material support rather than a structural weight limit, so maxSystemWeightKg is omitted). Clamp compatibility per info_saddle-serie.pdf: clamp only within marked rail Stop limits on a seatpost clamp with >= 30 mm clamp length, >= 8 mm jaw contact at each end, and no sharp edges. Production weights may vary (ergonbike.shop bullet list states 235 gr generically without splitting S/M vs M/L). Interfaces omitted pending a multi-brand saddle_rail role."
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/part/ergon/sm-pro-men-sm",
+        "name": "Ergon SM Pro Men Saddle (S/M 144mm)",
+        "sku": "44001002",
+        "variantSpecs": "Size S/M (9-12cm sit-bone width), 144mm width",
+        "weightGrams": 235,
+        "weightSource": "claimed",
+        "sourceUrl": "https://www.ergonbike.com/en/product-overview/saddles/sm-pro-men/44001002",
+        "variantNote": "Stealth reference colorway (GTIN-13 4260477067715, Shopify variant 31124369997868). Other S/M colorways with matching 269x144 mm and 235 g claimed specs: Stealth / Midsummer Blue (SKU 44001402, GTIN-13 4260477069306, Shopify variant 31124370030636) and Stealth / Risky Red (SKU 44001502, GTIN-13 4260477069320, Shopify variant 31124370063404)."
+      },
+      {
+        "id": "openbikespec.org/part/ergon/sm-pro-men-ml",
+        "name": "Ergon SM Pro Men Saddle (M/L 160mm)",
+        "sku": "44001007",
+        "variantSpecs": "Size M/L (12-16cm sit-bone width), 160mm width",
+        "weightGrams": 245,
+        "weightSource": "claimed",
+        "sourceUrl": "https://www.ergonbike.com/en/product-overview/saddles/sm-pro-men/44001007",
+        "variantNote": "Stealth reference colorway (GTIN-13 4260477067746, Shopify variant 31124370096172). Other M/L colorways: Stealth / Midsummer Blue (SKU 44001407, GTIN-13 4260477069313, Shopify variant 31124370128940; technical spec table lists 269x156 mm and 245 g claimed) and Stealth / Risky Red (SKU 44001507, Shopify variant 31124370161708; SKU page not fetched)."
+      }
+    ]
+  }
+}
