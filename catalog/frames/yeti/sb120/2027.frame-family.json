@@ -1,0 +1,324 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "frame_family",
+  "frameFamily": {
+    "base": {
+      "brand": "Yeti",
+      "model": "SB120",
+      "modelYear": 2027,
+      "discipline": "trail",
+      "material": "carbon",
+      "tags": [
+        "full-suspension",
+        "trail",
+        "downcountry",
+        "switch-infinity",
+        "carbon",
+        "29er",
+        "udh"
+      ],
+      "barStyle": "flat-bar",
+      "weightGrams": null,
+      "stockShockId": "openbikespec.org/part/fox/float-factory-190x45",
+      "forkTravelRangeMm": {
+        "min": 130,
+        "max": 150
+      },
+      "maxForkAxleToCrownMm": 564,
+      "geometry": {
+        "headTubeAngleDeg": 66.1,
+        "seatTubeAngleDeg": 76,
+        "bbHeightMm": 337,
+        "rearTravelMm": 120,
+        "fork": {
+          "travelMm": 140,
+          "offsetMm": 44,
+          "axleToCrownMm": 556
+        }
+      },
+      "clearances": [
+        {
+          "bsdMm": 622,
+          "position": "rear",
+          "maxTireWidthMm": 66
+        }
+      ],
+      "drivetrain": {
+        "frontDerailleurCompatible": false,
+        "maxChainring1xTeeth": 34,
+        "chainlineRangeMm": {
+          "min": 55,
+          "max": 55
+        },
+        "mechanicalShiftingCompatible": true
+      },
+      "mounts": [
+        {
+          "location": "down_tube",
+          "kind": "boss",
+          "bolts": 2,
+          "count": 1
+        }
+      ],
+      "interfaces": [
+        {
+          "role": "axle",
+          "position": "rear",
+          "spec": "12x148",
+          "params": {
+            "threadPitchMm": 1
+          }
+        },
+        {
+          "role": "bottom_bracket",
+          "spec": "BSA-73"
+        },
+        {
+          "role": "headset",
+          "position": "upper",
+          "spec": "IS41/28.6"
+        },
+        {
+          "role": "headset",
+          "position": "lower",
+          "spec": "IS52/40"
+        },
+        {
+          "role": "brake_mount",
+          "position": "rear",
+          "spec": "post_mount",
+          "params": {
+            "nativeRotorMm": 180,
+            "maxRotorMm": 203
+          }
+        },
+        {
+          "role": "derailleur_hanger",
+          "spec": "UDH"
+        },
+        {
+          "role": "derailleur_hanger",
+          "spec": "standard"
+        },
+        {
+          "role": "rear_shock",
+          "spec": "190x45",
+          "params": {
+            "eyeToEyeMm": 190,
+            "strokeMm": 45,
+            "upperHardwareMm": "36x8"
+          },
+          "note": "Front (air-can) eyelet uses M8x36mm hardware; rear (shaft) eyelet uses custom Yeti shock eyelet spacer (300030374) with M10x23L shoulder screw on 25mm shock extender. Air shocks only; coil shocks are incompatible due to frame/link clearance."
+        }
+      ],
+      "provenance": {
+        "originCountries": []
+      },
+      "sourceUrl": "https://yeticycles.com/en-us/bikes/sb120",
+      "asOf": "2026-12-31",
+      "notes": "Yeti SB120 (MY27) TURQ Series carbon frame, 120mm Switch Infinity V2 rear travel (30% / 13.5mm recommended sag). Primary geometry reflects MY27 web chart with 140mm fork (556mm A2C, 44mm offset; 130-140mm recommended, tested up to 150mm / 564mm max A2C); complete MY27 kits ship with a 140mm Fox 36 SL fork. MY27 and MY26 Owner's Manuals publish an alternate 140mm / 551mm A2C geometry table (66.2 deg HTA, 76.2 deg STA [76.1 deg XS], +0.1 to +0.2 deg actual STA, +2mm reach, -1mm stack [-2mm LG], -1mm front-center [-2mm XL], -1mm wheelbase and standover, -1mm ETT on XS/LG/XXL, and 337mm XS BB height vs 335mm web). Max rear tire 29x2.6 in (66mm); 27.5 in rear wheel not recommended. 1x only, 55mm Boost chainline (wide Q-factor cranks); min/max round chainring 28T/34T (30T/32T oval) with 4mm min chainstay clearance; integrated 2-bolt ISCG-05 tabs. Integrated IS41/28.6 upper and IS52/40 lower headset (anglesets void warranty); 36.4mm bolt-on seatpost clamp (300060078); M12x1.0x172mm UDH rear thru-axle (100425018). 190x45mm air shocks only (coil shocks incompatible; RockShox Super Deluxe shocks must be deflated for XS install/removal). Down tube bottle mount fits 15 oz Yeti Hot Lap bottle on XS, 21 oz on SM, and standard bottle on MD-XXL (side-entry cage recommended). Bare frame weight without shock unpublished (6.66 lb / 3.02 kg claimed for TURQ Series Frame Only kit with FOX Factory FLOAT shock; C/Series frame ~200g heavier)."
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/frame/yeti/sb120/2027/xs",
+        "name": "Yeti SB120 (XS)",
+        "sizeLabel": "XS",
+        "riderHeightMm": {
+          "min": 1450,
+          "max": 1600
+        },
+        "geometry": {
+          "stackMm": 607,
+          "reachMm": 390,
+          "seatTubeAngleActualDeg": 70.6,
+          "bbHeightMm": 335,
+          "chainstayLengthMm": 433,
+          "frontCenterMm": 693,
+          "headTubeLengthMm": 92,
+          "seatTubeLengthCtMm": 345,
+          "effectiveTopTubeMm": 542,
+          "wheelbaseMm": 1126,
+          "standoverMm": 709
+        },
+        "interfaces": [
+          {
+            "role": "seatpost",
+            "spec": "31.6",
+            "params": {
+              "diameterMm": 31.6,
+              "maxInsertionMm": 232.2,
+              "dropperRouting": "internal"
+            },
+            "note": "Published max insertion is 232.2mm for wireless droppers; subtract 34mm (198.2mm) for cabled internal droppers per MY27 manual (498.5mm min BB-to-saddle with cabled dropper)."
+          }
+        ]
+      },
+      {
+        "id": "openbikespec.org/frame/yeti/sb120/2027/sm",
+        "name": "Yeti SB120 (SM)",
+        "sizeLabel": "SM",
+        "riderHeightMm": {
+          "min": 1550,
+          "max": 1700
+        },
+        "geometry": {
+          "stackMm": 613,
+          "reachMm": 420,
+          "seatTubeAngleActualDeg": 71,
+          "chainstayLengthMm": 435,
+          "frontCenterMm": 726,
+          "headTubeLengthMm": 98,
+          "seatTubeLengthCtMm": 365,
+          "effectiveTopTubeMm": 573,
+          "wheelbaseMm": 1161,
+          "standoverMm": 713
+        },
+        "interfaces": [
+          {
+            "role": "seatpost",
+            "spec": "31.6",
+            "params": {
+              "diameterMm": 31.6,
+              "maxInsertionMm": 242.8,
+              "dropperRouting": "internal"
+            },
+            "note": "Published max insertion is 242.8mm for wireless droppers; subtract 34mm (208.8mm) for cabled internal droppers per MY27 manual (497.4mm min BB-to-saddle with cabled dropper)."
+          }
+        ]
+      },
+      {
+        "id": "openbikespec.org/frame/yeti/sb120/2027/md",
+        "name": "Yeti SB120 (MD)",
+        "sizeLabel": "MD",
+        "riderHeightMm": {
+          "min": 1650,
+          "max": 1800
+        },
+        "geometry": {
+          "stackMm": 618,
+          "reachMm": 450,
+          "seatTubeAngleActualDeg": 71.5,
+          "chainstayLengthMm": 437,
+          "frontCenterMm": 758,
+          "headTubeLengthMm": 104,
+          "seatTubeLengthCtMm": 400,
+          "effectiveTopTubeMm": 604,
+          "wheelbaseMm": 1195,
+          "standoverMm": 718
+        },
+        "interfaces": [
+          {
+            "role": "seatpost",
+            "spec": "31.6",
+            "params": {
+              "diameterMm": 31.6,
+              "maxInsertionMm": 277.4,
+              "dropperRouting": "internal"
+            },
+            "note": "Published max insertion is 277.4mm for wireless droppers; subtract 34mm (243.4mm) for cabled internal droppers per MY27 manual (496.5mm min BB-to-saddle with cabled dropper)."
+          }
+        ]
+      },
+      {
+        "id": "openbikespec.org/frame/yeti/sb120/2027/lg",
+        "name": "Yeti SB120 (LG)",
+        "sizeLabel": "LG",
+        "riderHeightMm": {
+          "min": 1780,
+          "max": 1910
+        },
+        "geometry": {
+          "stackMm": 629,
+          "reachMm": 470,
+          "seatTubeAngleActualDeg": 71.9,
+          "chainstayLengthMm": 439,
+          "frontCenterMm": 782,
+          "headTubeLengthMm": 115,
+          "seatTubeLengthCtMm": 440,
+          "effectiveTopTubeMm": 627,
+          "wheelbaseMm": 1221,
+          "standoverMm": 722
+        },
+        "interfaces": [
+          {
+            "role": "seatpost",
+            "spec": "31.6",
+            "params": {
+              "diameterMm": 31.6,
+              "maxInsertionMm": 316.8,
+              "dropperRouting": "internal"
+            },
+            "note": "Published max insertion is 316.8mm for wireless droppers; subtract 34mm (282.8mm) for cabled internal droppers per MY27 manual."
+          }
+        ]
+      },
+      {
+        "id": "openbikespec.org/frame/yeti/sb120/2027/xl",
+        "name": "Yeti SB120 (XL)",
+        "sizeLabel": "XL",
+        "riderHeightMm": {
+          "min": 1850,
+          "max": 2010
+        },
+        "geometry": {
+          "stackMm": 639,
+          "reachMm": 495,
+          "seatTubeAngleActualDeg": 72.3,
+          "chainstayLengthMm": 441,
+          "frontCenterMm": 812,
+          "headTubeLengthMm": 126,
+          "seatTubeLengthCtMm": 470,
+          "effectiveTopTubeMm": 654,
+          "wheelbaseMm": 1253,
+          "standoverMm": 724
+        },
+        "interfaces": [
+          {
+            "role": "seatpost",
+            "spec": "31.6",
+            "params": {
+              "diameterMm": 31.6,
+              "maxInsertionMm": 331,
+              "dropperRouting": "internal"
+            },
+            "note": "Published max insertion is 331mm for wireless droppers; subtract 34mm (297mm) for cabled internal droppers per MY27 manual."
+          }
+        ],
+        "variantNote": "MY27 web chart lists 1850-2010mm rider height; MY27/MY26 Owner's Manual lists 1850-2000mm."
+      },
+      {
+        "id": "openbikespec.org/frame/yeti/sb120/2027/xxl",
+        "name": "Yeti SB120 (XXL)",
+        "sizeLabel": "XXL",
+        "riderHeightMm": {
+          "min": 1950,
+          "max": 2100
+        },
+        "geometry": {
+          "stackMm": 659,
+          "reachMm": 510,
+          "seatTubeAngleActualDeg": 72.7,
+          "chainstayLengthMm": 443,
+          "frontCenterMm": 835,
+          "headTubeLengthMm": 147,
+          "seatTubeLengthCtMm": 485,
+          "effectiveTopTubeMm": 674,
+          "wheelbaseMm": 1278,
+          "standoverMm": 729
+        },
+        "interfaces": [
+          {
+            "role": "seatpost",
+            "spec": "31.6",
+            "params": {
+              "diameterMm": 31.6,
+              "maxInsertionMm": 331,
+              "dropperRouting": "internal"
+            },
+            "note": "Published max insertion is 331mm for wireless droppers; subtract 34mm (297mm) for cabled internal droppers per MY27 manual."
+          }
+        ]
+      }
+    ]
+  }
+}
