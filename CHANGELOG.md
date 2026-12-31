@@ -4,6 +4,38 @@ All notable changes to the `openbikespec` package are documented in this file.
 
 This package follows Semantic Versioning while pre-1.0. The JSON wire format `specVersion` remains `"openbikespec/v0.1"`.
 
+## [0.7.0] - 2026-12-31
+
+### Breaking (Pre-1.0)
+
+* **Derailleur `supportedSpeeds` replaces `speeds`:** Replaced scalar `speeds` on `FrontDerailleurDimensions` and `RearDerailleurDimensions` with `supportedSpeeds: integer[]` (`minItems: 1`, `uniqueItems: true`) so multi-speed derailleurs (e.g., `RD-U6000` `[10, 11]`, `RD-G7005M` `[9, 10]`) avoid union-type ambiguity, while physical counts stay scalar (`cassette.speeds`, now required on catalog cassettes via `CATALOG_MISSING_CASSETTE_SPEEDS`, and new `shifter.rearSpeeds`).
+* **Family-only `cassette_indexing` role and registry `actuationBySpec`:** Added required `cassette_indexing` on catalog cassettes and rear derailleurs (`hg`, `shimano_hg_plus`, `shimano_linkglide`, `sram_eagle`, `sram_flattop`, `sram_t_type`), renamed `shimano_linkglide_11_mech` to `shimano_linkglide_mech`, and added `actuationBySpec` metadata on `shift_actuation` in `spec/v0.1/registries/interfaces.json` (exported via `getShiftActuationType`).
+* **Brand-isolated hydraulic DOT brake actuation:** Replaced shared `hydraulic_dot` with `hydraulic_dot_sram`, `hydraulic_dot_hope`, and `hydraulic_dot_hayes` to prevent cross-brand lever/caliper false compatibles; conversion calipers declare the target lever system token.
+* **`BuildPart.quantity` moved off `Part`:** Removed `quantity` from `Part`/`PartVariant` (and retired `CATALOG_PART_QUANTITY_FORBIDDEN`) into an inlined `$defs/BuildPart` for experimental `Build.parts[]`.
+* **Normalized `seatpost` and `rear_shock` interface params:** Removed redundant `seatpost.params.diameterMm`, `rear_shock.params.eyeToEyeMm`, and `rear_shock.params.strokeMm`; standardized `rear_shock` `upperHardwareMm` (body end) and `lowerHardwareMm` (shaft end) to bolt-first `^([68]|10)x\d{2}(\.\d{1,2})?$`; enforced frame-only `seatpost` params (`PART_SEATPOST_INTERFACE_PARAM`) and frame `minInsertionMm` checks (`FRAME_MIN_SEATPOST_INSERTION`).
+* **Position-aware `mergeInterfacesByRole` and strict crank-spindle matching:** Family interface merges now key on `(role, position)`; Layer 3 replaces silent cross-width crank-spindle tolerance with `CRANK_SPINDLE_SPACER_REQUIRED` warnings on compatible DUB shells and hard mismatches elsewhere (including Hollowtech II 24 mm road vs. MTB).
+
+| Surface | Removed / Previous | Replacement / New Behavior |
+|---|---|---|
+| `brake_actuation` token | `hydraulic_dot` | `hydraulic_dot_sram`, `hydraulic_dot_hope`, or `hydraulic_dot_hayes` |
+| `shift_actuation` token | `shimano_linkglide_11_mech` | `shimano_linkglide_mech` |
+| Derailleur speed rating | `rearDerailleur.speeds`, `frontDerailleur.speeds` | `supportedSpeeds: integer[]` (`cassette.speeds` required on catalog cassettes) |
+| Cassette/RD pitch family | Inferred via `chain_profile` | Required `cassette_indexing` (`hg`, `shimano_hg_plus`, `shimano_linkglide`, `sram_eagle`, `sram_flattop`, `sram_t_type`) |
+| `Part.quantity` | `Part.quantity` / `PartVariant.quantity` | `BuildPart.quantity` (`Build.parts[]`) and `BundleItem.quantity` |
+| `seatpost` params | `params.diameterMm`; params on `Part` | Diameter from `spec` only; `minInsertionMm`/`maxInsertionMm` frame-side only |
+| `rear_shock` params | `eyeToEyeMm`, `strokeMm`, width-first `"36x8"` | Size from `spec` only; bolt-first `"8x36"` (`upperHardwareMm` = body, `lowerHardwareMm` = shaft) |
+| Layer 3 crank spindle | Silent cross-width acceptance | `CRANK_SPINDLE_SPACER_REQUIRED` warning on DUB compatible shells; hard `mismatch` otherwise |
+
+### Added
+
+* **Drivetrain tokens and shift metadata:** Added `shimano_road_1_4_mech`, `shimano_road_toggle_front_mech`, `shimano_cues_flat_mech`, and `sram_t_type_mech` to `shift_actuation`, `ShifterDimensions.rearSpeeds`, and N-way Layer 3 drivetrain speed intersection across `{FD, RD, Cassette, RearShifter}`.
+* **Signed handlebar reach:** Allowed signed `HandlebarDimensions.reachMm` and `CockpitSetup.barReachMm` (`+X` forward, `-X` rearward) and backfilled `sklar/pbj-handlebar` to `-112`.
+* **Catalog expansion (265 frames in 49 families, 630 parts across 125 families, 27 bundles):** Added Shimano CUES 10s/11s and 2x, Shimano GRX 2x10, Shimano 105 2x11, Cannondale CAAD13 Disc fork family, Surly Preamble frameset and fork, Santa Cruz Chameleon 8, Yeti SB120 (MY27), and ODI Elite Pro v2.1 grips, plus `shifter.rearSpeeds` backfill across 14 mechanical rear shifters.
+
+### Fixed
+
+* **Headset and single-axle hub Layer 2/3 gaps:** Closed partial-cup headset, frameless fork, and upper-steerer compatibility gaps in `src/compatibility.ts`, set `position` (`front`/`rear`) on single-axle hub interfaces, and added `SINGLE_AXLE_HUB_POSITION` validation warnings.
+
 ## [0.6.0] - 2026-12-31
 
 ### Breaking (Pre-1.0)
