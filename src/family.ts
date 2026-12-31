@@ -59,9 +59,12 @@ function shallowMergeObject<T extends object>(
 }
 
 /**
- * Merges base and variant interfaces using deterministic per-role replacement:
- * if a variant supplies any entry for a role, those entries replace all base
- * entries for that role; all other base roles are inherited unchanged.
+ * Merges base and variant interfaces using deterministic per-(role, position)
+ * replacement: an unpositioned variant entry replaces all base entries for
+ * that role, while a positioned variant entry replaces base entries with the
+ * same (role, position) and drops any unpositioned base entry for that role.
+ * All other base entries are inherited unchanged in original order, followed
+ * by the variant entries.
  */
 export function mergeInterfacesByRole(
   base?: readonly Interface[],
@@ -76,8 +79,30 @@ export function mergeInterfacesByRole(
   if (base === undefined) {
     return cloneValue([...variant]);
   }
-  const overriddenRoles = new Set(variant.map((iface) => iface.role));
-  const inherited = base.filter((iface) => !overriddenRoles.has(iface.role));
+  const replacedRoles = new Set<string>();
+  const replacedRolePositions = new Map<string, Set<string>>();
+  for (const iface of variant) {
+    if (iface.position === undefined) {
+      replacedRoles.add(iface.role);
+    } else {
+      let positions = replacedRolePositions.get(iface.role);
+      if (positions === undefined) {
+        positions = new Set<string>();
+        replacedRolePositions.set(iface.role, positions);
+      }
+      positions.add(iface.position);
+    }
+  }
+  const inherited = base.filter((iface) => {
+    if (replacedRoles.has(iface.role)) {
+      return false;
+    }
+    const overriddenPositions = replacedRolePositions.get(iface.role);
+    if (overriddenPositions === undefined) {
+      return true;
+    }
+    return iface.position !== undefined && !overriddenPositions.has(iface.position);
+  });
   return [...cloneValue(inherited), ...cloneValue([...variant])];
 }
 

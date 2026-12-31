@@ -6,6 +6,7 @@ import {
   createCatalogLookup,
   expandFrameFamily,
   expandPartFamily,
+  mergeInterfacesByRole,
 } from '../index.js';
 import { runCatalogAudit } from '../node/audit.js';
 import { buildCatalogIndex, validateCatalog } from '../node/catalog.js';
@@ -59,6 +60,58 @@ describe('family expansion conformance vectors', () => {
       expect(actual).toEqual(vector.expected);
     });
   }
+});
+
+describe('mergeInterfacesByRole', () => {
+  it('replaces only the matching (role, position) and preserves sibling positions', () => {
+    const merged = mergeInterfacesByRole(
+      [
+        { role: 'axle', position: 'front', spec: '15x110' },
+        { role: 'axle', position: 'rear', spec: '12x148' },
+      ],
+      [{ role: 'axle', position: 'rear', spec: '12x157' }],
+    );
+    expect(merged).toEqual([
+      { role: 'axle', position: 'front', spec: '15x110' },
+      { role: 'axle', position: 'rear', spec: '12x157' },
+    ]);
+  });
+
+  it('replaces all base entries for a role when the variant entry is unpositioned', () => {
+    const merged = mergeInterfacesByRole(
+      [
+        { role: 'axle', position: 'front', spec: '15x110' },
+        { role: 'axle', position: 'rear', spec: '12x148' },
+      ],
+      [{ role: 'axle', spec: '12x142' }],
+    );
+    expect(merged).toEqual([{ role: 'axle', spec: '12x142' }]);
+  });
+
+  it('drops unpositioned base entries for a role when the variant entry is positioned', () => {
+    const merged = mergeInterfacesByRole(
+      [{ role: 'wheel_bsd', spec: '622' }],
+      [{ role: 'wheel_bsd', position: 'rear', spec: '584' }],
+    );
+    expect(merged).toEqual([{ role: 'wheel_bsd', position: 'rear', spec: '584' }]);
+  });
+
+  it('replaces multiple base entries at the same (role, position) while preserving other positions', () => {
+    const merged = mergeInterfacesByRole(
+      [
+        { role: 'bottom_bracket', spec: 'BSA-73' },
+        { role: 'headset', position: 'upper', spec: 'IS42/28.6' },
+        { role: 'headset', position: 'lower', spec: 'IS52/40' },
+        { role: 'headset', position: 'lower', spec: 'EC44/40' },
+      ],
+      [{ role: 'headset', position: 'lower', spec: 'ZS56/40' }],
+    );
+    expect(merged).toEqual([
+      { role: 'bottom_bracket', spec: 'BSA-73' },
+      { role: 'headset', position: 'upper', spec: 'IS42/28.6' },
+      { role: 'headset', position: 'lower', spec: 'ZS56/40' },
+    ]);
+  });
 });
 
 describe('catalog families validation, flat index compilation, audit, and compat', () => {

@@ -103,7 +103,7 @@ Templates for `openbikespec.org/` catalog IDs (derived file paths must match):
 
 * **Top-level fields:** A variant field replaces the matching `base` field.
 * **Weight rule:** Setting `variant.weightGrams` to `null` clears an inherited `base.weightSource`. Never set `weightSource` on `base` without a numeric `weightGrams`.
-* **Interfaces rule:** Merge `interfaces` by `role`. If a variant includes any entry for a `role`, those entries replace all `base` entries for that `role`. All other `base` roles inherit unchanged.
+* **Interfaces rule:** Merge `interfaces` by `(role, position)`. An unpositioned variant entry replaces all `base` entries for that `role`. A positioned variant entry replaces matching `(role, position)` entries and drops unpositioned `base` entries for that `role`. All other `base` entries inherit in original order, followed by variant entries.
 * **Shallow object merge:** Merge `geometry` (plus nested `geometry.fork`), `drivetrain`, and typed `Part` dimension objects one level deep.
 * **Notes and specs:** `variantNote` appends to `base.notes` with one space. `variantSpecs` appends to `base.specs` with `"; "`. Do not set both `variantNote` and `notes` on one variant. Do not set both `variantSpecs` and `specs` on one variant.
 * **Explicit identity:** Require `id` and `name` on every variant (plus `sizeLabel` on `FrameVariant`). Keep `supersedes` on variants only.

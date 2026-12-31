@@ -346,6 +346,144 @@
           }
         }
       ]
+    },
+    {
+      "name": "frame_family: positioned interface replaces matching (role, position) and preserves sibling positions",
+      "kind": "frame_family",
+      "input": {
+        "specVersion": "openbikespec/v0.1",
+        "kind": "frame_family",
+        "frameFamily": {
+          "base": {
+            "brand": "Example",
+            "model": "Trail",
+            "revision": "v1",
+            "interfaces": [
+              { "role": "axle", "position": "front", "spec": "15x110" },
+              { "role": "axle", "position": "rear", "spec": "12x148" }
+            ]
+          },
+          "variants": [
+            {
+              "id": "openbikespec.org/frame/example/trail/v1/l",
+              "name": "Example Trail (L)",
+              "sizeLabel": "L",
+              "interfaces": [
+                { "role": "axle", "position": "rear", "spec": "12x157" }
+              ]
+            }
+          ]
+        }
+      },
+      "expected": [
+        {
+          "specVersion": "openbikespec/v0.1",
+          "kind": "frame",
+          "frame": {
+            "id": "openbikespec.org/frame/example/trail/v1/l",
+            "name": "Example Trail (L)",
+            "brand": "Example",
+            "model": "Trail",
+            "revision": "v1",
+            "sizeLabel": "L",
+            "interfaces": [
+              { "role": "axle", "position": "front", "spec": "15x110" },
+              { "role": "axle", "position": "rear", "spec": "12x157" }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "frame_family: unpositioned interface replaces all base entries for that role",
+      "kind": "frame_family",
+      "input": {
+        "specVersion": "openbikespec/v0.1",
+        "kind": "frame_family",
+        "frameFamily": {
+          "base": {
+            "brand": "Example",
+            "model": "Road",
+            "revision": "v1",
+            "interfaces": [
+              { "role": "axle", "position": "front", "spec": "15x110" },
+              { "role": "axle", "position": "rear", "spec": "12x148" }
+            ]
+          },
+          "variants": [
+            {
+              "id": "openbikespec.org/frame/example/road/v1/54",
+              "name": "Example Road (54)",
+              "sizeLabel": "54",
+              "interfaces": [
+                { "role": "axle", "spec": "12x142" }
+              ]
+            }
+          ]
+        }
+      },
+      "expected": [
+        {
+          "specVersion": "openbikespec/v0.1",
+          "kind": "frame",
+          "frame": {
+            "id": "openbikespec.org/frame/example/road/v1/54",
+            "name": "Example Road (54)",
+            "brand": "Example",
+            "model": "Road",
+            "revision": "v1",
+            "sizeLabel": "54",
+            "interfaces": [
+              { "role": "axle", "spec": "12x142" }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "frame_family: positioned interface drops unpositioned base entry for that role",
+      "kind": "frame_family",
+      "input": {
+        "specVersion": "openbikespec/v0.1",
+        "kind": "frame_family",
+        "frameFamily": {
+          "base": {
+            "brand": "Example",
+            "model": "Allroad",
+            "revision": "v1",
+            "interfaces": [
+              { "role": "wheel_bsd", "spec": "622" }
+            ]
+          },
+          "variants": [
+            {
+              "id": "openbikespec.org/frame/example/allroad/v1/xs",
+              "name": "Example Allroad (XS)",
+              "sizeLabel": "XS",
+              "interfaces": [
+                { "role": "wheel_bsd", "position": "rear", "spec": "584" }
+              ]
+            }
+          ]
+        }
+      },
+      "expected": [
+        {
+          "specVersion": "openbikespec/v0.1",
+          "kind": "frame",
+          "frame": {
+            "id": "openbikespec.org/frame/example/allroad/v1/xs",
+            "name": "Example Allroad (XS)",
+            "brand": "Example",
+            "model": "Allroad",
+            "revision": "v1",
+            "sizeLabel": "XS",
+            "interfaces": [
+              { "role": "wheel_bsd", "position": "rear", "spec": "584" }
+            ]
+          }
+        }
+      ]
     }
   ]
 }
