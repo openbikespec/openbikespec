@@ -294,7 +294,7 @@ describe('OpenBikeSpec registries, validator, and catalog hygiene', () => {
     expect(codes).toContain('CATALOG_MISSING_BRAND');
     expect(codes).toContain('CATALOG_MISSING_PART_TYPE');
     expect(codes).toContain('CATALOG_MISSING_PART_MODEL');
-    expect(codes).toContain('CATALOG_PART_QUANTITY_FORBIDDEN');
+    expect(res.errors.some((e) => e.code === 'CATALOG_UNKNOWN_PROPERTY' && e.path === '/part/quantity')).toBe(true);
     expect(codes).toContain('CATALOG_MISSING_SOURCE_URL');
     expect(codes).toContain('CATALOG_MISSING_AS_OF');
 
@@ -1288,6 +1288,50 @@ describe('OpenBikeSpec registries, validator, and catalog hygiene', () => {
     ).toBe(true);
   });
 
+  it('allows quantity on Build.parts while rejecting quantity on standalone catalog parts', () => {
+    const buildWithQuantity = validateDocument({
+      specVersion: SPEC_VERSION,
+      kind: 'build',
+      build: {
+        name: 'Inline Quantity Build',
+        parts: [
+          {
+            id: 'urn:uuid:44444444-4444-4444-8444-444444444444',
+            name: 'Bottle Cage',
+            quantity: 2,
+          },
+        ],
+      },
+    });
+    expect(buildWithQuantity.valid).toBe(true);
+    expect(buildWithQuantity.errors).toEqual([]);
+    expect(buildWithQuantity.warnings).toEqual([]);
+
+    const partWithQuantity = validateCatalogRecord(
+      {
+        specVersion: SPEC_VERSION,
+        kind: 'part',
+        part: {
+          id: 'openbikespec.org/part/test/bottle-cage',
+          name: 'Bottle Cage',
+          brand: 'Test',
+          model: 'Bottle Cage',
+          type: 'other',
+          quantity: 2,
+          sourceUrl: 'https://example.com/bottle-cage',
+          asOf: '2026-12-19',
+        },
+      },
+      'part',
+    );
+    expect(partWithQuantity.valid).toBe(false);
+    expect(
+      partWithQuantity.errors.some(
+        (e) => e.code === 'CATALOG_UNKNOWN_PROPERTY' && e.path === '/part/quantity',
+      ),
+    ).toBe(true);
+  });
+
   it('warns when a single-axle hub omits or conflicts on rotor_mount/spoke_holes position', () => {
     const missingPositions = validateDocument({
       specVersion: SPEC_VERSION,
@@ -1365,5 +1409,26 @@ describe('OpenBikeSpec registries, validator, and catalog hygiene', () => {
     });
     expect(familyMissing.valid).toBe(true);
     expect(familyMissing.warnings.map((w) => w.code)).toEqual(['SINGLE_AXLE_HUB_POSITION']);
+  });
+
+  it('inlines BuildPart without allOf so strict schema derivation accepts quantity', () => {
+    const schema = JSON.parse(
+      fs.readFileSync(path.join(repoRoot, 'spec/v0.1/common.schema.json'), 'utf8'),
+    );
+    expect(schema.$defs.BuildPart.allOf).toBeUndefined();
+    expect(schema.$defs.BuildPart.properties.quantity).toEqual({
+      type: 'integer',
+      minimum: 1,
+    });
+    const buildDoc = validateDocument({
+      specVersion: SPEC_VERSION,
+      kind: 'build',
+      build: {
+        name: 'Quantity Build Test',
+        parts: [{ name: 'Inline Brake', type: 'brake', quantity: 2 }],
+      },
+    });
+    expect(buildDoc.valid).toBe(true);
+    expect(buildDoc.errors).toEqual([]);
   });
 });

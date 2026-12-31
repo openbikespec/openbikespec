@@ -23,7 +23,7 @@ These rules govern every record under `catalog/`. `npm run validate` and `npm ru
 * **No unknown properties:** `validateCatalogRecord` derives a strict schema from `spec/v0.1/*.schema.json` and rejects any key outside `extensions`.
 * **Required curation fields:** Provide `brand`, `model`, and `type` on catalog parts. Provide `brand`, `model`, and `sizeLabel` on catalog frames.
 * **Single metadata home:** Place `sourceUrl` (`https://`) and `asOf` (`YYYY-MM-DD`) on the entity object only, not the root document.
-* **No `quantity` on parts:** Omit `quantity` on catalog `.part.json` records; put counts on `BundleItem.quantity`.
+* **No `quantity` on parts:** Omit `quantity` on catalog `.part.json` records; put counts on `BundleItem.quantity`. Experimental `BuildPart.quantity` parallels `BundleItem.quantity` for identical non-handed parts (such as flip-flop single-wheel brakes), not handed STI levers or mixed front/rear setups.
 * **Path matches ID:** File path must match `expectedCatalogRelPath(id, kind)`.
 * **Brand namespace matches slug:** `Part`, `PartFamily`, and `Bundle` IDs with a `brand` must start with `openbikespec.org/<kind>/<slugify(brand)>/` (`CATALOG_ID_NAMESPACE`).
 * **Frame ID matches helper:** `Frame.id` must equal `mintFrameId(frame)` (`CATALOG_FRAME_ID_MISMATCH`).

@@ -602,7 +602,6 @@
         "revision": { "type": "string" },
         "supersedes": { "type": "string" },
         "specs": { "type": "string" },
-        "quantity": { "type": "integer", "minimum": 1 },
         "weightGrams": { "type": ["number", "null"], "minimum": 0 },
         "weightSource": { "type": "string", "enum": ["claimed", "measured"] },
         "maxSystemWeightKg": { "type": "number", "exclusiveMinimum": 0 },
@@ -681,6 +680,57 @@
         "extensions": { "$ref": "#/$defs/Extensions" }
       }
     },
+    "BuildPart": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Experimental in openbikespec/v0.1. Inline Part entry on a Build with optional line-item quantity. Inlined rather than composed with allOf so strict schema derivation accepts quantity.",
+      "required": ["name"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "type": { "type": "string" },
+        "tags": { "$ref": "#/$defs/Tags" },
+        "brand": { "type": "string" },
+        "model": { "type": "string" },
+        "sku": { "type": "string" },
+        "modelYear": { "type": "integer", "minimum": 1800 },
+        "revision": { "type": "string" },
+        "supersedes": { "type": "string" },
+        "specs": { "type": "string" },
+        "quantity": { "type": "integer", "minimum": 1 },
+        "weightGrams": { "type": ["number", "null"], "minimum": 0 },
+        "weightSource": { "type": "string", "enum": ["claimed", "measured"] },
+        "maxSystemWeightKg": { "type": "number", "exclusiveMinimum": 0 },
+        "fork": { "$ref": "#/$defs/Fork" },
+        "stem": { "$ref": "#/$defs/StemDimensions" },
+        "handlebar": { "$ref": "#/$defs/HandlebarDimensions" },
+        "tire": { "$ref": "#/$defs/TireDimensions" },
+        "crankset": { "$ref": "#/$defs/CranksetDimensions" },
+        "cassette": { "$ref": "#/$defs/CassetteDimensions" },
+        "seatpost": { "$ref": "#/$defs/SeatpostDimensions" },
+        "rotor": { "$ref": "#/$defs/RotorDimensions" },
+        "brake": { "$ref": "#/$defs/BrakeDimensions" },
+        "rearDerailleur": { "$ref": "#/$defs/RearDerailleurDimensions" },
+        "frontDerailleur": { "$ref": "#/$defs/FrontDerailleurDimensions" },
+        "clearances": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Clearance" }
+        },
+        "mounts": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Mount" }
+        },
+        "interfaces": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Interface" }
+        },
+        "provenance": { "$ref": "#/$defs/Provenance" },
+        "sourceUrl": { "$ref": "#/$defs/HttpUrl" },
+        "asOf": { "$ref": "#/$defs/IsoDate" },
+        "notes": { "type": "string" },
+        "extensions": { "$ref": "#/$defs/Extensions" }
+      }
+    },
     "Build": {
       "type": "object",
       "additionalProperties": true,
@@ -708,7 +758,7 @@
         },
         "parts": {
           "type": "array",
-          "items": { "$ref": "#/$defs/Part" }
+          "items": { "$ref": "#/$defs/BuildPart" }
         },
         "asOf": { "$ref": "#/$defs/IsoDate" },
         "notes": { "type": "string" },
@@ -906,7 +956,6 @@
           "type": "string",
           "description": "Per-variant spec summary appended to base.specs with '; '. Do not combine with variant.specs."
         },
-        "quantity": { "type": "integer", "minimum": 1 },
         "weightGrams": { "type": ["number", "null"], "minimum": 0 },
         "weightSource": { "type": "string", "enum": ["claimed", "measured"] },
         "maxSystemWeightKg": { "type": "number", "exclusiveMinimum": 0 },

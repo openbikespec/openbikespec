@@ -323,7 +323,6 @@ export interface Part {
   revision?: string;
   supersedes?: string;
   specs?: string;
-  quantity?: number;
   weightGrams?: number | null;
   weightSource?: WeightSource;
   maxSystemWeightKg?: number;
@@ -377,6 +376,11 @@ export interface BuildItem {
   extensions?: Record<string, unknown>;
 }
 
+/** @experimental Experimental in openbikespec/v0.1. Inline part installed on a Build with optional quantity. */
+export interface BuildPart extends Part {
+  quantity?: number;
+}
+
 /** @experimental Experimental in openbikespec/v0.1. Build configuration referencing a Frame. */
 export interface Build {
   id?: string;
@@ -387,7 +391,7 @@ export interface Build {
   setup?: BuildSetup;
   feel?: SubjectiveFeel;
   items?: BuildItem[];
-  parts?: Part[];
+  parts?: BuildPart[];
   asOf?: string;
   notes?: string;
   extensions?: Record<string, unknown>;

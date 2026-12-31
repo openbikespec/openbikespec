@@ -1631,14 +1631,6 @@ export function validateCatalogHygiene(
         }
       }
     }
-    if (entity.quantity !== undefined) {
-      errors.push({
-        layer: 2,
-        path: '/part/quantity',
-        message: 'Catalog .part.json records describe one unit; put quantity on bundle or build line items instead.',
-        code: 'CATALOG_PART_QUANTITY_FORBIDDEN',
-      });
-    }
   } else if (expectedKind === 'frame') {
     if (typeof entity.brand !== 'string' || entity.brand.trim().length === 0) {
       errors.push({
