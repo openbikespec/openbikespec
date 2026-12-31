@@ -1,0 +1,57 @@
+# OpenBikeSpec
+
+> Open JSON wire format (`openbikespec/v0.1`, pre-1.0) for bicycle frames, frame families, parts, part families, groupset bundles, and builds, paired with a CC0-1.0 factual catalog from official manufacturer specs and an MIT-licensed validation and compatibility toolkit.
+
+Catalog records are public domain (`CC0-1.0`); schemas, docs, TypeScript library, and CLI are `MIT`. Install via `npm install openbikespec` (use zero-dependency subpaths `openbikespec/catalog`, `openbikespec/family`, and `openbikespec/compatibility` in browsers or strict-CSP environments without Ajv). Canonical IDs follow `openbikespec.org/{frame|part|bundle}/{brand}/...`.
+
+## Site Pages
+
+- [Home](https://openbikespec.org/): Architecture overview (Layers 1–3), licensing, and pre-1.0 status.
+- [Quickstart](https://openbikespec.org/quickstart.html): Node, browser, and CLI examples for loading the catalog, checking compatibility, summing weights, and validating records.
+- [Catalog Browser](https://openbikespec.org/catalog.html): Interactive browser for OEM frames, parts, and groupset bundles with geometry tables and live frame-fit filtering.
+- [Demo Playground](https://openbikespec.org/swapper.html): Interactive 3D bike part swapper showing live mechanical compatibility verdicts.
+- [Glossary](https://openbikespec.org/glossary.html): Visual reference for mechanical interfaces, frame geometry dimensions, and canonical registries.
+
+## Catalog Indexes (CC0-1.0)
+
+- [Compact Catalog Index](https://openbikespec.org/catalog-families-v0.1.json): Recommended index containing native frame/part families, standalone records, and bundles for `createCatalogLookup()`.
+- [Flat Catalog Index](https://openbikespec.org/catalog-v0.1.json): Pre-expanded flat index for zero-expansion scripts such as `jq` or DuckDB.
+
+## Browser ES Modules (MIT, Zero Dependencies)
+
+- [catalogIndex.js](https://openbikespec.org/v0.1/catalogIndex.js): `createCatalogLookup()`, `isCatalogFamiliesIndex()`, bundle expansion, and stock fork/shock resolution.
+- [family.js](https://openbikespec.org/v0.1/family.js): Deterministic `FrameFamily` and `PartFamily` expansion helpers.
+- [compatibility.js](https://openbikespec.org/v0.1/compatibility.js): `evaluateBuildCompatibility()` multi-part interface and clearance checker.
+
+## JSON Schemas (Draft 2020-12, MIT)
+
+- [common.schema.json](https://openbikespec.org/v0.1/common.schema.json): Shared primitives, interfaces, clearances, provenance, and units.
+- [frame.schema.json](https://openbikespec.org/v0.1/frame.schema.json): Standalone single-size frame record.
+- [frame-family.schema.json](https://openbikespec.org/v0.1/frame-family.schema.json): Multi-size frame family (`base` + `variants[]`).
+- [part.schema.json](https://openbikespec.org/v0.1/part.schema.json): Standalone component record.
+- [part-family.schema.json](https://openbikespec.org/v0.1/part-family.schema.json): Multi-variant component family (`base` + `variants[]`).
+- [bundle.schema.json](https://openbikespec.org/v0.1/bundle.schema.json): Groupset or component preset referencing canonical part IDs.
+- [build.schema.json](https://openbikespec.org/v0.1/build.schema.json): Experimental complete-bike build document.
+- [catalog-families-index.schema.json](https://openbikespec.org/v0.1/catalog-families-index.schema.json): Schema for `catalog-families-v0.1.json`.
+- [catalog-index.schema.json](https://openbikespec.org/v0.1/catalog-index.schema.json): Schema for flat `catalog-v0.1.json`.
+
+## Canonical Registries
+
+- [interfaces.json](https://openbikespec.org/v0.1/registries/interfaces.json): Mechanical mating roles, positions, canonical tokens, and parameters.
+- [mounts.json](https://openbikespec.org/v0.1/registries/mounts.json): Canonical frame and fork accessory mount tokens.
+- [part-types.json](https://openbikespec.org/v0.1/registries/part-types.json): Canonical component type tokens.
+- [bar-styles.json](https://openbikespec.org/v0.1/registries/bar-styles.json): Canonical handlebar style tokens.
+
+## Documentation (Raw Markdown)
+
+- [Normative Specification](https://raw.githubusercontent.com/openbikespec/openbikespec/main/docs/OPENBIKESPEC.md): Layer 1–3 architecture, IDs, units, and validation rules.
+- [Consuming the Catalog](https://raw.githubusercontent.com/openbikespec/openbikespec/main/docs/CONSUMING_CATALOG.md): Downstream SDK, index loading, bundle expansion, and compatibility recipes.
+- [Catalog Standards](https://raw.githubusercontent.com/openbikespec/openbikespec/main/docs/CATALOG_STANDARDS.md): Primary-source curation rules and canonicalization guide.
+- [Governance](https://raw.githubusercontent.com/openbikespec/openbikespec/main/docs/GOVERNANCE.md): Pre-1.0 status, First-Principles Schema Gate, and dual licensing.
+
+## Optional
+
+- [Slug Conformance Vectors](https://openbikespec.org/v0.1/conformance/slug-vectors.json): Canonical brand and model slug test vectors.
+- [Family Expansion Vectors](https://openbikespec.org/v0.1/conformance/family-expansion-vectors.json): Deterministic family expansion test vectors.
+- [GitHub Repository](https://github.com/openbikespec/openbikespec): Source repository, catalog JSON files, and issue tracker.
+- [npm Package](https://www.npmjs.com/package/openbikespec): Published TypeScript/JavaScript package and CLI.
