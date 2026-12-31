@@ -1078,6 +1078,54 @@ function validatePartEntity(
   checkClearances(part.clearances, `${basePath}/clearances`, errors);
   checkMounts(part.mounts, `${basePath}/mounts`, warnings);
   checkInterfaces(part.interfaces, `${basePath}/interfaces`, warnings);
+  checkSingleAxleHubInterfacePositions(part, basePath, warnings);
+}
+
+function checkSingleAxleHubInterfacePositions(
+  part: Record<string, unknown>,
+  basePath: string,
+  warnings: ValidationIssue[],
+): void {
+  if (part.type !== 'hub' || !Array.isArray(part.interfaces)) {
+    return;
+  }
+  const axlePositions = new Set<'front' | 'rear'>();
+  for (const entry of part.interfaces) {
+    if (
+      isRecord(entry) &&
+      entry.role === 'axle' &&
+      (entry.position === 'front' || entry.position === 'rear')
+    ) {
+      axlePositions.add(entry.position);
+    }
+  }
+  if (axlePositions.size !== 1) {
+    return;
+  }
+  const expectedPosition = Array.from(axlePositions)[0];
+  part.interfaces.forEach((entry, index) => {
+    if (!isRecord(entry) || (entry.role !== 'rotor_mount' && entry.role !== 'spoke_holes')) {
+      return;
+    }
+    if (entry.position === undefined) {
+      warnings.push({
+        layer: 2,
+        path: `${basePath}/interfaces/${index}`,
+        message: `Single-axle ${expectedPosition} hub omits position "${expectedPosition}" on "${entry.role}".`,
+        code: 'SINGLE_AXLE_HUB_POSITION',
+      });
+    } else if (
+      (entry.position === 'front' || entry.position === 'rear') &&
+      entry.position !== expectedPosition
+    ) {
+      warnings.push({
+        layer: 2,
+        path: `${basePath}/interfaces/${index}/position`,
+        message: `Single-axle ${expectedPosition} hub declares position "${entry.position}" instead of "${expectedPosition}" on "${entry.role}".`,
+        code: 'SINGLE_AXLE_HUB_POSITION',
+      });
+    }
+  });
 }
 
 function validateBundleEntity(

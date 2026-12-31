@@ -13400,4 +13400,72 @@ describe('catalog consumer robustness', () => {
       expect(dropBarFail.mismatches.some((m) => m.comparison.role === 'control_clamp')).toBe(true);
     }
   });
+
+  it('keeps mixed-end front/rear hub builds compatible without cross-end rotor or spoke mismatches', () => {
+    const sonFrontCl = getPart('openbikespec.org/part/son/son-28-15-110-centerlock-32h');
+    const hopeRear6Bolt = getPart('openbikespec.org/part/hope/pro-5-rear-12x148-6-bolt-32h-xd');
+    const i9Front28 = getPart('openbikespec.org/part/industry-nine/1-1-front-15x110-6-bolt-28h');
+    const i9Rear32 = getPart('openbikespec.org/part/industry-nine/1-1-rear-12x148-6-bolt-32h-xd');
+
+    const frontClRotor = {
+      name: 'Positioned Front Center Lock Rotor',
+      type: 'rotor',
+      interfaces: [{ role: 'rotor_mount', position: 'front' as const, spec: 'centerlock' }],
+    };
+    const rear6BoltRotor = {
+      name: 'Positioned Rear 6-Bolt Rotor',
+      type: 'rotor',
+      interfaces: [{ role: 'rotor_mount', position: 'rear' as const, spec: '6-bolt' }],
+    };
+    const mixedRotorBuild = evaluateBundleCompatibility(
+      [sonFrontCl, hopeRear6Bolt, frontClRotor, rear6BoltRotor],
+      undefined,
+    );
+    expect(mixedRotorBuild.status).toBe('compatible');
+    expect(mixedRotorBuild.mismatches).toEqual([]);
+
+    // Swapping front/rear rotor mounts must trigger mismatches
+    const swappedRotorBuild = evaluateBundleCompatibility(
+      [
+        sonFrontCl,
+        hopeRear6Bolt,
+        {
+          name: 'Wrong Rear Center Lock Rotor',
+          type: 'rotor',
+          interfaces: [{ role: 'rotor_mount', position: 'rear' as const, spec: 'centerlock' }],
+        },
+        {
+          name: 'Wrong Front 6-Bolt Rotor',
+          type: 'rotor',
+          interfaces: [{ role: 'rotor_mount', position: 'front' as const, spec: '6-bolt' }],
+        },
+      ],
+      undefined,
+    );
+    expect(swappedRotorBuild.status).toBe('mismatch');
+    expect(
+      swappedRotorBuild.mismatches.filter((m) => m.comparison.role === 'rotor_mount').length,
+    ).toBeGreaterThanOrEqual(2);
+
+    // Mixed spoke drilling (28H front / 32H rear) must match end-for-end
+    const mixedSpokeBuild = evaluateBundleCompatibility(
+      [
+        i9Front28,
+        i9Rear32,
+        {
+          name: 'Front 28H Rim',
+          type: 'rim',
+          interfaces: [{ role: 'spoke_holes', position: 'front' as const, spec: '28' }],
+        },
+        {
+          name: 'Rear 32H Rim',
+          type: 'rim',
+          interfaces: [{ role: 'spoke_holes', position: 'rear' as const, spec: '32' }],
+        },
+      ],
+      undefined,
+    );
+    expect(mixedSpokeBuild.status).toBe('compatible');
+    expect(mixedSpokeBuild.mismatches).toEqual([]);
+  });
 });

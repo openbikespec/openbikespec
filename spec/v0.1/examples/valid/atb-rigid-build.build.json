@@ -69,7 +69,7 @@
         "weightSource": "measured",
         "interfaces": [
           { "role": "axle", "position": "front", "spec": "12x100" },
-          { "role": "rotor_mount", "spec": "centerlock" }
+          { "role": "rotor_mount", "position": "front", "spec": "centerlock" }
         ],
         "provenance": {
           "originCountries": ["DE"],

@@ -1284,4 +1284,83 @@ describe('OpenBikeSpec registries, validator, and catalog hygiene', () => {
       fixtures.results.some((r) => r.rel.endsWith('karate-monkey-xt.bikespec') && r.passed),
     ).toBe(true);
   });
+
+  it('warns when a single-axle hub omits or conflicts on rotor_mount/spoke_holes position', () => {
+    const missingPositions = validateDocument({
+      specVersion: SPEC_VERSION,
+      kind: 'part',
+      part: {
+        name: 'Unpositioned Front Hub',
+        type: 'hub',
+        interfaces: [
+          { role: 'axle', position: 'front', spec: '15x110' },
+          { role: 'rotor_mount', spec: 'centerlock' },
+          { role: 'spoke_holes', spec: '32' },
+        ],
+      },
+    });
+    expect(missingPositions.valid).toBe(true);
+    expect(missingPositions.warnings.map((w) => w.code)).toEqual([
+      'SINGLE_AXLE_HUB_POSITION',
+      'SINGLE_AXLE_HUB_POSITION',
+    ]);
+
+    const conflictingPosition = validateDocument({
+      specVersion: SPEC_VERSION,
+      kind: 'part',
+      part: {
+        name: 'Conflicting Front Hub',
+        type: 'hub',
+        interfaces: [
+          { role: 'axle', position: 'front', spec: '15x110' },
+          { role: 'rotor_mount', position: 'rear', spec: '6-bolt' },
+          { role: 'spoke_holes', position: 'front', spec: '32' },
+        ],
+      },
+    });
+    expect(conflictingPosition.valid).toBe(true);
+    expect(conflictingPosition.warnings.map((w) => w.code)).toEqual(['SINGLE_AXLE_HUB_POSITION']);
+
+    const validPositioned = validateDocument({
+      specVersion: SPEC_VERSION,
+      kind: 'part',
+      part: {
+        name: 'Positioned Front Hub',
+        type: 'hub',
+        interfaces: [
+          { role: 'axle', position: 'front', spec: '15x110' },
+          { role: 'rotor_mount', position: 'front', spec: 'centerlock' },
+          { role: 'spoke_holes', position: 'front', spec: '32' },
+        ],
+      },
+    });
+    expect(validPositioned.valid).toBe(true);
+    expect(validPositioned.warnings).toEqual([]);
+
+    const familyMissing = validateDocument({
+      specVersion: SPEC_VERSION,
+      kind: 'part_family',
+      partFamily: {
+        base: {
+          type: 'hub',
+          interfaces: [
+            { role: 'axle', position: 'rear', spec: '12x148' },
+            { role: 'rotor_mount', spec: '6-bolt' },
+          ],
+        },
+        variants: [
+          {
+            id: 'openbikespec.org/part/test/rear-32h',
+            name: 'Rear Hub 32H',
+            interfaces: [
+              { role: 'freehub', spec: 'XD' },
+              { role: 'spoke_holes', position: 'rear', spec: '32' },
+            ],
+          },
+        ],
+      },
+    });
+    expect(familyMissing.valid).toBe(true);
+    expect(familyMissing.warnings.map((w) => w.code)).toEqual(['SINGLE_AXLE_HUB_POSITION']);
+  });
 });
