@@ -1,0 +1,92 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part_family",
+  "partFamily": {
+    "base": {
+      "brand": "Cannondale",
+      "model": "CAAD13 Disc Fork",
+      "type": "fork",
+      "tags": [
+        "road",
+        "race",
+        "carbon",
+        "rigid",
+        "700c",
+        "oem-stock-fork"
+      ],
+      "specs": "700c full carbon SAVE rigid road fork, 1-1/8 to 1-1/4 in tapered threadless steerer with integrated crown race, 12x100mm Speed Release Double Lead (2-start) M12x1.0 thru-axle, flat mount disc (140/160mm), 700x30mm max tire clearance, fender mounts",
+      "weightGrams": null,
+      "fork": {
+        "travelMm": 0
+      },
+      "clearances": [
+        {
+          "bsdMm": 622,
+          "position": "front",
+          "maxTireWidthMm": 30
+        }
+      ],
+      "mounts": [
+        {
+          "location": "fork_blade",
+          "kind": "fender"
+        }
+      ],
+      "interfaces": [
+        {
+          "role": "axle",
+          "position": "front",
+          "spec": "12x100",
+          "params": {
+            "threadPitchMm": 1
+          },
+          "note": "Speed Release Double Lead thru-axle (Cannondale K83019: 2-start 1.0 mm pitch / 2.0 mm lead, 119 mm length; incompatible with single-lead M12x1.0 axles)"
+        },
+        {
+          "role": "steerer",
+          "spec": "28.6_threadless"
+        },
+        {
+          "role": "crown_race",
+          "spec": "33",
+          "note": "Integrated 1-1/4 in lower crown race seat; bevel angle unpublished"
+        },
+        {
+          "role": "brake_mount",
+          "position": "front",
+          "spec": "flat_mount",
+          "params": {
+            "nativeRotorMm": 140,
+            "maxRotorMm": 160
+          }
+        }
+      ],
+      "provenance": {
+        "originCountries": []
+      },
+      "sourceUrl": "https://www.cannondale.com/en/bikes/road/race/caad13/caad13-105",
+      "asOf": "2026-12-31",
+      "notes": "OEM stock CAAD13 Full Carbon SAVE disc fork verified from https://www.cannondale.com/en/bikes/road/race/caad13/caad13-105 (C13403U), CAAD13 Owner's Manual Supplement (019_137370 _OMS MY20 CAAD13_EN.pdf and 137370 Rev 1 CD OMS MY20 CAAD13.pdf), and https://www.cannondale.com/ja-jp/bikes/road/race/caad13/caad13-105 (confirming explicit front-and-rear fender compatibility). 1-1/8 in upper to 1-1/4 in lower tapered threadless steerer with integrated crown race (33 mm seat; bevel angle unpublished; OMS spare-parts table also lists K35038 '1 3/8 Crb Headset No Crown Race' alongside K35028 1-1/4 in, whereas OMS spec tables and all product pages state 1-1/8 to 1-1/4 in only). Uses 12x100 mm Speed Release Double Lead thru-axle (K83019, 2-start 1.0 mm pitch / 2.0 mm lead, 119 mm length; does not mate with standard single-lead M12x1.0 thru-axles). Max front tire clearance 30 mm (measured per OMS). Axle-to-crown length, fork weight, and country of manufacture are unpublished."
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/part/cannondale/caad13-disc-fork-55mm",
+        "name": "Cannondale CAAD13 Disc Fork (55mm Offset)",
+        "variantSpecs": "55mm offset",
+        "fork": {
+          "offsetMm": 55
+        },
+        "variantNote": "Stock fork for CAAD13 Disc frame sizes 44, 48, 51, and 54 (web copy summarizes as 47-54 cm; OMS geometry table confirms 44-54 cm)."
+      },
+      {
+        "id": "openbikespec.org/part/cannondale/caad13-disc-fork-45mm",
+        "name": "Cannondale CAAD13 Disc Fork (45mm Offset)",
+        "variantSpecs": "45mm offset",
+        "fork": {
+          "offsetMm": 45
+        },
+        "variantNote": "Stock fork for CAAD13 Disc frame sizes 56, 58, 60, and 62."
+      }
+    ]
+  }
+}
