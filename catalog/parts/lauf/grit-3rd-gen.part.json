@@ -1,0 +1,69 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/lauf/grit-3rd-gen",
+    "name": "Lauf Grit 3rd Gen Gravel Suspension Fork",
+    "type": "fork",
+    "tags": [
+      "gravel",
+      "carbon",
+      "suspension",
+      "leaf-spring",
+      "700c",
+      "oem-stock-fork"
+    ],
+    "brand": "Lauf",
+    "model": "Grit 3rd gen",
+    "specs": "Carbon leaf-spring gravel suspension fork, 419mm axle-to-crown (at 6mm sag), 47mm offset, 1-1/8 to 1-1/2 in tapered steerer, 12x100mm M12x1.5 thru-axle, flat mount disc, 700x57mm clearance",
+    "weightGrams": 827,
+    "weightSource": "claimed",
+    "maxSystemWeightKg": 120,
+    "fork": {
+      "offsetMm": 47,
+      "axleToCrownMm": 419
+    },
+    "clearances": [
+      {
+        "bsdMm": 622,
+        "position": "front",
+        "maxTireWidthMm": 57
+      }
+    ],
+    "interfaces": [
+      {
+        "role": "steerer",
+        "spec": "28.6_threadless"
+      },
+      {
+        "role": "crown_race",
+        "spec": "40",
+        "note": "Integrated 45 deg carbon crown race for 1.5 in lower bearing."
+      },
+      {
+        "role": "axle",
+        "position": "front",
+        "spec": "12x100",
+        "params": {
+          "threadPitchMm": 1.5
+        },
+        "note": "148mm axle length, M12x1.5."
+      },
+      {
+        "role": "brake_mount",
+        "position": "front",
+        "spec": "flat_mount",
+        "note": "Lauf fork FAQ states 'Rotors should be 160mm on the Grit, Grit SL, Grit 3rd gen and JAF forks'; nativeRotorMm/maxRotorMm params omitted because no explicit hard maximum ceiling is published."
+      }
+    ],
+    "provenance": {
+      "originCountries": [
+        "CN"
+      ],
+      "originNote": "Designed and tested in Iceland (IS); carbon frames and components manufactured in China (CN)."
+    },
+    "sourceUrl": "https://www.laufcycles.com/product/lauf-seigla",
+    "asOf": "2026-12-30",
+    "notes": "Leaf-spring gravel suspension fork (26.8mm upward compression along arc, 26.0mm vertical to crown, >3.2mm negative travel; 419mm axle-to-crown measured at 6mm sag). Size-tuned stiffness on Seigla builds (XS/S 15% softer, M/L standard, XL 15% stiffer). Claimed uncut weight 827g ready-to-paint (Obsidian Black uncut 857g), without axle and with full-length uncut steerer. Max combined rider+bike+gear system weight 120kg (265 lbs). Clears 700c up to 57mm / 2.25 in (368.4mm tire radius, 26.0mm clearance to fork crown; studded tires <365mm radius / ~2.0 in); 650b not targeted. Seigla product page specifies no fork luggage mounts (fork support FAQ notes max 800g/side)."
+  }
+}

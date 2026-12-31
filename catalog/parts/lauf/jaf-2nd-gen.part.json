@@ -1,0 +1,69 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/lauf/jaf-2nd-gen",
+    "name": "Lauf JAF 2nd Gen Carbon Rigid Fork",
+    "type": "fork",
+    "tags": [
+      "gravel",
+      "carbon",
+      "rigid",
+      "700c",
+      "oem-stock-fork"
+    ],
+    "brand": "Lauf",
+    "model": "JAF 2nd gen",
+    "specs": "Carbon rigid gravel fork, 419mm axle-to-crown, 47mm offset, 1-1/8 to 1-1/2 in tapered steerer, 12x100mm M12x1.5 thru-axle, flat mount disc, 700x57mm clearance",
+    "weightGrams": 412,
+    "weightSource": "claimed",
+    "maxSystemWeightKg": 120,
+    "fork": {
+      "offsetMm": 47,
+      "axleToCrownMm": 419,
+      "travelMm": 0
+    },
+    "clearances": [
+      {
+        "bsdMm": 622,
+        "position": "front",
+        "maxTireWidthMm": 57
+      }
+    ],
+    "interfaces": [
+      {
+        "role": "steerer",
+        "spec": "28.6_threadless"
+      },
+      {
+        "role": "crown_race",
+        "spec": "40",
+        "note": "Integrated 45 deg carbon crown race."
+      },
+      {
+        "role": "axle",
+        "position": "front",
+        "spec": "12x100",
+        "params": {
+          "threadPitchMm": 1.5
+        },
+        "note": "126mm axle length, M12x1.5."
+      },
+      {
+        "role": "brake_mount",
+        "position": "front",
+        "spec": "flat_mount",
+        "note": "Lauf fork FAQ states 'Rotors should be 160mm on the Grit, Grit SL, Grit 3rd gen and JAF forks'; nativeRotorMm/maxRotorMm params omitted because no explicit hard maximum ceiling is published."
+      }
+    ],
+    "provenance": {
+      "originCountries": [
+        "CN"
+      ],
+      "originNote": "Designed and tested in Iceland (IS); carbon frames and components manufactured in China (CN)."
+    },
+    "sourceUrl": "https://www.laufcycles.com/product/seigla-rigid",
+    "asOf": "2026-12-30",
+    "notes": "OEM rigid carbon fork for Lauf Seigla Rigid (shares 419mm axle-to-crown and 47mm offset with Grit 3rd gen at 6mm sag). Claimed uncut weight 412g ready-to-paint (Obsidian Black uncut 428g), without axle and with full-length uncut steerer. Max combined rider+bike+gear system weight 120kg (265 lbs). Clears 700c up to 57mm / 2.25 in with no tire radius limit; 650b not targeted. Seigla product page specifies no fork luggage mounts (fork support FAQ notes max 1000g/side)."
+  }
+}

@@ -1,0 +1,243 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "frame_family",
+  "frameFamily": {
+    "base": {
+      "brand": "Lauf",
+      "model": "Seigla",
+      "revision": "gen1",
+      "discipline": "gravel_bikepacking",
+      "material": "carbon",
+      "tags": [
+        "gravel",
+        "bikepacking",
+        "carbon",
+        "1x-only",
+        "udh",
+        "700c"
+      ],
+      "barStyle": "drop-bar",
+      "weightGrams": null,
+      "stockForkId": "openbikespec.org/part/lauf/grit-3rd-gen",
+      "maxSystemWeightKg": 120,
+      "geometry": {
+        "headTubeAngleDeg": 70.5,
+        "chainstayLengthMm": 425,
+        "bbDropMm": 65,
+        "fork": {
+          "offsetMm": 47,
+          "axleToCrownMm": 419
+        }
+      },
+      "clearances": [
+        {
+          "bsdMm": 622,
+          "position": "rear",
+          "maxTireWidthMm": 57
+        }
+      ],
+      "drivetrain": {
+        "frontDerailleurCompatible": false,
+        "maxChainring1xTeeth": 48,
+        "chainlineRangeMm": {
+          "min": 47.5
+        }
+      },
+      "mounts": [
+        {
+          "location": "down_tube",
+          "kind": "boss",
+          "bolts": 2,
+          "count": 1
+        },
+        {
+          "location": "seat_tube",
+          "kind": "boss",
+          "bolts": 2,
+          "count": 1
+        },
+        {
+          "location": "down_tube_underside",
+          "kind": "boss",
+          "bolts": 2,
+          "count": 1,
+          "note": "Lower boss sits on curved BB surface; Lauf specifies a flexible plastic or carbon cage (max 6mm shims under lower boss), not a rigid metal cage."
+        },
+        {
+          "location": "top_tube",
+          "kind": "boss",
+          "bolts": 2,
+          "count": 1,
+          "note": "Bento box / bolt-on top tube bag mount."
+        }
+      ],
+      "interfaces": [
+        {
+          "role": "axle",
+          "position": "rear",
+          "spec": "12x142",
+          "params": {
+            "threadPitchMm": 1
+          },
+          "note": "UDH-compatible rear axle: 175mm total length, 12mm diameter, M12x1.0 (13.5mm thread length), 12 Nm max torque."
+        },
+        {
+          "role": "bottom_bracket",
+          "spec": "BSA-73",
+          "params": {
+            "shellWidthMm": 73
+          }
+        },
+        {
+          "role": "headset",
+          "position": "upper",
+          "spec": "IS42/28.6",
+          "note": "FSA Orbit IS 42/52 (45 deg upper and lower bearing angles)."
+        },
+        {
+          "role": "headset",
+          "position": "lower",
+          "spec": "IS52/40",
+          "note": "FSA Orbit IS 42/52 (45 deg lower, damped Honey lower bearing)."
+        },
+        {
+          "role": "seatpost",
+          "spec": "27.2",
+          "params": {
+            "diameterMm": 27.2,
+            "minInsertionMm": 100,
+            "dropperRouting": "wireless"
+          },
+          "note": "Seat clamp diameter 31.2mm (5 Nm). No internal dropper routing; wireless dropper posts (e.g. 27.2mm wireless Rockshox Reverb) supported. Designed for zero-setback seatposts."
+        },
+        {
+          "role": "brake_mount",
+          "position": "rear",
+          "spec": "flat_mount",
+          "note": "Flat mount hydraulic disc; all complete builds equip 160mm front and rear rotors (native/max rear rotor bounds not separately published)."
+        },
+        {
+          "role": "derailleur_hanger",
+          "spec": "UDH"
+        },
+        {
+          "role": "derailleur_hanger",
+          "spec": "standard"
+        }
+      ],
+      "provenance": {
+        "originCountries": [
+          "CN"
+        ],
+        "originNote": "Designed and tested in Iceland (IS); carbon frames and components manufactured in China (CN); complete bikes assembled in Virginia, USA (US)."
+      },
+      "sourceUrl": "https://www.laufcycles.com/product/lauf-seigla",
+      "asOf": "2026-12-30",
+      "notes": "1x-only carbon gravel frame with 700x57mm (2.25 in 29er) rear tire clearance (6mm clearance per side; 650b explicitly not targeted). Geometry chart values are identical across Seigla (Grit 3rd gen at 6mm sag) and Seigla Rigid (JAF 2nd gen, openbikespec.org/part/lauf/jaf-2nd-gen). Standover height measured straight above BB on 45mm Maxxis Rambler tires; seat tube angle has +/- 0.1 deg note depending on saddle height. Published 'Seattube length' omits C-T vs C-C specification so seatTubeLengthCtMm/CcMm are omitted. No rack or fender mounts; compatible with BSA-73 1x cranks >=47.5mm chainline (FAQ lists SRAM wide 1x road, Easton wide-axle 1x road, and Rotor; stock SRAM builds use 8-bolt direct-mount chainrings). Mechanical rear shifting compatibility is unpublished."
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/frame/lauf/seigla/gen1/x-small",
+        "name": "Lauf Seigla (X-Small)",
+        "sizeLabel": "X-Small",
+        "riderHeightMm": {
+          "min": 1560,
+          "max": 1650
+        },
+        "geometry": {
+          "stackMm": 523,
+          "reachMm": 378,
+          "seatTubeAngleDeg": 72.9,
+          "frontCenterMm": 589,
+          "headTubeLengthMm": 84,
+          "effectiveTopTubeMm": 532,
+          "wheelbaseMm": 1009,
+          "standoverMm": 731
+        },
+        "variantNote": "Published 'Seattube length' 461mm (C-T vs C-C unspecified). Stock complete cockpit/seating/crank: 60mm 7 deg flippable stem (geometry table; complete-build spec tables list FSA V-Drive 6 deg), 40cm bar, 165mm crank, 270mm seatpost. Bare frame weight unpublished."
+      },
+      {
+        "id": "openbikespec.org/frame/lauf/seigla/gen1/small",
+        "name": "Lauf Seigla (Small)",
+        "sizeLabel": "Small",
+        "riderHeightMm": {
+          "min": 1660,
+          "max": 1740
+        },
+        "geometry": {
+          "stackMm": 537,
+          "reachMm": 383,
+          "seatTubeAngleDeg": 72.7,
+          "frontCenterMm": 600,
+          "headTubeLengthMm": 99,
+          "effectiveTopTubeMm": 544,
+          "wheelbaseMm": 1020,
+          "standoverMm": 763
+        },
+        "variantNote": "Published 'Seattube length' 500mm (C-T vs C-C unspecified). Stock complete cockpit/seating/crank: 70mm 7 deg flippable stem (geometry table; complete-build spec tables list FSA V-Drive 6 deg), 40cm bar, 165mm crank, 310mm seatpost. Bare frame weight unpublished."
+      },
+      {
+        "id": "openbikespec.org/frame/lauf/seigla/gen1/medium",
+        "name": "Lauf Seigla (Medium)",
+        "sizeLabel": "Medium",
+        "weightGrams": 1030,
+        "weightSource": "claimed",
+        "riderHeightMm": {
+          "min": 1750,
+          "max": 1820
+        },
+        "geometry": {
+          "stackMm": 564,
+          "reachMm": 394,
+          "seatTubeAngleDeg": 72.5,
+          "frontCenterMm": 620,
+          "headTubeLengthMm": 129,
+          "effectiveTopTubeMm": 563,
+          "wheelbaseMm": 1040,
+          "standoverMm": 789
+        },
+        "variantNote": "Published 'Seattube length' 528mm (C-T vs C-C unspecified). Average Medium frame weight: 1030g ready-to-paint without parts (1163g Obsidian Black with seat clamp, rubber chainstay protector, and bottle cage screws); frameset kit ~2270g (with Grit 3rd gen) or ~1820g (Seigla Rigid with JAF 2nd gen), including Smoothie handlebar, Lauf Lush bar tape, FSA Orbit IS 42/52 headset, seat clamp, front/rear thru-axles, and SRAM UDH. Stock complete cockpit/seating/crank: 80mm 7 deg flippable stem (geometry table; complete-build spec tables list FSA V-Drive 6 deg), 42cm bar, 170mm crank (167.5mm on Seigla Ultimate), 330mm seatpost."
+      },
+      {
+        "id": "openbikespec.org/frame/lauf/seigla/gen1/large",
+        "name": "Lauf Seigla (Large)",
+        "sizeLabel": "Large",
+        "riderHeightMm": {
+          "min": 1830,
+          "max": 1900
+        },
+        "geometry": {
+          "stackMm": 593,
+          "reachMm": 405,
+          "seatTubeAngleDeg": 72.4,
+          "frontCenterMm": 641,
+          "headTubeLengthMm": 159,
+          "effectiveTopTubeMm": 584,
+          "wheelbaseMm": 1061,
+          "standoverMm": 811
+        },
+        "variantNote": "Published 'Seattube length' 548mm (C-T vs C-C unspecified). Stock complete cockpit/seating/crank: 90mm 7 deg flippable stem (geometry table; complete-build spec tables list FSA V-Drive 6 deg), 44cm bar, 170mm crank, 350mm seatpost. Bare frame weight unpublished."
+      },
+      {
+        "id": "openbikespec.org/frame/lauf/seigla/gen1/x-large",
+        "name": "Lauf Seigla (X-Large)",
+        "sizeLabel": "X-Large",
+        "riderHeightMm": {
+          "min": 1910,
+          "max": 2000
+        },
+        "geometry": {
+          "stackMm": 623,
+          "reachMm": 416,
+          "seatTubeAngleDeg": 72.3,
+          "frontCenterMm": 664,
+          "headTubeLengthMm": 191,
+          "effectiveTopTubeMm": 607,
+          "wheelbaseMm": 1084,
+          "standoverMm": 840
+        },
+        "variantNote": "Published 'Seattube length' 575mm (C-T vs C-C unspecified). Stock complete cockpit/seating/crank: 100mm 7 deg flippable stem (geometry table; complete-build spec tables list FSA V-Drive 6 deg), 44cm bar, 170mm crank, 350mm seatpost. Bare frame weight unpublished."
+      }
+    ]
+  }
+}
