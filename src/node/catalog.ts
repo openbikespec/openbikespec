@@ -290,6 +290,131 @@ function checkRequiredPartInterfaces(entity: Record<string, unknown>, basePath: 
   return errors;
 }
 
+const EXTRACTION_LEAK_RE =
+  /\b(Shopify|WooCommerce|JSON-LD|requires_sh|product JSON|data-variant|not fetched|crawler|scrap(?:e|ed|ing))\b|\bverified via\b/i;
+
+const SENTENCE_ABBREV_RE =
+  /(?:^|\s)(?:p|pp|vs|Sec|Rev|No|fig|Figs|Dr|St|Mt|approx|ca|e\.g|i\.e|[A-Z](?:\.[A-Z])+)\.$/i;
+
+function splitSentences(text: string): string[] {
+  if (text.trim().length === 0) {
+    return [];
+  }
+  const out: string[] = [];
+  let start = 0;
+  let depth = 0;
+  for (let i = 0; i < text.length; i += 1) {
+    const ch = text[i];
+    if (ch === '(') {
+      depth += 1;
+    } else if (ch === ')' && depth > 0) {
+      depth -= 1;
+    } else if (depth === 0 && (ch === '.' || ch === '!' || ch === '?')) {
+      let j = i + 1;
+      if (j < text.length && /\s/.test(text[j])) {
+        const candidate = text.slice(start, j).trim();
+        if (!SENTENCE_ABBREV_RE.test(candidate)) {
+          out.push(candidate);
+          while (j < text.length && /\s/.test(text[j])) {
+            j += 1;
+          }
+          start = j;
+          i = j - 1;
+        }
+      }
+    }
+  }
+  const tail = text.slice(start).trim();
+  if (tail.length > 0) {
+    out.push(tail);
+  }
+  return out;
+}
+
+function collectProseLeakErrors(
+  value: unknown,
+  currentPath: string,
+  errors: ValidationIssue[],
+): void {
+  if (Array.isArray(value)) {
+    value.forEach((item, index) => collectProseLeakErrors(item, `${currentPath}/${index}`, errors));
+    return;
+  }
+  if (!isRecord(value)) {
+    return;
+  }
+  for (const [key, entry] of Object.entries(value)) {
+    const nextPath = `${currentPath}/${key}`;
+    if ((key === 'notes' || key === 'variantNote') && typeof entry === 'string') {
+      const match = entry.match(EXTRACTION_LEAK_RE);
+      if (match) {
+        errors.push({
+          layer: 2,
+          path: nextPath,
+          message: `Catalog prose must not contain extraction or audit wording ("${match[0]}").`,
+          code: 'CATALOG_PROSE_EXTRACTION_LEAK',
+        });
+      }
+    } else {
+      collectProseLeakErrors(entry, nextPath, errors);
+    }
+  }
+}
+
+export function checkCatalogProseHygiene(
+  doc: Record<string, unknown>,
+  kind: CatalogKind,
+): ValidationIssue[] {
+  const errors: ValidationIssue[] = [];
+  collectProseLeakErrors(doc, '', errors);
+
+  if (kind === 'frame_family' || kind === 'part_family') {
+    const rootKey = kind === 'frame_family' ? 'frameFamily' : 'partFamily';
+    const root = doc[rootKey];
+    if (isRecord(root) && Array.isArray(root.variants) && root.variants.length >= 2) {
+      const variants = root.variants.filter((v): v is Record<string, unknown> => isRecord(v));
+      if (variants.length >= 2) {
+        const variantSentenceSets = variants.map(
+          (v) =>
+            new Set(
+              typeof v.variantNote === 'string'
+                ? splitSentences(v.variantNote).filter((s) => s.length >= 40)
+                : [],
+            ),
+        );
+        const repeatedSentences = [...variantSentenceSets[0]].filter((sentence) =>
+          variantSentenceSets.every((set) => set.has(sentence)),
+        );
+        if (repeatedSentences.length > 0) {
+          errors.push({
+            layer: 2,
+            path: `/${rootKey}/variants`,
+            message: `Family variants repeat shared variantNote prose that belongs in ${rootKey}.base.notes ("${repeatedSentences[0]}").`,
+            code: 'CATALOG_FAMILY_REPEATED_PROSE',
+          });
+        }
+
+        const variantNotes = variants.map((v) =>
+          typeof v.notes === 'string' ? v.notes.trim() : '',
+        );
+        if (
+          variantNotes[0].length >= 40 &&
+          variantNotes.every((note) => note === variantNotes[0])
+        ) {
+          errors.push({
+            layer: 2,
+            path: `/${rootKey}/variants`,
+            message: `Family variants repeat identical notes prose that belongs in ${rootKey}.base.notes.`,
+            code: 'CATALOG_FAMILY_REPEATED_PROSE',
+          });
+        }
+      }
+    }
+  }
+
+  return errors;
+}
+
 export function validateCatalog(rootDir: string): CatalogValidationResult {
   const catalogDir = path.join(rootDir, 'catalog');
   const groups: ReadonlyArray<{
@@ -369,6 +494,10 @@ export function validateCatalog(rootDir: string): CatalogValidationResult {
           message: `Invalid JSON: ${message}`,
           code: 'JSON_PARSE',
         });
+      }
+
+      if (doc) {
+        errors.push(...checkCatalogProseHygiene(doc, kind));
       }
 
       if (doc && (kind === 'frame' || kind === 'part' || kind === 'bundle')) {
