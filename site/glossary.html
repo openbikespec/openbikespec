@@ -1019,7 +1019,7 @@
 
           <div class="sheet">
             <div class="diagram-bar">
-              <span><strong>JOINT INTERFACES</strong> · 6 ZONES · 20 ROLES</span>
+              <span id="roles-summary"><strong>JOINT INTERFACES</strong> · 6 ZONES · 21 ROLES</span>
               <span>SOURCE: interfaces.json</span>
             </div>
             <div class="diagram-scroll">
@@ -1117,42 +1117,42 @@
                     <line class="pin-leader" x1="556" y1="62" x2="670" y2="52" />
                     <circle class="pin-circle" cx="684" cy="52" r="14" />
                     <text class="pin-num" x="684" y="56.5" text-anchor="middle">1</text>
-                    <text class="pin-label" x="706" y="56">Cockpit &amp; steering (5)</text>
+                    <text class="pin-label" x="706" y="56" data-label="Cockpit &amp; steering">Cockpit &amp; steering (5)</text>
                   </g>
 
                   <g class="zone-pin" data-zone="seat" role="button" tabindex="0" aria-pressed="false" aria-label="Zone 2: Seat and shock">
                     <line class="pin-leader" x1="354" y1="128" x2="225" y2="66" />
                     <circle class="pin-circle" cx="211" cy="66" r="14" />
                     <text class="pin-num" x="211" y="70.5" text-anchor="middle">2</text>
-                    <text class="pin-label" x="190" y="70" text-anchor="end">Seat &amp; shock (2)</text>
+                    <text class="pin-label" x="190" y="70" text-anchor="end" data-label="Seat &amp; shock">Seat &amp; shock (2)</text>
                   </g>
 
                   <g class="zone-pin" data-zone="bb" role="button" tabindex="0" aria-pressed="false" aria-label="Zone 3: Bottom bracket and crank">
                     <line class="pin-leader" x1="395" y1="286" x2="438" y2="338" />
                     <circle class="pin-circle" cx="452" cy="338" r="14" />
                     <text class="pin-num" x="452" y="342.5" text-anchor="middle">3</text>
-                    <text class="pin-label" x="474" y="342">BB &amp; crank (3)</text>
+                    <text class="pin-label" x="474" y="342" data-label="BB &amp; crank">BB &amp; crank (3)</text>
                   </g>
 
                   <g class="zone-pin" data-zone="wheels" role="button" tabindex="0" aria-pressed="false" aria-label="Zone 4: Wheels and tires">
                     <line class="pin-leader" x1="728" y1="242" x2="778" y2="210" />
                     <circle class="pin-circle" cx="792" cy="210" r="14" />
                     <text class="pin-num" x="792" y="214.5" text-anchor="middle">4</text>
-                    <text class="pin-label" x="814" y="214">Wheels (3)</text>
+                    <text class="pin-label" x="814" y="214" data-label="Wheels">Wheels (3)</text>
                   </g>
 
                   <g class="zone-pin" data-zone="drivetrain" role="button" tabindex="0" aria-pressed="false" aria-label="Zone 5: Drivetrain">
                     <line class="pin-leader" x1="256" y1="296" x2="180" y2="334" />
                     <circle class="pin-circle" cx="166" cy="334" r="14" />
                     <text class="pin-num" x="166" y="338.5" text-anchor="middle">5</text>
-                    <text class="pin-label" x="144" y="338" text-anchor="end">Drivetrain (4)</text>
+                    <text class="pin-label" x="144" y="338" text-anchor="end" data-label="Drivetrain">Drivetrain (5)</text>
                   </g>
 
                   <g class="zone-pin" data-zone="brakes" role="button" tabindex="0" aria-pressed="false" aria-label="Zone 6: Brakes">
                     <line class="pin-leader" x1="234" y1="232" x2="128" y2="182" />
                     <circle class="pin-circle" cx="114" cy="182" r="14" />
                     <text class="pin-num" x="114" y="186.5" text-anchor="middle">6</text>
-                    <text class="pin-label" x="94" y="186" text-anchor="end">Brakes (3)</text>
+                    <text class="pin-label" x="94" y="186" text-anchor="end" data-label="Brakes">Brakes (3)</text>
                   </g>
                 </svg>
               </div>
@@ -1524,6 +1524,7 @@
         spoke_holes: 'wheels',
         axle: 'wheels',
         freehub: 'drivetrain',
+        cassette_indexing: 'drivetrain',
         derailleur_hanger: 'drivetrain',
         chain_profile: 'drivetrain',
         shift_actuation: 'drivetrain',
@@ -1682,6 +1683,20 @@
           <line x1="60" y1="47" x2="98" y2="47" stroke="#0b57a4" stroke-width="1.3"/>
           <path d="M108 12 V70 M114 20 V62 M120 26 V56" stroke="#17191c" stroke-width="2.2"/>
           <text x="66" y="75" text-anchor="middle" font-family="ui-monospace,monospace" font-size="12" fill="#555d66">splines</text>
+        </svg>`,
+        cassette_indexing: `<svg viewBox="0 0 132 82" aria-hidden="true">
+          <rect x="0" y="0" width="132" height="82" fill="#f2f4f7"/>
+          <rect x="30" y="10" width="7" height="36" rx="1" fill="#eaf2fb" stroke="#0b57a4" stroke-width="1.6"/>
+          <rect x="44" y="16" width="7" height="30" rx="1" fill="#eaf2fb" stroke="#0b57a4" stroke-width="1.6"/>
+          <rect x="58" y="22" width="7" height="24" rx="1" fill="#eaf2fb" stroke="#0b57a4" stroke-width="1.6"/>
+          <rect x="72" y="27" width="7" height="19" rx="1" fill="#eaf2fb" stroke="#0b57a4" stroke-width="1.6"/>
+          <line x1="22" y1="28" x2="92" y2="28" stroke="#17191c" stroke-width="1.2" stroke-dasharray="2 2"/>
+          <circle cx="51" cy="54" r="6" fill="#e6ecf2" stroke="#17191c" stroke-width="1.5"/>
+          <circle cx="51" cy="54" r="2" fill="#0b57a4"/>
+          <line x1="51" y1="46" x2="51" y2="48" stroke="#0b57a4" stroke-width="1.5"/>
+          <line x1="88" y1="14" x2="108" y2="14" stroke="#0b57a4" stroke-width="1.4"/>
+          <text x="98" y="26" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" fill="#555d66">p</text>
+          <text x="66" y="75" text-anchor="middle" font-family="ui-monospace,monospace" font-size="12" fill="#555d66">cog pitch</text>
         </svg>`,
         derailleur_hanger: `<svg viewBox="0 0 132 82" aria-hidden="true">
           <rect x="0" y="0" width="132" height="82" fill="#f2f4f7"/>
@@ -1945,12 +1960,31 @@
           const data = await res.json();
           const grouped = { cockpit: [], seat: [], bb: [], wheels: [], drivetrain: [], brakes: [] };
 
+          let totalRoles = 0;
           for (const entry of data.roles ?? []) {
             const zone = ROLE_ZONE[entry.role];
-            if (zone && grouped[zone]) grouped[zone].push(entry);
+            if (zone && grouped[zone]) {
+              grouped[zone].push(entry);
+              totalRoles += 1;
+            } else {
+              console.warn(`Unmapped interface role in glossary: ${entry.role}`);
+            }
+          }
+
+          const summaryEl = document.getElementById('roles-summary');
+          if (summaryEl) {
+            summaryEl.textContent = '';
+            summaryEl.append(
+              makeEl('strong', '', 'JOINT INTERFACES'),
+              ` · 6 ZONES · ${totalRoles} ${totalRoles === 1 ? 'ROLE' : 'ROLES'}`,
+            );
           }
 
           for (const [zone, entries] of Object.entries(grouped)) {
+            const pinLabel = document.querySelector(`.zone-pin[data-zone="${zone}"] .pin-label`);
+            if (pinLabel && pinLabel.dataset.label) {
+              pinLabel.textContent = `${pinLabel.dataset.label} (${entries.length})`;
+            }
             const countEl = document.querySelector(`[data-count-for="${zone}"]`);
             const gridEl = document.querySelector(`[data-grid-for="${zone}"]`);
             if (countEl) {
