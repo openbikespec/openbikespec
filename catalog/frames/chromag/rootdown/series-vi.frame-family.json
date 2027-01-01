@@ -99,7 +99,7 @@
       },
       "sourceUrl": "https://us.chromagbikes.com/products/rootdown-2024",
       "asOf": "2026-12-29",
-      "notes": "Custom-drawn ED-coated 4130 Chromoly steel hardtail frame (Series VI, 2024)."
+      "notes": "Custom-drawn ED-coated 4130 Chromoly steel hardtail frame (Series VI, 2024). Reference geometry uses a 160mm travel fork (150-170mm approved, 160mm +/-10mm; reference axle-to-crown, offset, and reference tire size for BB height and standover are unpublished). Chromag's published geometry table lists 105mm head tube length on S, M, and M/L alongside a 630mm (S, M) to 639mm (M/L) stack step; verbatim OEM values are retained. 1x drivetrain only (52mm Boost chainline, 34T max chainring, no ISCG tabs). Rear 12x148mm Boost thru-axle is 180mm long with M12x1.00mm thread pitch and SRAM UDH dropout. 31.6mm seatpost with internal dropper routing and 35.0mm seatpost clamp (max insertion based on a OneUp dropper; min insertion unpublished). Rear 180mm native post-mount disc brake (max rotor diameter unpublished). Rear tire clearance up to 29x2.5 in (63.5mm) or 27.5+x2.8 in (71.1mm). Bottle mount count and placement are unpublished on the Rootdown specification table. Frame weight is published for size M/L only (7.13 lbs / 3234 g); max system weight is unpublished."
     },
     "variants": [
       {
@@ -125,7 +125,7 @@
             }
           }
         ],
-        "variantNote": "Reference geometry uses a 160mm travel fork (150-170mm approved, 160mm +/-10mm; reference axle-to-crown, offset, and reference tire size for BB height and standover are unpublished). Chromag's published geometry table lists 105mm head tube length on S, M, and M/L alongside a 630mm (S, M) to 639mm (M/L) stack step; verbatim OEM values are retained. 1x drivetrain only (52mm Boost chainline, 34T max chainring, no ISCG tabs). Rear 12x148mm Boost thru-axle is 180mm long with M12x1.00mm thread pitch and SRAM UDH dropout. 31.6mm seatpost with internal dropper routing, 35.0mm seatpost clamp, and 188mm max post insertion based on a OneUp dropper (min insertion unpublished). Rear 180mm native post-mount disc brake (max rotor diameter unpublished). Rear tire clearance up to 29x2.5 in (63.5mm) or 27.5+x2.8 in (71.1mm). Bottle mount count and placement are omitted because unpublished on the Rootdown specification table. Frame weight is published for size M/L only (7.13 lbs / 3234 g); max system weight is unpublished. Top-level sku omitted because SKUs vary across 4 colorways (Black Gradient Frame Only S: 201-313-001)."
+        "variantNote": "188mm max post insertion. Top-level sku omitted because SKUs vary across 4 colorways (Black Gradient Frame Only S: 201-313-001)."
       },
       {
         "id": "openbikespec.org/frame/chromag/rootdown/series-vi/m",
@@ -150,7 +150,7 @@
             }
           }
         ],
-        "variantNote": "Reference geometry uses a 160mm travel fork (150-170mm approved, 160mm +/-10mm; reference axle-to-crown, offset, and reference tire size for BB height and standover are unpublished). Chromag's published geometry table lists 105mm head tube length on S, M, and M/L alongside a 630mm (S, M) to 639mm (M/L) stack step; verbatim OEM values are retained. 1x drivetrain only (52mm Boost chainline, 34T max chainring, no ISCG tabs). Rear 12x148mm Boost thru-axle is 180mm long with M12x1.00mm thread pitch and SRAM UDH dropout. 31.6mm seatpost with internal dropper routing, 35.0mm seatpost clamp, and 226mm max post insertion based on a OneUp dropper (min insertion unpublished). Rear 180mm native post-mount disc brake (max rotor diameter unpublished). Rear tire clearance up to 29x2.5 in (63.5mm) or 27.5+x2.8 in (71.1mm). Bottle mount count and placement are omitted because unpublished on the Rootdown specification table. Frame weight is published for size M/L only (7.13 lbs / 3234 g); max system weight is unpublished. Top-level sku omitted because SKUs vary across 4 colorways (Black Gradient Frame Only M: 201-313-002)."
+        "variantNote": "226mm max post insertion. Top-level sku omitted because SKUs vary across 4 colorways (Black Gradient Frame Only M: 201-313-002)."
       },
       {
         "id": "openbikespec.org/frame/chromag/rootdown/series-vi/m-l",
@@ -177,7 +177,7 @@
             }
           }
         ],
-        "variantNote": "Claimed frame weight 7.13 lbs (3234 g) for size M/L (hardware inclusion unpublished). Reference geometry uses a 160mm travel fork (150-170mm approved, 160mm +/-10mm; reference axle-to-crown, offset, and reference tire size for BB height and standover are unpublished). Chromag's published geometry table lists 105mm head tube length on S, M, and M/L alongside a 630mm (S, M) to 639mm (M/L) stack step; verbatim OEM values are retained. 1x drivetrain only (52mm Boost chainline, 34T max chainring, no ISCG tabs). Rear 12x148mm Boost thru-axle is 180mm long with M12x1.00mm thread pitch and SRAM UDH dropout. 31.6mm seatpost with internal dropper routing, 35.0mm seatpost clamp, and 251mm max post insertion based on a OneUp dropper (min insertion unpublished). Rear 180mm native post-mount disc brake (max rotor diameter unpublished). Rear tire clearance up to 29x2.5 in (63.5mm) or 27.5+x2.8 in (71.1mm). Bottle mount count and placement are omitted because unpublished on the Rootdown specification table. Max system weight is unpublished. Top-level sku omitted because SKUs vary across 4 colorways (Black Gradient Frame Only M/L: 201-313-003)."
+        "variantNote": "Claimed frame weight 7.13 lbs (3234 g) for size M/L (hardware inclusion unpublished); 251mm max post insertion. Top-level sku omitted because SKUs vary across 4 colorways (Black Gradient Frame Only M/L: 201-313-003)."
       },
       {
         "id": "openbikespec.org/frame/chromag/rootdown/series-vi/l",
@@ -202,7 +202,7 @@
             }
           }
         ],
-        "variantNote": "Reference geometry uses a 160mm travel fork (150-170mm approved, 160mm +/-10mm; reference axle-to-crown, offset, and reference tire size for BB height and standover are unpublished). Chromag's published geometry table lists 105mm head tube length on S, M, and M/L alongside a 630mm (S, M) to 639mm (M/L) stack step; verbatim OEM values are retained. 1x drivetrain only (52mm Boost chainline, 34T max chainring, no ISCG tabs). Rear 12x148mm Boost thru-axle is 180mm long with M12x1.00mm thread pitch and SRAM UDH dropout. 31.6mm seatpost with internal dropper routing, 35.0mm seatpost clamp, and 276mm max post insertion based on a OneUp dropper (min insertion unpublished). Rear 180mm native post-mount disc brake (max rotor diameter unpublished). Rear tire clearance up to 29x2.5 in (63.5mm) or 27.5+x2.8 in (71.1mm). Bottle mount count and placement are omitted because unpublished on the Rootdown specification table. Frame weight is published for size M/L only (7.13 lbs / 3234 g); max system weight is unpublished. Top-level sku omitted because SKUs vary across 4 colorways (Black Gradient Frame Only L: 201-313-004)."
+        "variantNote": "276mm max post insertion. Top-level sku omitted because SKUs vary across 4 colorways (Black Gradient Frame Only L: 201-313-004)."
       },
       {
         "id": "openbikespec.org/frame/chromag/rootdown/series-vi/xl",
@@ -227,7 +227,7 @@
             }
           }
         ],
-        "variantNote": "Reference geometry uses a 160mm travel fork (150-170mm approved, 160mm +/-10mm; reference axle-to-crown, offset, and reference tire size for BB height and standover are unpublished). Chromag's published geometry table lists 105mm head tube length on S, M, and M/L alongside a 630mm (S, M) to 639mm (M/L) stack step; verbatim OEM values are retained. 1x drivetrain only (52mm Boost chainline, 34T max chainring, no ISCG tabs). Rear 12x148mm Boost thru-axle is 180mm long with M12x1.00mm thread pitch and SRAM UDH dropout. 31.6mm seatpost with internal dropper routing, 35.0mm seatpost clamp, and 314mm max post insertion based on a OneUp dropper (min insertion unpublished). Rear 180mm native post-mount disc brake (max rotor diameter unpublished). Rear tire clearance up to 29x2.5 in (63.5mm) or 27.5+x2.8 in (71.1mm). Bottle mount count and placement are omitted because unpublished on the Rootdown specification table. Frame weight is published for size M/L only (7.13 lbs / 3234 g); max system weight is unpublished. Top-level sku omitted because SKUs vary across 4 colorways (Black Gradient Frame Only XL: 201-313-005)."
+        "variantNote": "314mm max post insertion. Top-level sku omitted because SKUs vary across 4 colorways (Black Gradient Frame Only XL: 201-313-005)."
       }
     ]
   }

@@ -88,7 +88,7 @@
       },
       "sourceUrl": "https://www.canyon.com/en-us/road-bikes/endurance-bikes/endurace/cf/endurace-cf-7/4627.html",
       "asOf": "2026-12-27",
-      "notes": "Endurace CF platform R129-01 (MY27)."
+      "notes": "Endurace CF platform R129-01 (MY27). Canyon Category 1 max system weight 120 kg. Uses proprietary Acros 1-1/4 in integrated headset kit GP7172-01 (44x35x5.5 mm upper, 44x33x6 mm lower; non-standard SHIS omitted) and internal seatpost wedge GP0478-01. UDH dropout and M12x1.0 pitch confirmed by Canyon spare parts 10006305 and Thru Axle M12x142x1,0 UDH; removable braze-on FD mount confirmed by GP7291-03 (with 1x cover plate GP7360-02); rear brake_mount (flat_mount) confirmed by factory Shimano 105 R7120 and SRAM Rival AXS E1 calipers (160 mm stock rotor; max rotor size and max chainring teeth unpublished). Supports strapless Canyon LOAD Midloader Endurace frame bag and thru-axle quick-release Canyon DEFEND Fast Fenders (35 mm clearance)."
     },
     "variants": [
       {
@@ -108,7 +108,7 @@
           "wheelbaseMm": 1006,
           "standoverMm": 734
         },
-        "variantNote": "Frame weight published only for size M (1080 g in component table; highlight copy cites 950 g). Canyon Category 1 max system weight 120 kg. Uses proprietary Acros 1-1/4 in integrated headset kit GP7172-01 (44x35x5.5 mm upper, 44x33x6 mm lower; non-standard SHIS omitted) and internal seatpost wedge GP0478-01. UDH dropout and M12x1.0 pitch confirmed via Canyon spare parts 10006305 and Thru Axle M12x142x1,0 UDH; removable braze-on FD mount confirmed via GP7291-03 (with 1x cover plate GP7360-02); rear brake_mount (flat_mount) confirmed via factory Shimano 105 R7120 and SRAM Rival AXS E1 calipers (160 mm stock rotor; max rotor size and max chainring teeth unpublished). Supports strapless Canyon LOAD Midloader Endurace frame bag and thru-axle quick-release Canyon DEFEND Fast Fenders (35 mm clearance)."
+        "variantNote": "Frame weight published only for size M."
       },
       {
         "id": "openbikespec.org/frame/canyon/endurace-cf/r129/xs",
@@ -128,7 +128,7 @@
           "wheelbaseMm": 1010,
           "standoverMm": 763
         },
-        "variantNote": "Frame weight published only for size M (1080 g in component table; highlight copy cites 950 g). Canyon Category 1 max system weight 120 kg. Uses proprietary Acros 1-1/4 in integrated headset kit GP7172-01 (44x35x5.5 mm upper, 44x33x6 mm lower; non-standard SHIS omitted) and internal seatpost wedge GP0478-01. UDH dropout and M12x1.0 pitch confirmed via Canyon spare parts 10006305 and Thru Axle M12x142x1,0 UDH; removable braze-on FD mount confirmed via GP7291-03 (with 1x cover plate GP7360-02); rear brake_mount (flat_mount) confirmed via factory Shimano 105 R7120 and SRAM Rival AXS E1 calipers (160 mm stock rotor; max rotor size and max chainring teeth unpublished). Supports strapless Canyon LOAD Midloader Endurace frame bag and thru-axle quick-release Canyon DEFEND Fast Fenders (35 mm clearance)."
+        "variantNote": "Frame weight published only for size M."
       },
       {
         "id": "openbikespec.org/frame/canyon/endurace-cf/r129/s",
@@ -148,7 +148,7 @@
           "wheelbaseMm": 1013,
           "standoverMm": 788
         },
-        "variantNote": "Frame weight published only for size M (1080 g in component table; highlight copy cites 950 g). Canyon Category 1 max system weight 120 kg. Uses proprietary Acros 1-1/4 in integrated headset kit GP7172-01 (44x35x5.5 mm upper, 44x33x6 mm lower; non-standard SHIS omitted) and internal seatpost wedge GP0478-01. UDH dropout and M12x1.0 pitch confirmed via Canyon spare parts 10006305 and Thru Axle M12x142x1,0 UDH; removable braze-on FD mount confirmed via GP7291-03 (with 1x cover plate GP7360-02); rear brake_mount (flat_mount) confirmed via factory Shimano 105 R7120 and SRAM Rival AXS E1 calipers (160 mm stock rotor; max rotor size and max chainring teeth unpublished). Supports strapless Canyon LOAD Midloader Endurace frame bag and thru-axle quick-release Canyon DEFEND Fast Fenders (35 mm clearance)."
+        "variantNote": "Frame weight published only for size M."
       },
       {
         "id": "openbikespec.org/frame/canyon/endurace-cf/r129/m",
@@ -170,7 +170,7 @@
           "wheelbaseMm": 1014,
           "standoverMm": 815
         },
-        "variantNote": "Claimed weight 1080 g for size M in component table (highlight copy cites 950 g). Canyon Category 1 max system weight 120 kg. Uses proprietary Acros 1-1/4 in integrated headset kit GP7172-01 (44x35x5.5 mm upper, 44x33x6 mm lower; non-standard SHIS omitted) and internal seatpost wedge GP0478-01. UDH dropout and M12x1.0 pitch confirmed via Canyon spare parts 10006305 and Thru Axle M12x142x1,0 UDH; removable braze-on FD mount confirmed via GP7291-03 (with 1x cover plate GP7360-02); rear brake_mount (flat_mount) confirmed via factory Shimano 105 R7120 and SRAM Rival AXS E1 calipers (160 mm stock rotor; max rotor size and max chainring teeth unpublished). Supports strapless Canyon LOAD Midloader Endurace frame bag and thru-axle quick-release Canyon DEFEND Fast Fenders (35 mm clearance)."
+        "variantNote": "Claimed weight 1080 g for size M in component table (highlight copy cites 950 g)."
       },
       {
         "id": "openbikespec.org/frame/canyon/endurace-cf/r129/l",
@@ -190,7 +190,7 @@
           "wheelbaseMm": 1030,
           "standoverMm": 840
         },
-        "variantNote": "Frame weight published only for size M (1080 g in component table; highlight copy cites 950 g). Canyon Category 1 max system weight 120 kg. Uses proprietary Acros 1-1/4 in integrated headset kit GP7172-01 (44x35x5.5 mm upper, 44x33x6 mm lower; non-standard SHIS omitted) and internal seatpost wedge GP0478-01. UDH dropout and M12x1.0 pitch confirmed via Canyon spare parts 10006305 and Thru Axle M12x142x1,0 UDH; removable braze-on FD mount confirmed via GP7291-03 (with 1x cover plate GP7360-02); rear brake_mount (flat_mount) confirmed via factory Shimano 105 R7120 and SRAM Rival AXS E1 calipers (160 mm stock rotor; max rotor size and max chainring teeth unpublished). Supports strapless Canyon LOAD Midloader Endurace frame bag and thru-axle quick-release Canyon DEFEND Fast Fenders (35 mm clearance)."
+        "variantNote": "Frame weight published only for size M."
       },
       {
         "id": "openbikespec.org/frame/canyon/endurace-cf/r129/xl",
@@ -210,7 +210,7 @@
           "wheelbaseMm": 1043,
           "standoverMm": 867
         },
-        "variantNote": "Frame weight published only for size M (1080 g in component table; highlight copy cites 950 g). Canyon Category 1 max system weight 120 kg. Uses proprietary Acros 1-1/4 in integrated headset kit GP7172-01 (44x35x5.5 mm upper, 44x33x6 mm lower; non-standard SHIS omitted) and internal seatpost wedge GP0478-01. UDH dropout and M12x1.0 pitch confirmed via Canyon spare parts 10006305 and Thru Axle M12x142x1,0 UDH; removable braze-on FD mount confirmed via GP7291-03 (with 1x cover plate GP7360-02); rear brake_mount (flat_mount) confirmed via factory Shimano 105 R7120 and SRAM Rival AXS E1 calipers (160 mm stock rotor; max rotor size and max chainring teeth unpublished). Supports strapless Canyon LOAD Midloader Endurace frame bag and thru-axle quick-release Canyon DEFEND Fast Fenders (35 mm clearance)."
+        "variantNote": "Frame weight published only for size M."
       },
       {
         "id": "openbikespec.org/frame/canyon/endurace-cf/r129/2xl",
@@ -229,7 +229,7 @@
           "wheelbaseMm": 1067,
           "standoverMm": 891
         },
-        "variantNote": "Frame weight published only for size M (1080 g in component table; highlight copy cites 950 g). Canyon Category 1 max system weight 120 kg. Uses proprietary Acros 1-1/4 in integrated headset kit GP7172-01 (44x35x5.5 mm upper, 44x33x6 mm lower; non-standard SHIS omitted) and internal seatpost wedge GP0478-01. UDH dropout and M12x1.0 pitch confirmed via Canyon spare parts 10006305 and Thru Axle M12x142x1,0 UDH; removable braze-on FD mount confirmed via GP7291-03 (with 1x cover plate GP7360-02); rear brake_mount (flat_mount) confirmed via factory Shimano 105 R7120 and SRAM Rival AXS E1 calipers (160 mm stock rotor; max rotor size and max chainring teeth unpublished). Supports strapless Canyon LOAD Midloader Endurace frame bag and thru-axle quick-release Canyon DEFEND Fast Fenders (35 mm clearance)."
+        "variantNote": "Frame weight published only for size M."
       }
     ]
   }

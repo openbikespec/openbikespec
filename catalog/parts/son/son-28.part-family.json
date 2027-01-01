@@ -4,7 +4,8 @@
   "partFamily": {
     "base": {
       "type": "hub",
-      "brand": "SON"
+      "brand": "SON",
+      "notes": "SON 28 6V/3W (StVZO) claw-pole hub dynamo reaches 3W nominal output at 15 km/h in 700c/29 in wheels; includes center coil, pressure compensation system, 4.8 mm potential-free AC spade connectors (convertible via SON Coaxial Adapter 72630), and double-sealed SKF grooved ball bearings. Flange dimensions per SON Spoke Length Calculator (nabendynamo.de/en/service/spoke-length/)."
     },
     "variants": [
       {
@@ -29,7 +30,7 @@
         },
         "sourceUrl": "https://nabendynamo.de/en/products/hub-dynamos/for-thru-axles/",
         "asOf": "2026-12-30",
-        "notes": "Claimed 440 g on nabendynamo.de/en/products/hub-dynamos/for-thru-axles/ (SON 2024 range catalog p. 14 lists 400 g). SON 28 6V/3W (StVZO) claw-pole dynamo reaches 3W nominal output at 15 km/h in 700c/29 in wheels; includes center coil, pressure compensation system, 4.8 mm potential-free spade connectors, and double-sealed SKF bearings. Radial spoke-lacing is not permitted per SON 28 12 additional notes (SON-28-12-Zusatzblatt-DE-EN-2019_A5.pdf). Flange dimensions (59 mm disc-side / 54 mm connector-side PCD; 21 mm disc-side / 27 mm connector-side flange-to-center, vs. 21.5 mm / 27 mm on Center Lock 403210) and 2-, 3-, or 4-cross lacing (24/28/32/36H family) per SON Spoke Length Calculator (nabendynamo.de/en/service/spoke-length/). Finish-agnostic 32H record (article numbers 413210 black anodized, 413200 polished).",
+        "variantNote": "Claimed 440 g on product page (SON 2024 range catalog p. 14 lists 400 g). Radial spoke lacing not permitted per SON 28 12 additional notes (SON-28-12-Zusatzblatt-DE-EN-2019_A5.pdf); 2-, 3-, or 4-cross lacing (24/28/32/36H family). Finish-agnostic 32H record (article numbers 413210 black anodized, 413200 polished).",
         "interfaces": [
           {
             "role": "axle",
@@ -70,7 +71,7 @@
         },
         "sourceUrl": "https://nabendynamo.de/en/products/hub-dynamos/for-thru-axles/",
         "asOf": "2026-12-26",
-        "notes": "Claimed 420 g. SON 28 generator reaches 6V/3W nominal output at 15 km/h in 700c/29 in wheels per SON 2024 product catalog. Hollow 12 mm axle (100 mm OLD); radial spoke lacing is not permitted per SON 28 12 datasheet. Flange dimensions per SON Spoke Length Calculator (nabendynamo.de/en/service/spoke-length/). Uses 4.8 mm potential-free AC spade connectors (convertible via SON Coaxial Adapter 72630); convertible to 9x100 mm QR via SON Axle-Adapter 75230. Finish-agnostic record (article numbers 403210 black, 403290 silver, 403220 red).",
+        "variantNote": "Claimed 420 g. Hollow 12 mm axle (100 mm OLD); radial spoke lacing not permitted per SON 28 12 datasheet. Convertible to 9x100 mm QR via SON Axle-Adapter 75230. Finish-agnostic record (article numbers 403210 black, 403290 silver, 403220 red).",
         "interfaces": [
           {
             "role": "axle",
@@ -111,7 +112,7 @@
         },
         "sourceUrl": "https://nabendynamo.de/en/products/hub-dynamos/for-thru-axles/",
         "asOf": "2026-12-26",
-        "notes": "Claimed 480 g. SON 28 generator reaches 6V/3W nominal output at 15 km/h in 700c/29 in wheels per SON 2024 product catalog. Hollow 15 mm axle (110 mm Boost OLD) with symmetrical 56 mm flange spacing; rated for off-road use (not extreme downhill) and radial spoke lacing is not permitted per SON 28 15 datasheet. Flange dimensions per SON Spoke Length Calculator (nabendynamo.de/en/service/spoke-length/). Uses 4.8 mm potential-free AC spade connectors (convertible via SON Coaxial Adapter 72630). Finish-agnostic record (article numbers 383210 black, 383290 silver, 383220 red, 383240 blue).",
+        "variantNote": "Claimed 480 g. Hollow 15 mm axle (110 mm Boost OLD) with symmetrical 56 mm flange spacing; rated for off-road use (not extreme downhill) and radial spoke lacing not permitted per SON 28 15 datasheet. Finish-agnostic record (article numbers 383210 black, 383290 silver, 383220 red, 383240 blue).",
         "interfaces": [
           {
             "role": "axle",
@@ -153,7 +154,7 @@
         },
         "sourceUrl": "https://nabendynamo.de/en/products/hub-dynamos/for-thru-axles/",
         "asOf": "2026-12-26",
-        "notes": "Claimed 470 g. Article number 443210 (black anodized only in 32H per nabendynamo.de and SON 2024 product catalog). SON 28 generator reaches 6V/3W nominal output at 15 km/h in 700c/29 in wheels per SON 2024 product catalog. Hollow 15 mm axle (110 mm Boost OLD) with symmetrical 56 mm flange spacing; 2-, 3-, or 4-cross spoke lacing per SON Spoke Length Calculator (radial lacing not supported). Flange dimensions per SON Spoke Length Calculator (nabendynamo.de/en/service/spoke-length/). Uses 4.8 mm potential-free AC spade connectors (convertible via SON Coaxial Adapter 72630).",
+        "variantNote": "Claimed 470 g. Article number 443210 (black anodized only in 32H). Hollow 15 mm axle (110 mm Boost OLD) with symmetrical 56 mm flange spacing; 2-, 3-, or 4-cross spoke lacing (radial lacing not supported).",
         "interfaces": [
           {
             "role": "axle",
@@ -195,7 +196,7 @@
         },
         "sourceUrl": "https://nabendynamo.de/en/products/hub-dynamos/for-thru-axles/",
         "asOf": "2026-12-30",
-        "notes": "Claimed 460 g. SON 28 6V/3W (StVZO) claw-pole dynamo reaches 3W nominal output at 15 km/h in 700c/29 in wheels; includes center coil, pressure compensation system, 4.8 mm potential-free spade connectors, and double-sealed SKF bearings. Radial spoke-lacing is not permitted and rated for off-road use (not extreme downhill) per SON 28 15 additional notes (SON-28-15-Zusatzblatt-DE-EN-2019_A5.pdf). Flange dimensions and 2-, 3-, or 4-cross lacing (28/32/36H family) per SON Spoke Length Calculator (nabendynamo.de/en/service/spoke-length/). Finish-agnostic 32H record (article numbers 333212 black anodized, 333202 polished, 333292 silver anodized, 333222 red anodized, 333242 blue anodized).",
+        "variantNote": "Claimed 460 g. Radial spoke lacing not permitted and rated for off-road use (not extreme downhill) per SON 28 15 additional notes (SON-28-15-Zusatzblatt-DE-EN-2019_A5.pdf); 2-, 3-, or 4-cross lacing (28/32/36H family). Finish-agnostic 32H record (article numbers 333212 black anodized, 333202 polished, 333292 silver anodized, 333222 red anodized, 333242 blue anodized).",
         "interfaces": [
           {
             "role": "axle",
@@ -236,7 +237,7 @@
         },
         "sourceUrl": "https://nabendynamo.de/en/products/hub-dynamos/for-standard-forks/",
         "asOf": "2026-12-30",
-        "notes": "Claimed 430 g per nabendynamo.de (product page and SON 2024 range catalog p. 10 list 'incl. Hex Skewer' as delivery scope without explicitly stating whether 430 g includes or excludes the 30 g 100 mm hex skewer 75200/75202). SON 28 6V/3W (StVZO) claw-pole dynamo reaches 3W nominal output at 15 km/h in 700c/29 in wheels; includes center coil, pressure compensation system, 4.8 mm potential-free spade connectors, and double-sealed SKF bearings. Crossed spoke lacing is required/recommended (2-, 3-, or 4-cross in nabendynamo.de/en/service/spoke-length/, which excludes radial lacing on disc models; radial spoke pattern is not recommended in Montageanleitung_SON28-SON28disc_EN.pdf). Flange dimensions (54 mm PCD, 23 mm disc-side / 25 mm connector-side) per SON Spoke Length Calculator (28/32/36H family). Finish-agnostic 32H record (article numbers 323212 black anodized, 323202 polished, 323292 silver anodized, 323222 red anodized).",
+        "variantNote": "Claimed 430 g (delivery scope includes 30 g 100 mm hex skewer 75200/75202; catalog does not state whether 430 g includes the skewer). Crossed spoke lacing recommended (2-, 3-, or 4-cross; radial lacing excluded on disc models per Montageanleitung_SON28-SON28disc_EN.pdf). Finish-agnostic 32H record (article numbers 323212 black anodized, 323202 polished, 323292 silver anodized, 323222 red anodized).",
         "interfaces": [
           {
             "role": "axle",
