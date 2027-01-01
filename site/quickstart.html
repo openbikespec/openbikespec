@@ -555,11 +555,11 @@ const verdict = evaluateBuildCompatibility(buildParts, { frame, stockFork });
             <dl class="status-grid">
               <div class="status-cell">
                 <dt class="status-key--ok">compatible</dt>
-                <dd>Every checked interface matched with no hard conflicts or missing part specs.</dd>
+                <dd>Every part matched at least one check with no hard conflicts; warnings (such as spacer requirements) can still apply.</dd>
               </div>
               <div class="status-cell">
                 <dt class="status-key--warn">no_known_conflicts</dt>
-                <dd>No hard mismatches found, but warnings or unchecked specs remain.</dd>
+                <dd>No hard conflicts, but at least one part had no published interface to check.</dd>
               </div>
               <div class="status-cell">
                 <dt class="status-key--err">mismatch</dt>
@@ -619,7 +619,7 @@ for (const { part, qty } of items) {
           <div class="recipe-header">
             <h2 id="browser-heading" class="recipe-title">Use directly in the browser</h2>
             <p class="recipe-desc">
-              The catalog lookup, family expansion, and compatibility modules have zero runtime dependencies and are published as static ES modules alongside both catalog indexes.
+              The catalog lookup, family expansion, and compatibility modules have zero runtime dependencies and are published as static ES modules alongside <code>catalog-v0.1.json</code>.
             </p>
           </div>
           <div class="sheet">
@@ -819,7 +819,7 @@ openbikespec validate path/to/part.part.json path/to/model.frame-family.json pat
           <div class="recipe-header">
             <h2 id="endpoints-heading" class="recipe-title">Published endpoints</h2>
             <p class="recipe-desc">
-              Static schemas, registries, conformance vectors, compiled catalog indexes, and zero-dependency browser modules served from <code>openbikespec.org</code>.
+              Static schemas, registries, conformance vectors, the compiled <code>catalog-v0.1.json</code> index, and zero-dependency browser modules served from <code>openbikespec.org</code>.
             </p>
           </div>
           <div class="sheet endpoints-grid">

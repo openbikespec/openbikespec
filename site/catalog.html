@@ -1943,7 +1943,7 @@
           if (res.warnings?.length > 0) return { label: 'Warn', variant: 'warn' };
           return { label: 'Fits', variant: 'ok' };
         }
-        if (res.status === 'no_known_conflicts') return { label: 'Warn', variant: 'warn' };
+        if (res.status === 'no_known_conflicts') return { label: 'Partial check', variant: '' };
         return { label: 'Unknown', variant: '' };
       }
 

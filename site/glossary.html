@@ -1439,8 +1439,8 @@
             </div>
             <div class="term-cell">
               <h3 class="term-title">Compatibility verdicts</h3>
-              <p class="term-body"><span class="verdict-ok">compatible</span>: all checked interfaces fit with no missing specs.</p>
-              <p class="term-body"><span class="verdict-warn">no_known_conflicts</span>: no hard conflicts, but warnings or unchecked specs remain.</p>
+              <p class="term-body"><span class="verdict-ok">compatible</span>: every part matched at least one check with no hard conflicts (warnings may still apply).</p>
+              <p class="term-body"><span class="verdict-warn">no_known_conflicts</span>: no hard conflicts, but at least one part had no published interface to check.</p>
               <p class="term-body"><span class="verdict-err">mismatch</span>: at least one physical or safety conflict prevents fit.</p>
               <p class="term-body"><code>unknown</code>: not enough published interface data to evaluate the build.</p>
             </div>
