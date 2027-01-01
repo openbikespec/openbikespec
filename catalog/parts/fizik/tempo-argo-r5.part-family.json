@@ -17,7 +17,7 @@
       },
       "sourceUrl": "https://www.fizik.com/en-us/products/saddles-tempo-argo-r5-black-targor5fa2",
       "asOf": "2026-12-31",
-      "notes": "Verified via fizik.com/en-us/products/saddles-tempo-argo-r5-black-targor5fa2, Shopify product JSON (ID 9676695273814), fizik.com/en-us/pages/saddle-guide, fizik.com/en-us/pages/product-info, and FIZIK_Saddles_en_it_de_pt_es_fr_jp_cn.pdf. The Tempo Argo R5 product specification table states 260 mm length for both 150 mm and 160 mm widths (the saddles-road collection FAQ states 265 mm generically for Argo). Anatomic center reference is marked at 75 mm saddle width. Recommended max rail clamp torque is 18 Nm (defer to seatpost manufacturer limit if lower); seatpost clamp requires > 30 mm clamp length (> 8 mm jaw contact at each end), smooth radiused edges, and clamping only within the straight RAIL LIMIT section on a circular clamp matching 7x7 mm rails. Rated to 120 kg max rider/supported weight (maxSystemWeightKg omitted because Fizik publishes a rider/supported weight limit rather than total bike-plus-rider system weight); do not stress with vertical loads > 1000 N. Operating temperature range: -10 C to +50 C. Not Link compatible. Interfaces omitted pending a multi-brand saddle_rail role."
+      "notes": "Per FIZIK_Saddles_en_it_de_pt_es_fr_jp_cn.pdf and Fizik saddle guide. The Tempo Argo R5 product specification table states 260 mm length for both 150 mm and 160 mm widths (the saddles-road collection FAQ states 265 mm generically for Argo). Anatomic center reference is marked at 75 mm saddle width. Recommended max rail clamp torque is 18 Nm (defer to seatpost manufacturer limit if lower); seatpost clamp requires > 30 mm clamp length (> 8 mm jaw contact at each end), smooth radiused edges, and clamping only within the straight RAIL LIMIT section on a circular clamp matching 7x7 mm rails. Rated to 120 kg max rider/supported weight (maxSystemWeightKg omitted because Fizik publishes a rider/supported weight limit rather than total bike-plus-rider system weight); do not stress with vertical loads > 1000 N. Operating temperature range: -10 C to +50 C. Not Link compatible. Interfaces omitted pending a multi-brand saddle_rail role."
     },
     "variants": [
       {
@@ -27,7 +27,7 @@
         "variantSpecs": "150mm width",
         "weightGrams": 241,
         "weightSource": "claimed",
-        "variantNote": "GTIN 8021890486561; Shopify variant 50672329261398 (Shopify JSON lists 575 g shipping weight)."
+        "variantNote": "GTIN 8021890486561."
       },
       {
         "id": "openbikespec.org/part/fizik/tempo-argo-r5-160mm",
@@ -36,7 +36,7 @@
         "variantSpecs": "160mm width",
         "weightGrams": 247,
         "weightSource": "claimed",
-        "variantNote": "GTIN 8021890486592; Shopify variant 50672329294166 (Shopify JSON lists 590 g shipping weight)."
+        "variantNote": "GTIN 8021890486592."
       }
     ]
   }

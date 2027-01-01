@@ -38,7 +38,7 @@
         "name": "FOX FLOAT X2 Factory Rear Shock (230x65mm)",
         "specs": "230mm eye-to-eye x 65mm stroke, standard eyelets, monotube damper with 12.7mm (0.5in) shaft, transverse reservoir, EVOL XV air sleeve (350 psi max, 16cc max volume spacers), 2-position Open/Firm climb lever, 4-way external HSC/LSC/HSR/LSR adjustments (VVC rebound), Kashima Coat",
         "sourceUrl": "https://tech.ridefox.com/bike/parts-drawings/3052/float-x2-part-information",
-        "notes": "MY26 monotube FOX FLOAT X2 Factory 230x65mm standard-eyelet configuration verified via FOX Bike Tech Help Center (parts-drawings/3052, spec-sheets/3095, and owners-manuals/3023). Uses 1cc and 2cc XV air volume spacers up to 16cc max for 47.5-65mm strokes, 350 psi (24.1 bar) max air pressure, and FOX 4 WT damper fluid (125-hour full service interval). Frame-specific mounting hardware sold separately. Weight and variant SKU omitted because FOX does not publish them on tech.ridefox.com specification documents.",
+        "notes": "MY26 monotube FOX FLOAT X2 Factory 230x65mm standard-eyelet configuration per FOX Bike Tech Help Center (parts-drawings/3052, spec-sheets/3095, owners-manuals/3023). Uses 1cc and 2cc XV air volume spacers up to 16cc max for 47.5-65mm strokes, 350 psi (24.1 bar) max air pressure, and FOX 4 WT damper fluid (125-hour full service interval). Frame-specific mounting hardware sold separately. Weight and variant SKU omitted because FOX does not publish them on tech.ridefox.com specification documents.",
         "interfaces": [
           {
             "role": "rear_shock",

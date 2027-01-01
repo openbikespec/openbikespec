@@ -20,7 +20,7 @@
       },
       "sourceUrl": "https://www.wtb.com/products/volt",
       "asOf": "2026-12-31",
-      "notes": "Verified via wtb.com/products/volt (including its inline Frequently Asked Questions / FAQPage JSON-LD section), wtb.com/pages/saddle-technology, and Saddle_USER_MANUAL_-_WTB2_10_2016.pdf. Claimed weights are published in the wtb.com/products/volt Specs table and (for the 11 active variants) embedded data-variant-sku-info JSON (Shopify volt.json lists 680 g / 1.5 lb uniformly across the 11 active variants as shipping weight; legacy variants W065-0581 and W065-0585 appear only in the Specs table). The wtb.com/products/volt inline FAQ section states all WTB saddles meet or exceed the ISO saddle standard (printed verbatim as 400 kN downward on tail, likely a unit typo for 400 N); maximum rider weight is unpublished. Interfaces omitted pending a multi-brand saddle_rail role (wtb.com/products/volt omits rail profile mm on active variants)."
+      "notes": "Per wtb.com/pages/saddle-technology and Saddle_USER_MANUAL_-_WTB2_10_2016.pdf. Claimed weights are from the official Specs table (legacy variants W065-0581 and W065-0585 appear in the Specs table only). The wtb.com/products/volt inline FAQ section states all WTB saddles meet or exceed the ISO saddle standard (printed verbatim as 400 kN downward on tail, likely a unit typo for 400 N); maximum rider weight is unpublished. Interfaces omitted pending a multi-brand saddle_rail role (wtb.com/products/volt omits rail profile mm on active variants)."
     },
     "variants": [
       {
@@ -57,7 +57,7 @@
         "variantSpecs": "Narrow 135mm width (69-101mm sit-bone range), Carbon 7mm x 9mm rails, Flex-Tuned Shell, DNA Padding",
         "weightGrams": 165,
         "weightSource": "claimed",
-        "variantNote": "Listed in wtb.com/products/volt Specs table; absent from active Shopify variant picker. Carbon-rail clamp torque limits per WTB Saddle User's Manual: 80 in-lbf (9.0 Nm) vertical-load clamp, 120 in-lbf (13.5 Nm) side-load clamp (consult seatpost manual and use the lower limit)."
+        "variantNote": "Listed in wtb.com/products/volt Specs table; not offered on the current product page. Carbon-rail clamp torque limits per WTB Saddle User's Manual: 80 in-lbf (9.0 Nm) vertical-load clamp, 120 in-lbf (13.5 Nm) side-load clamp (consult seatpost manual and use the lower limit)."
       },
       {
         "id": "openbikespec.org/part/wtb/volt-medium-steel",
@@ -84,7 +84,7 @@
         "variantSpecs": "Medium 142mm width (100-115mm sit-bone range), Titanium rails (Metal and matte black), Flex-Tuned Shell, DNA Padding",
         "weightGrams": 225,
         "weightSource": "claimed",
-        "variantNote": "Listed in wtb.com/products/volt Specs table (Flex-Tuned Shell); absent from active Shopify variant picker (superseded there by W065-0671 Fusion Form Titanium)."
+        "variantNote": "Listed in wtb.com/products/volt Specs table (Flex-Tuned Shell); not offered on the current product page (superseded by W065-0671 Fusion Form Titanium)."
       },
       {
         "id": "openbikespec.org/part/wtb/volt-medium-fusion-form-stainless",
@@ -103,7 +103,7 @@
         "variantSpecs": "Medium 142mm width (100-115mm sit-bone range), Titanium rails (Metal and matte black), Fusion Form Base with integrated underside tool mount, DNA Padding",
         "weightGrams": 225,
         "weightSource": "claimed",
-        "variantNote": "GTIN 714401656710. Supersedes W065-0585 in active Shopify variant picker."
+        "variantNote": "GTIN 714401656710. Supersedes W065-0585 on the current product page."
       },
       {
         "id": "openbikespec.org/part/wtb/volt-medium-fusion-form-carbon",

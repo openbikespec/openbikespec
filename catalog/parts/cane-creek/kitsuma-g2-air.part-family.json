@@ -36,7 +36,7 @@
             "spec": "205x60-trunnion"
           }
         ],
-        "notes": "Second-generation Kitsuma Air (G2, Black Trunnion variant SKU BCD2018) verified via canecreek.com/products/kitsuma-g2-air, Kitsuma_Manual_2025_04_01.pdf, and KITSUMA-AIR-USER-SPEC CAD drawing. Lower mounting hardware sold separately; rotatable air can (81.90mm max diameter at air valve). Weight omitted because Cane Creek publishes +/- 585 g (*varies by size) without tying it to 205x60mm trunnion."
+        "notes": "Second-generation Kitsuma Air (G2, Black Trunnion variant SKU BCD2018) per Kitsuma_Manual_2025_04_01.pdf and KITSUMA-AIR-USER-SPEC CAD drawing. Lower mounting hardware sold separately; rotatable air can (81.90mm max diameter at air valve). Weight omitted because Cane Creek publishes +/- 585 g (*varies by size) without tying it to 205x60mm trunnion."
       },
       {
         "id": "openbikespec.org/part/cane-creek/kitsuma-g2-air-210x55",
@@ -57,7 +57,7 @@
             "spec": "210x55"
           }
         ],
-        "notes": "Second-generation Kitsuma Air (G2, Black variant SKU BCD2004) verified via canecreek.com/products/kitsuma-g2-air, Kitsuma_Manual_2025_04_01.pdf, and KITSUMA-AIR-USER-SPEC CAD drawing. Frame-specific mounting hardware sold separately; rotatable air can (81.90mm max diameter at air valve). Weight omitted because Cane Creek publishes +/- 585 g (*varies by size) without tying it to 210x55mm."
+        "notes": "Second-generation Kitsuma Air (G2, Black variant SKU BCD2004) per Kitsuma_Manual_2025_04_01.pdf and KITSUMA-AIR-USER-SPEC CAD drawing. Frame-specific mounting hardware sold separately; rotatable air can (81.90mm max diameter at air valve). Weight omitted because Cane Creek publishes +/- 585 g (*varies by size) without tying it to 210x55mm."
       },
       {
         "id": "openbikespec.org/part/cane-creek/kitsuma-g2-air-230x60",
@@ -78,7 +78,7 @@
             "spec": "230x60"
           }
         ],
-        "notes": "Second-generation Kitsuma Air (G2, Black variant SKU BCD2006) verified via canecreek.com/products/kitsuma-g2-air, Kitsuma_Manual_2025_04_01.pdf, and KITSUMA-AIR-USER-SPEC CAD drawing. Frame-specific mounting hardware sold separately; rotatable air can (81.90mm max diameter at air valve). Weight omitted because Cane Creek publishes +/- 585 g (*varies by size) without tying it to 230x60mm."
+        "notes": "Second-generation Kitsuma Air (G2, Black variant SKU BCD2006) per Kitsuma_Manual_2025_04_01.pdf and KITSUMA-AIR-USER-SPEC CAD drawing. Frame-specific mounting hardware sold separately; rotatable air can (81.90mm max diameter at air valve). Weight omitted because Cane Creek publishes +/- 585 g (*varies by size) without tying it to 230x60mm."
       },
       {
         "id": "openbikespec.org/part/cane-creek/kitsuma-g2-air-230x65",
@@ -98,7 +98,7 @@
             "spec": "230x65"
           }
         ],
-        "notes": "Second-generation Kitsuma Air (G2, Black variant SKU BCD2008) verified via canecreek.com/products/kitsuma-g2-air, Kitsuma_Manual_2025_04_01.pdf, and KITSUMA-AIR-USER-SPEC CAD drawing. Frame-specific mounting hardware sold separately; rotatable air can (81.90mm max diameter at air valve). Weight omitted because Cane Creek publishes +/- 585 g (*varies by size) without tying it to 230x65mm."
+        "notes": "Second-generation Kitsuma Air (G2, Black variant SKU BCD2008) per Kitsuma_Manual_2025_04_01.pdf and KITSUMA-AIR-USER-SPEC CAD drawing. Frame-specific mounting hardware sold separately; rotatable air can (81.90mm max diameter at air valve). Weight omitted because Cane Creek publishes +/- 585 g (*varies by size) without tying it to 230x65mm."
       }
     ]
   }

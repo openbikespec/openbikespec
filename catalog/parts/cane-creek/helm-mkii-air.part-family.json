@@ -77,7 +77,7 @@
           "axleToCrownMm": 563,
           "travelMm": 150
         },
-        "notes": "Verified via canecreek.com/pages/forks-product-support, HelmMKII_UserManual_04_03_2025.pdf (AAG0632_Rev2), SP-HELM-005-50hr-Service PDF, Helm-Fender-8.5x11 PDF, and Cane Creek Support KB. Axle-to-crown is 563 mm at 150 mm travel (573 mm at 160 mm, proportional to travel change); max tire diameters 749 mm (29\") and 739 mm (27.5+\"). Requires proprietary D-LOC 15x110mm thru-axle; max 30 mm spacers below stem. Select Hope Tech calipers require a 200 mm rotor with adapter rather than native 180 mm. Max rotor size, variant SKU, and origin omitted as unpublished on official support docs; weight omitted because FAQ lists 2080 g without specifying wheel size or travel."
+        "notes": "Per HelmMKII_UserManual_04_03_2025.pdf (AAG0632_Rev2). Axle-to-crown is 563 mm at 150 mm travel (573 mm at 160 mm, proportional to travel change); max tire diameters 749 mm (29\") and 739 mm (27.5+\"). Requires proprietary D-LOC 15x110mm thru-axle; max 30 mm spacers below stem. Select Hope Tech calipers require a 200 mm rotor with adapter rather than native 180 mm. Max rotor size, variant SKU, and origin omitted as unpublished on official support docs; weight omitted because FAQ lists 2080 g without specifying wheel size or travel."
       },
       {
         "id": "openbikespec.org/part/cane-creek/helm-mkii-air-29-160mm-44mm",
@@ -87,7 +87,7 @@
           "axleToCrownMm": 573,
           "travelMm": 160
         },
-        "notes": "Verified via canecreek.com/pages/forks-product-support, HelmMKII_UserManual_04_03_2025.pdf (AAG0632_Rev2), SP-HELM-005-50hr-Service PDF, Helm-Fender-8.5x11 PDF, and Cane Creek Support KB. Axle-to-crown is 573 mm at 160 mm travel; max tire diameters 749 mm (29\") and 739 mm (27.5+\"). Requires proprietary D-LOC 15x110mm thru-axle; max 30 mm spacers below stem. Select Hope Tech calipers require a 200 mm rotor with adapter rather than native 180 mm. Max rotor size, variant SKU, and origin omitted as unpublished on official support docs; weight omitted because FAQ lists 2080 g without specifying wheel size or travel."
+        "notes": "Per HelmMKII_UserManual_04_03_2025.pdf (AAG0632_Rev2). Axle-to-crown is 573 mm at 160 mm travel; max tire diameters 749 mm (29\") and 739 mm (27.5+\"). Requires proprietary D-LOC 15x110mm thru-axle; max 30 mm spacers below stem. Select Hope Tech calipers require a 200 mm rotor with adapter rather than native 180 mm. Max rotor size, variant SKU, and origin omitted as unpublished on official support docs; weight omitted because FAQ lists 2080 g without specifying wheel size or travel."
       }
     ]
   }

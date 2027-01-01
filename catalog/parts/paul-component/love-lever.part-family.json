@@ -32,7 +32,7 @@
       },
       "sourceUrl": "https://www.paulcomp.com/shop/components/brake-levers/long-pull/love-lever/",
       "asOf": "2026-12-31",
-      "notes": "Long-pull cable actuation for linear-pull / V-brakes and long-pull mechanical disc brakes (such as Paul Motolite and Klamper Long Pull). Technical Information lists 125 g (Compact) and 137 g (2.5) without printing the word \"pair\"; WooCommerce variation weight_html values corroborate these as pair weights (125 g = 4.41 oz and 137 g = 4.83 oz both exceed the 3 oz / 85.0 g single Left/Right weight_html, while Compact Pair is 5 oz for Black, Polished, and Silver or 6 oz for the other 7 finishes, and all 2.5 Pair variations are 6 oz). Also sold as single Left or Right levers in Anodized or Polished finishes; variation SKUs depend on lever length, side, and finish (JSON-LD sku 1263 is the WooCommerce parent product ID, not a variant SKU)."
+      "notes": "Long-pull cable actuation for linear-pull / V-brakes and long-pull mechanical disc brakes (such as Paul Motolite and Klamper Long Pull). Published weights are pair weights (125 g Compact, 137 g 2.5); single Left and Right levers are also sold individually in Anodized or Polished finishes, with SKUs varying by lever length, side, and finish."
     },
     "variants": [
       {
@@ -41,7 +41,7 @@
         "variantSpecs": "Compact 2-finger blade (51 mm lever length from end of lever to outside of clamp), suited for BMX, single-speed, and trigger shifters",
         "weightGrams": 125,
         "weightSource": "claimed",
-        "variantNote": "Compact 51 mm lever length per PCE_lovelever_INSTRUCTIONS.pdf. Claimed weight 125 g (pair; Technical Information omits \"pair\", corroborated by WooCommerce variation weight_html). Technical Information lists anodized colors Black, Purple, Pink, Blue, Gold, Green, Red, Orange, and Silver; variation table also includes Polished (using truncated token POLISH: 060POLISH Pair, 061POLISH Right, 062POLISH Left) and right-only Pewter (061PEWTER; no 060PEWTER Pair or 062PEWTER Left). Anodized colors follow Pair 060<COLOR>, Right 061<COLOR>, Left 062<COLOR> (for example, 060BLACK)."
+        "variantNote": "Compact 51 mm lever length per PCE_lovelever_INSTRUCTIONS.pdf. Claimed weight 125 g (pair). Technical Information lists anodized colors Black, Purple, Pink, Blue, Gold, Green, Red, Orange, and Silver; variation table also includes Polished (using truncated token POLISH: 060POLISH Pair, 061POLISH Right, 062POLISH Left) and right-only Pewter (061PEWTER; no 060PEWTER Pair or 062PEWTER Left). Anodized colors follow Pair 060<COLOR>, Right 061<COLOR>, Left 062<COLOR> (for example, 060BLACK)."
       },
       {
         "id": "openbikespec.org/part/paul-component/love-lever-2-5",
@@ -49,7 +49,7 @@
         "variantSpecs": "2.5 / 3-finger blade (70 mm lever length from end of lever to outside of clamp), suited for larger hands and grip shifters",
         "weightGrams": 137,
         "weightSource": "claimed",
-        "variantNote": "2.5 / 3-finger 70 mm lever length per PCE_lovelever_INSTRUCTIONS.pdf. Claimed weight 137 g (pair; Technical Information omits \"pair\", corroborated by WooCommerce variation weight_html). Technical Information lists anodized colors Black, Purple, and Silver; variation table also includes Polished (using truncated token POLISH: 065POLISH Pair, 066POLISH Right, 067POLISH Left) and left-only Pewter (067PEWTER, pre-order 7-14 days for anodizing; no 065PEWTER Pair or 066PEWTER Right). Anodized colors follow Pair 065<COLOR>, Right 066<COLOR>, Left 067<COLOR> (for example, 065BLACK)."
+        "variantNote": "2.5 / 3-finger 70 mm lever length per PCE_lovelever_INSTRUCTIONS.pdf. Claimed weight 137 g (pair). Technical Information lists anodized colors Black, Purple, and Silver; variation table also includes Polished (using truncated token POLISH: 065POLISH Pair, 066POLISH Right, 067POLISH Left) and left-only Pewter (067PEWTER, pre-order 7-14 days for anodizing; no 065PEWTER Pair or 066PEWTER Right). Anodized colors follow Pair 065<COLOR>, Right 066<COLOR>, Left 067<COLOR> (for example, 065BLACK)."
       }
     ]
   }

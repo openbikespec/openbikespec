@@ -43,6 +43,6 @@
     },
     "sourceUrl": "https://chrisking.com/pages/support",
     "asOf": "2026-12-26",
-    "notes": "Verified via Chris King Bottom Bracket Manual (chrisking_bb_manual_2025.pdf, r2.6 01/25), BB Fit Guide (bb_fit_guide_2024.pdf), and chrisking.com/pages/support (Portland, OR manufacture). Weight and colorway/bearing SKUs omitted because not published in the official manual. Fit Kits are sold separately (#1 for Road DUB on 85.5/86.5mm; #5 for 30mm road spindles on 85.5/86.5mm). Also supports 73mm T47 narrow 30mm cranks (Fit Kit #5; 73mm DUB shells require external ThreadFit T47 30x) and 92mm / 92mm Super Boost T47 MTB DUB (Fit Kit #1 plus PBB092/PBB081); T47-73 and T47-92 are omitted from interfaces to avoid false DUB passes and because T47-92 is not in the v0.1 registry."
+    "notes": "Per Chris King Bottom Bracket Manual (chrisking_bb_manual_2025.pdf, r2.6 01/25) and BB Fit Guide (bb_fit_guide_2024.pdf); Portland, OR manufacture. Weight and colorway/bearing SKUs omitted because not published in the official manual. Fit Kits are sold separately (#1 for Road DUB on 85.5/86.5mm; #5 for 30mm road spindles on 85.5/86.5mm). Also supports 73mm T47 narrow 30mm cranks (Fit Kit #5; 73mm DUB shells require external ThreadFit T47 30x) and 92mm / 92mm Super Boost T47 MTB DUB (Fit Kit #1 plus PBB092/PBB081); T47-73 and T47-92 are omitted from interfaces to avoid false DUB passes and because T47-92 is not in the v0.1 registry."
   }
 }

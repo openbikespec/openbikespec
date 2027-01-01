@@ -136,7 +136,7 @@
       },
       "sourceUrl": "https://www.wildebikes.com/products/supertramp",
       "asOf": "2026-12-30",
-      "notes": "2nd-gen (Dirt Champagne) Wilde Supertramp steel ATB/bikepacking frame built with Wilde TLC seamless double-butted 4130 chromoly tubing (Founderland, Taichung, Taiwan), phosphate dipped, E.D. coated, and wet painted; 3-year limited original-owner warranty. Paired with the segmented Supertramp Steel Fork via stockForkId (450mm A2C, 50mm offset; published trail 84mm across all sizes). Uses modular downtube cable guides (Paragon Machine Works compatible) for AXS, 1x, or dropper routing plus full-loop braze-on stay guides. Standover measured with a 2.25 in tire. Seat tube lengths are center-to-center (seatTubeLengthCcMm; center-to-top unpublished). Bare frame and frameset weights are unpublished (Shopify 15.0 lb is shipping weight; complete Shimano Deore M6100 1x12 bike is 28.2 lb / ~12,791 g). Earlier 1st-gen (Sparkly Green / Grey) frames used a non-UDH derhangermaxway hanger, ZS44 headset, and M12x1.5 x 178mm rear thru-axle."
+      "notes": "2nd-gen (Dirt Champagne) Wilde Supertramp steel ATB/bikepacking frame built with Wilde TLC seamless double-butted 4130 chromoly tubing (Founderland, Taichung, Taiwan), phosphate dipped, E.D. coated, and wet painted; 3-year limited original-owner warranty. Paired with the segmented Supertramp Steel Fork via stockForkId (450mm A2C, 50mm offset; published trail 84mm across all sizes). Uses modular downtube cable guides (Paragon Machine Works compatible) for AXS, 1x, or dropper routing plus full-loop braze-on stay guides. Standover measured with a 2.25 in tire. Seat tube lengths are center-to-center (seatTubeLengthCcMm; center-to-top unpublished). Bare frame and frameset weights are unpublished (complete Shimano Deore M6100 1x12 bike is 28.2 lb / ~12,791 g). Earlier 1st-gen (Sparkly Green / Grey) frames used a non-UDH derhangermaxway hanger, ZS44 headset, and M12x1.5 x 178mm rear thru-axle."
     },
     "variants": [
       {
@@ -165,7 +165,7 @@
             "maxTireWidthMm": 66
           }
         ],
-        "variantNote": "Designed around 27.5 / 650b (584mm BSD) wheels with 430mm chainstays, 63mm BB drop, and 68.5 deg head tube angle; 66mm is carried over from the published 29 x 2.6 in clearance because Clearance.maxTireWidthMm is required and no separate 27.5 in rear tire width is published (exact X-Small width limit is unverified). Head tube extension: 49mm; published trail: 84mm. Frameset SKU omitted (null in Shopify JSON)."
+        "variantNote": "Designed around 27.5 / 650b (584mm BSD) wheels with 430mm chainstays, 63mm BB drop, and 68.5 deg head tube angle; 66mm is carried over from the published 29 x 2.6 in clearance because Clearance.maxTireWidthMm is required and no separate 27.5 in rear tire width is published (exact X-Small width limit is unverified). Head tube extension: 49mm; published trail: 84mm. Frameset SKU unpublished."
       },
       {
         "id": "openbikespec.org/frame/wilde/supertramp/gen2/small",

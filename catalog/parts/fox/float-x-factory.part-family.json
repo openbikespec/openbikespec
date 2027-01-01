@@ -32,7 +32,7 @@
         ],
         "sourceUrl": "https://tech.ridefox.com/bike/parts-drawings/1132/float-x-part-information",
         "asOf": "2026-12-27",
-        "notes": "2022-2027 FOX FLOAT X Factory 185x52.5mm metric trunnion rear shock verified via FOX Bike Tech Help Center (parts-drawings/1132 and spec-sheets/2821 CAD drawing FLOAT-X-Trunnion.jpg: 54mm trunnion width, 2x M10x1 threads; stock shock on Giant Trance X Advanced 0). Size-specific Kashima assemblies: shaft 230-45-402, rebound rod 210-84-402, air sleeve 806-29-812-KIT, body 209-95-102; uses 803-01-937 clip-together air volume tuning kit, 150 psi +/- 10 psi IFP nitrogen charge, FOX 4 WT damper fluid, FOX 20 WT Gold air chamber oil, and 125-hour full service interval. Frame-specific lower mounting hardware sold separately. Weight and variant SKU omitted because FOX does not publish them on tech.ridefox.com specification documents."
+        "notes": "2022-2027 FOX FLOAT X Factory 185x52.5mm metric trunnion rear shock per FOX Bike Tech Help Center (parts-drawings/1132, spec-sheets/2821 FLOAT-X-Trunnion.jpg: 54mm trunnion width, 2x M10x1 threads; stock shock on Giant Trance X Advanced 0). Size-specific Kashima assemblies: shaft 230-45-402, rebound rod 210-84-402, air sleeve 806-29-812-KIT, body 209-95-102; uses 803-01-937 clip-together air volume tuning kit, 150 psi +/- 10 psi IFP nitrogen charge, FOX 4 WT damper fluid, FOX 20 WT Gold air chamber oil, and 125-hour full service interval. Frame-specific lower mounting hardware sold separately. Weight and variant SKU omitted because FOX does not publish them on tech.ridefox.com specification documents."
       },
       {
         "id": "openbikespec.org/part/fox/float-x-factory-185x55-trunnion",
@@ -117,7 +117,7 @@
         ],
         "sourceUrl": "https://tech.ridefox.com/bike/parts-drawings/1132/float-x-part-information",
         "asOf": "2026-12-28",
-        "notes": "2022-2027 FOX FLOAT X Factory 230x57.5mm standard-eyelet metric rear shock verified via FOX Bike Tech Help Center (parts-drawings/1132; stock shock on Santa Cruz Hightower CC v4 frameset and top Carbon CC builds). Size-specific Kashima assemblies: shaft 230-45-403 (803-04-457), rebound rod 210-84-403, air sleeve 806-29-813-KIT, body 209-95-103; standard eyelet assembly 808-17-435-KIT with 2-position lever 808-17-472-KIT. Uses 803-01-937 clip-together air volume tuning kit (0.1 in^3 increments), 150 psi +/- 10 psi IFP nitrogen charge, FOX 4 WT damper fluid, FOX 20 WT Gold air chamber oil, and 125-hour full service interval. Frame-specific mounting hardware sold separately. Weight and variant SKU omitted because FOX does not publish size-specific weights or SKUs on tech.ridefox.com specification documents."
+        "notes": "2022-2027 FOX FLOAT X Factory 230x57.5mm standard-eyelet metric rear shock per FOX Bike Tech Help Center (parts-drawings/1132; stock shock on Santa Cruz Hightower CC v4 frameset and top Carbon CC builds). Size-specific Kashima assemblies: shaft 230-45-403 (803-04-457), rebound rod 210-84-403, air sleeve 806-29-813-KIT, body 209-95-103; standard eyelet assembly 808-17-435-KIT with 2-position lever 808-17-472-KIT. Uses 803-01-937 clip-together air volume tuning kit (0.1 in^3 increments), 150 psi +/- 10 psi IFP nitrogen charge, FOX 4 WT damper fluid, FOX 20 WT Gold air chamber oil, and 125-hour full service interval. Frame-specific mounting hardware sold separately. Weight and variant SKU omitted because FOX does not publish size-specific weights or SKUs on tech.ridefox.com specification documents."
       }
     ]
   }

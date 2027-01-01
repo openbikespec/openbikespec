@@ -45,7 +45,7 @@
         "stem": {
           "lengthMm": 40
         },
-        "notes": "Current successor to the discontinued Race Face Turbine R 35 Stem. Verified via raceface.com/products/turbine-stem, engineering drawing 611-40-023 Rev A, and Stem Owner's Guide 605-50-008 Rev B. Claimed weight 125 g per drawing 611-40-023 Rev A (web spec table lists 126 g for 40 mm). Bar bore centered at 21 mm of 42 mm stack height (0 mm offset). Variant SKU omitted because SKUs vary across 8 anodized colorways (Black 40 mm: 947-00-021-01)."
+        "notes": "Current successor to the discontinued Race Face Turbine R 35 Stem. Per engineering drawing 611-40-023 Rev A and Stem Owner's Guide 605-50-008 Rev B. Claimed weight 125 g per drawing 611-40-023 Rev A (web spec table lists 126 g for 40 mm). Bar bore centered at 21 mm of 42 mm stack height (0 mm offset). Variant SKU omitted because SKUs vary across 8 anodized colorways (Black 40 mm: 947-00-021-01)."
       },
       {
         "id": "openbikespec.org/part/race-face/turbine-stem-35mm-50mm",
@@ -56,7 +56,7 @@
         "stem": {
           "lengthMm": 50
         },
-        "notes": "Current successor to the discontinued Race Face Turbine R 35 Stem. Verified via raceface.com/products/turbine-stem, engineering drawing 611-40-023 Rev A, and Stem Owner's Guide 605-50-008 Rev B. Claimed weight 135 g per drawing 611-40-023 Rev A. Bar bore centered at 21 mm of 42 mm stack height (0 mm offset). Variant SKU omitted because SKUs vary across 8 anodized colorways (Black 50 mm: 947-00-022-01)."
+        "notes": "Current successor to the discontinued Race Face Turbine R 35 Stem. Per engineering drawing 611-40-023 Rev A and Stem Owner's Guide 605-50-008 Rev B. Claimed weight 135 g per drawing 611-40-023 Rev A. Bar bore centered at 21 mm of 42 mm stack height (0 mm offset). Variant SKU omitted because SKUs vary across 8 anodized colorways (Black 50 mm: 947-00-022-01)."
       }
     ]
   }

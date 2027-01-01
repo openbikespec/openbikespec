@@ -104,8 +104,8 @@ describe('Velocity Cliffhanger rim family', () => {
       ]);
     }
 
-    expect(ch24_32.notes).toContain('Shopify variant JSON lists 600 g');
-    expect(ch24_36.notes).toContain('Shopify variant JSON lists 600 g');
+    expect(ch24_32.notes).toContain('Rim Specs table lists 530.0 g');
+    expect(ch24_36.notes).toContain('Rim Specs table lists 530.0 g');
   });
 
   it('accepts valid 700c, 650b, 26", 24", and 20" builds across matching hubs, tires, and frames', () => {
