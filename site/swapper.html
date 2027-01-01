@@ -1790,19 +1790,22 @@
         if (pos === 'front' && (role === 'axle' || role === 'wheel_bsd' || role === 'brake_mount')) {
           return 'headtube';
         }
-        if (role === 'headset' || role === 'steerer' || role === 'fork' || role === 'handlebar_clamp' || role === 'stem' || code.startsWith('FORK_') || code.startsWith('HEADSET_') || code.startsWith('UNCHECKED_FRONT')) {
+        if (role === 'headset' || role === 'steerer' || role === 'crown_race' || role === 'control_clamp' || role === 'fork' || role === 'handlebar_clamp' || role === 'stem' || code.startsWith('FORK_') || code.startsWith('HEADSET_') || code.startsWith('UNCHECKED_FRONT')) {
           return 'headtube';
         }
-        if (role === 'bottom_bracket' || role === 'crank_spindle' || role === 'drivetrain' || role === 'front_derailleur_mount' || role === 'chain_profile' || code.includes('BB_') || code.includes('CRANK') || code.includes('CHAINRING') || code.includes('CHAINLINE')) {
+        if (role === 'shift_actuation') {
+          return pos === 'front' ? 'bb' : 'hub';
+        }
+        if (role === 'bottom_bracket' || role === 'crank_spindle' || role === 'drivetrain' || role === 'front_derailleur' || role === 'front_derailleur_mount' || role === 'chain_profile' || code.includes('BB_') || code.includes('CRANK') || code.includes('CHAINRING') || code.includes('CHAINLINE')) {
           return 'bb';
         }
         if ((role === 'axle' || role === 'wheel_bsd') && (pos === 'rear' || !pos)) {
           return 'hub';
         }
-        if (role === 'freehub' || role === 'derailleur_hanger' || role === 'cassette' || role === 'shifter_pull' || code.includes('FREEHUB') || code.includes('HUB') || code.includes('AXLE')) {
+        if (role === 'freehub' || role === 'cassette_indexing' || role === 'derailleur_hanger' || role === 'cassette' || code.includes('FREEHUB') || code.includes('HUB') || code.includes('AXLE')) {
           return 'hub';
         }
-        if (role === 'brake_mount' || role === 'rotor_mount' || role === 'brake_actuation' || role === 'rotor_diameter' || code.includes('BRAKE') || code.includes('ROTOR')) {
+        if (role === 'brake_mount' || role === 'rotor_mount' || role === 'brake_actuation' || role === 'brake_rotor' || role === 'rotor_diameter' || code.includes('BRAKE') || code.includes('ROTOR')) {
           return 'brake';
         }
         if (text.includes('TIRE')) return pos === 'front' ? 'headtube' : 'clearance';
