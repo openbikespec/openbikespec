@@ -22,6 +22,36 @@ export type BundleCompatibilityStatus =
   | 'mismatch'
   | 'unknown';
 
+export const COMPATIBILITY_WARNING_CODES = [
+  'ROTOR_POSITION_LIMIT',
+  'SEATPOST_FULL_INSERTION',
+  'TIRE_POSITION_CLEARANCE',
+  'TIRE_RIM_WIDTH_RECOMMENDATION',
+  'ROTOR_THICKNESS_RECOMMENDATION',
+  'FREEHUB_SPACER_REQUIRED',
+  'CRANK_SPINDLE_SPACER_REQUIRED',
+  'FRONT_DERAILLEUR_CHAINLINE',
+  'UNDECLARED_WHEEL_SIZE',
+  'UNCHECKED_FRONT_WITHOUT_FORK',
+  'DRIVETRAIN_MIN_LOW_COG',
+  'HOOKLESS_COMPATIBILITY_UNVERIFIED',
+  'DROPPER_EXTERNAL_ON_INTERNAL',
+  'MIXED_WHEEL_TIRE_COVERAGE',
+  'FORK_TRAVEL_BELOW_MIN',
+  'FRAME_CHAINLINE_RANGE',
+  'FRAME_MIN_SEATPOST_INSERTION',
+] as const;
+
+export const VERDICT_DESCRIPTIONS: Readonly<Record<BundleCompatibilityStatus, string>> = {
+  compatible:
+    'Every part matched at least one check with no hard conflicts; warnings may still apply.',
+  no_known_conflicts:
+    'No hard conflicts, but at least one part had no published interface to check.',
+  mismatch:
+    'At least one overlapping interface, mating pair, or dimensional limit conflicts.',
+  unknown: 'Not enough published interface data to evaluate the build.',
+};
+
 export interface InterfaceRoleComparison {
   key: string;
   role: string;
@@ -562,24 +592,7 @@ export interface CompatibilityPart {
 export interface CompatibilityWarning {
   partName: string;
   peerPartName?: string;
-  code:
-    | 'ROTOR_POSITION_LIMIT'
-    | 'SEATPOST_FULL_INSERTION'
-    | 'TIRE_POSITION_CLEARANCE'
-    | 'TIRE_RIM_WIDTH_RECOMMENDATION'
-    | 'ROTOR_THICKNESS_RECOMMENDATION'
-    | 'FREEHUB_SPACER_REQUIRED'
-    | 'CRANK_SPINDLE_SPACER_REQUIRED'
-    | 'FRONT_DERAILLEUR_CHAINLINE'
-    | 'UNDECLARED_WHEEL_SIZE'
-    | 'UNCHECKED_FRONT_WITHOUT_FORK'
-    | 'DRIVETRAIN_MIN_LOW_COG'
-    | 'HOOKLESS_COMPATIBILITY_UNVERIFIED'
-    | 'DROPPER_EXTERNAL_ON_INTERNAL'
-    | 'MIXED_WHEEL_TIRE_COVERAGE'
-    | 'FORK_TRAVEL_BELOW_MIN'
-    | 'FRAME_CHAINLINE_RANGE'
-    | 'FRAME_MIN_SEATPOST_INSERTION';
+  code: (typeof COMPATIBILITY_WARNING_CODES)[number];
   message: string;
 }
 
