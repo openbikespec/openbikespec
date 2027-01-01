@@ -1439,10 +1439,10 @@
             </div>
             <div class="term-cell">
               <h3 class="term-title">Compatibility verdicts</h3>
-              <p class="term-body"><span class="verdict-ok">compatible</span>: every part matched at least one check with no hard conflicts (warnings may still apply).</p>
-              <p class="term-body"><span class="verdict-warn">no_known_conflicts</span>: no hard conflicts, but at least one part had no published interface to check.</p>
-              <p class="term-body"><span class="verdict-err">mismatch</span>: at least one physical or safety conflict prevents fit.</p>
-              <p class="term-body"><code>unknown</code>: not enough published interface data to evaluate the build.</p>
+              <p class="term-body"><span class="verdict-ok">compatible</span>: Every part matched at least one check with no hard conflicts; warnings may still apply.</p>
+              <p class="term-body"><span class="verdict-warn">no_known_conflicts</span>: No hard conflicts, but at least one part had no published interface to check.</p>
+              <p class="term-body"><span class="verdict-err">mismatch</span>: At least one overlapping interface, mating pair, or dimensional limit conflicts.</p>
+              <p class="term-body"><code>unknown</code>: Not enough published interface data to evaluate the build.</p>
             </div>
             <div class="term-cell">
               <h3 class="term-title">Wheel envelope and clearances</h3>
@@ -1509,34 +1509,7 @@
     </div>
 
     <script type="module">
-      const ROLE_ZONE = {
-        handlebar_clamp: 'cockpit',
-        control_clamp: 'cockpit',
-        steerer: 'cockpit',
-        headset: 'cockpit',
-        crown_race: 'cockpit',
-        seatpost: 'seat',
-        rear_shock: 'seat',
-        bottom_bracket: 'bb',
-        crank_spindle: 'bb',
-        front_derailleur_mount: 'bb',
-        wheel_bsd: 'wheels',
-        spoke_holes: 'wheels',
-        axle: 'wheels',
-        freehub: 'drivetrain',
-        cassette_indexing: 'drivetrain',
-        derailleur_hanger: 'drivetrain',
-        chain_profile: 'drivetrain',
-        shift_actuation: 'drivetrain',
-        brake_mount: 'brakes',
-        rotor_mount: 'brakes',
-        brake_actuation: 'brakes',
-      };
-
-      const ROLE_NOTES = {
-        wheel_bsd: ' (for example, 700c / 29" = 622, 650b / 27.5" = 584, 26" = 559, 20" = 406)',
-        headset: ' Format: cup type + bore ID / steerer or crown race OD (for example, ZS44/28.6 = ZeroStack, 44mm bore, 28.6mm steerer).',
-      };
+      import { ROLE_ZONE, ROLE_NOTES } from './js/roleZones.js';
 
       const JOINT_DIAGRAMS = {
         handlebar_clamp: `<svg viewBox="0 0 132 82" aria-hidden="true">

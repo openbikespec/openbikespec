@@ -555,7 +555,7 @@ const verdict = evaluateBuildCompatibility(buildParts, { frame, stockFork });
             <dl class="status-grid">
               <div class="status-cell">
                 <dt class="status-key--ok">compatible</dt>
-                <dd>Every part matched at least one check with no hard conflicts; warnings (such as spacer requirements) can still apply.</dd>
+                <dd>Every part matched at least one check with no hard conflicts; warnings may still apply.</dd>
               </div>
               <div class="status-cell">
                 <dt class="status-key--warn">no_known_conflicts</dt>
@@ -563,7 +563,7 @@ const verdict = evaluateBuildCompatibility(buildParts, { frame, stockFork });
               </div>
               <div class="status-cell">
                 <dt class="status-key--err">mismatch</dt>
-                <dd>One or more interfaces have a hard mechanical conflict in <code>mismatches</code>.</dd>
+                <dd>At least one overlapping interface, mating pair, or dimensional limit conflicts.</dd>
               </div>
               <div class="status-cell">
                 <dt>unknown</dt>
