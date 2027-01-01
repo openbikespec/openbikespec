@@ -1,0 +1,70 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "tokens": [
+    {
+      "id": "catalog-families",
+      "pattern": "\\bcatalog-families\\b",
+      "flags": "i",
+      "replacedBy": "catalog-v0.1.json",
+      "reason": "The separate catalog-families index was retired in favor of a single flat catalog-v0.1.json index."
+    },
+    {
+      "id": "both-catalog-indexes",
+      "pattern": "both catalog indexes",
+      "flags": "i",
+      "replacedBy": "catalog-v0.1.json",
+      "reason": "Only one compiled catalog index (catalog-v0.1.json) is published."
+    },
+    {
+      "id": "hydraulic-dot",
+      "pattern": "\\bhydraulic_dot\\b",
+      "flags": "",
+      "replacedBy": "hydraulic_dot_sram / hydraulic_dot_hope / hydraulic_dot_hayes",
+      "reason": "The generic hydraulic_dot token was split into brand-specific DOT actuation tokens.",
+      "allowFiles": [
+        "src/__tests__/validator.test.ts"
+      ]
+    },
+    {
+      "id": "shimano-linkglide-11-mech",
+      "pattern": "\\bshimano_linkglide_11_mech\\b",
+      "flags": "",
+      "replacedBy": "shimano_cues_linkglide",
+      "reason": "The shimano_linkglide_11_mech token was replaced by shimano_cues_linkglide.",
+      "allowFiles": [
+        "src/__tests__/validator.test.ts"
+      ]
+    },
+    {
+      "id": "shifter-pull",
+      "pattern": "\\bshifter_pull\\b",
+      "flags": "",
+      "replacedBy": "shift_actuation",
+      "reason": "The shifter_pull role was renamed to shift_actuation."
+    },
+    {
+      "id": "stale-frame-count",
+      "pattern": "\\b(?:49|249) frames\\b",
+      "flags": "i",
+      "reason": "Stale hardcoded pre-v0.7 frame count."
+    },
+    {
+      "id": "stale-part-count",
+      "pattern": "\\b(?:432|581) parts\\b",
+      "flags": "i",
+      "reason": "Stale hardcoded pre-v0.7 part count."
+    },
+    {
+      "id": "stale-bundle-count",
+      "pattern": "\\b(?:19|25) bundles\\b",
+      "flags": "i",
+      "reason": "Stale hardcoded pre-v0.7 bundle count."
+    },
+    {
+      "id": "stale-role-count",
+      "pattern": "\\b(?:28|29) roles\\b",
+      "flags": "i",
+      "reason": "Stale hardcoded pre-v0.7 role count."
+    }
+  ]
+}
