@@ -106,7 +106,7 @@
       },
       "sourceUrl": "https://www.transitionbikes.com/Bikes/Spur",
       "asOf": "2026-12-25",
-      "notes": "Transition Spur V2 (2026) carbon flexstay frame, 120mm rear travel, optimized for 130mm fork (541mm A2C, 44mm offset; 120-140mm travel compatible, 42-44mm SBG offset). C.H.I.P.S."
+      "notes": "Transition Spur V2 (2026) carbon flexstay frame, 120mm rear travel, optimized for 130mm fork (541mm A2C, 44mm offset; 120-140mm travel compatible, 42-44mm SBG offset). 55mm chainline, ISCG-05 chainguide mount, 37mm seat clamp, B.O.O.M. Box downtube storage, FSA No.42/48/ACB headset included with frameset. Bare frame weight unpublished (5.6 lbs / 2.54 kg claimed for Size MD frameset with FOX FLOAT SL Factory shock and headset)."
     },
     "variants": [
       {
@@ -138,7 +138,7 @@
             }
           }
         ],
-        "variantNote": "flip-chip High setting; effective seat tube angle measured at 600mm saddle height. Max rear tire 29x2.4 in (61mm). 55mm chainline, ISCG-05 chainguide mount, 37mm seat clamp, B.O.O.M. Box downtube storage, FSA No.42/48/ACB headset included with frameset. Bare frame weight unpublished (5.6 lbs / 2.54 kg claimed for Size MD frameset with FOX FLOAT SL Factory shock and headset)."
+        "variantNote": "C.H.I.P.S. flip-chip High setting; effective seat tube angle measured at 600mm saddle height. Max rear tire 29x2.4 in (61mm)."
       },
       {
         "id": "openbikespec.org/frame/transition/spur/v2/sm-low",
@@ -169,7 +169,7 @@
             }
           }
         ],
-        "variantNote": "flip-chip Low setting; effective seat tube angle measured at 600mm saddle height. Max rear tire 29x2.4 in (61mm). 55mm chainline, ISCG-05 chainguide mount, 37mm seat clamp, B.O.O.M. Box downtube storage, FSA No.42/48/ACB headset included with frameset. Bare frame weight unpublished (5.6 lbs / 2.54 kg claimed for Size MD frameset with FOX FLOAT SL Factory shock and headset)."
+        "variantNote": "C.H.I.P.S. flip-chip Low setting; effective seat tube angle measured at 600mm saddle height. Max rear tire 29x2.4 in (61mm)."
       },
       {
         "id": "openbikespec.org/frame/transition/spur/v2/md-high",
@@ -200,7 +200,7 @@
             }
           }
         ],
-        "variantNote": "flip-chip High setting; effective seat tube angle measured at 660mm saddle height. Max rear tire 29x2.4 in (61mm). 55mm chainline, ISCG-05 chainguide mount, 37mm seat clamp, B.O.O.M. Box downtube storage, FSA No.42/48/ACB headset included with frameset. Bare frame weight unpublished (5.6 lbs / 2.54 kg claimed for Size MD frameset with FOX FLOAT SL Factory shock and headset)."
+        "variantNote": "C.H.I.P.S. flip-chip High setting; effective seat tube angle measured at 660mm saddle height. Max rear tire 29x2.4 in (61mm)."
       },
       {
         "id": "openbikespec.org/frame/transition/spur/v2/md-low",
@@ -231,7 +231,7 @@
             }
           }
         ],
-        "variantNote": "flip-chip Low setting; effective seat tube angle measured at 660mm saddle height. Max rear tire 29x2.4 in (61mm). 55mm chainline, ISCG-05 chainguide mount, 37mm seat clamp, B.O.O.M. Box downtube storage, FSA No.42/48/ACB headset included with frameset. Bare frame weight unpublished (5.6 lbs / 2.54 kg claimed for Size MD frameset with FOX FLOAT SL Factory shock and headset)."
+        "variantNote": "C.H.I.P.S. flip-chip Low setting; effective seat tube angle measured at 660mm saddle height. Max rear tire 29x2.4 in (61mm)."
       },
       {
         "id": "openbikespec.org/frame/transition/spur/v2/lg-high",
@@ -262,7 +262,7 @@
             }
           }
         ],
-        "variantNote": "flip-chip High setting; effective seat tube angle measured at 720mm saddle height. Max rear tire 29x2.4 in (61mm). 55mm chainline, ISCG-05 chainguide mount, 37mm seat clamp, B.O.O.M. Box downtube storage, FSA No.42/48/ACB headset included with frameset. Bare frame weight unpublished (5.6 lbs / 2.54 kg claimed for Size MD frameset with FOX FLOAT SL Factory shock and headset)."
+        "variantNote": "C.H.I.P.S. flip-chip High setting; effective seat tube angle measured at 720mm saddle height. Max rear tire 29x2.4 in (61mm)."
       },
       {
         "id": "openbikespec.org/frame/transition/spur/v2/lg-low",
@@ -293,7 +293,7 @@
             }
           }
         ],
-        "variantNote": "flip-chip Low setting; effective seat tube angle measured at 720mm saddle height. Max rear tire 29x2.4 in (61mm). 55mm chainline, ISCG-05 chainguide mount, 37mm seat clamp, B.O.O.M. Box downtube storage, FSA No.42/48/ACB headset included with frameset. Bare frame weight unpublished (5.6 lbs / 2.54 kg claimed for Size MD frameset with FOX FLOAT SL Factory shock and headset)."
+        "variantNote": "C.H.I.P.S. flip-chip Low setting; effective seat tube angle measured at 720mm saddle height. Max rear tire 29x2.4 in (61mm)."
       },
       {
         "id": "openbikespec.org/frame/transition/spur/v2/xl-high",
@@ -324,7 +324,7 @@
             }
           }
         ],
-        "variantNote": "flip-chip High setting; effective seat tube angle measured at 780mm saddle height. Max rear tire 29x2.4 in (61mm). 55mm chainline, ISCG-05 chainguide mount, 37mm seat clamp, B.O.O.M. Box downtube storage, FSA No.42/48/ACB headset included with frameset. Bare frame weight unpublished (5.6 lbs / 2.54 kg claimed for Size MD frameset with FOX FLOAT SL Factory shock and headset)."
+        "variantNote": "C.H.I.P.S. flip-chip High setting; effective seat tube angle measured at 780mm saddle height. Max rear tire 29x2.4 in (61mm)."
       },
       {
         "id": "openbikespec.org/frame/transition/spur/v2/xl-low",
@@ -355,7 +355,7 @@
             }
           }
         ],
-        "variantNote": "flip-chip Low setting; effective seat tube angle measured at 780mm saddle height. Max rear tire 29x2.4 in (61mm). 55mm chainline, ISCG-05 chainguide mount, 37mm seat clamp, B.O.O.M. Box downtube storage, FSA No.42/48/ACB headset included with frameset. Bare frame weight unpublished (5.6 lbs / 2.54 kg claimed for Size MD frameset with FOX FLOAT SL Factory shock and headset)."
+        "variantNote": "C.H.I.P.S. flip-chip Low setting; effective seat tube angle measured at 780mm saddle height. Max rear tire 29x2.4 in (61mm)."
       }
     ]
   }

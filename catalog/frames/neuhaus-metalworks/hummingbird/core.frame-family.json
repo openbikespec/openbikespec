@@ -87,7 +87,7 @@
       },
       "sourceUrl": "https://neuhausmetalworks.com/products/hummingbird",
       "asOf": "2026-12-20",
-      "notes": "Core Collection quad-butted heat-treated 4130 steel hardtail. Designed around 120mm fork (130mm max); offset and A2C unpublished."
+      "notes": "Core Collection quad-butted heat-treated 4130 steel hardtail. Designed around 120mm fork (130mm max); offset and A2C unpublished. Rear brake mount type, stock slider hanger (UDH vs standard), origin country, weight, and standover are not published verbatim on product page."
     },
     "variants": [
       {
@@ -112,7 +112,7 @@
             }
           }
         ],
-        "variantNote": "Chainstay adjustable 420-435mm via sliding dropouts; wheelbase 1124mm is min (420mm). Max tire 29x2.6 in (66mm). Chainline 52-55mm. Rear brake mount type, stock slider hanger (UDH vs standard), origin country, weight, and standover are not published verbatim on product page."
+        "variantNote": "Chainstay adjustable 420-435mm via sliding dropouts; wheelbase 1124mm is min (420mm). Max tire 29x2.6 in (66mm). Chainline 52-55mm."
       },
       {
         "id": "openbikespec.org/frame/neuhaus-metalworks/hummingbird/core/m",
@@ -136,7 +136,7 @@
             }
           }
         ],
-        "variantNote": "Chainstay adjustable 420-435mm via sliding dropouts; wheelbase 1149mm is min (420mm). Max tire 29x2.6 in (66mm). Chainline 52-55mm. Rear brake mount type, stock slider hanger (UDH vs standard), origin country, weight, and standover are not published verbatim on product page."
+        "variantNote": "Chainstay adjustable 420-435mm via sliding dropouts; wheelbase 1149mm is min (420mm). Max tire 29x2.6 in (66mm). Chainline 52-55mm."
       },
       {
         "id": "openbikespec.org/frame/neuhaus-metalworks/hummingbird/core/ml",
@@ -160,7 +160,7 @@
             }
           }
         ],
-        "variantNote": "Chainstay adjustable 420-435mm via sliding dropouts; wheelbase 1177mm is min (420mm). Max tire 29x2.6 in (66mm). Chainline 52-55mm. Rear brake mount type, stock slider hanger (UDH vs standard), origin country, weight, and standover are not published verbatim on product page."
+        "variantNote": "Chainstay adjustable 420-435mm via sliding dropouts; wheelbase 1177mm is min (420mm). Max tire 29x2.6 in (66mm). Chainline 52-55mm."
       },
       {
         "id": "openbikespec.org/frame/neuhaus-metalworks/hummingbird/core/l",
@@ -184,7 +184,7 @@
             }
           }
         ],
-        "variantNote": "Chainstay adjustable 420-435mm via sliding dropouts; wheelbase 1200mm is min (420mm). Max tire 29x2.6 in (66mm). Chainline 52-55mm. Rear brake mount type, stock slider hanger (UDH vs standard), origin country, weight, and standover are not published verbatim on product page."
+        "variantNote": "Chainstay adjustable 420-435mm via sliding dropouts; wheelbase 1200mm is min (420mm). Max tire 29x2.6 in (66mm). Chainline 52-55mm."
       },
       {
         "id": "openbikespec.org/frame/neuhaus-metalworks/hummingbird/core/xl",
@@ -208,7 +208,7 @@
             }
           }
         ],
-        "variantNote": "Chainstay adjustable 420-435mm via sliding dropouts; wheelbase 1219mm is min (420mm). Max tire 29x2.6 in (66mm). Chainline 52-55mm. Rear brake mount type, stock slider hanger (UDH vs standard), origin country, weight, and standover are not published verbatim on product page."
+        "variantNote": "Chainstay adjustable 420-435mm via sliding dropouts; wheelbase 1219mm is min (420mm). Max tire 29x2.6 in (66mm). Chainline 52-55mm."
       }
     ]
   }

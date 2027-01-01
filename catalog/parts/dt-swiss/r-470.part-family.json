@@ -35,7 +35,7 @@
       },
       "sourceUrl": "https://www.dtswiss.com/en/components/rims-road/endurance/r-470",
       "asOf": "2026-12-31",
-      "notes": "Disc-only rim (must not be used with rim brakes). Hooked / Crotchet tubeless TC profile; DT Swiss Rims User Manual V2026.04 specifies 23-56 mm permitted (25-30 mm recommended) tire widths for 18-20 mm inner width and defers maximum tire pressure to the tire manufacturer. Max spoke tension 1200 N crossed / 1000 N radial. Recommended tubeless ready tape width 23 mm. Black finish."
+      "notes": "Disc-only rim (must not be used with rim brakes). Hooked / Crotchet tubeless TC profile; DT Swiss Rims User Manual V2026.04 specifies 23-56 mm permitted (25-30 mm recommended) tire widths for 18-20 mm inner width and defers maximum tire pressure to the tire manufacturer. Max spoke tension 1200 N crossed / 1000 N radial. Recommended tubeless ready tape width 23 mm. Black finish. Model designation R 470 700C 23 mm DB VI."
     },
     "variants": [
       {
@@ -48,8 +48,7 @@
             "role": "spoke_holes",
             "spec": "24"
           }
-        ],
-        "variantNote": "Model designation R 470 700C 23 mm DB VI."
+        ]
       },
       {
         "id": "openbikespec.org/part/dt-swiss/r-470-700c-28h",
@@ -61,8 +60,7 @@
             "role": "spoke_holes",
             "spec": "28"
           }
-        ],
-        "variantNote": "Model designation R 470 700C 23 mm DB VI."
+        ]
       },
       {
         "id": "openbikespec.org/part/dt-swiss/r-470-700c-32h",
@@ -74,8 +72,7 @@
             "role": "spoke_holes",
             "spec": "32"
           }
-        ],
-        "variantNote": "Model designation R 470 700C 23 mm DB VI."
+        ]
       }
     ]
   }

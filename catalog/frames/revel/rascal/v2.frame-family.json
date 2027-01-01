@@ -113,7 +113,7 @@
       },
       "sourceUrl": "https://revelbikes.com/collections/rascal-v2",
       "asOf": "2026-12-29",
-      "notes": "Revel Rascal V2 Carbon 29er-only CBF trail frame, 130mm rear travel. Authoritative geometry from 520-00000-0026-A-REVEL-RASCAL-V2-TECH-MANUAL.pdf (p. 3), measured with 140mm fork (551mm A2C, 44mm offset, 123mm trail; 140-150mm travel / 561mm max A2C approved). Archived Revel /collections/rascal-v2 page lists shorter head-tube lengths on S-XL (90/96/104/115mm vs 95/101/110/129mm in PDF, where PDF values match published stack and wheelbase trigonometry) and XL actual STA 71 deg vs 72 deg in PDF. Max rear tire 29x2.6 in (66mm). 73mm BSA threaded BB, 1x only, 55mm chainline, ISCG-05 tabs, 36T max round / 34T max oval chainring (archived Revel /collections/rascal-v2 FAQ lists 34T round / 32T oval). SRAM UDH hanger (25 Nm); 34.9mm seatpost clamp."
+      "notes": "Revel Rascal V2 Carbon 29er-only CBF trail frame, 130mm rear travel. Authoritative geometry from 520-00000-0026-A-REVEL-RASCAL-V2-TECH-MANUAL.pdf (p. 3), measured with 140mm fork (551mm A2C, 44mm offset, 123mm trail; 140-150mm travel / 561mm max A2C approved). Archived Revel /collections/rascal-v2 page lists shorter head-tube lengths on S-XL (90/96/104/115mm vs 95/101/110/129mm in PDF, where PDF values match published stack and wheelbase trigonometry) and XL actual STA 71 deg vs 72 deg in PDF. Max rear tire 29x2.6 in (66mm). 73mm BSA threaded BB, 1x only, 55mm chainline, ISCG-05 tabs, 36T max round / 34T max oval chainring (archived Revel /collections/rascal-v2 FAQ lists 34T round / 32T oval). SRAM UDH hanger (25 Nm); 34.9mm seatpost clamp. Bare frame weight, SKUs, ASTM rating, and max rider/system weight are unpublished. revelbikes.com/pages/faq states Revel carbon and titanium frames are made overseas in China or Vietnam without specifying Rascal V2 factory origin, so originCountries is []."
     },
     "variants": [
       {
@@ -145,7 +145,7 @@
             "count": 1
           }
         ],
-        "variantNote": "Sizes S-XL carry 2 bottle mounts (top and underside of downtube; XXL adds underside top-tube mount); no in-frame storage, rack, or fender mounts. Bare frame weight, SKUs, ASTM rating, and max rider/system weight are unpublished. revelbikes.com/pages/faq states Revel carbon and titanium frames are made overseas in China or Vietnam without specifying Rascal V2 factory origin, so originCountries is []."
+        "variantNote": "Sizes S-XL carry 2 bottle mounts (top and underside of downtube; XXL adds underside top-tube mount); no in-frame storage, rack, or fender mounts."
       },
       {
         "id": "openbikespec.org/frame/revel/rascal/v2/m",
@@ -176,7 +176,7 @@
             "count": 1
           }
         ],
-        "variantNote": "Sizes S-XL carry 2 bottle mounts (top and underside of downtube; XXL adds underside top-tube mount); no in-frame storage, rack, or fender mounts. Bare frame weight, SKUs, ASTM rating, and max rider/system weight are unpublished. revelbikes.com/pages/faq states Revel carbon and titanium frames are made overseas in China or Vietnam without specifying Rascal V2 factory origin, so originCountries is []."
+        "variantNote": "Sizes S-XL carry 2 bottle mounts (top and underside of downtube; XXL adds underside top-tube mount); no in-frame storage, rack, or fender mounts."
       },
       {
         "id": "openbikespec.org/frame/revel/rascal/v2/l",
@@ -207,7 +207,7 @@
             "count": 1
           }
         ],
-        "variantNote": "Sizes S-XL carry 2 bottle mounts (top and underside of downtube; XXL adds underside top-tube mount); no in-frame storage, rack, or fender mounts. Bare frame weight, SKUs, ASTM rating, and max rider/system weight are unpublished. revelbikes.com/pages/faq states Revel carbon and titanium frames are made overseas in China or Vietnam without specifying Rascal V2 factory origin, so originCountries is []."
+        "variantNote": "Sizes S-XL carry 2 bottle mounts (top and underside of downtube; XXL adds underside top-tube mount); no in-frame storage, rack, or fender mounts."
       },
       {
         "id": "openbikespec.org/frame/revel/rascal/v2/xl",
@@ -238,7 +238,7 @@
             "count": 1
           }
         ],
-        "variantNote": "Sizes S-XL carry 2 bottle mounts (top and underside of downtube; XXL adds underside top-tube mount); no in-frame storage, rack, or fender mounts. Bare frame weight, SKUs, ASTM rating, and max rider/system weight are unpublished. revelbikes.com/pages/faq states Revel carbon and titanium frames are made overseas in China or Vietnam without specifying Rascal V2 factory origin, so originCountries is []."
+        "variantNote": "Sizes S-XL carry 2 bottle mounts (top and underside of downtube; XXL adds underside top-tube mount); no in-frame storage, rack, or fender mounts."
       },
       {
         "id": "openbikespec.org/frame/revel/rascal/v2/xxl",
@@ -276,7 +276,7 @@
             "note": "Underside top-tube bottle cage mount (size XXL only)."
           }
         ],
-        "variantNote": "Size XXL carries 3 bottle mounts (top of downtube, underside of downtube, and underside of top tube; sizes S-XL carry 2 downtube mounts); no in-frame storage, rack, or fender mounts. Bare frame weight, SKUs, ASTM rating, and max rider/system weight are unpublished. revelbikes.com/pages/faq states Revel carbon and titanium frames are made overseas in China or Vietnam without specifying Rascal V2 factory origin, so originCountries is []."
+        "variantNote": "Size XXL carries 3 bottle mounts (top of downtube, underside of downtube, and underside of top tube; sizes S-XL carry 2 downtube mounts); no in-frame storage, rack, or fender mounts."
       }
     ]
   }

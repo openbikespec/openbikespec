@@ -79,7 +79,7 @@
             "spec": "40"
           }
         ],
-        "variantNote": "SKU omitted because Shopify JSON lists BAA2137K while the Product Specifications table lists BAA2188K."
+        "variantNote": "SKU omitted because product metadata lists BAA2137K while the Product Specifications table lists BAA2188K."
       }
     ]
   }

@@ -101,7 +101,7 @@
       },
       "sourceUrl": "https://www.salsacycles.com/products/2026-cutthroat-c-frameset",
       "asOf": "2026-12-25",
-      "notes": "2026 Cutthroat C (V2 UDH) carbon drop-bar bikepacking frame. Geometry measured with 483mm AC x 51mm offset rigid fork and 29x2.2 in (740mm OD) tire; suspension fork compatible up to 506mm AC (100mm travel). Rear max tire 29x2.4 in (61 mm); not compatible with 27.5 in wheels. M12x1.0x175mm rear thru-axle; 32.0mm seatpost clamp; 25mm flat-mount rear brake thickness (32mm bolts). 1x MTB Boost max 40T round (38T oval); 2x Road Boost 46-50T outer / 30-36T inner."
+      "notes": "2026 Cutthroat C (V2 UDH) carbon drop-bar bikepacking frame. Geometry measured with 483mm AC x 51mm offset rigid fork and 29x2.2 in (740mm OD) tire; suspension fork compatible up to 506mm AC (100mm travel). Rear max tire 29x2.4 in (61 mm); not compatible with 27.5 in wheels. M12x1.0x175mm rear thru-axle; 32.0mm seatpost clamp; 25mm flat-mount rear brake thickness (32mm bolts). 1x MTB Boost max 40T round (38T oval); 2x Road Boost 46-50T outer / 30-36T inner. Bare frame weight unpublished (5 lb 3 oz / 2353 g published for 56cm frameset with uncut fork, axles, and seat collar)."
     },
     "variants": [
       {
@@ -155,7 +155,7 @@
             "note": "Rear rack compatible with Salsa Rack Lock seatpost collar (Salsa Wanderlust Rack; not Wanderlust HD)"
           }
         ],
-        "variantNote": "Direct-mount frame pack compatible. Bare frame weight unpublished (5 lb 3 oz / 2353 g published for 56cm frameset with uncut fork, axles, and seat collar)."
+        "variantNote": "Direct-mount frame pack compatible."
       },
       {
         "id": "openbikespec.org/frame/salsa/cutthroat-c/2026/54",
@@ -208,7 +208,7 @@
             "note": "Rear rack compatible with Salsa Rack Lock seatpost collar (Salsa Wanderlust Rack; not Wanderlust HD)"
           }
         ],
-        "variantNote": "Bottle Mounts table specifies 2 main-triangle bottles up to 54cm (feature copy mentions 3 on 54-60cm). Direct-mount frame pack compatible. Bare frame weight unpublished (5 lb 3 oz / 2353 g published for 56cm frameset with uncut fork, axles, and seat collar)."
+        "variantNote": "Bottle Mounts table specifies 2 main-triangle bottles up to 54cm (feature copy mentions 3 on 54-60cm). Direct-mount frame pack compatible."
       },
       {
         "id": "openbikespec.org/frame/salsa/cutthroat-c/2026/56",
@@ -262,7 +262,7 @@
             "note": "Rear rack compatible with Salsa Rack Lock seatpost collar (Salsa Wanderlust Rack; not Wanderlust HD)"
           }
         ],
-        "variantNote": "Direct-mount frame pack compatible. Bare frame weight unpublished (5 lb 3 oz / 2353 g published for 56cm frameset with uncut fork, axles, and seat collar)."
+        "variantNote": "Direct-mount frame pack compatible."
       },
       {
         "id": "openbikespec.org/frame/salsa/cutthroat-c/2026/58",
@@ -316,7 +316,7 @@
             "note": "Rear rack compatible with Salsa Rack Lock seatpost collar and Salsa Bent Rack Struts #RK8030 (Salsa Wanderlust Rack; not Wanderlust HD)"
           }
         ],
-        "variantNote": "Direct-mount frame pack compatible. Bare frame weight unpublished (5 lb 3 oz / 2353 g published for 56cm frameset with uncut fork, axles, and seat collar)."
+        "variantNote": "Direct-mount frame pack compatible."
       },
       {
         "id": "openbikespec.org/frame/salsa/cutthroat-c/2026/60",
@@ -370,7 +370,7 @@
             "note": "Rear rack compatible with Salsa Rack Lock seatpost collar and Salsa Bent Rack Struts #RK8030 (Salsa Wanderlust Rack; not Wanderlust HD)"
           }
         ],
-        "variantNote": "Direct-mount frame pack compatible. Bare frame weight unpublished (5 lb 3 oz / 2353 g published for 56cm frameset with uncut fork, axles, and seat collar)."
+        "variantNote": "Direct-mount frame pack compatible."
       }
     ]
   }

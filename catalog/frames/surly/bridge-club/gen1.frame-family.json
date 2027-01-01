@@ -106,7 +106,7 @@
       },
       "sourceUrl": "https://surlybikes.com/products/bridge-club-frameset-squid-ink",
       "asOf": "2026-12-29",
-      "notes": "4130 Chromoly Natch tubing, double-butted main triangle, TIG welded, ED coated, ASTM Condition 3 (85-001136_INST01.pdf); stock rigid 420mm Cocktail Fork referenced via stockForkId. Vertical Gnot-Boost 138mm QR dropouts accept 10x135mm QR or 10x141mm Boost QR hubs (thru-axles unsupported) with an integrated non-replaceable steel derailleur hanger. Straight 1-1/8 in head tube (EC34/28.6 upper, EC34/30 lower). 27.2mm seatpost with 30.0mm Surly Stainless clamp; Surly lists Dropper Post Compatible: No and omits insertion limits. Max chainrings: 1x Boost 40T, 2x Boost 32/42T, 1x Mtn 34T, 2x Mtn 26/40T, 3x Mtn 22/36/44T. Design tire 27.5 x 2.4 in; max tire widths converted from 26 x 3.0 in (76.2 mm; 2.8 in / 71.1 mm fendered), 27.5 x 2.8 in (71.1 mm; 2.6 in / 66.0 mm fendered), and 700c x 47 mm (with or without fenders) with 6mm minimum clearance and quick-release fenders only."
+      "notes": "4130 Chromoly Natch tubing, double-butted main triangle, TIG welded, ED coated, ASTM Condition 3 (85-001136_INST01.pdf); stock rigid 420mm Cocktail Fork referenced via stockForkId. Vertical Gnot-Boost 138mm QR dropouts accept 10x135mm QR or 10x141mm Boost QR hubs (thru-axles unsupported) with an integrated non-replaceable steel derailleur hanger. Straight 1-1/8 in head tube (EC34/28.6 upper, EC34/30 lower). 27.2mm seatpost with 30.0mm Surly Stainless clamp; Surly lists Dropper Post Compatible: No and omits insertion limits. Max chainrings: 1x Boost 40T, 2x Boost 32/42T, 1x Mtn 34T, 2x Mtn 26/40T, 3x Mtn 22/36/44T. Design tire 27.5 x 2.4 in; max tire widths converted from 26 x 3.0 in (76.2 mm; 2.8 in / 71.1 mm fendered), 27.5 x 2.8 in (71.1 mm; 2.6 in / 66.0 mm fendered), and 700c x 47 mm (with or without fenders) with 6mm minimum clearance and quick-release fenders only. Owner's Manual Appendix A Condition 3 payload limit is 300 lb (136 kg) rider plus 55 lb (25 kg) luggage with OE rack mounts (maxSystemWeightKg omitted because limit excludes bicycle weight). weightGrams set to null due to conflicting/incomplete colorway weights (Squid Ink MD 8 lb 15 oz frameset w/ uncut fork + collar; Lingering Cranberry MD 7 lb 1 oz; Trevor's Closet Black omitted). Manufacture origin, trail, and rider height range are unpublished."
     },
     "variants": [
       {
@@ -160,7 +160,7 @@
             "note": "Rear dropout fender eyelets; quick-release fenders only per Surly ASTM 3 manual"
           }
         ],
-        "variantNote": "XS size has 2 Three-Pack down-tube mounts and omits the seat-tube bottle mount present on S-XL. Owner's Manual Appendix A Condition 3 payload limit is 300 lb (136 kg) rider plus 55 lb (25 kg) luggage with OE rack mounts (maxSystemWeightKg omitted because limit excludes bicycle weight). weightGrams set to null due to conflicting/incomplete colorway weights (Squid Ink MD 8 lb 15 oz frameset w/ uncut fork + collar; Lingering Cranberry MD 7 lb 1 oz; Trevor's Closet Black omitted). Squid Ink frameset SKU FM3796 (other colorway frameset SKU ranges: Trevor's Closet Black FM0531-FM0535; Lingering Cranberry FM2190-FM2194). Manufacture origin, trail, and rider height range are unpublished."
+        "variantNote": "XS size has 2 Three-Pack down-tube mounts and omits the seat-tube bottle mount present on S-XL. Squid Ink frameset SKU FM3796 (other colorway frameset SKU ranges: Trevor's Closet Black FM0531-FM0535; Lingering Cranberry FM2190-FM2194)."
       },
       {
         "id": "openbikespec.org/frame/surly/bridge-club/gen1/s",
@@ -220,7 +220,7 @@
             "note": "Rear dropout fender eyelets; quick-release fenders only per Surly ASTM 3 manual"
           }
         ],
-        "variantNote": "S-XL sizes include 2 Three-Pack down-tube mounts plus 1 Standard seat-tube bottle mount. Owner's Manual Appendix A Condition 3 payload limit is 300 lb (136 kg) rider plus 55 lb (25 kg) luggage with OE rack mounts (maxSystemWeightKg omitted because limit excludes bicycle weight). weightGrams set to null due to conflicting/incomplete colorway weights (Squid Ink MD 8 lb 15 oz frameset w/ uncut fork + collar; Lingering Cranberry MD 7 lb 1 oz; Trevor's Closet Black omitted). Squid Ink frameset SKU FM3797 (other colorway frameset SKU ranges: Trevor's Closet Black FM0531-FM0535; Lingering Cranberry FM2190-FM2194). Manufacture origin, trail, and rider height range are unpublished."
+        "variantNote": "S-XL sizes include 2 Three-Pack down-tube mounts plus 1 Standard seat-tube bottle mount. Squid Ink frameset SKU FM3797 (other colorway frameset SKU ranges: Trevor's Closet Black FM0531-FM0535; Lingering Cranberry FM2190-FM2194)."
       },
       {
         "id": "openbikespec.org/frame/surly/bridge-club/gen1/m",
@@ -280,7 +280,7 @@
             "note": "Rear dropout fender eyelets; quick-release fenders only per Surly ASTM 3 manual"
           }
         ],
-        "variantNote": "S-XL sizes include 2 Three-Pack down-tube mounts plus 1 Standard seat-tube bottle mount. Owner's Manual Appendix A Condition 3 payload limit is 300 lb (136 kg) rider plus 55 lb (25 kg) luggage with OE rack mounts (maxSystemWeightKg omitted because limit excludes bicycle weight). weightGrams set to null due to conflicting/incomplete colorway weights (Squid Ink MD 8 lb 15 oz frameset w/ uncut fork + collar; Lingering Cranberry MD 7 lb 1 oz; Trevor's Closet Black omitted). Squid Ink frameset SKU FM3798 (other colorway frameset SKU ranges: Trevor's Closet Black FM0531-FM0535; Lingering Cranberry FM2190-FM2194). Manufacture origin, trail, and rider height range are unpublished."
+        "variantNote": "S-XL sizes include 2 Three-Pack down-tube mounts plus 1 Standard seat-tube bottle mount. Squid Ink frameset SKU FM3798 (other colorway frameset SKU ranges: Trevor's Closet Black FM0531-FM0535; Lingering Cranberry FM2190-FM2194)."
       },
       {
         "id": "openbikespec.org/frame/surly/bridge-club/gen1/l",
@@ -340,7 +340,7 @@
             "note": "Rear dropout fender eyelets; quick-release fenders only per Surly ASTM 3 manual"
           }
         ],
-        "variantNote": "S-XL sizes include 2 Three-Pack down-tube mounts plus 1 Standard seat-tube bottle mount. Owner's Manual Appendix A Condition 3 payload limit is 300 lb (136 kg) rider plus 55 lb (25 kg) luggage with OE rack mounts (maxSystemWeightKg omitted because limit excludes bicycle weight). weightGrams set to null due to conflicting/incomplete colorway weights (Squid Ink MD 8 lb 15 oz frameset w/ uncut fork + collar; Lingering Cranberry MD 7 lb 1 oz; Trevor's Closet Black omitted). Squid Ink frameset SKU FM3799 (other colorway frameset SKU ranges: Trevor's Closet Black FM0531-FM0535; Lingering Cranberry FM2190-FM2194). Manufacture origin, trail, and rider height range are unpublished."
+        "variantNote": "S-XL sizes include 2 Three-Pack down-tube mounts plus 1 Standard seat-tube bottle mount. Squid Ink frameset SKU FM3799 (other colorway frameset SKU ranges: Trevor's Closet Black FM0531-FM0535; Lingering Cranberry FM2190-FM2194)."
       },
       {
         "id": "openbikespec.org/frame/surly/bridge-club/gen1/xl",
@@ -400,7 +400,7 @@
             "note": "Rear dropout fender eyelets; quick-release fenders only per Surly ASTM 3 manual"
           }
         ],
-        "variantNote": "S-XL sizes include 2 Three-Pack down-tube mounts plus 1 Standard seat-tube bottle mount. Owner's Manual Appendix A Condition 3 payload limit is 300 lb (136 kg) rider plus 55 lb (25 kg) luggage with OE rack mounts (maxSystemWeightKg omitted because limit excludes bicycle weight). weightGrams set to null due to conflicting/incomplete colorway weights (Squid Ink MD 8 lb 15 oz frameset w/ uncut fork + collar; Lingering Cranberry MD 7 lb 1 oz; Trevor's Closet Black omitted). Squid Ink frameset SKU FM3728 (other colorway frameset SKU ranges: Trevor's Closet Black FM0531-FM0535; Lingering Cranberry FM2190-FM2194). Manufacture origin, trail, and rider height range are unpublished."
+        "variantNote": "S-XL sizes include 2 Three-Pack down-tube mounts plus 1 Standard seat-tube bottle mount. Squid Ink frameset SKU FM3728 (other colorway frameset SKU ranges: Trevor's Closet Black FM0531-FM0535; Lingering Cranberry FM2190-FM2194)."
       }
     ]
   }

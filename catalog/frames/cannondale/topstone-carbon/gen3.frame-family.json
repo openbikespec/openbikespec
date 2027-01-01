@@ -137,7 +137,7 @@
       },
       "sourceUrl": "https://www.cannondale.com/en-us/bikes/road/gravel/topstone-carbon/topstone-carbon-3-grx-1x",
       "asOf": "2026-12-27",
-      "notes": "CY2025 (Gen 3) Cannondale Topstone Carbon gravel frame with Kingpin rear pivot flex-stay suspension (up to 30 mm combined rear-triangle and seatpost vertical flex), StashPort downtube storage (450 g StashBag K16005 limit), SmartSense compatibility, BSA 68 mm threaded BB, and SRAM UDH dropout. Specs and geometry verified from cannondale.com and Topstone Carbon (2025) Owner's Manual Supplement (195452 Rev 2, 07/25). Max measured rear tire clearance 700x52 mm (1x) or 700x45 mm (2x) with at least 4 mm clearance; removable rear fender bridge (K76092, 45 mm bridge width; explicit with-fenders tire width unpublished). Syntace M12x1.0x163 mm rear thru-axle (K8301410/K8303410)."
+      "notes": "CY2025 (Gen 3) Cannondale Topstone Carbon gravel frame with Kingpin rear pivot flex-stay suspension (up to 30 mm combined rear-triangle and seatpost vertical flex), StashPort downtube storage (450 g StashBag K16005 limit), SmartSense compatibility, BSA 68 mm threaded BB, and SRAM UDH dropout. Specs and geometry verified from cannondale.com and Topstone Carbon (2025) Owner's Manual Supplement (195452 Rev 2, 07/25). Max measured rear tire clearance 700x52 mm (1x) or 700x45 mm (2x) with at least 4 mm clearance; removable rear fender bridge (K76092, 45 mm bridge width; explicit with-fenders tire width unpublished). Syntace M12x1.0x163 mm rear thru-axle (K8301410/K8303410). Total rider-plus-equipment weight limit 138 kg (305 lb), ASTM Condition 2. Bare frame weight, chainring tooth limits, and country of manufacture unpublished."
     },
     "variants": [
       {
@@ -169,7 +169,7 @@
             }
           }
         ],
-        "variantNote": "31.8 mm seatpost binder; 65 mm min / 135 mm max seatpost insertion (OMS 195452 Rev 2 lists 135 mm under 48 cm, corresponding to size 47; 51-61 cm sizes allow 170 mm). Total rider-plus-equipment weight limit 138 kg (305 lb), ASTM Condition 2. Bare frame weight, chainring tooth limits, and country of manufacture unpublished."
+        "variantNote": "31.8 mm seatpost binder; 65 mm min / 135 mm max seatpost insertion (OMS 195452 Rev 2 lists 135 mm under 48 cm, corresponding to size 47; 51-61 cm sizes allow 170 mm)."
       },
       {
         "id": "openbikespec.org/frame/cannondale/topstone-carbon/gen3/51",
@@ -200,7 +200,7 @@
             }
           }
         ],
-        "variantNote": "31.8 mm seatpost binder; 65 mm min / 170 mm max seatpost insertion. Total rider-plus-equipment weight limit 138 kg (305 lb), ASTM Condition 2. Bare frame weight, chainring tooth limits, and country of manufacture unpublished."
+        "variantNote": "31.8 mm seatpost binder; 65 mm min / 170 mm max seatpost insertion."
       },
       {
         "id": "openbikespec.org/frame/cannondale/topstone-carbon/gen3/54",
@@ -231,7 +231,7 @@
             }
           }
         ],
-        "variantNote": "31.8 mm seatpost binder; 65 mm min / 170 mm max seatpost insertion. Total rider-plus-equipment weight limit 138 kg (305 lb), ASTM Condition 2. Bare frame weight, chainring tooth limits, and country of manufacture unpublished."
+        "variantNote": "31.8 mm seatpost binder; 65 mm min / 170 mm max seatpost insertion."
       },
       {
         "id": "openbikespec.org/frame/cannondale/topstone-carbon/gen3/56",
@@ -262,7 +262,7 @@
             }
           }
         ],
-        "variantNote": "31.8 mm seatpost binder; 65 mm min / 170 mm max seatpost insertion. Total rider-plus-equipment weight limit 138 kg (305 lb), ASTM Condition 2. Bare frame weight, chainring tooth limits, and country of manufacture unpublished."
+        "variantNote": "31.8 mm seatpost binder; 65 mm min / 170 mm max seatpost insertion."
       },
       {
         "id": "openbikespec.org/frame/cannondale/topstone-carbon/gen3/58",
@@ -293,7 +293,7 @@
             }
           }
         ],
-        "variantNote": "31.8 mm seatpost binder; 65 mm min / 170 mm max seatpost insertion. Total rider-plus-equipment weight limit 138 kg (305 lb), ASTM Condition 2. Bare frame weight, chainring tooth limits, and country of manufacture unpublished."
+        "variantNote": "31.8 mm seatpost binder; 65 mm min / 170 mm max seatpost insertion."
       },
       {
         "id": "openbikespec.org/frame/cannondale/topstone-carbon/gen3/61",
@@ -324,7 +324,7 @@
             }
           }
         ],
-        "variantNote": "31.8 mm seatpost binder; 65 mm min / 170 mm max seatpost insertion. Total rider-plus-equipment weight limit 138 kg (305 lb), ASTM Condition 2. Bare frame weight, chainring tooth limits, and country of manufacture unpublished."
+        "variantNote": "31.8 mm seatpost binder; 65 mm min / 170 mm max seatpost insertion."
       }
     ]
   }
