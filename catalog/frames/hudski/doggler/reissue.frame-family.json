@@ -1,0 +1,207 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "frame_family",
+  "frameFamily": {
+    "base": {
+      "brand": "Hudski",
+      "model": "Doggler",
+      "revision": "reissue",
+      "discipline": "atb",
+      "material": "aluminum",
+      "tags": [
+        "atb",
+        "gravel",
+        "bikepacking",
+        "aluminum",
+        "rigid",
+        "29er",
+        "27.5-plus",
+        "bsa"
+      ],
+      "barStyle": "flat-bar",
+      "weightGrams": null,
+      "geometry": {
+        "headTubeAngleDeg": 67.5,
+        "seatTubeAngleDeg": 74,
+        "chainstayLengthMm": 450,
+        "fork": {
+          "offsetMm": 44,
+          "axleToCrownMm": 400,
+          "travelMm": 0
+        }
+      },
+      "clearances": [
+        {
+          "bsdMm": 622,
+          "position": "rear",
+          "maxTireWidthMm": 56
+        },
+        {
+          "bsdMm": 584,
+          "position": "rear",
+          "maxTireWidthMm": 66
+        }
+      ],
+      "drivetrain": {
+        "frontDerailleurCompatible": true,
+        "maxChainring1xTeeth": 36,
+        "mechanicalShiftingCompatible": true
+      },
+      "mounts": [
+        {
+          "location": "rear_dropout",
+          "kind": "fender",
+          "note": "Doggler FAQ confirms frame fender mounting points; exact rear_dropout placement and M5 thread inferred from Owner's Manual v1.2 generic 'FRAME BOSSES: M5'"
+        }
+      ],
+      "interfaces": [
+        {
+          "role": "bottom_bracket",
+          "spec": "BSA-73",
+          "params": {
+            "shellWidthMm": 73
+          },
+          "note": "73mm English threaded BSA; Hudski recommends 24mm spindle cranks (HTII-24) because 29mm or 30mm spindles can interfere with internal dropper housing inside the BB shell"
+        },
+        {
+          "role": "axle",
+          "position": "rear",
+          "spec": "12x142",
+          "params": {
+            "threadPitchMm": 1
+          },
+          "note": "Includes Wolf Tooth 12x142mm rear thru-axle (M12x1.0, 167mm length per Owner's Manual v1.2); designed around Boost chainline (3mm offset chainring)"
+        },
+        {
+          "role": "headset",
+          "position": "upper",
+          "spec": "ZS44/28.6",
+          "note": "Upper ZS44/28.6 (1-1/8 in) consistent across Reissue listing and Owner's Manual v1.2; lower headset omitted due to conflict between Reissue 'ZS44 / ZS44' (unspecified bore) and Owner's Manual v1.2 EC44/40"
+        },
+        {
+          "role": "seatpost",
+          "spec": "31.6",
+          "params": {
+            "dropperRouting": "internal"
+          },
+          "note": "31.6mm seatpost with 34.9mm seat clamp and internal dropper routing; min/max insertion limits unpublished"
+        },
+        {
+          "role": "brake_mount",
+          "position": "rear",
+          "spec": "flat_mount",
+          "params": {
+            "nativeRotorMm": 160,
+            "maxRotorMm": 180
+          },
+          "note": "Flat-mount disc (160mm native, 180mm max rotor)"
+        },
+        {
+          "role": "derailleur_hanger",
+          "spec": "standard",
+          "note": "Replaceable Hudski derailleur hanger (non-UDH; successor Dualist added UDH)"
+        },
+        {
+          "role": "front_derailleur_mount",
+          "spec": "clamp_34.9",
+          "note": "Supports mountain front derailleur with 34.9mm clamp per Hudski FAQ"
+        }
+      ],
+      "provenance": {
+        "originCountries": [
+          "TW"
+        ],
+        "originNote": "Small batch production in Taiwan (per https://hudskibikes.com/)"
+      },
+      "sourceUrl": "https://hudskibikes.com/products/doggler-framesets",
+      "asOf": "2027-01-02",
+      "notes": "6061 Aluminum flat-bar ATB and gravel frameset (The Doggler Reissue, Almost Black finish only). Geometry and riderHeightMm reflect the product page geometry table (450mm fixed chainstay, 44mm fork offset, 700x50 standover, and imperial height ranges 5'1\"-5'5\" S, 5'5\"-5'9.5\" M, 5'9.5\"-6'1\" L, 6'1\"-6'5\" XL converted to mm) rather than Dualist carryover text in the page header or the separate sizing chart (which lists 29x2.4 standover and conflicting metric cm ranges 152-165, 165-178, 178-185, 185-198 cm). Published \"Top Tube Length\" values (561/587/617/649 mm for S/M/L/XL) are omitted from geometry.effectiveTopTubeMm and recorded per size in variantNote because they sit 18.1 to 22.5 mm below reach + stack / tan(74 deg), corresponding to ~75.8-75.9 deg effective seat tube angle rather than 74 deg. Includes rigid Doggler carbon fork (400mm A-C, 44mm offset, flat-mount 160/180mm, M5 rack/fender bosses and pre-installed crown bolt, 29x2.2 in / 27.5x2.6 in clearance; updated to 12x100mm front thru-axle with unpublished pitch on Reissue vs 15x100mm M15x1.5x129mm on Owner's Manual v1.2); stockForkId and lower headset cup are omitted because the Reissue listing states 'ZS44 / ZS44' without lower bore or fork steerer/crown-race specs, conflicting with Owner's Manual v1.2 EC44/40 and 45-degree crown race. forkTravelRangeMm is omitted because no numeric max travel or max A-C is published; the Doggler FAQ advises staying close to the stock 400mm A-C, warns against 120mm forks, and suggests gravel suspension forks (Fox 32 TC, RockShox Rudy XPLR, MRP Baxter). Designed around Boost chainline (3mm offset chainring) with 12x142mm rear spacing and 36T max chainring. Owner's Manual v1.2 lists generic M5 frame bosses without per-tube location or rear rack details. Bare frame and frameset weights are unpublished (6804 g / 15.0 lb listed across all sizes is shipping weight)."
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/frame/hudski/doggler/reissue/s",
+        "name": "Hudski Doggler (S)",
+        "sku": "FRAME_ALMOSTBLACK_S",
+        "sizeLabel": "S",
+        "riderHeightMm": {
+          "min": 1549,
+          "max": 1651
+        },
+        "geometry": {
+          "stackMm": 555,
+          "reachMm": 420,
+          "bbDropMm": 81,
+          "frontCenterMm": 668,
+          "headTubeLengthMm": 115,
+          "seatTubeLengthCtMm": 390,
+          "wheelbaseMm": 1105,
+          "standoverMm": 685
+        },
+        "variantNote": "Almost Black frameset SKU FRAME_ALMOSTBLACK_S. Published ETT 561 mm (-18.1 mm vs reach + stack/tan(74 deg)); standover (685 mm) measured with 700x50 tires; front triangle inside length 505 mm."
+      },
+      {
+        "id": "openbikespec.org/frame/hudski/doggler/reissue/m",
+        "name": "Hudski Doggler (M)",
+        "sku": "FRAME_ALMOSTBLACK_M",
+        "sizeLabel": "M",
+        "riderHeightMm": {
+          "min": 1651,
+          "max": 1765
+        },
+        "geometry": {
+          "stackMm": 583,
+          "reachMm": 440,
+          "bbDropMm": 81,
+          "frontCenterMm": 699,
+          "headTubeLengthMm": 145,
+          "seatTubeLengthCtMm": 430,
+          "wheelbaseMm": 1137,
+          "standoverMm": 720
+        },
+        "variantNote": "Almost Black frameset SKU FRAME_ALMOSTBLACK_M. Published ETT 587 mm (-20.2 mm vs reach + stack/tan(74 deg)); standover (720 mm) measured with 700x50 tires; front triangle inside length 537 mm."
+      },
+      {
+        "id": "openbikespec.org/frame/hudski/doggler/reissue/l",
+        "name": "Hudski Doggler (L)",
+        "sku": "FRAME_ALMOSTBLACK_L",
+        "sizeLabel": "L",
+        "riderHeightMm": {
+          "min": 1765,
+          "max": 1854
+        },
+        "geometry": {
+          "stackMm": 606,
+          "reachMm": 465,
+          "bbDropMm": 76,
+          "frontCenterMm": 735,
+          "headTubeLengthMm": 175,
+          "seatTubeLengthCtMm": 470,
+          "wheelbaseMm": 1175,
+          "standoverMm": 760
+        },
+        "variantNote": "Almost Black frameset SKU FRAME_ALMOSTBLACK_L. Published ETT 617 mm (-21.8 mm vs reach + stack/tan(74 deg)); standover (760 mm) measured with 700x50 tires; front triangle inside length 567 mm."
+      },
+      {
+        "id": "openbikespec.org/frame/hudski/doggler/reissue/xl",
+        "name": "Hudski Doggler (XL)",
+        "sku": "FRAME_ALMOSTBLACK_XL",
+        "sizeLabel": "XL",
+        "riderHeightMm": {
+          "min": 1854,
+          "max": 1956
+        },
+        "geometry": {
+          "stackMm": 633,
+          "reachMm": 490,
+          "bbDropMm": 76,
+          "frontCenterMm": 771,
+          "headTubeLengthMm": 205,
+          "seatTubeLengthCtMm": 510,
+          "wheelbaseMm": 1210,
+          "standoverMm": 795
+        },
+        "variantNote": "Almost Black frameset SKU FRAME_ALMOSTBLACK_XL. Published ETT 649 mm (-22.5 mm vs reach + stack/tan(74 deg)); standover (795 mm) measured with 700x50 tires; front triangle inside length 597 mm."
+      }
+    ]
+  }
+}
