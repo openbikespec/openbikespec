@@ -1,0 +1,73 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part_family",
+  "partFamily": {
+    "base": {
+      "type": "stem",
+      "brand": "OneUp Components",
+      "model": "Stem",
+      "tags": [
+        "mtb",
+        "alloy"
+      ],
+      "stem": {
+        "angleDeg": 0,
+        "stackHeightMm": 39
+      },
+      "interfaces": [
+        {
+          "role": "steerer",
+          "spec": "28.6_threadless"
+        },
+        {
+          "role": "handlebar_clamp",
+          "spec": "35.0",
+          "params": {
+            "clampWidthMm": 55
+          }
+        }
+      ],
+      "provenance": {
+        "originCountries": []
+      },
+      "sourceUrl": "https://www.oneupcomponents.com/products/stem",
+      "asOf": "2027-01-01",
+      "notes": "Per OneUp Components Stem product page. Black finish only across all three published lengths (35mm, 42mm, 50mm). Bar clamp faceplate bolts 6 Nm with zero-gap top clamp (gap at bottom clamp). Compatible with Trek Knock Block using Trek Knock Block adaptor collar (#545523)."
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/part/oneup-components/stem-35mm-35mm",
+        "name": "OneUp Components Stem (35mm Clamp, 35mm)",
+        "sku": "1C0520BLK",
+        "weightGrams": 155,
+        "weightSource": "claimed",
+        "specs": "6061-T6 aluminum, 35mm length, 35.0mm bar clamp (55mm clamp width), 1-1/8 in (28.6mm) threadless steerer, 0 deg rise, 39mm stack height, 4x bar clamp bolts (6 Nm, zero-gap top faceplate) and 2x steerer clamp bolts",
+        "stem": {
+          "lengthMm": 35
+        }
+      },
+      {
+        "id": "openbikespec.org/part/oneup-components/stem-35mm-42mm",
+        "name": "OneUp Components Stem (35mm Clamp, 42mm)",
+        "sku": "1C0761BLK",
+        "weightGrams": 163,
+        "weightSource": "claimed",
+        "specs": "6061-T6 aluminum, 42mm length, 35.0mm bar clamp (55mm clamp width), 1-1/8 in (28.6mm) threadless steerer, 0 deg rise, 39mm stack height, 4x bar clamp bolts (6 Nm, zero-gap top faceplate) and 2x steerer clamp bolts",
+        "stem": {
+          "lengthMm": 42
+        }
+      },
+      {
+        "id": "openbikespec.org/part/oneup-components/stem-35mm-50mm",
+        "name": "OneUp Components Stem (35mm Clamp, 50mm)",
+        "sku": "1C0524BLK",
+        "weightGrams": 173,
+        "weightSource": "claimed",
+        "specs": "6061-T6 aluminum, 50mm length, 35.0mm bar clamp (55mm clamp width), 1-1/8 in (28.6mm) threadless steerer, 0 deg rise, 39mm stack height, 4x bar clamp bolts (6 Nm, zero-gap top faceplate) and 2x steerer clamp bolts",
+        "stem": {
+          "lengthMm": 50
+        }
+      }
+    ]
+  }
+}
