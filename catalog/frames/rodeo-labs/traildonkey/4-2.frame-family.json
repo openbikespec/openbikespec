@@ -1,0 +1,303 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "frame_family",
+  "frameFamily": {
+    "base": {
+      "brand": "Rodeo Labs",
+      "model": "Traildonkey",
+      "revision": "4.2",
+      "discipline": "gravel_bikepacking",
+      "material": "carbon",
+      "tags": [
+        "gravel",
+        "bikepacking",
+        "carbon",
+        "t47",
+        "udh",
+        "sliding-dropouts",
+        "700c",
+        "650b"
+      ],
+      "barStyle": "drop-bar",
+      "geometry": {
+        "bbDropMm": 65,
+        "chainstayLengthMm": 435,
+        "chainstayRangeMm": {
+          "min": 425,
+          "max": 455
+        },
+        "fork": {
+          "axleToCrownMm": 398,
+          "travelMm": 0
+        }
+      },
+      "clearances": [
+        {
+          "bsdMm": 622,
+          "position": "rear",
+          "maxTireWidthMm": 55
+        },
+        {
+          "bsdMm": 584,
+          "position": "rear",
+          "maxTireWidthMm": 61
+        }
+      ],
+      "drivetrain": {
+        "frontDerailleurCompatible": true,
+        "maxChainring1xTeeth": 48,
+        "maxChainring2xTeeth": 50
+      },
+      "mounts": [
+        {
+          "location": "down_tube",
+          "kind": "boss",
+          "bolts": 3,
+          "count": 1,
+          "note": "3-bolt bottle cage mount inside main triangle; direct-mount frame bag bosses and one-button internal downtube storage hatch also present"
+        },
+        {
+          "location": "down_tube_underside",
+          "kind": "boss",
+          "count": 1,
+          "note": "Underside bottle cage position"
+        },
+        {
+          "location": "seat_tube",
+          "kind": "boss",
+          "bolts": 3,
+          "count": 1
+        },
+        {
+          "location": "top_tube",
+          "kind": "boss",
+          "bolts": 2,
+          "count": 1,
+          "note": "Top tube bag or bottle mount"
+        },
+        {
+          "location": "seatstay",
+          "kind": "rack",
+          "count": 1,
+          "note": "Seatstay bridge rack mount"
+        },
+        {
+          "location": "seatstay",
+          "kind": "rack",
+          "count": 2,
+          "note": "Lower seatstay M5 rack eyelets (one per side)"
+        },
+        {
+          "location": "seatstay",
+          "kind": "fender",
+          "note": "M5 fender mounts (max 65mm outer fender width at 700c with Stay Dry kit)"
+        }
+      ],
+      "interfaces": [
+        {
+          "role": "axle",
+          "position": "rear",
+          "spec": "12x142",
+          "params": {
+            "threadPitchMm": 1
+          },
+          "note": "175mm total axle length, M12xP1.0x14.5mm"
+        },
+        {
+          "role": "bottom_bracket",
+          "spec": "T47-85.5",
+          "params": {
+            "shellWidthMm": 85.5
+          },
+          "note": "Threaded T47 inboard bearing"
+        },
+        {
+          "role": "headset",
+          "position": "upper",
+          "spec": "IS52/28.6",
+          "note": "52mm integrated upper bearing bore (45x45 deg) with 28.6mm compression ring for 1-1/8 in upper steerer; TD4.2 spec table shorthand 'IS 52 | 40' refers to the 52mm OD / 40mm ID bearing"
+        },
+        {
+          "role": "headset",
+          "position": "lower",
+          "spec": "IS52/40",
+          "note": "52mm integrated lower bearing bore (45x45 deg) for 1.5 in crown race"
+        },
+        {
+          "role": "seatpost",
+          "spec": "31.6",
+          "params": {
+            "dropperRouting": "internal"
+          },
+          "note": "31.6mm native seat tube ID (supplied with 27.2mm shim); internal dropper routing via downtube/BB pass-through"
+        },
+        {
+          "role": "brake_mount",
+          "position": "rear",
+          "spec": "flat_mount",
+          "params": {
+            "nativeRotorMm": 160
+          },
+          "note": "LockJaw 2 sliding dropout uses native 160mm flat mount (max rear rotor diameter unpublished)"
+        },
+        {
+          "role": "derailleur_hanger",
+          "spec": "UDH",
+          "note": "LockJaw 2 sliding dropout (30mm travel, 425-455mm chainstay) is SRAM T-Type Direct Mount native and accepts standard SRAM UDH"
+        },
+        {
+          "role": "front_derailleur_mount",
+          "spec": "braze_on",
+          "note": "Removable braze-on front derailleur hanger"
+        }
+      ],
+      "provenance": {
+        "originCountries": [
+          "CN"
+        ],
+        "originNote": "Country of manufacture: China"
+      },
+      "sourceUrl": "https://rodeo-labs.com/td4-2-carbon/",
+      "asOf": "2027-01-02",
+      "notes": "Toray T800 single-piece carbon monocoque gravel frame (ISO 4210 MTB Racing tested). Geometry measured with Spork 3.3 (398mm A2C) and 435mm nominal chainstay; standover measured with 700x40mm tires. Recommended minimum tire widths: 700x28mm and 650x40mm; stock slider 700c clearance is 55mm (up to 61mm with Laid Back Slider and Spork 4.0). 2x drivetrain limits: 50/34T max, 36/24T min; 1x limit 48T (larger possible with WIDE cranksets). Rider plus gear weight limit 280 lb / 127 kg (maxSystemWeightKg omitted because limit excludes bicycle weight). Secondary fit chart mentions 49cm height guidance without published geometry or product availability."
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/frame/rodeo-labs/traildonkey/4-2/52",
+        "name": "Rodeo Labs Traildonkey 4.2 (52cm)",
+        "sizeLabel": "52",
+        "weightGrams": null,
+        "stockForkId": "openbikespec.org/part/rodeo-labs/spork-3-3-50mm",
+        "riderHeightMm": {
+          "min": 1620,
+          "max": 1670
+        },
+        "geometry": {
+          "stackMm": 538,
+          "reachMm": 366,
+          "headTubeAngleDeg": 70,
+          "seatTubeAngleDeg": 74,
+          "frontCenterMm": 595,
+          "headTubeLengthMm": 125,
+          "seatTubeLengthCtMm": 450,
+          "effectiveTopTubeMm": 520,
+          "wheelbaseMm": 1022,
+          "standoverMm": 773,
+          "fork": {
+            "offsetMm": 50
+          }
+        },
+        "variantNote": "Size 52cm frame weight unpublished (TD4.2 Table 4 states 'Other sizes approx. 50-100g lighter per size.' relative to the 58cm 1190g raw frame)."
+      },
+      {
+        "id": "openbikespec.org/frame/rodeo-labs/traildonkey/4-2/54",
+        "name": "Rodeo Labs Traildonkey 4.2 (54cm)",
+        "sizeLabel": "54",
+        "weightGrams": null,
+        "stockForkId": "openbikespec.org/part/rodeo-labs/spork-3-3-50mm",
+        "riderHeightMm": {
+          "min": 1670,
+          "max": 1750
+        },
+        "geometry": {
+          "stackMm": 559,
+          "reachMm": 374,
+          "headTubeAngleDeg": 71,
+          "seatTubeAngleDeg": 74,
+          "frontCenterMm": 606,
+          "headTubeLengthMm": 145,
+          "seatTubeLengthCtMm": 470,
+          "effectiveTopTubeMm": 540,
+          "wheelbaseMm": 1032,
+          "standoverMm": 793,
+          "fork": {
+            "offsetMm": 50
+          }
+        },
+        "variantNote": "Size 54cm frame weight unpublished (TD4.2 Table 4 states 'Other sizes approx. 50-100g lighter per size.' relative to the 58cm 1190g raw frame)."
+      },
+      {
+        "id": "openbikespec.org/frame/rodeo-labs/traildonkey/4-2/56",
+        "name": "Rodeo Labs Traildonkey 4.2 (56cm)",
+        "sizeLabel": "56",
+        "weightGrams": null,
+        "stockForkId": "openbikespec.org/part/rodeo-labs/spork-3-3-45mm",
+        "riderHeightMm": {
+          "min": 1750,
+          "max": 1820
+        },
+        "geometry": {
+          "stackMm": 578,
+          "reachMm": 386,
+          "headTubeAngleDeg": 72,
+          "seatTubeAngleDeg": 73,
+          "frontCenterMm": 609,
+          "headTubeLengthMm": 160,
+          "seatTubeLengthCtMm": 490,
+          "effectiveTopTubeMm": 563,
+          "wheelbaseMm": 1036,
+          "standoverMm": 812,
+          "fork": {
+            "offsetMm": 45
+          }
+        },
+        "variantNote": "Size 56cm frame weight unpublished (TD4.2 Table 4 states 'Other sizes approx. 50-100g lighter per size.' relative to the 58cm 1190g raw frame)."
+      },
+      {
+        "id": "openbikespec.org/frame/rodeo-labs/traildonkey/4-2/58",
+        "name": "Rodeo Labs Traildonkey 4.2 (58cm)",
+        "sizeLabel": "58",
+        "weightGrams": 1190,
+        "weightSource": "claimed",
+        "stockForkId": "openbikespec.org/part/rodeo-labs/spork-3-3-45mm",
+        "riderHeightMm": {
+          "min": 1820,
+          "max": 1870
+        },
+        "geometry": {
+          "stackMm": 595,
+          "reachMm": 393,
+          "headTubeAngleDeg": 72,
+          "seatTubeAngleDeg": 73,
+          "frontCenterMm": 616,
+          "headTubeLengthMm": 175,
+          "seatTubeLengthCtMm": 520,
+          "effectiveTopTubeMm": 581,
+          "wheelbaseMm": 1043,
+          "standoverMm": 833,
+          "fork": {
+            "offsetMm": 45
+          }
+        },
+        "variantNote": "Claimed 1190g raw unpainted carbon frame (frame hardware adds approx. 150g; Cerakote adds 30-60g; Liquid Paint adds 150-400g)."
+      },
+      {
+        "id": "openbikespec.org/frame/rodeo-labs/traildonkey/4-2/61",
+        "name": "Rodeo Labs Traildonkey 4.2 (61cm)",
+        "sizeLabel": "61",
+        "weightGrams": null,
+        "stockForkId": "openbikespec.org/part/rodeo-labs/spork-3-3-45mm",
+        "riderHeightMm": {
+          "min": 1870,
+          "max": 1930
+        },
+        "geometry": {
+          "stackMm": 625,
+          "reachMm": 408,
+          "headTubeAngleDeg": 72,
+          "seatTubeAngleDeg": 73,
+          "frontCenterMm": 641,
+          "headTubeLengthMm": 207,
+          "seatTubeLengthCtMm": 540,
+          "effectiveTopTubeMm": 605,
+          "wheelbaseMm": 1067,
+          "standoverMm": 858,
+          "fork": {
+            "offsetMm": 45
+          }
+        },
+        "variantNote": "Size 61cm frame weight unpublished (TD4.2 Table 4 states 'Other sizes approx. 50-100g lighter per size.' relative to the 58cm 1190g raw frame; 'lighter' for 61cm is likely a source typo for heavier)."
+      }
+    ]
+  }
+}

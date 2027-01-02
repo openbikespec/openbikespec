@@ -1,0 +1,91 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/rodeo-labs/spork-4-0",
+    "name": "Rodeo Labs Spork 4.0 Carbon Fork",
+    "type": "fork",
+    "tags": [
+      "gravel",
+      "bikepacking",
+      "carbon",
+      "rigid",
+      "oem-upgrade-fork"
+    ],
+    "brand": "Rodeo Labs",
+    "model": "Spork 4.0",
+    "specs": "Carbon rigid fork, 405mm axle-to-crown, 50mm offset, D-shaped 1-1/8 to 1-1/2 in tapered steerer (330mm uncut), integrated 45 deg carbon crown race, 12x100mm M12x1.5 thru-axle, flat mount disc (160/180mm), 700x62mm / 650x61mm clearance",
+    "weightGrams": 475,
+    "weightSource": "claimed",
+    "fork": {
+      "offsetMm": 50,
+      "axleToCrownMm": 405,
+      "travelMm": 0
+    },
+    "clearances": [
+      {
+        "bsdMm": 622,
+        "position": "front",
+        "maxTireWidthMm": 62
+      },
+      {
+        "bsdMm": 584,
+        "position": "front",
+        "maxTireWidthMm": 61
+      }
+    ],
+    "mounts": [
+      {
+        "location": "fork_blade",
+        "kind": "boss",
+        "bolts": 3,
+        "count": 2,
+        "note": "Three mid-leg M5 eyelets per leg; 27.5 lb (12.5 kg) combined fork cargo limit evenly distributed; no lower axle eyelets"
+      },
+      {
+        "location": "fork_crown",
+        "kind": "rack",
+        "note": "Non-threaded M6 crown hole for light or rack (bolt length varies by accessory)"
+      }
+    ],
+    "interfaces": [
+      {
+        "role": "axle",
+        "position": "front",
+        "spec": "12x100",
+        "params": {
+          "threadPitchMm": 1.5
+        },
+        "note": "118mm total axle length, M12xP1.5; not convertible to 15mm"
+      },
+      {
+        "role": "steerer",
+        "spec": "28.6_threadless",
+        "note": "D-shaped 1-1/8 to 1.5 in tapered carbon steerer (330mm uncut, min 205mm cut length, 23.3 +/- 0.2mm ID, 40mm max spacer stack); requires mandatory Rodeo D-shaped compression plug"
+      },
+      {
+        "role": "crown_race",
+        "spec": "40",
+        "params": {
+          "angleDeg": 45
+        },
+        "note": "Molded 45 deg carbon crown race; do not install a metal crown race"
+      },
+      {
+        "role": "brake_mount",
+        "position": "front",
+        "spec": "flat_mount",
+        "params": {
+          "nativeRotorMm": 160,
+          "maxRotorMm": 180
+        }
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://rodeo-labs.com/product/rodeo-labs-spork-4-0/",
+    "asOf": "2027-01-02",
+    "notes": "Optional OEM upgrade rigid carbon fork for Rodeo Labs Traildonkey 4.2 (405mm axle-to-crown, +7mm vs Spork 3.3, 50mm offset across all frame sizes). Claimed 475g average weight. D-shaped 28.6mm upper steerer requires the mandatory Rodeo D-shaped compression plug and is compatible with traditional round-steerer headsets (such as ZS44/EC44) and third-party integrated-routing headsets requiring a 45 deg lower bearing and no metal crown race, except Chris King headsets (incompatible). Optional SON SL Self Connecting dynamo dropouts available; no lower axle eyelets. Clears 700c x 62mm (fits 29x2.4 in / 61mm) and 650b x 2.4 in (61mm). Max combined fork cargo limit 27.5 lb / 12.5 kg evenly distributed. Manufacture origin unpublished."
+  }
+}

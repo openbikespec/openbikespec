@@ -1,0 +1,116 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part_family",
+  "partFamily": {
+    "base": {
+      "type": "fork",
+      "brand": "Rodeo Labs",
+      "model": "Spork 3.3",
+      "tags": [
+        "gravel",
+        "bikepacking",
+        "carbon",
+        "rigid",
+        "oem-stock-fork"
+      ],
+      "weightGrams": 495,
+      "weightSource": "claimed",
+      "fork": {
+        "axleToCrownMm": 398,
+        "travelMm": 0
+      },
+      "clearances": [
+        {
+          "bsdMm": 622,
+          "position": "front",
+          "maxTireWidthMm": 55
+        },
+        {
+          "bsdMm": 584,
+          "position": "front",
+          "maxTireWidthMm": 61
+        }
+      ],
+      "mounts": [
+        {
+          "location": "fork_blade",
+          "kind": "boss",
+          "bolts": 3,
+          "count": 2,
+          "note": "Three mid-leg M5x0.8mm eyelets per blade; 27.6 lb (12.5 kg) combined fork cargo limit"
+        },
+        {
+          "location": "fork_blade",
+          "kind": "rack",
+          "note": "Two lower axle M5x0.8mm eyelets per side; 27.6 lb (12.5 kg) combined fork cargo limit"
+        },
+        {
+          "location": "fork_blade",
+          "kind": "fender",
+          "note": "Lower axle M5x0.8mm eyelets for fender stays"
+        },
+        {
+          "location": "fork_crown",
+          "kind": "rack",
+          "note": "Non-threaded crown hole for light or rack (75mm typical bolt)"
+        }
+      ],
+      "interfaces": [
+        {
+          "role": "axle",
+          "position": "front",
+          "spec": "12x100",
+          "params": {
+            "threadPitchMm": 1.5
+          },
+          "note": "127mm total axle length, M12xP1.5; convertible to 15x100 via modular endcaps"
+        },
+        {
+          "role": "steerer",
+          "spec": "28.6_threadless",
+          "note": "Round 1-1/8 to 1.5 in tapered carbon steerer (300mm uncut, 23.3 +/- 0.2mm ID, 40mm max spacer stack under stem)"
+        },
+        {
+          "role": "crown_race",
+          "spec": "40",
+          "note": "Requires split crown race sitting flat on the carbon crown (solid crown races void warranty)"
+        },
+        {
+          "role": "brake_mount",
+          "position": "front",
+          "spec": "flat_mount",
+          "params": {
+            "nativeRotorMm": 140,
+            "maxRotorMm": 160
+          }
+        }
+      ],
+      "provenance": {
+        "originCountries": []
+      },
+      "sourceUrl": "https://rodeo-labs.com/spork-series-3-manual/",
+      "asOf": "2027-01-02",
+      "notes": "OEM stock rigid carbon fork for Rodeo Labs Traildonkey 4.2 (50mm offset for 52/54cm frames; 45mm offset for 56/58/61cm frames). TD4.2 specification table lists 495g average weight (Spork 3.3 product comparison table lists 525g average). Clears 700c x 55mm (56mm in Spork 3 manual) and 650b x 2.4 in (61mm). Max fork cargo limit 27.6 lb / 12.5 kg (27.5 lb in manual). Manufacture origin unpublished."
+    },
+    "variants": [
+      {
+        "id": "openbikespec.org/part/rodeo-labs/spork-3-3-50mm",
+        "name": "Rodeo Labs Spork 3.3 Carbon Fork (50mm Offset)",
+        "specs": "Carbon rigid fork, 398mm axle-to-crown, 50mm offset, round 1-1/8 to 1-1/2 in tapered steerer (300mm uncut), 12x100mm M12x1.5 thru-axle, flat mount disc (140/160mm), 700x55mm / 650x61mm clearance",
+        "fork": {
+          "offsetMm": 50
+        },
+        "variantNote": "Standard 50mm offset configuration paired with Traildonkey 4.2 sizes 52cm and 54cm."
+      },
+      {
+        "id": "openbikespec.org/part/rodeo-labs/spork-3-3-45mm",
+        "name": "Rodeo Labs Spork 3.3 Carbon Fork (45mm Offset)",
+        "specs": "Carbon rigid fork, 398mm axle-to-crown, 45mm offset, round 1-1/8 to 1-1/2 in tapered steerer (300mm uncut), 12x100mm M12x1.5 thru-axle, flat mount disc (140/160mm), 700x55mm / 650x61mm clearance",
+        "fork": {
+          "offsetMm": 45
+        },
+        "variantNote": "Standard 45mm offset configuration paired with Traildonkey 4.2 sizes 56cm, 58cm, and 61cm."
+      }
+    ]
+  }
+}
