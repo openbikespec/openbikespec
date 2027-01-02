@@ -1,0 +1,47 @@
+{
+  "specVersion": "openbikespec/v0.1",
+  "kind": "part",
+  "part": {
+    "id": "openbikespec.org/part/sram/code-rsc-a1",
+    "name": "SRAM Code RSC Hydraulic Disc Brake (single wheel)",
+    "type": "brake",
+    "tags": [
+      "mtb",
+      "enduro",
+      "downhill",
+      "hydraulic",
+      "4-piston",
+      "dot"
+    ],
+    "brand": "SRAM",
+    "model": "Code RSC",
+    "sku": "DB-CODE-RSC-A1",
+    "specs": "4-piston (two 16mm and two 15mm) hydraulic disc brake (front/rear lever, hose, and offset-tab 74mm post-mount caliper for one wheel), DOT 5.1/DOT 4 brake fluid, 22.2mm clamp (Discrete/MMX/XLoc), bearing lever pivot, forged aluminum blade, tool-free reach and contact point adjust, SwingLink",
+    "weightGrams": null,
+    "interfaces": [
+      {
+        "role": "brake_mount",
+        "spec": "post_mount"
+      },
+      {
+        "role": "brake_actuation",
+        "spec": "hydraulic_dot_sram"
+      },
+      {
+        "role": "control_clamp",
+        "spec": "22.2"
+      }
+    ],
+    "provenance": {
+      "originCountries": []
+    },
+    "sourceUrl": "https://www.sram.com/en/service/models/db-code-rsc-a1",
+    "asOf": "2027-01-01",
+    "notes": "Single-wheel brake unit (generation A1, 2018+, front or rear orientation); front and rear pair requires quantity 2 on a bundle or build line item. Weight and origin countries omitted because not published in SRAM service or manual documentation. Uses DOT 5.1 brake fluid (DOT 4 permitted; mineral oil and DOT 5 prohibited). Offset-tab 74mm post-mount caliper supports 140-220mm rotors directly or via SRAM post/IS adapter brackets (DIR, 0IS, 20I, 30I, 40I, 60I, 10S, 20S, 20P, 30P, 40P) with 9-13mm bolt engagement at 9.5 Nm. Compatible with 1.85-2.0mm thick rotors (including SRAM HS2 and CenterLine), steel-backed sintered or organic pads (3mm minimum thickness), and Bleeding Edge, Stealth-a-majig, and caliper banjo hose fittings. Per SRAM MTB and Road Hydraulic Disc Brake Lever and Caliper Compatibility (GEN.0000000006520 Rev M), Code RSC calipers are not compatible with Road AXS, Level/Level Stealth, or HydroR levers despite shared DOT fluid. Cosmetic finishes (Black Anodized, Black Anodized w/Rainbow Hardware) are excluded.",
+    "brake": {
+      "pistons": 4,
+      "minRotorThicknessMm": 1.85,
+      "maxRotorThicknessMm": 2
+    }
+  }
+}
